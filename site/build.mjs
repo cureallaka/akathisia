@@ -607,22 +607,38 @@ function huntPages() {
 }
 
 // ---------- the top 10 lists (data/top10/lists.json, owner-approved) ----------
+// One list of ten shows at a time; top-ten.js cycles them. Without JavaScript every
+// list shows and the cycle buttons stay hidden. Every item opens something: a paper,
+// a patent or a page of this site, or (community posts, which never link out) a
+// short paraphrase in place.
 const TOP10 = JSON.parse(read(join(DATA, "top10", "lists.json")).replace(/^﻿/, ""));
+const T10_EXT = /^https:\/\/(pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/|doi\.org\/10\.\d{4,}\/\S+|patents\.google\.com\/patent\/[A-Z]{2}\d+[A-Z]\d?\/en)$/;
 for (const l of TOP10.lists) {
   if (!/^[a-z]+$/.test(l.id) || !l.title) fail(`data/top10/lists.json: bad list ${l.id}`);
   if (l.items.length !== 10) fail(`data/top10/lists.json: ${l.id} has ${l.items.length} items, not 10`);
   for (const it of l.items) {
     if (!it.t || !it.w) fail(`data/top10/lists.json: ${l.id} has an item without a title or reason`);
-    if (it.u && !/^https:\/\/(pubmed\.ncbi\.nlm\.nih\.gov|doi\.org|patents\.google\.com)\//.test(it.u)) fail(`data/top10/lists.json: ${l.id} links outside PubMed, DOI or Google Patents: ${it.u}`);
+    if (!it.u === !it.d) fail(`data/top10/lists.json: ${l.id} "${it.t}" needs exactly one of a link (u) or a summary (d)`);
+    if (it.u && !T10_EXT.test(it.u) && !/^\/candidates\/[a-z0-9-]+\/$/.test(it.u)) fail(`data/top10/lists.json: ${l.id} links outside PubMed, DOI, Google Patents or /candidates/: ${it.u}`);
     if (l.id === "posts" && it.u) fail("data/top10/lists.json: community posts never link to the post");
   }
 }
 function topTen() {
+  const n = TOP10.lists.length;
   const nav = `<nav class="t10-nav" aria-label="Lists">${TOP10.lists.map((l) => `<a href="#${l.id}">${esc(l.title)}</a>`).join("")}</nav>`;
-  const lists = TOP10.lists.map((l) => `<section class="t10" id="${l.id}"><h2>${esc(l.title)}</h2>${l.note ? `<p class="t10-note">${esc(l.note)}</p>` : ""}<ol>` +
-    l.items.map((it) => `<li><span class="t10-t">${it.u ? `<a href="${esc(it.u)}" rel="noopener noreferrer">${esc(it.t)}</a>` : esc(it.t)}</span>` +
-      `${it.m ? `<span class="t10-m">${esc(it.m)}</span>` : ""}<span class="t10-w">${esc(it.w)}</span></li>`).join("") + `</ol></section>`).join("");
-  return dataRegion(nav + lists);
+  const bar = (where) => `<div class="t10-bar t10-bar-${where}" hidden><button type="button" class="t10-step" data-step="-1"><span aria-hidden="true">←</span> <span class="t10-lab">Previous</span></button>` +
+    `<span class="t10-pos"${where === "top" ? ' aria-live="polite"' : ""}>1 / ${n}</span>` +
+    `<button type="button" class="t10-step" data-step="1"><span class="t10-lab">Next</span> <span aria-hidden="true">→</span></button></div>`;
+  const row = (it, i) => {
+    const inner = `<span class="t10-n">${i + 1}</span><span class="t10-b"><span class="t10-t">${esc(it.t)}</span>` +
+      `${it.m ? `<span class="t10-m">${esc(it.m)}</span>` : ""}<span class="t10-w">${esc(it.w)}</span></span>`;
+    if (it.d) return `<li><details class="t10-row"><summary>${inner}<span class="t10-i t10-more" aria-hidden="true"></span></summary><p class="t10-d">${esc(it.d)}</p></details></li>`;
+    const ext = /^https:/.test(it.u);
+    return `<li><a class="t10-row" href="${esc(it.u)}"${ext ? ' rel="noopener noreferrer"' : ""}>${inner}<span class="t10-i" aria-hidden="true">${ext ? "↗" : "→"}</span></a></li>`;
+  };
+  const lists = TOP10.lists.map((l) => `<section class="t10" id="${l.id}" aria-label="${esc(l.title)}"><h2 tabindex="-1">${esc(l.title)}</h2>${l.note ? `<p class="t10-note">${esc(l.note)}</p>` : ""}<ol>` +
+    l.items.map(row).join("") + `</ol></section>`).join("");
+  return dataRegion(`<div class="t10-wrap">${nav}${bar("top")}${lists}${bar("bottom")}</div>`);
 }
 
 // The research maps, on /engine/.

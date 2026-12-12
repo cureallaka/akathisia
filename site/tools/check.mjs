@@ -389,9 +389,15 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
   if (!/<p class="split-line">/.test(read1("candidates"))) fail("/candidates/", "the acute/tardive split line is missing");
   // The top 10 lists on /: every approved list, ten items each, in the data's order.
   const T10 = JSON.parse(readFileSync(join(ROOT, "data", "top10", "lists.json"), "utf8").replace(/^\uFEFF/, ""));
-  const secs = [...home.matchAll(/<section class="t10" id="([a-z]+)">[\s\S]*?<\/section>/g)];
+  const secs = [...home.matchAll(/<section class="t10" id="([a-z]+)"[^>]*>[\s\S]*?<\/section>/g)];
   if (secs.map((s) => s[1]).join() !== T10.lists.map((l) => l.id).join()) fail("/", `top 10 lists are ${secs.map((s) => s[1]).join()}, the data has ${T10.lists.map((l) => l.id).join()}`);
   for (const s of secs) { const n = (s[0].match(/<li>/g) || []).length; if (n !== 10) fail("/", `top 10 list ${s[1]} shows ${n} items`); }
+  // Every row opens something: a link, or (community posts) a summary in place. Posts never link out.
+  for (const s of secs) for (const li of s[0].match(/<li>[\s\S]*?<\/li>/g) || []) {
+    if (!/^<li><a class="t10-row" href="[^"]+"/.test(li) && !/^<li><details class="t10-row"><summary>[\s\S]*<\/summary><p class="t10-d">[^<]{40,}<\/p><\/details><\/li>$/.test(li)) fail("/", `top 10 list ${s[1]}: a row opens nothing: ${li.slice(0, 120)}`);
+    if (s[1] === "posts" && /<a\s/.test(li)) fail("/", "a community post links out");
+  }
+  if (!/<div class="t10-bar t10-bar-top" hidden>/.test(home) || !/<div class="t10-bar t10-bar-bottom" hidden>/.test(home)) fail("/", "the top 10 cycle buttons are missing, or shown without JavaScript");
   const lab = read1("engine");
   const maps = [...lab.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
   const want = CARDS;
