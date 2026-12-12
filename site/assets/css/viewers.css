@@ -1,11 +1,11 @@
 /* viewers.css: puts each viewer in the site's colours. Every viewer keeps its own variable names;
    these rules point them at the shared tokens (chrome.css). The build sets data-pointer="<key>" and
-   data-theme="dark" on each viewer's <html> and links this file after the viewer's own styles, so a
+   data-theme="dark" (the viewers' own attribute; the tokens decide the colours) on each viewer's <html> and links this file after the viewer's own styles, so a
    rule here wins over the viewer's :root rules of the same weight. */
 
-:root[data-pointer] { color-scheme: dark; }
+:root[data-pointer] { color-scheme: light; }
 :root[data-pointer] body { font-family: var(--pt-font); }
-:root[data-pointer] ::selection { background: #1f6feb66; color: #fff; }
+:root[data-pointer] ::selection { background: color-mix(in srgb, var(--pt-accent) 40%, transparent); color: var(--pt-text); }
 :root[data-pointer] * { scrollbar-color: var(--pt-line-2) transparent; }
 
 /* Controls with no style of their own take the shared one (zero weight: a viewer's own rule wins). */
@@ -18,30 +18,39 @@
 :where(:root[data-pointer]) :where(:focus-visible) { outline: 2px solid var(--pt-accent); outline-offset: 2px; }
 
 /* ---------- each viewer's own variables, pointed at the tokens ---------- */
+/* Every colour a viewer draws with comes from chrome.css, so a theme changes all six at once. */
 :root[data-pointer="brainmap"] {
-  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --muted: var(--pt-text-2); --line: var(--pt-line);
-  --accent: var(--pt-accent); --pos: #3fb950; --neg: #ff7b72; --chip: var(--pt-panel-2);
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --ink2: var(--pt-ink2); --muted: var(--pt-text-2);
+  --dim: var(--pt-text-3); --line: var(--pt-line); --line2: var(--pt-line-2); --accent: var(--pt-accent); --chip: var(--pt-panel-2);
+  --selfill: var(--pt-accent-fill); --helps: var(--pt-c1); --worse: var(--pt-c2); --zero: var(--pt-text-3);
+  --pos: var(--pt-pos); --neg: var(--pt-neg);
 }
 :root[data-pointer="census"] {
-  --bg: var(--pt-bg); --panel: var(--pt-panel); --panel2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: #c9d1d9;
-  --muted: var(--pt-text-2); --line: var(--pt-line); --chip: var(--pt-panel-2); --hover: rgba(177, 186, 196, .08);
-  --sel: rgba(56, 139, 253, .15); --warn: var(--pt-note-text); --rel: #3fb950; --wor: #f0883e; --mix: #d29922;
-  --none: var(--pt-text-3); --band: rgba(177, 186, 196, .05); --grid: #21262d; --focus: var(--pt-accent);
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --panel2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: var(--pt-ink2);
+  --muted: var(--pt-text-2); --line: var(--pt-line); --chip: var(--pt-panel-2); --hover: var(--pt-hover);
+  --sel: var(--pt-sel); --warn: var(--pt-note-text); --rel: var(--pt-pos); --wor: var(--pt-c2); --mix: var(--pt-mix);
+  --none: var(--pt-text-3); --band: var(--pt-hover); --grid: var(--pt-panel-2); --focus: var(--pt-accent); --o-unclear: var(--pt-unclear);
 }
 :root[data-pointer="engine"] {
   --bg: var(--pt-bg); --surface: var(--pt-panel); --surface2: var(--pt-panel-2); --border: var(--pt-line);
-  --fg: var(--pt-text); --muted: var(--pt-text-2); --edge: #6e7681; --amber: var(--pt-note-text); --ring: #ffffff;
-  --accent: var(--pt-accent); --shadow: 0 10px 30px rgba(1, 4, 9, .55);
+  --fg: var(--pt-text); --muted: var(--pt-text-2); --edge: var(--pt-text-3); --amber: var(--pt-note-text); --ring: var(--pt-text);
+  --accent: var(--pt-accent); --shadow: var(--pt-shadow); --body: var(--pt-ink2); --label: var(--pt-ink2); --hover: var(--pt-hover);
 }
 :root[data-pointer="evidence"], :root[data-pointer="vendormap"] {
-  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --ink2: #c9d1d9; --muted: var(--pt-text-2);
-  --line: var(--pt-line); --chip: var(--pt-panel-2); --hov: #1c2129; --hover: rgba(177, 186, 196, .08);
-  --warn: var(--pt-note-text); --crit: #ff7b72;
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --ink2: var(--pt-ink2); --muted: var(--pt-text-2);
+  --line: var(--pt-line); --chip: var(--pt-panel-2); --hov: var(--pt-panel-2); --hover: var(--pt-hover);
+  --warn: var(--pt-note-text); --crit: var(--pt-neg);
 }
-:root[data-pointer="evidence"] { --p2: #39c5cf; --pos: #3fb950; --c-doc: #3fb950; --c-con: #d29922; --c-ins: #39c5cf; --c-snf: var(--pt-text-3); }
+:root[data-pointer="vendormap"] { --vm-warn: var(--pt-c2); --vm-crit: var(--pt-c2); }
+:root[data-pointer="evidence"] {
+  --p2: var(--pt-c6); --pos: var(--pt-pos); --c-doc: var(--pt-text-2); --c-con: var(--pt-mix); --c-ins: var(--pt-c6); --c-snf: var(--pt-text-3);
+  --raised: var(--pt-panel-2); --line2: var(--pt-line-2); --dim: var(--pt-text-3); --acc: var(--pt-accent); --accf: var(--pt-accent-fill);
+  --s-doc: var(--pt-text-2); --s-con: var(--pt-mix); --s-ins: var(--pt-c6); --s-snf: var(--pt-text-3); --ax: var(--pt-text-2); --gr: var(--pt-k3); --bad: var(--pt-neg);
+}
 :root[data-pointer="schema"] {
-  --bg: var(--pt-bg); --surface: var(--pt-panel); --surface2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: #c9d1d9;
+  --bg: var(--pt-bg); --surface: var(--pt-panel); --surface2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: var(--pt-ink2);
   --muted: var(--pt-text-2); --chrome: var(--pt-text-3); --line: var(--pt-line); --line2: var(--pt-line-2);
-  --hover: rgba(177, 186, 196, .08); --selbg: rgba(56, 139, 253, .15); --ring: rgba(88, 166, 255, .35);
-  --glass: rgba(22, 27, 34, .92); --shadow: 0 6px 24px rgba(1, 4, 9, .55); --node: #8b949e;
+  --hover: var(--pt-hover); --selbg: var(--pt-sel); --ring: color-mix(in srgb, var(--pt-accent) 35%, transparent);
+  --glass: var(--pt-glass); --shadow: var(--pt-shadow); --pop: var(--pt-shadow); --node: var(--pt-text-3);
+  --accent: var(--pt-accent); --accentbg: var(--pt-accent-fill); --help: var(--pt-c1); --risk: var(--pt-c2); --against: var(--pt-c4); --neutral: var(--pt-text-3);
 }

@@ -6,13 +6,13 @@
 <title>Evidence records · akathisia.ai</title>
 <style>
 :root{
-  --bg:#0d1117; --panel:#161b22; --raised:#21262d; --line:#30363d; --line2:#3d444d;
-  --ink:#e6edf3; --ink2:#c9d1d9; --muted:#9da7b3; --dim:#8b949e; --acc:#58a6ff; --accf:#132c4a;
-  /* one hue per meaning (site palette): the four statuses, "not studied" with findings, the grade ramp, failed citations */
-  --s-doc:#3fb950; --s-con:#f0883e; --s-ins:#39c5cf; --s-snf:#8b949e; --ax:#db61a2; --gr:#d2a8ff; --bad:#ff7b72;
-  --font:var(--pt-font, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif);
-  --mono:var(--pt-mono, Consolas, ui-monospace, Menlo, monospace);
-  color-scheme:dark;
+  /* every colour comes from the site's tokens (chrome.css); viewers.css points these names at them too */
+  --bg:var(--pt-bg); --panel:var(--pt-panel); --raised:var(--pt-panel-2); --line:var(--pt-line); --line2:var(--pt-line-2);
+  --ink:var(--pt-text); --ink2:var(--pt-ink2); --muted:var(--pt-text-2); --dim:var(--pt-text-3); --acc:var(--pt-accent); --accf:var(--pt-accent-fill);
+  /* one hue per meaning: the statuses, "not studied" with findings, the grade ramp, failed sources */
+  --s-doc:var(--pt-text-2); --c-con:var(--pt-mix); --s-ins:var(--pt-c6); --s-snf:var(--pt-text-3); --ax:var(--pt-text-2); --gr:var(--pt-k3); --bad:var(--pt-neg);
+  --font:var(--pt-font); --mono:var(--pt-mono);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -26,16 +26,17 @@ a{color:var(--acc)}
 button,select,input[type="search"]{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink);font:13px/1 var(--font);cursor:pointer}
 button:hover,select:hover,input[type="search"]:hover{border-color:var(--line2)}
 button[aria-pressed="true"],button[aria-expanded="true"]{background:var(--accf);border-color:var(--acc)}
-select{appearance:none;-webkit-appearance:none;padding-right:28px;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239da7b3' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;
+  background-color:var(--raised);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 select option{background:var(--panel);color:var(--ink)}
-input[type="search"]{cursor:text}
+input[type="search"]{cursor:text;background:var(--panel)}
 input[type="search"]::placeholder{color:var(--dim)}
-input[type="search"]::-webkit-search-cancel-button{filter:invert(.7)}
 
 /* ---------- toolbar: search · documented toggles · Filters · stats · Key · notice ---------- */
 .bar{flex:none;position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
-#q{flex:0 1 240px;width:240px;min-width:140px}
-.lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+#q{flex:1 1 150px;width:150px;max-width:240px;min-width:0}
+.lab{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 .segw{display:inline-flex;align-items:center;gap:8px}
 .seg{display:inline-flex}
 .seg button{border-radius:0;margin-left:-1px;padding:0 11px;white-space:nowrap}
@@ -46,15 +47,18 @@ input[type="search"]::-webkit-search-cancel-button{filter:invert(.7)}
 #fbtn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 #fbtn::after,.how>summary::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:5;width:300px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6)}
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--pt-shadow)}
 .pop[hidden]{display:none}
-.pop label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.pop label{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
 .pop select{width:100%}
 .pop .segw{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
 .pop .seg{display:flex}
 .pop .seg button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px}
 .ph{display:none}
 body.cards .ph{display:block}
+/* A–Z: only when the column heads are hidden (the card list); the heads sort otherwise */
+.az{display:none;white-space:nowrap}
+body.cards .az{display:inline-flex;align-items:center}
 .tmeta{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
 .stat{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .stat b{color:var(--ink);font-weight:600}
@@ -66,18 +70,23 @@ body.cards .ph{display:block}
 .how>summary::-webkit-details-marker{display:none}
 .how>summary:hover{border-color:var(--line2)}
 .how[open]>summary{background:var(--accf);border-color:var(--acc)}
-.howp{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow:auto;padding:16px;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6);font-size:13px;line-height:1.55;color:var(--ink2)}
+.howp{position:absolute;right:0;top:calc(100% + 6px);width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow:auto;padding:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--pt-shadow);font-size:13px;line-height:1.55;color:var(--ink2)}
 .kh{display:none}
 .howp p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.howp .hr{margin:0 0 14px;font-size:13px;color:var(--ink2)}
 .howp .hm{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
-.howp .k{margin:18px 0 8px;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.howp .k{margin:18px 0 8px;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .howp .k:first-child,.howp .kh+.k{margin-top:0}
 .lgl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted)}
 .lgl li{display:contents}
 .lgl .st{justify-self:start}
-.legend{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
-.legend .lg{display:inline-flex;align-items:center;gap:6px}
+.cols{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:12.5px;line-height:1.45}
+.cols dt{color:var(--ink);font-weight:600;white-space:nowrap}
+.cols dt .eg{margin-left:4px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.cols dd{margin:0;color:var(--muted)}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.legend .g{justify-self:start}
 .cv{margin:0 0 10px}
 .cvh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .cvh b{color:var(--ink);font-weight:600}
@@ -86,50 +95,49 @@ body.cards .ph{display:block}
 .cvc span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sbar{display:flex;width:100%;height:6px;border-radius:3px;overflow:hidden;margin:5px 0 5px;background:var(--raised)}
 .sbar span{height:100%}
-.sb-doc{background:var(--s-doc)} .sb-con{background:var(--s-con)} .sb-ins{background:var(--s-ins)} .sb-snf{background:var(--s-snf)} .sb-ns{background:#3d444d}
+.sb-doc{background:var(--s-doc)} .sb-con{background:var(--c-con)} .sb-ins{background:var(--s-ins)} .sb-snf{background:var(--s-snf)} .sb-ns{background:var(--line2)}
 .sw{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
 
 /* ---------- status chips: one hue per status ---------- */
 .st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;line-height:1;white-space:nowrap;color:var(--ink);background:var(--raised);border:1px solid var(--line)}
 .st i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--dim)}
 .st b{font-weight:600;font-variant-numeric:tabular-nums}
-.st.documented{background:rgba(63,185,80,.13);border-color:rgba(63,185,80,.5)} .st.documented i{background:var(--s-doc)}
-.st.conflicting{background:rgba(240,136,62,.13);border-color:rgba(240,136,62,.5)} .st.conflicting i{background:var(--s-con)}
-.st.insufficient{background:rgba(57,197,207,.11);border-color:rgba(57,197,207,.45)} .st.insufficient i{background:var(--s-ins)}
-.st.studied_not_found{background:transparent;border-style:dashed;border-color:rgba(139,148,158,.6);color:var(--ink2)} .st.studied_not_found i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s-snf)}
+.st.documented{background:color-mix(in srgb,var(--s-doc) 13%,var(--bg));border-color:color-mix(in srgb,var(--s-doc) 55%,var(--bg))} .st.documented i{background:var(--s-doc)}
+.st.conflicting{background:color-mix(in srgb,var(--c-con) 15%,var(--bg));border-color:color-mix(in srgb,var(--c-con) 60%,var(--bg))} .st.conflicting i{background:var(--c-con)}
+.st.insufficient{background:color-mix(in srgb,var(--s-ins) 11%,var(--bg));border-color:color-mix(in srgb,var(--s-ins) 50%,var(--bg))} .st.insufficient i{background:var(--s-ins)}
+.st.studied_not_found{background:transparent;border-style:dashed;border-color:var(--dim);color:var(--ink2)} .st.studied_not_found i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s-snf)}
 .st.not_studied{background:transparent;border-color:transparent;color:var(--dim);padding:0 4px} .st.not_studied i{display:none}
-/* a banked "not studied" state that carries findings: said in words, pink when cited, grey when not */
-.st.nsf{background:rgba(219,97,162,.10);border-color:rgba(219,97,162,.45);color:var(--ink2)} .st.nsf i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ax)}
+/* a filed "not studied" state that carries findings: said in words, rose when cited, grey when not */
+.st.nsf{background:color-mix(in srgb,var(--ax) 10%,var(--bg));border-color:color-mix(in srgb,var(--ax) 50%,var(--bg));color:var(--ink2)} .st.nsf i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ax)}
 .st.nsf.unc{background:transparent;border-color:var(--line2);color:var(--muted)} .st.nsf.unc i{box-shadow:inset 0 0 0 1.5px var(--dim)}
 .st.nsf em{font-style:normal;color:var(--dim)}
-/* evidence grades: one hue, strongest (E1, solid) to weakest (E6, dashed) */
-.g{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;color:var(--gr);border:1px solid transparent;font-variant-numeric:tabular-nums}
-.g.E1{background:var(--gr);color:#0d1117}
-.g.E2{background:rgba(210,168,255,.30);border-color:rgba(210,168,255,.6);color:#ead9ff}
-.g.E3{background:rgba(210,168,255,.15);border-color:rgba(210,168,255,.42)}
-.g.E4{background:rgba(210,168,255,.06);border-color:rgba(210,168,255,.32)}
-.g.E5{background:transparent;border-color:rgba(210,168,255,.26)}
-.g.E6{background:transparent;border-color:rgba(210,168,255,.42);border-style:dashed}
+/* evidence grades: one hue, strongest (E1, fullest) to weakest (E6, dashed) */
+.g{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;color:var(--ink2);border:1px solid color-mix(in srgb,var(--gr) 50%,var(--bg));font-variant-numeric:tabular-nums}
+.g.E1{background:color-mix(in srgb,var(--gr) 34%,var(--bg));border-color:var(--gr)}
+.g.E2{background:color-mix(in srgb,var(--gr) 20%,var(--bg))}
+.g.E3{background:color-mix(in srgb,var(--gr) 10%,var(--bg))}
+.g.E4{background:transparent}
+.g.E5{background:transparent;border-color:color-mix(in srgb,var(--gr) 32%,var(--bg))}
+.g.E6{background:transparent;border-style:dashed}
 .pill{display:inline-flex;align-items:center;height:22px;font-size:12px;padding:0 8px;border-radius:999px;background:var(--raised);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
 
 /* ---------- the table, full-bleed under the toolbar; the record panel docks at the right ---------- */
 main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-body.sel main{grid-template-columns:minmax(0,1fr) 360px}
+body.sel main{grid-template-columns:minmax(0,1fr) 300px}
 .tw{min-width:0;min-height:0;overflow:auto}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
 th:first-child,td:first-child{padding-left:16px}
 th:last-child,td:last-child{padding-right:16px}
-thead th{height:48px;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line2)}
+thead th{height:52px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3;vertical-align:bottom;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line2)}
 thead th.num{text-align:right}
 thead th:first-child{left:0;z-index:4}
-.ar{height:auto;padding:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.ar{height:auto;padding:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;line-height:inherit;text-align:inherit;cursor:pointer}
 .ar:hover,thead th[aria-sort] .ar{color:var(--ink)}
-th[aria-sort] .ar::after{content:" ↓";color:var(--acc)}
-th[aria-sort="ascending"] .ar::after{content:" ↑"}
-/* coverage of each state (current filters), under its column name */
-.hb{display:flex;width:100%;min-width:96px;height:4px;border-radius:2px;overflow:hidden;margin-top:6px;background:var(--raised)}
-.hb span{height:100%}
+th[aria-sort] .ar::after{content:"\00a0↓";color:var(--acc)}
+th[aria-sort="ascending"] .ar::after{content:"\00a0↑"}
+/* a plain gloss under each state's name */
+.gl{display:block;margin-top:1px;font-size:12px;font-weight:400;color:var(--dim);white-space:nowrap}
 tbody td:first-child{position:sticky;left:0;z-index:1;background:var(--bg);border-right:1px solid var(--line)}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--panel)}
@@ -141,10 +149,10 @@ tbody tr:focus-visible td:first-child{box-shadow:inset 2px 2px 0 var(--acc),inse
 tbody tr:focus-visible td:last-child{box-shadow:inset -2px 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
 .z{color:var(--dim)}
-.nm{min-width:190px;max-width:250px}
-.nmt{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub2{color:var(--dim);font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bad{color:var(--bad)}
+.nm{min-width:210px}
+.nmt{color:var(--ink);font-weight:600}
+.sub2{color:var(--dim);font-size:12px;margin-top:1px;line-height:1.4}
+.bad{color:var(--bad);font-weight:600}
 .empty{padding:28px 16px;text-align:left;color:var(--muted)}
 .foot{margin:0;padding:12px 16px;color:var(--muted);font-size:12px}
 .foot:empty{display:none}
@@ -160,8 +168,8 @@ body.sel #side{display:flex}
 #dh .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #dbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px 40px}
 .dsec{margin:0 0 22px;border-radius:8px}
-.dsec>h3{font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cnt{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:0;border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:17px;font-variant-numeric:tabular-nums}
+.dsec>h3{font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cnt{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:0;border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:18px;font-variant-numeric:tabular-nums}
 .subq{font-size:13px;font-weight:600;color:var(--ink);margin:16px 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dsec>h3+.subq{margin-top:0}
 .subq .st{pointer-events:none;font-weight:400}
@@ -174,7 +182,7 @@ body.sel #side{display:flex}
 .fin .ftxt b{color:var(--ink);font-weight:600}
 .fin .ftxt.sm{margin-top:3px;font-size:12.5px;color:var(--muted)}
 .fin .cx{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.fin .cx span{font-size:11.5px;line-height:20px;color:var(--ink2);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:0 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fin .cx span{font-size:12px;line-height:20px;color:var(--ink2);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:0 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .fin .cx b{color:var(--dim);font-weight:600}
 .fin .cites{margin-top:8px;font-size:12px;color:var(--dim);line-height:1.55;overflow-wrap:anywhere}
 .fin .cites a{color:var(--acc);text-decoration:none}
@@ -184,17 +192,17 @@ body.sel #side{display:flex}
 .inv-none{font-size:12px;color:var(--muted);line-height:1.55;margin:2px 0 0}
 .meta-sec .meta-r{font-size:12px;color:var(--muted);line-height:1.7}
 .sum{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--ink2)}
-code{font:11.5px var(--mono);background:var(--raised);padding:1px 5px;border-radius:4px;color:var(--ink2)}
+code{font:12px var(--mono);background:var(--raised);padding:1px 5px;border-radius:4px;color:var(--ink2)}
 .mmuted{color:var(--muted)}
 .small2{font-size:12px}
 .flash{animation:fl 1.3s ease}
-@keyframes fl{0%{background:rgba(88,166,255,.14)}100%{background:transparent}}
+@keyframes fl{0%{background:var(--accf)}100%{background:transparent}}
 
 /* ---------- too narrow for every column: drop the minor counts (they stay in the panel), then a card list ---------- */
 body.t2:not(.cards) .c2,body.t3:not(.cards) .c3{display:none}
 body.cards table,body.cards tbody{display:block;width:100%}
 body.cards thead{display:none}
-body.cards tbody tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 0;padding:12px 16px;border-bottom:1px solid var(--line)}
+body.cards tbody tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
 body.cards tbody td,body.cards tbody td:first-child{display:block;position:static;padding:0;border:0;background:none}
 body.cards tbody tr:hover td,body.cards tbody tr.sel td{background:none}
 body.cards tbody tr:hover{background:var(--panel)}
@@ -202,51 +210,49 @@ body.cards tbody tr.sel{background:var(--accf);box-shadow:inset 3px 0 0 var(--ac
 body.cards tbody tr.sel td:first-child{box-shadow:none}
 body.cards tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 body.cards tbody tr:focus-visible td{box-shadow:none}
-body.cards td.nm{width:100%;max-width:none;min-width:0}
-body.cards td.sc{width:50%;min-width:0;padding-right:8px}
-body.cards.wide td.sc{width:25%}
-body.cards td.sc::before{content:attr(data-l);display:block;margin:0 0 3px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-body.cards td.sc .st.not_studied{padding:0}
-body.cards td.num{text-align:left;margin-right:14px;font-size:12.5px}
-body.cards td.num::before{content:attr(data-l) " ";color:var(--dim)}
-body.cards td.empty{width:100%;padding:16px 0}
-
-/* ---------- narrower desktops: the toolbar may wrap ---------- */
-@media (max-width:1100px){ body.sel main{grid-template-columns:minmax(0,1fr) 320px} }
+body.cards td.empty{padding:16px 0}
+.cst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px}
+.cs{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.cl{font-size:12px;color:var(--dim)}
+.nsl{font-size:12px;color:var(--dim)}
+.cnum{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cnum span{white-space:nowrap}
+.cnum b{font-weight:600;color:var(--ink)}
+.cnum b .z{font-weight:400}
 
 /* ---------- phone: records become a list; the panel and the key become bottom sheets ---------- */
 @media (max-width:760px){
-  .bar{padding:8px 12px}
+  .bar{padding:8px 12px;row-gap:8px}
   body.cards tbody tr{padding:12px}
-  #q{order:1;flex:1 1 0;width:auto;min-width:0}
+  /* row 1: search · Filters · Key; row 2: count · A–Z · notice */
+  #q{order:1;flex:1 1 170px;width:auto;min-width:0}
   .fwrap{order:2;position:static}
   .tmeta{display:contents}
-  .stat{order:3}
-  .bar .pt-note{order:4;margin-left:auto}
+  .how{order:3}
+  .stat{order:4}
+  .az{order:5}
+  .bar .pt-note{order:6;margin-left:auto}
   .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
   .ph{display:block}
   body.sel main{grid-template-columns:minmax(0,1fr)}
-  .tw{padding-bottom:60px}
   /* record panel: a bottom sheet */
   #side{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:80vh;max-height:80dvh;border-left:0;border-top:1px solid var(--line);
-    border-radius:12px 12px 0 0;box-shadow:0 -10px 28px rgba(1,4,9,.55)}
+    border-radius:12px 12px 0 0;box-shadow:var(--pt-shadow)}
   #dhead{padding:14px 14px 10px}
   #dbody{padding:14px 14px 32px}
-  /* key: a button at the bottom left, opening a bottom sheet */
-  .how{position:fixed;left:12px;bottom:12px}
-  .how>summary{box-shadow:0 8px 24px rgba(1,4,9,.5)}
-  .how>summary::after{border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
-  .howp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:72vh;max-height:72dvh;padding:14px 14px 24px;border-width:1px 0 0;border-radius:12px 12px 0 0;box-shadow:0 -10px 28px rgba(1,4,9,.55)}
-  .kh{display:block;position:relative;height:22px;margin:0 0 6px}
+  /* key: a toolbar button, opening a bottom sheet */
+  .howp{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;width:auto;max-height:72vh;max-height:72dvh;padding:14px 14px 24px;border-width:1px 0 0;border-radius:12px 12px 0 0;box-shadow:var(--pt-shadow)}
+  /* the sheet's title row stays put while the key scrolls, so Close is always in reach */
+  .kh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-14px;z-index:1;margin:-14px -14px 6px;padding:10px 10px 6px 14px;background:var(--panel)}
   .howp .kh .k{margin:0;line-height:22px}
-  .kh .x{top:-4px;right:-4px}
+  .kh .x{position:static}
 }
 @media (prefers-reduced-motion:reduce){ .flash{animation:none} }
 </style>
 </head>
 <body>
 <div class="bar" id="bar">
-  <input id="q" type="search" placeholder="Search compounds, findings" aria-label="Search compounds, findings, mechanisms, biomarkers" autocomplete="off" spellcheck="false">
+  <input id="q" type="search" placeholder="Search compounds" aria-label="Search compounds, findings, mechanisms, lab markers" autocomplete="off" spellcheck="false">
   <div class="segw" id="segw">
     <span class="lab" id="docl">Documented</span>
     <div class="seg" id="seg" role="group" aria-labelledby="docl">
@@ -265,19 +271,22 @@ body.cards td.empty{width:100%;padding:16px 0}
       </select>
       <label for="fSort" class="ph">Sort</label>
       <select id="fSort" class="ph">
-        <option value="name">Name</option><option value="acute">Acute documented</option><option value="tardive">Tardive documented</option>
+        <option value="human">Most human reports</option><option value="name">Name, A to Z</option>
+        <option value="acute">Acute documented</option><option value="tardive">Tardive documented</option>
         <option value="withdrawal">Withdrawal documented</option><option value="chronic_persistent">Chronic documented</option>
-        <option value="inv">Inventory</option><option value="mech">Mechanisms</option><option value="bio">Biomarkers</option>
-        <option value="human">Human reports</option><option value="open">Open questions</option><option value="cites">Citations</option>
+        <option value="inv">Conditions</option><option value="mech">Mechanisms</option><option value="bio">Lab markers</option>
+        <option value="open">Open questions</option><option value="cites">Sources</option>
       </select>
     </div>
   </div>
+  <button id="az" class="az" type="button" aria-pressed="false" title="Sort A to Z (press again: most human reports first)">A–Z</button>
   <div class="tmeta">
   <span class="stat" id="stat" aria-live="polite"></span>
   <details class="how" id="how">
     <summary>Key</summary>
     <div class="howp">
       <div class="kh"><p class="k">Key</p><button class="x" id="kclose" type="button" aria-label="Close key">×</button></div>
+      <p class="hr">Most human reports first. Open a row for every cited finding.</p>
       <p class="k">Status</p>
       <ul class="lgl">
         <li><span class="st documented"><i></i>documented <b>3</b></span><span>sourced findings; the number counts them</span></li>
@@ -285,31 +294,40 @@ body.cards td.empty{width:100%;padding:16px 0}
         <li><span class="st insufficient"><i></i>insufficient</span><span>some data, too sparse to read</span></li>
         <li><span class="st studied_not_found"><i></i>studied · none</span><span>studied, and nothing found</span></li>
         <li><span class="st not_studied">—</span><span>not studied: no source located</span></li>
-        <li><span class="st nsf"><i></i>not studied <b>2</b></span><span>filed as not studied, yet carries cited findings: absence evidence in v2.1 wording</span></li>
-        <li><span class="st nsf unc"><i></i>not studied <b>2</b></span><span>grey: the same with no citation, the weakest form</span></li>
+        <li><span class="st nsf"><i></i>not studied <b>2</b></span><span>filed as not studied, yet has cited findings: absence evidence (v2.1 wording)</span></li>
+        <li><span class="st nsf unc"><i></i>not studied <b>2</b></span><span>the same with no citation, the weakest form</span></li>
       </ul>
-      <p class="k" id="covk">Coverage</p>
-      <div id="cov"></div>
+      <p class="k">Columns</p>
+      <dl class="cols">
+        <dt>Acute</dt><dd>within weeks of starting or raising the drug</dd>
+        <dt>Tardive</dt><dd>late onset; worse on lowering the dose</dd>
+        <dt>Withdrawal</dt><dd>within about two weeks of lowering or stopping</dd>
+        <dt>Chronic</dt><dd>lasting over three months</dd>
+        <dt>Human reports</dt><dd>trials, cohorts, case reports, drug-safety reports</dd>
+        <dt>Conditions</dt><dd>movement conditions with a graded source</dd>
+        <dt>Mechanisms<span class="eg">4/6</span></dt><dd>4 of 6 backed by published studies (E1–E4)</dd>
+        <dt>Lab markers</dt><dd>biomarkers recorded</dd>
+        <dt>Open questions</dt><dd>gaps the answer named</dd>
+        <dt>Sources<span class="eg">16 / 0</span></dt><dd>16 confirmed to exist, 0 not found; existence only</dd>
+      </dl>
       <p class="k">Grade</p>
       <div class="legend">
-        <span class="lg"><span class="g E1">E1</span> human RCT / meta-analysis</span>
-        <span class="lg"><span class="g E2">E2</span> human mechanistic</span>
-        <span class="lg"><span class="g E3">E3</span> in-vivo animal</span>
-        <span class="lg"><span class="g E4">E4</span> in vitro</span>
-        <span class="lg"><span class="g E5">E5</span> computational</span>
-        <span class="lg"><span class="g E6">E6</span> inferred</span>
+        <span class="g E1">E1</span><span>trial or meta-analysis in people</span>
+        <span class="g E2">E2</span><span>mechanism study in people</span>
+        <span class="g E3">E3</span><span>animal study</span>
+        <span class="g E4">E4</span><span>lab study (cells)</span>
+        <span class="g E5">E5</span><span>computer model</span>
+        <span class="g E6">E6</span><span>inferred, no direct source</span>
       </div>
+      <p class="k" id="covk">Status counts</p>
+      <div id="cov"></div>
       <p class="k">About</p>
       <p class="hm" id="howStat"></p>
-      <p>Mechanism research only: not evidence, not treatment guidance, and no reason to start, stop or change a medication.
-        Each row is one OpenEvidence answer: a single sample, not the literature's verdict.</p>
-      <p>One row per compound, asked in a fresh thread. For each state (acute; tardive; withdrawal, after stopping; chronic, over
-        3 months) the record gives its sourced findings and a status. Neither schema has verdict or direction fields, so nothing
-        here ranks compounds.</p>
+      <p>Research notes only: no reason to start, stop or change a medication. Each row is one OpenEvidence answer, asked in a fresh
+        thread: a single sample, not the literature's verdict. Records carry no verdict or direction, so nothing here ranks compounds;
+        the order is a count.</p>
       <p>Compare statuses within one schema: v2.2 files cited nulls under “studied · none”; v2.1 often filed them under
-        “not studied”, shown as “not studied 2” when the state carries findings. Open a row for every finding with population,
-        scale, latency, grade and citations. Coverage counts the current filters; click a column to sort. “Source-marked absence”
-        is the answer's own flag.</p>
+        “not studied”, shown as “not studied 2” when the state carries findings. “Source-marked absence” is the answer's own flag.</p>
       <p id="absNote" hidden></p>
     </div>
   </details>
@@ -319,17 +337,17 @@ body.cards td.empty{width:100%;padding:16px 0}
 <main>
   <div class="tw" id="wrapT"><table>
     <thead><tr>
-      <th data-k="name" aria-sort="ascending"><button type="button" class="ar">Compound</button></th>
-      <th data-k="acute" title="Acute — onset within weeks of starting or raising the drug"><button type="button" class="ar">Acute</button><span class="hb"></span></th>
-      <th data-k="tardive" title="Tardive — late onset; worse on dose reduction, transiently better on increase"><button type="button" class="ar">Tardive</button><span class="hb"></span></th>
-      <th data-k="withdrawal" title="Withdrawal — emerging within about two weeks of reducing or stopping"><button type="button" class="ar">Withdrawal</button><span class="hb"></span></th>
-      <th data-k="chronic_persistent" title="Chronic / persistent — lasting over three months, whether or not the drug continues"><button type="button" class="ar">Chronic</button><span class="hb"></span></th>
-      <th class="num c3" data-k="inv" title="Documented movement-disorder inventory entries (graded)"><button type="button" class="ar">Inventory</button></th>
-      <th class="num c3" data-k="mech" title="Mechanism chains: lit-graded (E1–E4) / total"><button type="button" class="ar">Mech</button></th>
-      <th class="num c2" data-k="bio" title="Biomarkers recorded"><button type="button" class="ar">Bio</button></th>
-      <th class="num c2" data-k="human" title="Human reports: RCT, cohort, case series, case report, pharmacovigilance"><button type="button" class="ar">Human</button></th>
-      <th class="num c2" data-k="open" title="Open questions recorded"><button type="button" class="ar">Open q</button></th>
-      <th class="num" data-k="cites" title="Distinct citations verified / failed — existence check only, never read for support"><button type="button" class="ar">Citations</button></th>
+      <th data-k="name" title="Compound, its mechanism family and movement links · click to sort A to Z"><button type="button" class="ar">Compound</button></th>
+      <th data-k="acute" title="Acute: onset within weeks of starting or raising the drug"><button type="button" class="ar">Acute</button><span class="gl">after starting</span></th>
+      <th data-k="tardive" title="Tardive: late onset; worse on dose reduction, transiently better on increase"><button type="button" class="ar">Tardive</button><span class="gl">late onset</span></th>
+      <th data-k="withdrawal" title="Withdrawal: emerging within about two weeks of reducing or stopping"><button type="button" class="ar">Withdrawal</button><span class="gl">after stopping</span></th>
+      <th data-k="chronic_persistent" title="Chronic / persistent: lasting over three months, whether or not the drug continues"><button type="button" class="ar">Chronic</button><span class="gl">over 3 months</span></th>
+      <th class="num" data-k="human" title="Human reports: trials, cohorts, case series, case reports, drug-safety reports"><button type="button" class="ar">Human reports</button></th>
+      <th class="num c3" data-k="inv" title="Movement-disorder conditions with a graded source"><button type="button" class="ar">Conditions</button></th>
+      <th class="num c3" data-k="mech" title="Mechanisms backed by published studies (grades E1–E4) / all mechanisms"><button type="button" class="ar">Mechanisms</button></th>
+      <th class="num c2" data-k="bio" title="Lab markers (biomarkers) recorded"><button type="button" class="ar">Lab markers</button></th>
+      <th class="num c2" data-k="open" title="Open questions recorded"><button type="button" class="ar">Open questions</button></th>
+      <th class="num" data-k="cites" title="Distinct sources confirmed to exist / not found: an existence check only, never read for support"><button type="button" class="ar">Sources</button></th>
     </tr></thead>
     <tbody id="tb"></tbody>
   </table><p class="foot" id="foot"></p></div>
@@ -353,8 +371,8 @@ const SLONG = { documented: 'documented — sourced findings', insufficient: 'in
 /* v2.2 consumer note: not_studied states that carry findings are negative-existence evidence behind the
    v2.1 label. Derived here, client-side; never written into the data file. */
 const ABSLONG = {
-  cited: 'negative-existence documented (v2.1 wording) — this "not studied" state carries cited findings that document an absence (e.g. FAERS disproportionality nulls, safety studies without EPS endpoints). Read as absence evidence, not as "nothing was looked at". Amendment v2.2 consumer note; the banked label is unchanged.',
-  uncited: 'absence asserted without any citation (v2.1 wording) — the weakest form: no source located for the claim, and the search that found nothing is not shown either. Amendment v2.2 consumer note; the banked label is unchanged.',
+  cited: 'negative-existence documented (v2.1 wording) — this "not studied" state carries cited findings that document an absence (e.g. FAERS disproportionality nulls, safety studies without EPS endpoints). Read as absence evidence, not as "nothing was looked at". Amendment v2.2 consumer note; the filed label is unchanged.',
+  uncited: 'absence asserted without any citation (v2.1 wording) — the weakest form: no source located for the claim, and the search that found nothing is not shown either. Amendment v2.2 consumer note; the filed label is unchanged.',
 };
 const ABSSHORT = {
   cited: 'Filed as not studied, yet carries cited findings: read as documented absence (v2.1 wording), not as “nothing was looked at”.',
@@ -368,7 +386,9 @@ const absOf = (r, k) => {
 const absTitle = (r, k) => r.ver === '2.2'
   ? 'schema v2.2 inconsistency — this “not studied” state carries findings although the schema requires an empty array. Inspect the source and context; no automatic relabeling or outcome inference.'
   : ABSLONG[absOf(r, k)];
-const GLAB = { E1: 'E1 · human RCT or meta-analysis', E2: 'E2 · human mechanistic', E3: 'E3 · in-vivo animal', E4: 'E4 · in vitro', E5: 'E5 · computational', E6: 'E6 · inferred (no direct source)' };
+const GLAB = { E1: 'E1 · trial or meta-analysis in people', E2: 'E2 · mechanism study in people', E3: 'E3 · animal study', E4: 'E4 · lab study (cells)', E5: 'E5 · computer model', E6: 'E6 · inferred, no direct source' };
+/* human report types, in plain words (display only) */
+const HTYPE = { RCT: 'randomised trial', meta_analysis: 'meta-analysis', cohort: 'cohort', case_series: 'case series', case_report: 'case report', pharmacovigilance: 'drug-safety reports' };
 const ORDER = { documented: 0, conflicting: 1, insufficient: 2, studied_not_found: 3, not_studied: 4 };
 
 const built = A.generated ? ' · built ' + A.generated.slice(0, 16).replace('T', ' ') + ' UTC' : '';
@@ -379,7 +399,7 @@ const verPill = r => r.ver ? `<span class="pill" title="${esc(VERLONG[r.ver] || 
   $('#howStat').textContent = [`${A.n} records`, `${A.candidates} EPS-touched candidates`, ...parts].join(' · ') + built; }
 function hdrText(n) { $('#stat').innerHTML = n === A.rows.length ? `<b>${A.n}</b> records` : `<b>${n}</b> of ${A.n} records`; }
 
-/* ---- coverage of each state (current filters): a bar under each column name, and in full in the key ---- */
+/* ---- status counts per state (current filters), in the key ---- */
 const SEGS = [['documented', 'doc', 'documented'], ['conflicting', 'con', 'conflicting'], ['insufficient', 'ins', 'insufficient'], ['studied_not_found', 'snf', 'studied · none'], ['not_studied', 'ns', 'not studied']];
 function renderCoverage(rows) {
   const N = rows.length || 1;
@@ -390,24 +410,23 @@ function renderCoverage(rows) {
     const words = SEGS.filter(([s]) => c[s]).map(([s, , l]) => `${c[s]} ${l}${s === 'not_studied' && axN ? ` (${axN} with findings)` : ''}`);
     return { k, c, bar, words };
   });
-  document.querySelectorAll('thead th .hb').forEach((el, i) => {
-    const v = cov[i]; el.innerHTML = v.bar;
-    el.title = `${SNAME[v.k]}: ${v.words.join(' · ')}`;
-  });
-  $('#covk').textContent = rows.length === A.rows.length ? 'Coverage' : `Coverage · ${rows.length} shown`;
+  $('#covk').textContent = rows.length === A.rows.length ? 'Status counts' : `Status counts · ${rows.length} shown`;
   $('#cov').innerHTML = cov.map(v => `<div class="cv"><div class="cvh"><b>${esc(SNAME[v.k])}</b><span>${v.c.documented || 0} of ${rows.length} documented</span></div>
     <div class="sbar">${v.bar}</div>
     <div class="cvc">${SEGS.filter(([s]) => v.c[s]).map(([s, cls], j) => `<span><i class="sw sb-${cls}"></i>${esc(v.words[j])}</span>`).join('')}</div></div>`).join('');
 }
 
 /* ---- sorting / filtering ---- */
-let sortK = 'name', asc = true, shown = [], docK = '';
+/* Default order: most human reports first (ties: most documented findings), so the best-studied compounds lead.
+   A display choice only; A to Z is one click away (the Compound head, or A–Z on the card list). */
+const docN = r => SK.reduce((a, k) => { const s = r.states?.[k]; return a + (s && s.status === 'documented' ? (s.n || (s.findings || []).length || 0) : 0); }, 0);
+let sortK = 'human', asc = false, shown = [], docK = '';
 function val(r, k) {
   if (SK.includes(k)) { const s = r.states?.[k] || {}; return (4 - (ORDER[s.status || 'not_studied'] ?? 9)) * 1000 + (s.n || 0); }
   if (k === 'inv') return r.inventory.filter(x => x.g).length;
   if (k === 'mech') return r.nMechLit * 1000 + r.mech.length;
   if (k === 'bio') return r.bio.length;
-  if (k === 'human') return r.human.length;
+  if (k === 'human') return r.human.length * 1000 + docN(r);
   if (k === 'open') return r.open.length;
   if (k === 'cites') return (r.cites.ok || 0) - (r.cites.failed || 0) * 0.01;
   return 0;
@@ -425,15 +444,21 @@ function currentRows() {
       return ((val(b, sortK) - val(a, sortK)) || a.name.localeCompare(b.name)) * (asc ? -1 : 1);
     });
 }
+const azBtn = $('#az');
 function setSortMarks() {
   document.querySelectorAll('thead th').forEach(t => { t.removeAttribute('aria-sort'); if (t.dataset.k === sortK) t.setAttribute('aria-sort', asc ? 'ascending' : 'descending'); });
   $('#fSort').value = sortK;
+  azBtn.setAttribute('aria-pressed', String(sortK === 'name' && asc));
 }
 document.querySelectorAll('thead th[data-k]').forEach(th => th.onclick = () => {
   const k = th.dataset.k; asc = sortK === k ? !asc : k === 'name'; sortK = k;
   setSortMarks(); render();
 });
 $('#fSort').onchange = e => { sortK = e.target.value; asc = sortK === 'name'; setSortMarks(); render(); $('#wrapT').scrollTop = 0; };
+azBtn.onclick = () => {
+  if (sortK === 'name' && asc) { sortK = 'human'; asc = false; } else { sortK = 'name'; asc = true; }
+  setSortMarks(); render(); $('#wrapT').scrollTop = 0;
+};
 $('#q').oninput = render; $('#fSchema').onchange = render;
 $('#seg').onclick = e => {
   const b = e.target.closest('button[data-s]'); if (!b) return;
@@ -460,7 +485,7 @@ document.addEventListener('click', e => {
 how.addEventListener('toggle', () => { if (how.open && PH.matches && curId) closeDrawer(); });
 $('#kclose').onclick = () => { how.open = false; how.querySelector('summary').focus(); };
 
-/* ---- table (a list of compact cards on phones) ---- */
+/* ---- table (a list of compact cards when too narrow) ---- */
 function stChip(r, k, full) {
   const s = r.states?.[k] || {}; const st = s.status || 'not_studied'; const n = s.n || (s.findings || []).length || 0;
   const ab = absOf(r, k);
@@ -470,21 +495,43 @@ function stChip(r, k, full) {
 }
 const zero = '<span class="z">0</span>';
 const words = s => s ? String(s).replace(/_/g, ' ') : s;
+const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+/* the count columns: key, card label, hide class (minor counts drop first when narrow), cell, tooltip */
+const NUMS = [
+  ['human', 'Human reports', '', r => r.human.length || zero, r => pl(r.human.length, 'human report', 'human reports')],
+  ['inv', 'Conditions', 'c3', r => r.inventory.filter(x => x.g).length || zero, r => pl(r.inventory.filter(x => x.g).length, 'movement condition', 'movement conditions') + ' with a graded source'],
+  ['mech', 'Mechanisms', 'c3', r => r.mech.length ? `${r.nMechLit || zero}<span class="z">/${r.mech.length}</span>` : zero, r => `${r.nMechLit || 0} of ${pl(r.mech.length, 'mechanism', 'mechanisms')} backed by published studies`],
+  ['bio', 'Lab markers', 'c2', r => r.bio.length || zero, r => pl(r.bio.length, 'lab marker', 'lab markers')],
+  ['open', 'Open questions', 'c2', r => r.open.length || zero, r => pl(r.open.length, 'open question', 'open questions')],
+  ['cites', 'Sources found / missing', '', r => r.cites.distinct ? `${r.cites.ok}<span class="z"> / </span>${r.cites.failed ? `<span class="bad">${r.cites.failed}</span>` : zero}` : '<span class="z">–</span>',
+    r => r.cites.distinct ? `${r.cites.ok} sources confirmed to exist, ${r.cites.failed || 0} not found` : 'sources not checked'],
+];
+const subOf = r => [...(r.families || []), words(r.exposure), ...(r.buckets || [])].filter(Boolean).join(' · ');
+function rowCells(r) {
+  const sub = subOf(r);
+  return `<td class="nm"><div class="nmt">${esc(r.name)}</div>${sub ? `<div class="sub2">${esc(sub)}</div>` : ''}</td>
+    ${SK.map(k => `<td class="sc" data-sk="${k}">${stChip(r, k)}</td>`).join('')}
+    ${NUMS.map(([k, , cls, cell, tip]) => `<td class="num${cls ? ' ' + cls : ''}" title="${esc(tip(r))}">${cell(r)}</td>`).join('')}`;
+}
+/* a card: studied states as chips, the unstudied ones in one short line */
+function cardCell(r) {
+  const sub = subOf(r), on = [], off = [];
+  for (const k of SK) {
+    if ((r.states?.[k]?.status || 'not_studied') === 'not_studied' && !absOf(r, k)) off.push(SNAME[k].toLowerCase());
+    else on.push(`<span class="cs" data-sk="${k}"><span class="cl">${SNAME[k]}</span>${stChip(r, k)}</span>`);
+  }
+  const nsl = off.length ? `<span class="nsl">${off.length === SK.length ? 'Not studied in any state' : 'Not studied: ' + off.join(', ')}</span>` : '';
+  return `<td class="card"><div class="nmt">${esc(r.name)}</div>${sub ? `<div class="sub2">${esc(sub)}</div>` : ''}
+    <div class="cst">${on.join('')}${nsl}</div>
+    <div class="cnum">${NUMS.map(([, l, , cell, tip]) => `<span title="${esc(tip(r))}">${l} <b>${cell(r)}</b></span>`).join('')}</div></td>`;
+}
+const isCards = () => document.body.classList.contains('cards');
 function render() {
   shown = currentRows();
   renderCoverage(shown);
-  $('#tb').innerHTML = shown.length ? shown.map(r => {
-    const sub = [...(r.families || []), words(r.exposure), ...(r.buckets || [])].filter(Boolean).join(' · ');
-    return `<tr data-id="${esc(r.id)}" tabindex="0"${r.id === curId ? ' class="sel" aria-current="true"' : ''}>
-    <td class="nm"><div class="nmt" title="${esc(r.name)}">${esc(r.name)}</div>${sub ? `<div class="sub2" title="${esc(sub)}">${esc(sub)}</div>` : ''}</td>
-    ${SK.map(k => `<td class="sc" data-l="${SNAME[k]}">${stChip(r, k)}</td>`).join('')}
-    <td class="num c3" data-l="Inventory">${r.inventory.filter(x => x.g).length || zero}</td>
-    <td class="num c3" data-l="Mech">${r.nMechLit ? `${r.nMechLit}<span class="z">/${r.mech.length}</span>` : `<span class="z">${r.mech.length}</span>`}</td>
-    <td class="num c2" data-l="Bio">${r.bio.length || zero}</td>
-    <td class="num c2" data-l="Human">${r.human.length || zero}</td>
-    <td class="num c2" data-l="Open q">${r.open.length || zero}</td>
-    <td class="num" data-l="Citations">${r.cites.distinct ? `${r.cites.ok} / ${r.cites.failed ? `<span class="bad">${r.cites.failed}</span>` : '0'}` : '<span class="z">–</span>'}</td>
-  </tr>`; }).join('') : `<tr><td colspan="11" class="empty">${A.n ? 'No records match.' : 'No records yet.'}</td></tr>`;
+  const card = isCards();
+  $('#tb').innerHTML = shown.length ? shown.map(r => `<tr data-id="${esc(r.id)}" tabindex="0"${r.id === curId ? ' class="sel" aria-current="true"' : ''}>${card ? cardCell(r) : rowCells(r)}</tr>`).join('')
+    : `<tr><td colspan="11" class="empty">${A.n ? 'No records match.' : 'No records yet.'}</td></tr>`;
   hdrText(shown.length);
   const nf = ($('#fSchema').value ? 1 : 0) + (PH.matches && docK ? 1 : 0);
   fbtn.textContent = nf ? `Filters · ${nf}` : 'Filters';
@@ -492,8 +539,8 @@ function render() {
 $('#tb').onclick = e => {
   if (e.target.closest('a')) return;
   const tr = e.target.closest('tr[data-id]'); if (!tr) return;
-  const td = e.target.closest('td'); const ci = td ? td.cellIndex : 0;
-  openDrawer(tr.dataset.id, ci >= 1 && ci <= 4 ? SK[ci - 1] : null);
+  const sk = e.target.closest('[data-sk]');
+  openDrawer(tr.dataset.id, sk ? sk.dataset.sk : null);
 };
 $('#tb').onkeydown = e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -538,15 +585,15 @@ function drawerBody(r) {
   }
   o.push('</div>');
   const graded = r.inventory.filter(x => x.g), ungraded = r.inventory.filter(x => !x.g);
-  o.push(`<div class="dsec"><h3>Documented movement-disorder conditions <span class="cnt">${graded.length}</span></h3>${
+  o.push(`<div class="dsec"><h3>Human reports <span class="cnt">${r.human.length}</span></h3>${r.human.map(h => `<div class="fin"><div class="fing"><span class="pill">${esc(HTYPE[h.t] || words(h.t) || 'report')}</span></div><div class="ftxt">${esc(h.f)}</div>${cites(h)}</div>`).join('') || none}</div>`);
+  o.push(`<div class="dsec"><h3>Movement conditions <span class="cnt">${graded.length}</span></h3>${
     graded.map(x => `<div class="fin"><div class="fing">${gChip(x)}${stChips(x.st)}</div><div class="ftxt"><b>${esc(x.c)}</b></div>${x.w ? `<div class="ftxt sm">${esc(x.w)}</div>` : ''}${cites(x)}</div>`).join('')
     }${ungraded.length ? `<p class="inv-none">No relation located: ${ungraded.map(x => esc(x.c)).join(' · ')}</p>` : ''}</div>`);
   o.push(`<div class="dsec"><h3>Mechanisms <span class="cnt">${r.mech.length}</span></h3>${r.mech.map(m => `<div class="fin"><div class="fing">${gChip(m)}${stChips(m.st)}${m.n && m.n.length ? `<span class="pill" title="anchored to graph node ids: ${esc(m.n.join(', '))}">${m.n.length} node${m.n.length === 1 ? '' : 's'}</span>` : ''}</div><div class="ftxt">${esc(m.ch)}</div>${cites(m)}</div>`).join('') || none}</div>`);
-  o.push(`<div class="dsec"><h3>Biomarkers <span class="cnt">${r.bio.length}</span></h3>${r.bio.map(b => `<div class="fin"><div class="fing">${gChip({ g: b.g })}</div><div class="ftxt"><b>${esc(b.m)}</b></div>${b.ms ? `<div class="ftxt sm">${esc(b.ms)}</div>` : ''}${b.r ? `<div class="ftxt sm">${esc(b.r)}</div>` : ''}${cites(b)}</div>`).join('') || none}</div>`);
-  o.push(`<div class="dsec"><h3>Human reports <span class="cnt">${r.human.length}</span></h3>${r.human.map(h => `<div class="fin"><div class="fing"><span class="pill">${esc(h.t || 'report')}</span></div><div class="ftxt">${esc(h.f)}</div>${cites(h)}</div>`).join('') || none}</div>`);
+  o.push(`<div class="dsec"><h3>Lab markers <span class="cnt">${r.bio.length}</span></h3>${r.bio.map(b => `<div class="fin"><div class="fing">${gChip({ g: b.g })}</div><div class="ftxt"><b>${esc(b.m)}</b></div>${b.ms ? `<div class="ftxt sm">${esc(b.ms)}</div>` : ''}${b.r ? `<div class="ftxt sm">${esc(b.r)}</div>` : ''}${cites(b)}</div>`).join('') || none}</div>`);
   o.push(`<div class="dsec"><h3>Open questions <span class="cnt">${r.open.length}</span></h3>${r.open.map(x => `<div class="oq"><div>${esc(x.q)}</div>${x.s ? `<div class="s"><b>study that would answer it:</b> ${esc(x.s)}</div>` : ''}</div>`).join('') || none}</div>`);
   const asked = r.asked_at ? r.asked_at.slice(0, 16).replace('T', ' ') + ' UTC' : 'unknown';
-  o.push(`<div class="dsec meta-sec"><h3>Record</h3><div class="meta-r">${r.ver ? `${esc(VERLONG[r.ver] || 'schema v' + r.ver)} · ` : ''}asked ${esc(asked)} · ${r.attempts ?? 1} attempt${r.attempts === 1 ? '' : 's'} · citation check: ${r.cites.distinct ? `${r.cites.ok}/${r.cites.distinct} distinct verified (existence only)${r.cites.failed ? `, ${r.cites.failed} failed` : ''}` : 'not checked'} · record id <code>${esc(r.id)}</code></div></div>`);
+  o.push(`<div class="dsec meta-sec"><h3>Record</h3><div class="meta-r">${r.ver ? `${esc(VERLONG[r.ver] || 'schema v' + r.ver)} · ` : ''}asked ${esc(asked)} · ${r.attempts ?? 1} attempt${r.attempts === 1 ? '' : 's'} · source check: ${r.cites.distinct ? `${r.cites.ok}/${r.cites.distinct} distinct confirmed to exist (existence only)${r.cites.failed ? `, ${r.cites.failed} not found` : ''}` : 'not checked'} · record id <code>${esc(r.id)}</code></div></div>`);
   return o.join('');
 }
 function markRow() {
@@ -563,7 +610,7 @@ function openDrawer(id, focusK) {
   $('#dh').innerHTML = `<h2>${esc(r.name)}</h2>
     <div class="meta">${[...(r.families || []), words(r.exposure), ...(r.buckets || [])].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="links">${verPill(r)}
-      ${r.cites.distinct ? `<span class="pill">citations ${r.cites.ok}/${r.cites.distinct} verified${r.cites.failed ? `&nbsp;·&nbsp;<span class="bad">${r.cites.failed} failed</span>` : ''}</span>` : '<span class="pill">citations not checked</span>'}
+      ${r.cites.distinct ? `<span class="pill">sources ${r.cites.ok}/${r.cites.distinct} confirmed${r.cites.failed ? `&nbsp;·&nbsp;<span class="bad">${r.cites.failed} not found</span>` : ''}</span>` : '<span class="pill">sources not checked</span>'}
     </div>`;
   $('#dbody').innerHTML = drawerBody(r);
   document.body.classList.add('sel');
@@ -613,20 +660,34 @@ $('#foot').innerHTML = (A.failed || []).length ? `Asks that did not produce a us
     const el = $('#absNote'); el.hidden = false;
     const axV = {}; for (const r of A.rows) for (const k of SK) if (absOf(r, k)) axV[r.ver || '?'] = (axV[r.ver || '?'] || 0) + 1;
     const bySchema = Object.keys(axV).sort().map(v => `v${v}: ${axV[v]}`).join(' · ');
-    el.textContent = `${ax.cited + ax.uncited} of the ${nsTotal} banked “not studied” states carry findings (${bySchema}): ${ax.cited} cited, ${ax.uncited} with no citation. In v2.1 they read as absence evidence; in v2.2 a nonempty “not studied” state is a schema inconsistency. Inspect the source and endpoint before reading an absence. Banked labels are unchanged.`;
+    el.textContent = `${ax.cited + ax.uncited} of the ${nsTotal} filed “not studied” states carry findings (${bySchema}): ${ax.cited} cited, ${ax.uncited} with no citation. In v2.1 they read as absence evidence; in v2.2 a nonempty “not studied” state is a schema inconsistency. Inspect the source and endpoint before reading an absence. Filed labels are unchanged.`;
   }
 }
 
-/* ---- fit: the table's own width decides which columns show, or the card list ---- */
-const tw = $('#wrapT'), FIT = { cards: 906, t3: 1052, t2: 1234 };
-function fitCols() {
-  const w = tw.clientWidth, b = document.body.classList;
-  b.toggle('cards', w < FIT.cards); b.toggle('wide', w >= 600); b.toggle('t3', w < FIT.t3); b.toggle('t2', w < FIT.t2);
+/* ---- fit: the table's own narrowest width decides which columns show, or the card list ---- */
+const tw = $('#wrapT');
+let FW = null; /* narrowest table width with every column, without the c2 counts, without c2 and c3 */
+function measure() {
+  const t = tw.querySelector('table'), b = document.body.classList;
+  t.style.width = '1px';
+  b.remove('t2', 't3'); const w0 = t.offsetWidth;
+  b.add('t2'); const w2 = t.offsetWidth;
+  b.add('t3'); const w3 = t.offsetWidth;
+  t.style.width = '';
+  FW = [w0, w2, w3];
 }
-new ResizeObserver(fitCols).observe(tw);
-fitCols();
+function fitCols() {
+  const b = document.body.classList;
+  if (!FW) { if (isCards()) return; measure(); }
+  const w = tw.clientWidth, room = 90;
+  const cards = w < FW[2] + room;
+  b.toggle('t2', w < FW[0] + room); b.toggle('t3', w < FW[1] + room);
+  if (cards !== isCards()) { b.toggle('cards', cards); render(); markRow(); }
+}
 placeSeg();
 setSortMarks();
+fitCols();
+new ResizeObserver(fitCols).observe(tw);
 /* deep link: #<id> opens that record */
 {
   const h0 = decodeURIComponent(location.hash.slice(1));

@@ -11,7 +11,7 @@
 // "coming soon", pages over their word budget, and, for the patient-report data: a count under
 // 10 in the data or on any page, any shown number that differs from the data, a hidden count
 // that can be worked out, a "%" or ranking words or quotation marks on the data pages.
-// The home gallery: five cards in order, each with a 1440x900 screenshot, and the preview window.
+// The home page: the patient-report block with real rows, then the six maps in order, each with a 1280x800 figure.
 // The viewers (/viewers/<name>/) are exempt from the page rules (inline code, word budgets) but
 // may hold only .html and .js files, load nothing from other hosts and use no network APIs.
 // Everywhere: _headers that differ from the two policies, files that must not ship or are over
@@ -70,14 +70,13 @@ const COMMON = {
   "Cross-Origin-Resource-Policy": "same-origin",
 };
 const EXPECTED_ALL = {
-  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'self'; worker-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests",
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests",
   ...COMMON,
   "X-Frame-Options": "DENY",
 };
 const EXPECTED_VIEWER = {
   ...EXPECTED_ALL,
-  "Content-Security-Policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
-  "X-Frame-Options": "SAMEORIGIN",
+  "Content-Security-Policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 const HTML_CACHE = "public, max-age=0, must-revalidate";
 const ASSET_CACHE = "public, max-age=31536000, immutable";
@@ -235,7 +234,7 @@ for (const f of htmlFiles) {
     if (/\son[a-z]+\s*=/i.test(tag)) fail(where, `inline event handler: ${tag.slice(0, 80)}`);
     if (/javascript:/i.test(tag)) fail(where, `javascript: URL: ${tag.slice(0, 80)}`);
   }
-  // The preview window's frame is made by gallery.js, never written into a page.
+  // Nothing on the site frames anything.
   if (/<(iframe|object|embed|frame|base)[\s>]/i.test(html)) fail(where, "iframe/object/embed/frame/base element");
   for (const m of html.matchAll(/<form\b[^>]*>/gi)) if (/\saction\s*=/.test(m[0])) fail(where, "form with an action");
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) if (!/\salt="[^"]+"/.test(m[0])) fail(where, "image without alt");
@@ -330,7 +329,7 @@ for (const f of htmlFiles) {
   if (/fixture-banner/.test(html) && !process.argv.includes("--fixture")) fail(where, "built from the FAKE fixture data");
 }
 
-// ---------- the home gallery ----------
+// ---------- the home page ----------
 const CARDS = [["Patient reports", "cureallaka", "/reports/"], ["Brain map", "akapath", "/viewers/brainmap/"], ["Mechanism map", "akagen", "/viewers/engine/"],
   ["Target ideas", "akagen", "/viewers/census/"], ["Schema map", "cureallaka", "/viewers/schema/#src=both&v=map"],
   ["Vendor map", "vendor-analysis", "/viewers/vendormap/"], ["Evidence records", "vendor-analysis", "/viewers/evidence/"]];
@@ -346,26 +345,26 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
 }
 {
   const home = existsSync(join(DIST, "index.html")) ? readFileSync(join(DIST, "index.html"), "utf8") : "";
-  const cards = [...home.matchAll(/<article class="card" data-title="([^"]*)" data-project="([^"]*)" data-href="([^"]*)"([^>]*)>([\s\S]*?)<\/article>/g)];
-  if (cards.map((c) => c[1]).join("|") !== CARDS.map((c) => c[0]).join("|")) fail("/", `cards are ${cards.map((c) => c[1]).join(", ")}, expected ${CARDS.map((c) => c[0]).join(", ")}`);
-  cards.forEach((c, i) => {
-    const want = CARDS[i];
-    if (!want) return;
-    if (c[2] !== want[1] || unesc(c[3]) !== want[2]) fail("/", `card ${c[1]}: project ${c[2]}, link ${unesc(c[3])}; expected ${want[1]}, ${want[2]}`);
-    const shot = (c[4].match(/data-shot="([^"]+)"/) || [])[1];
-    const img = (c[5].match(/<img src="([^"]+)"/) || [])[1];
-    if (!shot || shot !== img) { fail("/", `card ${c[1]} has no screenshot`); return; }
-    const p = join(DIST, shot);
-    if (!existsSync(p)) { fail("/", `card ${c[1]}: ${shot} missing`); return; }
-    const buf = readFileSync(p);
+  // The patient reports first, with real rows, then the six maps as figures, in order.
+  const hero = (home.match(/<section class="hero"[\s\S]*?<\/section>/) || [""])[0];
+  if (!/<h2[^>]*><a href="\/reports\/">Patient reports<\/a><\/h2>/.test(hero)) fail("/", "the patient-report block is missing");
+  if ((hero.match(/<li class="mrow">/g) || []).length < 8) fail("/", "the patient-report block shows fewer than 8 rows");
+  const maps = [...home.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
+  const want = CARDS.slice(1);
+  if (maps.map((m) => m[3]).join("|") !== want.map((c) => c[0]).join("|")) fail("/", `maps are ${maps.map((m) => m[3]).join(", ")}, expected ${want.map((c) => c[0]).join(", ")}`);
+  maps.forEach((m, i) => {
+    if (!want[i]) return;
+    if (unesc(m[1]) !== want[i][2]) fail("/", `map ${m[3]} links to ${unesc(m[1])}, expected ${want[i][2]}`);
+    const img = ((m[2] || "").match(/src="([^"]+)"/) || [])[1];
+    if (!img) { fail("/", `map ${m[3]} has no figure`); return; }
+    const f = join(DIST, img);
+    if (!existsSync(f)) { fail("/", `map ${m[3]}: ${img} missing`); return; }
+    const buf = readFileSync(f);
     const dim = imageSize(buf);
-    if (!dim || dim[0] !== 1440 || dim[1] !== 900) fail(shot, `screenshot is ${dim ? dim.join("x") : "of unknown size"}, expected 1440x900`);
-    if (buf.length > 400 * 1024) fail(shot, `screenshot is ${Math.round(buf.length / 1024)} KB, keep it under 400 KB`);
-    notes.push(`screenshot ${shot}: ${dim ? dim.join("x") : "?"}, ${Math.round(buf.length / 1024)} KB`);
+    if (!dim || dim[0] !== 1280 || dim[1] !== 800) fail(img, `figure is ${dim ? dim.join("x") : "of unknown size"}, expected 1280x800`);
+    if (buf.length > 400 * 1024) fail(img, `figure is ${Math.round(buf.length / 1024)} KB, keep it under 400 KB`);
+    notes.push(`figure ${img}: ${dim ? dim.join("x") : "?"}, ${Math.round(buf.length / 1024)} KB`);
   });
-  const lbAt = home.indexOf('<div class="lb" id="lb" hidden');
-  if (lbAt < 0 || lbAt < home.indexOf("</main>")) fail("/", "the preview window is missing, or inside <main>");
-  if (/data-live\b(?![^>]*hidden)/.test(home.replace(/<article[^>]*>/g, ""))) fail("/", "a Live button is not hidden before JavaScript runs");
 }
 
 // ---------- the viewers ----------
@@ -449,7 +448,7 @@ const lum = (hex) => {
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const TEXT = [["text", "bg"], ["text", "panel"], ["text", "panel-2"], ["text", "primary"], ["text-2", "bg"], ["text-2", "panel"], ["text-2", "panel-2"],
   ["text-2", "primary"], ["text-3", "bg"], ["text-3", "panel"], ["text-3", "panel-2"], ["text-3", "win"], ["text-3", "win-bar"], ["accent", "bg"], ["accent", "panel"],
-  ["accent", "panel-2"], ["akagen", "panel"], ["akapath", "panel"], ["cureallaka", "panel"], ["vendor", "panel"]];
+  ["accent", "panel-2"]];
 const UI = [["field", "bg"], ["field", "panel-2"], ["accent", "bg"], ["o-good", "panel"], ["o-bad", "panel"], ["o-none", "panel"], ["o-good", "o-track"],
   ["o-bad", "o-track"], ["o-good", "bg"], ["o-bad", "bg"]]; // field borders, focus ring, bars
 const contrastLines = [];
@@ -557,7 +556,7 @@ compared++;
 // The look-up pages: one per treatment or cause row, each block checked against the data.
 const reportKeys = new Map(); // path -> label, from the A to Z page
 const azHtml = pageHtml("/reports/") || "";
-for (const m of azHtml.matchAll(/<li data-k="[^"]*"><a href="(\/reports\/[a-z0-9-]+\/)">([^<]*)<\/a>/g)) reportKeys.set(m[1], unesc(m[2]));
+for (const m of azHtml.matchAll(/<li data-k="[^"]*"(?: id="[^"]*")?><a href="(\/reports\/[a-z0-9-]+\/)">([^<]*)<\/a>/g)) reportKeys.set(m[1], unesc(m[2]));
 const entryKeys = new Set([...rowsN.map((r) => r.key), ...causesN.map((r) => r.key)]);
 if (reportKeys.size !== entryKeys.size) fail("/reports/", `lists ${reportKeys.size} entries, the data has ${entryKeys.size}`);
 const reportFiles = htmlFiles.map(pageOf).filter((p) => /^\/reports\/[^/]+\/$/.test(p));

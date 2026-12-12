@@ -29,13 +29,13 @@
      stay separate fields, internal-not-public, not treatment guidance. -->
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#0d1117; --surface:#161b22; --surface2:#21262d; --ink:#e6edf3; --ink2:#c9d1d9; --muted:#9da7b3; --chrome:#8b949e;
-  --line:#30363d; --line2:#3d444d; --hover:rgba(177,186,196,.08); --selbg:rgba(56,139,253,.15); --ring:rgba(88,166,255,.35);
-  --accent:#58a6ff; --accentbg:#132c4a;
-  /* outcome colours, as on the data pages: helps blue, toward akathisia orange, against violet, the rest grey */
-  --help:#58a6ff; --risk:#f0883e; --against:#d2a8ff; --neutral:#8b949e;
-  --node:#8b949e; --glass:rgba(22,27,34,.94); --shadow:0 8px 24px rgba(1,4,9,.55); --pop:0 12px 32px rgba(1,4,9,.6);
+  color-scheme:light;
+  --bg:var(--pt-bg); --surface:var(--pt-panel); --surface2:var(--pt-panel-2); --ink:var(--pt-text); --ink2:var(--pt-ink2); --muted:var(--pt-text-2); --chrome:var(--pt-text-3);
+  --line:var(--pt-line); --line2:var(--pt-line-2); --hover:var(--pt-hover); --selbg:var(--pt-sel); --ring:var(--pt-sel);
+  --accent:var(--pt-accent); --accentbg:var(--pt-accent-fill);
+  /* outcome colours, the site palette: helps teal, toward akathisia rust, against violet, the rest muted ink */
+  --help:var(--pt-c1); --risk:var(--pt-c2); --against:var(--pt-c4); --neutral:var(--pt-text-3);
+  --node:var(--pt-text-3); --glass:var(--pt-glass); --shadow:var(--pt-shadow); --pop:var(--pt-shadow);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -61,16 +61,15 @@ a{color:var(--accent);text-underline-offset:2px}
 .seg button:hover{z-index:1;color:var(--ink)}
 .seg button:focus-visible{z-index:3}
 .seg button[aria-pressed="true"]{z-index:2;background:var(--accentbg);border-color:var(--accent);color:var(--ink)}
-.tlab{flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);white-space:nowrap;margin-left:4px}
+.tlab{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);white-space:nowrap;margin-left:4px}
 .search{position:relative;flex:none;width:232px}
 #q{width:100%;padding:0 10px}
 #q::placeholder{color:var(--chrome)}
-#q::-webkit-search-cancel-button{filter:invert(.7)}
 #sugg{position:absolute;top:38px;left:0;width:min(360px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--pop);z-index:60;padding:4px;max-height:60vh;overflow:auto}
 #sugg[hidden]{display:none}
 #sugg button{display:flex;width:100%;height:auto;min-height:34px;align-items:center;gap:8px;text-align:left;line-height:1.35;background:transparent;padding:6px 9px;border:0;border-radius:5px}
 #sugg button.act,#sugg button:hover{background:var(--selbg)}
-#sugg .sk{font-size:11px;color:var(--chrome);margin-left:auto;white-space:nowrap}
+#sugg .sk{font-size:12px;color:var(--chrome);margin-left:auto;white-space:nowrap}
 #sugg .se{padding:10px;color:var(--muted);font-size:12.5px}
 .grow{flex:1;min-width:0}
 .stats{flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -85,7 +84,7 @@ a{color:var(--accent);text-underline-offset:2px}
 #ftoggle[aria-expanded="true"]{background:var(--accentbg);border-color:var(--accent)}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:340px;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow:auto;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--pop)}
 .pop[hidden]{display:none}
-.pk{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);margin:0 0 8px}
+.pk{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);margin:0 0 8px}
 .dirs{display:flex;flex-direction:column;gap:4px;margin:0 0 16px}
 .dir{display:flex;align-items:center;gap:9px;width:100%;padding:0 10px;text-align:left;color:var(--ink2);white-space:nowrap}
 .dir[aria-pressed="true"]{background:var(--accentbg);border-color:var(--accent);color:var(--ink)}
@@ -93,7 +92,7 @@ a{color:var(--accent);text-underline-offset:2px}
 .dir[aria-pressed="false"] .sw{opacity:.35}
 .dir .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;text-decoration:none}
 .pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
-.pgrid label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);white-space:nowrap}
+.pgrid label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);white-space:nowrap}
 .pgrid select{width:100%;min-width:0}
 .pfoot{display:flex;justify-content:flex-end;margin-top:14px}
 
@@ -126,6 +125,7 @@ main{flex:1;min-height:0;display:flex;position:relative}
 #map .hub{cursor:pointer}
 #map .hub circle{fill:var(--surface2);stroke:var(--line2);stroke-width:1.5;vector-effect:non-scaling-stroke}
 #map .hub:hover circle{stroke:var(--ink);stroke-width:2}
+#map .hub circle.hit,#map.focus .hub.on circle.hit{fill:transparent;stroke:none}
 #map .hub text{fill:var(--ink);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-variant-numeric:tabular-nums}
 #map .band{cursor:pointer;stroke-opacity:.8}
 #map .band.c-neutral{stroke-opacity:.5}
@@ -177,7 +177,7 @@ main{flex:1;min-height:0;display:flex;position:relative}
 .sw circle{fill:var(--node);stroke:none}
 .sw circle.so{fill:none;stroke:var(--node);stroke-width:1.4;stroke-dasharray:2.5 2}
 .chips{display:flex;flex-wrap:wrap;gap:4px 5px}
-.chip{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:4px;line-height:19px;white-space:nowrap;color:var(--ink2);background:var(--surface2)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:4px;line-height:19px;white-space:nowrap;color:var(--ink2);background:var(--surface2)}
 .chip.o{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .chip.stg{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)}
 .chip.stg::before{content:"";display:inline-block;width:12px;height:0;border-top:2px dashed var(--muted);vertical-align:middle;margin-right:5px}
@@ -199,7 +199,7 @@ main{flex:1;min-height:0;display:flex;position:relative}
 .empty{color:var(--muted);padding:40px 10px;text-align:center}
 
 /* ---------- sidebar: the key, or the details of what is selected ---------- */
-.k{display:block;font-size:11px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.k{display:block;font-size:12px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
 .k0{margin-top:0}
 .x{position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;padding:0;font-size:18px;line-height:1;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:6px}
 .x:hover{border-color:var(--line2);color:var(--ink)}
@@ -208,7 +208,7 @@ main{flex:1;min-height:0;display:flex;position:relative}
 .ph .k{margin:0}
 .back{height:28px;padding:0 9px;font-size:12.5px;color:var(--ink2);background:transparent}
 .key{list-style:none;margin:0;padding:0}
-.key li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.key li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:9px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
 .key li:last-child{border-bottom:0}
 .key li.off{opacity:.45}
 .key b{font-weight:600;color:var(--ink)}
@@ -217,11 +217,11 @@ main{flex:1;min-height:0;display:flex;position:relative}
 .key2{list-style:none;margin:0;padding:0}
 .key2 li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:9px;align-items:center;padding:3px 0;font-size:12.5px;line-height:1.4}
 .key2 .sw{justify-self:center}
-.kh{display:flex;align-items:center;gap:8px;margin:18px 0 4px}
+.kh{display:flex;align-items:center;gap:8px;margin:16px 0 4px}
 .kh .k{margin:0 auto 0 0}
 .kh .linkbtn{font-size:12.5px}
 .fl{display:flex;flex-direction:column;gap:1px;margin:0 -7px}
-.fam{display:flex;align-items:center;gap:9px;width:100%;height:29px;background:transparent;border:0;border-radius:5px;padding:0 7px;text-align:left;font-size:13px;color:var(--ink2)}
+.fam{display:flex;align-items:center;gap:9px;width:100%;height:27px;background:transparent;border:0;border-radius:5px;padding:0 7px;text-align:left;font-size:13px;color:var(--ink2)}
 .fam:hover{background:var(--hover)}
 .fam[aria-pressed="true"]{color:var(--ink);background:var(--selbg)}
 .fam .box{flex:none;width:14px;height:14px;border:1.5px solid var(--line2);border-radius:4px;position:relative}
@@ -229,14 +229,15 @@ main{flex:1;min-height:0;display:flex;position:relative}
 .fam[aria-pressed="true"] .box::after{content:"";position:absolute;left:3.5px;top:0.5px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .fam .c{margin-left:auto;font-size:12px;color:var(--chrome);font-variant-numeric:tabular-nums}
 .fam[disabled]{opacity:.4;cursor:default}
+.howto{margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--ink)}
 .hint{margin:12px 0 0;font-size:12px;color:var(--chrome);line-height:1.5}
-.eyebrow{font-size:11px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:34px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:34px}
 .ph+.pbody .eyebrow{padding-right:0}
 #panel h2{font-size:15px;font-weight:600;line-height:1.35;margin:6px 0 4px;color:var(--ink);overflow-wrap:anywhere}
 #panel h2 .rel{font-weight:400;color:var(--muted)}
 .lede{color:var(--ink2);font-size:13px;line-height:1.55;margin:4px 0 10px}
 .cls{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0}
-.sec{font-size:11px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 7px;padding-top:12px;border-top:1px solid var(--line)}
+.sec{font-size:12px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 7px;padding-top:12px;border-top:1px solid var(--line)}
 .txt{font-size:13px;line-height:1.6;color:var(--ink2)}
 .txt p{margin:6px 0}
 .txt b{color:var(--ink)}
@@ -255,7 +256,7 @@ details.grp>summary .n{margin-left:auto;color:var(--muted);font-weight:400;font-
 details.grp>.txt{padding:2px 12px 8px;font-size:12.5px}
 details.fold{border-top:1px solid var(--line);margin-top:4px}
 details.fold:first-of-type{margin-top:20px}
-details.fold>summary{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;list-style:none;font-size:11px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em}
+details.fold>summary{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;list-style:none;font-size:12px;font-weight:600;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:"";margin-left:auto;width:6px;height:6px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s}
 details.fold[open]>summary::after{transform:rotate(45deg)}
@@ -286,28 +287,31 @@ ul.claims li .go{margin-left:auto;color:var(--chrome);font-size:12px;padding-top
 @media (max-width:1009px) and (min-width:761px){
   .top{flex-wrap:wrap}
 }
-/* ---------- phone: two toolbar rows, the notice over the map, the sidebar as a bottom sheet ---------- */
+/* ---------- phone: three toolbar rows (views; search; Key, About and the notice), the sidebar as a bottom sheet ---------- */
+.brk{display:none}
 @media (max-width:760px){
-  .top{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .top{flex-wrap:wrap;padding:8px 12px;gap:8px 6px}
   #viewseg{order:1}
   .tlab{order:2;margin-left:2px}
   #srcseg{order:3}
   .search{order:4;flex:1 1 140px;width:auto;min-width:0}
   .fwrap{order:5;position:static}
-  #about{order:6}
+  .brk{display:block;order:6;flex:0 0 100%;height:0}
+  #keybtn{order:7;display:inline-flex;align-items:center;gap:6px;padding:0 9px}
+  #about{order:8;padding:0 9px}
+  .top .pt-note{order:9;margin-left:auto}
   .top .grow,.top .stats{display:none}
   .seg button{padding:0 10px}
-  .top .pt-note{position:absolute;left:12px;top:calc(100% + 8px);z-index:5}
   .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px);max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}
   #sugg{width:calc(100vw - 24px)}
-  .lv{padding:46px 12px 64px}
-  #panel{display:none;position:absolute;left:0;right:0;bottom:0;width:auto;max-height:58%;z-index:20;border-left:0;border-top:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:0 -10px 28px rgba(1,4,9,.55)}
+  .lv{padding:12px 12px 64px}
+  #panel{display:none;position:absolute;left:0;right:0;bottom:0;width:auto;max-height:58%;z-index:20;border-left:0;border-top:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:var(--pop)}
   body.sheet-open #panel{display:block}
   .x.ph{display:grid}
   .key-sheet .k0{padding-right:34px}
-  #keybtn{display:inline-flex;align-items:center;gap:8px;position:absolute;left:12px;bottom:12px;z-index:6}
-  #keybtn::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
-  body.sheet-open #keybtn{display:none}
+  #keybtn::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:1.5px 0 0 1.5px;transform:translateY(-2px) rotate(225deg)}
+  #keybtn[aria-expanded="true"]{background:var(--accentbg);border-color:var(--accent)}
+  #keybtn[aria-expanded="true"]::after{transform:translateY(2px) rotate(45deg)}
 }
 @media (prefers-reduced-motion: reduce){ #map .fadein{animation:none} }
 </style>
@@ -321,6 +325,8 @@ ul.claims li .go{margin-left:auto;color:var(--chrome);font-size:12px;padding-top
   <div class="fwrap"><button id="ftoggle" aria-controls="fpop" aria-expanded="false">Filters</button><div id="fpop" class="pop" role="dialog" aria-label="Filters" hidden></div></div>
   <span class="grow"></span>
   <span class="stats" id="sub"></span>
+  <span class="brk"></span>
+  <button id="keybtn" aria-controls="panel" aria-expanded="false">Key</button>
   <button id="about" aria-pressed="false" aria-controls="panel" title="What this map is">About</button>
   <span class="pt-note" title="Research map · not treatment guidance">Hypothesis · not medical advice</span>
 </div>
@@ -344,7 +350,6 @@ ul.claims li .go{margin-left:auto;color:var(--chrome);font-size:12px;padding-top
     <div id="tip" hidden></div>
   </section>
   <section id="listview" hidden aria-label="Claim list"></section>
-  <button id="keybtn" aria-controls="panel" aria-expanded="false">Key</button>
   <aside id="panel" aria-label="Key and details"></aside>
 </main>
 <script src="data.js"></script>
@@ -359,7 +364,7 @@ const N = Object.fromEntries(D.nodes.map(n => [n.id, n]));
 const WN = Object.fromEntries(D.wings.map(w => [w.id, w]));
 const FORML = {ACUTE:"Acute", TARDIVE:"Tardive", WITHDRAWAL_EMERGENT:"Withdrawal-emergent", PERSISTENT_POST_WITHDRAWAL:"Persistent after stopping", CHRONIC_UNSPECIFIED:"Chronic (unspecified)", MIXED:"Mixed", UNCLASSIFIABLE:"Form not stated", DISAGREE:"Panel split on form", NOT_LABELLED:"No form label"};
 const STAGEL = {INDUCTION:"Induction", MAINTENANCE:"Maintenance (on drug)", PERSISTENCE:"Persistence (off drug)", MIXED:"Mixed stage", NOT_STATED:"Stage not stated", NOT_APPLICABLE:"Stage n/a", NOT_LABELLED:"No stage label"};
-const POLARL = {SUPPORTS:"supports", NULL_RESULT:"null result", CONTRADICTS:"contradicts", MIXED:"mixed", SILENT:"silent"};
+const POLARL = {SUPPORTS:"supports it", NULL_RESULT:"found no effect", CONTRADICTS:"contradicts it", MIXED:"mixed", SILENT:"silent on it"};
 const KINDL = {COMPOUND:"Drug or chemical", PROTEIN:"Receptor or protein", CELL_TYPE:"Cell type", REGION:"Brain region", CONNECTION:"Circuit connection", PROCESS:"Process or state", SYMPTOM:"Related symptom", PHENOTYPE:"Form of restlessness", READOUT:"Measurement", MECHANISM:"Mechanism idea", OTHER:"Other"};
 const FAM = {COMPOUND:"Drugs & chemicals", PROTEIN:"Receptors & proteins", MECHANISM:"Mechanism ideas", PROCESS:"Processes & states", REGION:"Brain regions", CELL_TYPE:"Cell types", CONNECTION:"Circuit links", SYMPTOM:"Related symptoms", PHENOTYPE:"Forms of restlessness", READOUT:"Measurements", OTHER:"Other"};
 const FAM_ORDER = ["COMPOUND","PROTEIN","MECHANISM","PROCESS","REGION","CELL_TYPE","CONNECTION","SYMPTOM","PHENOTYPE","READOUT","OTHER"];
@@ -406,7 +411,7 @@ const famName = k => FAM[k] || k.charAt(0) + k.slice(1).toLowerCase();
 const isStaged = e => e.src === "staged";
 const swLine = (c, staged) => `<svg class="sw" width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><line x1="2" y1="4" x2="20" y2="4" class="c-${c}${staged ? " st" : ""}"/></svg>`;
 const swDot = so => `<svg class="sw" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5"${so ? ' class="so"' : ""}/></svg>`;
-const srcChip = e => isStaged(e) ? '<span class="chip stg" title="Cleared by the model panel, not yet checked by a person, not in the graph">staged</span>' : '<span class="chip" title="Checked and promoted into the graph">in graph</span>';
+const srcChip = e => isStaged(e) ? '<span class="chip stg" title="Drafted by AI from the paper and cleared by an AI panel; not yet checked by a person">AI draft</span>' : '<span class="chip" title="Checked by a person and added to the graph">checked</span>';
 const formChip = e => `<span class="chip o" title="Clinical form: kept separate, never inferred">${esc(FORML[e.form] || e.form)}</span>`;
 const stageChip = e => `<span class="chip o" title="Causal stage: induction (onset on drug), maintenance, persistence (off drug)">${esc(STAGEL[e.stage] || e.stage)}</span>`;
 const tierChips = e => `<span class="chip o" title="Tier = strength of the source (T1 strongest … T5 weakest). A separate axis from epistemic status (constraint 9).">tier ${esc(e.tier || "—")}</span><span class="chip o" title="Epistemic = distance from data. A separate axis from tier.">${esc((e.epistemic || "—").toLowerCase())}</span>`;
@@ -461,7 +466,7 @@ function listEdges() {
 const activeFilterCount = () => ["form", "stage", "pol", "claim", "species", "wing"].filter(k => st[k]).length + (st.dirs.size < CLS.length ? 1 : 0);
 
 // ================= layout =================
-const COLLAPSED_W = 5, GAP = 2.4, MIN_SP = 15, MAX_SP = 30, CR = 54, MIN_R = 250;
+const COLLAPSED_W = 5, GAP = 2.4, MIN_SP = 15, MAX_SP = 30, CR = 60, MIN_R = 250;
 let L = null;
 const nodeR = id => Math.min(7, 3 + 1.25 * Math.sqrt(N[id].degree || 1));
 function computeLayout() {
@@ -515,7 +520,12 @@ function computeLayout() {
   }
   return {E, R, unit, spacing:unit * R, fams, famByKind, famOf, pos, deg, drawn, drawnIds:new Set(drawn.map(e => e.id)), aggs:[...aggMap.values()]};
 }
-const xy = p => [p.r * Math.cos(p.a), p.r * Math.sin(p.a)];
+// EY stretches the ring upright: 1 on a wide map; on a tall, narrow one (a phone) the ring becomes
+// an oval that fills the height. The centre circle stays round; lines to it run along the spoke.
+let EY = 1;
+const xy = p => [p.r * Math.cos(p.a), p.r * Math.sin(p.a) * EY];
+const unitV = (x, y) => { const d = Math.hypot(x, y) || 1; return [x / d, y / d]; };
+const spoke = p => { const [x, y] = xy(p); return unitV(x, y); }; // outward direction through a point of the ring
 const f1 = v => Math.round(v * 10) / 10;
 function epPolar(Lx, key) {
   if (key === "c") return {r:0, a:0};
@@ -534,7 +544,7 @@ function edgeD(e, P) {
   const pf = e.from === CENTER ? null : P(e.from), pt = e.to === CENTER ? null : P(e.to);
   if (!pf || !pt) {
     const p = pf || pt;
-    const [x1, y1] = xy(p), [x2, y2] = xy({r:CR + 2, a:p.a});
+    const [x1, y1] = xy(p), [ux, uy] = unitV(x1, y1), x2 = ux * (CR + 2), y2 = uy * (CR + 2);
     return `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`;
   }
   return curve(pf, pt);
@@ -550,16 +560,16 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LAB_PX = 12, HUB_PX = 12.5, LAB_MAX = 30;
 const labText = id => trunc(short(lbl(id)), LAB_MAX);
 function labelPlace(p, r) {
-  const rr = p.r + r;
-  const x = rr * Math.cos(p.a), y = rr * Math.sin(p.a);
-  let deg = p.a * 180 / Math.PI;
-  const left = Math.cos(p.a) < 0;
+  const [x0, y0] = xy(p), [ux, uy] = unitV(x0, y0);
+  const x = x0 + ux * r, y = y0 + uy * r;
+  let deg = Math.atan2(uy, ux) * 180 / Math.PI;
+  const left = ux < 0;
   if (left) deg += 180;
   return {t:`translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})`, anchor:left ? "end" : "start", dx:left ? "-0.45em" : "0.45em"};
 }
 function drawCenter() {
   const n = N[CENTER];
-  lay.center.innerHTML = `<g class="n ctr" data-n="${esc(CENTER)}"><circle r="${CR}"/><text class="cm">${esc(trunc(short(lbl(CENTER)), 12))}</text><text class="sub">${n.degree || 0} links</text></g>`;
+  lay.center.innerHTML = `<g class="n ctr" data-n="${esc(CENTER)}"><circle r="${CR}"/><text class="cm">${esc(trunc(short(lbl(CENTER)), 12))}</text><text class="sub">${n.degree || 0} of ${D.edges.length}</text></g>`;
 }
 // Build marks for the union of the old and new layouts, so nodes can travel between them.
 function buildMoving(Ln, Lo) {
@@ -641,13 +651,13 @@ function drawFinal(Ln, fade) {
     const pad = Ln.unit * 0.25, rA = Ln.R - 15, a0 = f.a0 + pad, a1 = f.a1 - pad;
     const [x0, y0] = xy({r:rA, a:a0}), [x1, y1] = xy({r:rA, a:a1});
     const large = a1 - a0 > Math.PI ? 1 : 0;
-    sf += `<path class="farc${fc}" data-fam="${f.kind}" d="M${f1(x0)} ${f1(y0)}A${f1(rA)} ${f1(rA)} 0 ${large} 1 ${f1(x1)} ${f1(y1)}"><title>${esc(famName(f.kind))}: click to fold</title></path>`;
+    sf += `<path class="farc${fc}" data-fam="${f.kind}" d="M${f1(x0)} ${f1(y0)}A${f1(rA)} ${f1(rA * EY)} 0 ${large} 1 ${f1(x1)} ${f1(y1)}"><title>${esc(famName(f.kind))}: click to close</title></path>`;
     const rT = Ln.R - 30, bottom = Math.sin(f.mid) > 0.05;
     const [tx0, ty0] = xy({r:rT, a:bottom ? f.a1 : f.a0}), [tx1, ty1] = xy({r:rT, a:bottom ? f.a0 : f.a1});
-    sd += `<path id="fp-${f.kind}" d="M${f1(tx0)} ${f1(ty0)}A${f1(rT)} ${f1(rT)} 0 ${large} ${bottom ? 0 : 1} ${f1(tx1)} ${f1(ty1)}"/>`;
+    sd += `<path id="fp-${f.kind}" d="M${f1(tx0)} ${f1(ty0)}A${f1(rT)} ${f1(rT * EY)} 0 ${large} ${bottom ? 0 : 1} ${f1(tx1)} ${f1(ty1)}"/>`;
     const arcLen = rT * (f.a1 - f.a0);
     f.arcLen = arcLen;
-    sf += `<text class="ftxt${fc}" data-fam="${f.kind}" dominant-baseline="central" data-len="${f1(arcLen)}"><textPath href="#fp-${f.kind}" startOffset="50%" text-anchor="middle">${esc(famName(f.kind).toUpperCase())}</textPath><title>${esc(famName(f.kind))}: click to fold</title></text>`;
+    sf += `<text class="ftxt${fc}" data-fam="${f.kind}" dominant-baseline="central" data-len="${f1(arcLen)}"><textPath href="#fp-${f.kind}" startOffset="50%" text-anchor="middle">${esc(famName(f.kind).toUpperCase())}</textPath><title>${esc(famName(f.kind))}: click to close</title></text>`;
   }
   $("defs").innerHTML = sd;
   lay.farc.innerHTML = sf;
@@ -657,8 +667,8 @@ function drawFinal(Ln, fade) {
     const tot = CLS.reduce((s, c) => s + g.n[c], 0);
     if (g.band) {
       const f = Ln.famByKind.get(g.key.slice(2)); // a band's key is its hub "h:KIND"
-      const p = {r:Ln.R - f.hubR, a:f.mid}, [x1, y1] = xy(p), [x2, y2] = xy({r:CR + 2, a:f.mid});
-      const nx = -Math.sin(f.mid), ny = Math.cos(f.mid);
+      const [hx, hy] = xy({r:Ln.R, a:f.mid}), [ux, uy] = unitV(hx, hy);
+      const x1 = hx - ux * f.hubR, y1 = hy - uy * f.hubR, x2 = ux * (CR + 2), y2 = uy * (CR + 2), nx = -uy, ny = ux;
       const ws = CLS.map(c => g.n[c] ? Math.max(1.6, g.n[c] * 0.22) : 0), W = ws.reduce((s, w) => s + w, 0);
       let off = -W / 2;
       CLS.forEach((c, i) => {
@@ -677,7 +687,7 @@ function drawFinal(Ln, fade) {
   }
   for (const f of Ln.fams) if (!f.open) {
     const [x, y] = xy({r:Ln.R, a:f.mid});
-    shb += `<g class="hub${fc}" data-hub="${f.kind}" transform="translate(${f1(x)} ${f1(y)})"><circle r="${f1(f.hubR)}"/><text data-r="${f1(f.hubR)}">${f.ids.length}</text></g>`;
+    shb += `<g class="hub${fc}" data-hub="${f.kind}" transform="translate(${f1(x)} ${f1(y)})"><circle class="hit" r="${f1(f.hubR + 9)}"/><circle r="${f1(f.hubR)}"/><text data-r="${f1(f.hubR)}">${f.ids.length}</text></g>`;
     const h = hubLab(f, Ln.R);
     slh += `<text class="lab hl${fc}" data-hl="${f.kind}" x="${f1(h.x)}" y="${f1(h.y)}" text-anchor="${h.anchor}">${h.lines.map((t, i) => `<tspan x="${f1(h.x)}" dy="${h.dy[i]}">${esc(t)}</tspan>`).join("")}</text>`;
   }
@@ -715,11 +725,11 @@ function updateLabels() {
     el.style.display = fits ? "" : "none";
   }
   // the numbers in the family circles and the centre: readable, and inside their circle
-  for (const el of lay.hubs.querySelectorAll("text")) { const r = +el.getAttribute("data-r"); el.setAttribute("font-size", Math.min(r * 1.05, Math.max(r * 0.62, 12 / k)).toFixed(2)); }
+  for (const el of lay.hubs.querySelectorAll("text")) { const r = +el.getAttribute("data-r"); el.setAttribute("font-size", Math.min(r * 1.5, Math.max(r * 0.62, 12 / k)).toFixed(2)); }
   const ct = lay.center.querySelector(".cm"), cs = lay.center.querySelector(".sub");
   if (ct && cs) {
-    const fm = Math.min(CR * 0.34, Math.max(17, 13 / k)), fsub = Math.min(CR * 0.26, Math.max(12, 12 / k)), hide = fsub * k < 11.5;
-    ct.setAttribute("font-size", fm.toFixed(2)); ct.setAttribute("y", hide ? 0 : (-fsub * 0.62).toFixed(2));
+    const fm = Math.min(CR * 0.36, Math.max(17, 13 / k)), fsub = Math.min(CR * 0.26, Math.max(12, 12 / k)), hide = fsub * k < 11.5;
+    ct.setAttribute("font-size", fm.toFixed(2)); ct.setAttribute("y", hide ? 0 : (-fsub * 0.62).toFixed(2)); ct.style.display = fm * k < 11.5 ? "none" : "";
     cs.setAttribute("font-size", fsub.toFixed(2)); cs.setAttribute("y", (fm * 0.72).toFixed(2)); cs.style.display = hide ? "none" : "";
   }
   placeHubLabels(k);
@@ -731,10 +741,10 @@ function hubLayout(k) {
   const out = [], placed = [];
   if (!L) return out;
   const folded = L.fams.filter(f => !f.open);
-  if (k) for (const f of folded) { const x = L.R * Math.cos(f.mid) * k, y = L.R * Math.sin(f.mid) * k, r = f.hubR * k; placed.push([x - r, x + r, y - r, y + r, f.kind]); }
+  if (k) for (const f of folded) { const [hx, hy] = xy({r:L.R, a:f.mid}), x = hx * k, y = hy * k, r = f.hubR * k; placed.push([x - r, x + r, y - r, y + r, f.kind]); }
   for (const f of folded) {
     const h = hubLab(f, L.R), W = Math.max(...h.lines.map(t => textW(t, HUB_PX, 600)));
-    const x0 = h.anchor === "start" ? 0 : h.anchor === "end" ? -W : -W / 2, ux = Math.cos(f.mid), uy = Math.sin(f.mid);
+    const x0 = h.anchor === "start" ? 0 : h.anchor === "end" ? -W : -W / 2, [ux, uy] = spoke({r:L.R, a:f.mid});
     let sh = 0;
     if (k) for (let i = 0; i < 5; i++) {
       const sx = h.x * k + ux * sh, sy = h.y * k + uy * sh;
@@ -754,8 +764,11 @@ function placeHubLabels(k) {
     for (const t of el.querySelectorAll("tspan")) t.setAttribute("x", x);
   }
 }
-// ring labels are drawn only when neighbouring labels would not overlap on screen
-const labelsShowAt = k => !!L && L.spacing * k >= LAB_PX - 0.5;
+// ring labels are drawn only when neighbouring labels would not overlap on screen, and, at a fit
+// with no room for them whole, only once the user zooms in past it (leafHideK)
+let leafHideK = 0;
+const labelsRoom = k => !!L && L.spacing * k >= LAB_PX - 0.5;
+const labelsShowAt = k => labelsRoom(k) && k > leafHideK;
 function setT(k, x, y, animate) {
   cancelAnimationFrame(tAnim);
   if (!animate || reduced) { T.k = k; T.x = x; T.y = y; applyT(); return; }
@@ -784,15 +797,15 @@ function splitName(t) {
 }
 // x, y on the map; dy per line; box = the text's vertical extent in em around y
 function hubLab(f, R) {
-  const c = Math.cos(f.mid), s = Math.sin(f.mid), lines = splitName(famName(f.kind)), n = lines.length;
+  const [hx, hy] = xy({r:R, a:f.mid}), [c, s] = unitV(hx, hy), lines = splitName(famName(f.kind)), n = lines.length;
   if (hubMode === "stack") {
-    const up = s < -0.2, y = R * s + (up ? -1 : 1) * (f.hubR + 3);
+    const up = s < -0.2, y = hy + (up ? -1 : 1) * (f.hubR + 3);
     const dy = lines.map((t, i) => i ? "1.15em" : up ? `${f1(-0.3 - (n - 1) * 1.15)}em` : "0.95em");
-    return {x:R * c, y, anchor:"middle", lines, dy, box:up ? [-(1.1 + (n - 1) * 1.15), 0] : [0, 1.2 + (n - 1) * 1.15]};
+    return {x:hx, y, anchor:"middle", lines, dy, box:up ? [-(1.1 + (n - 1) * 1.15), 0] : [0, 1.2 + (n - 1) * 1.15]};
   }
-  const rr = R + f.hubR + 6, anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+  const g = f.hubR + 6, anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
   const d = s < -0.3 ? -0.25 : s > 0.3 ? 0.95 : 0.35;
-  return {x:rr * c, y:rr * s, anchor, lines, dy:[d + "em"], box:[d - 0.8, d + 0.25]};
+  return {x:hx + g * c, y:hy + g * s, anchor, lines, dy:[d + "em"], box:[d - 0.8, d + 0.25]};
 }
 const twCache = new Map();
 let twCtx = null;
@@ -807,51 +820,76 @@ function textW(t, px, wt) {
   return v;
 }
 // Fit the ring and every name around it inside the map, clear of the boxes laid over it.
-function fitTarget() {
+// axes = true: only the zoom each axis would allow, [kx, ky] (to choose the oval's height).
+function fitTarget(axes) {
   const r = svg.getBoundingClientRect();
   const w = r.width || 800, h = r.height || 600;
   const box = el => { if (!el || el.hidden) return null; const b = el.getBoundingClientRect(); return b.width && b.height ? b : null; };
-  let top = 0, bottom = 0;
-  // the empty-state note and (phone) the notice over the map's top; the Key button and, on a tall screen, the zoom group
+  let top = 0;
+  // the empty-state note over the map's top
   const hi = box($("hint")); if (hi) top = hi.bottom - r.top;
-  const nt = box(document.querySelector(".top .pt-note")); if (nt && nt.bottom > r.top && nt.top < r.top + h / 2) top = Math.max(top, nt.bottom - r.top);
-  const kb = box($("keybtn")); if (kb && kb.top < r.bottom && kb.top > r.top + h / 2) bottom = Math.max(bottom, r.bottom - kb.top);
-  if (h > w) { const zc = box($("zoomctl")); if (zc) bottom = Math.max(bottom, r.bottom - zc.top); }
   // each mark: a point on the map (scales with the zoom) and a box around it in screen px (does not)
-  const marks = [], leafs = [], R = L ? L.R : MIN_R;
-  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) marks.push([R * Math.cos(a), R * Math.sin(a), 0, 0, 0, 0]);
+  const marks = [], leafs = [], hubs = [], R = L ? L.R : MIN_R, selN = st.sel && st.sel.startsWith("n:") ? st.sel.slice(2) : null;
+  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const [x, y] = xy({r:R, a}); marks.push([x, y, 0, 0, 0, 0]); }
   if (L) for (const f of L.fams) {
     if (f.open) {
       for (const id of f.ids) {
-        const p = L.pos.get(id), c = Math.cos(p.a), s = Math.sin(p.a), A = p.r + nodeR(id);
+        const [px, py] = xy(L.pos.get(id)), [c, s] = unitV(px, py), A = nodeR(id);
         const W = textW(labText(id), LAB_PX, 400) + LAB_PX * 0.45, q = LAB_PX * 0.55, ac = Math.abs(c), as = Math.abs(s);
-        leafs.push([A * c, A * s, Math.min(0, W * c) - q * as, Math.max(0, W * c) + q * as, Math.min(0, W * s) - q * ac, Math.max(0, W * s) + q * ac]);
+        const lf = [px + A * c, py + A * s, Math.min(0, W * c) - q * as, Math.max(0, W * c) + q * as, Math.min(0, W * s) - q * ac, Math.max(0, W * s) + q * ac];
+        leafs.push(lf);
+        marks.push(id === selN ? lf : [lf[0], lf[1], 0, 0, 0, 0]); // the selected name always fits whole
       }
-    } else marks.push([(R + f.hubR) * Math.cos(f.mid), (R + f.hubR) * Math.sin(f.mid), 0, 0, 0, 0]);
+    } else {
+      const [hx, hy] = xy({r:R, a:f.mid}), [c, s] = unitV(hx, hy);
+      marks.push([hx + f.hubR * c, hy + f.hubR * s, 0, 0, 0, 0]); hubs.push([hx, hy, f.hubR]);
+    }
   }
   const names = lay => lay.map(o => [o.h.x, o.h.y, o.x0 + o.ux * o.sh, o.x0 + o.W + o.ux * o.sh, o.h.box[0] * HUB_PX + o.uy * o.sh, o.h.box[1] * HUB_PX + o.uy * o.sh]);
-  const fitIn = (left, top) => {
-    const pad = 10, X0 = left + pad, X1 = w - pad, Y0 = top + pad, Y1 = h - bottom - pad;
-    const cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, hw = (X1 - X0) / 2, hh = (Y1 - Y0) / 2;
-    const kOf = list => {
-      let k = 2.2;
-      for (const [x, y, x0, x1, y0, y1] of list) {
-        if (x > 1e-6) k = Math.min(k, (hw - x1) / x); else if (x < -1e-6) k = Math.min(k, (hw + x0) / -x);
-        if (y > 1e-6) k = Math.min(k, (hh - y1) / y); else if (y < -1e-6) k = Math.min(k, (hh + y0) / -y);
-      }
-      return Math.max(0.12, k);
-    };
-    let k = kOf(marks.concat(names(hubLayout(null))));
-    for (let i = 0; i < 2; i++) k = Math.min(k, kOf(marks.concat(names(hubLayout(k)))));
-    if (leafs.length) {
-      // room for the ring labels if they show at that fit; if not, stay under the zoom where they appear
-      const kl = kOf(marks.concat(names(hubLayout(k)), leafs));
-      if (labelsShowAt(kl)) k = kl;
-      else if (labelsShowAt(k)) k = Math.min(k, (LAB_PX - 0.5) / L.spacing * 0.98);
+  const pad = 10, X0 = pad, X1 = w - pad, Y0 = top + pad, Y1 = h - pad;
+  const cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, hw = (X1 - X0) / 2, hh = (Y1 - Y0) / 2;
+  const kOf = (list, ax) => {
+    let k = 2.2;
+    for (const [x, y, x0, x1, y0, y1] of list) {
+      if (ax !== "y") { if (x > 1e-6) k = Math.min(k, (hw - x1) / x); else if (x < -1e-6) k = Math.min(k, (hw + x0) / -x); }
+      if (ax !== "x") { if (y > 1e-6) k = Math.min(k, (hh - y1) / y); else if (y < -1e-6) k = Math.min(k, (hh + y0) / -y); }
     }
-    return [k, cx, cy];
+    return Math.max(0.12, k);
   };
-  return fitIn(0, top);
+  if (axes) { const list = marks.concat(names(hubLayout(null))); return [kOf(list, "x"), kOf(list, "y")]; }
+  let k = kOf(marks.concat(names(hubLayout(null))));
+  for (let i = 0; i < 2; i++) k = Math.min(k, kOf(marks.concat(names(hubLayout(k)))));
+  let hide = false;
+  if (leafs.length) {
+    // room for the ring labels if they show at that fit; if they would not fit whole, keep the map
+    // this size and leave them off until the user zooms in
+    const kl = kOf(marks.concat(names(hubLayout(k)), leafs));
+    if (labelsRoom(kl)) k = kl; else hide = labelsRoom(k);
+  }
+  // the + − Fit group sits over the map's corner: zoom out a step at a time until nothing lies under it
+  const zc = box($("zoomctl"));
+  if (zc) {
+    const Z = [zc.left - r.left - 6, zc.right - r.left + 6, zc.top - r.top - 6, zc.bottom - r.top + 6];
+    const over = (a0, a1, b0, b1) => a1 > Z[0] && a0 < Z[1] && b1 > Z[2] && b0 < Z[3];
+    const clash = k => marks.concat(names(hubLayout(k)), labelsRoom(k) && !hide ? leafs : []).some(([x, y, x0, x1, y0, y1]) => over(cx + x * k + x0, cx + x * k + x1, cy + y * k + y0, cy + y * k + y1))
+      || hubs.some(([x, y, hr]) => over(cx + (x - hr) * k, cx + (x + hr) * k, cy + (y - hr) * k, cy + (y + hr) * k));
+    for (let i = 0; i < 16 && clash(k); i++) k *= 0.97;
+  }
+  leafHideK = hide ? k * 1.001 : 0;
+  return [k, cx, cy];
+}
+// On a tall, narrow map the ring stretches into an upright oval, as far as the width still sets the zoom.
+function syncShape() {
+  const r = svg.getBoundingClientRect();
+  if (!r.width || !r.height || !L) return false;
+  let ey = 1;
+  if (r.height > r.width * 1.15) {
+    const keep = EY; let lo = 1, hi = 2;
+    for (let i = 0; i < 7; i++) { EY = (lo + hi) / 2; const [kx, ky] = fitTarget(true); if (ky >= kx) lo = EY; else hi = EY; }
+    EY = keep; ey = Math.floor(lo * 20) / 20;
+  }
+  if (Math.abs(ey - EY) < 0.02) return false;
+  EY = ey; return true;
 }
 function fit(animate) { userMoved = false; const [k, x, y] = fitTarget(); setT(k, x, y, animate); }
 function zoomAt(px, py, f) {
@@ -953,11 +991,11 @@ function hoverAt(e) {
     const id = el.getAttribute("data-n"), n = N[id];
     h = {t:"n", id};
     const k = L.deg.get(id) || 0;
-    html = `<b>${esc(lbl(id))}</b><div class="tk">${esc(id === CENTER ? "The phenomenon this map is about" : KINDL[n.kind] || n.kind)} · ${plural(n.degree || 0, "link")}${k !== (n.degree || 0) ? ` (${k} under the filters)` : ""}${n.promoted ? "" : " · staged only"}</div><div class="tk">Click for the full record</div>`;
+    html = `<b>${esc(lbl(id))}</b><div class="tk">${esc(id === CENTER ? "The phenomenon this map is about" : KINDL[n.kind] || n.kind)} · ${plural(n.degree || 0, "link")}${k !== (n.degree || 0) ? ` (${k} under the filters)` : ""}${n.promoted ? "" : " · only in AI drafts"}</div><div class="tk">Click for the full record</div>`;
   } else if (el.hasAttribute("data-e")) {
     const ed = EBYID.get(el.getAttribute("data-e"));
     h = {t:"e", id:ed.id};
-    html = `<div class="tr">${swLine(ed._c, isStaged(ed))}<span>${esc(CLSL[ed._c])}</span></div>${edgeSentence(ed)}<div class="tk">${isStaged(ed) ? "staged" : "in graph"} ·${esc(FORML[ed.form] || ed.form)}${ed.pmids.length ? " · PMID " + esc(ed.pmids.join(", ")) : ""}</div>`;
+    html = `<div class="tr">${swLine(ed._c, isStaged(ed))}<span>${esc(CLSL[ed._c])}</span></div>${edgeSentence(ed)}<div class="tk">${isStaged(ed) ? "AI draft" : "checked"} · ${esc(FORML[ed.form] || ed.form)}${ed.pmids.length ? " · PMID " + esc(ed.pmids.join(", ")) : ""}</div>`;
   } else if (el.hasAttribute("data-agg")) {
     const g = L.aggs.find(x => x.key === el.getAttribute("data-agg"));
     h = {t:"agg", id:g.key};
@@ -966,7 +1004,7 @@ function hoverAt(e) {
   } else if (el.hasAttribute("data-hub") || el.hasAttribute("data-fam")) {
     const k = el.getAttribute("data-hub") || el.getAttribute("data-fam"), f = L.famByKind.get(k);
     h = {t:"hub", id:k};
-    html = `<b>${esc(famName(k))}</b><div class="tk">${plural(f.ids.length, "thing")} · click to ${f.open ? "fold" : "open"}</div>`;
+    html = `<b>${esc(famName(k))}</b><div class="tk">${plural(f.ids.length, "thing")} · click to ${f.open ? "close" : "open"}</div>`;
   }
   if (!hover || hover.t !== h.t || hover.id !== h.id) setHover(h);
   showTip(html, e);
@@ -1022,10 +1060,11 @@ function toggleFam(k) {
 function relayout() {
   const Lo = L;
   L = computeLayout();
+  const reshaped = syncShape();
   draw(L, Lo);
   renderKey(); renderStatus(); updateHint();
-  // refit when the ring changes size; otherwise keep a view the user has panned or zoomed
-  if (!userMoved || !Lo || Math.abs(L.R - Lo.R) > 1) { userMoved = false; const [k, x, y] = fitTarget(); setT(k, x, y, !!Lo); }
+  // refit when the ring changes size or shape; otherwise keep a view the user has panned or zoomed
+  if (!userMoved || !Lo || reshaped || Math.abs(L.R - Lo.R) > 1) { userMoved = false; const [k, x, y] = fitTarget(); setT(k, x, y, !!Lo); }
 }
 function updateHint() {
   $("hint").textContent = "Nothing matches the current filters";
@@ -1037,12 +1076,12 @@ function renderStatus() {
   const narrowed = st.src !== "both" || activeFilterCount() > 0;
   const nIn = L ? L.deg.size : 0, nE = L ? L.E.length : 0;
   $("sub").textContent = narrowed
-    ? `${nIn} of ${D.nodes.length} things · ${nE} of ${D.edges.length} claims`
-    : `${D.nodes.length} things · ${D.edges.length - S0} in graph · ${S0} staged`;
+    ? `${nE} of ${D.edges.length} claims · ${nIn} of ${D.nodes.length} items`
+    : `${D.edges.length} claims about ${D.nodes.length} items: ${D.edges.length - S0} checked, ${S0} AI drafts`;
 }
 
 // ================= toolbar & Filters popover =================
-$("srcseg").innerHTML = [["both", "All", "Every claim: in the graph and staged"], ["promoted", "In graph", "Checked and promoted into the graph"], ["staged", "Staged", "Cleared by the model panel, not yet checked by a person, not in the graph"]].map(s => `<button data-s="${s[0]}" aria-pressed="false" title="${s[2]}">${s[1]}</button>`).join("");
+$("srcseg").innerHTML = [["both", "All", "Every claim: checked by a person, and AI drafts"], ["promoted", "Checked", "Checked by a person and added to the graph"], ["staged", "AI drafts", "Drafted by AI from the paper and cleared by an AI panel; not yet checked by a person"]].map(s => `<button data-s="${s[0]}" aria-pressed="false" title="${s[2]}">${s[1]}</button>`).join("");
 $("viewseg").innerHTML = [["map", "Map"], ["list", "List"]].map(s => `<button data-v="${s[0]}" aria-pressed="false">${s[1]}</button>`).join("");
 $("srcseg").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.s !== st.src) { st.src = b.dataset.s; refresh(); } });
 $("viewseg").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.v !== st.view) { st.view = b.dataset.v; showView(); saveHash(); } });
@@ -1152,13 +1191,20 @@ function revealNode(id) {
   if (sx < 60 || sy < 60 || sx > r.width - 60 || sy > r.height - 60) { userMoved = true; setT(k, tx + r.width / 2 - sx, ty + r.height / 2 - sy, true); }
 }
 const phoneMQ = matchMedia("(max-width:760px)");
-function openPanel() { if (phoneMQ.matches) { document.body.classList.add("sheet-open"); $("keybtn").setAttribute("aria-expanded", "true"); } }
+// The Key button (phone toolbar) shows as pressed while the sheet holds the key.
+const syncKeyBtn = () => $("keybtn").setAttribute("aria-expanded", String(document.body.classList.contains("sheet-open") && !st.sel && !st.about));
+function openPanel() { if (phoneMQ.matches) document.body.classList.add("sheet-open"); syncKeyBtn(); }
 function closePanel() {
   const was = document.body.classList.contains("sheet-open");
-  document.body.classList.remove("sheet-open"); $("keybtn").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("sheet-open"); syncKeyBtn();
   if (was && phoneMQ.matches && document.activeElement === document.body) $("keybtn").focus();
 }
-$("keybtn").onclick = () => { st.about = false; if (!st.sel) renderPanel(); openPanel(); const x = $("panel").querySelector(".x"); if (x) x.focus(); };
+$("keybtn").onclick = () => {
+  if (document.body.classList.contains("sheet-open") && !st.sel && !st.about) return closePanel();
+  if (st.sel) { hist.length = 0; st.sel = null; applyFocus(); markCards(); saveHash(); }
+  st.about = false; renderPanel(); openPanel();
+  const x = $("panel").querySelector(".x"); if (x) x.focus();
+};
 phoneMQ.addEventListener("change", () => { if (!phoneMQ.matches) closePanel(); else if (st.sel || st.about) openPanel(); });
 
 function pubBlock(pm) {
@@ -1192,6 +1238,7 @@ function renderPanel(keepScroll) {
   P.classList.toggle("key-sheet", !st.sel && !st.about);
   P.scrollTop = keepScroll ? top : 0;
   $("about").setAttribute("aria-pressed", String(!!st.about && !st.sel));
+  syncKeyBtn();
 }
 const renderKey = () => { if (!st.sel && !st.about) renderPanel(true); };
 $("panel").addEventListener("click", e => {
@@ -1214,7 +1261,7 @@ function nodePanel(id) {
   const n = N[id];
   const isC = id === CENTER;
   let h = phead();
-  h += `<div class="pbody"><div class="eyebrow">${swDot(!n.promoted)}${esc(isC ? "Phenotype · the centre of the map" : KINDL[n.kind] || n.kind)} · ${n.promoted ? "in graph" : "staged only"}</div>`;
+  h += `<div class="pbody"><div class="eyebrow">${swDot(!n.promoted)}${esc(isC ? "Phenotype · the centre of the map" : KINDL[n.kind] || n.kind)} · ${n.promoted ? "checked" : "only in AI drafts"}</div>`;
   h += `<h2>${esc(n.label || id)}</h2>`;
   if (n.summary) h += `<p class="lede">${esc(n.summary)}</p>`;
   const xl = xlink(id);
@@ -1228,7 +1275,7 @@ function nodePanel(id) {
   const hidden = (n.degree || 0) - all.length;
   h += `<div class="sec">Its recorded claims · ${all.length}</div>`;
   if (hidden > 0) h += `<div class="note">${plural(hidden, "more claim")} ${hidden === 1 ? "is" : "are"} hidden by the current source or filters. <button class="linkbtn" id="pclear">Clear filters</button></div>`;
-  if (st.view === "map" && !isC && L) { const f = L.famOf.get(id); if (f && !f.open) h += `<div class="note">Its family is folded on the map. <button class="linkbtn" data-openfam="${f.kind}">Open ${esc(famName(f.kind).toLowerCase())}</button></div>`; }
+  if (st.view === "map" && !isC && L) { const f = L.famOf.get(id); if (f && !f.open) h += `<div class="note">Its family is closed on the map. <button class="linkbtn" data-openfam="${f.kind}">Open ${esc(famName(f.kind).toLowerCase())}</button></div>`; }
   const other = e => e.from === id ? e.to : e.from;
   for (const c of CLS) {
     const items = all.filter(e => e._c === c).sort((a, b) => short(lbl(other(a))).localeCompare(short(lbl(other(b)))) || relWord(a).localeCompare(relWord(b)));
@@ -1284,29 +1331,29 @@ function edgePanel(e) {
   if (e.registration) h += `<dt>Registration</dt><dd>${esc(e.registration)}</dd>`;
   if (e.asserted_by) h += `<dt>Asserted by</dt><dd>${esc(e.asserted_by)}</dd>`;
   h += `<dt>Edge id</dt><dd>${esc(e.id)}</dd></dl>`;
-  if (isStaged(e)) h += `<details class="grp"><summary>Staged, not promoted</summary><div class="txt">The panel judged the paper's claim sentence, not this from–relation–to triple, so a correct claim can still sit under a wrongly encoded triple. A triple-faithfulness check is one of the three steps owed before promotion.</div></details>`;
+  if (isStaged(e)) h += `<details class="grp"><summary>AI draft, not yet checked by a person</summary><div class="txt">The panel judged the paper's claim sentence, not this from–relation–to triple, so a correct claim can still sit under a wrongly encoded triple. A triple-faithfulness check is one of the three steps owed before promotion.</div></details>`;
   if (!passes(e)) h += `<div class="note">This claim is hidden by the current source or filters.</div>`;
   return h + `</div>`;
 }
 
-// The key: what the lines and marks mean, and (map view) the families, which open and fold.
+// The key: what the lines and marks mean, and (map view) the families, which open and close.
 function keyPanel() {
   const cnt = c => D.edges.filter(e => e._c === c && passes(e, "dir")).length;
   const band = `<svg class="sw" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><line x1="2" y1="3.5" x2="20" y2="3.5" class="c-help" style="stroke-width:3"/><line x1="2" y1="8.5" x2="20" y2="8.5" class="c-risk" style="stroke-width:3"/></svg>`;
   let h = `<button class="x ph" data-close aria-label="Close the key" title="Close (Esc)">×</button>`;
-  h += `<div class="k k0">How to read the lines</div><ul class="key">` +
+  h += `<p class="howto k0">Each line is a claim from a paper; colour shows its direction.</p><ul class="key">` +
     CLS.map(c => `<li${st.dirs.has(c) ? "" : ' class="off"'}>${swLine(c)}<b>${esc(CLSL[c])}</b><span class="n">${st.dirs.has(c) ? cnt(c) : "hidden"}</span><span class="mem" title="${esc(CLSD[c])}">${esc(KEYD[c])}</span></li>`).join("") + `</ul>`;
   h += `<div class="k">Marks</div><ul class="key2">` +
-    `<li>${swLine("neutral", true)}<span>Dashed: staged, not read by a person</span></li>` +
-    `<li>${swDot(true)}<span>Hollow dot: only in staged claims</span></li>` +
-    `<li>${band}<span>Band: a folded family's claims</span></li>` +
+    `<li>${swLine("neutral", true)}<span>Dashed: drafted by AI, not yet checked by a person</span></li>` +
+    `<li>${swDot(true)}<span>Hollow dot: named only in AI drafts</span></li>` +
+    `<li>${band}<span>Band: claims of a closed family</span></li>` +
     `<li>${swDot(false)}<span>Dot size: number of links, not a rank</span></li></ul>`;
   if (st.view === "map" && L) {
     const present = new Map(L.fams.map(f => [f.kind, f]));
-    h += `<div class="kh"><span class="k">Families</span><button class="linkbtn" data-fa="open" title="Open every family (busy)">Open all</button><button class="linkbtn" data-fa="close" title="Fold every family">Fold all</button></div><div class="fl">` +
+    h += `<div class="kh"><span class="k">Families</span><button class="linkbtn" data-fa="open" title="Open every family (busy)">Open all</button><button class="linkbtn" data-fa="close" title="Close every family">Close all</button></div><div class="fl">` +
       KINDS.filter(k => byKind[k].some(n => n.id !== CENTER)).map(k => {
         const f = present.get(k);
-        return `<button class="fam" data-ft="${k}" aria-pressed="${!!(f && f.open)}"${f ? "" : " disabled"} title="${f ? (f.open ? "Fold" : "Open") + " " + esc(famName(k).toLowerCase()) : "Nothing in this family matches the filters"}"><span class="box"></span><span>${esc(famName(k))}</span><span class="c">${f ? f.ids.length : 0}</span></button>`;
+        return `<button class="fam" data-ft="${k}" aria-pressed="${!!(f && f.open)}"${f ? "" : " disabled"} title="${f ? (f.open ? "Close" : "Open") + " " + esc(famName(k).toLowerCase()) : "Nothing in this family matches the filters"}"><span class="box"></span><span>${esc(famName(k))}</span><span class="c">${f ? f.ids.length : 0}</span></button>`;
       }).join("") + `</div><p class="hint">Click a family to open it, or any dot or line for its record.</p>`;
   } else h += `<p class="hint">Click a claim for its paper and checks.</p>`;
   return h;
@@ -1317,12 +1364,12 @@ function aboutPanel() {
   const S = D.edges.filter(isStaged), P = D.edges.filter(e => !isStaged(e));
   let h = phead("About this map");
   h += `<div class="pbody"><p class="lede" style="margin-top:0">Drugs, receptors, brain regions, symptoms, measurements and mechanism ideas, joined by recorded claims, each tied to a paper.</p>`;
-  h += `<div class="stat"><div><b>${D.nodes.length}</b><span>things</span></div><div><b>${P.length}</b><span>claims in graph</span></div><div><b>${S.length}</b><span>claims staged</span></div></div>`;
+  h += `<div class="stat"><div><b>${D.nodes.length}</b><span>items</span></div><div><b>${P.length}</b><span>checked claims</span></div><div><b>${S.length}</b><span>AI drafts</span></div></div>`;
   h += `<p class="note">Colour never encodes strength. Tier and epistemic status are shown separately on every claim. Bigger dots only mean more recorded links: a browsing aid, <b>not an importance rank</b>.</p>`;
   const fold = (t, body) => `<details class="fold"><summary>${t}</summary><div>${body}</div></details>`;
-  h += fold("How to use it", `<div class="txt"><p><b>Families</b> (in the key, or the grey circles) fold and unfold. Open one to see its members on the ring; their links to Akathisia run straight inward.</p><p><b>Click any dot</b> to see its record here, with every claim grouped by colour. Click a claim for its paper, checks and panel state. <b>← Back</b> retraces your steps.</p><p><b>Scroll</b> to zoom, <b>drag</b> to pan, <b>double-click</b> empty space to fit. Labels appear once you zoom in far enough to read them. <b>/</b> jumps to search; <b>Esc</b> closes a record.</p><p><b>Filters</b> hide or show each kind of line and narrow the claims by form, stage and more. The <b>List</b> view gives every claim as a card, alphabetical, with nothing ranked.</p></div>`);
-  h += fold("The persistence gap", `<div class="txt"><p>Under the current filters, <b>${E.filter(e => e.form === "PERSISTENT_POST_WITHDRAWAL").length}</b> claim(s) carry the “persistent after stopping” form, and <b>${E.filter(e => e.form === "WITHDRAWAL_EMERGENT").length}</b> carry withdrawal-emergent. Most papers do not state the form, and the panel marks those “not stated” rather than guessing. The gap reflects the literature, not a pipeline fault: brain iron, for example, has never been imaged in akathisia.</p><p class="note">On the causal-stage axis, <b>${E.filter(e => e.stage === "PERSISTENCE").length}</b> claim(s) describe what keeps akathisia going after the drug is stopped. Staged claims carry the model's stage reading, which the panel did not judge. The wing-8 readouts are marked not applicable, and earlier graph edges have no stage label.</p></div>`);
-  h += fold("Before staged claims can be promoted", `<div class="txt"><p>1. A check that each claim's from–relation–to matches the sentence the panel judged.<br>2. Node types for local ids and combined cell@region ids.<br>3. Another route for the ~23% of items where one panel seat was blocked by its content filter.</p><p class="note">In the graph now: ${P.length} claims (${P.filter(e => e.wings.includes("8")).length} from the wing-8 readouts pilot). Staged: ${S.length} claims (${S.filter(e => e.claim_type === "FINDING").length} findings, ${S.filter(e => e.claim_type === "PROPOSAL").length} proposals).</p></div>`);
+  h += fold("How to use it", `<div class="txt"><p><b>Families</b> (in the key, or the numbered circles) open and close. Open one to see its members on the ring; their links to Akathisia run straight inward.</p><p><b>Click any dot</b> to see its record here, with every claim grouped by colour. Click a claim for its paper, checks and panel state. <b>← Back</b> retraces your steps.</p><p><b>Scroll</b> to zoom, <b>drag</b> to pan, <b>double-click</b> empty space to fit. Labels appear once you zoom in far enough to read them. <b>/</b> jumps to search; <b>Esc</b> closes a record.</p><p><b>Filters</b> hide or show each kind of line and narrow the claims by form, stage and more. The <b>List</b> view gives every claim as a card, alphabetical, with nothing ranked.</p></div>`);
+  h += fold("The persistence gap", `<div class="txt"><p>Under the current filters, <b>${E.filter(e => e.form === "PERSISTENT_POST_WITHDRAWAL").length}</b> claim(s) carry the “persistent after stopping” form, and <b>${E.filter(e => e.form === "WITHDRAWAL_EMERGENT").length}</b> carry withdrawal-emergent. Most papers do not state the form, and the panel marks those “not stated” rather than guessing. The gap reflects the literature, not a pipeline fault: brain iron, for example, has never been imaged in akathisia.</p><p class="note">On the causal-stage axis, <b>${E.filter(e => e.stage === "PERSISTENCE").length}</b> claim(s) describe what keeps akathisia going after the drug is stopped. AI drafts carry the model's stage reading, which the panel did not judge. The wing-8 readouts are marked not applicable, and earlier graph edges have no stage label.</p></div>`);
+  h += fold("Before AI drafts can be added", `<div class="txt"><p>1. A check that each claim's from–relation–to matches the sentence the panel judged.<br>2. Node types for local ids and combined cell@region ids.<br>3. Another route for the ~23% of items where one panel seat was blocked by its content filter.</p><p class="note">Checked now: ${P.length} claims (${P.filter(e => e.wings.includes("8")).length} from the wing-8 readouts pilot). AI drafts: ${S.length} claims (${S.filter(e => e.claim_type === "FINDING").length} findings, ${S.filter(e => e.claim_type === "PROPOSAL").length} proposals).</p></div>`);
   h += fold("Words used here", `<div class="defs">
     <p><b>Tier (T1–T5)</b>: the strength of the <i>source</i> (T1 strongest, T5 weakest).</p>
     <p><b>Epistemic (OBSERVED / INFERRED / SPECULATIVE)</b>: the distance from data. A separate axis from tier; the two are never merged into one score.</p>
@@ -1379,8 +1426,9 @@ let lastSize = null;
 new ResizeObserver(() => {
   const r = svg.getBoundingClientRect();
   if (!r.width || !r.height) return;
-  if (syncHubMode() && els) drawFinal(L, false);
-  if (!lastSize || !userMoved) fit(false);
+  const restacked = syncHubMode(), reshaped = syncShape();
+  if ((restacked || reshaped) && els) drawFinal(L, false);
+  if (!lastSize || !userMoved || reshaped) fit(false);
   else { T.x += (r.width - lastSize.w) / 2; T.y += (r.height - lastSize.h) / 2; applyT(); }
   lastSize = {w:r.width, h:r.height};
 }).observe(svg);
@@ -1391,6 +1439,7 @@ $("srcseg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed
 renderFilters();
 L = computeLayout();
 if (st.sel && st.sel.startsWith("n:")) { const f = L.famOf.get(st.sel.slice(2)); if (f) { st.open.add(f.kind); L = computeLayout(); } }
+syncShape();
 draw(L, null);
 renderStatus(); updateHint();
 showView();

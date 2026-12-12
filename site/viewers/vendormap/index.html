@@ -7,11 +7,11 @@
 <style>
 /* Colours come from the site's shared tokens (--pt-*, chrome.css); the viewer's own names point at them. */
 :root{
-  --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --ink2:#c9d1d9; --muted:#9da7b3; --line:#30363d;
-  --chip:#21262d; --hover:rgba(177,186,196,.08);
-  --vm-warn:#f0883e; --vm-crit:#f0883e;
-  --vm-chev:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239da7b3' stroke-width='1.5'/%3E%3C/svg%3E");
-  color-scheme:dark;
+  --bg:var(--pt-bg); --panel:var(--pt-panel); --ink:var(--pt-text); --ink2:var(--pt-ink2); --muted:var(--pt-text-2); --line:var(--pt-line);
+  --chip:var(--pt-panel-2); --hover:var(--pt-hover);
+  --vm-warn:var(--pt-c2); --vm-crit:var(--pt-c2);
+  --vm-chev:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23655d50' stroke-width='1.5'/%3E%3C/svg%3E");
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--pt-font);font-variant-numeric:tabular-nums;
@@ -24,7 +24,7 @@ body>.pt-head{flex:none}
 .grow{flex:1 1 auto;min-width:0}
 .stats{color:var(--pt-text-2);font-size:12.5px;white-space:nowrap;margin-right:4px}
 .bar .pt-note{flex:none;white-space:nowrap}
-.lab,.pk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--pt-text-3);white-space:nowrap}
+.lab,.pk{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pt-text-3);white-space:nowrap}
 .bar .lab{margin-left:8px}
 button,select,input[type="search"]{font:13px/1 var(--pt-font);color:var(--pt-text);background-color:var(--pt-panel-2);
   border:1px solid var(--line);border-radius:var(--pt-radius);height:var(--pt-ctl);padding:0 12px;margin:0;cursor:pointer;white-space:nowrap}
@@ -36,7 +36,6 @@ select{-webkit-appearance:none;appearance:none;padding:0 30px 0 10px;background-
 select option{background:var(--pt-panel);color:var(--pt-text)}
 #q{width:240px;padding:0 10px;cursor:text}
 #q::placeholder{color:var(--pt-text-3)}
-#q::-webkit-search-cancel-button{filter:invert(.7)}
 /* segment groups: joined buttons, the pressed one in the accent */
 .seg{display:inline-flex}
 .seg button{border-radius:0;margin-left:-1px;padding:0 12px}
@@ -48,7 +47,7 @@ select option{background:var(--pt-panel);color:var(--pt-text)}
 #fltBtn{display:inline-flex;align-items:center;gap:8px}
 #fltBtn::after{content:"";width:6px;height:6px;border:solid var(--pt-text-2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:30;display:none;width:288px;padding:14px;background:var(--panel);
-  border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6)}
+  border:1px solid var(--line);border-radius:8px;box-shadow:var(--pt-shadow)}
 .pop.open{display:block}
 .pop .pk{margin:16px 0 6px}
 .pop .pk:first-child{margin-top:0}
@@ -76,8 +75,8 @@ select option{background:var(--pt-panel);color:var(--pt-text)}
 .zoom button:last-child{border-radius:0 0 6px 6px;font-size:12.5px}
 .zoom button:hover{position:relative;z-index:1}
 #side{position:relative;border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px;font-size:13px;color:var(--ink2);scrollbar-width:thin}
-.k{font-size:11px;font-weight:400;color:var(--pt-text-3);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 6px}
-#side>.k:first-child,#side>.x:first-child+.k,#side>p:first-child+.k,#key .k:first-child{margin-top:0}
+.k{font-size:12px;font-weight:400;color:var(--pt-text-3);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 6px}
+#side>.k:first-child,#side>.x:first-child+.k,#side>p:first-child+.k,#key .k:first-child,.how+.k{margin-top:0}
 h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.35;margin:2px 36px 2px 0;color:var(--ink)}
 .sub{color:var(--pt-text-2);font-size:13px}
 .x{position:absolute;top:10px;right:10px;width:32px;padding:0;display:grid;place-items:center;border-color:transparent;background-color:transparent;color:var(--pt-text-2);font-size:18px}
@@ -95,22 +94,26 @@ h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-h
 .row:hover{background:var(--hover)}
 .row .nm{flex:1;min-width:0}
 .row .dot,.row .dia{margin-top:6px}
-.row .vh{margin-top:2px}
+.row .vh{margin-top:1px}
 .row .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pt-text-3);white-space:nowrap;margin-top:1px}
 .row .ic{width:12px;height:12px}
-.row.off{opacity:.5}
+.row.off .nm,.row.off .st{color:var(--pt-text-3)}
+.row.off .dot,.row.off .dia,.row.off .vh{opacity:.5}
 /* family colour groups: a sub-heading over their families in the key */
 .grp{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--pt-text-2);margin:10px 0 2px}
+/* a group whose families differ in hue stacks one bar per hue, in the same 10 px column */
+.grp .sws{display:inline-flex;flex-direction:column;gap:2px;flex:none}
 .grp .sw{width:10px;height:3px;border-radius:2px;flex:none}
 /* <mark> wraps occurrences of the current search term in names and text; .snip shows the context under a row */
-mark{background:rgba(88,166,255,.24);color:var(--pt-text);border-radius:2px;padding:0 1px}
+mark{background:var(--pt-accent-fill);color:var(--pt-text);border-radius:2px;padding:0 1px}
 .snip{display:block;font-size:12px;color:var(--pt-text-3);margin-top:1px;line-height:1.4}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-/* a vendor: its letter in a disc, as its hub on the map (neutral, or in its colour while dots go by vendor) */
-.vh{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:var(--pt-panel-2);
-  box-shadow:inset 0 0 0 1.5px var(--pt-c8);font:600 9.5px/1 var(--pt-font);color:var(--pt-text)}
-.vh.c{box-shadow:none;color:var(--pt-bg)}
-.vh.lg{width:20px;height:20px;font-size:11px}
+/* a vendor: its letter in a ring, as its hub on the map (a neutral outline, no fill; the ring takes the vendor's
+   colour only while dots go by vendor) */
+.vh{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;background:transparent;
+  box-shadow:inset 0 0 0 1.25px var(--pt-text-3);font:600 12px/1 var(--pt-font);color:var(--pt-text-3)}
+.vh.c{box-shadow:inset 0 0 0 2.5px var(--vc)}
+.vh.lg{width:22px;height:22px}
 .dia{display:inline-block;width:7px;height:7px;background:var(--pt-c8);transform:rotate(45deg);flex:none;margin:0 1px}
 h2 .dia{width:9px;height:9px}
 .al{display:inline-flex;align-items:center;gap:5px}
@@ -120,9 +123,11 @@ h2 .dia{width:9px;height:9px}
 .key div{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);padding:2px 0}
 .key .dot,.key .dia{margin:0 4px}
 .note{font-size:12px;color:var(--pt-text-3);line-height:1.55;margin:16px 0 0}
-#key>summary{display:none}
+#keyBtn{display:none}
+/* the key's one how-to line */
+.how{margin:0 0 14px;font-size:13px;color:var(--pt-text-2)}
 /* pathway overlay: switched off (openPathway returns at once); kept so the markup stays as it was */
-#pwOverlay{position:fixed;inset:0;z-index:50;background:rgba(1,4,9,.62)}
+#pwOverlay{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--pt-text) 45%,transparent)}
 #pwOverlay[hidden]{display:none}
 .pw-panel{width:100%;height:100%}
 #pwFrame{display:block;width:100%;height:100%;border:0;background:transparent}
@@ -136,7 +141,7 @@ h2 .dia{width:9px;height:9px}
 :root[data-ui="large"] .mech{line-height:1.65}
 :root[data-ui="large"] .row{gap:10px;padding:5px 8px}
 :root[data-ui="large"] .row .dot,:root[data-ui="large"] .row .dia{margin-top:7.5px}
-:root[data-ui="large"] .row .vh{margin-top:3px}
+:root[data-ui="large"] .row .vh{margin-top:2px}
 :root[data-ui="large"] .row .st{font-size:13px;margin-top:1.5px}
 :root[data-ui="large"] .grp{font-size:13px}
 :root[data-ui="large"] .key div{font-size:14px;padding:3px 0}
@@ -145,27 +150,27 @@ h2 .dia{width:9px;height:9px}
 /* ---- narrower screens ---- */
 @media(max-width:1100px){.stats{display:none}}
 @media(max-width:900px){#q{width:212px}}
-/* phone: search and Filters in the toolbar (Color by moves into Filters), the notice over the map's top left,
-   a Key button at the bottom left that opens the key; details open as a bottom sheet */
+/* phone: search, Filters and a Key button in the toolbar (Color by moves into Filters), the notice on a slim row
+   of its own under them; the key and the details open as a bottom sheet, so only the zoom stack sits on the map */
 @media(max-width:760px){
-  .bar{padding:8px 12px}
-  #q{flex:1 1 auto;width:auto;min-width:0}
-  .bar>.lab,.bar>.seg,.grow,.stats{display:none}
-  .bar .pt-note{position:absolute;left:12px;top:calc(100% + 8px);z-index:5;pointer-events:none}
+  .bar{flex-wrap:wrap;gap:0 4px;padding:8px 12px}
+  #q{padding:0 8px}
+  #fltBtn,#keyBtn{padding:0 9px}
+  #q{flex:1 1 0;width:auto;min-width:0}
+  .bar>.lab,.bar>.seg,.stats{display:none}
+  .grow{flex:0 0 100%;height:0}
+  .bar .pt-note{margin-top:6px}
+  #keyBtn{display:inline-flex;align-items:center;gap:8px}
+  #keyBtn::after{content:"";width:6px;height:6px;border:solid var(--pt-text-2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  #keyBtn[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
   .mw{position:static}
-  .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px);max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto}
+  .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto}
   .pcolor{display:block}
   .wrap{grid-template-columns:minmax(0,1fr)}
   #side{position:absolute;left:0;right:0;bottom:0;max-height:58%;z-index:10;border-left:0;border-top:1px solid var(--line);
-    border-radius:12px 12px 0 0;background:var(--panel);box-shadow:0 -10px 28px rgba(1,4,9,.55)}
-  #side.empty{left:12px;right:auto;bottom:12px;max-width:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:8px;
-    box-shadow:0 8px 24px rgba(1,4,9,.5)}
-  #key>summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;list-style:none;cursor:pointer;
-    color:var(--ink);font-size:13px;background:var(--panel)}
-  #key>summary::-webkit-details-marker{display:none}
-  #key>summary::after{content:"";width:6px;height:6px;border:solid var(--pt-text-2);border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
-  #key[open]>summary::after{transform:translateY(-2px) rotate(225deg)}
-  #key>div{padding:4px 14px 12px;width:min(300px,calc(100vw - 24px))}
+    border-radius:12px 12px 0 0;background:var(--panel);box-shadow:var(--pt-shadow)}
+  #side.empty{display:none}
+  .how{margin-right:36px}
 }
 </style>
 </head>
@@ -208,6 +213,7 @@ h2 .dia{width:9px;height:9px}
       </div>
     </div>
   </span>
+  <button id="keyBtn" type="button" aria-expanded="false" aria-controls="side">Key</button>
   <span class="grow"></span>
   <span class="stats" id="hdrStats"></span>
   <span class="pt-note" title="Literature-derived mechanism map. Not evidence, not treatment guidance.">Hypothesis · not medical advice</span>
@@ -531,8 +537,11 @@ const P=[
 const WATCHLIST=[];
 /* ========================= END DATA ========================= */
 
-/* colour groups (display only): the site gives categories eight hues, so the 18 families share five, one per
-   group, and the families of a group sit side by side around the ring */
+/* color groups (display only): the families of a group sit side by side around the ring. A family's hue means
+   what it means on the Brain map: dopamine indigo, the other monoamines and arousal orange, glutamate and GABA
+   green, energy, metabolism and endocrine brown, growth and repair rose, immune ochre, peptide and lipid
+   signaling violet. c is the group's own hue; FAM_HUE gives the families that differ from it theirs, and such a
+   group shows every hue it holds in its key heading. */
 const GROUPS=[
  {id:'mono', n:'Monoamines & arousal',      c:'--pt-k5', f:['dopa','sero','arou']},
  {id:'amino',n:'Glutamate & GABA',          c:'--pt-k1', f:['gaba','glut']},
@@ -540,8 +549,9 @@ const GROUPS=[
  {id:'grow', n:'Growth, repair & immune',   c:'--pt-k6', f:['endo','troph','regen','hair','imm']},
  {id:'pept', n:'Peptide & lipid signaling', c:'--pt-k3', f:['pep','opio','ecb','mcr']}
 ];
+const FAM_HUE={dopa:'--pt-k7',endo:'--pt-k2',troph:'--pt-k4',regen:'--pt-k4',hair:'--pt-k4'};
 const byId={},catNode={},CATN={},VEND={};
-CATS.forEach(c=>{c.g=GROUPS.find(g=>g.f.includes(c.id))||GROUPS[0];CATN[c.id]=c});
+CATS.forEach(c=>{c.g=GROUPS.find(g=>g.f.includes(c.id))||GROUPS[0];c.hue=FAM_HUE[c.id]||c.g.c;CATN[c.id]=c});
 VENDORS.forEach(v=>VEND[v.id]=v);
 /* ring order: group by group; a family missing from GROUPS goes last */
 const RING_ORDER=GROUPS.flatMap(g=>g.f).filter(id=>CATN[id]).concat(CATS.map(c=>c.id).filter(id=>!GROUPS.some(g=>g.f.includes(id))));
@@ -559,7 +569,7 @@ CATS.forEach(c=>{
 const vNode={};
 VENDORS.forEach((v,i)=>{
   const a=-Math.PI/2+i*2*Math.PI/VENDORS.length;
-  const nd={id:'v_'+v.id,k:'ven',n:v.n,lb:short(v.n),d:v.desc,r:28,x:Math.cos(a)*165,y:Math.sin(a)*165,ax:Math.cos(a)*165,ay:Math.sin(a)*165,vendor:v.id,vx:0,vy:0,hidden:false};
+  const nd={id:'v_'+v.id,k:'ven',n:v.n,lb:short(v.n),d:v.desc,r:18,x:Math.cos(a)*165,y:Math.sin(a)*165,ax:Math.cos(a)*165,ay:Math.sin(a)*165,vendor:v.id,vx:0,vy:0,hidden:false};
   nodes.push(nd);vNode[v.id]=nd;
 });
 P.forEach(p=>{
@@ -576,17 +586,19 @@ edges.forEach(e=>{e.a.nb.add(e.b);e.b.nb.add(e.a)});
 /* ========================= THEME ========================= */
 /* every canvas colour and the canvas font come from the site's CSS tokens (chrome.css) */
 let T={v:{},f:{}};
-let F_VEN,F_CAT,F_PROD,F_FOCUS;
+let F_VEN,F_CAT,F_CAT_DIM,F_PROD,F_FOCUS,FONT;
 function readTheme(){
   /* the viewer's own variables (its <style>) stand in if the shared tokens are missing */
   const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();
   T={bg:g('--pt-bg')||g('--bg'),line2:g('--pt-line-2')||g('--line'),ink:g('--pt-text')||g('--ink'),ink2:g('--ink2'),
-    grey:g('--pt-c8')||g('--muted'),accent:g('--pt-accent')||g('--ink'),raised:g('--pt-panel-2')||g('--chip'),v:{},f:{}};
+    grey:g('--pt-c8')||g('--muted'),edge:g('--pt-text-3')||g('--muted'),accent:g('--pt-accent')||g('--ink'),raised:g('--pt-panel-2')||g('--chip'),v:{},f:{}};
   VENDORS.forEach(v=>T.v[v.id]=g(v.c)||T.grey);
-  CATS.forEach(c=>T.f[c.id]=g(c.g.c)||T.grey);
-  const font=' '+(g('--pt-font')||'system-ui,sans-serif');
-  F_VEN='600 13px'+font;F_CAT='600 12px'+font;F_PROD='12px'+font;F_FOCUS='600 13px'+font;
+  CATS.forEach(c=>T.f[c.id]=g(c.hue)||T.grey);
+  FONT=' '+(g('--pt-font')||'system-ui,sans-serif');
+  F_VEN='600 12px'+FONT;F_PROD='12px'+FONT;F_FOCUS='600 13px'+FONT;F_CAT='600 13px'+FONT;F_CAT_DIM='13px'+FONT;
 }
+/* family labels: the map's main labels, a size up on a wide canvas */
+function catFont(){const s=W/DPR<600?'12px':'13px';F_CAT='600 '+s+FONT;F_CAT_DIM=s+FONT}
 readTheme();
 /* hues go to whichever the dots are colored by: vendors are neutral gray while coloring by family, and
    families are neutral gray while coloring by vendor, so no hue means two things at once */
@@ -636,7 +648,7 @@ function resize(){
   const r=cv.getBoundingClientRect();
   W=Math.max(1,Math.round(r.width*dpr));H=Math.max(1,Math.round(r.height*dpr));
   cv.width=W;cv.height=H;   /* this clears the canvas, so a redraw must follow */
-  invalidate();
+  catFont();invalidate();
 }
 let autoFit=true;   /* keep the whole map in view on window resizes until the user pans or zooms */
 /* the canvas changes size with the window and with the toolbar (Filters opening on a phone) */
@@ -688,36 +700,68 @@ function w2s(x,y){return[(x-view.x)*view.z+CXP(),(y-view.y)*view.z+CYP()]}
 /* the farthest zoom-out (fit, wheel and pinch): low enough that the whole map fits a phone-width canvas */
 const MIN_Z=0.15;
 
-/* fit: the largest zoom at which every point and every vendor and family label sits inside the canvas with
-   padding (labels keep their screen size, so this is searched, not computed), centred on what is shown */
+/* fit: the largest zoom at which every point and every family label sits inside the canvas with padding (labels
+   keep their screen size, so this is searched, not computed), centred on what is shown */
+const fitPad=()=>W/DPR<600?8:20;
+/* the screen box of every shown point and family label at zoom z, with the view at the origin */
+function mapBox(z){
+  view.z=z;view.x=0;view.y=0;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  const add=b=>{x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])};
+  for(const nd of nodes){
+    if(nd.hidden)continue;
+    const[sx,sy]=w2s(nd.x,nd.y),r=sr(nd)+2;add([sx-r,sy-r,sx+r,sy+r]);
+    if(nd.k==='cat')add(labelBox(nd,nd.lb,F_CAT,LH_CAT,rimPos(nd)));
+  }
+  return[x0,y0,x1,y1];
+}
 function fitView(){
-  const vis=nodes.filter(nd=>!nd.hidden);
-  if(!vis.length){invalidate();return}
-  const Wc=W/DPR,Hc=H/DPR,pad=Wc<600?8:20,ins=overlayInsets(),pT=pad+ins.t,pB=pad+ins.b;
-  const ext=z=>{
-    view.z=z;view.x=0;view.y=0;
-    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-    const add=b=>{x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])};
-    for(const nd of vis){
-      const[sx,sy]=w2s(nd.x,nd.y),r=sr(nd)+2;add([sx-r,sy-r,sx+r,sy+r]);
-      if(nd.k==='cat')add(labelBox(nd,nd.lb,F_CAT,LH_CAT,rimPos(nd)));
-      else if(nd.k==='ven'&&!hubLetters())add(labelBox(nd,nd.lb,F_VEN,LH_VEN,venSpots(nd)[0]));
-    }
-    return[x0,y0,x1,y1];
-  };
+  if(!nodes.some(nd=>!nd.hidden)){invalidate();return}
+  const Wc=W/DPR,Hc=H/DPR,pad=fitPad();
   let lo=MIN_Z,hi=3.5;
-  for(let i=0;i<22;i++){const m=(lo+hi)/2,b=ext(m);if(b[2]-b[0]<=Wc-2*pad&&b[3]-b[1]<=Hc-pT-pB)lo=m;else hi=m}
-  const b=ext(lo);
-  view.x=((b[0]+b[2])/2-CXP())/lo;view.y=((b[1]+b[3])/2-(pT+Hc-pB)/2)/lo;
+  for(let i=0;i<22;i++){const m=(lo+hi)/2,b=mapBox(m);if(b[2]-b[0]<=Wc-2*pad&&b[3]-b[1]<=Hc-2*pad)lo=m;else hi=m}
+  const b=mapBox(lo);
+  view.x=((b[0]+b[2])/2-CXP())/lo;view.y=((b[1]+b[3])/2-CYP())/lo;
   invalidate();
 }
-/* on a phone the notice sits over the map's top and the Key button at its bottom; the fit keeps clear of them */
-const PHONE=matchMedia('(max-width:760px)');
-function overlayInsets(){
-  if(!PHONE.matches)return{t:0,b:0};
-  const c=cv.getBoundingClientRect(),n=document.querySelector('.bar .pt-note').getBoundingClientRect();
-  return{t:Math.max(0,n.bottom-c.top),b:40};
+/* a portrait canvas (a phone) gets the family ring as an upright oval, the families evenly spaced along it: the
+   family labels need room at the sides, and the height would otherwise go unused. The vendor hubs spread with it. */
+const OVAL={rx:RING*0.64,ry:0};
+function ovalLayout(){
+  const{rx,ry}=OVAL,N=720,ts=[],ss=[0];
+  for(let i=0;i<=N;i++)ts.push(-Math.PI/2+i*TAU/N);
+  for(let i=1;i<=N;i++)ss.push(ss[i-1]+Math.hypot(rx*(Math.cos(ts[i])-Math.cos(ts[i-1])),ry*(Math.sin(ts[i])-Math.sin(ts[i-1]))));
+  CATS.forEach(c=>{
+    const cn=catNode[c.id],at=RING_ORDER.indexOf(c.id)*ss[N]/CATS.length;
+    let i=0;while(i<N&&ss[i]<at)i++;
+    cn.ax=cn.x=Math.cos(ts[i])*rx;cn.ay=cn.y=Math.sin(ts[i])*ry;
+  });
+  VENDORS.forEach((v,i)=>{
+    const nd=vNode[v.id],a=-Math.PI/2+i*TAU/VENDORS.length;
+    nd.ax=nd.x=Math.cos(a)*206;nd.ay=nd.y=Math.sin(a)*206*ry/rx/1.53;
+  });
 }
+/* then the width sets the fit, so the oval is made taller, a step at a time, until the fitted map fills the
+   height as well; the families are spaced evenly again along the taller oval and their points move with them */
+function fillHeight(){
+  const Hc=H/DPR,pad=fitPad();
+  for(let pass=0;pass<5;pass++){
+    fitView();
+    const z=view.z,b=mapBox(z),spare=Hc-2*pad-(b[3]-b[1]);
+    if(spare<12)break;
+    OVAL.ry*=1+0.9*spare/z/(2*OVAL.ry);
+    const was={};for(const id in catNode)was[id]=[catNode[id].x,catNode[id].y];
+    ovalLayout();
+    for(const nd of nodes)if(nd.k==='prod'){
+      let dx=0,dy=0;
+      for(const cid of nd.c){dx+=catNode[cid].x-was[cid][0];dy+=catNode[cid].y-was[cid][1]}
+      nd.x+=dx/nd.c.length;nd.y+=dy/nd.c.length;
+    }
+    settled=0;for(let i=0;i<300&&settled<120;i++)step();
+  }
+  fitView();
+}
+const PHONE=matchMedia('(max-width:760px)');
 /* the canvas height left visible above a phone's details sheet */
 function sheetTop(){
   const Hc=H/DPR;
@@ -733,9 +777,9 @@ const TAU=Math.PI*2;
 const PZ=1.1;          /* zoom at which compounds get labels (where they fit) */
 const labelHits=[];    /* screen-space label boxes from the last frame, so labels are clickable */
 /* on-screen radius [min, max] in px: compounds grow with zoom only up to a cap (zooming in spreads them apart
-   instead of inflating them); vendor hubs never shrink below a readable size. A phone-width canvas gets smaller
+   instead of inflating them); vendor hubs stay small and fixed, so the families lead. A phone-width canvas gets smaller
    hubs and a floor for compounds, so the fitted map still shows its points. */
-const SIZE={prod:[0,7],ven:[14,22],cat:[10,16]},SIZE_NARROW={prod:[1.8,7],ven:[10,22],cat:[8,16]};
+const SIZE={prod:[0,7],ven:[10,10],cat:[13,17]},SIZE_NARROW={prod:[2.2,7],ven:[9,9],cat:[9,16]};
 const sr=nd=>{const[lo,hi]=(W/DPR<600?SIZE_NARROW:SIZE)[nd.k];return Math.max(lo,Math.min(nd.r*view.z,hi))};
 /* label line heights; a label longer than WRAP characters wraps (to two lines for every name in the data) */
 const LH_VEN=16,LH_CAT=15,LH_PROD=15,WRAP=24;
@@ -751,7 +795,8 @@ function draw(){
      focused node's links, drawn stronger in the color the dots are colored by (gray for the other kind) */
   const fam=colorBy==='family';
   if(!em){
-    ctx.lineWidth=1/z;ctx.strokeStyle=T.grey;ctx.globalAlpha=0.24;
+    const narrow=W/DPR<600;
+    ctx.lineWidth=(narrow?1.2:1)/z;ctx.strokeStyle=T.edge;ctx.globalAlpha=narrow?0.36:0.3;
     ctx.beginPath();
     for(const e of edges){
       if(e.k!=='cat'||e.a.hidden||e.b.hidden||(searchQ&&!(mapMatch(e.a)&&mapMatch(e.b))))continue;
@@ -766,7 +811,7 @@ function draw(){
       if(e.k==='ven'){
         const mx=(e.a.x+e.b.x)/2+(e.a.y-e.b.y)*0.06,my=(e.a.y+e.b.y)/2+(e.b.x-e.a.x)*0.06;
         ctx.quadraticCurveTo(mx,my,e.b.x,e.b.y);
-        ctx.strokeStyle=fam?T.grey:vcol(e.b.vendor);ctx.globalAlpha=one?0.9:0.6;
+        ctx.strokeStyle=fam?T.edge:vcol(e.b.vendor);ctx.globalAlpha=one?0.8:0.5;
       }else{
         ctx.lineTo(e.b.x,e.b.y);
         ctx.strokeStyle=fam?fcol(e.b.cid):T.grey;ctx.globalAlpha=one?0.9:0.7;
@@ -776,8 +821,9 @@ function draw(){
   }
   ctx.globalAlpha=1;
 
-  for(const nd of nodes){
-    if(nd.hidden)continue;
+  /* the family markers go last, on top of their own points, so each cluster shows its family */
+  for(const top of [false,true])for(const nd of nodes){
+    if(nd.hidden||(nd.k==='cat')!==top)continue;
     let a=(!em||nd===em||em.nb.has(nd))?1:0.12;
     if(searchQ&&!mapMatch(nd)&&!prodLink(nd,em))a*=0.15;
     ctx.globalAlpha=a;
@@ -788,11 +834,11 @@ function draw(){
       ctx.fillStyle=fam?fcol(nd.cid):T.grey;diamond(nd.x,nd.y,R);ctx.fill();
       ctx.strokeStyle=T.ink;ctx.lineWidth=1.3/z;ctx.globalAlpha=a*0.6;ctx.stroke();
     }else if(nd.k==='ven'){
-      /* a vendor hub: filled with its color while coloring by vendor, otherwise a raised disc with a grey ring;
-         its letter goes inside (drawLabels) */
-      disc(nd.x,nd.y,R+2/z,T.bg);
-      if(!fam)disc(nd.x,nd.y,R,vcol(nd.vendor));
-      else{disc(nd.x,nd.y,R,T.raised);ctx.strokeStyle=T.grey;ctx.lineWidth=1.5/z;ctx.beginPath();ctx.arc(nd.x,nd.y,R-0.75/z,0,TAU);ctx.stroke()}
+      /* a vendor hub: small and quiet, an outline on the paper with no fill (the outline takes the vendor's color
+         only while dots go by vendor); its letter goes inside (drawLabels). The families are the map's subject. */
+      disc(nd.x,nd.y,R+1.5/z,T.bg);
+      ctx.strokeStyle=fam?T.edge:vcol(nd.vendor);ctx.lineWidth=(fam?1.25:2.5)/z;
+      ctx.beginPath();ctx.arc(nd.x,nd.y,R-(fam?0.6:1.25)/z,0,TAU);ctx.stroke();
     }else drawCompound(nd,R);
     /* search hit: a dashed ring on every compound whose name or mechanism text contains the query */
     if(searchQ&&nd.k==='prod'&&match(nd)){
@@ -854,15 +900,21 @@ function drawLabels(em){
     const on=focus||prodLink(nd,em)||((!em||em.nb.has(nd))&&(!searchQ||match(nd)));
     const txt=focus?nd.n:nd.lb;
     if(nd.k==='cat'){
-      placeLabel(nd,txt,F_CAT,focus?T.ink:T.ink2,on?1:0.3,rimSpots(nd),LH_CAT,placed,null,focus);
+      /* a family out of focus keeps a readable label, a step quieter (never fainter than the muted text). The
+         label goes where it is clear of other families' points as well as of labels; failing that, of labels only */
+      const font=on?F_CAT:F_CAT_DIM,col=focus?T.ink:on?T.ink2:T.edge,sp=rimSpots(nd);
+      if(!placeLabel(nd,txt,font,col,1,sp,LH_CAT,placed,dots.filter(d=>!nd.nb.has(d.nd)),false))
+        placeLabel(nd,txt,font,col,1,sp,LH_CAT,placed,null,focus);
     }else if(nd.k==='ven'){
-      /* the vendor's letter inside its hub; a phone-width canvas shows the name beside it only while focused */
+      /* the vendor's letter, quiet, inside its hub; the name beside it only while the vendor or one of its items
+         is in focus */
       const[sx,sy]=w2s(nd.x,nd.y),r=sr(nd),b=[sx-r,sy-r,sx+r,sy+r];
-      ctx.font=F_VEN;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=on?1:0.3;
-      ctx.fillStyle=colorBy==='vendor'?T.bg:T.ink;ctx.fillText(nd.lb.split(' ').pop(),sx,sy+0.5);ctx.textBaseline='top';
+      /* a faded hub drops its letter rather than show faint text */
+      ctx.font=F_VEN;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=1;
+      ctx.fillStyle=focus?T.ink:T.edge;if(on)ctx.fillText(nd.lb.split(' ').pop(),sx,sy+0.5);ctx.textBaseline='top';
       placed.push(b);labelHits.push({nd,b});
-      if(hubLetters()&&!focus)continue;
-      placeLabel(nd,txt,F_VEN,T.ink,on?1:0.3,venSpots(nd),LH_VEN,placed,null,focus);
+      if(!focus&&!(em&&em.k==='prod'&&em.nb.has(nd)))continue;
+      placeLabel(nd,txt,focus?F_FOCUS:F_PROD,focus?T.ink:T.ink2,1,venSpots(nd),LH_VEN,placed,null,focus);
     }else{
       const[sx,sy]=w2s(nd.x,nd.y),rr=sr(nd);
       placeLabel(nd,txt,focus?F_FOCUS:F_PROD,focus?T.ink:T.ink2,1,
@@ -872,15 +924,11 @@ function drawLabels(em){
   }
   ctx.globalAlpha=1;
 }
-/* the controls over the canvas (zoom stack; on a phone the notice and the Key button): labels keep off them */
-const ZOOM=document.querySelector('.zoom'),NOTE=document.querySelector('.bar .pt-note');
+/* the one control over the canvas (the zoom stack): labels keep off it */
+const ZOOM=document.querySelector('.zoom');
 function overlayBoxes(){
-  const c=cv.getBoundingClientRect(),out=[];
-  for(const el of [ZOOM,PHONE.matches?NOTE:null,PHONE.matches&&side.classList.contains('empty')?side:null]){
-    if(!el)continue;const r=el.getBoundingClientRect();
-    if(r.width&&r.bottom>c.top)out.push([r.left-c.left-4,r.top-c.top-4,r.right-c.left+4,r.bottom-c.top+4]);
-  }
-  return out;
+  const c=cv.getBoundingClientRect(),r=ZOOM.getBoundingClientRect();
+  return r.width?[[r.left-c.left-4,r.top-c.top-4,r.right-c.left+4,r.bottom-c.top+4]]:[];
 }
 /* vendor labels sit on the hub's outer side (away from the center), so neighboring hubs' labels spread apart */
 function venSpots(nd){
@@ -894,18 +942,24 @@ function wantsLabel(nd,em){
   if(em&&!em.nb.has(nd))return false;
   return view.z>=PZ||!!searchQ;
 }
-/* family labels sit just outside their own cluster, along the ring's radius */
+/* family labels sit just outside their own cluster, along the ring's outward normal (the radius on the circle;
+   on the phone's tall oval the normal, which puts the side families' labels beside them, not above) */
+function famDir(cn){
+  let x=cn.ax,y=cn.ay;
+  if(OVAL.ry){x/=OVAL.rx*OVAL.rx;y/=OVAL.ry*OVAL.ry}
+  const L=Math.hypot(x,y)||1;return[x/L,y/L];
+}
 function rimPos(cn){
-  const L=Math.hypot(cn.ax,cn.ay)||1,ux=cn.ax/L,uy=cn.ay/L;
-  let ext=L+sr(cn)/view.z;
-  for(const m of cn.nb){if(m.hidden||m.k!=='prod')continue;const d=m.x*ux+m.y*uy+sr(m)/view.z;if(d>ext)ext=d}
-  const[x,y]=w2s(ux*ext,uy*ext);
+  const[ux,uy]=famDir(cn);
+  let ext=sr(cn)/view.z;
+  for(const m of cn.nb){if(m.hidden||m.k!=='prod')continue;const d=(m.x-cn.x)*ux+(m.y-cn.y)*uy+sr(m)/view.z;if(d>ext)ext=d}
+  const[x,y]=w2s(cn.x+ux*ext,cn.y+uy*ext);
   return[x+ux*6,y+uy*6,ux>0.15?'left':ux<-0.15?'right':'center',uy>0.3?'top':uy<-0.3?'bottom':'middle'];
 }
-/* where a family label may go when its rim spot is taken: further out along the same radius (a label moved
-   sideways would sit beside the wrong cluster) */
+/* where a family label may go when its rim spot is taken: further out the same way (a label moved sideways
+   would sit beside the wrong cluster) */
 function rimSpots(cn){
-  const r=rimPos(cn),L=Math.hypot(cn.ax,cn.ay)||1,ux=cn.ax/L,uy=cn.ay/L;
+  const r=rimPos(cn),[ux,uy]=famDir(cn);
   const mv=(dx,dy)=>[r[0]+dx,r[1]+dy,r[2],r[3]];
   return[r,mv(ux*14,uy*14),mv(ux*28,uy*28)];
 }
@@ -926,7 +980,6 @@ const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 /* the width a label wraps at: a long name takes two lines; on a phone-width canvas family labels may take two
    as well, which keeps the fitted map larger */
 const labelCap=(nd,txt)=>nd.k==='cat'&&W/DPR<600?84:String(txt).length>WRAP?172:1e4;
-const hubLetters=()=>W/DPR<600;
 /* the screen box of a label at spot [x, y, align, baseline] */
 function labelBox(nd,txt,font,lh,[x,y,al,bl]){
   const{lines,w}=wrapText(font,txt,labelCap(nd,txt)),h=lines.length*lh;
@@ -949,7 +1002,7 @@ function placeLabel(nd,txt,font,color,alpha,spots,lh,placed,dots,force){
   const free=b=>!placed.some(p=>overlaps(b,p))&&!(dots&&dots.some(d=>d.nd!==nd&&overlaps(b,d.b)));
   let spot=null;
   for(const s of spots){const t=inside(s);if(free(labelBox(nd,txt,font,lh,t))){spot=t;break}}
-  if(!spot){if(!force)return;spot=inside(spots[0])}
+  if(!spot){if(!force)return false;spot=inside(spots[0])}
   const b=labelBox(nd,txt,font,lh,spot),x=spot[0],y0=b[1]+1;
   placed.push(b);labelHits.push({nd,b});
   ctx.font=font;ctx.textAlign=spot[2];ctx.globalAlpha=alpha;
@@ -957,6 +1010,7 @@ function placeLabel(nd,txt,font,color,alpha,spots,lh,placed,dots,force){
   lines.forEach((l,i)=>ctx.strokeText(l,x,y0+i*lh));
   ctx.fillStyle=color;
   lines.forEach((l,i)=>ctx.fillText(l,x,y0+i*lh));
+  return true;
 }
 
 /* ========================= INTERACTION ========================= */
@@ -999,7 +1053,7 @@ window.addEventListener('mouseup',e=>{
     if(moved<=3)select(drag);
     drag.pinned=false;drag=null;invalidate();
   }else if(panDrag){
-    if(moved<=3&&e.target===cv)select(null);
+    if(moved<=3&&e.target===cv){keyOpen=false;select(null)}
     panDrag=null;cv.style.cursor='grab';
   }
 });
@@ -1054,7 +1108,7 @@ function touchEnd(e){
   e.preventDefault();
   if(!tch||e.touches.length)return;   /* a pinch ends when its last finger lifts */
   const t=tch;touchRelease();tch=null;
-  if(e.type==='touchend'&&!t.pinch&&!t.moved)select(t.nd||null);
+  if(e.type==='touchend'&&!t.pinch&&!t.moved){if(!t.nd)keyOpen=false;select(t.nd||null)}
 }
 cv.addEventListener('touchend',touchEnd,{passive:false});
 cv.addEventListener('touchcancel',touchEnd,{passive:false});
@@ -1071,6 +1125,8 @@ window.addEventListener('keydown',e=>{
     });
     return;
   }
+  /* the phone's key sheet takes the next Esc */
+  if(keyOpen&&PHONE.matches){keyOpen=false;updateSidebar();keyBtn.focus();return}
   select(null);q.value='';searchQ='';deepHit.clear();updateSidebar();
 });
 
@@ -1144,7 +1200,7 @@ function recomputeDeep(){
 const mapMatch=nd=>match(nd)||deepHit.has(nd.id);
 const deepList=()=>[...deepHit.keys()].sort((a,b)=>byName(byId[a],byId[b])).map(id=>byId[id]).filter(Boolean);
 const q=document.getElementById('q');
-q.addEventListener('input',()=>{searchQ=q.value.trim().toLowerCase();searchCard=false;recomputeDeep();updateSidebar()});
+q.addEventListener('input',()=>{searchQ=q.value.trim().toLowerCase();searchCard=false;keyOpen=false;recomputeDeep();updateSidebar()});
 q.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&searchQ){
     const m=matchList(),first=m[0]||deepList()[0];
@@ -1344,7 +1400,7 @@ const byFam=()=>colorBy==='family';
 /* family swatch: its color while dots are colored by family, neutral gray otherwise */
 const diaHtml=cid=>'<span class="dia"'+(byFam()?' style="background:'+fcol(cid)+'"':'')+'></span>';
 /* vendor swatch: its color while dots are colored by vendor, a neutral ring (as its hub on the map) otherwise */
-const hubDot=(id,cls='')=>'<span class="vh'+cls+(byFam()?'"':' c" style="background:'+vcol(id)+'"')+' aria-hidden="true">'+esc(VEND[id].n.split(' ').pop())+'</span>';
+const hubDot=(id,cls='')=>'<span class="vh'+cls+(byFam()?'"':' c" style="--vc:'+vcol(id)+'"')+' aria-hidden="true">'+esc(VEND[id].n.split(' ').pop())+'</span>';
 /* sorting: names ignore a leading "(−)-" / "(RAC)-" prefix and compare numbers naturally */
 const sortKey=s=>s.replace(/^\([^)]*\)-?\s*/,'');
 const byName=(a,b)=>sortKey(a.n).localeCompare(sortKey(b.n),undefined,{numeric:true,sensitivity:'base'});
@@ -1389,6 +1445,8 @@ function bindRows(){
   if(x)x.addEventListener('click',()=>select(null));
   const clr=side.querySelector('[data-clear]');
   if(clr)clr.addEventListener('click',()=>{q.value='';searchQ='';deepHit.clear();updateSidebar();q.focus()});
+  const kx=side.querySelector('[data-keyclose]');
+  if(kx)kx.addEventListener('click',()=>{keyOpen=false;updateSidebar();keyBtn.focus()});
   const back=side.querySelector('[data-results]');
   if(back)back.addEventListener('click',()=>{searchCard=false;updateSidebar();side.scrollTop=0});
 }
@@ -1428,7 +1486,7 @@ function prodHtml(nd){
       '<dt>'+(nd.v.length>1?'Vendors':'Vendor')+'</dt><dd>'+vend+'</dd>'+
       '<dt>'+(nd.c.length>1?'Families':'Family')+'</dt><dd>'+fam+'</dd>'+
     '</dl>'+
-    '<div class="k">Pharmacodynamics</div><div class="mech">'+markText(nd.d)+'</div>'+
+    '<div class="k">How it acts</div><div class="mech">'+markText(nd.d)+'</div>'+
     '<p class="note">Status reflects development reality, not vendor claims.</p>';
 }
 function vendorHtml(nd){
@@ -1442,7 +1500,7 @@ function vendorHtml(nd){
   return CLOSE+'<h2>'+hubDot(nd.vendor,' lg')+esc(v.n)+'</h2>'+
     '<div class="sub">'+ps.length+' items'+(visibleV[nd.vendor]?'':' · hidden on the map')+'</div>'+
     '<div class="k">About</div><div class="mech">'+esc(v.desc)+'</div>'+
-    '<div class="k">Family coverage</div>'+cov.map(x=>row(catNode[x.c.id],x.n,byFam())).join('')+
+    '<div class="k">Families</div>'+cov.map(x=>row(catNode[x.c.id],x.n,byFam())).join('')+
     '<div class="k">Items · '+(byFam()?'by family':'A–Z')+'</div>'+items.map(p=>row(p,null,byFam())).join('');
 }
 function catHtml(nd){
@@ -1454,7 +1512,7 @@ function catHtml(nd){
   const ps=P.filter(p=>p.c.split(' ').includes(nd.cid)).map(p=>byId[p.id]).sort(byV?(a,b)=>first(a)-first(b)||byName(a,b):byName);
   return CLOSE+'<h2>'+(byFam()?diaHtml(nd.cid):'')+esc(c.n)+'</h2>'+
     '<div class="sub">'+ps.length+' items</div>'+
-    '<div class="k">Scope</div><div class="mech">'+esc(c.d)+'</div>'+
+    '<div class="k">What it covers</div><div class="mech">'+esc(c.d)+'</div>'+
     '<div class="k">Members · '+(byV?'by vendor':'A–Z')+'</div>'+ps.map(p=>row(p,null,byV?'vendor':false)).join('');
 }
 /* ---- "Not on the map" (the watchlist): a collapsed <details> at the end of the overview. Group headers carry
@@ -1488,38 +1546,47 @@ function overviewHtml(){
     return{c,n};
   }).sort((a,b)=>b.n-a.n||a.c.n.localeCompare(b.c.n));
   const famRows=xs=>xs.map(x=>row(catNode[x.c.id],x.n,byFam())).join('');
+  /* a group's heading shows each hue its families wear, in ring order, and its families are listed hue by hue */
   const fams=!byFam()?famRows(fs):GROUPS.map(g=>{
-    const xs=fs.filter(x=>x.c.g===g);
-    return xs.length?'<div class="grp"><span class="sw" style="background:'+fcol(xs[0].c.id)+'"></span>'+esc(g.n)+'</div>'+famRows(xs):'';
+    const hues=[...new Set(g.f.filter(id=>CATN[id]).map(id=>CATN[id].hue))];
+    const xs=fs.filter(x=>x.c.g===g).sort((a,b)=>hues.indexOf(a.c.hue)-hues.indexOf(b.c.hue));
+    const shown=hues.filter(h=>xs.some(x=>x.c.hue===h));
+    return xs.length?'<div class="grp"><span class="sws">'+shown.map(h=>'<span class="sw" style="background:'+fcol(xs.find(x=>x.c.hue===h).c.id)+'"></span>').join('')+'</span>'+esc(g.n)+'</div>'+famRows(xs):'';
   }).join('');
   const off=VENDORS.filter(v=>!visibleV[v.id]).length;
   const hub=hubDot('oc')+'Vendor';
   const key=byFam()?[
-      dotHtml([fcol('glut')])+'Compound, in its family’s color',
-      dotHtml([fcol('glut')],true)+'Unverified identification',
-      hub,
-      diaHtml('glut')+'Mechanism family']
+      diaHtml('glut')+'Mechanism family',
+      dotHtml([fcol('glut')])+'Item, in its family’s color',
+      dotHtml([fcol('glut')],true)+'Identity not confirmed',
+      hub]
     :[
-      dotHtml([vcol('ec')])+'Compound, in its vendor’s color',
-      dotHtml([vcol('ec'),vcol('oc')])+'More than one vendor',
-      dotHtml([vcol('ec')],true)+'Unverified identification',
-      hub,
-      diaHtml('glut')+'Mechanism family'];
-  const body='<div class="k">Vendors</div>'+vend+
+      diaHtml('glut')+'Mechanism family',
+      dotHtml([vcol('ec')])+'Item, in its vendor’s color',
+      dotHtml([vcol('ec'),vcol('oc')])+'Sold by more than one vendor',
+      dotHtml([vcol('ec')],true)+'Identity not confirmed',
+      hub];
+  /* the families lead: they are what the map is about; the vendors follow */
+  const body='<p class="how">Each dot is one item, grouped by how it acts.</p>'+
     '<div class="k">Mechanism families</div>'+fams+
+    '<div class="k">Vendors</div>'+vend+
     '<div class="k">Symbols</div>'+
     '<div class="key">'+key.map(k=>'<div>'+k+'</div>').join('')+'</div>'+
     '<p class="note">'+(TOUCH_UI?'Tap for details. Pinch to zoom, drag to pan.':'Click for details. Scroll to zoom, drag to pan.')+
       (off?' '+(off===1?'One vendor is':off+' vendors are')+' hidden under Filters.':'')+'</p>'+
     '<p class="note">Sources: six research-chemical stores, names withheld. '+P.filter(p=>p.fl).length+' items carry an unverified flag.</p>'+
     watchlistHtml();
-  return PHONE.matches?'<details id="key"'+(keyOpen?' open':'')+'><summary>Key</summary><div>'+body+'</div></details>':'<div id="key">'+body+'</div>';
+  return (PHONE.matches?'<button class="x" data-keyclose title="Close the key (Esc)" aria-label="Close the key">×</button>':'')+'<div id="key">'+body+'</div>';
 }
-/* the phone's Key sheet keeps its open state across sidebar re-renders */
+/* the phone's Key button (in the toolbar) opens the key as a bottom sheet over whatever the sheet showed; the
+   open state survives sidebar re-renders, and picking an item, searching or tapping empty map closes it */
 let keyOpen=false;
-side.addEventListener('toggle',e=>{if(e.target.id==='key')keyOpen=e.target.open},true);
+const keyBtn=document.getElementById('keyBtn');
+keyBtn.addEventListener('click',()=>{keyOpen=!keyOpen;updateSidebar();side.scrollTop=0});
 function updateSidebar(){
   invalidate();   /* every sidebar-changing action (selection, search, theme, colors, filters) also changes the map */
+  keyBtn.setAttribute('aria-expanded',String(keyOpen&&PHONE.matches));
+  if(keyOpen&&PHONE.matches){side.className='';side.innerHTML=overviewHtml();bindRows();return}
   if(searchQ&&!(selected&&searchCard)){
     const m=matchList(),deep=deepList();
     side.innerHTML='<button class="x" data-clear title="Clear the search (Esc)" aria-label="Clear the search">×</button>'+
@@ -1545,6 +1612,7 @@ function updateSidebar(){
 }
 function select(nd){
   selected=nd;searchCard=!!nd;
+  if(nd)keyOpen=false;
   updateSidebar();
   side.scrollTop=0;
   if(nd&&!nd.hidden&&PHONE.matches){
@@ -1569,25 +1637,13 @@ addEventListener('hashchange',openFromHash);
 
 PHONE.addEventListener('change',()=>{updateSidebar();if(autoFit)fitView()});
 document.getElementById('hdrStats').textContent=
-  VENDORS.length+' vendors · '+P.length+' items · '+CATS.length+' families';
+  CATS.length+' families · '+P.length+' items · '+VENDORS.length+' vendors';
 
 /* ========================= INIT ========================= */
 readTheme();
 resize();
-/* a portrait canvas (a phone) gets the family ring as an upright oval, the families evenly spaced along it:
-   the family labels need room at the sides, and the height would otherwise go unused */
-if(W<H*0.95){
-  /* the oval's height follows the canvas (a tall phone canvas gets a taller one), and the vendor hubs spread with it */
-  const st=Math.min(3,Math.max(1.53,H/W*1.3)),rx=RING*0.76,ry=rx*st,N=720,ts=[],ss=[0];
-  for(let i=0;i<=N;i++)ts.push(-Math.PI/2+i*TAU/N);
-  for(let i=1;i<=N;i++)ss.push(ss[i-1]+Math.hypot(rx*(Math.cos(ts[i])-Math.cos(ts[i-1])),ry*(Math.sin(ts[i])-Math.sin(ts[i-1]))));
-  CATS.forEach(c=>{
-    const cn=catNode[c.id],at=RING_ORDER.indexOf(c.id)*ss[N]/CATS.length;
-    let i=0;while(i<N&&ss[i]<at)i++;
-    cn.ax=cn.x=Math.cos(ts[i])*rx;cn.ay=cn.y=Math.sin(ts[i])*ry;
-  });
-  VENDORS.forEach(v=>{const nd=vNode[v.id];nd.ay=nd.y=nd.ay*st/1.53});
-}
+/* there a family marker is large next to its points, so they keep a little further from it, clear of its tips */
+if(W<H*0.95){OVAL.ry=OVAL.rx*Math.min(3,Math.max(1.53,H/W*1.3));ovalLayout();for(const id in catNode)catNode[id].r=30}
 P.forEach(p=>{
   const nd=byId[p.id];if(!nd)return;
   const cn=catNode[nd.c[0]];
@@ -1596,7 +1652,7 @@ P.forEach(p=>{
 });
 applyVisibility();
 for(let i=0;i<600&&settled<120;i++)step();   /* settle before the first paint so the map opens still */
-fitView();
+if(W<H*0.95)fillHeight();else fitView();
 updateSidebar();
 openFromHash();
 invalidate();   /* first paint; frame() keeps stepping and drawing only while the physics settles */

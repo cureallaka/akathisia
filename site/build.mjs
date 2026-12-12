@@ -6,9 +6,9 @@
 // worked out from the others; see tools/community-data.mjs), or a viewer file of the wrong
 // type or over the 25 MiB Cloudflare limit.
 //
-// The home page is a gallery of five cards: the patient-report pages and four viewers. The
-// viewers are copied as they are from viewers/<name>/ to dist/viewers/<name>/ and get their own
-// headers (see HEADERS). Card screenshots live in assets/shots/ (tools/screenshots.mjs makes them).
+// The home page: the patient reports with real rows, then the six maps as figures. The viewers
+// are copied as they are from viewers/<name>/ to dist/viewers/<name>/ and get their own headers
+// (see HEADERS). The map figures live in assets/shots/ (tools/screenshots.mjs makes them).
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync, statSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -31,16 +31,15 @@ export const SITE = {
 };
 
 // The security headers. tools/check.mjs holds its own copy of both policies and compares.
-// frame-src 'self': the home page's Live preview frames the viewers.
 const CSP = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'",
-  "manifest-src 'self'", "connect-src 'none'", "media-src 'none'", "object-src 'none'", "frame-src 'self'",
+  "manifest-src 'self'", "connect-src 'none'", "media-src 'none'", "object-src 'none'", "frame-src 'none'",
   "worker-src 'none'", "form-action 'none'", "frame-ancestors 'none'", "base-uri 'none'", "upgrade-insecure-requests",
 ].join("; ");
 // The viewers are single files with inline scripts and styles. Still nothing from other hosts.
 const VIEWER_CSP = [
   "default-src 'none'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:",
-  "font-src 'self' data:", "connect-src 'self'", "frame-ancestors 'self'", "base-uri 'none'", "form-action 'none'",
+  "font-src 'self' data:", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 const HEADERS = `# Cloudflare static-assets response headers for akathisia.ai (written by build.mjs).
 # Rules apply in order. A header set by two matching rules is joined with a comma, and
@@ -57,12 +56,10 @@ const HEADERS = `# Cloudflare static-assets response headers for akathisia.ai (w
   Cross-Origin-Resource-Policy: same-origin
   X-Frame-Options: DENY
 
-# The viewers: their own policy (inline code allowed), and framable by this site only.
+# The viewers: their own policy (inline code allowed). Nothing may frame them.
 /viewers/*
   ! Content-Security-Policy
-  ! X-Frame-Options
   Content-Security-Policy: ${VIEWER_CSP}
-  X-Frame-Options: SAMEORIGIN
 
 # Pages: the browser may keep a copy but checks for a new one on every visit (ETag).
 /
@@ -167,7 +164,7 @@ const TYPE_LABEL = { acute: "Acute", chronic: "Chronic", withdrawal: "Withdrawal
 // Short words for the counts line. Treatment "worse" also counts people who stopped it for side
 // effects (meta.definitions.worse); /method/ says so.
 const T_WORD = { worse: "worse", helped: "helped", no_change: "no change", unclear: "unclear" };
-const S_WORD = { worse: "worse", better: "better", unchanged: "no change", mixed_or_unclear: "mixed or unclear" };
+const S_WORD = { worse: "worse", better: "better", unchanged: "no change", mixed_or_unclear: "unclear" };
 const OUT_CLASS = { helped: "o-good", no_change: "o-none", unclear: "o-unclear", worse: "o-bad",
   better: "o-good", unchanged: "o-none", mixed_or_unclear: "o-unclear" };
 const CLASS_LABEL = { antipsychotic: "Antipsychotic", benzodiazepine: "Benzodiazepine", antiemetic: "Anti-sickness medicine",
@@ -205,7 +202,9 @@ for (const r of CROWS) {
   }
 }
 const reportUrl = (key) => `/reports/${ENTRY.get(key).slug}/`;
-const ENTRIES_AZ = [...ENTRY.values()].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }));
+const azKey = (e) => e.label.replace(/^(an?|the)\s+/i, "");
+const azLabel = (e) => { const s = azKey(e); return s.charAt(0).toUpperCase() + s.slice(1); };
+const ENTRIES_AZ = [...ENTRY.values()].sort((a, b) => azKey(a).localeCompare(azKey(b), "en", { sensitivity: "base" }));
 
 // The stacked bar: an SVG whose geometry is in attributes (no inline style), widths in thousandths
 // of the row's n. "Worse" is always first, so it starts at the same left edge on every row and is
@@ -223,6 +222,7 @@ function bar(o, cats) {
   let shown = 0;
   for (const c of cats) if (Number.isInteger(o[c]) && o[c] > 0) { parts.push({ cls: OUT_CLASS[c], w: (o[c] / o.n) * W }); shown += o[c]; }
   if (hasHidden(o, cats) && o.n - shown > 0) parts.push({ cls: "o-rest", w: ((o.n - shown) / o.n) * W });
+  if (!shown) return "";
   let x = 0;
   const rects = parts.map((p, i) => {
     const w = i < parts.length - 1 ? Math.max(p.w - GAP, 0.5) : p.w;
@@ -234,12 +234,12 @@ function bar(o, cats) {
 }
 // The counts line: "109 worse · 341 helped · 197 no change · 194 unclear". Hidden cells are left
 // out, and "rest not broken down" stands for them (the dashed segment).
-function counts(o, cats, prefix = "") {
+function counts(o, cats, prefix = "", lead = "") {
   const W = cats === S_ORDER ? S_WORD : T_WORD;
   const items = cats.filter((c) => o[c] !== null && o[c] !== undefined)
     .map((c) => `<span class="c"><i class="sw ${OUT_CLASS[c]}" aria-hidden="true"></i>${num(o[c], prefix + c)} ${W[c]}</span>`);
-  if (hasHidden(o, cats)) items.push(`<span class="c c-rest"><i class="sw o-rest" aria-hidden="true"></i>${items.length ? "rest not broken down" : "not broken down, to protect small groups"}</span>`);
-  return `<p class="counts">${items.join(" ")}</p>`;
+  if (hasHidden(o, cats)) items.push(`<span class="c c-rest"><i class="sw o-rest" aria-hidden="true"></i>${items.length ? "rest not broken down" : "too few to break down"}</span>`);
+  return `<p class="counts">${lead ? `<span class="c c-lead">${lead}</span> ` : ""}${items.join(" ")}</p>`;
 }
 // The one caveat every data page carries, with the link to the rest.
 const CAVEAT = `<p class="caveat">Counted by AI from people’s own reports. Not a trial: nearly everything helped about half who tried it. <a href="/method/">How it was counted</a></p>`;
@@ -268,7 +268,7 @@ function causeRow(r) {
   let stop = "";
   // A whole stopped block is null when fewer than 10 people described stopping it ("hidden"),
   // or when it was not counted at all; only the first is worth a line.
-  if (s && s.n !== null) stop = `<p class="sub">${num(s.n, "stopped.n")} stopped or lowered it:</p>` + bar(s, S_ORDER) + counts(s, S_ORDER, "stopped.");
+  if (s && s.n !== null) stop = bar(s, S_ORDER) + counts(s, S_ORDER, "stopped.", `${num(s.n, "stopped.n")} stopped or lowered it:`);
   else if ((s && s.n === null) || r.stopped_status === "hidden") stop = `<p class="sub">Fewer than 10 described stopping it.</p>`;
   return `<li class="trow" data-key="${esc(r.key)}">` +
     `<div class="trow-head"><a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}</a><span class="trow-n">${num(r.n, "n")}<span class="unit"> named it</span></span></div>` +
@@ -311,7 +311,7 @@ if (existsSync(SHOTS)) for (const f of readdirSync(SHOTS).filter((f) => /\.(webp
 const VIEWER_NAMES = { brainmap: "Brain map", engine: "Mechanism map", census: "Target ideas", schema: "Schema map",
   vendormap: "Vendor map", evidence: "Evidence records" };
 const VIEWER_HREF = { schema: "/viewers/schema/#src=both&v=map" };
-const NAV = [["/reports/", "Look up"], ["/treatments/", "Tried"], ["/worse/", "Worse"], ["/causes/", "Causes"], ["/research/", "Research"]];
+const NAV = [["/reports/", "A to Z"], ["/treatments/", "Tried"], ["/causes/", "Causes"], ["/research/", "Research"], ["/method/", "Method"]];
 function chromeHeader(current, name) {
   const cur = (h) => (h === current ? ' aria-current="page"' : "");
   const links = NAV.map(([h, l]) => `<a href="${h}"${cur(h)}>${l}</a>`).join("");
@@ -319,7 +319,7 @@ function chromeHeader(current, name) {
     const h = `/viewers/${k}/`;
     return `<a href="${esc(VIEWER_HREF[k] || h)}"${cur(h)}>${esc(n)}</a>`;
   }).join("");
-  return `<header class="pt-head"><a class="pt-mark" href="/">akathisia.ai</a>` +
+  return `<header class="pt-head"><a class="pt-mark" href="/"><svg class="pt-glyph" viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8.5c2 0 2.4-5 4.3-5s2.2 9 4.4 9 2.3-11 4.6-11 2.1 12 4.4 12 2.2-8 4.2-8 1.8 3 3.1 3"/></svg><span>akathisia.ai</span></a>` +
     (name ? `<span class="pt-sep" aria-hidden="true">/</span><span class="pt-name">${esc(name)}</span>` : "") +
     `<nav class="pt-nav" aria-label="Main">${links}<details class="pt-menu${String(current).startsWith("/viewers/") ? " pt-on" : ""}"><summary><span class="pt-wide">Maps</span><span class="pt-narrow">Menu</span></summary><div class="pt-pop">` +
     `<div class="pt-pages"><div class="pt-k">Pages</div>${links}</div><div class="pt-k">Maps</div>` +
@@ -371,25 +371,22 @@ const LAYOUT = partial("layout.html");
 const FOOTER = partial("footer.html").replace("{{repo}}", esc(SITE.repo));
 const BANNER = SOURCE.isFixture ? `<p class="fixture-banner">Test build. The patient-report numbers on this site are fake.</p>` : "";
 
-// ---------- the home gallery ----------
-// One card per view, in this order. The screenshot is assets/shots/<key>.webp (1440x900).
-// live: the preview window may frame it (the viewers allow this site to frame them; the
-// site's own pages do not allow framing, so the patient-report card shows its screenshot only).
+// ---------- the home page ----------
+// The patient reports, then one figure per map, in this order. A figure is assets/shots/<key>.webp (1280x800).
 const CARDS = [
-  { key: "reports", project: "cureallaka", title: "Patient reports", href: "/reports/", live: false, tab: false,
-    desc: () => `What ${num(C.meta.people_counted, "people_counted")} people said caused it, helped, or made it worse.`,
-    links: [["/treatments/", "Tried"], ["/worse/", "Worse"], ["/causes/", "Causes"]] },
-  { key: "brainmap", project: "akapath", title: "Brain map", href: "/viewers/brainmap/", live: true, tab: false,
+  { key: "reports", project: "cureallaka", title: "Patient reports", href: "/reports/",
+    desc: () => `What ${num(C.meta.people_counted, "people_counted")} people said caused it, helped, or made it worse.` },
+  { key: "brainmap", project: "akapath", title: "Brain map", href: "/viewers/brainmap/",
     desc: () => "1,225 pathways and 1,326 targets by body system." },
-  { key: "engine", project: "akagen", title: "Mechanism map", href: "/viewers/engine/", live: true, tab: false,
+  { key: "engine", project: "akagen", title: "Mechanism map", href: "/viewers/engine/",
     desc: () => "AI-proposed mechanism families, wired to the symptoms each explains." },
-  { key: "census", project: "akagen", title: "Target ideas", href: "/viewers/census/", live: true, tab: false,
+  { key: "census", project: "akagen", title: "Target ideas", href: "/viewers/census/",
     desc: () => "Gene candidates by state, then the acute effect map." },
-  { key: "schema", project: "cureallaka", title: "Schema map", href: "/viewers/schema/#src=both&v=map", live: true, tab: false,
-    desc: () => "Drugs, receptors, regions and symptoms around akathisia, coloured by claim." },
-  { key: "vendormap", project: "vendor-analysis", title: "Vendor map", href: "/viewers/vendormap/", live: true, tab: false,
-    desc: () => "242 research-chemical items on 18 mechanism families. Store names withheld." },
-  { key: "evidence", project: "vendor-analysis", title: "Evidence records", href: "/viewers/evidence/", live: true, tab: false,
+  { key: "schema", project: "cureallaka", title: "Schema map", href: "/viewers/schema/#src=both&v=map",
+    desc: () => "Drugs, receptors, regions and symptoms around akathisia, colored by claim." },
+  { key: "vendormap", project: "vendor-analysis", title: "Vendor map", href: "/viewers/vendormap/",
+    desc: () => "242 research-chemical items on 18 mechanism families. Store names withheld; not a buying guide." },
+  { key: "evidence", project: "vendor-analysis", title: "Evidence records", href: "/viewers/evidence/",
     desc: () => "241 compounds, with cited findings per state." },
 ];
 for (const c of CARDS) {
@@ -398,40 +395,23 @@ for (const c of CARDS) {
 }
 for (const k of VIEWER_KEYS) if (!CARDS.some((c) => c.href.startsWith(`/viewers/${k}/`))) fail(`viewer ${k} has no card on the home page`);
 
-function cardHtml(c, i) {
-  const shot = ASSET.get(`shots/${c.key}.webp`) || ASSET.get(`shots/${c.key}.jpg`) || ASSET.get(`shots/${c.key}.png`);
-  if (!shot) console.warn(`WARNING: no screenshot for the ${c.title} card (assets/shots/${c.key}.webp). Run node tools/screenshots.mjs.`);
-  const href = esc(c.href);
-  const tab = c.tab ? ' target="_blank" rel="noopener"' : "";
-  const img = shot ? `<img src="${shot}" alt="${esc(c.title)} screenshot" width="1440" height="900"${i > 1 ? ' loading="lazy"' : ""}>` : `<span class="no-shot">${esc(c.title)}</span>`;
-  return `<article class="card" data-title="${esc(c.title)}" data-project="${esc(c.project)}" data-href="${href}"${shot ? ` data-shot="${shot}"` : ""}${c.live ? " data-live" : ""}${c.tab ? " data-tab" : ""}>` +
-    `<div class="win"><a class="shot" href="${href}"${tab}>${img}<span class="hint" aria-hidden="true" hidden>&#x2922; Enlarge</span></a></div>` +
-    `<div class="body">` +
-    `<h2 class="name"><a href="${href}"${tab}>${esc(c.title)}</a></h2>` +
-    `<p class="desc">${c.desc()}</p>` +
-    `<div class="actions"><a class="btn primary" href="${href}"${tab}>Open${c.tab ? " &#8599;" : ""}</a>` +
-    (c.live ? `<button type="button" class="btn" data-live hidden>Preview</button>` : "") +
-    (c.links || []).map(([h, l]) => `<a class="btn" href="${h}">${esc(l)}</a>`).join("") +
-    `</div></div></article>`;
+function homeBlock() {
+  const rep = CARDS[0];
+  const mrow = (r, o, cats, n = o.n) => `<li class="mrow"><div class="mrow-head"><a class="mrow-name" href="${reportUrl(r.key)}">${esc(r.label)}</a>` +
+    `<span class="mrow-n">${num(n, "n")}</span></div>${bar(o, cats)}</li>`;
+  const tried = TROWS.filter((r) => !r.variant_of).slice(0, 6).map((r) => mrow(r, r, T_ORDER)).join("");
+  const caused = CROWS.filter((r) => r.stopped && r.stopped.n !== null).slice(0, 6).map((r) => mrow(r, r.stopped, S_ORDER, r.n)).join("");
+  const sw = (c, w) => `<span class="c"><i class="sw ${c}" aria-hidden="true"></i>${w}</span>`;
+  const hero = `<section class="hero" aria-labelledby="h-rep"><div class="hero-intro"><div><h2 id="h-rep" class="hero-title"><a href="${rep.href}">${esc(rep.title)}</a></h2>` +
+    `<p class="hero-desc">${rep.desc()}</p></div><p class="mlegend">${sw("o-bad", "worse")}${sw("o-good", "helped or better")}${sw("o-none", "no change")}${sw("o-unclear", "unclear")}${sw("o-rest", "not broken down")}</p>` +
+    `</div>` +
+    `<div class="hero-col"><h3 class="mhead">Most tried <span>people</span></h3><p class="msub">Bars: after trying it.</p>${DATA_OPEN}<ol class="mini">${tried}</ol>${DATA_CLOSE}<p class="more"><a href="/treatments/">All ${TROWS.length}</a> · <a href="/worse/">What made it worse</a></p></div>` +
+    `<div class="hero-col"><h3 class="mhead">Named as the cause <span>people</span></h3><p class="msub">Bars: how they were after stopping it.</p>${DATA_OPEN}<ol class="mini">${caused}</ol>${DATA_CLOSE}<p class="more"><a href="/causes/">All ${CROWS.length}</a></p></div></section>`;
+  const fig = (c) => { const s = ASSET.get(`shots/${c.key}.webp`); return s ? `<img src="${s}" alt="Part of the ${esc(c.title)}" loading="lazy" width="1280" height="800">` : ""; };
+  const maps = CARDS.slice(1).map((c) => `<li><a class="map" href="${esc(c.href)}"><span class="map-fig">${fig(c)}</span>` +
+    `<span class="map-name">${esc(c.title)}</span><span class="map-desc">${c.desc()}</span></a></li>`).join("");
+  return hero + `<section class="maps" aria-labelledby="h-maps"><div class="maps-head"><h2 id="h-maps">Maps</h2><span class="pt-note">Hypothesis · not medical advice</span></div><ul class="map-grid">${maps}</ul></section>`;
 }
-const cardsBlock = () => `<div class="grid">\n${CARDS.map(cardHtml).join("\n")}\n</div>`;
-// The preview window, filled in by gallery.js. Outside <main>, after it.
-const LIGHTBOX = `<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
-<div class="lb-bar">
-<strong id="lb-title">Preview</strong>
-<span class="lb-path" id="lb-path"></span>
-<div class="seg" role="group" aria-label="Preview mode"><button type="button" data-mode="shot" aria-pressed="true">Screenshot</button><button type="button" data-mode="live" aria-pressed="false">Live</button></div>
-<a class="btn primary" id="lb-open" href="/">Open</a>
-<button type="button" class="btn lb-close" id="lb-close" aria-label="Close preview">&times;</button>
-</div>
-<div class="lb-stage" id="lb-stage">
-<button type="button" class="lb-nav prev" id="lb-prev" aria-label="Previous">&#8249;</button>
-<div class="lb-frame" id="lb-frame"></div>
-<button type="button" class="lb-nav next" id="lb-next" aria-label="Next">&#8250;</button>
-</div>
-<p class="lb-foot" id="lb-foot"></p>
-</div>`;
-
 // ---------- research page ----------
 function cite(pmid, label) {
   if (!RECORDS.has(pmid)) fail(`PMID ${pmid} is not in the checked records`);
@@ -552,7 +532,7 @@ function viewsBlock(current) {
 function filterBlock(rows) {
   const kinds = KINDS.filter((k) => rows.some((r) => r.kind === k));
   const chips = kinds.length > 1 ? `<div class="chips" role="group" aria-label="Kind of treatment">` +
-    `<button type="button" class="chip" data-kind="" aria-pressed="true">All</button>` +
+    `<button type="button" class="chip" data-kind="" aria-pressed="true">All kinds</button>` +
     kinds.map((k) => `<button type="button" class="chip" data-kind="${k}" aria-pressed="false">${KIND_CHIP[k]}</button>`).join("") + `</div>` : "";
   return `<div class="tfilter" id="tfilter" hidden>` +
     `<label class="sr" for="tsearch">Find a treatment</label>` +
@@ -640,7 +620,7 @@ function reportBody(e) {
     if (typed.length) {
       out.push(`<section class="blk blk-sub" data-b="types"><h3>By timing type</h3><ol class="tlist tlist-sm">` +
         typed.map((ty) => { const o = typeRow(t, ty); return `<li class="trow" data-key="${ty}"><div class="trow-head"><a class="trow-name" href="/treatments/${ty}/">${TYPE_LABEL[ty]}</a><span class="trow-n">${num(o.n, "n")}<span class="unit"> people</span></span></div>${bar(o, T_ORDER)}${counts(o, T_ORDER)}</li>`; }).join("") +
-        `</ol><p class="note">About 1 in 8 people could be typed.</p></section>`);
+        `</ol><p class="note">Not everyone said enough to tell the type, so these add up to less.</p></section>`);
     }
     if (t.variant_of && ENTRY.has(t.variant_of)) out.push(`<p class="note">Also filed as <a href="${reportUrl(t.variant_of)}">${esc(ENTRY.get(t.variant_of).label)}</a>. One person may be in both.</p>`);
     const variants = TROWS.filter((v) => v.variant_of === t.key);
@@ -663,12 +643,17 @@ function reportPages() {
 
 // The A to Z list on /reports/, filtered by find.js.
 function azList(id) {
+  const seen = new Set();
   const items = ENTRIES_AZ.map((e) => {
     const k = [e.label, e.key.replace(/_/g, " "), e.t ? KIND_LABEL[e.t.kind] : "", e.c && e.c.class ? CLASS_LABEL[e.c.class] || "" : ""].join(" ").toLowerCase();
     const what = [e.c ? "cause" : "", e.t ? (e.t.kind === "medicine" ? "treatment" : KIND_LABEL[e.t.kind].toLowerCase()) : ""].filter(Boolean).join(", ");
-    return `<li data-k="${esc(k)}"><a href="/reports/${e.slug}/">${esc(e.label)}</a><span class="az-what">${esc(what)}</span></li>`;
+    const n = [e.t ? `${num(e.t.n, "t.n")} tried` : "", e.c ? `${num(e.c.n, "c.n")} named it` : ""].filter(Boolean).join(" · ");
+    const L = azKey(e).charAt(0).toUpperCase();
+    const first = /[A-Z]/.test(L) && !seen.has(L) ? (seen.add(L), ` id="${id}-${L}"`) : "";
+    return `<li data-k="${esc(k)}"${first}><a href="/reports/${e.slug}/">${esc(azLabel(e))}</a><span class="az-what">${esc(what)}</span><span class="az-n">${n}</span></li>`;
   });
-  return `<ul class="az" id="${id}">\n${items.join("\n")}\n</ul>`;
+  const index = `<nav class="az-index" aria-label="Jump to a letter">${[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((L) => seen.has(L) ? `<a href="#${id}-${L}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("")}</nav>`;
+  return `${index}<ul class="az" id="${id}">\n${items.join("\n")}\n</ul>`;
 }
 function findBlock() {
   return `<div class="find" id="find" data-mode="all" hidden>` +
@@ -681,8 +666,7 @@ function renderBody(page, body) {
   const blocks = {
     research: researchBlock,
     repo: () => esc(SITE.repo),
-    cards: cardsBlock,
-    lightbox: () => LIGHTBOX,
+    home: homeBlock,
     people: () => num(C.meta.people_counted, "people_counted"),
     viewtitle: () => esc(page.title),
     viewintro: () => viewIntro(page.view),

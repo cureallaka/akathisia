@@ -4,13 +4,15 @@
   Offline, dependency-free, single file. build_graph.py replaces the two
   markers below (graph payload, plain-language catalog) and writes graph.html.
 
-  What the picture means: symptoms are pinned in a ring; each mechanism sits near
-  the symptoms the AI runs proposed it explains. Mechanism size = how many runs
-  named it (agreement between runs, not evidence). Colour = body system as
-  reported. Light outer ring = runs disagreed on direction. Compound classes are
-  grey squares. Entries with no links sit in a band under the ring.
+  What the picture means: symptoms are pinned in a ring (an upright oval on a
+  tall screen); each mechanism sits near the symptoms the AI runs proposed it
+  explains. Mechanism size = how many runs named it (agreement between runs, not
+  evidence). Colour = body system as reported. Outer ring = runs disagreed on
+  direction. Compound classes are grey squares. Entries with no links are listed
+  in the key under "Not linked".
 
-  Layout is computed once, deterministically, at load (no live physics).
+  Layout is computed deterministically at load (no live physics), and again only
+  when the screen's shape changes enough to change the oval.
   The canvas repaints only on interaction; nothing runs while idle.
   Every canvas colour is read from the CSS variables below (readColors).
 -->
@@ -18,36 +20,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Mechanism map · akathisia.ai</title>
 <style>
   :root {
-    color-scheme: dark;
-    /* The viewer's own names. On the site viewers.css points them at the shared tokens; the values
-       here are the same tokens, so the file also looks right opened on its own. */
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface2: #21262d;
-    --border: #30363d;
-    --fg: #e6edf3;
-    --muted: #9da7b3;
-    --accent: #58a6ff;
-    --shadow: 0 10px 30px rgba(1, 4, 9, .55);
-    --border2: var(--pt-line-2, #3d444d);
-    --body: #c9d1d9;
-    --faint: var(--pt-text-3, #8b949e);
-    --accent-fill: var(--pt-accent-fill, #132c4a);
-    --hover: rgba(177, 186, 196, .08);
+    color-scheme: light;
+    /* The viewer's own names. On the site viewers.css points them at the shared tokens (chrome.css); the
+       fallbacks are the same paper values, so the file also looks right opened on its own. */
+    --bg: var(--pt-bg, #f5f1e8);
+    --surface: var(--pt-panel, #fcfaf5);
+    --surface2: var(--pt-panel-2, #efe9dd);
+    --border: var(--pt-line, #ddd3c1);
+    --fg: var(--pt-text, #1e1c19);
+    --muted: var(--pt-text-2, #4f493f);
+    --accent: var(--pt-accent, #2e6f6e);
+    --shadow: var(--pt-shadow, 0 10px 28px rgba(60, 45, 20, .16));
+    --border2: var(--pt-line-2, #c9bea9);
+    --body: var(--pt-ink2, #2b2823);
+    --faint: var(--pt-text-3, #655d50);
+    --accent-fill: var(--pt-accent-fill, #dcebe7);
+    --hover: var(--pt-hover, rgba(60, 45, 20, .06));
     --font: var(--pt-font, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif);
     --ctl: 32px;
     /* Canvas colours (read by the script): the eight category hues, labels, halo, edges, selection, flag. */
-    --c1: var(--pt-k7, #8f8cf6); --c2: var(--pt-k2, #39c5cf); --c3: var(--pt-k1, #3fb950); --c4: var(--pt-k3, #d2a8ff);
-    --c5: var(--pt-k6, #d9c45a); --c6: var(--pt-k5, #ff7b72); --c7: var(--pt-k4, #db61a2); --c8: var(--pt-k8, #8b949e);
-    --label: #c9d1d9;
-    --halo: var(--pt-bg, #0d1117);
-    --line-c: var(--pt-text-3, #8b949e);
-    --sel: var(--pt-accent, #58a6ff);
-    --flag: var(--pt-text, #e6edf3);
+    --c1: var(--pt-k7, #4e5d9c); --c2: var(--pt-k2, #3e7a99); --c3: var(--pt-k1, #5b7f3a); --c4: var(--pt-k3, #7a5c99);
+    --c5: var(--pt-k6, #a88a2a); --c6: var(--pt-k5, #c0703a); --c7: var(--pt-k4, #a8505f); --c8: var(--pt-k8, #8c8478);
+    --label: var(--pt-ink2, #2b2823);
+    --halo: var(--pt-bg, #f5f1e8);
+    --line-c: var(--pt-text-3, #655d50);
+    --sel: var(--pt-accent, #2e6f6e);
+    --flag: var(--pt-text, #1e1c19);
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -99,7 +101,7 @@
   #search:hover { border-color: var(--border2); }
   #search:focus { border-color: var(--accent); }
   #search::placeholder { color: var(--faint); }
-  #search::-webkit-search-cancel-button { filter: invert(.7); cursor: pointer; }
+  #search::-webkit-search-cancel-button { cursor: pointer; }
   #results {
     position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; width: max(100%, 380px);
     max-height: min(60vh, 480px); overflow: auto; overscroll-behavior: contain;
@@ -140,7 +142,7 @@
   #pop {
     position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 344px;
     max-height: min(72vh, 600px); overflow: auto; overscroll-behavior: contain; padding: 14px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 12px 32px rgba(1, 4, 9, .6);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
   }
   .pop-h { margin: 16px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
   .pop-h:first-child { margin-top: 0; }
@@ -182,6 +184,7 @@
   .dot.sym { width: 14px; height: 14px; background: var(--fg); }
   .dot.sq { border-radius: 2px; }
   .hollow-mark { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--faint); flex: none; }
+  .ic.scale { gap: 0; }
   .scale .dot { background: var(--faint); }
 
   /* ---------- the map (full bleed) and the right sidebar ---------- */
@@ -214,9 +217,10 @@
   #zoom .z { font-size: 17px; }
   #keyBtn { display: none; }
   #keyBtn::after {
-    content: ""; width: 6px; height: 6px; border: solid var(--muted); border-width: 1.5px 0 0 1.5px;
-    transform: translateY(2px) rotate(45deg);
+    content: ""; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
   }
+  #keyBtn[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 
   #side {
     position: relative; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
@@ -235,6 +239,26 @@
   .key .sub { display: block; color: var(--faint); font-size: 12px; }
   #key .flag-mark { box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--flag); }
   .hint { margin-top: 16px; color: var(--faint); font-size: 12px; }
+  .howto { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .howto + .k { margin-top: 0; }
+  /* "Not linked": the entries with no links, off the map; a closed list at the foot of the key. */
+  #unlinked { margin-top: 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  #unlinked > summary {
+    list-style: none; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+    min-height: 36px; cursor: pointer; color: var(--fg); font-size: 13px;
+  }
+  #unlinked > summary::-webkit-details-marker { display: none; }
+  #unlinked > summary:hover { background: var(--hover); }
+  #unlinked > summary:focus-visible { outline-offset: -2px; }
+  #unlinked .chev {
+    justify-self: center; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  #unlinked[open] .chev { transform: translateY(-2px) rotate(45deg); }
+  #unlinked .n { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #unlinkedList { padding: 0 0 10px; }
+  #unlinkedList .group-h { margin: 8px 0 2px; }
+  #unlinkedList .idea-row { min-height: 30px; padding: 4px 6px; font-size: 12.5px; }
   .x {
     position: absolute; top: 10px; right: 10px; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; padding: 0;
     border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 18px; line-height: 1;
@@ -345,28 +369,30 @@
   /* ---------- phone: key and details become bottom sheets ---------- */
   @media (max-width: 760px) {
     #top { gap: 8px; padding: 8px 12px; }
-    #searchWrap { order: 1; flex: 1 1 140px; min-width: 0; }
+    #searchWrap { order: 1; flex: 1 1 110px; min-width: 0; position: static; }
     #filtWrap { order: 2; position: static; }
-    #about { order: 3; }
-    #runsGroup { order: 4; flex: 1 1 100%; }
+    #keyBtn { order: 3; display: inline-flex; }
+    #about { order: 4; }
+    #runsGroup { order: 5; flex: 1 1 100%; }
+    #top .pt-note { order: 6; }
     #runsGroup .seg { flex: 1 1 auto; min-width: 0; }
     .seg button { flex: 1 1 auto; min-width: 0; padding: 0 4px; font-size: 12.5px; }
     .grow, #top #counts { display: none; }
-    #top .pt-note { position: absolute; left: 12px; top: calc(100% + 8px); z-index: 5; pointer-events: none; }
-    #results { width: 100%; }
+    #results { top: 46px; left: 12px; right: 12px; width: auto; }
     #pop { left: 12px; right: 12px; width: auto; }
     #main { grid-template-columns: minmax(0, 1fr); }
     #side {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; display: none; max-height: 62%;
       border-left: 0; border-top: 1px solid var(--border); border-radius: 12px 12px 0 0;
-      background: var(--surface); box-shadow: 0 -10px 28px rgba(1, 4, 9, .55);
+      background: var(--surface); box-shadow: var(--shadow);
     }
     body.key-open #side, body.has-panel #side { display: block; }
     #side .summary { background: var(--bg); }
     #key .flag-mark, .fact.flag .flag-mark { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--flag); }
     #keyClose { display: grid; }
-    #keyBtn { display: inline-flex; position: absolute; z-index: 4; left: 12px; bottom: 12px; }
-    body.key-open #keyBtn, body.has-panel #keyBtn, body.key-open #zoom, body.has-panel #zoom { display: none; }
+    #key .howto { padding-right: 34px; }
+    #filtersToggle, #keyBtn, #about { padding: 0 10px; }
+    body.key-open #zoom, body.has-panel #zoom { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { scroll-behavior: auto !important; }
@@ -412,6 +438,7 @@
   </div>
   <span class="grow" aria-hidden="true"></span>
   <span id="counts"></span>
+  <button id="keyBtn" class="ctl" type="button" aria-expanded="false" aria-controls="side">Key</button>
   <button id="about" class="ctl" type="button" aria-controls="side" aria-expanded="false">About</button>
   <span class="pt-note" title="Hypothesis map · not evidence">Hypothesis · not medical advice</span>
 </div>
@@ -424,7 +451,6 @@
       <button id="zoomOut" class="z" type="button" aria-label="Zoom out">−</button>
       <button id="fit" type="button" title="Fit everything (F)">Fit</button>
     </div>
-    <button id="keyBtn" class="ctl" type="button" aria-expanded="false" aria-controls="side">Key</button>
     <div id="tooltip" class="card" role="tooltip" hidden></div>
     <div id="notice" class="card" hidden><p id="noticeText"></p><button id="noticeBtn" class="btn" type="button" hidden></button></div>
   </main>
@@ -432,7 +458,8 @@
   <aside id="side" aria-label="Key and details">
     <div id="key">
       <button id="keyClose" class="x" type="button" aria-label="Close key">×</button>
-      <div class="k first">Nodes</div>
+      <p class="howto">Symptoms ring the map; mechanisms sit near the symptoms they explain.</p>
+      <div class="k">Dots</div>
       <ul class="key">
         <li><span class="ic" aria-hidden="true"><span class="dot sym"></span></span><span>Symptom</span><span class="n" id="nSym"></span></li>
         <li><span id="sizeScale" class="ic scale" aria-hidden="true"></span><span>Mechanism<span class="sub" id="sizeText"></span></span><span class="n" id="nMech"></span></li>
@@ -448,7 +475,11 @@
       </ul>
       <div class="k">Color · body system</div>
       <ul class="key" id="sysKey"></ul>
-      <p class="hint">Select a node for details.</p>
+      <details id="unlinked" hidden>
+        <summary><span class="chev" aria-hidden="true"></span><span>Not linked</span><span class="n" id="nUnlinked"></span></summary>
+        <div id="unlinkedList"></div>
+      </details>
+      <p class="hint">Select a dot for details.</p>
     </div>
     <div id="panel" aria-labelledby="panelTitle" hidden>
       <button id="panelClose" class="x" type="button" aria-label="Close details">×</button>
@@ -475,22 +506,49 @@
     "mechanism": "Mechanism", "symptom": "Symptom", "compound": "Compound class",
     "pathway-import": "Imported pathway", "corpus-evidence": "Corpus signal"
   };
-  // Colours come from the CSS (readColors): seven named body systems take --c1..--c7, everything
-  // else shares --c8 grey (past seven systems the rest are grouped into "other").
+  // Colors come from the CSS (readColors): --c1..--c7 are seven of the site's category hues, --c8 grey.
+  // Each hue means one body system on every map (the Brain map's set): dopamine indigo, noradrenaline,
+  // serotonin and the other monoamines orange, glutamate and GABA green, neuromodulators violet, immune
+  // ochre, endocrine and metabolic brown, circuits and plasticity rose; anything else grey. A reported
+  // system takes its group's hue (ci indexes PALETTE); systems that share a hue share one key row and one
+  // filter chip, and the details panel keeps each system's own name.
   let PALETTE = [], GRAY = "";
+  const BODY = [
+    { key: "dopamine", ci: 0, name: "Dopamine", re: /dopamin|trace.?amine/i },
+    { key: "monoamine", ci: 5, name: "Monoamines", re: /noradren|norepin|adrenerg|seroton|histamin|monoamin|arousal/i },
+    { key: "amino", ci: 2, name: "Glutamate & GABA", re: /glutam|gaba|ion.?channel|neurosteroid/i },
+    { key: "neuromod", ci: 3, name: "Neuromodulators", re: /cholin|adenosin|purin|cannabin|opioid|peptid|melanocortin|neuromodul/i },
+    { key: "immune", ci: 4, name: "Immune", re: /immun|inflamm|glia|\bgut\b|microbio/i },
+    { key: "endocrine", ci: 1, name: "Endocrine & metabolic", re: /endocrin|metabol|energ|mitochond|thyroid|\bhpa\b|redox|\biron\b|circadian/i },
+    { key: "circuits", ci: 6, name: "Circuits & plasticity", re: /circuit|plastic|growth|repair|trophic|sensorimotor|salience|interocept|epigen/i }
+  ];
+  // A row holding one or two systems is named after them in plain words ("Noradrenaline & serotonin").
+  const PLAIN_SYSTEM = [[/dopamin/i, "Dopamine"], [/noradren|norepin/i, "Noradrenaline"], [/seroton/i, "Serotonin"],
+    [/histamin/i, "Histamine"], [/glutam/i, "Glutamate"], [/gaba/i, "GABA"], [/immun/i, "Immune"]];
   const UNKNOWN_SYSTEM = new Set(["", "unknown", "other", "none", "null", "n/a", "na", "unspecified",
     "unassigned", "unclassified", "not specified", "not supplied", "mixed"]);
+  const bodyOf = name => UNKNOWN_SYSTEM.has(name.trim().toLowerCase()) ? null : BODY.find(b => b.re.test(name)) || null;
   const OTHER_KEY = "\u0000other";
   const SYMPTOM_R = 15;
   const TAU = Math.PI * 2;
   const MIN_ZOOM = 0.12, MAX_ZOOM = 3.2;
   let FONT_STACK = "system-ui, sans-serif";
   const DIM = 0.22;
-  // Map labels wrap to at most two lines of about this width (px); the tooltip and details show the full text.
-  const LINE_W = 210, LINE_W_PHONE = 160;
-  // At the default view only the symptoms, the band's group label and this many mechanisms are labelled;
-  // more labels appear as you zoom in.
-  const LABELS_AT_FIT = 7, LABELS_AT_FIT_PHONE = 3;
+  // The hovered or selected dot's label wraps to at most two lines of this width (px); others are shorter.
+  const LINE_W = 210, LINE_W_PHONE = 160, WRAP_W = 150, WRAP_W_PHONE = 130;
+  // Every symptom is labelled at every view: at most two whole lines of SYM_W px (about 26 characters), less
+  // where the screen edge is nearer. A name too long for two lines is cut back to its longest leading phrase
+  // that fits (symLines); the tooltip and details show the whole text. Mechanism labels come on hover, on
+  // selection and as you zoom in. A label that would cover another label or a dot is left out.
+  const SYM_W = 160, SYM_W_PHONE = 132, SYM_MIN_W = 64;
+  // Mechanism dots at the fit view: DOT_R px in radius (7 px across) for one run, DOT_GROW px more for all runs.
+  const DOT_R = 3.5, DOT_GROW = 5.5;
+  const STOP = new Set(["a", "an", "and", "or", "the", "of", "to", "by", "in", "on", "with", "that", "is", "are", "but",
+    "not", "only", "for", "as", "at", "from", "into", "through", "than", "when", "while", "after", "under", "e.g.", "i.e.", "+", "&", "/", "-", "–", "—"]);
+  // Words a shortened symptom label may stop in front of: where a new clause or phrase begins.
+  const JOIN = new Set(["and", "or", "but", "not", "nor", "that", "which", "who", "whose", "while", "when", "where", "whereas",
+    "without", "with", "inside", "within", "under", "through", "after", "before", "during", "despite", "because", "via",
+    "than", "yet", "in", "on", "at", "by", "from", "for", "as", "into", "+", "&", "-", "–", "—"]);
 
   // ------------------------------------------------------------ helpers
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -534,7 +592,7 @@
   const panel = $("panel"), panelBody = $("panelBody"), panelEyebrow = $("panelEyebrow");
   const isolateBtn = $("isolateBtn"), tooltip = $("tooltip"), searchInput = $("search");
   const results = $("results"), live = $("live"), keyEl = $("key"), side = $("side"), stage = $("stage");
-  const pop = $("pop"), zoomEl = $("zoom"), keyBtn = $("keyBtn"), noteEl = document.querySelector("#top .pt-note");
+  const pop = $("pop"), zoomEl = $("zoom"), keyBtn = $("keyBtn");
   const narrowQuery = window.matchMedia("(max-width: 760px)");
   const compactQuery = window.matchMedia("(max-width: 1100px)");
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -544,12 +602,18 @@
   let G = null, lang = {}, langNote = "";
   let nodes = [], edges = [], adj = [], adjSet = [];
   let idIndex = new Map(), runsCount = 0, runRegistry = [];
+  // systemList: the key rows, one per hue in use ({ key, label, ci }); systemColor: row key -> ci.
   let systemList = [], systemColor = new Map();
   let N = 0, X, Y, SX, SY, visible, match, focusMask, onScreen, onScreenCount = 0;
-  let labelOrder = [], anchorList = [], ringRadius = 300;
-  // Entries with no links at all sit in a tidy band under the ring (layoutBand), with one group label.
-  let bandList = [], band = { x: 0, y: 0, mech: 0, cmp: 0 }, fitZ = 1;
+  // onMap: 0 for entries with no links (listed in the key, not drawn); drawn: on the map and passing the filters.
+  let onMap, drawn;
+  // The ring: a circle on a desktop (RX = RY); on a tall phone screen an upright oval whose sides leave room
+  // for the symptom labels outside it (ringShape). ringK is the oval's height over width when it was laid out.
+  let labelOrder = [], anchorList = [], ringRadius = 300, RX = 300, RY = 300, ringK = 1, spread = 1;
+  // Entries with no links at all are kept off the map and listed in the key under "Not linked".
+  let bandList = [], band = { x: 0, y: 0, mech: 0, cmp: 0 }, fitZ = 1, listReturn = null;
   let selected = -1, hovered = -1, focusIdx = -1, isolate = false, panelMode = null;
+  let revealFrom = null; // phone: the view before a tapped dot was panned clear of the sheet (restored on close)
   const cam = { x: 0, y: 0, z: 1 };
   let tween = null, W = 1, H = 1, dpr = 1, raf = 0, OX = 0, OY = 0; // OX/OY: the stage's top-left on screen
   const filters = { systems: new Set(), min: 1, conflict: false };
@@ -560,18 +624,18 @@
   const widthCache = new Map();
   let ttNode = -1, ttW = 0, ttH = 0;
   const buckets = [];
-  const placedBoxes = [];
+  const placedBoxes = [], nodeBoxes = [];
   let counts = { ideas: 0, shown: 0, symptoms: 0 };
   let statusText = "", conflictCount = 0;
 
-  // ------------------------------------------------------------ colours (dark only, from the CSS)
+  // ------------------------------------------------------------ colours (from the CSS tokens)
   function readColors() {
     const s = getComputedStyle(document.documentElement);
     const g = name => s.getPropertyValue(name).trim();
     PALETTE = [1, 2, 3, 4, 5, 6, 7].map(k => g("--c" + k));
     GRAY = g("--c8");
     C = { bg: g("--bg"), fg: g("--fg"), label: g("--label"), halo: g("--halo"), edge: g("--line-c"),
-      sel: g("--sel"), flag: g("--flag"), gray: GRAY, muted: g("--muted") };
+      sel: g("--sel"), flag: g("--flag"), gray: GRAY, muted: g("--muted"), faint: g("--faint") };
     FONT_STACK = g("--font") || FONT_STACK;
   }
 
@@ -638,14 +702,20 @@
     N = nodes.length;
     const names = uniq(nodes.flatMap(n => n.systems)).sort((a, b) => cmp(a.toLowerCase(), b.toLowerCase()) || cmp(a, b));
     systemList = []; systemColor = new Map();
-    names.forEach(name => {
-      if (UNKNOWN_SYSTEM.has(name.trim().toLowerCase())) return;
-      if (systemList.length >= PALETTE.length) return; // past seven named systems: grouped with "other"
-      systemColor.set(name, systemList.length);
-      systemList.push(name);
+    BODY.forEach(b => {
+      const members = names.filter(name => bodyOf(name) === b);
+      if (!members.length) return;
+      const plainAt = name => PLAIN_SYSTEM.findIndex(q => q[0].test(name));
+      const plain = members.map(plainAt).sort((x, y) => x - y).map(k => k < 0 ? null : PLAIN_SYSTEM[k][1]);
+      const label = members.length <= 2 && plain.every(Boolean)
+        ? plain.map((p, k) => k && p !== p.toUpperCase() ? p.toLowerCase() : p).join(" & ") : b.name;
+      systemColor.set(b.key, b.ci);
+      systemList.push({ key: b.key, label: label, ci: b.ci });
     });
+    // One reported system colors a mechanism; several (or none) leave it grey, as before.
     nodes.forEach(n => {
-      if (n.systems.length === 1 && systemColor.has(n.systems[0])) { n.ci = systemColor.get(n.systems[0]); n.sysKey = n.systems[0]; }
+      const b = n.systems.length === 1 ? bodyOf(n.systems[0]) : null;
+      if (b) { n.ci = b.ci; n.sysKey = b.key; }
     });
 
     const sortedEdges = data.edges.slice().sort((a, b) => cmp(String(a.id), String(b.id)));
@@ -668,6 +738,7 @@
     SX = new Float32Array(N); SY = new Float32Array(N);
     visible = new Uint8Array(N); match = new Uint8Array(N).fill(1);
     focusMask = new Uint8Array(N); onScreen = new Int32Array(N);
+    onMap = new Uint8Array(N).fill(1); drawn = new Uint8Array(N);
     // Label priority: symptoms, then linked mechanisms by how many runs named them, then the rest
     // (compound classes size by registry blocks, not runs, so they never outrank a mechanism).
     const lrank = i => nodes[i].kind === "symptom" ? 0 : !adj[i].length ? 3 : nodes[i].kind === "compound" ? 2 : 1;
@@ -694,6 +765,7 @@
     hideTooltip();
     searchInput.disabled = false;
     buildLegend();
+    buildUnlinked();
     applyFilters();
     runSearch();
     if (panelMode === "node") closePanel();
@@ -744,6 +816,13 @@
     let others = 0; // the entries that will sit inside the ring (the unlinked ones go to the band)
     for (let i = 0; i < N; i++) if (!isAnchor[i] && adj[i].length) others++;
     ringRadius = Math.max(220, 34 * Math.sqrt(Math.max(1, others)) + 100);
+    // The oval keeps the circle's area, so the dots inside are as far apart as on a desktop.
+    ringK = ringShape();
+    RX = ringRadius / Math.sqrt(ringK); RY = ringRadius * Math.sqrt(ringK);
+    // A small screen draws the map far smaller, so there the dots keep further apart to stay apart on screen.
+    const box = fullBox(), p = ringPads(box);
+    const zEst = Math.min((box.right - box.left - 2 * p.x) / (2 * RX), (box.bottom - box.top - 2 * p.y) / (2 * RY));
+    spread = clamp(0.5 / Math.max(0.05, zEst), 1, 2);
     // Each symptom gets an arc in proportion to its links, with a floor so unlinked symptoms do not bunch up.
     const avgDeg = order.reduce((a, i) => a + nodes[i].deg, 0) / Math.max(1, order.length);
     const weights = order.map(i => nodes[i].deg + Math.max(3, avgDeg * 0.6));
@@ -754,7 +833,7 @@
       const a = -Math.PI / 2 + ((acc + weights[k] / 2) / total) * TAU;
       acc += weights[k];
       angle[i] = a;
-      X[i] = Math.cos(a) * ringRadius; Y[i] = Math.sin(a) * ringRadius;
+      X[i] = Math.cos(a) * RX; Y[i] = Math.sin(a) * RY;
     });
 
     // Every other node starts at the barycentre of the symptoms it is linked to.
@@ -767,8 +846,8 @@
       const jx = (unit(nodes[i].id + "|x") - 0.5) * 60, jy = (unit(nodes[i].id + "|y") - 0.5) * 60;
       if (an.length === 1) {
         const a = angle[an[0]] + (unit(nodes[i].id + "|a") - 0.5) * 0.55;
-        const rr = ringRadius - 80;
-        X[i] = Math.cos(a) * rr + jx * 0.4; Y[i] = Math.sin(a) * rr + jy * 0.4;
+        const f = 1 - 80 / ringRadius;
+        X[i] = Math.cos(a) * RX * f + jx * 0.4; Y[i] = Math.sin(a) * RY * f + jy * 0.4;
       } else {
         let bx = 0, by = 0;
         an.forEach(j => { bx += X[j]; by += Y[j]; });
@@ -791,13 +870,15 @@
     // Whatever is still unplaced has no path to a symptom: it goes in the band under the ring.
     bandList = [];
     for (let i = 0; i < N; i++) if (!placed[i]) bandList.push(i);
+    onMap.fill(1);
+    bandList.forEach(i => { onMap[i] = 0; });
     layoutBand();
     const fixed = Uint8Array.from(isAnchor);
     bandList.forEach(i => { fixed[i] = 1; });
     relax(fixed);
   }
-  // A neat block of rows under the ring, as wide as the ring: mechanisms first (by body system, then
-  // by how many runs named them), then compound classes. Position carries no meaning inside the band.
+  // The unlinked entries are not drawn; they are parked in a block far under the ring so the relaxation
+  // never meets them, and counted for the key.
   function layoutBand() {
     band = { x: 0, y: 0, mech: 0, cmp: 0 };
     if (!bandList.length) return;
@@ -805,9 +886,9 @@
     const rank = i => (nodes[i].kind === "compound" ? 2 : nodes[i].kind === "symptom" ? 0 : 1);
     bandList.sort((a, b) => rank(a) - rank(b) || (nodes[a].ci < 0 ? 99 : nodes[a].ci) - (nodes[b].ci < 0 ? 99 : nodes[b].ci) ||
       nodes[b].n - nodes[a].n || cmp(nodes[a].label, nodes[b].label));
-    const maxCols = Math.max(6, Math.floor((2 * ringRadius) / SP));
+    const maxCols = Math.max(6, Math.floor((2 * RX) / SP));
     const rows = Math.ceil(bandList.length / maxCols), cols = Math.ceil(bandList.length / rows);
-    const x0 = -((cols - 1) * SP) / 2, y0 = ringRadius + 170;
+    const x0 = -((cols - 1) * SP) / 2, y0 = RY + 170;
     bandList.forEach((i, k) => { X[i] = x0 + (k % cols) * SP; Y[i] = y0 + Math.floor(k / cols) * SP; });
     band.x = x0 - nodes[bandList[0]].r; band.y = y0 - 44;
     band.mech = bandList.filter(i => nodes[i].kind === "mechanism").length;
@@ -863,13 +944,16 @@
       const f = REP / (d2 + 60);
       fx[i] += f * dx; fy[i] += f * dy; fx[j] -= f * dx; fy[j] -= f * dy;
     };
+    // How far out a point is, in circle units: ringRadius on the ring itself, circle or oval.
+    const sx = ringRadius / RX, sy = ringRadius / RY;
+    const radius = i => Math.sqrt(X[i] * X[i] * sx * sx + Y[i] * Y[i] * sy * sy);
     for (let it = 0; it < ITER; it++) {
       const alpha = it < 170 ? 1 : 1 - (it - 170) / 90;
       fx.fill(0); fy.fill(0);
       forPairs(CUT, repel);
       for (let i = 0; i < N; i++) {
         if (isAnchor[i]) continue;
-        const rad = Math.sqrt(X[i] * X[i] + Y[i] * Y[i]);
+        const rad = radius(i);
         if (rad > LIMIT && !outside[i]) { const f = 0.08 * (LIMIT - rad) / rad; fx[i] += X[i] * f; fy[i] += Y[i] * f; }
         let ux = (vx[i] + (fx[i] + PULL * (TX[i] - X[i])) * alpha) * 0.5;
         let uy = (vy[i] + (fy[i] + PULL * (TY[i] - Y[i])) * alpha) * 0.5;
@@ -880,6 +964,18 @@
       if (it % 2 === 0 || it > 200) collide(isAnchor, 1);
     }
     collide(isAnchor, 4);
+    // Every linked dot ends inside the ring, so the space outside it is free for the symptom labels.
+    const HARD = ringRadius - 40;
+    // (A narrow oval crowds the dots against its long sides: there, a few more rounds part them.)
+    const rounds = spread > 1 ? 8 : 3;
+    for (let pass = 0; pass < rounds; pass++) {
+      for (let i = 0; i < N; i++) {
+        if (isAnchor[i] || outside[i]) continue;
+        const rad = radius(i);
+        if (rad > HARD) { X[i] *= HARD / rad; Y[i] *= HARD / rad; }
+      }
+      if (pass < rounds - 1) collide(isAnchor, 1);
+    }
   }
   function collide(isAnchor, passes) {
     const gap = 20;
@@ -887,7 +983,7 @@
       if (isAnchor[i] && isAnchor[j]) return;
       let dx = X[i] - X[j], dy = Y[i] - Y[j];
       const d2 = dx * dx + dy * dy;
-      const sep = nodes[i].r + nodes[j].r + gap + (isAnchor[i] ? 16 : 0) + (isAnchor[j] ? 16 : 0);
+      const sep = (nodes[i].r + nodes[j].r + gap + (isAnchor[i] ? 16 : 0) + (isAnchor[j] ? 16 : 0)) * spread;
       if (d2 >= sep * sep) return;
       let d = Math.sqrt(d2);
       if (d < 1e-6) { const a = unit(nodes[i].id + "#" + nodes[j].id) * TAU; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
@@ -896,7 +992,7 @@
       else if (isAnchor[j]) { X[i] += dx * k; Y[i] += dy * k; }
       else { X[i] += dx * k * 0.5; Y[i] += dy * k * 0.5; X[j] -= dx * k * 0.5; Y[j] -= dy * k * 0.5; }
     };
-    for (let p = 0; p < passes; p++) forPairs(96, push);
+    for (let p = 0; p < passes; p++) forPairs(96 * spread, push);
   }
 
   // ------------------------------------------------------------ camera
@@ -916,11 +1012,11 @@
     if (t >= 1) tween = null;
   }
   // The free part of the stage (stage coordinates). On a desktop the sidebar sits beside the map, so
-  // that is the whole map; on a phone it is clear of the notice, the Key and zoom buttons and an open sheet.
+  // that is the whole map; on a phone it is the whole map above an open sheet (Key sits in the toolbar).
   function viewBox() {
     const box = { left: 16, top: 16, right: W - 16, bottom: H - 16 };
     if (narrowQuery.matches) {
-      box.top = 44; box.bottom = H - 56;
+      box.left = 10; box.right = W - 10; box.top = 12; box.bottom = H - 12;
       if (getComputedStyle(side).display !== "none") {
         const r = side.getBoundingClientRect();
         box.bottom = Math.min(box.bottom, r.top - OY - 12);
@@ -930,7 +1026,25 @@
     if (box.bottom - box.top < 120) box.bottom = box.top + 120;
     return box;
   }
-  function fitNodes(list, animate) {
+  // Screen room the fit view keeps round the ring for the symptom labels: beside it, and above and below it.
+  // Where the free screen is taller than wide (a phone, a tablet held upright) the ring becomes an upright
+  // oval of that shape (ringShape), so it fills the height and leaves the sides to the labels.
+  const SIDE_PH = 122, TOP_PH = 36;
+  function ringPads(box) {
+    if (narrowQuery.matches) return { x: SIDE_PH, y: TOP_PH };
+    return { x: clamp((box.right - box.left) * 0.24, 8, SYM_W + 24), y: 50 };
+  }
+  function fullBox() {
+    const m = narrowQuery.matches ? 10 : 16, t = narrowQuery.matches ? 12 : 16;
+    return { left: m, right: W - m, top: t, bottom: H - t };
+  }
+  // The ring's height over its width (1: a circle) and the zoom the fit view will have for it.
+  function ringShape() {
+    const box = fullBox(), p = ringPads(box);
+    const a = (box.right - box.left) / 2 - p.x, b = (box.bottom - box.top) / 2 - p.y;
+    return clamp(b / Math.max(40, a), 1, 5);
+  }
+  function fitNodes(list, animate, ring) {
     if (!list.length) return;
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (let k = 0; k < list.length; k++) {
@@ -938,32 +1052,41 @@
       if (X[i] < minX) minX = X[i]; if (X[i] > maxX) maxX = X[i];
       if (Y[i] < minY) minY = Y[i]; if (Y[i] > maxY) maxY = Y[i];
     }
-    const margin = list.length > 3 ? 30 : 120;
-    minX -= margin; maxX += margin; minY -= margin; maxY += margin;
     const box = viewBox();
-    // Screen room for the two-line symptom labels outside the ring: wide on a desktop, almost none on a
-    // phone (there a label that does not fit is left out, and shows on tap).
-    const wide = list.length > 3 && !narrowQuery.matches;
-    const padX = wide ? clamp((box.right - box.left) * 0.19, 8, LINE_W + 14) : 4, padY = wide ? 26 : 4;
+    let padX = 4, padY = 4;
+    if (ring) { const p = ringPads(box); padX = p.x; padY = p.y; }
+    else { const margin = list.length > 3 ? 30 : 120; minX -= margin; maxX += margin; minY -= margin; maxY += margin; }
     const aw = Math.max(80, box.right - box.left - 2 * padX), ah = Math.max(80, box.bottom - box.top - 2 * padY);
-    const z = clamp(Math.min(aw / (maxX - minX), ah / (maxY - minY)), MIN_ZOOM, 2.2);
+    const z = clamp(Math.min(aw / Math.max(1, maxX - minX), ah / Math.max(1, maxY - minY)), MIN_ZOOM, 2.2);
     flyTo({ z: z, x: (box.left + box.right) / 2 - (minX + maxX) / 2 * z, y: (box.top + box.bottom) / 2 - (minY + maxY) / 2 * z }, animate ? 380 : 0);
     return z;
   }
   function fitAll(animate) {
     const list = [];
-    for (let i = 0; i < N; i++) if (visible[i]) list.push(i);
-    const z = fitNodes(list, animate);
+    for (let i = 0; i < N; i++) if (drawn[i]) list.push(i);
+    revealFrom = null;
+    const z = fitNodes(list, animate, !isolate && list.length > 3);
     if (!isolate && z) fitZ = z;
     autoFit = !isolate;
   }
   function centerOn(i) {
-    autoFit = false;
+    autoFit = false; revealFrom = null;
     const box = viewBox(), z = clamp(Math.max(cam.z, 1), MIN_ZOOM, MAX_ZOOM);
     flyTo({ z: z, x: (box.left + box.right) / 2 - X[i] * z, y: (box.top + box.bottom) / 2 - Y[i] * z }, 380);
   }
+  // Pans (no zoom) just enough to bring a dot into the free part of the map, e.g. above the phone's sheet.
+  function reveal(i) {
+    const box = viewBox(), m = 36, sx = X[i] * cam.z + cam.x, sy = Y[i] * cam.z + cam.y;
+    let dx = 0, dy = 0;
+    if (sx < box.left + m) dx = box.left + m - sx; else if (sx > box.right - m) dx = box.right - m - sx;
+    if (sy < box.top + m) dy = box.top + m - sy; else if (sy > box.bottom - m) dy = (box.top + box.bottom) / 2 - sy;
+    if (!dx && !dy) return;
+    if (!revealFrom && narrowQuery.matches) revealFrom = { x: cam.x, y: cam.y, z: cam.z, fit: autoFit };
+    autoFit = false;
+    flyTo({ z: cam.z, x: cam.x + dx, y: cam.y + dy }, 300);
+  }
   function zoomAt(px, py, factor) {
-    tween = null; autoFit = false;
+    tween = null; autoFit = false; revealFrom = null;
     const z = clamp(cam.z * factor, MIN_ZOOM, MAX_ZOOM), k = z / cam.z;
     cam.x = px - (px - cam.x) * k; cam.y = py - (py - cam.y) * k; cam.z = z;
     schedule();
@@ -977,13 +1100,20 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     cam.x += (W - pw) / 2; cam.y += (H - ph) / 2;
     placeCounts();
-    if (autoFit && N) fitAll(false);
+    // A phone turned or resized enough to change the oval's shape: lay the map out again for it.
+    if (N && Math.abs(ringShape() / ringK - 1) > 0.08) relayout();
+    else if (autoFit && N) fitAll(false);
     schedule();
+  }
+  function relayout() {
+    computeLayout();
+    clipCache.clear();
+    fitAll(false);
   }
 
   // ------------------------------------------------------------ render
   function updateFocus() {
-    const f = selected >= 0 ? selected : hovered;
+    const f0 = selected >= 0 ? selected : hovered, f = f0 >= 0 && onMap[f0] ? f0 : -1;
     if (f === focusIdx) return;
     focusIdx = f;
     focusMask.fill(0);
@@ -996,7 +1126,7 @@
     const z = cam.z, m = 70;
     onScreenCount = 0;
     for (let i = 0; i < N; i++) {
-      if (!visible[i]) continue;
+      if (!drawn[i]) continue;
       const sx = X[i] * z + cam.x, sy = Y[i] * z + cam.y;
       SX[i] = sx; SY[i] = sy;
       if (sx > -m && sx < W + m && sy > -m && sy < H + m) onScreen[onScreenCount++] = i;
@@ -1023,7 +1153,7 @@
     ctx.beginPath();
     for (let k = 0; k < edges.length; k++) {
       const e = edges[k];
-      if (!visible[e.u] || !visible[e.v] || !pred(e)) continue;
+      if (!drawn[e.u] || !drawn[e.v] || !pred(e)) continue;
       if (!edgeKindsOn.has(e.src.kind)) continue; // v1.1 edge-kind filter (legend chips)
       const ax = SX[e.u], ay = SY[e.u], bx = SX[e.v], by = SY[e.v];
       if ((ax < 0 && bx < 0) || (ax > W && bx > W) || (ay < 0 && by < 0) || (ay > H && by > H)) continue;
@@ -1046,18 +1176,26 @@
         strokeEdges((e) => e.src.kind === kind && pred(e), alpha, width, color, EDGE_DASH[kind]);
       }
     };
+    // Barely there at rest, so the dots and labels read first; a hovered or selected dot's own links come
+    // forward in ink, the rest almost vanish.
     if (focusIdx >= 0) {
-      strokeByKind(edgeInactive, 0.05, 1, C.edge);
-      strokeByKind(edgeActive, 0.7, 1.5, C.label);
+      strokeByKind(edgeInactive, 0.012, 1, C.edge);
+      strokeByKind(edgeActive, 0.8, 1.5, C.label);
     } else if (query.length) {
-      strokeByKind(edgeUnmatched, 0.04, 1, C.edge);
-      strokeByKind(edgeMatched, 0.3, 1, C.edge);
-    } else strokeByKind(edgeAll, 0.2, 1, C.edge);
+      strokeByKind(edgeUnmatched, 0.008, 1, C.edge);
+      strokeByKind(edgeMatched, 0.2, 1, C.edge);
+    } else strokeByKind(edgeAll, 0.055, 1, C.edge);
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
   }
-  // On-screen radius, with a floor so the body-system colour stays readable when zoomed out.
-  function screenR(i) { return Math.max(nodes[i].kind === "symptom" ? 4 : 2.4, nodes[i].r * cam.z); }
+  // On-screen radius. A mechanism is DOT_R px at the fit view (wide enough to show its body-system colour),
+  // more the more runs named it, and grows and shrinks with the zoom (never under 2.5 px).
+  function dotPx(n) { return DOT_R + DOT_GROW * (runsCount ? Math.min(1, n / runsCount) : 0); }
+  function screenR(i) {
+    const n = nodes[i];
+    if (n.kind === "symptom") return Math.max(narrowQuery.matches ? 7 : 6, n.r * cam.z);
+    return Math.max(2.5, dotPx(n.n) * cam.z / fitZ);
+  }
   // Compound classes are squares (grey, like "mixed or other" mechanisms, so the shape tells them apart).
   function circlePath(i, r) {
     if (nodes[i].kind === "compound") { const s = r * 0.9; ctx.rect(SX[i] - s, SY[i] - s, s * 2, s * 2); return; }
@@ -1084,6 +1222,8 @@
       ctx.fillStyle = slot === nb - 1 ? C.fg : slot === 0 || slot === nb - 2 ? C.gray : PALETTE[slot - 1];
       ctx.beginPath();
       for (let k = 0; k < list.length; k++) circlePath(list[k], screenR(list[k]));
+      // Symptoms, the anchors, get a paper rim so the links meeting them stop short of the dot.
+      if (slot === nb - 1) { ctx.lineWidth = 4; ctx.strokeStyle = C.halo; ctx.stroke(); }
       ctx.fill();
     }
     if (anyHollow) {
@@ -1098,9 +1238,9 @@
     }
     if (anyConflict) {
       ctx.strokeStyle = C.flag;
-      ctx.lineWidth = Math.max(1.25, Math.min(2.5, 1.6 * z));
+      ctx.lineWidth = Math.max(1.1, Math.min(2.2, 1.4 * z));
       for (let pass = 0; pass < 2; pass++) {
-        ctx.globalAlpha = pass ? DIM : 0.85;
+        ctx.globalAlpha = pass ? DIM : 0.6;
         ctx.beginPath();
         let any = false;
         for (let k = 0; k < onScreenCount; k++) {
@@ -1112,12 +1252,12 @@
       }
     }
     ctx.globalAlpha = 1;
-    if (hovered >= 0 && hovered !== selected && visible[hovered]) {
+    if (hovered >= 0 && hovered !== selected && drawn[hovered]) {
       ctx.strokeStyle = C.sel; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.75;
       ctx.beginPath(); circlePath(hovered, screenR(hovered) + (nodes[hovered].conflict ? 6.5 : 3.5)); ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    if (selected >= 0 && visible[selected]) {
+    if (selected >= 0 && drawn[selected]) {
       ctx.strokeStyle = C.sel; ctx.lineWidth = 2.5;
       ctx.beginPath(); circlePath(selected, screenR(selected) + (nodes[selected].conflict ? 7 : 4.5)); ctx.stroke();
     }
@@ -1128,46 +1268,112 @@
     if (w === undefined) { ctx.font = font; w = ctx.measureText(label).width; widthCache.set(key, w); }
     return w;
   }
-  function overlapsPlaced(b) {
+  function overlapsPlaced(b, self) {
     for (let k = 0; k < placedBoxes.length; k++) {
       const a = placedBoxes[k];
       if (b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y) return true;
     }
+    for (let k = 0; k < nodeBoxes.length; k++) {
+      const a = nodeBoxes[k];
+      if (a.i !== self && b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y) return true;
+    }
     return false;
   }
-  function placeLabel(i, font, fontPx, important, isAnchor, color) {
-    const lines = mapLabelOf(i, font), lineH = fontPx + 3;
+  // Where a label may go round a dot, in order of preference. Symptoms try the side facing away from the
+  // middle of the ring first (on the oval, measured against its own width and height, so a dot on a side
+  // labels sideways and only the dots at the very top and bottom label above or below); other dots try
+  // left or right, then below and above, then the corners.
+  function spotOrder(i, isAnchor) {
+    const ox = SX[i] - cam.x, oy = SY[i] - cam.y, lft = ox < 0;
+    if (isAnchor && Math.abs(oy / RY) > Math.abs(ox / RX) * 1.6) {
+      return oy < 0 ? ["A", lft ? "AL" : "AR", lft ? "AR" : "AL", lft ? "LU" : "RU", lft ? "L" : "R", lft ? "RU" : "LU", lft ? "R" : "L"]
+        : ["B", lft ? "BL" : "BR", lft ? "BR" : "BL", lft ? "LD" : "RD", lft ? "L" : "R", lft ? "RD" : "LD", lft ? "R" : "L"];
+    }
+    if (isAnchor) return lft ? ["L", "LU", "LD", "AL", "BL", "A", "B", "R"] : ["R", "RU", "RD", "AR", "BR", "A", "B", "L"];
+    return lft ? ["L", "R", "B", "A", "LU", "LD", "RU", "RD"] : ["R", "L", "B", "A", "RU", "RD", "LU", "LD"];
+  }
+  // The box of a w x h label at one of those spots (stage px), and how much text width fits there before
+  // the screen edge (EDGE px from it; PAD px of halo room each side of the text).
+  const EDGE = 2, PAD = 3;
+  function gapOf(i) { return screenR(i) + (nodes[i].conflict ? 6 : nodes[i].kind === "symptom" ? 1 : 3); }
+  function spotBox(i, key, w, h) {
+    const r = gapOf(i), x = SX[i], y = SY[i], d = Math.max(4, r * 0.6);
+    switch (key) {
+      case "R": return { x: x + r + 2, y: y - h / 2, w: w, h: h, al: "left" };
+      case "L": return { x: x - r - 2 - w, y: y - h / 2, w: w, h: h, al: "right" };
+      case "RU": return { x: x + r, y: y - d - h, w: w, h: h, al: "left" };
+      case "RD": return { x: x + r, y: y + d, w: w, h: h, al: "left" };
+      case "LU": return { x: x - r - w, y: y - d - h, w: w, h: h, al: "right" };
+      case "LD": return { x: x - r - w, y: y + d, w: w, h: h, al: "right" };
+      case "A": return { x: x - w / 2, y: y - r - 1 - h, w: w, h: h, al: "center" };
+      case "B": return { x: x - w / 2, y: y + r + 1, w: w, h: h, al: "center" };
+      case "AR": return { x: x - r, y: y - r - 1 - h, w: w, h: h, al: "left" };
+      case "AL": return { x: x + r - w, y: y - r - 1 - h, w: w, h: h, al: "right" };
+      case "BR": return { x: x - r, y: y + r + 1, w: w, h: h, al: "left" };
+      default: return { x: x + r - w, y: y + r + 1, w: w, h: h, al: "right" }; // BL
+    }
+  }
+  function spotRoom(i, key) {
+    const r = gapOf(i), x = SX[i], right = W - EDGE, left = EDGE;
+    let room;
+    if (key === "R") room = right - (x + r + 2);
+    else if (key === "RU" || key === "RD") room = right - (x + r);
+    else if (key === "L") room = x - r - 2 - left;
+    else if (key === "LU" || key === "LD") room = x - r - left;
+    else if (key === "A" || key === "B") room = 2 * Math.min(x - left, right - x);
+    else if (key === "AR" || key === "BR") room = right - (x - r);
+    else room = x + r - left;
+    return room - 2 * PAD;
+  }
+  const insideStage = b => b.x >= EDGE && b.y >= EDGE && b.x + b.w <= W - EDGE && b.y + b.h <= H - EDGE;
+  function boxOf(lines, font, lineH) {
     let tw = 0;
     for (let k = 0; k < lines.length; k++) tw = Math.max(tw, measure(lines[k], font));
-    const w = tw + 8, h = lines.length * lineH + 4;
-    const z = cam.z, r = screenR(i) + (nodes[i].conflict ? 6 : 3), x = SX[i], y = SY[i];
-    const right = { x: x + r + 2, y: y - h / 2, w: w, h: h, al: "left" };
-    const left = { x: x - r - 2 - w, y: y - h / 2, w: w, h: h, al: "right" };
-    const below = { x: x - w / 2, y: y + r + 1, w: w, h: h, al: "center" };
-    const above = { x: x - w / 2, y: y - r - 1 - h, w: w, h: h, al: "center" };
-    let list;
-    if (isAnchor) {
-      const ox = x - cam.x, oy = y - cam.y;
-      if (Math.abs(oy) > Math.abs(ox) * 1.6) list = oy < 0 ? [above, ox < 0 ? left : right, ox < 0 ? right : left, below] : [below, ox < 0 ? left : right, ox < 0 ? right : left, above];
-      else list = ox < 0 ? [left, right, below, above] : [right, left, below, above];
-    } else list = x < cam.x ? [left, right, below, above] : [right, left, below, above];
+    return { w: Math.ceil(tw) + 2 * PAD, h: lines.length * lineH + 4 };
+  }
+  // Draws the label if it has a free spot inside the map; an important one (the hovered or selected dot)
+  // takes its first spot that fits the screen even if that spot is taken.
+  function placeLabel(i, font, fontPx, important, isAnchor, color, mode) {
+    const lines = labelLines(i, font, mode), lineH = fontPx + 3, sz = boxOf(lines, font, lineH);
+    const list = spotOrder(i, isAnchor).map(k => spotBox(i, k, sz.w, sz.h));
     let box = null;
-    for (let p = 0; p < list.length; p++) {
-      const b = list[p];
-      if (b.x < 4 || b.y < 4 || b.x + b.w > W - 4 || b.y + b.h > H - 4) continue;
-      if (!overlapsPlaced(b)) { box = b; break; }
-    }
+    for (let p = 0; p < list.length; p++) if (insideStage(list[p]) && !overlapsPlaced(list[p], i)) { box = list[p]; break; }
     if (!box) {
       if (!important) return false;
-      box = right; box.x = clamp(box.x, 4, W - box.w - 4); box.y = clamp(box.y, 4, H - box.h - 4);
+      box = list.find(insideStage) || list[0];
+      box.x = clamp(box.x, EDGE, W - box.w - EDGE); box.y = clamp(box.y, EDGE, H - box.h - EDGE);
     }
     placedBoxes.push(box);
     drawText(lines, box, lineH, font, color);
     return true;
   }
+  // A symptom's label: at each spot in turn it takes the text width that spot has room for (up to cap px)
+  // and wraps to that, so every symptom finds a place: whole where two lines hold it, else its longest
+  // leading phrase that fits (symLines). If every spot is taken, they are tried again at three quarters width.
+  function placeSymptom(i, font, fontPx, important, color, cap) {
+    const lineH = fontPx + 3, keys = spotOrder(i, true);
+    let first = null;
+    for (const f of [1, 0.75]) {
+      for (let p = 0; p < keys.length; p++) {
+        const maxW = Math.floor(Math.min(cap, spotRoom(i, keys[p])) * f);
+        if (maxW < SYM_MIN_W) continue;
+        const lines = symLines(i, font, maxW), sz = boxOf(lines, font, lineH), box = spotBox(i, keys[p], sz.w, sz.h);
+        if (!insideStage(box)) continue;
+        if (!first) first = { lines: lines, box: box };
+        if (overlapsPlaced(box, i)) continue;
+        placedBoxes.push(box);
+        drawText(lines, box, lineH, font, color);
+        return true;
+      }
+    }
+    if (!important || !first) return false;
+    placedBoxes.push(first.box);
+    drawText(first.lines, first.box, lineH, font, color);
+    return true;
+  }
   function drawText(lines, box, lineH, font, color) {
     const al = box.al || "left";
-    const tx = al === "left" ? box.x + 4 : al === "right" ? box.x + box.w - 4 : box.x + box.w / 2;
+    const tx = al === "left" ? box.x + PAD : al === "right" ? box.x + box.w - PAD : box.x + box.w / 2;
     ctx.globalAlpha = 1; ctx.font = font; ctx.textAlign = al;
     ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = C.halo;
     for (let k = 0; k < lines.length; k++) {
@@ -1178,62 +1384,57 @@
     }
     ctx.textAlign = "left";
   }
-  // The band's one group label, above its first row.
-  function drawBandLabel(font) {
-    if (!bandList.length) return;
-    let any = false;
-    for (let k = 0; k < bandList.length; k++) if (visible[bandList[k]]) { any = true; break; }
-    if (!any) return;
-    const label = bandText(true), w = measure(label, font) + 8, h = 18;
-    const box = { x: band.x * cam.z + cam.x - 4, y: band.y * cam.z + cam.y - h / 2, w: w, h: h, al: "left" };
-    if (box.x > W || box.y > H || box.x + w < 0 || box.y + h < 0) return;
-    placedBoxes.push(box);
-    drawText([label], box, 14, font, C.muted || C.label);
-  }
   function drawLabels() {
-    const z = cam.z;
+    const z = cam.z, narrow = narrowQuery.matches;
     const fontPx = 12;
-    const normal = fontPx + "px " + FONT_STACK, bold = "600 " + (fontPx + 0.5) + "px " + FONT_STACK;
+    const normal = fontPx + "px " + FONT_STACK, bold = "600 " + (narrow ? fontPx : fontPx + 0.5) + "px " + FONT_STACK;
+    const symCap = narrow ? SYM_W_PHONE : SYM_W, symCapFull = narrow ? LINE_W_PHONE : LINE_W;
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    placedBoxes.length = 0;
+    placedBoxes.length = 0; nodeBoxes.length = 0;
     // What floats over the map is a no-go area for labels.
-    for (const card of [zoomEl, keyBtn, noteEl, side]) {
+    for (const card of [zoomEl, side, results, pop]) {
       if (!card || card.hidden || !card.offsetParent) continue;
       const r = card.getBoundingClientRect();
       if (r.right < OX || r.left > OX + W || r.bottom < OY || r.top > OY + H) continue;
       placedBoxes.push({ x: r.left - OX - 6, y: r.top - OY - 6, w: r.width + 12, h: r.height + 12 });
     }
-    drawBandLabel("600 12px " + FONT_STACK);
-    for (let k = 0; k < anchorList.length; k++) {
-      const i = anchorList[k];
-      if (!visible[i]) continue;
-      const r = screenR(i) + 2;
-      placedBoxes.push({ x: SX[i] - r, y: SY[i] - r, w: r * 2, h: r * 2 });
+    // So is every dot on screen (a label never covers a dot; its own dot is skipped by placeLabel).
+    // Faded mechanisms do not count; faded symptoms still do.
+    for (let k = 0; k < onScreenCount; k++) {
+      const i = onScreen[k];
+      if (isDim(i) && nodes[i].kind !== "symptom") continue;
+      const r = screenR(i) + (nodes[i].conflict ? 4.5 : 1.5);
+      nodeBoxes.push({ i: i, x: SX[i] - r, y: SY[i] - r, w: r * 2, h: r * 2 });
     }
+    const zr = z / Math.max(1e-6, fitZ);
     const done = new Uint8Array(N);
-    if (focusIdx >= 0 && visible[focusIdx]) {
-      placeLabel(focusIdx, bold, fontPx, true, nodes[focusIdx].kind === "symptom", C.fg);
+    if (focusIdx >= 0 && drawn[focusIdx]) {
+      if (nodes[focusIdx].kind === "symptom") placeSymptom(focusIdx, bold, fontPx, true, C.fg, symCapFull);
+      else placeLabel(focusIdx, bold, fontPx, true, false, C.fg, "full");
       done[focusIdx] = 1;
-      const a = adj[focusIdx];
+      // Its links: the symptoms, then the mechanisms most runs named (a dozen at most, six on a phone).
+      const a = adj[focusIdx].filter(j => drawn[j]).sort((p, q) => nodes[p].lr - nodes[q].lr || nodes[q].n - nodes[p].n || p - q);
+      let left = narrow ? 6 : 12;
       for (let k = 0; k < a.length; k++) {
-        const j = a[k];
-        if (!visible[j] || done[j]) continue;
-        placeLabel(j, nodes[j].kind === "symptom" ? bold : normal, fontPx, false, nodes[j].kind === "symptom", C.label);
+        const j = a[k], sym = nodes[j].kind === "symptom";
+        if (!sym && left <= 0) continue;
+        if (sym) placeSymptom(j, bold, fontPx, false, C.label, symCap);
+        else if (placeLabel(j, normal, fontPx, false, false, C.label, "wrap")) left--;
         done[j] = 1;
       }
     }
-    // Symptoms always; then the mechanisms most runs named, a few at the default view and more as you zoom in.
-    const atFit = narrowQuery.matches ? LABELS_AT_FIT_PHONE : LABELS_AT_FIT;
-    const zr = z / Math.max(1e-6, fitZ);
-    let budget = zr <= 1.15 ? atFit : Math.min(220, Math.round(atFit * Math.pow(zr, 2.6)));
+    // Symptoms always; mechanisms only once zoomed in (more the further in) or as search matches.
+    let budget = zr < 1.25 ? 0 : Math.min(220, Math.round((narrow ? 4 : 8) * Math.pow(zr / 1.25, 2.6)));
+    if (query.length && focusIdx < 0) budget = Math.max(budget, narrow ? 3 : 8);
     for (let k = 0; k < labelOrder.length; k++) {
       const i = labelOrder[k];
-      if (done[i] || !visible[i] || isDim(i)) continue;
+      if (done[i] || !drawn[i] || isDim(i)) continue;
       const anchor = nodes[i].kind === "symptom";
       if (!anchor && budget <= 0) break;
-      if (nodes[i].lr >= 2 && zr < 1.6) break; // compound classes and the band: only once zoomed in
+      if (nodes[i].lr >= 2 && zr < 1.6) break; // compound classes: only once zoomed in
       if (SX[i] < -40 || SX[i] > W + 40 || SY[i] < -40 || SY[i] > H + 40) continue;
-      if (placeLabel(i, anchor ? bold : normal, fontPx, false, anchor, C.label) && !anchor) budget--;
+      if (anchor) placeSymptom(i, bold, fontPx, false, C.label, symCap);
+      else if (placeLabel(i, normal, fontPx, false, false, C.label, "wrap")) budget--;
     }
     ctx.globalAlpha = 1;
   }
@@ -1241,9 +1442,89 @@
   // ------------------------------------------------------------ text helpers
   function labelOf(i) { return plain ? nodes[i].plain : nodes[i].label; }
   const clipCache = new Map();
-  // A map label: whole, wrapped to at most two lines; only a name too long for two lines ends in "…".
-  function mapLabelOf(i, font) {
-    const s = labelOf(i), maxW = narrowQuery.matches ? LINE_W_PHONE : LINE_W;
+  // Wraps text to at most `most` lines no wider than maxW px; null if it does not all fit.
+  function wrapWhole(text, font, maxW, most) {
+    const words = text.split(" "), out = [""];
+    for (let k = 0; k < words.length; k++) {
+      const L = out.length - 1, next = out[L] ? out[L] + " " + words[k] : words[k];
+      if (measure(next, font) <= maxW) out[L] = next;
+      else if (out[L] && out.length < most && measure(words[k], font) <= maxW) out.push(words[k]);
+      else return null;
+    }
+    return out;
+  }
+  // A symptom label in at most two lines of maxW px. Whole if it fits. If not, the longest leading phrase
+  // that fits, cut where a clause or phrase ends: after a comma, colon or semicolon, or in front of a
+  // bracket, a dash, a "+" or a joining word ("and", "that", "with", "inside"...), never on a dangling
+  // little word. It reads as a whole phrase, so it takes no "…"; the tooltip and details give the whole
+  // name. Only when no such phrase fits does it stop at the last word that fits, and then it ends in "…".
+  function symLines(i, font, maxW) {
+    // A number stays with the word after it ("3 am") and a " / " with the word before it.
+    const s = labelOf(i).replace(/\s+/g, " ").trim().replace(/\b(\d+) (?=\S)/g, "$1\u00a0").replace(/ \/ /g, "\u00a0/ ");
+    const key = "sym\u0001" + font + "\u0001" + maxW + "\u0001" + s;
+    let v = clipCache.get(key);
+    if (v !== undefined) return v;
+    v = wrapWhole(s, font, maxW, 2);
+    if (!v) {
+      const words = s.split(" ");
+      const tidy = list => {
+        const w = list.slice();
+        while (w.length && STOP.has(w[w.length - 1].toLowerCase())) w.pop();
+        return w.join(" ").replace(/[\s,;:.·\/(+&–—-]+$/, "");
+      };
+      let phrase = null, plainCut = null;
+      for (let k = words.length - 1; k >= 1 && !phrase; k--) {
+        const last = words[k - 1], next = words[k], atStop = /[,;:]$/.test(last);
+        const atClause = atStop || /^[(\[]/.test(next) || JOIN.has(next.toLowerCase());
+        const head = tidy(words.slice(0, k)), hw = head ? head.split(" ") : [];
+        // Not too short ("Nervous system" from "Nervous system, blood or..."), not one word past a comma
+        // or semicolon ("...adapts slowly; chronicity") and not inside brackets ("...exposure (e.g. IV").
+        if (hw.length < (atStop ? 3 : 2) || (head.split("(").length !== head.split(")").length)) continue;
+        let tail = 0;
+        for (let j = hw.length - 2; j >= 0 && !/[,;:]$/.test(hw[j]); j--) tail++;
+        if (tail < hw.length - 1 && tail < 1) continue;
+        const lines = wrapWhole(head, font, maxW, 2);
+        if (!lines) continue;
+        if (atClause) phrase = lines;
+        else if (!plainCut) plainCut = lines;
+      }
+      const len = l => (l ? l.join(" ").length : 0);
+      if (phrase && len(phrase) >= 0.5 * len(plainCut)) v = phrase;
+      else if (plainCut) v = plainCut.slice(0, -1).concat(plainCut[plainCut.length - 1] + "…");
+      else {
+        // Not even two words fit: the first word, cut by characters if it must be.
+        let t = words[0];
+        while (t.length > 3 && measure(t + "…", font) > maxW) t = t.slice(0, -1);
+        v = [t === words[0] && words.length === 1 ? t : t + "…"];
+      }
+    }
+    if (v.length === 2 && !/…$/.test(v[1])) v = splitTwo(v.join(" "), font, maxW) || v;
+    clipCache.set(key, v);
+    return v;
+  }
+  // Two lines, balanced, broken where the phrase breaks: after a comma or slash or in front of a joining
+  // word if that costs little width, and not after a little word ("The urge to / move").
+  function splitTwo(t, font, maxW) {
+    const w = t.split(" ");
+    let best = null, bestCost = Infinity;
+    for (let j = 1; j < w.length; j++) {
+      const a = w.slice(0, j).join(" "), b = w.slice(j).join(" "), wa = measure(a, font), wb = measure(b, font);
+      if (wa > maxW || wb > maxW) continue;
+      const end = w[j - 1].toLowerCase(), start = w[j].toLowerCase();
+      const f = STOP.has(end) ? 1.25 : /[,;:\/]$/.test(end) || JOIN.has(start) ? 0.8 : 1;
+      const cost = Math.max(wa, wb) * f;
+      if (cost < bestCost) { bestCost = cost; best = [a, b]; }
+    }
+    return best;
+  }
+  // A mechanism label: "wrap" (two lines) or "full" (two wider lines, for the hovered or selected dot).
+  function labelLines(i, font, mode) {
+    const narrow = narrowQuery.matches;
+    return mapLabelOf(i, font, mode === "full" ? (narrow ? LINE_W_PHONE : LINE_W) : (narrow ? WRAP_W_PHONE : WRAP_W));
+  }
+  // A wrapped label: whole in at most two lines; only a name too long for two lines ends in "…".
+  function mapLabelOf(i, font, maxW) {
+    const s = labelOf(i);
     const key = font + "\u0001" + maxW + "\u0001" + s;
     let v = clipCache.get(key);
     if (v !== undefined) return v;
@@ -1297,10 +1578,10 @@
     return "Named in " + n.n + " of " + runsCount + " independent AI runs";
   }
   function metaOf(i) {
-    const n = nodes[i];
-    if (n.kind === "compound") return "Compound class";
+    const n = nodes[i], off = onMap && !onMap[i] ? " · not linked" : "";
+    if (n.kind === "compound") return "Compound class" + off;
     if (n.kind === "symptom") return "Symptom · " + plural(n.deg, "mechanism");
-    return (n.kind === "mechanism" ? "" : kindName(n.kind) + " · ") + (runsCount ? n.n + " of " + runsCount + " runs" : "");
+    return (n.kind === "mechanism" ? "" : kindName(n.kind) + " · ") + (runsCount ? n.n + " of " + runsCount + " runs" : "") + off;
   }
   function sourceLine(refs) {
     const byRun = new Map();
@@ -1316,7 +1597,7 @@
   }
   function colorOf(n) { return n.ci < 0 ? GRAY : PALETTE[n.ci]; }
   function ideaDot(n, extra) {
-    const d = n.kind === "symptom" ? 16 : Math.round(radiusFor(n.n) * 1.4);
+    const d = n.kind === "symptom" ? 16 : Math.round(dotPx(n.n) * 2);
     const dot = el("span", { class: "dot", "aria-hidden": "true" });
     dot.style.width = d + "px"; dot.style.height = d + "px";
     dot.style.background = n.kind === "symptom" ? "var(--fg)" : n.cited ? colorOf(n) : "transparent";
@@ -1350,7 +1631,7 @@
       sysKey.appendChild(el("li", null, el("span", { class: "ic", "aria-hidden": "true" }, el("span", { class: "dot", style: "width:10px;height:10px;background:" + color })),
         el("span", { text: label }), el("span", { class: "n", text: String(mech.filter(n => n.sysKey === key).length) })));
     };
-    systemList.forEach(name => addChip(name, PALETTE[systemColor.get(name)], name));
+    systemList.forEach(r => addChip(r.label, PALETTE[r.ci], r.key));
     // v1.1 edge-kind filter chips (explains / chain / serves)
     document.querySelectorAll("#edgeChips .edge-chip").forEach(b => {
       b.onclick = () => {
@@ -1368,8 +1649,9 @@
     if (nodes.some(n => n.kind === "mechanism" && n.sysKey === OTHER_KEY)) addChip("Mixed or other", GRAY, OTHER_KEY);
     const scale = $("sizeScale");
     scale.replaceChildren();
-    [1, Math.max(1, runsCount)].forEach(n => {
-      const d = Math.round(radiusFor(n) * 1.4);
+    // Smallest and largest, side by side in the 22 px icon column.
+    [1, Math.max(1, runsCount)].forEach((n, k) => {
+      const d = k ? 15 : Math.round(dotPx(n) * 2);
       scale.appendChild(el("span", { class: "dot", style: "width:" + d + "px;height:" + d + "px" }));
     });
     $("sizeText").textContent = runsCount ? "Size: AI runs that named it, of " + runsCount : "";
@@ -1390,7 +1672,7 @@
     steps.forEach(k => {
       seg.appendChild(el("button", { type: "button", "data-min": String(k), "aria-pressed": String(filters.min === k),
         title: k === 1 ? "Every mechanism, however many runs named it" : k === runsCount ? "Only mechanisms named in all " + runsCount + " AI runs" : "Mechanisms named in at least " + k + " of the " + runsCount + " AI runs",
-        text: k === 1 ? "Any" : (k === runsCount ? "All " + k : k + "+"),
+        text: k === 1 ? "Any" : (k === runsCount ? "All" : k + "+"),
         onclick: () => { filters.min = k; applyFilters(); runSearch(); } }));
     });
   }
@@ -1399,27 +1681,30 @@
     adj[i].forEach(j => set.add(j));
     return set;
   }
+  // v1.1 kind semantics (U51): the consults / direction / system filters
+  // are FAMILY filters — compounds are an independent layer with no
+  // consultation basis and no system, so they stay visible under them and
+  // are excluded from the count labelled "families". Serves edges keep
+  // their compound endpoints, so the compound layer survives every level
+  // of the consults chips.
+  function passes(i) {
+    const n = nodes[i];
+    if (n.kind !== "mechanism") return true;
+    if (filters.systems.size && !filters.systems.has(n.sysKey)) return false;
+    if (n.n < filters.min) return false;
+    if (filters.conflict && !n.conflict) return false;
+    return true;
+  }
   function applyFilters() {
     const iso = isolate && selected >= 0 ? neighborhood(selected) : null;
     let shown = 0;
     for (let i = 0; i < N; i++) {
-      const n = nodes[i];
-      let v = 1;
-      // v1.1 kind semantics (U51): the consults / direction / system filters
-      // are FAMILY filters — compounds are an independent layer with no
-      // consultation basis and no system, so they stay visible under them and
-      // are excluded from the count labelled "families". Serves edges keep
-      // their compound endpoints, so the compound layer survives every level
-      // of the consults chips.
-      if (n.kind === "mechanism") {
-        if (filters.systems.size && !filters.systems.has(n.sysKey)) v = 0;
-        if (n.n < filters.min) v = 0;
-        if (filters.conflict && !n.conflict) v = 0;
-      }
-      if (iso && !iso.has(i)) v = 0;
+      const v = passes(i) && !(iso && !iso.has(i)) ? 1 : 0;
       visible[i] = v;
-      if (v && n.kind === "mechanism") shown++;
+      drawn[i] = v && onMap[i] ? 1 : 0;
+      if (v && nodes[i].kind === "mechanism") shown++;
     }
+    syncUnlinked();
     counts.shown = shown;
     if (hovered >= 0 && !visible[hovered]) { hovered = -1; hideTooltip(); }
     const active = filters.systems.size > 0 || filters.min > 1 || filters.conflict;
@@ -1453,6 +1738,32 @@
     ["explains", "chain", "serves"].forEach(k => edgeKindsOn.add(k));
     document.querySelectorAll("#edgeChips .edge-chip").forEach(b => b.setAttribute("aria-pressed", "true"));
     applyFilters(); runSearch();
+  }
+  // The entries with no links: off the map, listed in the key under "Not linked" (closed by default).
+  function buildUnlinked() {
+    const box = $("unlinkedList");
+    box.replaceChildren();
+    $("unlinked").hidden = !bandList.length;
+    [["mechanism", "Mechanisms"], ["compound", "Compound classes"], ["", "Other"]].forEach(([kind, title]) => {
+      const list = bandList.filter(i => kind ? nodes[i].kind === kind : nodes[i].kind !== "mechanism" && nodes[i].kind !== "compound")
+        .sort((a, b) => (kind === "mechanism" ? nodes[b].n - nodes[a].n : 0) || cmp(labelOf(a).toLowerCase(), labelOf(b).toLowerCase()));
+      if (!list.length) return;
+      const group = el("div", { class: "ul-group" }, el("div", { class: "group-h" }, title + " · ", el("span", { class: "gn" })));
+      list.forEach(i => group.appendChild(el("button", { class: "idea-row", type: "button", "data-i": String(i),
+        onclick: e => select(i, { focusTitle: true, from: e.currentTarget }) }, ideaDot(nodes[i]), el("span", { class: "lbl", text: labelOf(i) }))));
+      box.appendChild(group);
+    });
+  }
+  function syncUnlinked() {
+    let shown = 0;
+    $("unlinkedList").querySelectorAll(".ul-group").forEach(g => {
+      let n = 0, t = 0;
+      g.querySelectorAll("button[data-i]").forEach(b => { const ok = passes(Number(b.dataset.i)); b.hidden = !ok; t++; if (ok) n++; });
+      g.hidden = !n;
+      g.querySelector(".gn").textContent = n < t ? n + " of " + t : String(t);
+      shown += n;
+    });
+    $("nUnlinked").textContent = shown < bandList.length ? shown + " of " + bandList.length : String(bandList.length);
   }
   function showNotice(message, buttonLabel, action) {
     $("noticeText").textContent = message;
@@ -1493,7 +1804,7 @@
     if (hits.length > top.length) results.appendChild(el("li", { class: "note", text: (hits.length - top.length) + " more · add a word to narrow it down" }));
     results.hidden = false;
   }
-  function hideResults() { results.hidden = true; }
+  function hideResults() { if (!results.hidden) { results.hidden = true; schedule(); } }
   function clearSearch() { searchInput.value = ""; runSearch(); }
 
   // ------------------------------------------------------------ selection & panel
@@ -1501,9 +1812,10 @@
     opts = opts || {};
     if (i < 0 || i >= N) return;
     selected = i; hovered = -1; hideTooltip();
+    listReturn = opts.from || null;
     if (isolate) applyFilters();
     renderNodePanel();
-    if (isolate) fitAll(true); else if (opts.center) centerOn(i);
+    if (isolate) fitAll(true); else if (opts.center && onMap[i]) centerOn(i); else if (onMap[i]) reveal(i);
     if (opts.focusTitle) { const t = $("panelTitle"); if (t) t.focus({ preventScroll: true }); }
     updateHash();
     announce(labelOf(i) + ". " + runsText(nodes[i]) + ".");
@@ -1526,6 +1838,7 @@
   }
   function closePanel() {
     panelMode = null; panel.hidden = true; keyEl.hidden = false;
+    if (revealFrom) { const r = revealFrom; revealFrom = null; flyTo(r, 300); autoFit = r.fit; }
     document.body.classList.remove("has-panel");
     $("about").setAttribute("aria-expanded", "false");
     side.scrollTop = 0;
@@ -1558,7 +1871,7 @@
     const i = selected, n = nodes[i], s = n.src;
     openPanel("node");
     panelEyebrow.textContent = kindName(n.kind);
-    isolateBtn.hidden = false;
+    isolateBtn.hidden = !adj[i].length;
     isolateBtn.textContent = isolate ? "Show all" : "Isolate";
     isolateBtn.setAttribute("aria-pressed", String(isolate));
     const out = [el("h2", { id: "panelTitle", tabindex: "-1", text: labelOf(i) })];
@@ -1703,10 +2016,10 @@
     const how = section("How to read it");
     const guide = el("ul", { class: "guide" });
     const item = (icon, body) => guide.appendChild(el("li", null, el("span", { class: "ic", "aria-hidden": "true" }, icon), el("span", { text: body })));
-    item(el("span", { class: "dot sym" }), "Symptoms are the large light circles, pinned in a ring. Each mechanism sits near the symptoms the runs proposed it explains. Distance and position carry no other meaning. Entries with no links sit in the band below the ring.");
+    item(el("span", { class: "dot sym" }), "Symptoms are the large dark circles, pinned in a ring. Each mechanism sits near the symptoms the runs proposed it explains. Distance and position carry no other meaning. Entries with no links are listed in the key under Not linked.");
     item(el("span", { class: "dot", style: "width:14px;height:14px;background:var(--muted)" }), "Mechanism size shows how many of the " + (runsCount || "N") + " AI runs named it." + profilePoolNote() + " Runs can share the same bias, so agreement is consistency between runs, not evidence.");
-    item(el("span", { class: "dot", style: "width:12px;height:12px;background:" + PALETTE[0] }), "Colour is the body system the runs assigned. Grey means mixed, other or unspecified. Grey squares are compound classes.");
-    item(el("span", { class: "flag-mark", style: "box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--flag)" }), "A light outer ring means the runs disagreed about the direction of the effect. Disagreement is kept, never averaged away.");
+    item(el("span", { class: "dot", style: "width:12px;height:12px;background:" + PALETTE[0] }), "Color is the body system the runs assigned. Gray means mixed, other or unspecified. Gray squares are compound classes.");
+    item(el("span", { class: "flag-mark", style: "box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--flag)" }), "A dark outer ring means the runs disagreed about the direction of the effect. Disagreement is kept, never averaged away.");
     item(el("span", { class: "hollow-mark" }), "A hollow circle would mean an entry with no citations given. Citations are listed as given and are not verified here.");
     how.appendChild(guide);
     out.push(how);
@@ -1740,7 +2053,7 @@
     const view = section("View");
     const tech = el("input", { type: "checkbox", id: "techNames" });
     tech.checked = !plain;
-    tech.addEventListener("change", () => { plain = !tech.checked; widthCache.clear(); renderResults(); schedule(); announce(plain ? "Plain-language titles." : "Technical titles."); });
+    tech.addEventListener("change", () => { plain = !tech.checked; widthCache.clear(); renderResults(); buildUnlinked(); syncUnlinked(); schedule(); announce(plain ? "Plain-language titles." : "Technical titles."); });
     view.appendChild(el("label", { class: "toggle", for: "techNames" }, tech, "Show technical titles on the map (the details always show both)"));
     const row = el("div", { class: "btn-row" });
     row.appendChild(el("button", { class: "btn", type: "button", text: "Open a graph JSON…", onclick: () => $("file").click() }));
@@ -1790,7 +2103,7 @@
     let best = -1, bestD = Infinity;
     const z = cam.z;
     for (let k = 0; k < onScreenCount; k++) {
-      const i = onScreen[k], r = Math.max(9, nodes[i].r * z + 5);
+      const i = onScreen[k], r = Math.max(9, screenR(i) + 5);
       const dx = SX[i] - px; if (dx > r || dx < -r) continue;
       const dy = SY[i] - py; if (dy > r || dy < -r) continue;
       const d = dx * dx + dy * dy;
@@ -1830,7 +2143,7 @@
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
       const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
       const z = clamp(pinch.z * d / pinch.d, MIN_ZOOM, MAX_ZOOM), k = z / cam.z;
-      autoFit = false;
+      autoFit = false; revealFrom = null;
       cam.x = mx - (pinch.mx - cam.x) * k; cam.y = my - (pinch.my - cam.y) * k; cam.z = z;
       pinch.mx = mx; pinch.my = my;
       schedule(); return;
@@ -1839,7 +2152,7 @@
       if (!drag.moved && Math.hypot((e.clientX - OX) - drag.sx, (e.clientY - OY) - drag.sy) > 4) drag.moved = true;
       if (drag.moved) {
         if (drag.node >= 0) { X[drag.node] = ((e.clientX - OX) - cam.x) / cam.z; Y[drag.node] = ((e.clientY - OY) - cam.y) / cam.z; }
-        else { cam.x += (e.clientX - OX) - drag.lx; cam.y += (e.clientY - OY) - drag.ly; autoFit = false; }
+        else { cam.x += (e.clientX - OX) - drag.lx; cam.y += (e.clientY - OY) - drag.ly; autoFit = false; revealFrom = null; }
         schedule();
       }
       drag.lx = (e.clientX - OX); drag.ly = (e.clientY - OY);
@@ -1898,13 +2211,17 @@
   // Filters: a popover under its button; a click outside or Escape closes it.
   function setFiltersOpen(open) {
     pop.hidden = !open;
+    schedule();
     $("filtersToggle").setAttribute("aria-expanded", String(open));
   }
   $("filtersToggle").addEventListener("click", () => setFiltersOpen(pop.hidden));
   document.addEventListener("pointerdown", e => {
     if (!pop.hidden && !$("filtWrap").contains(e.target)) setFiltersOpen(false);
   });
-  keyBtn.addEventListener("click", () => setKeyOpen(!document.body.classList.contains("key-open")));
+  keyBtn.addEventListener("click", () => {
+    if (panelMode) { if (selected >= 0) clearSelection(); else closePanel(); setKeyOpen(true); return; }
+    setKeyOpen(!document.body.classList.contains("key-open"));
+  });
   $("keyClose").addEventListener("click", () => { setKeyOpen(false); keyBtn.focus(); });
   $("zoomIn").addEventListener("click", () => zoomAt(W / 2, H / 2, 1.3));
   $("zoomOut").addEventListener("click", () => zoomAt(W / 2, H / 2, 1 / 1.3));
@@ -1913,9 +2230,10 @@
     else { if (selected >= 0) { selected = -1; if (isolate) { isolate = false; applyFilters(); } updateHash(); } renderAbout(true); }
   });
   $("panelClose").addEventListener("click", () => {
-    const wasAbout = panelMode === "about";
+    const wasAbout = panelMode === "about", back = listReturn;
+    listReturn = null;
     if (selected >= 0) clearSelection(); else closePanel();
-    (wasAbout ? $("about") : canvas).focus({ preventScroll: true });
+    (wasAbout ? $("about") : back && document.contains(back) && back.offsetParent ? back : canvas).focus({ preventScroll: true });
   });
   isolateBtn.addEventListener("click", () => {
     if (selected < 0) return;
@@ -1961,7 +2279,7 @@
     else if (t === canvas && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
       e.preventDefault();
       const d = e.shiftKey ? 120 : 48;
-      tween = null; autoFit = false;
+      tween = null; autoFit = false; revealFrom = null;
       if (e.key === "ArrowLeft") cam.x += d; if (e.key === "ArrowRight") cam.x -= d;
       if (e.key === "ArrowUp") cam.y += d; if (e.key === "ArrowDown") cam.y -= d;
       schedule();
@@ -1976,7 +2294,8 @@
   // The full placeholder does not fit the phone's search box.
   const setPlaceholder = () => { searchInput.placeholder = narrowQuery.matches ? "Search the map" : "Search mechanisms and symptoms"; };
   setPlaceholder();
-  const onNarrow = () => { setPlaceholder(); if (!narrowQuery.matches) setKeyOpen(false); if (autoFit && N) fitAll(false); schedule(); };
+  // Phone and desktop project the map differently (the phone's oval): refit when the layout switches.
+  const onNarrow = () => { setPlaceholder(); if (!narrowQuery.matches) setKeyOpen(false); clipCache.clear(); if (N) relayout(); schedule(); };
   if (narrowQuery.addEventListener) narrowQuery.addEventListener("change", onNarrow); else narrowQuery.addListener(onNarrow);
   window.addEventListener("blur", () => { if (drag) { drag = null; canvas.classList.remove("grabbing"); } pointers.clear(); pinch = null; pointer = null; setHover(-1); hideTooltip(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });

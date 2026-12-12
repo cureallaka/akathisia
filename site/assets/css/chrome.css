@@ -1,27 +1,32 @@
 /* chrome.css: what every page and every viewer on akathisia.ai shares. The build puts it in front of
    site.css for the pages and serves it, with viewers.css, as the viewers' one extra stylesheet.
-   Tokens are plain hex so tools/check.mjs can check contrast. */
+   Tokens are plain hex so tools/check.mjs can check contrast. One light scheme: warm paper, ink, serif headings. */
 :root {
-  --pt-bg: #0d1117;
-  --pt-panel: #161b22;
-  --pt-panel-2: #21262d;
-  --pt-line: #30363d;
-  --pt-line-2: #3d444d;
-  --pt-text: #e6edf3;
-  --pt-text-2: #9da7b3;
-  --pt-text-3: #8b949e;
-  --pt-accent: #58a6ff;
-  --pt-accent-fill: #132c4a;
-  --pt-note-fill: #2d2200;
-  --pt-note-line: #9e6a03;
-  --pt-note-text: #e3b341;
+  --pt-bg: #f5f1e8;
+  --pt-panel: #fcfaf5;
+  --pt-panel-2: #efe9dd;
+  --pt-line: #ddd3c1;
+  --pt-line-2: #c9bea9;
+  --pt-text: #1e1c19;
+  --pt-text-2: #4f493f;
+  --pt-text-3: #655d50;
+  --pt-accent: #2e6f6e;
+  --pt-accent-fill: #cde2dc;
+  --pt-note-fill: #f3e4c4;
+  --pt-note-line: #d9bd86;
+  --pt-note-text: #5c4310;
   /* Categories in every graph: eight hues, then group. */
-  --pt-c1: #58a6ff; --pt-c2: #f0883e; --pt-c3: #3fb950; --pt-c4: #d2a8ff;
-  --pt-c5: #ff7b72; --pt-c6: #39c5cf; --pt-c7: #db61a2; --pt-c8: #8b949e;
+  --pt-c1: #2e6f6e; --pt-c2: #b4492c; --pt-c3: #5b7f3a; --pt-c4: #7a5c99;
+  --pt-c5: #a8505f; --pt-c6: #3e7a99; --pt-c7: #9a6a2e; --pt-c8: #8c8478;
   /* body systems and families on the maps: no orange or blue, which mean worse and helped */
-  --pt-k1: #3fb950; --pt-k2: #39c5cf; --pt-k3: #d2a8ff; --pt-k4: #db61a2;
-  --pt-k5: #ff7b72; --pt-k6: #d9c45a; --pt-k7: #8f8cf6; --pt-k8: #8b949e;
+  --pt-k1: #5b7f3a; --pt-k2: #8a6a48; --pt-k3: #7a5c99; --pt-k4: #a8505f;
+  --pt-k5: #c0703a; --pt-k6: #957a22; --pt-k7: #4e5d9c; --pt-k8: #8c8478;
+  /* states the viewers draw with: a bright second ink, hover and selection washes, a glass panel */
+  --pt-ink2: #2b2823; --pt-hover: rgba(60, 45, 20, .06); --pt-sel: rgba(46, 111, 110, .14);
+  --pt-glass: rgba(252, 250, 245, .95); --pt-shadow: 0 10px 28px rgba(60, 45, 20, .16);
+  --pt-pos: #5b7f3a; --pt-neg: #b4492c; --pt-mix: #957a22; --pt-unclear: #b9ab92;
   --pt-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pt-serif: ui-serif, "Iowan Old Style", Charter, "Sitka Text", Cambria, Georgia, serif;
   --pt-mono: Consolas, ui-monospace, "SF Mono", Menlo, monospace;
   --pt-head: 52px;
   --pt-ctl: 32px;
@@ -37,8 +42,10 @@
 .pt-head a { color: var(--pt-text-2); text-decoration: none; }
 .pt-head a:hover, .pt-head a[aria-current="page"] { color: var(--pt-text); text-decoration: underline; text-decoration-color: var(--pt-accent); text-underline-offset: 6px; }
 .pt-head a:focus-visible, .pt-head summary:focus-visible { outline: 2px solid var(--pt-accent); outline-offset: 2px; border-radius: 4px; }
-.pt-head .pt-mark { color: var(--pt-text); font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
-.pt-head .pt-mark:hover { text-decoration: none; color: #fff; }
+.pt-head .pt-mark { color: var(--pt-text); font: 600 18px/1 var(--pt-serif); letter-spacing: -.01em; white-space: nowrap; }
+.pt-head .pt-mark:hover { text-decoration: none; color: var(--pt-text); }
+.pt-head .pt-mark { display: inline-flex; align-items: center; gap: 9px; }
+.pt-glyph { width: 26px; height: 15px; flex: none; fill: none; stroke: var(--pt-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pt-head .pt-sep { color: var(--pt-line-2); }
 .pt-head .pt-name { color: var(--pt-text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .pt-head .pt-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
@@ -54,7 +61,7 @@
 .pt-menu.pt-on > summary { background: var(--pt-accent-fill); }
 .pt-pop {
   position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; padding: 6px; background: var(--pt-panel);
-  border: 1px solid var(--pt-line); border-radius: 8px; box-shadow: 0 12px 32px rgba(1, 4, 9, .6);
+  border: 1px solid var(--pt-line); border-radius: 8px; box-shadow: var(--pt-shadow);
 }
 .pt-pop a { display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 5px; color: var(--pt-text); }
 .pt-pop a:hover { background: var(--pt-panel-2); text-decoration: none; }

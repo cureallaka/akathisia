@@ -3,15 +3,15 @@
 // Starts its own server and a headless Chrome (or Edge), drives it over the DevTools
 // Protocol (Node's built-in WebSocket; no npm packages) and checks, for every page at
 // 320, 390x844 and 1280x800, in light and dark: no console errors, no CSP violations,
-// no failed requests, no horizontal scroll, the one dark background. Then: the home gallery
-// (cards without JavaScript, the preview window, its Live frame of a viewer, keys), each viewer
+// no failed requests, no horizontal scroll, the one page background. Then: the home page
+// (the patient-report rows without JavaScript, the six map figures and their links), each viewer
 // as served (no console errors that the same file does not also log when opened straight from
 // disk, no CSP violations, no failed requests), the treatments and research filters (with and
 // without JavaScript), no sound API used anywhere, the headers as served, and the removed pages
 // redirecting home. Writes screenshots to tools/out/ with --shots (git-ignored). Exit 1 on any failure.
 
 import { spawn } from "node:child_process";
-import { mkdirSync, writeFileSync, existsSync, rmSync, mkdtempSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, rmSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -39,7 +39,13 @@ const VIEWERS = ["/viewers/brainmap/", "/viewers/engine/", "/viewers/census/", "
 const REMOVED = ["about", "help", "card", "for-families", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
 const VIEWS = [{ w: 320, h: 720, mobile: true }, { w: 390, h: 844, mobile: true }, { w: 1280, h: 800, mobile: false }];
 const SCHEMES = ["light", "dark"]; // the site has one (dark) scheme: both must render it
-const BG = "rgb(13, 17, 23)";
+// The page background the build's stylesheet ends on (a theme sets it last).
+const BG = (() => {
+  const dir = join(ROOT, "dist", "assets");
+  const css = readdirSync(dir).filter((f) => /^site\./.test(f)).map((f) => readFileSync(join(dir, f), "utf8")).join("");
+  const hex = [...css.matchAll(/--bg:\s*#([0-9a-fA-F]{6})/g)].pop()[1];
+  return `rgb(${parseInt(hex.slice(0, 2), 16)}, ${parseInt(hex.slice(2, 4), 16)}, ${parseInt(hex.slice(4, 6), 16)})`;
+})();
 
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL " + m); };
@@ -185,7 +191,7 @@ async function main() {
         return { overflow: de.scrollWidth - de.clientWidth, wide, bg: getComputedStyle(document.body).backgroundColor, h1: document.querySelectorAll('h1').length };
       })()`);
       if (m.overflow > 0) fail(`${label}: horizontal scroll ${m.overflow}px (${m.wide.join(", ")})`);
-      if (m.bg !== BG) fail(`${label}: background ${m.bg}, expected the one dark scheme ${BG}`);
+      if (m.bg !== BG) fail(`${label}: background ${m.bg}, expected the one page background ${BG}`);
       if (m.h1 !== 1) fail(`${label}: ${m.h1} h1 elements`);
       await flush(label);
       if (SHOTS && (v.w !== 320)) await shot(`page-${(path.replace(/\//g, "") || "home")}-${v.w}-${scheme}.png`);
@@ -201,26 +207,24 @@ async function main() {
     await flush(`${path} 200% zoom`);
   }
 
-  // ---------- 2. the home gallery ----------
-  console.log("Gallery");
+  // ---------- 2. the home page ----------
+  console.log("Home");
   await view({ w: 1280, h: 800, mobile: false }, "dark");
   await s("Emulation.setScriptExecutionDisabled", { value: true });
   await go("/");
-  const nojs = await evaluate(`({ cards: [...document.querySelectorAll('.card')].map(c => c.dataset.title),
-    links: [...document.querySelectorAll('.card .shot')].map(a => a.getAttribute('href')),
-    live: [...document.querySelectorAll('.card button[data-live]')].filter(b => b.offsetParent !== null).length,
-    hints: [...document.querySelectorAll('.card .hint')].filter(h => h.offsetParent !== null).length,
-    lb: getComputedStyle(document.getElementById('lb')).display })`);
-  console.log(`  without JS: ${nojs.cards.join(", ")}`);
-  if (nojs.cards.join("|") !== "Patient reports|Brain map|Mechanism map|Target ideas|Schema map|Vendor map|Evidence records") fail(`gallery cards: ${nojs.cards.join(", ")}`);
-  if (nojs.links.join("|") !== ["/reports/", ...VIEWERS].join("|")) fail(`gallery links: ${nojs.links.join(", ")}`);
-  if (nojs.live || nojs.hints || nojs.lb !== "none") fail(`gallery without JS shows controls that need it: ${JSON.stringify(nojs)}`);
+  const home = await evaluate(`({ rows: document.querySelectorAll('.hero .mrow').length,
+    bars: [...document.querySelectorAll('.hero .mrow svg.bar')].filter(b => b.getBoundingClientRect().width > 100).length,
+    maps: [...document.querySelectorAll('.map-grid .map')].map(a => [a.querySelector('.map-name').textContent, a.getAttribute('href')]) })`);
+  console.log(`  without JS: ${home.rows} rows, maps ${home.maps.map((m) => m[0]).join(", ")}`);
+  if (home.rows < 8 || home.bars !== home.rows) fail(`home: patient-report rows ${home.rows}, drawn bars ${home.bars}`);
+  if (home.maps.map((m) => m[0]).join("|") !== "Brain map|Mechanism map|Target ideas|Schema map|Vendor map|Evidence records") fail(`home maps: ${home.maps.map((m) => m[0]).join(", ")}`);
+  if (home.maps.map((m) => m[1]).join("|") !== VIEWERS.join("|")) fail(`home map links: ${home.maps.map((m) => m[1]).join(", ")}`);
   await s("Emulation.setScriptExecutionDisabled", { value: false });
   await go("/");
-  // Every screenshot loads at 1440x900 (scrolled into view, since the lower ones load lazily).
+  // Every figure loads at 1280x800 (scrolled into view, since they load lazily).
   const imgs = await evaluate(`(async () => {
     const out = [];
-    for (const img of document.querySelectorAll('.card img')) {
+    for (const img of document.querySelectorAll('.map-fig img')) {
       img.scrollIntoView();
       if (!img.complete || !img.naturalWidth) await new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); setTimeout(r, 5000); });
       out.push([img.alt, img.naturalWidth, img.naturalHeight]);
@@ -228,43 +232,10 @@ async function main() {
     scrollTo(0, 0);
     return out;
   })()`);
-  for (const [alt, w, h] of imgs) if (w !== 1440 || h !== 900) fail(`gallery screenshot "${alt}" is ${w}x${h}`);
-  // Open the Brainmap screenshot, then the live frame.
-  await evaluate("document.querySelectorAll('.card .shot')[1].focus(); document.querySelectorAll('.card .shot')[1].click(); true");
-  await sleep(200);
-  const g1 = await evaluate("({ open: !document.getElementById('lb').hidden, title: document.getElementById('lb-title').textContent, img: !!document.querySelector('#lb-frame img'), focus: document.activeElement.id, scroll: getComputedStyle(document.documentElement).overflow })");
-  if (!g1.open || g1.title !== "Brain map" || !g1.img || g1.focus !== "lb-close" || g1.scroll !== "hidden") fail(`gallery: preview window after a click: ${JSON.stringify(g1)}`);
-  await key("l", "KeyL", 76);
-  const liveLoad = await evaluate(`new Promise(r => { const f = document.querySelector('#lb-frame iframe'); if (!f) return r(null);
-    const done = () => { let doc = null; try { doc = f.contentDocument; } catch (e) { /* cross-origin */ }
-      r({ src: f.getAttribute('src'), title: doc ? doc.title : null, drawn: doc ? doc.querySelectorAll('canvas, svg').length : -1, shown: !f.classList.contains('is-loading') }); };
-    f.addEventListener('load', () => setTimeout(done, 1500), { once: true }); setTimeout(done, 15000); })`);
-  console.log(`  live frame: ${JSON.stringify(liveLoad)}`);
-  if (!liveLoad || liveLoad.src !== "/viewers/brainmap/" || !liveLoad.title || liveLoad.drawn < 1 || !liveLoad.shown) fail(`gallery: the live Brainmap did not load in the frame: ${JSON.stringify(liveLoad)}`);
-  await key("ArrowRight", "ArrowRight", 39);
-  await sleep(300);
-  const g2 = await evaluate("({ title: document.getElementById('lb-title').textContent, src: (document.querySelector('#lb-frame iframe') || {}).getAttribute ? document.querySelector('#lb-frame iframe').getAttribute('src') : null })");
-  if (g2.title !== "Mechanism map" || g2.src !== "/viewers/engine/") fail(`gallery: ArrowRight in live mode: ${JSON.stringify(g2)}`);
-  for (let i = 0; i < 5; i++) await key("ArrowRight", "ArrowRight", 39); // Engine map -> wraps to the first card
-  await sleep(300);
-  const g3 = await evaluate("({ title: document.getElementById('lb-title').textContent, img: !!document.querySelector('#lb-frame img'), frame: !!document.querySelector('#lb-frame iframe'), liveOff: document.querySelector('.seg [data-mode=live]').disabled })");
-  if (g3.title !== "Patient reports" || !g3.img || g3.frame || !g3.liveOff) fail(`gallery: the patient-report card should show its screenshot only: ${JSON.stringify(g3)}`);
-  await key("s", "KeyS", 83);
-  await key("ArrowLeft", "ArrowLeft", 37);
-  const g4 = await evaluate("({ title: document.getElementById('lb-title').textContent, img: !!document.querySelector('#lb-frame img') })");
-  if (g4.title !== "Evidence records" || !g4.img) fail(`gallery: S then ArrowLeft: ${JSON.stringify(g4)}`);
-  await key("Escape", "Escape", 27);
-  const g5 = await evaluate("({ open: !document.getElementById('lb').hidden, frame: document.getElementById('lb-frame').childElementCount, focus: document.activeElement.className, scroll: getComputedStyle(document.documentElement).overflow })");
-  if (g5.open || g5.frame || g5.focus !== "shot" || g5.scroll === "hidden") fail(`gallery: Escape: ${JSON.stringify(g5)}`);
-  // The Live button on a card opens straight into the live frame.
-  await evaluate("document.querySelectorAll('.card button[data-live]')[2].click(); true");
-  await sleep(300);
-  const g6 = await evaluate("({ title: document.getElementById('lb-title').textContent, src: document.querySelector('#lb-frame iframe') && document.querySelector('#lb-frame iframe').getAttribute('src') })");
-  if (g6.title !== "Target ideas" || g6.src !== "/viewers/census/") fail(`gallery: a card's Live button: ${JSON.stringify(g6)}`);
-  await sleep(3000);
-  await key("Escape", "Escape", 27);
-  if (SHOTS) await shot("gallery-1280.png", false);
-  await flush("gallery");
+  if (imgs.length !== 6) fail(`home: ${imgs.length} map figures, expected 6`);
+  for (const [alt, w, h] of imgs) if (w !== 1280 || h !== 800) fail(`home figure "${alt}" is ${w}x${h}`);
+  if (SHOTS) await shot("home-1280.png", false);
+  await flush("home");
 
   // ---------- 3. the viewers, as served ----------
   console.log("Viewers");
@@ -368,12 +339,12 @@ async function main() {
   console.log("Headers and redirects");
   const head = async (p) => (await fetch(ORIGIN + p)).headers;
   const site = await head("/");
-  if (!/frame-src 'self'/.test(site.get("content-security-policy") || "") || !/frame-ancestors 'none'/.test(site.get("content-security-policy") || "") || site.get("x-frame-options") !== "DENY")
+  if (!/frame-src 'none'/.test(site.get("content-security-policy") || "") || !/frame-ancestors 'none'/.test(site.get("content-security-policy") || "") || site.get("x-frame-options") !== "DENY")
     fail(`/ headers: CSP "${site.get("content-security-policy")}", X-Frame-Options ${site.get("x-frame-options")}`);
   for (const p of ["/viewers/brainmap/", "/viewers/census/data.js", "/viewers/schema/"]) {
     const h = await head(p);
     const csp = h.get("content-security-policy") || "";
-    if (!/^default-src 'none'; script-src 'self' 'unsafe-inline'/.test(csp) || /,/.test(csp) || !/frame-ancestors 'self'/.test(csp) || h.get("x-frame-options") !== "SAMEORIGIN")
+    if (!/^default-src 'none'; script-src 'self' 'unsafe-inline'/.test(csp) || /,/.test(csp) || !/frame-ancestors 'none'/.test(csp) || h.get("x-frame-options") !== "DENY")
       fail(`${p} headers: CSP "${csp}", X-Frame-Options ${h.get("x-frame-options")}`);
     if (h.get("cache-control") !== "public, max-age=0, must-revalidate") fail(`${p} Cache-Control: ${h.get("cache-control")}`);
   }
