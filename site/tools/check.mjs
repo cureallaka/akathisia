@@ -12,7 +12,7 @@
 // 10 in the data or on any page, any shown number that differs from the data, a hidden count
 // that can be worked out, a "%" or ranking words or quotation marks on the data pages.
 // The home page and /candidates/: the hunt grid, row by row and cell by cell, against data/hunt/register.json; the
-// numbers on the first screen; a page per candidate. /engine/: the five research maps in order, each with a 1280x800 figure.
+// counts in the opening facts line; a page per candidate. /engine/: the five research maps in order, each with a 1280x800 figure.
 // The viewers (/viewers/<name>/) are exempt from the page rules (inline code, word budgets) but
 // may hold only .html and .js files, load nothing from other hosts and use no network APIs.
 // Everywhere: _headers that differ from the two policies, files that must not ship or are over
@@ -379,10 +379,11 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
     }
   }
   const full = seated.map((e) => ["A", "W", "C", "T"].filter((k) => e.stage_cells[k].sign === "+").length);
-  if (!home.includes(`>${full.filter((n) => n === 4).length} of ${seated.length}</span>`)) fail("/", "the all-four count does not match the register");
-  if (!home.includes(`>${Math.max(...full)} of 4</span>`)) fail("/", "the most-forms count does not match the register");
-  if (!home.includes(`<span class="n">${REGd.kill_ledger.length.toLocaleString("en-US")}</span><span class="what">ideas killed`)) fail("/", "the ruled-out count does not match the register");
-  if (!/<p class="hope split-line">/.test(home)) fail("/", "the acute/tardive split line is missing");
+  const facts = (home.match(/<p class="facts">([^<]*)<\/p>/) || [])[1] || "";
+  const all4 = full.filter((n) => n === 4).length, best = Math.max(...full);
+  if (!facts.startsWith(`${seated.length} candidates. ${all4 === 0 ? "None covers" : `${all4} cover`} all four forms; ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][full.filter((n) => n === best).length]} cover ${["no", "one", "two", "three"][best]} of them. `)) fail("/", "the candidate counts do not match the register");
+  if (!facts.includes(` ${REGd.kill_ledger.length.toLocaleString("en-US")} ideas ruled out.`)) fail("/", "the ruled-out count does not match the register");
+  if (!/<p class="split-line">/.test(home)) fail("/", "the acute/tardive split line is missing");
   const lab = read1("engine");
   const maps = [...lab.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
   const want = CARDS;

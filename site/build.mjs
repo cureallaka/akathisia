@@ -548,25 +548,25 @@ function huntGrid() {
 function huntSplit() {
   const acute = SEATED.filter((e) => e.stage_cells.A.sign === "+"), tard = SEATED.filter((e) => e.stage_cells.T.sign === "+");
   if (acute.some((e) => tard.includes(e))) fail("the split line says nothing covers both acute and tardive, but the register now has one");
-  return dataRegion(`<p class="hope split-line">Nothing expected to help <b>acute</b> akathisia (${acute.length} candidates) is expected to help <b>tardive</b> (${tard.length}). The one compound has to bridge that.</p>`);
+  return dataRegion(`<p class="split-line">None of the ${acute.length} candidates expected to help acute akathisia is expected to help tardive, and none of the ${tard.length} for tardive is expected to help acute. That gap is the main open problem.</p>`);
 }
-function huntNumbers() {
-  const commits = PROG.wings.reduce((a, w) => a + (w.commits || 0), 0);
-  const all4 = SEATED.filter((e) => fullOf(e) === 4).length;
-  const items = [[`${all4} of ${SEATED.length}`, "candidates cover all four forms", true], [`${BEST} of 4`, "the most any candidate covers", false],
-    [fmt(REG.kill_ledger.length), "ideas killed, each with the reason", false], [fmt(PROG.pathway_records), "pathway records scored and citation-checked", false],
-    [fmt(commits), `commits since ${new Date(PROG.start + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`, false]];
-  return dataRegion(`<ul class="shouts hunt-n">${items.map(([n, what, hot]) => `<li${hot ? ' class="hot"' : ""}><span class="n">${esc(n)}</span><span class="what">${esc(what)}</span></li>`).join("")}</ul>`);
+function huntFacts() {
+  const all4 = SEATED.filter((e) => fullOf(e) === 4).length, atBest = SEATED.filter((e) => fullOf(e) === BEST).length;
+  const since = new Date(PROG.start + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  const W = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const none = all4 === 0 ? "None covers all four forms" : `${all4} cover all four forms`;
+  return dataRegion(`<p class="facts">${SEATED.length} candidates. ${none}; ${W[atBest] || atBest} cover ${W[BEST]} of them. ${fmt(REG.kill_ledger.length)} ideas ruled out. ` +
+    `${fmt(PROG.pathway_records)} pathway records reviewed. Running since ${since}.</p>`);
 }
 function candCard(e, extra = "") {
   return `<li class="cand"><a class="cand-name" href="${candUrl(e)}">${esc(shortName(e))}</a><p class="cand-what">${esc(PROG.labels[e.id])}. ${esc(POLE[e.pole])}.</p>${formChips(e)}` +
-    `${extra}<p class="kill"><span>Dies if</span> ${esc(e.kill_condition)}</p></li>`;
+    `${extra}<p class="kill"><span>Ruled out if</span> ${esc(e.kill_condition)}</p></li>`;
 }
 function huntLeaders() {
   const top = HUNT.filter((e) => fullOf(e) === BEST);
   const steady = SEATED.slice().sort((a, b) => Math.max(...ranksOf(a.id)) - Math.max(...ranksOf(b.id)))[0];
   const sr = ranksOf(steady.id);
-  return dataRegion(`<ul class="cands">${top.map((e) => candCard(e, e === steady ? `<p class="steady">Top ${Math.max(...sr)} under all three scorings.</p>` : "")).join("")}</ul>` +
+  return dataRegion(`<ul class="cands">${top.map((e) => candCard(e, e === steady ? `<p class="steady">Ranked in the top ${Math.max(...sr)} under all three scorings.</p>` : "")).join("")}</ul>` +
     (top.includes(steady) ? "" : `<p class="plain">Steadiest across the three scorings: <a href="${candUrl(steady)}">${esc(shortName(steady))}</a>, never below rank ${Math.max(...sr)}.</p>`));
 }
 function huntMaint() {
@@ -600,18 +600,18 @@ function candBody(e) {
   const r = ranksOf(e.id);
   const ex = e.experiment || {};
   return dataRegion(`<p class="crumb"><a href="/candidates/">Candidates</a></p><h1>${esc(shortName(e))}</h1>` +
-    `<p class="lead-sub">${esc(PROG.labels[e.id])}. <span>${esc(POLE[e.pole])}.</span></p><p class="hyp">A hypothesis being tested, not a treatment.</p>` +
+    `<p class="intro">${esc(PROG.labels[e.id])}. ${esc(POLE[e.pole])}.</p><p class="hyp">A hypothesis being tested, not a treatment.</p>` +
     `<section class="sec"><h2>Which forms it should reach: ${fullOf(e)} of 4</h2><ul class="forms">${forms}</ul></section>` +
     `<section class="sec"><h2>The idea</h2><p class="plain">${esc(e.mechanism)}</p></section>` +
     `<section class="sec"><h2>How it would be tested</h2><p class="plain">${esc(ex.name || "")}</p>${ex.floor ? `<p class="tech">${esc(ex.floor)}</p>` : ""}<p class="tech">Probe in the register: ${esc(e.probe)}</p></section>` +
     `<section class="sec"><h2>What could go wrong</h2><p class="plain">${esc(e.liability)}</p></section>` +
-    `<section class="sec"><h2>What would kill it</h2><p class="kill big"><span>Dies if</span> ${esc(e.kill_condition)}</p></section>` +
+    `<section class="sec"><h2>What would rule it out</h2><p class="kill big">${esc(e.kill_condition)}</p></section>` +
     `<section class="sec"><h2>Where it ranks</h2><ul class="ranks">${VEC.map(([, w], i) => `<li><span class="n">${r[i]}</span><span class="what">of ${SEATED.length}, ${esc(w)} scoring</span></li>`).join("")}</ul>` +
     `<p class="tech">Scores come from a deterministic engine, <code>tools/score.mjs</code> in research/akalist. Its weights are provisional until anchored.</p></section>` +
     `<p class="more"><a href="/candidates/">All candidates</a> · <a href="/engine/">How the engine works</a></p>`);
 }
 function huntPages() {
-  return HUNT.map((e) => ({ file: `candidates/${e.id}`, path: candUrl(e), title: `${shortName(e)}: a candidate in the akathisia hunt`, class: "cand-page", scripts: "",
+  return HUNT.map((e) => ({ file: `candidates/${e.id}`, path: candUrl(e), title: `${shortName(e)}: an akathisia treatment candidate`, class: "cand-page", scripts: "",
     description: `${shortName(e)} as a candidate for akathisia: ${PROG.labels[e.id]}. Which of the four forms it should reach, how it would be tested, and what would kill it.`, body: candBody(e) }));
 }
 
@@ -663,7 +663,7 @@ if (existsSync(SHOTS)) for (const f of readdirSync(SHOTS).filter((f) => /\.(webp
 const VIEWER_NAMES = { brainmap: "Brain map", engine: "Mechanism map", census: "Target ideas", schema: "Schema map",
   evidence: "Evidence records" };
 const VIEWER_HREF = { schema: "/viewers/schema/#src=both&v=map" };
-const NAV = [["/candidates/", "Candidates"], ["/engine/", "The engine"], ["/research/", "Research"], ["/reports/", "Patient data"]];
+const NAV = [["/candidates/", "Candidates"], ["/engine/", "How it works"], ["/research/", "Research"], ["/reports/", "Patient data"]];
 const MORE = [["/treatments/", "What people tried"], ["/causes/", "What caused it"], ["/method/", "Method"]];
 function chromeHeader(current, name) {
   const cur = (h) => (h === current ? ' aria-current="page"' : "");
@@ -1023,7 +1023,7 @@ function renderBody(page, body) {
     yearscredit: yearsCredit,
     erfear: () => `${sn("er_fear").replace(/^./, (c) => c.toUpperCase())} people here wrote that they feared the ER, a hospital or a psych ward: being called anxious or psychotic, and given more of the drug.`,
     singledose: singleDose,
-    huntgrid: huntGrid, huntsplit: huntSplit, huntnumbers: huntNumbers, huntleaders: huntLeaders, huntmaint: huntMaint,
+    huntgrid: huntGrid, huntsplit: huntSplit, huntfacts: huntFacts, huntleaders: huntLeaders, huntmaint: huntMaint,
     huntnext: huntNext, huntdead: () => huntDead(), huntdeadtop: () => huntDead(6), huntgaps: huntGaps, huntwings: huntWings, huntlist: huntList,
     huntcount: () => fmt(SEATED.length),
     creditline: () => { const rows = CORPUS.recovery.credited.filter((r) => !r.mixed).slice(0, 5);

@@ -215,11 +215,11 @@ async function main() {
   // The hunt grid: every row has four drawn cells, and the table fits without a sideways scroll.
   const home = await evaluate(`({ rows: document.querySelectorAll('table.grid tbody tr').length,
     cells: [...document.querySelectorAll('table.grid td.s span[aria-hidden]')].filter(c => c.getBoundingClientRect().width >= 20).length,
-    nums: document.querySelectorAll('.hunt-n li').length, cands: document.querySelectorAll('.cands .cand').length,
+    nums: document.querySelectorAll('.hunt-home .facts').length, cands: document.querySelectorAll('.cands .cand').length,
     wide: document.querySelector('table.grid').getBoundingClientRect().width > document.querySelector('.tablewrap').clientWidth + 1, maps: document.querySelectorAll('.map').length })`);
-  console.log(`  without JS: ${home.rows} grid rows, ${home.cells} cells drawn, ${home.nums} numbers, ${home.cands} candidate cards`);
+  console.log(`  without JS: ${home.rows} grid rows, ${home.cells} cells drawn, ${home.nums} facts line, ${home.cands} candidate cards`);
   if (home.rows !== 11 || home.cells !== 44) fail(`home grid: ${home.rows} rows, ${home.cells} cells drawn`);
-  if (home.nums !== 5) fail(`home: ${home.nums} numbers on the first screen`);
+  if (home.nums !== 1) fail(`home: ${home.nums} facts lines`);
   if (home.cands < 3) fail(`home: ${home.cands} candidate cards`);
   if (home.wide) fail("home: the grid scrolls sideways at 1280");
   if (home.maps) fail("home: research maps belong on /engine/");
