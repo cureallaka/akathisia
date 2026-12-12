@@ -12,7 +12,7 @@
 // 10 in the data or on any page, any shown number that differs from the data, a hidden count
 // that can be worked out, a "%" or ranking words or quotation marks on the data pages.
 // The home page and /candidates/: the hunt grid, row by row and cell by cell, against data/hunt/register.json; the
-// counts in the opening facts line; a page per candidate. /engine/: the five research maps in order, each with a 1280x800 figure.
+// the three headline counts; a page per candidate. /engine/: the five research maps in order, each with a 1280x800 figure.
 // The viewers (/viewers/<name>/) are exempt from the page rules (inline code, word budgets) but
 // may hold only .html and .js files, load nothing from other hosts and use no network APIs.
 // Everywhere: _headers that differ from the two policies, files that must not ship or are over
@@ -172,7 +172,7 @@ for (const p of REMOVED) for (const from of [`/${p}/`, `/${p}`]) if (redirected.
 
 // ---------- HTML ----------
 const scriptPage = (p) => p === "/" || p === "/reports/" || p === "/research/" || /^\/treatments\/([a-z]+\/)?$/.test(p);
-const EXTERNAL_HOSTS = new Set(["pubmed.ncbi.nlm.nih.gov", "clinicaltrials.gov", "github.com"]);
+const EXTERNAL_HOSTS = new Set(["pubmed.ncbi.nlm.nih.gov", "clinicaltrials.gov", "github.com", "patents.google.com", "doi.org"]);
 // Prose only: generated data lists (between <!--data--> markers) are not counted. Half of the
 // budgets before the 2026-12-12 rebuild.
 // /method/ carries the hand checks behind every corpus number, so it gets a little more.
@@ -288,6 +288,8 @@ for (const f of htmlFiles) {
       if (!EXTERNAL_HOSTS.has(u.host)) { fail(where, `link to a host not on the allow list: ${url}`); continue; }
       if (u.host === "pubmed.ncbi.nlm.nih.gov" && !/^\/\d+\/$/.test(u.pathname + u.search)) fail(where, `PubMed link not of the form /<digits>/: ${url}`);
       if (u.host === "clinicaltrials.gov" && !/^\/study\/NCT\d{8}$/.test(u.pathname + u.search)) fail(where, `ClinicalTrials.gov link not of the form /study/NCT<digits>: ${url}`);
+      if (u.host === "patents.google.com" && !/^\/patent\/[A-Z]{2}\d+[A-Z]\d?\/en$/.test(u.pathname + u.search)) fail(where, `Google Patents link not of the form /patent/<number>/en: ${url}`);
+      if (u.host === "doi.org" && !/^\/10\.\d{4,}\/\S+$/.test(u.pathname + u.search)) fail(where, `DOI link not of the form /10.<prefix>/<suffix>: ${url}`);
       const relAttr = (tag.match(/\srel="([^"]*)"/) || [])[1] || "";
       if (!/\bnoopener\b/.test(relAttr) || !/\bnoreferrer\b/.test(relAttr)) fail(where, `external link without rel="noopener noreferrer": ${url}`);
       if (/\starget=/.test(tag)) fail(where, `external link opens a new window: ${url}`);
@@ -366,7 +368,7 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
   const REGd = JSON.parse(readFileSync(join(ROOT, "data", "hunt", "register.json"), "utf8").replace(/^﻿/, ""));
   const seated = REGd.entries.filter((e) => !e.excluded_from_scoring && !e.folded_into);
   const SIGNS = { "+": "plus", "+cond": "cond", "0": "zero", "-": "minus", "-cond": "mcond" };
-  for (const [where, html] of [["/", home], ["/candidates/", read1("candidates")]]) {
+  for (const [where, html] of [["/candidates/", read1("candidates")]]) {
     const rows = [...html.matchAll(/<tr(?: class="top")?><th scope="row"><a href="\/candidates\/([^/"]+)\/">[\s\S]*?<\/tr>/g)];
     if (rows.length !== seated.length) fail(where, `the grid has ${rows.length} rows, the register seats ${seated.length}`);
     for (const m of rows) {
@@ -379,11 +381,17 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
     }
   }
   const full = seated.map((e) => ["A", "W", "C", "T"].filter((k) => e.stage_cells[k].sign === "+").length);
-  const facts = (home.match(/<p class="facts">([^<]*)<\/p>/) || [])[1] || "";
-  const all4 = full.filter((n) => n === 4).length, best = Math.max(...full);
-  if (!facts.startsWith(`${seated.length} candidates. ${all4 === 0 ? "None covers" : `${all4} cover`} all four forms; ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][full.filter((n) => n === best).length]} cover ${["no", "one", "two", "three"][best]} of them. `)) fail("/", "the candidate counts do not match the register");
-  if (!facts.includes(` ${REGd.kill_ledger.length.toLocaleString("en-US")} ideas ruled out.`)) fail("/", "the ruled-out count does not match the register");
-  if (!/<p class="split-line">/.test(home)) fail("/", "the acute/tardive split line is missing");
+  const best = Math.max(...full);
+  for (const [where, html] of [["/candidates/", read1("candidates")]]) {
+    const k = ((html.match(/<ul class="kpis">([\s\S]*?)<\/ul>/) || [])[1] || "").match(/<b>[^<]*<\/b>/g) || [];
+    if (k.join("|") !== [`<b>${seated.length}</b>`, `<b>${best} of 4</b>`, `<b>${REGd.kill_ledger.length.toLocaleString("en-US")}</b>`].join("|")) fail(where, `the headline counts ${k.join(" ")} do not match the register`);
+  }
+  if (!/<p class="split-line">/.test(read1("candidates"))) fail("/candidates/", "the acute/tardive split line is missing");
+  // The top 10 lists on /: every approved list, ten items each, in the data's order.
+  const T10 = JSON.parse(readFileSync(join(ROOT, "data", "top10", "lists.json"), "utf8").replace(/^\uFEFF/, ""));
+  const secs = [...home.matchAll(/<section class="t10" id="([a-z]+)">[\s\S]*?<\/section>/g)];
+  if (secs.map((s) => s[1]).join() !== T10.lists.map((l) => l.id).join()) fail("/", `top 10 lists are ${secs.map((s) => s[1]).join()}, the data has ${T10.lists.map((l) => l.id).join()}`);
+  for (const s of secs) { const n = (s[0].match(/<li>/g) || []).length; if (n !== 10) fail("/", `top 10 list ${s[1]} shows ${n} items`); }
   const lab = read1("engine");
   const maps = [...lab.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
   const want = CARDS;
@@ -424,7 +432,8 @@ notes.push(`viewers checked: ${viewerKeys.map((k) => `/viewers/${k}/`).join(", "
 
 // ---------- research data: escaped, and only checked records ----------
 const records = new Map([...JSON.parse(readFileSync(join(ROOT, "data", "papers.json"), "utf8")),
-  ...JSON.parse(readFileSync(join(ROOT, "data", "grounding.json"), "utf8"))].map((r) => [r.pmid, r]));
+  ...JSON.parse(readFileSync(join(ROOT, "data", "grounding.json"), "utf8")),
+  ...JSON.parse(readFileSync(join(ROOT, "data", "top10", "checked.json"), "utf8"))].map((r) => [String(r.pmid), r]));
 const trialIds = new Set(JSON.parse(readFileSync(join(ROOT, "data", "compounds.json"), "utf8")).map((t) => t.nct));
 for (const f of htmlFiles) {
   const html = readFileSync(f, "utf8");

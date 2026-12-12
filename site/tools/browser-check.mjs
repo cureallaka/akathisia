@@ -211,18 +211,17 @@ async function main() {
   console.log("Home and engine");
   await view({ w: 1280, h: 800, mobile: false }, "dark");
   await s("Emulation.setScriptExecutionDisabled", { value: true });
-  await go("/");
+  await go("/candidates/");
   // The hunt grid: every row has four drawn cells, and the table fits without a sideways scroll.
   const home = await evaluate(`({ rows: document.querySelectorAll('table.grid tbody tr').length,
     cells: [...document.querySelectorAll('table.grid td.s span[aria-hidden]')].filter(c => c.getBoundingClientRect().width >= 20).length,
-    nums: document.querySelectorAll('.hunt-home .facts').length, cands: document.querySelectorAll('.cands .cand').length,
+    nums: document.querySelectorAll('.kpis li').length, cands: document.querySelectorAll('.cands .cand').length,
     wide: document.querySelector('table.grid').getBoundingClientRect().width > document.querySelector('.tablewrap').clientWidth + 1, maps: document.querySelectorAll('.map').length })`);
-  console.log(`  without JS: ${home.rows} grid rows, ${home.cells} cells drawn, ${home.nums} facts line, ${home.cands} candidate cards`);
-  if (home.rows !== 11 || home.cells !== 44) fail(`home grid: ${home.rows} rows, ${home.cells} cells drawn`);
-  if (home.nums !== 1) fail(`home: ${home.nums} facts lines`);
-  if (home.cands < 3) fail(`home: ${home.cands} candidate cards`);
-  if (home.wide) fail("home: the grid scrolls sideways at 1280");
-  if (home.maps) fail("home: research maps belong on /engine/");
+  console.log(`  without JS: ${home.rows} grid rows, ${home.cells} cells drawn, ${home.nums} headline counts`);
+  if (home.rows !== 11 || home.cells !== 44) fail(`candidates grid: ${home.rows} rows, ${home.cells} cells drawn`);
+  if (home.nums !== 3) fail(`candidates: ${home.nums} headline counts`);
+  if (home.wide) fail("candidates: the grid scrolls sideways at 1280");
+  if (home.maps) fail("candidates: research maps belong on /engine/");
   await s("Emulation.setScriptExecutionDisabled", { value: false });
   if (SHOTS) { await go("/"); await shot("home-1280.png", false); }
   await go("/engine/");
