@@ -397,7 +397,6 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
     if (!/^<li><a class="t10-row" href="[^"]+"/.test(li) && !/^<li><details class="t10-row"><summary>[\s\S]*<\/summary><p class="t10-d">[^<]{40,}<\/p><\/details><\/li>$/.test(li)) fail("/", `top 10 list ${s[1]}: a row opens nothing: ${li.slice(0, 120)}`);
     if (s[1] === "posts" && /<a\s/.test(li)) fail("/", "a community post links out");
   }
-  if (!/<div class="t10-bar t10-bar-top" hidden>/.test(home) || !/<div class="t10-bar t10-bar-bottom" hidden>/.test(home)) fail("/", "the top 10 cycle buttons are missing, or shown without JavaScript");
   const lab = read1("engine");
   const maps = [...lab.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
   const want = CARDS;

@@ -1,5 +1,5 @@
-/* Top 10 lists on the home page: show one list at a time and cycle with buttons.
-   Without JavaScript every list stays visible and the cycle buttons stay hidden. */
+/* Top 10 lists on the home page: show one list at a time, switched by the list
+   buttons (and the left and right arrow keys). Without JavaScript every list stays visible. */
 (function () {
   "use strict";
 
@@ -7,8 +7,6 @@
   if (!wrap) return;
   var lists = Array.prototype.slice.call(wrap.querySelectorAll("section.t10"));
   var chips = Array.prototype.slice.call(wrap.querySelectorAll(".t10-nav a"));
-  var bars = Array.prototype.slice.call(wrap.querySelectorAll(".t10-bar"));
-  var nav = wrap.querySelector(".t10-nav");
   if (lists.length < 2) return;
   var cur = 0;
   // The lists swap in place, so they lose their ids: a #list address then picks the
@@ -19,7 +17,6 @@
     for (var i = 0; i < lists.length; i++) if (lists[i].getAttribute("data-list") === id) return i;
     return -1;
   }
-  function title(i) { return lists[i].querySelector("h2").textContent; }
   function wrapIndex(i) { return (i + lists.length) % lists.length; }
 
   function show(i, opts) {
@@ -30,37 +27,13 @@
       if (k === cur) c.setAttribute("aria-current", "true");
       else c.removeAttribute("aria-current");
     });
-    var prev = title(wrapIndex(cur - 1)), next = title(wrapIndex(cur + 1));
-    bars.forEach(function (bar) {
-      bar.querySelector(".t10-pos").textContent = (cur + 1) + " / " + lists.length;
-      var steps = bar.querySelectorAll(".t10-step");
-      steps[0].setAttribute("aria-label", "Previous list: " + prev);
-      steps[1].setAttribute("aria-label", "Next list: " + next);
-      if (bar.classList.contains("t10-bar-bottom")) {
-        steps[0].querySelector(".t10-lab").textContent = prev;
-        steps[1].querySelector(".t10-lab").textContent = next;
-      }
-    });
     if (opts.hash !== false && history.replaceState) history.replaceState(null, "", "#" + lists[cur].getAttribute("data-list"));
-    if (opts.focus) {
-      // Bring the top of the lists back into view, then move focus to the new heading.
-      if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: "start" });
-      lists[cur].querySelector("h2").focus({ preventScroll: true });
-    }
   }
 
   chips.forEach(function (chip, k) {
     chip.addEventListener("click", function (e) {
       e.preventDefault();
       show(k);
-    });
-  });
-  bars.forEach(function (bar) {
-    bar.hidden = false;
-    Array.prototype.forEach.call(bar.querySelectorAll(".t10-step"), function (b) {
-      b.addEventListener("click", function () {
-        show(cur + Number(b.getAttribute("data-step")), { focus: bar.classList.contains("t10-bar-bottom") });
-      });
     });
   });
   document.addEventListener("keydown", function (e) {

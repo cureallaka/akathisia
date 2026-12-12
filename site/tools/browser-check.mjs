@@ -271,33 +271,29 @@ async function main() {
   await view({ w: 390, h: 844, mobile: true }, "dark");
   await s("Emulation.setScriptExecutionDisabled", { value: true });
   await go("/");
-  const t0 = await evaluate("({ lists: document.querySelectorAll('section.t10').length, shown: [...document.querySelectorAll('section.t10')].filter(l => l.offsetParent !== null).length, bars: [...document.querySelectorAll('.t10-bar')].filter(b => b.offsetParent !== null).length })");
+  const t0 = await evaluate("({ lists: document.querySelectorAll('section.t10').length, shown: [...document.querySelectorAll('section.t10')].filter(l => l.offsetParent !== null).length })");
   console.log(`  without JS: ${JSON.stringify(t0)}`);
-  if (t0.lists < 2 || t0.shown !== t0.lists || t0.bars !== 0) fail(`top 10 without JS: ${JSON.stringify(t0)}`);
+  if (t0.lists < 2 || t0.shown !== t0.lists) fail(`top 10 without JS: ${JSON.stringify(t0)}`);
   await s("Emulation.setScriptExecutionDisabled", { value: false });
   await go("/");
   const t1 = await evaluate(`(() => {
     const L = [...document.querySelectorAll('section.t10')];
     const vis = () => L.filter(l => !l.hidden && l.offsetParent !== null).map(l => l.dataset.list);
-    const out = { start: vis(), bars: [...document.querySelectorAll('.t10-bar')].filter(b => b.offsetParent !== null).length, next: [], prev: [], chips: [] };
-    const step = (where, d) => document.querySelector('.t10-bar-' + where + ' .t10-step[data-step="' + d + '"]');
-    for (let i = 0; i < L.length; i++) { step('top', 1).click(); out.next.push(vis().join() + '|' + location.hash + '|' + document.querySelector('.t10-bar-top .t10-pos').textContent); }
-    step('bottom', -1).click(); out.prev.push(vis().join() + '|' + document.querySelector('.t10-bar-bottom .t10-step[data-step="1"]').textContent.trim());
-    for (const a of document.querySelectorAll('.t10-nav a')) { a.click(); out.chips.push(vis().join() + '|' + a.getAttribute('aria-current')); }
+    const out = { start: vis(), chips: [], y: [] };
+    for (const a of document.querySelectorAll('.t10-nav a')) { a.click(); out.chips.push(vis().join() + '|' + a.getAttribute('aria-current') + '|' + location.hash); }
     out.rows = L.map(l => [...l.querySelectorAll('li')].filter(li => !(li.querySelector('a.t10-row[href]') || li.querySelector('details.t10-row > summary'))).length);
     const d = document.querySelector('[data-list="posts"] details.t10-row');
     document.querySelector('.t10-nav a[href="#posts"]').click();
     d.querySelector('summary').click();
     out.open = d.open && d.querySelector('.t10-d').offsetHeight > 0;
     out.ids = L.map(l => l.dataset.list);
+    out.bars = document.querySelectorAll('.t10-bar, .t10-step').length;
     return out;
   })()`);
-  console.log(`  start ${t1.start}, next ${t1.next.map(x => x.split('|')[0]).join(" > ")}, open ${t1.open}`);
+  console.log(`  start ${t1.start}, chips ${t1.chips.map(x => x.split('|')[0]).join(" > ")}, open ${t1.open}`);
   const ids = t1.ids, n = ids.length;
-  if (t1.start.join() !== ids[0] || t1.bars !== 2) fail(`top 10 start: ${JSON.stringify(t1)}`);
-  t1.next.forEach((x, i) => { const k = (i + 1) % n; if (x !== `${ids[k]}|#${ids[k]}|${k + 1} / ${n}`) fail(`top 10 next #${i + 1}: ${x}`); });
-  if (t1.prev[0].split("|")[0] !== ids[n - 1]) fail(`top 10 previous from the first list: ${t1.prev[0]}`);
-  t1.chips.forEach((x, i) => { if (x !== `${ids[i]}|true`) fail(`top 10 chip ${ids[i]}: ${x}`); });
+  if (t1.start.join() !== ids[0] || t1.bars) fail(`top 10 start: ${JSON.stringify(t1)}`);
+  t1.chips.forEach((x, i) => { if (x !== `${ids[i]}|true|#${ids[i]}`) fail(`top 10 chip ${ids[i]}: ${x}`); });
   if (t1.rows.some(Boolean)) fail(`top 10 rows that open nothing: ${t1.rows}`);
   if (!t1.open) fail("top 10: a community post did not open its summary");
   await go("/#literature");

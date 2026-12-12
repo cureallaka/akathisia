@@ -607,8 +607,8 @@ function huntPages() {
 }
 
 // ---------- the top 10 lists (data/top10/lists.json, owner-approved) ----------
-// One list of ten shows at a time; top-ten.js cycles them. Without JavaScript every
-// list shows and the cycle buttons stay hidden. Every item opens something: a paper,
+// One list of ten shows at a time; top-ten.js switches them from the list buttons.
+// Without JavaScript every list shows. Every item opens something: a paper,
 // a patent or a page of this site, or (community posts, which never link out) a
 // short paraphrase in place.
 const TOP10 = JSON.parse(read(join(DATA, "top10", "lists.json")).replace(/^﻿/, ""));
@@ -624,11 +624,7 @@ for (const l of TOP10.lists) {
   }
 }
 function topTen() {
-  const n = TOP10.lists.length;
   const nav = `<nav class="t10-nav" aria-label="Lists">${TOP10.lists.map((l) => `<a href="#${l.id}">${esc(l.title)}</a>`).join("")}</nav>`;
-  const bar = (where) => `<div class="t10-bar t10-bar-${where}" hidden><button type="button" class="t10-step" data-step="-1"><span aria-hidden="true">←</span> <span class="t10-lab">Previous</span></button>` +
-    `<span class="t10-pos"${where === "top" ? ' aria-live="polite"' : ""}>1 / ${n}</span>` +
-    `<button type="button" class="t10-step" data-step="1"><span class="t10-lab">Next</span> <span aria-hidden="true">→</span></button></div>`;
   const row = (it, i) => {
     const inner = `<span class="t10-n">${i + 1}</span><span class="t10-b"><span class="t10-t">${esc(it.t)}</span>` +
       `${it.m ? `<span class="t10-m">${esc(it.m)}</span>` : ""}<span class="t10-w">${esc(it.w)}</span></span>`;
@@ -638,7 +634,7 @@ function topTen() {
   };
   const lists = TOP10.lists.map((l) => `<section class="t10" id="${l.id}" aria-label="${esc(l.title)}"><h2 tabindex="-1">${esc(l.title)}</h2>${l.note ? `<p class="t10-note">${esc(l.note)}</p>` : ""}<ol>` +
     l.items.map(row).join("") + `</ol></section>`).join("");
-  return dataRegion(`<div class="t10-wrap">${nav}${bar("top")}${lists}${bar("bottom")}</div>`);
+  return dataRegion(`<div class="t10-wrap">${nav}${lists}</div>`);
 }
 
 // The research maps, on /engine/.
