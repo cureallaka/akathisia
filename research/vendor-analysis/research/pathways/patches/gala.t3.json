@@ -1,0 +1,433 @@
+{
+ "patch_version": "1.0",
+ "compound": "Galantamine hydrobromide",
+ "add_nodes": [
+  {
+   "id": "pn_genotox",
+   "label": "Aβ-induced genotoxicity / DNA damage (↓)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006974",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Galantamine alone reduced Aβ(1-42)-induced genotoxicity (comet/micronucleus) and cell death in SH-SY5Y; in-silico docking to Aβ. Combination with genistein (a non-mechanism-class flavonoid) was additive/synergistic — only the galantamine-alone effect is scored."
+  },
+  {
+   "id": "pn_qeeg",
+   "label": "EEG alpha/theta power reduction (cortical cholinergic activation)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Acute single-dose (16 mg) pharmacodynamic marker; reduction in alpha and theta EEG power. Magnitude of the acute qEEG change correlated with long-term cognitive treatment response in AD."
+  },
+  {
+   "id": "pn_hiv",
+   "label": "HIV-associated neurocognitive impairment (investigational — negative)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "12-week RCT in ART-suppressed people with HIV: galantamine did NOT improve neurocognition and did NOT reduce immune activation, regardless of smoking status. A clean human negative for both the pro-cognitive and the α7-anti-inflammatory hypotheses in this population."
+  },
+  {
+   "id": "pn_metabolome",
+   "label": "Neuronal energy/redox metabolome (normalized under Aβ)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "NMR metabolomics of differentiated SH-SY5Y: galantamine partially restored Aβ-perturbed metabolite profile (energy/amino-acid/redox pathways). Lycorine (co-tested) is a separate alkaloid and not scored."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p55",
+   "source": "n_cmpd",
+   "target": "pn_genotox",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Aβ(1-42)-challenged SH-SY5Y",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell line",
+    "system": "SH-SY5Y + in silico",
+    "citations": [
+     {
+      "id": "PMID:32613603",
+      "title": "Genistein and Galantamine Combinations Decrease β-Amyloid Peptide (1-42)-Induced Genotoxicity and Cell Death in SH-SY5Y Cell Line: an In Vitro and In Silico Approach for Mimic of Alzheimer's Disease",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a genotoxicity/DNA-damage endpoint to the neuroprotective branch; galantamine-alone effect."
+  },
+  {
+   "id": "p56",
+   "source": "pn_genotox",
+   "target": "pn_apoptosis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell line",
+    "system": "SH-SY5Y",
+    "citations": [
+     {
+      "id": "PMID:32613603",
+      "title": "Genistein and Galantamine Combinations Decrease β-Amyloid Peptide (1-42)-Induced Genotoxicity and Cell Death in SH-SY5Y Cell Line: an In Vitro and In Silico Approach for Mimic of Alzheimer's Disease",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Genotoxicity drives cell death; galantamine's reduction of it lowers apoptosis."
+  },
+  {
+   "id": "p57",
+   "source": "n_cmpd",
+   "target": "n_cognition",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "intrahippocampal kainic-acid excitotoxicity model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "kainic-acid cognitive/oxidative/mitochondrial model",
+    "citations": [
+     {
+      "id": "PMID:21439356",
+      "title": "Galantamine potentiates the protective effect of rofecoxib and caffeic acid against intrahippocampal Kainic acid-induced cognitive dysfunction in rat",
+      "year": 2011
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adjunctive/potentiation design — galantamine augmented rofecoxib + caffeic acid protection against excitotoxic cognitive impairment, oxidative damage and mitochondrial respiratory-enzyme alterations; galantamine-alone contribution not fully isolated, hence minor."
+  },
+  {
+   "id": "p58",
+   "source": "n_chol",
+   "target": "pn_qeeg",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "single dose",
+    "value": 16,
+    "unit": "mg",
+    "assay": "quantitative EEG",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute single dose",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "AD patients, qEEG",
+    "citations": [
+     {
+      "id": "PMID:34964149",
+      "title": "Acute response to cholinergic challenge predicts long-term response to galantamine treatment in patients with Alzheimer's disease",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Acute qEEG alpha/theta power reduction is a target-engagement/PD biomarker predictive of long-term cognitive response — a candidate enrichment marker."
+  },
+  {
+   "id": "p59",
+   "source": "n_cmpd",
+   "target": "pn_hiv",
+   "type": "treats",
+   "sign": 0,
+   "quant": {
+    "metric": "cognition & immune activation change vs placebo",
+    "value": "no significant difference",
+    "unit": "12-week RCT",
+    "assay": "neurocognitive battery + immune-activation markers",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ART-suppressed people with HIV",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized controlled trial",
+    "citations": [
+     {
+      "id": "PMID:41427614",
+      "title": "Galantamine for 12 weeks does not improve neurocognition or immune activation in ART-suppressed people with HIV",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Negative RCT: no cognitive benefit and no reduction in immune activation — tempers the human generalizability of the α7 cholinergic anti-inflammatory pathway (contrast metabolic-syndrome RCT, p36)."
+  },
+  {
+   "id": "p60",
+   "source": "n_cmpd",
+   "target": "pn_metabolome",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Aβ-challenged differentiated SH-SY5Y",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell line",
+    "system": "SH-SY5Y NMR metabolomics",
+    "citations": [
+     {
+      "id": "PMID:40214479",
+      "title": "NMR Metabolomic Profiling of Differentiated SH-SY5Y Neuronal Cells: Amyloid-β Toxicity and Protective Effects of Galantamine and Lycorine",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Partial normalization of Aβ-perturbed neuronal metabolome; a metabolic readout of the neuroprotective branch."
+  },
+  {
+   "id": "p61",
+   "source": "pn_metabolome",
+   "target": "n_neuroprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell line",
+    "system": "SH-SY5Y",
+    "citations": [
+     {
+      "id": "PMID:40214479",
+      "title": "NMR Metabolomic Profiling of Differentiated SH-SY5Y Neuronal Cells: Amyloid-β Toxicity and Protective Effects of Galantamine and Lycorine",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.12,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  }
+ ],
+ "revise": [
+  {
+   "target": "e20",
+   "field": "evidence.citations",
+   "from": "single citation (Cochrane 2024)",
+   "to": "add: basal-forebrain cholinergic volume predicts acute single-dose galantamine cognitive response in healthy older adults (RCT crossover)",
+   "reason": "A double-blind crossover RCT in healthy older adults (n=18) shows the magnitude of acute single-dose galantamine cognitive benefit is predicted by structural MRI basal-forebrain cholinergic volume — directly supports and mechanistically qualifies the forebrain→cognition edge.",
+   "citations": [
+    {
+     "id": "PMID:33842683",
+     "title": "Structural MRI of the basal forebrain as predictor of cognitive response to galantamine in healthy older adults-A randomized controlled double-blinded crossover study",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e22",
+   "field": "notes",
+   "from": "Modest, high-certainty benefit on cognition, global change, function, behaviour at 3-6 mo; below historical 4-point MCID but near revised MCID estimates.",
+   "to": "Modest, high-certainty benefit on cognition, global change, function, behaviour at 3-6 mo; below historical 4-point MCID but near revised MCID estimates. Response is heterogeneous: an acute single-dose qEEG alpha/theta power reduction predicts long-term treatment response (see pn_qeeg/p58), and baseline basal-forebrain volume predicts acute response.",
+   "reason": "Add predictive-biomarker nuance from a trial linking acute pharmacodynamic response to long-term outcome.",
+   "citations": [
+    {
+     "id": "PMID:34964149",
+     "title": "Acute response to cholinergic challenge predicts long-term response to galantamine treatment in patients with Alzheimer's disease",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p36",
+   "field": "notes",
+   "from": "Animal db/db data: ↑GLP-1, ↓renal SGLT-2, ↑insulin/GLUT4, ↑Wnt/β-catenin.",
+   "to": "Animal db/db data: ↑GLP-1, ↓renal SGLT-2, ↑insulin/GLUT4, ↑Wnt/β-catenin. CAVEAT: a 12-week RCT in ART-suppressed people with HIV found NO reduction in immune activation (see pn_hiv/p59), so the human anti-inflammatory effect may be population/context-dependent rather than universal.",
+   "reason": "A negative human RCT for immune-activation reduction should qualify the human anti-inflammatory claim.",
+   "citations": [
+    {
+     "id": "PMID:41427614",
+     "title": "Galantamine for 12 weeks does not improve neurocognition or immune activation in ART-suppressed people with HIV",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "P-glycoprotein / multidrug-efflux modulation and anticancer/chemoresistance activity",
+   "detail": "PMID:41462867 (Biomedicines 2025, in vitro E4) tested galantamine in paclitaxel-resistant ovarian cancer lines: it did NOT reverse P-gp-mediated resistance, did not alter viability/proliferation proteins, and was not associated with chemoresistance. Documents a negative off-target — galantamine is not a P-gp/efflux modulator or antineoplastic in this system; no edge added."
+  },
+  {
+   "topic": "Direct human cortisol/prolactin effect by oral route",
+   "detail": "Confirmed as previously noted: parenteral galantamine raises ACTH/cortisol (p35) but no reviewed paper here establishes an oral endocrine effect; unchanged."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "32613603",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro + in-silico (E4). Galantamine-alone reduced Aβ(1-42) genotoxicity and cell death in SH-SY5Y → new minor genotoxicity/DNA-damage endpoint (p55/p56, pn_genotox). Genistein combination not scored (non-mechanism-class agent)."
+  },
+  {
+   "pmid": "21439356",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat (E3). Galantamine potentiated protection against kainic-acid excitotoxic cognitive dysfunction/oxidative/mitochondrial injury → minor adjunctive neuroprotection edge (p57). Scored minor because it is a potentiation design; galantamine-alone effect not isolated."
+  },
+  {
+   "pmid": "34964149",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human trial (E2 mechanistic PD). Acute qEEG alpha/theta power reduction after single 16 mg dose predicts long-term response → new biomarker node/edge (pn_qeeg, p58) and revise to e22."
+  },
+  {
+   "pmid": "41174143",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Zebrafish scopolamine model; galantamine used only as a 1 mg/L reference comparator. Confirms known AChE inhibition/anti-amnesic effect, adds no novel galantamine mechanism; study is about Melissa officinalis oil."
+  },
+  {
+   "pmid": "19562980",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Small uncontrolled tolerability study (≤E2). Reports only known cholinergic AEs and vascular-dementia tolerability already captured (AE edges, pn_vascdem); no new edge or quantitative mechanism."
+  },
+  {
+   "pmid": "41427614",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized human trial (E1), negative. Adds investigational HIV-associated neurocognitive indication as a clean negative (pn_hiv, p59) and qualifies the human α7 anti-inflammatory claim (revise p36)."
+  },
+  {
+   "pmid": "33842683",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Crossover RCT in healthy older adults (E2). Basal-forebrain cholinergic volume predicts acute cognitive response → strengthens/qualifies forebrain→cognition edge (revise e20)."
+  },
+  {
+   "pmid": "40214479",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro NMR metabolomics (E4). Galantamine partially normalized Aβ-perturbed SH-SY5Y metabolome → minor metabolic neuroprotection node/edges (pn_metabolome, p60/p61). Lycorine not scored (separate alkaloid)."
+  },
+  {
+   "pmid": "41462867",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "In vitro (E4) but a NEGATIVE off-target result: galantamine does not reverse P-gp-mediated paclitaxel resistance or affect viability/proliferation. No edge; recorded in searched_not_found to distinguish a tested negative from an untested gap."
+  },
+  {
+   "pmid": "16409439",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Trial of rivastigmine ± memantine; galantamine appears only as a prior-failed therapy. Results are for other compounds and do not transfer to galantamine's mechanism."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,171 @@
+{
+ "patch_version": "1.0",
+ "compound": "Semax",
+ "revise": [
+  {
+   "target": "e11",
+   "field": "condition.applies_when",
+   "from": "intranasal 50 µg/kg",
+   "to": "intranasal 50 µg/kg; hippocampus and retina (NGF increased); frontal-cortex NGF decrease is now a separate disjoint edge (p20)",
+   "reason": "e11 carried sign +1 but its own selectivity note recorded an opposite-direction (decrease) effect in frontal cortex. Region-dependent sign must be split into disjoint-condition edges per schema; e11 is constrained to the up-regulated regions and the frontal-cortex decrease is moved to p20.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Comparison of the Temporary Dynamics of NGF and BDNF Gene Expression in Rat Hippocampus, Frontal Cortex, and Retina Under Semax Action",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e11",
+   "field": "selectivity.note",
+   "from": "region-specific: up hippocampus/retina, down frontal cortex",
+   "to": "region-specific; this edge = up in hippocampus/retina (frontal-cortex decrease split to p20)",
+   "reason": "Remove the contradictory within-edge bidirectional claim now that the decrease is represented by its own edge.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Comparison of the Temporary Dynamics of NGF and BDNF Gene Expression in Rat Hippocampus, Frontal Cortex, and Retina Under Semax Action",
+     "year": 2010
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [
+  {
+   "id": "p20",
+   "source": "SEMAX",
+   "target": "NGF",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "hippocampus/retina (opposite direction)",
+    "note": "frontal cortex only"
+   },
+   "condition": {
+    "applies_when": "frontal cortex, time-dependent",
+    "route": "intranasal",
+    "dose_threshold": "50 µg/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "frontal cortex",
+    "citations": [
+     {
+      "id": null,
+      "title": "Comparison of the Temporary Dynamics of NGF and BDNF Gene Expression in Rat Hippocampus, Frontal Cortex, and Retina Under Semax Action",
+      "year": 2010
+     },
+     {
+      "id": null,
+      "title": "Neurotrophin Gene Expression in Rat Brain Under the Action of Semax, an Analogue of ACTH 4-10",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Disjoint counterpart to e11; captures region-specific NGF downregulation so the two opposite signs no longer collide on one edge"
+  }
+ ],
+ "retier": {
+  "primary": [
+   "e1",
+   "e10",
+   "e11",
+   "e13",
+   "e15",
+   "e31",
+   "e33",
+   "e36",
+   "e37",
+   "e39",
+   "e42",
+   "e43",
+   "p7"
+  ],
+  "secondary": [
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e12",
+   "e14",
+   "e16",
+   "e17",
+   "e18",
+   "e19",
+   "e20",
+   "e21",
+   "e22",
+   "e23",
+   "e24",
+   "e25",
+   "e26",
+   "e27",
+   "e28",
+   "e29",
+   "e30",
+   "e34",
+   "e35",
+   "e38",
+   "e40",
+   "e41",
+   "e45",
+   "p4",
+   "p5",
+   "p6",
+   "p8"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e11",
+    "p20"
+   ],
+   "resolution": "NGF had an internal sign contradiction (up hippocampus/retina vs down frontal cortex) carried on a single +1 edge. Split into disjoint-condition edges: e11 restricted to hippocampus/retina (expression_up, +1) and new p20 for frontal cortex (expression_down, -1). Both E3, same source studies."
+  },
+  {
+   "edges": [
+    "e18",
+    "e19",
+    "p7"
+   ],
+   "resolution": "First-pass ERK→CREB (e18) and Akt→CREB (e19) were inferred canonical cascade edges (E4) with no Semax-specific CREB measurement. Patch-2 p7 (E3) shows Semax directly increases active CREB protein after ischemia, corroborating rather than contradicting the cascade. All retained; p7 promoted to primary as the directly-evidenced node, e18/e19 kept secondary as the inferred mechanism linking them."
+  },
+  {
+   "edges": [
+    "e7"
+   ],
+   "resolution": "In-vitro GABA-A binding reduction (e7, E4) versus the same group's in-vivo finding of no hippocampal GABA-binding change were reconciled in patch 2 by scoping condition.applies_when to 'in vitro only, in vivo discrepancy noted'. No further sign change; edge tiered minor because the in-vivo-negative limits its causal weight."
+  },
+  {
+   "edges": [
+    "e6"
+   ],
+   "resolution": "First-pass MC3R agonism (agonist, +1) conflicted with the melanocortin-devoid evidence for Semax. Reconciled in patch 2 by downgrade to binds/sign 0 (weak parent-ACTH(4-10) affinity only, no functional signaling). Tiered minor."
+  },
+  {
+   "edges": [
+    "p4",
+    "p8"
+   ],
+   "resolution": "No sign conflict once directionality is read correctly: Semax decreases MMP-9 (p4, -1) and MMP-9 is a negative regulator of neuroprotection (p8, upstream_inhibits, -1), so lowering MMP-9 is net protective. Both retained as secondary; consistent with the neuroprotection arm."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

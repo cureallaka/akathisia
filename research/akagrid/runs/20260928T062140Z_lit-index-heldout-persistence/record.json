@@ -1,0 +1,74 @@
+{
+  "job": "lit-index-heldout-persistence",
+  "started_at_utc": "2026-09-28T06:21:40Z",
+  "ended_at_utc": null,
+  "akagrid_commit": "8539c9df84c61a27d4ff3bc2c8e6617c6161b4d2",
+  "budget_usd": 0.5,
+  "prices_verified": "2026-09-18",
+  "status": "ran",
+  "platform": "modal",
+  "gpu": "L4",
+  "lane": "O (open data)",
+  "cost_estimate_usd": 0.237,
+  "budget_note": "AKAGRID_MAX_JOB_USD=0.50 (owner box A1, HANDOFF-2026-09-25 \u00a71.4)",
+  "inputs": {
+    "gold": "jobs/lit_index/gold_heldout_v1.json",
+    "gold_sha256": "4beee783282a71bed52d0c589038a92671221974c0fb34b17ce11246fa803a4d",
+    "gold_rows": 246,
+    "gold_distinct_pmids": 76,
+    "queries": "jobs/lit_index/gold_heldout_v1.queries.json",
+    "queries_sha256": "89b7797933487eb13480ea485ccbfab0e9b126121a275ef5ee06c2a9465bc4ed",
+    "corpus": "out/lit/pubmed-2026-09-25-persistence/corpus.jsonl",
+    "n_docs": 22098,
+    "index": "pubmed-2026-09-25-persistence_Qwen3-Embedding-0.6B",
+    "k": 50
+  },
+  "decision_rule": "PROCEED if recall@10 per distinct PMID >= 0.74 (lower bound of the 2026-09-23 interval) AND the same recall with unindexed gold PMIDs counted as misses >= 0.74 (the widened corpus must not lose what the old one found); otherwise STOP: record the regression and keep pubmed-2026-09-18_Qwen3-Embedding-0.6B as the default. Scored by eval_recall.py --gold --threshold 0.74 --coverage-strict.",
+  "notes": "Pre-registration BEFORE any Modal call (HANDOFF-2026-09-25 T4). Smoke test first (AGENTS.md rule 5); the embed run writes its own runs/<stamp>_lit-index/ record with the measured cost; this record is finalised from it.",
+  "cost_actual_usd": 0.0,
+  "cost_basis": "measured spend is carried by runs/20260928T062244Z_lit-index (embed+search) and runs/20260928T062222Z_smoke; this pre-registration record carries 0 to avoid double counting (2026-09-23 pattern)",
+  "linked_runs": {
+    "smoke": "20260928T062222Z_smoke",
+    "embed_search": "20260928T062244Z_lit-index"
+  },
+  "measured_usd": {
+    "smoke": 0.0006,
+    "embed_search": 0.1287
+  },
+  "decision": {
+    "metric": "recall@10 per distinct PMID (first claim per PMID in gold file order)",
+    "value": 0.838,
+    "threshold": 0.74,
+    "coverage_strict": true,
+    "coverage_inclusive_value": 0.816,
+    "verdict": "PROCEED",
+    "rule": "PROCEED if recall@10 per distinct PMID >= 0.74 (lower bound of the 2026-09-23 interval) AND the same recall with unindexed gold PMIDs counted as misses >= 0.74 (the widened corpus must not lose what the old one found); otherwise STOP: record the regression and keep pubmed-2026-09-18_Qwen3-Embedding-0.6B as the default. Scored by eval_recall.py --gold --threshold 0.74 --coverage-strict.",
+    "gold_sha256_in_record": "4beee783282a71bed52d0c589038a92671221974c0fb34b17ce11246fa803a4d",
+    "gold_sha256_on_disk": "4beee783282a71bed52d0c589038a92671221974c0fb34b17ce11246fa803a4d"
+  },
+  "primary": {
+    "metric": "recall@10 per distinct PMID (first claim per PMID in gold file order)",
+    "successes": 62,
+    "n": 74,
+    "value": 0.838,
+    "wilson95": [
+      0.7376018659372965,
+      0.9047293642002805
+    ],
+    "recall@1": 0.581,
+    "recall@5": 0.77,
+    "recall@20": 0.892
+  },
+  "coverage_inclusive": {
+    "metric": "recall@10 per distinct PMID, unindexed gold PMIDs counted as misses",
+    "successes": 62,
+    "n": 76,
+    "unindexed_distinct_pmids": 2,
+    "value": 0.816,
+    "wilson95": [
+      0.7142173789108908,
+      0.8869740410479698
+    ]
+  },
+  "unindexed_excluded": 3
+}

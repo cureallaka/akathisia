@@ -1,0 +1,878 @@
+{
+ "patch_version": "1.0",
+ "compound": "Epitalon (Epithalon)",
+ "add_nodes": [
+  {
+   "id": "pn_enkephalinase",
+   "label": "Enkephalin-degrading enzymes (serum enkephalinase activity)",
+   "layer": 2,
+   "kind": "enzyme",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "First quantified off-target for epitalon: inhibits human serum enkephalin-degrading enzyme activity with IC50 ~500 uM (weaker than the related peptide Livagen, IC50 ~20 uM). Enzyme identity is functional/aggregate serum activity, not a single cloned peptidase."
+  },
+  {
+   "id": "pn_enkephalin",
+   "label": "Enkephalin (endogenous opioid) level",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:74483",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Predicted to rise when degradation is inhibited; enkephalin level was NOT directly measured after epitalon, so the increase is inferred from the enzyme-inhibition finding."
+  },
+  {
+   "id": "pn_ne",
+   "label": "Norepinephrine diurnal dynamics (medial preoptic area)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18357",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Direct brain-region monoamine measurement: epitalon corrects the disturbed diurnal dynamics of NE in the MPA in rats. Correction/normalization, not monotonic increase."
+  },
+  {
+   "id": "pn_da",
+   "label": "Dopamine diurnal dynamics (median eminence-arcuate)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18243",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Direct brain-region monoamine measurement: epitalon corrects disturbed diurnal DA dynamics in ME-Arc, part of hypothalamic reproductive regulation."
+  },
+  {
+   "id": "pn_protein_synthesis",
+   "label": "Protein synthesis / ribosomal protein L7A / rDNA activation",
+   "layer": 6,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006412",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Epitalon stimulates gene expression and protein synthesis during neurogenesis and increases ribosomal protein L7A expression in senescing human pineal/thymus cells in vitro; overlaps mechanistically with the chromatin-activation node (rDNA)."
+  },
+  {
+   "id": "pn_neurogenesis",
+   "label": "Neurogenesis / neuronal differentiation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0022008",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Epitalon induces neuronal differentiation (retinal and human periodontal-ligament stem cells) via an epigenetic gene-expression/protein-synthesis mechanism; more specific than the generic pn_differentiation node."
+  },
+  {
+   "id": "pn_memory",
+   "label": "Learning / long-term (protracted) memory in aging",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Chronic epitalon studied against melatonin for protracted memory in aging rats (shuttle-maze); a direct behavioral/cognitive phenotype for this compound."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p20",
+   "source": "epitalon",
+   "target": "pn_enkephalinase",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": {
+    "metric": "IC50",
+    "value": "500",
+    "unit": "uM",
+    "assay": "human serum enkephalin-degrading enzyme activity, dose-inhibition curve",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": 25,
+    "vs": "Livagen (IC50 ~20 uM)",
+    "note": "epitalon ~25-fold weaker than Livagen at the same target"
+   },
+   "condition": {
+    "applies_when": "in vitro serum enzyme assay",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro (serum enzymes)",
+    "citations": [
+     {
+      "id": "PMID:12942748",
+      "title": "Effect of new peptide bioregulators livagen and epitalon on enkephalin-degrading enzymes in human serum",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "First documented off-target enzyme with a quantified IC50; contradicts the prior 'no off-target enzyme screen' negative."
+  },
+  {
+   "id": "p21",
+   "source": "pn_enkephalinase",
+   "target": "pn_enkephalin",
+   "type": "cleaves",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "physiological enkephalin turnover",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "inferred",
+    "system": "general enzymology",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Enkephalin-degrading enzymes lower enkephalin; inhibiting them (via p20) is predicted to raise enkephalin. Not directly measured after epitalon."
+  },
+  {
+   "id": "p22",
+   "source": "pn_enkephalin",
+   "target": "pn_mood",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "raised endogenous opioid tone",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "delta/mu-opioid signaling",
+   "evidence": {
+    "grade": "E6",
+    "species": "inferred",
+    "system": "inference from opioid neuropharmacology",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: endogenous enkephalin/opioid tone modulates reward, analgesia and mood; provides a candidate route for neuropsychiatric effects the graph otherwise lacks. No direct epitalon behavioral-opioid, reward/anhedonia or analgesia study exists."
+  },
+  {
+   "id": "p23",
+   "source": "epitalon",
+   "target": "pn_ne",
+   "type": "increases_level",
+   "sign": 0,
+   "quant": {
+    "metric": "diurnal NE dynamics (MPA)",
+    "value": "disturbed rhythm corrected",
+    "unit": null,
+    "assay": "regional brain monoamine measurement, constant-light/aging reproductive model",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aging/light-disturbed reproductive dysfunction",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:23237594",
+      "title": "Melatonin and pineal gland peptides are able to correct the impairment of reproductive cycles in rats",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct (not melatonin-inferred) neurotransmitter effect; sign 0 because it normalizes a disturbed rhythm rather than monotonically raising NE."
+  },
+  {
+   "id": "p24",
+   "source": "epitalon",
+   "target": "pn_da",
+   "type": "increases_level",
+   "sign": 0,
+   "quant": {
+    "metric": "diurnal DA dynamics (ME-Arc)",
+    "value": "disturbed rhythm corrected",
+    "unit": null,
+    "assay": "regional brain monoamine measurement",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aging/light-disturbed reproductive dysfunction",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:23237594",
+      "title": "Melatonin and pineal gland peptides are able to correct the impairment of reproductive cycles in rats",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct hypothalamic DA-rhythm correction; sign 0 (normalization)."
+  },
+  {
+   "id": "p25",
+   "source": "pn_da",
+   "target": "pn_estrous",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "hypothalamic reproductive regulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GnRH/prolactin axis",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:23237594",
+      "title": "Melatonin and pineal gland peptides are able to correct the impairment of reproductive cycles in rats",
+      "year": 2012
+     },
+     {
+      "id": "PMID:28976150",
+      "title": "Protective effect of melatonin and epithalon on hypothalamic regulation of reproduction in female rats in its premature aging model and on estrous cycles in senescent animals in various lighting regimes",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restored monoamine rhythms mediate correction of estrous cycling; NE (pn_ne) contributes in parallel."
+  },
+  {
+   "id": "p26",
+   "source": "epitalon",
+   "target": "pn_protein_synthesis",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": {
+    "metric": "ribosomal protein L7A / protein synthesis",
+    "value": "increased",
+    "unit": null,
+    "assay": "confocal microscopy (pineal/thymus senescence) + neurogenesis gene/protein assay",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "senescing/differentiating cells",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro",
+    "citations": [
+     {
+      "id": "PMID:32019204",
+      "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism",
+      "year": 2020
+     },
+     {
+      "id": "PMID:33342107",
+      "title": "The influence of AEDG and KE peptides on mitochondries stain and L7A ribosomes protein expression during human pineal gland and thymus cell senescence in vitro",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Also reported mitochondrial staining changes (senescence marker) in the same study."
+  },
+  {
+   "id": "p27",
+   "source": "pn_protein_synthesis",
+   "target": "pn_neurogenesis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neuronal differentiation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro",
+    "citations": [
+     {
+      "id": "PMID:32019204",
+      "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p28",
+   "source": "epitalon",
+   "target": "pn_neurogenesis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "retinal and periodontal-ligament stem cells",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": "epigenetic (histone/DNA methylation)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro",
+    "citations": [
+     {
+      "id": "PMID:32019204",
+      "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p29",
+   "source": "epitalon",
+   "target": "pn_memory",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "protracted memory / learning in aging",
+    "value": "improved vs aging controls",
+    "unit": null,
+    "assay": "shuttle-maze, 2-yr aging cohort",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing during aging",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:17209456",
+      "title": "Comparative study of the effects of melatonin and epitalon on the protracted memory under the shuttle labyrinth test conditions in rats in the course of aging",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compared against melatonin; epitalon described as a melatonin-increasing tetrapeptide."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p2",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Inhibitory Effect of the Peptide Epitalon on the Development of Spontaneous Mammary Tumors in HER-2/neu Transgenic Mice",
+     "year": 2002
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:12428286",
+     "title": "Epithalon inhibits tumor growth and expression of HER-2/neu oncogene in breast tumors in transgenic mice characterized by accelerated aging",
+     "year": 2002
+    },
+    {
+     "id": "PMID:12459848",
+     "title": "Epithalon decelerates aging and suppresses development of breast adenocarcinomas in transgenic her-2/neu mice",
+     "year": 2002
+    }
+   ],
+   "reason": "The mechanical search returned the exact primary Bull Exp Biol Med papers with verified PMIDs for HER-2/neu mRNA suppression; replacing the previously uncertain (null-id) citation.",
+   "citations": [
+    {
+     "id": "PMID:12428286",
+     "title": "Epithalon inhibits tumor growth and expression of HER-2/neu oncogene in breast tumors in transgenic mice characterized by accelerated aging",
+     "year": 2002
+    }
+   ]
+  },
+  {
+   "target": "p3",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Inhibitory Effect of the Peptide Epitalon on the Development of Spontaneous Mammary Tumors in HER-2/neu Transgenic Mice",
+     "year": 2002
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:12428286",
+     "title": "Epithalon inhibits tumor growth and expression of HER-2/neu oncogene in breast tumors in transgenic mice characterized by accelerated aging",
+     "year": 2002
+    },
+    {
+     "id": "PMID:12459848",
+     "title": "Epithalon decelerates aging and suppresses development of breast adenocarcinomas in transgenic her-2/neu mice",
+     "year": 2002
+    }
+   ],
+   "reason": "Same primary HER-2/neu anticarcinogenesis sources now verified by PMID.",
+   "citations": [
+    {
+     "id": "PMID:12459848",
+     "title": "Epithalon decelerates aging and suppresses development of breast adenocarcinomas in transgenic her-2/neu mice",
+     "year": 2002
+    }
+   ]
+  },
+  {
+   "target": "e44",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:14501183",
+     "title": "Effect of Epitalon on Biomarkers of Aging, Life Span and Spontaneous Tumor Incidence in Female Swiss-Derived SHR Mice",
+     "year": 2003
+    },
+    {
+     "id": "PMID:12374906",
+     "title": "Peptides and Ageing",
+     "year": 2002
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:14501183",
+     "title": "Effect of Epitalon on Biomarkers of Aging, Life Span and Spontaneous Tumor Incidence in Female Swiss-Derived SHR Mice",
+     "year": 2003
+    },
+    {
+     "id": "PMID:16634527",
+     "title": "Effect of the synthetic pineal peptide epitalon on spontaneous carcinogenesis in female C3H/He mice",
+     "year": 2006
+    }
+   ],
+   "reason": "Replaced the review 'Peptides and Ageing' (not primary evidence) with a primary epitalon spontaneous-carcinogenesis study (C3H/He mice), strengthening the anticarcinogenic edge with a proper E3 primary source.",
+   "citations": [
+    {
+     "id": "PMID:16634527",
+     "title": "Effect of the synthetic pineal peptide epitalon on spontaneous carcinogenesis in female C3H/He mice",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "e19",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:33280326",
+     "title": "AEDG peptide regulates human circadian rhythms genes expression during pineal gland accelerated aging",
+     "year": 2020
+    }
+   ],
+   "reason": "Provides a real primary human mechanistic biomarker (1.7-fold increase in urinary 6-sulfatoxymelatonin in middle-aged people) replacing the secondary-review, null-id citation for the human melatonin effect.",
+   "citations": [
+    {
+     "id": "PMID:33280326",
+     "title": "AEDG peptide regulates human circadian rhythms genes expression during pineal gland accelerated aging",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e28",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:33280326",
+     "title": "AEDG peptide regulates human circadian rhythms genes expression during pineal gland accelerated aging",
+     "year": 2020
+    }
+   ],
+   "reason": "Primary in vitro study of AEDG regulating human circadian clock-gene expression during pineal senescence, replacing the secondary-review citation for the clock-gene edge.",
+   "citations": [
+    {
+     "id": "PMID:33280326",
+     "title": "AEDG peptide regulates human circadian rhythms genes expression during pineal gland accelerated aging",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:31808038",
+     "title": "Peptide Regulation of Cell Differentiation",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:32019204",
+     "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism",
+     "year": 2020
+    }
+   ],
+   "reason": "The previous citation (PMID:31808038) is a review, not primary evidence; replaced with a primary in vitro study of AEDG-driven differentiation/gene expression to justify the E4 grade.",
+   "citations": [
+    {
+     "id": "PMID:32019204",
+     "title": "AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis: Possible Epigenetic Mechanism",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "overflow": {
+  "nodes": [
+   {
+    "id": "pn_cardiac_genes",
+    "label": "Cardiac gene-expression program (98 modulated clones)",
+    "layer": 6,
+    "kind": "gene",
+    "primary_id": null,
+    "xrefs": {},
+    "identity_status": "verified",
+    "tier": "minor",
+    "mechanism_confidence": "low",
+    "notes": "DNA-microarray study: Epithalon modulated expression of 98 of 15,247 cDNA clones in mouse heart (vs 36 for Vilon); broad transcriptional footprint, individual genes not enumerated here. Placed in overflow (layer 6 cap)."
+   },
+   {
+    "id": "pn_immune_hemostasis",
+    "label": "Immunity / hemostasis restoration (birds)",
+    "layer": 10,
+    "kind": "clinical_effect",
+    "primary_id": null,
+    "xrefs": {},
+    "identity_status": "tentative",
+    "tier": "minor",
+    "mechanism_confidence": "low",
+    "notes": "Epitalon affected immunity and hemostasis in hypophysectomized chickens and old hens; minor, non-mammalian, single-program data."
+   }
+  ],
+  "edges": [
+   {
+    "id": "p30",
+    "source": "epitalon",
+    "target": "pn_cardiac_genes",
+    "type": "expression_up",
+    "sign": 0,
+    "quant": {
+     "metric": "modulated cDNA clones",
+     "value": "98 of 15,247",
+     "unit": "clones",
+     "assay": "DNA microarray, mouse heart",
+     "species": "mouse"
+    },
+    "selectivity": {
+     "fold": null,
+     "vs": "Vilon (36 clones)",
+     "note": "broader transcriptional effect than Vilon"
+    },
+    "condition": {
+     "applies_when": "in vivo cardiac tissue",
+     "route": "systemic",
+     "dose_threshold": null
+    },
+    "via": null,
+    "evidence": {
+     "grade": "E3",
+     "species": "mouse",
+     "system": "in vivo",
+     "citations": [
+      {
+       "id": "PMID:12360356",
+       "title": "Studies of the effects of Vilon and Epithalon on gene expression in mouse heart using DNA-microarray technology",
+       "year": 2002
+      }
+     ],
+     "inferred": false
+    },
+    "tier": "minor",
+    "salience": 0.3,
+    "collapsed": false,
+    "hidden_members": [],
+    "feedback": false,
+    "blend_emergent": false,
+    "notes": "Sign 0: mixed up/down modulation, direction per-gene not specified in abstract."
+   },
+   {
+    "id": "p31",
+    "source": "epitalon",
+    "target": "pn_immune_hemostasis",
+    "type": "ameliorates",
+    "sign": 1,
+    "quant": null,
+    "selectivity": null,
+    "condition": {
+     "applies_when": "hypophysectomized/old birds",
+     "route": "systemic",
+     "dose_threshold": null
+    },
+    "via": null,
+    "evidence": {
+     "grade": "E3",
+     "species": "chicken",
+     "system": "in vivo",
+     "citations": [
+      {
+       "id": "PMID:15490730",
+       "title": "Effect of epitalon on the immunity and hemostasis in hypophysectomized chicken and old hens",
+       "year": 2004
+      }
+     ],
+     "inferred": false
+    },
+    "tier": "minor",
+    "salience": 0.25,
+    "collapsed": false,
+    "hidden_members": [],
+    "feedback": false,
+    "blend_emergent": false,
+    "notes": null
+   }
+  ]
+ },
+ "verdicts": [
+  {
+   "pmid": "PMID:12942748",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Quantified off-target enzyme inhibition (enkephalin-degrading enzymes, IC50 500 uM) — new target node pn_enkephalinase + edge p20; also seeds an inferred enkephalin/opioid neuropsychiatric branch."
+  },
+  {
+   "pmid": "PMID:23237594",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct regional-brain NE (MPA) and DA (ME-Arc) diurnal-dynamics correction by epitalon — new nodes pn_ne/pn_da + edges p23-p25; contradicts prior 'no direct neurotransmitter measurement' negative."
+  },
+  {
+   "pmid": "PMID:32019204",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary in vitro evidence of AEDG-driven gene expression/protein synthesis and neuronal differentiation — supports pn_protein_synthesis/pn_neurogenesis (p26-p28) and fixes p13's review citation."
+  },
+  {
+   "pmid": "PMID:17209456",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Behavioral cognitive endpoint (protracted memory in aging rats) for epitalon — new phenotype node pn_memory + edge p29."
+  },
+  {
+   "pmid": "PMID:28976150",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Epitalon effects on hypothalamic reproductive regulation/estrous cycles — secondary citation reinforcing p25 (monoamine -> estrous)."
+  },
+  {
+   "pmid": "PMID:12428286",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary Bull Exp Biol Med source for HER-2/neu suppression and tumor inhibition — verified PMID added to p2/p3."
+  },
+  {
+   "pmid": "PMID:33342107",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "New molecular targets (ribosomal protein L7A, mitochondrial marker) in human pineal/thymus senescence — supports pn_protein_synthesis (p26)."
+  },
+  {
+   "pmid": "PMID:12459848",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Second primary transgenic her-2/neu study (aging deceleration + adenocarcinoma suppression) — added to p2/p3 citations."
+  },
+  {
+   "pmid": "PMID:12360356",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "DNA-microarray evidence of broad cardiac transcriptional modulation (98 clones) — overflow node pn_cardiac_genes + edge p30."
+  },
+  {
+   "pmid": "PMID:33280326",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human mechanistic biomarker (6-SOMT excretion +1.7x) and in vitro circadian-gene regulation — replaces null/secondary citations on melatonin (e19) and clock genes (e28)."
+  },
+  {
+   "pmid": "PMID:17969589",
+   "used": false,
+   "access": "title_only",
+   "reason": "Title refers generically to 'pineal preparations' and muscle/exercise indices; epitalon not clearly the studied agent nor isolable from other preparations/light conditions — non-attributable."
+  },
+  {
+   "pmid": "PMID:16634527",
+   "used": true,
+   "access": "title_only",
+   "reason": "Epitalon-specific spontaneous carcinogenesis study (C3H/He mice) — replaced the review citation on e44 with this primary E3 anticarcinogenesis source."
+  },
+  {
+   "pmid": "PMID:15490730",
+   "used": true,
+   "access": "title_only",
+   "reason": "Epitalon-specific immunity/hemostasis effects in birds — minor overflow node pn_immune_hemostasis + edge p31."
+  },
+  {
+   "pmid": "PMID:25841380",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of amino acid/peptide/protein-DNA interactions in general; not primary evidence and not epitalon-specific, so it does not transfer."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION — direct brain neurotransmitter levels",
+   "detail": "Previous patch stated no direct neurotransmitter measurement existed and all effects were melatonin-inferred. PMID:23237594 CONTRADICTS this: epitalon directly corrects diurnal NE (MPA) and DA (ME-Arc) dynamics in rats. Now captured by pn_ne/pn_da (p23-p25). Serotonin remains inferential only."
+  },
+  {
+   "topic": "CORRECTION — off-target enzyme/receptor screens",
+   "detail": "Previous patch stated no formal off-target enzyme/binding data. PMID:12942748 CONTRADICTS this for enzymes: epitalon inhibits human serum enkephalin-degrading enzymes (IC50 ~500 uM), now node pn_enkephalinase/edge p20. Formal GPCR, kinase-panel, CYP450 and transporter screens are still not found."
+  },
+  {
+   "topic": "Motor effects (akathisia, EPS, dyskinesia), compulsivity, reward/anhedonia behavioral assays",
+   "detail": "Still no direct epitalon study. The new enkephalinase/enkephalin finding provides a plausible endogenous-opioid basis for reward/mood modulation (edge p22, E6 inferred), but no behavioral opioid, reward or motor data were located."
+  },
+  {
+   "topic": "Individual apoptosis genes, MMPs, sirtuins, CD-marker immunophenotyping",
+   "detail": "Still not directly measured for epitalon in the returned set; the microarray paper (PMID:12360356) reports clone counts, not identities, so specific gene-level nodes remain unsupported."
+  },
+  {
+   "topic": "Human adverse events / pharmacovigilance / formal toxicology (genotoxicity, carcinogenicity bioassay)",
+   "detail": "None of the returned papers report adverse events or a toxicology battery for epitalon; the returned in vivo carcinogenesis studies (PMID:16634527, 12428286, 12459848) show tumor SUPPRESSION, not induction. Safety remains uncharacterized rather than demonstrated."
+  },
+  {
+   "topic": "Chronic desensitization / rebound / receptor heteromer / presynaptic-postsynaptic switching",
+   "detail": "Still not found; consistent with the absence of a defined membrane receptor. The documented conditionality remains age-selectivity and rhythm-normalization (sign 0 monoamine edges), not classical receptor adaptation."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

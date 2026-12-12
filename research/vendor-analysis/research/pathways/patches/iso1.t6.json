@@ -1,0 +1,322 @@
+{
+ "patch_version": "1.0",
+ "compound": "ISO-1",
+ "add_nodes": [
+  {
+   "id": "pn_ad_cognition",
+   "label": "Amelioration of Alzheimer's-type cognitive/memory impairment (neuroinflammatory neurodegeneration)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0004975",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "ISO-1 improved ICV-STZ-induced contextual memory deficits in mice; effect reproduced in MIF-KO, confirming MIF-related neuroinflammation as the target. Directly opposes the inferred pro-amnestic adverse concern (p8)."
+  },
+  {
+   "id": "pn_scz",
+   "label": "Amelioration of astrocyte dysregulation / neuroinflammation in schizophrenia (cortical spheroids)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0005090",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "ISO-1 attenuated abnormal astrocyte distribution and reduced pro-inflammatory cytokine secretion in patient-derived schizophrenia spheroids; paradoxically, CRISPR MIF knockout EXACERBATED dysregulation — a pharmacologic-inhibition-vs-genetic-deletion divergence."
+  },
+  {
+   "id": "pn_cardiodepression",
+   "label": "Sepsis-induced cardio-circulatory depression",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Lung-derived MIF in CLP sepsis drives myocardial/circulatory depression; ISO-1 attenuates it. Distinct context from the inferred loss-of-cardioprotection concern (p33), which was ischemia-specific."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p46",
+   "source": "iso1",
+   "target": "pn_ad_cognition",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ICV-streptozotocin Alzheimer's-type neuroinflammation/cognitive impairment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MIF inhibition (reduced neuroinflammation)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ICV-STZ cognitive-impairment model; confirmed in MIF-KO",
+    "citations": [
+     {
+      "id": "PMID:32303185",
+      "title": "Key role of MIF-related neuroinflammation in neurodegeneration and cognitive impairment in Alzheimer's disease",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct E3 evidence that ISO-1 IMPROVES memory in a neuroinflammatory model — contradicts the E6 inferred adverse memory-impairment edge p8."
+  },
+  {
+   "id": "p47",
+   "source": "iso1",
+   "target": "pn_bdnf",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neuronal oxygen-glucose deprivation/reperfusion",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "primary neuron OGD/R culture",
+    "citations": [
+     {
+      "id": "PMID:31997812",
+      "title": "Brain-derived neurotrophic factor mediates macrophage migration inhibitory factor to protect neurons against oxygen-glucose deprivation",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific confirmation of the MIF→BDNF axis (p3): ISO-1 lowered BDNF, Bcl2 and MAP2 under OGD/R, i.e. MIF is neuroprotective via BDNF in isolated neurons."
+  },
+  {
+   "id": "p48",
+   "source": "iso1",
+   "target": "pn_apoptosis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "isolated neuronal OGD/R (BDNF-dependent survival)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced BDNF/Bcl2, increased Bax/caspase-3",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "primary neuron OGD/R culture",
+    "citations": [
+     {
+      "id": "PMID:31997812",
+      "title": "Brain-derived neurotrophic factor mediates macrophage migration inhibitory factor to protect neurons against oxygen-glucose deprivation",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dualism with in vivo stroke edge p29: in isolated neurons MIF is PRO-survival (via BDNF) so ISO-1 increased caspase-3/Bax, whereas in whole-brain tMCAo ISO-1 is net-protective (reduced infarct/BBB/penumbral apoptosis). Scoped by disjoint condition."
+  },
+  {
+   "id": "p49",
+   "source": "iso1",
+   "target": "pn_cardiodepression",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "CLP sepsis",
+    "route": "intravenous",
+    "dose_threshold": null
+   },
+   "via": "MIF inhibition",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "cecal ligation and puncture sepsis",
+    "citations": [
+     {
+      "id": "PMID:17381395",
+      "title": "Lung-derived macrophage migration inhibitory factor in sepsis induces cardio-circulatory depression",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Lung-derived MIF mediates septic cardio-circulatory depression; ISO-1 reverses it — a context opposite to the ischemic/aging-heart cardioprotection concern (p33)."
+  },
+  {
+   "id": "p50",
+   "source": "iso1",
+   "target": "pn_scz",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "schizophrenia cortical spheroids",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MIF inhibition (reduced astrocyte dysregulation + pro-inflammatory cytokines)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "patient-derived cortical organoids/spheroids",
+    "citations": [
+     {
+      "id": "PMID:42153336",
+      "title": "MIF modulates impaired astrocyte distribution in schizophrenia cortical spheroids",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human organotypic (E4). Pharmacologic ISO-1 helped but MIF-KO worsened — reinforces that MIF inhibition ≠ MIF deletion in CNS."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p8",
+   "field": "notes",
+   "from": "Mechanistic basis: MIF promotes serotonin synthesis, BDNF, and hippocampal neurogenesis (PMID:22826223, 20177408); genetic MIF loss is associated with anxiety/depression/memory deficits. Direct ISO-1 behavioral AE not demonstrated and KO literature conflicts.",
+   "to": "Mechanistic basis: MIF promotes serotonin synthesis, BDNF, and hippocampal neurogenesis (PMID:22826223, 20177408); genetic MIF loss is associated with anxiety/depression/memory deficits. However, direct E3/E4 evidence now shows pharmacologic ISO-1 IMPROVES cognition in an Alzheimer's-type model (PMID:32303185) and reduces neuroinflammation in schizophrenia spheroids (PMID:42153336), with MIF-KO giving the opposite (harmful) result in both. The inferred adverse signal is therefore context-dependent and partly contradicted; pharmacologic inhibition diverges from genetic deletion. Edge retained as low-confidence E6.",
+   "reason": "Two directly relevant ISO-1 CNS studies contradict the inferred pro-amnestic/pro-depressive concern and highlight the pharmacologic-inhibition-vs-knockout divergence.",
+   "citations": [
+    {
+     "id": "PMID:32303185",
+     "title": "Key role of MIF-related neuroinflammation in neurodegeneration and cognitive impairment in Alzheimer's disease",
+     "year": 2020
+    },
+    {
+     "id": "PMID:42153336",
+     "title": "MIF modulates impaired astrocyte distribution in schizophrenia cortical spheroids",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "New CNS/psychiatric indications (CORRECTS earlier negative)",
+   "detail": "The earlier searched_not_found entry stating 'No direct ISO-1 data' on neuropsychiatric effects is now partly corrected: ISO-1 has direct cognition data in Alzheimer's-type neuroinflammation (PMID:32303185, E3) and direct schizophrenia astrocyte/neuroinflammation data (PMID:42153336, E4). Still no direct ISO-1 data on reward/anhedonia, compulsivity, sleep architecture, or motor/EPS endpoints."
+  },
+  {
+   "topic": "Name-collision expansion: 18F-ISO-1 and isoflurane 'ISO-1'",
+   "detail": "Two additional distinct collisions confirmed. '18F-ISO-1' (PMID:23359657) is a sigma-2 receptor PET proliferation tracer (N-(4-(6,7-dimethoxy-3,4-dihydroisoquinolin-2(1H)-yl)butyl)-2-(2-18F-fluoroethoxy)-5-methylbenzamide), unrelated to the MIF inhibitor. 'ISO-1' in PMID:21165327 is an isoflurane delta-wave anesthesia group label. Neither used."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "32303185",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine MIF inhibitor ISO-1, in vivo mouse ICV-STZ model (E3), confirmed in MIF-KO. ISO-1 improved contextual memory — supports new pn_ad_cognition node and edge p46, and contradicts/revises the inferred adverse memory edge p8."
+  },
+  {
+   "pmid": "31997812",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "ISO-1 in primary-neuron OGD/R (E4): ISO-1 lowered BDNF/Bcl2/MAP2 and raised caspase-3/Bax, showing MIF is neuroprotective via BDNF. Supports compound-specific p47 (ISO-1→BDNF down) and p48 (neuronal apoptosis), and scopes the stroke dualism against p29."
+  },
+  {
+   "pmid": "17381395",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine ISO-1 (explicitly named) in CLP sepsis rats (E3): lung-derived MIF induces cardio-circulatory depression reversible by ISO-1. Supports new pn_cardiodepression node and edge p49."
+  },
+  {
+   "pmid": "23359657",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Different compound: '18F-ISO-1' is a sigma-2 receptor PET radiotracer, not the MIF tautomerase inhibitor. Name collision."
+  },
+  {
+   "pmid": "21165327",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'ISO-1' is an isoflurane delta-wave anesthesia group label in a rat sleep-architecture study; not the MIF inhibitor. Name collision."
+  },
+  {
+   "pmid": "1657715",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Yeast iso-1-cytochrome c gene regulatory sequences used in an expression vector; unrelated. Name collision."
+  },
+  {
+   "pmid": "1311391",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Oxidation-state conformational changes of yeast iso-1-cytochrome c; protein crystallography, unrelated. Name collision."
+  },
+  {
+   "pmid": "42153336",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine MIF antagonist ISO-1 in patient-derived schizophrenia cortical spheroids (E4, human organotypic): attenuated astrocyte dysregulation and cytokines, while MIF-KO exacerbated. Supports new pn_scz node and edge p50; reinforces p8 revision."
+  },
+  {
+   "pmid": "10801361",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cytochrome c folding (His-heme misligation/proline isomerization), referencing yeast iso-1; unrelated. Name collision."
+  },
+  {
+   "pmid": "6390186",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Yeast iso-1-cytochrome c (CYC1) translation-initiation study; unrelated. Name collision."
+  },
+  {
+   "pmid": "1334426",
+   "used": false,
+   "access": "title_only",
+   "reason": "Disulfide bond in cytochrome c denatured state; cytochrome c folding study (yeast iso-1 context), unrelated. Name collision."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

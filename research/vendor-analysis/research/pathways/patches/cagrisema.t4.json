@@ -1,0 +1,171 @@
+{
+ "patch_version": "1.0",
+ "compound": "CagriSema (cagrilintide + semaglutide)",
+ "revise": [
+  {
+   "target": "e38",
+   "field": "evidence.grade",
+   "from": "E3",
+   "to": "E6",
+   "reason": "Cited review 'Glucagon-Like Peptide 1 Receptor Agonists: A Medication for Obesity Management' could not be verified by ID or exact title, and no specific primary ARC-melanocortin→appetite study for this compound could be certified. The melanocortin contribution is well established mechanistically but is downgraded to inferred rather than cite an unverifiable source. The parallel expression-level edges p13/p15 (POMC) carry the verifiable primary data for this branch.",
+   "citations": []
+  },
+  {
+   "target": "e38",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Edge is now mechanistically inferred (E6) after removing the unverifiable citation.",
+   "citations": []
+  },
+  {
+   "target": "e38",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Glucagon-Like Peptide 1 Receptor Agonists: A Medication for Obesity Management",
+     "year": 2022
+    }
+   ],
+   "to": [],
+   "reason": "Citation unverifiable; emptied to satisfy the E6/inferred validity rule (empty citations XOR inferred:true).",
+   "citations": []
+  },
+  {
+   "target": "e38",
+   "field": "notes",
+   "from": null,
+   "to": "E6 inferred: GLP-1R activation of ARC POMC/α-MSH→MC4R and inhibition of AgRP/NPY is a well-established appetite mechanism, but no verifiable primary source for this specific compound could be cited; the quantified, verifiable expression-level data sit in p13 (POMC↑) and p14 (AgRP↓).",
+   "reason": "Required explanation for an E6 inferred edge with empty citations.",
+   "citations": []
+  },
+  {
+   "target": "p31",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Phase 3 Trial of Semaglutide in Metabolic Dysfunction–Associated Steatohepatitis",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Phase 3 Trial of Semaglutide in Metabolic Dysfunction-Associated Steatohepatitis",
+     "year": 2025
+    },
+    {
+     "id": "LABEL:semaglutide",
+     "title": "WEGOVY (semaglutide) US Prescribing Information",
+     "year": 2026
+    }
+   ],
+   "reason": "The intended source is the ESSENCE phase 3 RCT (Sanyal et al., NEJM 2025); the prior entry used an en-dash in the title that blocked matching. Replaced with the hyphenated exact title and added the FDA WEGOVY label (MASH indication approved Aug 2025) as a verifiable backup. Grade retained as E1 (randomized trial).",
+   "citations": [
+    {
+     "id": "LABEL:semaglutide",
+     "title": "WEGOVY (semaglutide) US Prescribing Information",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e2",
+   "e3",
+   "e26",
+   "e24",
+   "e29",
+   "e31",
+   "e32",
+   "e35",
+   "e37",
+   "e41",
+   "e43",
+   "e49",
+   "e50",
+   "e51",
+   "p32"
+  ],
+  "secondary": [
+   "e4",
+   "e6",
+   "e7",
+   "e8",
+   "e11",
+   "e13",
+   "e14",
+   "e17",
+   "e18",
+   "e20",
+   "e21",
+   "e25",
+   "e36",
+   "e39",
+   "e40",
+   "e45",
+   "e44",
+   "e47",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p13",
+   "p14",
+   "p16",
+   "p26",
+   "p27",
+   "p41",
+   "p42",
+   "p48",
+   "p38"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p1",
+    "p7"
+   ],
+   "resolution": "Direction on VTA dopamine neurons is time-course dependent, not contradictory. p1 (GLP-1R, sign -1) is the ACUTE suppression of cue-evoked phasic dopamine (condition.applies_when='acute, phasic cue-evoked DA'); p7 (sign +1, feedback:true) is the CHRONIC rebound of VTA activity during sustained weight loss (condition.applies_when='chronic dosing / weight-loss phase'). Both retained with disjoint conditions; p1 kept in the secondary core, p7 left minor as a feedback branch."
+  },
+  {
+   "edges": [
+    "p9",
+    "p10"
+   ],
+   "resolution": "Opposite anxiety signs reflect a genuine sex-divergent amylin effect, not an error. p9 (sign -1, anxiolytic) is conditioned on male sex and p10 (sign +1, anxiogenic) on female sex (intra-CeA, rodent). Both retained with disjoint condition.applies_when; both remain minor and the node pn_anxiety stays flagged mechanism_confidence 'low' with identity_status 'tentative'."
+  },
+  {
+   "edges": [
+    "p37",
+    "p57"
+   ],
+   "resolution": "Opposite cognitive directions separated by population and evidence weight. p37 (sign 0, NEGATIVE) is the E1 EVOKE/EVOKE+ result in early symptomatic Alzheimer's disease (oral semaglutide) and is authoritative for the AD indication. p57 (sign -1, improvement) is an E2 retrospective observational cohort in patients with psychiatric diagnoses, explicitly causally unconfirmed. Retained with disjoint condition.applies_when ('early symptomatic AD' vs 'psychiatric diagnosis'); the E1 negative outweighs the E2 signal and p57 is kept minor."
+  },
+  {
+   "edges": [
+    "p39",
+    "p50"
+   ],
+   "resolution": "Clinical retinopathy worsening and preclinical retino-protection are reconciled by mechanism and time course rather than being contradictory. p39 (sign +1) is the early-worsening phenomenon driven by rapid glycemic correction in eyes with pre-existing retinopathy (condition.applies_when retained). The preclinical antioxidant/vasculopathy benefit captured in p50 and in the pn_retinopathy note reflects the effect of sustained glycemic/metabolic improvement. Both retained; p39 kept minor, pn_retinopathy note already revised to state the clinical signal reflects rapid correction, not direct retinal toxicity."
+  },
+  {
+   "edges": [
+    "p27"
+   ],
+   "resolution": "No opposing edge exists, so no cross-edge reconciliation is required, but the net heart-rate effect is internally mixed: semaglutide's direct SA-node chronotropy (p26→p27, +) is partially offset by cagrilintide's intrinsic HR-lowering (−3.31 bpm as monotherapy), yielding a small net blend increase (+0.94 bpm, REDEFINE 1). This offset is documented in the pn_tachycardia node note; no new edge added."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

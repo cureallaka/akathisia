@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "d2-receptor-phosphorylation-barcode-retuning",
+  "canonical_name": "Site-specific D2 receptor phosphorylation-barcode retuning (GRK/arrestin desensitisation state)",
+  "aliases": [
+    "D2R phosphorylation barcode",
+    "GRK2-mediated D2 desensitisation state",
+    "arrestin-coupling phosphorylation state",
+    "D2 receptor phospho-state"
+  ],
+  "one_line": "The pattern of GRK-mediated serine phosphorylation across the D2 receptor's intracellular domains - its phosphorylation barcode - sets arrestin affinity, internalisation probability and desensitisation depth, and is a state variable distinct from receptor number that may carry the over-coupled supersensitive state.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "snc",
+    "vta"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "receptor_desensitisation",
+      "confidence": 0.5,
+      "note": "restoring the naive phosphorylation distribution shortens per-receptor signal duration"
+    },
+    {
+      "symbol": "GRK2",
+      "name": "G protein-coupled receptor kinase 2",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "kinase arm of the barcode; net effect depends on site specificity"
+    },
+    {
+      "symbol": "ARRB2",
+      "name": "arrestin beta 2",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "arrestin recruitment is the readout and effector of the barcode"
+    }
+  ],
+  "mechanism": {
+    "molecular": "GRK2/GRK5 phosphorylate specific serine clusters on the D2 receptor third intracellular loop and C-terminal tail; the resulting barcode determines beta-arrestin2 binding affinity, G-protein uncoupling and endocytic fate. Chronic antagonist exposure is predicted to leave receptors hypophosphorylated and hyper-coupled; chronic agonist exposure drives hyperphosphorylation and desensitisation.",
+    "cellular": "In striatal MSNs the barcode state determines how much D2 signalling survives per dopamine pulse: hypophosphorylated receptors couple longer and stronger per pulse, raising integrated D2 gain without any change in receptor count.",
+    "circuit": "Shortening D2 signal duration in indirect-pathway MSNs and ventral-striatal neurons lowers integrated D2 gain per dopamine transient, damping the over-coupled drive of tardive-type states while preserving the receptor population for physiological phasic signalling.",
+    "symptom": "Reduced per-pulse D2 gain in the indirect pathway raises the motor restlessness threshold; reduced gain in ventral striatum raises the dysphoric-arousal threshold. Because the effect is on signal duration rather than tonic occupancy, relief should be less blockade-like than antipsychotic re-occupancy.",
+    "chain": [
+      "Chronic antagonist exposure leaves the D2 population hypophosphorylated and hyper-coupled (long signal duration per dopamine pulse)",
+      "Retuning the kinase/phosphatase balance shifts the barcode toward the naive distribution",
+      "Arrestin recruitment and G-protein uncoupling per receptor rise, shortening signal duration",
+      "Integrated D2 gain per dopamine pulse falls in indirect-pathway and ventral-striatal neurons",
+      "Motor and subjective restlessness thresholds rise without adding receptor blockade"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "weeks (state-variable retuning, not acute occupancy change)",
+    "reversibility": "partly_reversible",
+    "counter_argument": "No clinically available tool selectively retunes the D2 barcode; GRK2 and calcineurin have dozens of other substrates so systemic manipulation would be promiscuous; and the human evidence that the barcode state is altered in akathisia-relevant states is indirect at best."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.4,
+      "rationale": "In acute akathisia the barcode has had only hours to days to shift and is predicted to be near-naive; the state variable is not yet engaged, so neutral at low confidence."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "The tardive state's over-coupled receptors are plausibly hypophosphorylated; barcode retuning would be a restorative alternative to re-occupancy masking, addressing signal duration rather than adding blockade. Confidence low: no human data and no selective tool."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "Withdrawal unmasking is the same over-coupled state revealed; barcode retuning would damp the overshoot while the transcriptional component decays, addressing the coupling arm of the withdrawal window."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "In chronic states where receptor number has normalised but over-coupling persists, the barcode is the leading candidate residual substrate; speculative but exactly the restorative, non-suppressive profile the chronic phenotype lacks."
+    }
+  },
+  "evidence": [
+    {
+      "tier": "in_vitro",
+      "claim": "GRK-mediated site-specific phosphorylation of the D2 receptor controls beta-arrestin binding, G-protein uncoupling and desensitisation kinetics in transfected and neuronal preparations.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "molecular pharmacology literature on D2R phosphorylation and arrestin coupling; no PMID recalled with confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T04:50:40.083Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "11823889",
+          "title": "Hyperactivity and dopamine D1 receptor activation in mice lacking girk2 channels.",
+          "year": 2002,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.61, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Hyperactivity and dopamine D1 receptor activation in mice lacking girk2 channels.",
+            "title_similarity": null,
+            "cosine": 0.6089,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "rule:cosine-below-0.64",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "BELOW_COSINE_THRESHOLD"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Chronic antagonist versus agonist exposure should produce opposite barcode shifts; the supersensitive state is predicted to be hypophosphorylated with prolonged per-pulse Gi signalling.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    }
+  ],
+  "interventions": [],
+  "risks": [
+    {
+      "risk": "Manipulating GRK/calcineurin balance is promiscuous across GPCRs and ion channels; any systemic approach would produce unpredictable multi-system effects and no such tool is clinically available.",
+      "severity": "high",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "research-stage only; the record's near-term value is explanatory and as a target hypothesis"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "downstream_of",
+      "note": "the barcode is the post-translational layer beneath transcriptional upregulation",
+      "confidence": 0.6
+    },
+    {
+      "slug": "dopamine-receptor-trafficking-modulation",
+      "type": "same_final_common_path",
+      "note": "barcode state determines arrestin recruitment, which drives the internalisation that record targets",
+      "confidence": 0.7
+    },
+    {
+      "slug": "beta-arrestin-biased-d2-signalling",
+      "type": "shares_target",
+      "note": "biased ligands engage the same barcode/arrestin machinery from the ligand side",
+      "confidence": 0.6
+    },
+    {
+      "slug": "gio-protein-upregulation-post-receptor-supersensitisation",
+      "type": "same_final_common_path",
+      "note": "hypophosphorylation and Gi/o upregulation jointly raise per-receptor gain",
+      "confidence": 0.6
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "same_final_common_path",
+      "note": "barcode decay toward naive is the post-translational component of renormalisation",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "D2 receptor site-specific phosphorylation assays (postmortem/research)",
+    "arrestin recruitment BRET assays (preclinical)",
+    "apomorphine-challenge response kinetics as a signal-duration proxy"
+  ],
+  "testable_predictions": [
+    "Striatal D2 receptors from chronically antagonist-exposed animals should show reduced site-specific phosphorylation and prolonged Gi signalling per agonist pulse versus controls",
+    "Barcode retuning should reduce D2 signalling without reducing receptor number, distinguishable from depletion strategies by preserved receptor availability on antagonist PET",
+    "Partial agonists with different arrestin-engagement profiles should produce different desensitisation depths at matched occupancy"
+  ],
+  "open_questions": [
+    "Which GRK isoform dominates D2 desensitisation in human striatum?",
+    "Can the barcode be read peripherally (lymphocyte D2 phosphorylation) as a surrogate?",
+    "Is there a ligand-biased route to barcode retuning that avoids promiscuous kinase manipulation?"
+  ],
+  "differential_notes": "Acute 0: barcode not yet shifted after hours-days of exposure. Tardive +2: the over-coupled state is the tardive substrate and restorative retuning beats re-occupancy masking. Withdrawal +2: same state revealed by unmasking. Chronic +2: the barcode may be the residual substrate when density has normalised - least-evidenced but most chronic-relevant application.",
+  "provenance": {
+    "created_at": "2026-08-27T17:08:22.073Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "dopamine-receptor",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:08:22.073Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_d2_receptor_phosphorylation_barcode_retuning",
+  "scores": {
+    "breadth_score": 22.2,
+    "confidence": 0.33,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 16.3,
+    "translational_readiness": 0.8,
+    "discovery_value": 15.4,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+2 C+2 | POS=6 NEG=0 breadth=3 raw=6x1.36=8.16 breadth_score=22.2 conf=0.33 evid=0.05(mechanistic_inference) contra=0 => composite=16.3 translational=0.8 discovery=15.4"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 11823889 to evidence[0] (in_vitro, cosine 0.61) - pending promotion to verified; top-3 candidates: 11823889, 24362306, 22590645",
+    "[falsify-2026-09-25] INSUFFICIENT: 3 queries, 20 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

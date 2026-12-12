@@ -1,0 +1,130 @@
+{
+  "id": "benzodiazepine-site-partial-agonism#c4",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "benzodiazepine-site-partial-agonism#c4",
+    "slug": "benzodiazepine-site-partial-agonism",
+    "verdict": "WEAKENED",
+    "severity": "critical",
+    "polarity": "CONTRADICTS",
+    "evidence_id": null,
+    "experiment_needed": "Vary functional receptor density while holding subunit composition, GABA exposure and chloride driving force constant. Measure absolute current and integrated charge at saturating partial-agonist concentrations, rather than reporting only percentage potentiation.",
+    "also_in": [],
+    "stratum": "WEAKENED|critical"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Together",
+      "prompt_tokens": 1531,
+      "completion_tokens": 1416,
+      "reasoning_tokens": 31,
+      "billed_usd": 0.00077637,
+      "router_estimate_usd": 0.0009376499999999999,
+      "content_chars": 6780,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000776,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Receptor-level: the partial agonist's efficacy at saturating concentration depends on receptor density only through total channel count; absolute current scales linearly with functional receptor number while percentage potentiation stays constant, because each receptor's single-channel conductance and open probability are density-independent.",
+        "level": "receptor-level",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Why partial agonism can be protective at low receptor expression and harmful at high expression without any change in GABA sensitivity — a dose/expression-dependent motor-relief profile that percentage metrics hide.",
+        "fails_to_explain": "Subjective urge and the delayed temporal signature of akathisia; a per-receptor pharmacology story says nothing about why symptoms persist after dechallenge.",
+        "kills": "Absolute current deviates from linear scaling with receptor density at saturating partial-agonist concentration (e.g., saturates, super-linear, or declines at high density).",
+        "experiment_prediction": "Absolute current and integrated charge track receptor density linearly; % potentiation is flat across densities.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Compensatory/homeostatic: chronic receptor-density variation is itself the readout of a homeostatic process — cells with lower functional GABA-A density upregulate compensatory excitability, so the observed density-dependence of partial-agonist effect is a downstream compensation, not a per-receptor property. Absolute charge will show non-linear (supra-linear) scaling because compensatory machinery changes chloride handling or channel trafficking in parallel.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "The delayed onset and persistence of akathisia after dose changes: homeostatic compensation lags the pharmacological insult and reverses slowly.",
+        "fails_to_explain": "The subjective urge component in acute settings where no compensation has yet occurred; predicts little effect on fast time scales.",
+        "kills": "Supra- or sub-linear absolute-current scaling disappears when measurements are made acutely (before any compensatory window) or when compensation is blocked.",
+        "experiment_prediction": "Non-linear absolute current vs density at saturating partial agonist, with % potentiation varying across density because compensation co-varies with expression.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Circuit-level: akathisia arises from imbalance between inhibitory and excitatory populations whose receptor densities differ; the clinically relevant variable is not per-cell current but total inhibitory charge delivered to the network, which depends on both density and circuit connectivity. Density changes alter network gain multiplicatively, so absolute integrated charge — not % potentiation — predicts circuit output.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "Why subjective restlessness and motor hyperkinesia co-occur: a single network-gain shift produces both the urge (interoceptive readout of imbalance) and the motor output.",
+        "fails_to_explain": "Temporal signature: a static gain account does not explain delayed onset or dechallenge persistence without adding an unexplained slow variable.",
+        "kills": "Integrated charge at saturating partial agonist scales with density but circuit-level measures (e.g., network bursting in a co-culture) show no corresponding gain change.",
+        "experiment_prediction": "Absolute current and charge scale with density but with a connectivity-dependent multiplier; % potentiation varies with density in a way that tracks network composition, not single-channel properties.",
+        "incompatible_with": [
+          "M1",
+          "M5"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "Network-timing: the partial agonist's harm is set by the timing of inhibitory charge relative to endogenous GABA phasic events; receptor density changes the decay kinetics of the evoked current (denser receptor fields produce longer spatial/temporal summation), so akathisia reflects mistimed inhibition rather than reduced charge.",
+        "level": "network-timing",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Delayed onset and dose-threshold behaviour: timing-dependent effects can cross a threshold non-linearly as density or dose drifts, and dechallenge persistence follows re-timing of network oscillations.",
+        "fails_to_explain": "Subjective urge as a separable component; a timing account covers motor and temporal features but must borrow an urge mechanism from elsewhere.",
+        "kills": "Current decay kinetics and charge-integral shape are invariant across receptor densities at saturating partial agonist (pure amplitude scaling, no waveform change).",
+        "experiment_prediction": "Absolute current scales with density but the current waveform (decay time constant, charge/peak ratio) changes systematically with density; % potentiation alone would miss this.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M5",
+        "statement": "Non-neural: functional receptor density at the measured site is a proxy variable confounded by glial/astrocytic GABA clearance and local metabolite effects; the partial agonist's apparent density-dependence reflects variable ambient GABA and neurosteroid tone, not neuronal receptor number. Holding 'GABA exposure' constant in the preparation does not hold it constant in vivo.",
+        "level": "non-neural",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Why akathisia correlates poorly with dose and receptor occupancy in vivo: glial clearance state and peripheral inflammatory/metabolic signals modulate the effective agonist milieu independently of prescription dose.",
+        "fails_to_explain": "Motor output in a purified preparation where glia are absent; predicts the density-effect relationship should collapse in glia-free conditions.",
+        "kills": "In a glia-free expression system, absolute current vs density behaves identically to glia-containing preparations.",
+        "experiment_prediction": "Apparent density-dependence of absolute charge is steeper or shallower than predicted by receptor count alone, and adding glia or clearance blockers changes the slope without changing receptor density.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Receptor-level: the partial agonist's efficacy at saturating concentration depends on receptor density only through total channel count; absolute current scales linearly with functional receptor number while percentage potentiation stays constant, because each receptor's single-channel conductance and open probability are density-independent.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Why partial agonism can be protective at low receptor expression and harmful at high expression without any change in GABA sensitivity — a dose/expression-dependent motor-relief profile that percentage metrics hide.\",\n      \"fails_to_explain\": \"Subjective urge and the delayed temporal signature of akathisia; a per-receptor pharmacology story says nothing about why symptoms persist after dechallenge.\",\n      \"kills\": \"Absolute current deviates from linear scaling with receptor density at saturating partial-agonist concentration (e.g., saturates, super-linear, or declines at high density).\",\n      \"experiment_prediction\": \"Absolute current and integrated charge track receptor density linearly; % potentiation is flat across densities.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Compensatory/homeostatic: chronic receptor-density variation is itself the readout of a homeostatic process — cells with lower functional GABA-A density upregulate compensatory excitability, so the observed density-dependence of partial-agonist effect is a downstream compensation, not a per-receptor property. Absolute charge will show non-linear (supra-linear) scaling because compensatory machinery changes chloride handling or channel trafficking in parallel.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"The delayed onset and persistence of akathisia after dose changes: homeostatic compensation lags the pharmacological insult and reverses slowly.\",\n      \"fails_to_explain\": \"The subjective urge component in acute settings where no compensation has yet occurred; predicts little effect on fast time scales.\",\n      \"kills\": \"Supra- or sub-linear absolute-current scaling disappears when measurements are made acutely (before any compensatory window) or when compensation is blocked.\",\n      \"experiment_prediction\": \"Non-linear absolute current vs density at saturating partial agonist, with % potentiation varying across density because compensation co-varies with expression.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Circuit-level: akathisia arises from imbalance between inhibitory and excitatory populations whose receptor densities differ; the clinically relevant variable is not per-cell current but total inhibitory charge delivered to the network, which depends on both density and circuit connectivity. Density changes alter network gain multiplicatively, so absolute integrated charge — not % potentiation — predicts circuit output.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"Why subjective restlessness and motor hyperkinesia co-occur: a single network-gain shift produces both the urge (interoceptive readout of imbalance) and the motor output.\",\n      \"fails_to_explain\": \"Temporal signature: a static gain account does not explain delayed onset or dechallenge persistence without adding an unexplained slow variable.\",\n      \"kills\": \"Integrated charge at saturating partial agonist scales with density but circuit-level measures (e.g., network bursting in a co-culture) show no corresponding gain change.\",\n      \"experiment_prediction\": \"Absolute current and charge scale with density but with a connectivity-dependent multiplier; % potentiation varies with density in a way that tracks network composition, not single-channel properties.\",\n      \"incompatible_with\": [\"M1\", \"M5\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"Network-timing: the partial agonist's harm is set by the timing of inhibitory charge relative to endogenous GABA phasic events; receptor density changes the decay kinetics of the evoked current (denser receptor fields produce longer spatial/temporal summation), so akathisia reflects mistimed inhibition rather than reduced charge.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Delayed onset and dose-threshold behaviour: timing-dependent effects can cross a threshold non-linearly as density or dose drifts, and dechallenge persistence follows re-timing of network oscillations.\",\n      \"fails_to_explain\": \"Subjective urge as a separable component; a timing account covers motor and temporal features but must borrow an urge mechanism from elsewhere.\",\n      \"kills\": \"Current decay kinetics and charge-integral shape are invariant across receptor densities at saturating partial agonist (pure amplitude scaling, no waveform change).\",\n      \"experiment_prediction\": \"Absolute current scales with density but the current waveform (decay time constant, charge/peak ratio) changes systematically with density; % potentiation alone would miss this.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M5\",\n      \"statement\": \"Non-neural: functional receptor density at the measured site is a proxy variable confounded by glial/astrocytic GABA clearance and local metabolite effects; the partial agonist's apparent density-dependence reflects variable ambient GABA and neurosteroid tone, not neuronal receptor number. Holding 'GABA exposure' constant in the preparation does not hold it constant in vivo.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Why akathisia correlates poorly with dose and receptor occupancy in vivo: glial clearance state and peripheral inflammatory/metabolic signals modulate the effective agonist milieu independently of prescription dose.\",\n      \"fails_to_explain\": \"Motor output in a purified preparation where glia are absent; predicts the density-effect relationship should collapse in glia-free conditions.\",\n      \"kills\": \"In a glia-free expression system, absolute current vs density behaves identically to glia-containing preparations.\",\n      \"experiment_prediction\": \"Apparent density-dependence of absolute charge is steeper or shallower than predicted by receptor count alone, and adding glia or clearance blockers changes the slope without changing receptor density.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:07:45.879Z"
+}

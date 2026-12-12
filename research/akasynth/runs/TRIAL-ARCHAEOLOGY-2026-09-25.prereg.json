@@ -1,0 +1,103 @@
+{
+  "schema": "akasynth/trial-archaeology-prereg/v1",
+  "id": "TA-2026-09-25-A",
+  "registered_by": "Claude Opus 5.5 (claude-opus-5-5), handoff runs/HANDOFF-2026-09-25.md T1",
+  "registered_before": "any ClinicalTrials.gov, openFDA, E-utilities or Europe PMC request for this analysis; this file and tools/archaeology.mjs are committed before the first fetch",
+  "scope_note": "Research hypothesis-generation from public registry records. Not treatment guidance.",
+  "tools": {
+    "fetch_build_render": "tools/archaeology.mjs (modes: fetch | build | render [--check])",
+    "verify": "tools/archaeology-verify.mjs (written after the fetch; re-derives every count and re-finds every verbatim string in the cached responses; exit 1 on any mismatch)",
+    "cache": "runs/_handoff-cache/archaeology/<sha256(full URL)>.body + .meta.json (gitignored); a re-run costs zero requests",
+    "url_encoding": "exact URLs are built by urls.* in tools/archaeology.mjs (URLSearchParams encoding); every CT.gov list query also sends countTotal=true and pages with pageToken",
+    "fisher_sanity": "fisher(3,10,0,10) one-sided = 0.105263 (= 120/1140); fisher(7,12,2,12) one-sided 0.0446897, two-sided 0.0893795 — both equal a Python math.comb reference, checked before registration"
+  },
+  "request_budget": {
+    "clinicaltrials.gov": 30,
+    "api.fda.gov": 3,
+    "eutils.ncbi.nlm.nih.gov": 10,
+    "www.ebi.ac.uk": 5,
+    "pacing": "CT.gov and Europe PMC >= 1.0 s apart; openFDA >= 1.1 s; E-utilities >= 2.5 s with tool=akathisia-research-program; back-off on 429/5xx, at most 4 retries, then a recorded tool failure"
+  },
+  "questions": {
+    "A": {
+      "text": "Did any VMAT2-inhibitor trial registered on ClinicalTrials.gov record an akathisia measure, and do posted adverse-event tables show akathisia/restlessness terms more often in drug arms than in placebo arms?",
+      "queries": [
+        "https://clinicaltrials.gov/api/v2/studies?query.intr=valbenazine&pageSize=100 (paged via pageToken)",
+        "https://clinicaltrials.gov/api/v2/studies?query.intr=NBI-98854&pageSize=100 (paged)",
+        "https://clinicaltrials.gov/api/v2/studies?query.intr=deutetrabenazine&pageSize=100 (paged)",
+        "https://clinicaltrials.gov/api/v2/studies?query.intr=SD-809&pageSize=100 (paged)",
+        "https://clinicaltrials.gov/api/v2/studies?query.intr=tetrabenazine&pageSize=100 (paged)",
+        "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"valbenazine\"&limit=5",
+        "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"deutetrabenazine\"&limit=5",
+        "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"tetrabenazine\"&limit=5"
+      ],
+      "study_set": "union of NCT ids over the five CT.gov queries; each study tagged with the drug(s) whose query returned it",
+      "per_study_fields": "nctId, briefTitle, phases, conditions, overallStatus, whyStopped, enrollment, hasResults, sponsor",
+      "outcome_regex": "/akathisia|barnes|\\bBARS\\b|restless/i applied to the measure title of every primaryOutcomes and secondaryOutcomes entry; matches kept verbatim",
+      "ae_regex": "/akathisia|restless|agitation/i applied to every seriousEvents and otherEvents term; matches kept verbatim with numAffected/numAtRisk per event group",
+      "arm_classification": "An adverse-event group is PLACEBO if its title matches /placebo/i and neither title nor description names a VMAT2 inhibitor (/valbenazine|NBI-98854|deutetrabenazine|SD-809|tetrabenazine|TBZ|VBZ/i); DRUG if title or description names a VMAT2 inhibitor and the title does not match /placebo/i; otherwise OTHER (total, open-label extension without placebo, active comparator, mixed/crossover) and excluded from tests",
+      "test_counts": "Test terms are those matching /akathisia|restless/i (agitation is recorded, not tested). Per group: affected = max numAffected over test terms (a lower bound on participants with either, avoiding double counting when both terms are listed); at_risk = max numAtRisk over the group's test-term stats (falling back to the group's otherNumAtRisk/seriousNumAtRisk). Within a trial, DRUG groups are summed and PLACEBO groups are summed.",
+      "eligibility_for_test": "hasResults true, >= 1 DRUG and >= 1 PLACEBO group, and >= 1 test term posted. A trial with posted AE tables but no test term is counted as 'no akathisia/restlessness term posted' and NOT imputed as zero events (registries list terms only above a reporting threshold).",
+      "tests": {
+        "primary": "one-sided Fisher exact test (drug > placebo) on the pooled 2x2 table (sum over eligible trials of drug affected/at-risk vs placebo affected/at-risk)",
+        "secondary": "one-sided Fisher exact test (drug > placebo) per eligible trial",
+        "two_sided": "two-sided Fisher p reported alongside each one-sided p (sum of hypergeometric probabilities <= the observed table's, relative tolerance 1e-7)",
+        "number_of_tests": "k + 1 where k = eligible trials; stated in the results; Bonferroni threshold 0.05/(k+1) reported for the per-trial tests",
+        "implementation": "stdlib hypergeometric via log-factorials in tools/archaeology.mjs (no external package)"
+      },
+      "registered_reading": "If posted adverse-event tables show akathisia or restlessness terms more often in drug arms than placebo arms, that is consistent with the crossed prediction's akathisia limb; it is an adverse-event proxy, not a BARS measurement, and says nothing about relief of existing akathisia.",
+      "decision_rule": {
+        "CONSISTENT": "pooled drug rate > pooled placebo rate AND pooled one-sided p < 0.05",
+        "DIRECTION_ONLY": "pooled drug rate > pooled placebo rate AND pooled one-sided p >= 0.05",
+        "NOT_CONSISTENT": "pooled drug rate <= pooled placebo rate",
+        "INSUFFICIENT": "no eligible trial"
+      },
+      "expected_direction": "drug > placebo (the crossed prediction: dyskinesia down, akathisia not relieved and possibly up)",
+      "label_sentences": "every sentence (split on /(?<=[.!?])\\s+/) of every string or string-array field of each returned label that matches /akathisia|restless/i, with set_id, version, effective_time and field name"
+    },
+    "B": {
+      "text": "What does the registry record of the terminated preladenant akathisia trial say, and was any A2A-antagonist akathisia study published or registered elsewhere?",
+      "queries": [
+        "https://clinicaltrials.gov/api/v2/studies/NCT00693472",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=akathisia AND (preladenant OR istradefylline OR tozadenant OR vipadenant OR SCH 420814 OR KW-6002 OR SYN115)&pageSize=100",
+        "E-utilities esearch db=pubmed term=preladenant AND akathisia",
+        "E-utilities esearch db=pubmed term=istradefylline AND akathisia",
+        "E-utilities esearch db=pubmed term=(adenosine A2A antagonist) AND akathisia",
+        "E-utilities esummary db=pubmed for the union of PMIDs returned (if any)",
+        "Europe PMC search query=preladenant AND akathisia (format=json, pageSize=100)",
+        "Europe PMC search query=istradefylline AND akathisia",
+        "Europe PMC search query=(adenosine A2A antagonist) AND akathisia"
+      ],
+      "record_fields": "overallStatus, whyStopped (or absent), enrollment count and type, hasResults, lead sponsor, collaborators, start/completion dates, referencesModule entries (pmid, type, citation verbatim)",
+      "a2a_names": ["preladenant", "SCH 420814", "SCH420814", "istradefylline", "KW-6002", "tozadenant", "SYN115", "vipadenant", "BIIB014"],
+      "reading": "Descriptive only: the record's facts, and publications found or 'none found by N searches'. No test."
+    },
+    "C": {
+      "text": "The registry's complete akathisia record: every CT.gov study with akathisia as a condition.",
+      "queries": [
+        "https://clinicaltrials.gov/api/v2/studies?query.cond=akathisia&pageSize=100 (paged)",
+        "https://clinicaltrials.gov/api/v2/studies?query.cond=akathisia&query.term=persistent&pageSize=100 (re-check of §4 S7)"
+      ],
+      "per_study_fields": "nctId, briefTitle, phases, conditions, interventions, overallStatus, whyStopped, enrollment, hasResults, and whether 'akathisia' appears verbatim in the conditions list (CT.gov expands condition synonyms)",
+      "expected": "about 10 studies (S7, from the discovery review); persistent -> 0",
+      "reading": "Descriptive only. Any study whose interventions name an A2A antagonist from Question B's list is carried into Question B."
+    }
+  },
+  "not_done": "No OE ask, no model call, no patient data, no write outside akasynth, nothing under blind/.",
+  "amendments": [
+    {
+      "id": "TA-2026-09-25-B",
+      "status": "POST HOC — registered after seeing TA-2026-09-25-A's build output; exploratory; A remains the registered primary result and both are reported",
+      "trigger": "Under A's arm rule, placebo groups whose description names the drug (e.g. placebo matched to the study drug) are classified OTHER; the first build showed 4 such placebo groups (NCT01393600, NCT02195700, NCT03325010, NCT03530293), leaving 2 of 11 trials with a test term eligible.",
+      "arm_classification": "PLACEBO if the group title matches /placebo/i and the title does not name a VMAT2 inhibitor (description ignored); DRUG if title or description names a VMAT2 inhibitor, the title does not match /placebo/i, and the title does not match /pre-?randomi[sz]|run-?in|open[- ]label/i (a group not concurrent with placebo); otherwise OTHER",
+      "unchanged": "test terms, per-group counting, within-trial summing, eligibility, tests (pooled one-sided Fisher primary, per-trial secondary, k+1 tests, Bonferroni), decision rule and expected direction exactly as in questions.A"
+    },
+    {
+      "id": "TA-2026-09-25-B-desc",
+      "status": "POST HOC descriptive addendum to Question B (no test)",
+      "trigger": "the first build showed that NCT00693472 has posted results and that the A2A registry search also returned NCT00686699 (preladenant, akathisia among its conditions, results posted)",
+      "fields": "for every study returned by Question B's registry search that has posted results: every outcome measure (type, title verbatim, unit, group titles, denominators, measurement values and spreads verbatim, any analysis p-values), every adverse-event row whose term matches /akathisia|restless|agitation/i with numAffected/numAtRisk per group, the adverse-event frequency threshold, and moreInfoModule.limitationsAndCaveats verbatim",
+      "requests": "none (all from the cached record of Question B)"
+    }
+  ]
+}

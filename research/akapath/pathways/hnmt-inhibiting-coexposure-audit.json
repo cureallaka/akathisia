@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "hnmt-inhibiting-coexposure-audit",
+  "canonical_name": "Audit of histamine-N-methyltransferase-inhibiting co-exposures",
+  "aliases": [
+    "HNMT inhibitor burden review",
+    "aminoquinoline histamine-clearance audit",
+    "chloroquine/hydroxychloroquine histamine arm",
+    "tacrine HNMT audit"
+  ],
+  "one_line": "Removing co-prescribed agents that inhibit CNS histamine clearance (chloroquine/hydroxychloroquine, tacrine-class), which silently raise histaminergic arousal tone beneath akathisia.",
+  "system": "histaminergic",
+  "secondary_systems": [
+    "pharmacokinetic"
+  ],
+  "circuit_loci": [
+    "hypothalamus",
+    "blood_brain_barrier",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "HNMT",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.3,
+      "note": "helpful direction is restored clearance flux, achieved by removing inhibitors"
+    },
+    {
+      "symbol": "HNMT-inhibiting co-exposures (chloroquine, hydroxychloroquine, tacrine-class, metoprine)",
+      "kind": "other",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.4
+    }
+  ],
+  "mechanism": {
+    "molecular": "Histamine action is terminated by HNMT methylation; several xenobiotics (classically metoprine; chloroquine and related aminoquinolines; tacrine) inhibit HNMT in vitro, prolonging histamine's lifetime at H1 and H2 receptors without any change in release.",
+    "cellular": "Synaptic and extrasynaptic histamine persists longer per release event; effective histaminergic tone rises even with unchanged TMN firing.",
+    "circuit": "Raised histamine tone multiplies arousal gain through the same cortical and striatal H1/H2 substrate as any other histaminergic load, compounding the arousal amplifier in acute and withdrawal states.",
+    "symptom": "Background amplification of both components - a louder arousal floor beneath the same urge - typically noticed as akathisia that seems disproportionate to the D2 or serotonergic exposure.",
+    "chain": [
+      "Audit identifies an HNMT-inhibiting co-medication",
+      "Coordinated withdrawal or substitution restores HNMT flux",
+      "Histamine lifetime per release event shortens",
+      "Effective arousal tone falls",
+      "Restlessness amplification recedes"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days-weeks (washout-dependent)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Clinical significance of in-vitro HNMT inhibition at therapeutic concentrations is unestablished; histamine's contribution to arousal is subordinate to catecholamines; stopping hydroxychloroquine in active autoimmune disease can be harmful, so the audit frequently concludes leave-it-alone."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Any silent histaminergic load multiplies the acute arousal amplifier; removing one is directionally right, though effect size is bounded by how much of total arousal tone the exposure supplies."
+    },
+    "tardive": {
+      "effect": 0,
+      "confidence": 0.25,
+      "rationale": "Low-confidence zero: the tardive substrate is supersensitivity and plasticity, and histamine clearance is not implicated; this is unknown rather than tested.",
+      "caveat": "Not assessed neutrality."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Withdrawal arousal surges leave little headroom; trimming a co-travelling histamine load is supportive but secondary to the surge mechanisms themselves."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Chronic states accumulate polypharmacy; a clearance-inhibiting co-exposure is exactly the kind of quiet perpetuator an audit exists to find."
+    }
+  },
+  "interventions": [
+    {
+      "name": "coordinated deprescribing/substitution review",
+      "kind": "deprescribing",
+      "availability": "prescription_specialist",
+      "notes": "Must involve the specialty prescriber of the index drug (rheumatology, infectious diseases, dermatology)."
+    },
+    {
+      "name": "methylation-cycle support (SAMe/B12/folate route)",
+      "kind": "supplement",
+      "availability": "otc_supplement",
+      "notes": "Points to hnmt-sam-dependent-clearance-support as the capacity-supporting alternative arm."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "in_vitro",
+      "claim": "Chloroquine, aminoquinoline analogues and tacrine inhibit histamine N-methyltransferase activity in vitro; metoprine is the prototypical inhibitor used experimentally.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Inhibition of histamine N-methyltransferase by aminoquinolines and tacrine-class compounds",
+          "year": null,
+          "source_note": "recalled enzymology literature; PMID not confidently retrievable",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.943Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "9918563",
+          "title": "Atypical neuroleptics enhance histamine turnover in brain via 5-Hydroxytryptamine2A receptor blockade.",
+          "year": 1999,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.66, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Atypical neuroleptics enhance histamine turnover in brain via 5-Hydroxytryptamine2A receptor blockade.",
+            "title_similarity": null,
+            "cosine": 0.6558,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "If HNMT sets histamine lifetime, inhibitor co-exposure raises effective tone; inference from clearance pharmacology to arousal phenomenology.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.943Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Stopping hydroxychloroquine/chloroquine in active autoimmune disease or malaria prophylaxis harms the underlying condition",
+      "severity": "high",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Audit only; any change belongs to the treating specialist."
+    },
+    {
+      "risk": "SAMe-support arm carries serotonergic/methyl-donor interactions",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Review against serotonergic-load records before adding."
+    }
+  ],
+  "contraindications": [
+    "Unilateral withdrawal of antimalarial or antirheumatic therapy without specialist agreement"
+  ],
+  "interactions": [
+    {
+      "slug": "vesicular-ph-gradient-disruption-contributor-audit",
+      "type": "synergy",
+      "note": "Same culprit drug families, different mechanism arm (lysosomotropic versus enzymatic).",
+      "confidence": 0.6
+    },
+    {
+      "slug": "hnmt-sam-dependent-clearance-support",
+      "type": "compensates_for",
+      "note": "Clearance-capacity support versus inhibitor removal - alternative routes to the same endpoint.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "histaminergic-tone-occupancy-phenotyping-panel",
+      "type": "shares_target",
+      "note": "Panel provides the before/after readout for this audit.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "maob-histamine-clearance-shunt-aggravation",
+      "type": "synergy",
+      "note": "Second histamine-clearance vulnerability arm; both belong in one clearance review.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "systemic-proinflammatory-driver-audit",
+      "type": "redundant_with",
+      "note": "Overlapping audit philosophy; consolidate workflows.",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "Medication reconciliation for aminoquinoline/tacrine exposures",
+    "Tele-methylhistamine before and after substitution (research)",
+    "HNMT genotype (Thr105Ile) as modifier"
+  ],
+  "testable_predictions": [
+    "Therapeutic chloroquine concentrations lengthen histamine-evoked response duration in rodent cortical slices by at least thirty percent.",
+    "Hydroxychloroquine-treated patients starting antipsychotics show higher early akathisia incidence than matched untreated comparators (retrospectively testable).",
+    "Tele-methylhistamine levels fall and arousal markers improve after aminoquinoline substitution where clinically feasible."
+  ],
+  "open_questions": [
+    "Which marketed drugs meaningfully inhibit human HNMT in vivo at therapeutic exposure",
+    "Whether CNS HNMT inhibition from peripheral dosing is quantifiable",
+    "Interaction with HNMT Thr105Ile genotype on effect size"
+  ],
+  "differential_notes": "Flat modest positives except tardive, which is an honest low-confidence zero because the histamine arm has no purchase on supersensitivity; the record's value is as an audit that removes a hidden multiplier rather than as a primary therapy for any phenotype.",
+  "provenance": {
+    "created_at": "2026-08-27T00:52:16.749Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p7",
+    "domain": "gap-histaminergic",
+    "grounding": "parametric_recall",
+    "revision": 1,
+    "updated_at": "2026-08-27T00:52:16.749Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_hnmt_inhibiting_coexposure_audit",
+  "scores": {
+    "breadth_score": 8.2,
+    "confidence": 0.32,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 5.9,
+    "translational_readiness": 0.3,
+    "discovery_value": 5.6,
+    "breadth": 0,
+    "harm_penalty": 0,
+    "signature": "A+1 T+0 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+0 W+1 C+1 | POS=3 NEG=0 breadth=0 raw=3x1=3 breadth_score=8.2 conf=0.32 evid=0.05(mechanistic_inference) contra=0 => composite=5.9 translational=0.3 discovery=5.6"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 9918563 to evidence[0] (in_vitro, cosine 0.66) - pending promotion to verified; top-3 candidates: 9918563, 51502, 11763011"
+  ]
+}

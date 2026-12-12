@@ -1,0 +1,70 @@
+{
+ "schema": "mechmap/p3d-p5z-review/v1",
+ "authority": "owner-delegated (maintainer-delegated). Decided by Claude Opus 5.5, the orchestration session that issued the P3d and P5z briefs; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P3d and P5z outputs, which are unchanged; the engine changes are engine-x-v4.json, run by a new package under a new registration (P5V)",
+ "sources_read": [
+  "runs/P3D/REPORT.md; runs/P5Z/REPORT.md and its path tables, starts.json",
+  "store/r3d/statements-b.jsonl and gate.jsonl (cleared SUPPORTS statements analysed by node and level)"
+ ],
+ "measured": {
+  "p3d": "store r3d: 1,667 admitted, 1,057 CLEARED (198 new: MULTI_READOUT copies 136, place parts 35, place rules 22, plain 5); first cleared lasting adaptation: a D2 rise after haloperidol withdrawal, read at each listed region (ADAPTS_UP, L4, 4 statements); no new cleared L3>L4 step; the human whole-brain PET finding was admitted but not cleared; S audit, all runs: S agrees with J2 on 109 of 120 (kappa 0.82) and has never supported an item J2 did not; diagnostic ENT 4/6; $6.46",
+  "p5z": "engine v3 on store r3d: no FULL path; signed PARTIAL paths mostly a drug blocking D2 and D2 inhibiting anxiety-like arousal or the aversive internal state, through MULTI_READOUT copies of one finding; a few chains through D1, ERK, PKA and the NMDA-receptor family; the lasting adaptations reach a circuit variable and stop; the only late-withdrawal path is a SHORTCUT from risperidone (CHEMBL85) to drug-induced parkinsonism; pass 1 hit the path cap for all 21 starts, so the cap shaped the queue; R2 items judged on their own sentence cleared 109 of 299; $3.02",
+  "why_cells_and_circuits_do_not_chain": "the cleared statements name many distinct variables in the same place. Drug papers enter places through markers and amounts: 63 statements into an immediate-early-gene marker (c-Fos and kin) and 118 into a protein's amount (level, density or expression). Circuit papers leave places from the population's or region's own activity. Of 218 L4 variable nodes, 174 are entered and 30 have exits, but only 5 have both; of 40 L3 nodes, 26 are entered, 16 have exits, and 6 both. Reading an activity marker as activity would join 43 of the 63 marker statements to a place with exits; letting an amount feed its protein would join 63 of the 118",
+  "pilot_spend": "$78.78 of $120 at seat prices"
+ },
+ "decisions": [
+  {
+   "id": "P3DZ-D1",
+   "question": "join markers and amounts to activity (the cause of the missing L3 and L4 steps)",
+   "decision": "THREE_BRIDGE_RULES (engine-x-v4.json bridges), EACH_FLAGGED_AND_TABLED_APART",
+   "rules": [
+    "ACTIVITY_MEASURES: for a variable whose entity is its own cell population or region, firing_rate and activity are one node",
+    "ACTIVITY_MARKER: expression or level of an immediate-early gene (FOS, FOSB, JUNB, EGR1, ARC, NR4A1) in a place steps to that place's activity with sign +1; used only for the genes the panel accepts as activity markers in a proxy review",
+    "AMOUNT_TO_ENTITY: level, density or expression of a protein in a place steps to the protein itself with sign +1; the next step must hold in that place or be GENERIC"
+   ],
+   "reason": "these are the inferences a reader makes when chaining such findings, so the engine should make them, but they are assumptions, not statements: every path using one carries the bridge's flag and sits in its own table"
+  },
+  {
+   "id": "P3DZ-D2",
+   "question": "may one finding read as several constructs carry Q1 claims",
+   "decision": "YES_IF_CLEARED_BUT_TABLED_APART",
+   "rule": "each MULTI_READOUT copy is judged with its own construct shown, so a cleared copy is a judged claim. Paths ending through a copy are tabled apart from the headline tables, and convergence and all counts take each parent finding once",
+   "reason": "the judges cleared some copies of a parent and not others, so a cleared copy is evidence about that construct; it is not independent evidence about the others"
+  },
+  {
+   "id": "P3DZ-D3",
+   "question": "the path cap shaping the judging queue",
+   "decision": "QUEUE_BY_REACHABILITY (engine-x-v4.json queue)",
+   "rule": "a GATED statement is queued if some start reaches it and it reaches an end under the path rules, computed over node states without enumerating paths; queue order: the length of the shortest start-to-end walk through it, then stmt_id. Path enumeration for the outputs keeps its cap, and capped starts are reported"
+  },
+  {
+   "id": "P3DZ-D4",
+   "question": "late withdrawal",
+   "decision": "NO_NEW_READING_NOW",
+   "reason": "the one lasting adaptation stops at L4 for want of a step out of a receptor amount, which AMOUNT_TO_ENTITY now gives; the abstracts read so far report nothing lasting at the signalling or cell level, and only a fifth of the key papers have free full text. That absence is the discriminating measurement, reported in the gap register"
+  },
+  {
+   "id": "P3DZ-D5",
+   "question": "R2 judged on its own sentence",
+   "decision": "KEEP",
+   "reason": "36% cleared, close to R2's measured precision in earlier rounds; the fallback's extra NOT_IN_TEXT rejections are gone"
+  },
+  {
+   "id": "P3DZ-D6",
+   "question": "seat S",
+   "decision": "KEEP; THE_AUDIT_CONTINUES_IN_LATER_JUDGING_RUNS_UNTIL_240",
+   "note": "the R3 diagnostic's entity catch fell to 4 of 6 in P3d; it is a diagnostic, not a gate, and is watched in the next judging run"
+  },
+  {
+   "id": "P3DZ-D7",
+   "question": "what next",
+   "decision": "P5V_ONLY (HANDOFF-2026-10-08c.md); SSRI_SLICE_AFTER_IT_IF_PATHS_REACH_L3_AND_L4",
+   "reason": "the remaining budget ($41) should first show whether bridged paths reach cells and circuits on the D2 slice before a second slice is read"
+  },
+  {
+   "id": "P3DZ-D8",
+   "question": "push",
+   "decision": "PUSHED (origin/main d6501f2 before this file)"
+  }
+ ]
+}

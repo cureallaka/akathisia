@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "htr2c-direction-selection-by-d2-occupancy-state",
+  "canonical_name": "Phenotype-contingent direction selection at HTR2C: agonism versus inverse agonism gated by striatal D2 occupancy/sensitivity state",
+  "aliases": [
+    "HTR2C bidirectional modulation rule",
+    "5-HT2C direction adjudication",
+    "agonism-versus-antagonism decision rule at 5-HT2C",
+    "state-gated 5-HT2C pharmacology"
+  ],
+  "one_line": "Decision-layer record resolving the mirror-image 5-HT2C records: in blockade-dominated striatal states (acute) the inverse-agonism arm applies; in supersensitivity-dominated states (tardive, D2-antagonist withdrawal window) the agonism arm applies; chronic requires D2-sensitivity stratification before either direction is chosen.",
+  "system": "serotonergic",
+  "secondary_systems": [
+    "dopaminergic",
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "vta",
+    "snc",
+    "corticostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "HTR2C",
+      "name": "5-hydroxytryptamine receptor 2C",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Modulation direction is state-contingent, not fixed; both arms terminate here."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Occupancy/sensitivity state is the gating variable, not a drug target within this record."
+    }
+  ],
+  "mechanism": {
+    "molecular": "HTR2C exerts a tunable Gi/o-plus-Gq brake on midbrain dopamine firing and terminal glutamate release; the same brake can be tightened (agonism) or released (antagonism/inverse agonism). Which manoeuvre helps is dictated by the postsynaptic D2 state: blockade-occupied receptors benefit from more dopamine competition, supersensitive receptors from less dopamine supply.",
+    "cellular": "No new cell-level event: this record routes between the two direction arms; the cell-level events live in serotonin-ht2c-receptor-agonism and ht2c-receptor-inverse-agonism.",
+    "circuit": "In the blockade-dominated state, disinhibiting midbrain dopamine partially restores mesocorticolimbic tone against the antagonist; in the supersensitivity state, tightening the brake trims dopamine reaching upregulated D2 receptors, converging with VMAT2-class depletion on the same final common path.",
+    "symptom": "Correct routing aims the intervention at whichever component dominates: subjective-dominant acute akathisia benefits from brake release; motor-dominant tardive akathisia benefits from brake tightening; mismatched routing converts intended relief into aggravation of the same symptoms.",
+    "chain": [
+      "Classify the striatal D2 occupancy/sensitivity state from exposure history, prolactin, imaging or challenge probes",
+      "Blockade-dominated state: engage the inverse-agonism/antagonism arm (ht2c-receptor-inverse-agonism)",
+      "Supersensitivity-dominated state: engage the agonism arm (serotonin-ht2c-receptor-agonism), optionally as a physiologically buffered adjunct to VMAT2-class depletion",
+      "Undetermined or chronic state: withhold directional HTR2C modulation until stratified (d2-sensitivity-challenge-stratification)"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "routing is immediate; the routed arm's own onset estimate applies",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The gate rests on a D2-state assessment that is largely research-grade; misclassification inverts the intervention into its own harm, and occupancy state may be spatially heterogeneous so that dorsal and ventral corridors do not share one pole (see ht2c-compartment-split-dorsal-versus-mesolimbic)."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Value here is avoided harm as much as delivered benefit: routing to the brake-release arm addresses the acute drivers (serotonergic over-brake of midbrain dopamine, partial occupancy competition) while preventing the reflexive administration of the agonist arm, which the corpus rates -2 for this phenotype.",
+      "caveat": "Rating assumes the gate is actually consulted; un-routed use of either arm forfeits this value.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Routing to the agonism arm aligns with the validated supply-trimming direction of tardive care and prevents the classic error of raising dopamine into supersensitivity (the dose-escalation trap). The routed arm itself caps at +2 given absent human trials; the router inherits that ceiling.",
+      "caveat": "In mixed parkinsonism-tardive presentations the gate must additionally resolve direction conflict (parkinsonism-akathisia-coexistence-direction-conflict).",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "The router earns its keep chiefly in D2-antagonist withdrawal windows, where it directs toward brake tightening in step with reinstatement-and-retaper logic; for GABAergic, opioid and gabapentinoid withdrawal the entire HTR2C axis is orthogonal and routing adds nothing.",
+      "caveat": "Applies to dopaminergic withdrawal scenarios; neutral for non-dopaminergic withdrawal classes.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "The chronic value is entirely conditional on credible stratification: it converts an unusable bimodal ambiguity into a decidable fork. Without an accepted D2-sensitivity assay the honest rating would be 0, hence the low confidence.",
+      "caveat": "Do not present as a treatment; it is a sequencing and safety layer.",
+      "masking_only": false
+    }
+  },
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Because the sign of the HTR2C-manipulation effect flips with D2 occupancy state, any deployment without state classification has a near-symmetric chance of helping or harming; the reviewer-flagged contradiction between the mirror records dissolves only under state gating.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Available state classifiers (exposure timeline, prolactin, D2 PET ligands, apomorphine-challenge logic) are sufficient in principle to separate blockade-dominated from supersensitivity-dominated states, making the routing operationally feasible even if imperfect.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misclassification of D2 state inverts the intervention into its exact opposite harm",
+      "severity": "high",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Confirmatory probe plus a short observation window before committing to a direction"
+    },
+    {
+      "risk": "False reassurance: a routing decision recorded in notes can be mistaken for an intervention having been made",
+      "severity": "low",
+      "mitigation": "Pair every routing decision with the concrete arm record and monitoring plan"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "serotonin-ht2c-receptor-agonism",
+      "type": "prerequisite_for",
+      "note": "Safe deployment of the agonism arm presupposes this routing decision.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "ht2c-receptor-inverse-agonism",
+      "type": "prerequisite_for",
+      "note": "Safe deployment of the inverse-agonism arm presupposes this routing decision.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "synergy",
+      "note": "Supplies the state readout the gate consumes.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "ht2c-agonist-challenge-brake-tone-phenotyping",
+      "type": "synergy",
+      "note": "Complementary 5-HT2C-side probe informing the same decision.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "shares_target",
+      "note": "The supersensitivity substrate is the state the gate must detect.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "synergy",
+      "note": "Occupancy estimation feeds the same gate from the exposure side.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "parkinsonism-akathisia-coexistence-direction-conflict",
+      "type": "compensates_for",
+      "note": "Parallel conflict-routing logic at the pallidal/depletion level; the two routers should agree or escalate.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "prolactin (D2-occupancy proxy)",
+    "striatal D2 BPND by PET where available",
+    "exposure-timeline reconstruction (months of blockade versus weeks since reduction)",
+    "BARS subjective-versus-objective dissociation index"
+  ],
+  "testable_predictions": [
+    "Retrospective chart cohorts misclassified by the gate (agonist arm given in presumed-tardive states that were actually blockade-dominated) will show disproportionate worsening versus correctly routed cases.",
+    "Adding the gate to a multichannel acute protocol reduces the incidence of direction-error aggravation compared with historical controls.",
+    "Inter-rater agreement on state classification exceeds chance using exposure history plus prolactin alone, supporting bedside feasibility."
+  ],
+  "open_questions": [
+    "Can a cheap, validated bedside D2-sensitivity classifier replace PET or challenge probes?",
+    "Do dorsal and ventral striatal corridors ever occupy opposite poles in the same patient, breaking the single-gate assumption?",
+    "What minimum observation window after routing suffices to detect direction error early?"
+  ],
+  "differential_notes": "This record exists to adjudicate the reviewer-flagged mirror pair. Its ratings are deliberately modest and gate-shaped: highest where a routing error is most catastrophic (acute, tardive), marginal in withdrawal because most causal classes are untouched, and conditional in chronic where everything hinges on stratification quality. It adds no pharmacology of its own and should never be cited as a treatment.",
+  "provenance": {
+    "created_at": "2026-08-27T06:13:48.929Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p9",
+    "domain": "fix-contested-4._2hu3v-3",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T06:13:48.929Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_htr2c_direction_selection_by_d2_occupancy_state",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.46,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 15.1,
+    "translational_readiness": 0.8,
+    "discovery_value": 14.3,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+1 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.46 evid=0.05(mechanistic_inference) contra=0 => composite=15.1 translational=0.8 discovery=14.3"
+  },
+  "review_notes": [
+    "[run_20260827072930._7ae6y] Exemplary decision-layer record resolving mirror-image directions; use it as the template for the unresolved A2A-tardive and H3-agonism direction questions.",
+    "[run_20260827185451._6m4yk] This is the best-designed record in the corpus; the pattern (occupancy-conditional direction selection) should be extracted as a family-level rule and applied retroactively to the A2A, D2-autoreceptor and iron/BH4 records."
+  ]
+}

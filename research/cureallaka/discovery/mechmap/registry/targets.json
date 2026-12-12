@@ -1,0 +1,2944 @@
+{
+ "schema": "mechmap/targets/v1",
+ "decision": "loop decision R5-7: the Mechanism Map's improvement target queue",
+ "status": "PROBE (counts only): a queue for choosing the next RSI cycle; it changes no table or rule and adopts nothing",
+ "built": "2026-10-13, loop task targets-probe; $0, no model call, no network (every command installs tools/rsi1_guard.py with network=False)",
+ "inputs_sha256": {
+  "runs/RSI-1/diagnosis.json": "a1bb60cf91a00f6ffee0347e527f0e91238c00830043d85b7a621df2362c6280",
+  "store/rsi1/manifest.json": "be34a10de76fa57c9eb5dab9a1f046038b27f84cbbb1e62f4d3b62f5a604b766",
+  "store/rsi1/quarantine-counts.json": "235c6aadac842669b91ca1820f67bf63845eb6e2f4cccc286ac980dd3b8e5600",
+  "runs/RSI-2/inventory.json": "86435fbcb7af3ea76f83527133dad86ec0ae76f09a610b7d00fb02115c770183",
+  "runs/RSI-2/review-price.json": "12ffb7b9f69dac9c5153a9b4e92e3aaa26c939475f750baa8f90041a6e6d7d18",
+  "registry/rsi-v1.json": "61027161b3f2d0917a2513a56565fa541dbabb46edf66edc237c177e651747b0"
+ },
+ "fields": {
+  "rows": "quarantined rows (one statement each) the target covers; rows_basis says which count",
+  "upper_bound": "the rows a perfect fix could admit, counts only; a fix also passes every later check and the unchanged gate, so the true yield is at most this",
+  "upper_bound_command": "recomputes upper_bound from the read-only inputs; run from the repository root",
+  "bound_proven": "true when the command proves the bound from the inputs; false when it rests on the assumption bound_basis names",
+  "cost_class": "$0 offline (rules over data on disk) | $0 with lookups (free network sources) | paid (panel) | paid (extraction)",
+  "registry_change": "true when the fix changes a registered table or rule (resolution, place, validation, readout or candidate rules count)",
+  "blocked_on": "owner box (spend or network beyond the cache) | owner ratification (reverses a registered exclusion or a ruled rule) | none (method layer; the rsi-v1 adoption rule decides)",
+  "yield": "a measured yield: basis CYCLE (rows an RSI cycle admitted) | AUDIT (a counts-only audit of every row) | SAMPLE (a sample; n and hits in its unit) | BOUND (an upper bound); n, hits, rows_est (the source's own estimate), other_end_open_share (share of hit rows whose other end stays open; null = not measured), command, sha (the commit or audit head it was measured at), date",
+  "expected_rows": "rows \u00d7 hits / n \u00d7 (1 \u2212 other_end_open_share), null share as 0. The list is sorted by it, descending (ties keep rank order); entries without a yield follow in rank order: unmeasured, not zero. rank keeps method.sort's upper-bound order. CYCLE yields are realised, not remaining; R1_COVERAGE_DRUGS's rows are its frame's drugs and its hits are edges, so its expected_rows is in rows (new drug->target edges) like every other entry's"
+ },
+ "method": {
+  "entity_causes": "rows are the RSI-1 diagnosis's (before resolution v4). v4 changed only its fix-class rules, so a non-fix-class row still fails its diagnosed mention; fix-class rows v4 did not admit are counted once, in RSI1_FIX_CLASS_LEFTOVERS or in the later reason they moved to",
+  "other_end_exclusion": "a row has one failing mention; a perfect fix of an unresolved-name cause cannot admit a row whose other end is AMBIGUOUS, and a perfect disambiguation cannot admit a row whose other end is UNRESOLVED. Nothing else is excluded, so every bound is an upper bound",
+  "not_resolution_and_places": "rows are the rsi1 store's reason counts (after v4); PLACE_NOT_IN_SLICE is the unresolved-place rows less the diagnosis's PLACE_CLASS rows (v4 changed no place rule)",
+  "readouts": "NO_PHRASE rows split by the RSI-2 inventory state; AS_SUBJECT and RELATION from the rsi1 counts",
+  "sort": "upper_bound descending, then rows descending, then target"
+ },
+ "partition_check": {
+  "quarantined_after_rsi1": 5894,
+  "sum_of_quarantine_target_rows": 5894,
+  "quarantined_before_rsi1": 5960,
+  "left_quarantine_in_rsi1": 66,
+  "moved_from_entity_to_later_reasons_in_rsi1": 61,
+  "rsi1_candidates": 67,
+  "note": "every row quarantined after resolution v4 is in exactly one target; RSI1_CANDIDATES_AWAITING_JUDGING is outside the quarantine. 67 candidates against 66 rows leaving quarantine is not reconciled here (row-level files are outside the read list)"
+ },
+ "closed_by_rsi1": {
+  "note": "RSI-1 fix classes, adopted as resolution v4 (commit 9d1fc00); what they left is RSI1_FIX_CLASS_LEFTOVERS. ACRONYM_PLURAL had no rows",
+  "classes": {
+   "CHEMBL_SPELLING_VARIANT": {
+    "rows_before": 58,
+    "distinct_names": 17,
+    "candidates_admitted": 35
+   },
+   "FAMPLEX_FAMILY_NAME": {
+    "rows_before": 11,
+    "distinct_names": 7,
+    "candidates_admitted": 3
+   },
+   "FAMPLEX_FAMILY_OVER_DESCENDANTS": {
+    "rows_before": 52,
+    "distinct_names": 5,
+    "candidates_admitted": 17
+   },
+   "SYMBOL_VARIANT": {
+    "rows_before": 36,
+    "distinct_names": 17,
+    "candidates_admitted": 12
+   }
+  }
+ },
+ "choices": [
+  "read list kept strict: only the files the brief names were read, so VARIABLE_WITHOUT_PLACE keeps its count bound (231) instead of the paper-level bound the brief describes; that test needs work/rsi1/build/{r3e,r3f}/work/quarantine.jsonl and the stored extraction",
+  "RSI-1's leftovers are derived from RSI-1's own counts; runs/RSI-2/leftovers.json (RSI-2 T0) was not read",
+  "lookup fixes are marked blocked on an owner box: rsi-v1 puts the network layer and caps within one",
+  "JUDGED_ALL_SEVEN phrases get bound 0 under the standing verdicts; their rows if re-judged are recorded beside it"
+ ],
+ "yields": {
+  "built": "2026-10-13, RSI-4 T4 (discovery/mechmap/HANDOFF-2026-10-13d.md); $0, offline",
+  "command": "py -B discovery/mechmap/tools/rsi4_yields.py --check",
+  "base": {
+   "commit": "6ef3d2a",
+   "path": "discovery/mechmap/registry/targets.json",
+   "sha256": "420abc29e92f7c621f7e00130b6483a76b707af68303945c6c9bb7766f039a2a"
+  },
+  "external_audits_sha256": {
+   "<work>/audits/non-entity/audit.json": "57960b52f3a76cc4e7568afc01a4ed0d0410756d86a6ff10ba5fc5e8a6adbb8c",
+   "<work>/audits/r1-coverage/audit.json": "cf7acd89a21a88e5f056b58235825b2e773cc16398e2aa8884ca6b2653544378",
+   "<work>/audits/drug-identity/audit.json": "36b6eb8226b412b84ce1678e2cd96c73ce303c31e849c8c3b3efd15e42f8e0b4"
+  }
+ },
+ "yields_rsi6": {
+  "built": "2026-10-14, RSI-6 T0 (discovery/mechmap/HANDOFF-2026-10-14.md); $0, offline",
+  "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check",
+  "base": {
+   "commit": "09901f0",
+   "path": "discovery/mechmap/registry/targets.json",
+   "sha256": "714d5c998c8a5096bfeb8aa32978ccbbe1840bd7fbd7f267177d7948a923a504"
+  },
+  "external_audits_sha256": {
+   "<work>/audits/blocked-1/audit.json": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080",
+   "<work>/audits/blocked-2/audit.json": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e",
+   "<work>/audits/r1-proteins/audit.json": "82c304a982616bc37d3545ecd562bd410d01eb98416fb1a673377c6ee3948d00",
+   "<work>/audits/complex-group/audit.json": "4ed92806de3e480add0cb85cb02bc690303f1c037f35b414aebaa91d03556b8e",
+   "<work>/audits/small-bundle/audit.json": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+  },
+  "expected_rows": "for entries this tool writes: the audit's own rows_est (a bound's low end), not rows x hits / n; an earlier yield of the entry is kept as yield_superseded",
+  "cycle": {
+   "built": "2026-10-14, RSI-6 T3 (S4), from the build adopted at 0a91acc (D-037); $0, offline",
+   "targets": [
+    "PLACE_AMBIGUOUS",
+    "PLACE_RESOLVES_ON_REPLAY",
+    "R1_COMPLEX_GROUP_TARGETS",
+    "SITE_UNPARSED",
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "inputs": [
+    "runs/RSI-6/metrics.json",
+    "runs/RSI-6/new-pairs.json"
+   ],
+   "expected_rows": "realised: hits (the fix's new statements; pairs for fix e); the T0 AUDIT record is kept as the CYCLE yield's supersedes.AUDIT"
+  }
+ },
+ "yields_rsi7": {
+  "built": "2026-10-14, RSI-7 T0 (discovery/mechmap/HANDOFF-2026-10-14b.md); $0, offline",
+  "command": "py -B discovery/mechmap/tools/rsi7_yields.py --check",
+  "base": {
+   "commit": "bd93ec7",
+   "path": "discovery/mechmap/registry/targets.json",
+   "sha256": "8bca2caa377ab0aad0f572159867c0ffdae88e8cd2265c661a811639a03ab109"
+  },
+  "external_audits_sha256": {
+   "<work>/audits/store-precision/audit.json": "89846a8bc28ff93645e36f2862b4570db74cad93b211061bc7ede1ecb5a8c3ca"
+  },
+  "targets": [
+   "STORE_SUBTYPE_DROP",
+   "GRANULARITY_SUBREGION"
+  ],
+  "unchanged": "every other entry, STORE_SUBTYPE_PAREN included, and every other field",
+  "expected_rows": "null for both: precision targets remove statements, as STORE_SUBTYPE_PAREN"
+ },
+ "yields_rsi8b": {
+  "built": "2026-10-19, RSI-8b T3 (discovery/mechmap/HANDOFF-2026-10-19.md); $0, offline",
+  "command": "py -B discovery/mechmap/tools/rsi8b_yields.py --check",
+  "base": {
+   "commit": "2f3dfc1",
+   "path": "discovery/mechmap/registry/targets.json",
+   "sha256": "05e470b3181d24bbdfd702c8bd8df195e9494938bea495bfabff29d4202e9091"
+  },
+  "cycle": {
+   "built": "2026-10-19, RSI-8b T3 (S3), from the build at 31e3d1d, re-checked by the orchestrator (D-052); $0, offline",
+   "targets": [
+    "STORE_SUBTYPE_DROP",
+    "STORE_SUBTYPE_PAREN"
+   ],
+   "inputs": [
+    "runs/RSI-8b/metrics.json"
+   ],
+   "inputs_sha256": {
+    "runs/RSI-8b/metrics.json": "8ab53d21af3d6195d420b413becb47282f62470be6e2eb1a4e4890f3a3aba308"
+   }
+  },
+  "unchanged": "every other entry and every other field; in the two entries only yield changes",
+  "expected_rows": "null for both, as RSI-7 set it: a precision target removes statements, it admits none; an earlier yield is kept as the CYCLE yield's supersedes.AUDIT"
+ },
+ "targets": [
+  {
+   "rank": null,
+   "target": "R1_COVERAGE_DRUGS",
+   "family": "R1_COVERAGE",
+   "diagnosis_scope": "STORE_COVERAGE",
+   "rows": 139,
+   "rows_unit": "drugs of the audit's frame (no target edge anywhere); expected_rows is in rows: new drug->target edges",
+   "rows_basis": "the r1-coverage audit's none_anywhere_ids (its rule, its live ChEBI links, at cd65451) still a subject or object of store/rsi4/statements-b.jsonl (its drug rule); py -B discovery/mechmap/tools/rsi4_yields.py --check",
+   "frame_at_audit": 140,
+   "frame_ids_left_store": [
+    "chembl:CHEMBL41873"
+   ],
+   "sample_ids_left_store": 0,
+   "store_drugs": 169,
+   "store_drugs_without_r1": 153,
+   "yield": {
+    "basis": "CYCLE",
+    "n": 139,
+    "hits": 187,
+    "rows_est": 187,
+    "other_end_open_share": 0.0,
+    "command": "py -B discovery/mechmap/tools/rsi5_report.py --check; py -B discovery/mechmap/tools/rsi5_store.py --check",
+    "sha": "f8e5fe0",
+    "date": "2026-10-13",
+    "unit": "n in frame drugs (the entry's rows), hits in new (drug, store/rsi4 entity) edges over them, so expected_rows = hits (realised)",
+    "hits_basis": "distinct (drug, target entity) pairs of store/r1cov statements whose drug is in the frame and whose target is a store/rsi4 entity, not already joined by a store/rsi4 statement in either direction; a pair reached by a mechanism and an affinity line counts once (the audit's rule)",
+    "statements": 643,
+    "statements_by_source": {
+     "CHEMBL_BINDS": 608,
+     "CHEMBL_MECHANISM": 35
+    },
+    "statements_by_tier": {
+     "None": 194,
+     "T1": 290,
+     "T2": 1,
+     "T3": 147,
+     "T4": 11
+    },
+    "drugs_gaining_a_statement": 112,
+    "edges": {
+     "frame": {
+      "pairs": 576,
+      "to_store_rsi4_entities": 204,
+      "already_joined_in_store_rsi4": 17,
+      "new_to_store_rsi4_entities": 187,
+      "new_by_source": {
+       "binds": 172,
+       "both": 12,
+       "mechanism": 3
+      },
+      "to_union_entities": 476,
+      "drugs_with_a_pair": 102,
+      "drugs_with_a_new_store_rsi4_edge": 66
+     },
+     "coverage_list": {
+      "pairs": 619,
+      "to_store_rsi4_entities": 222,
+      "already_joined_in_store_rsi4": 18,
+      "new_to_store_rsi4_entities": 204,
+      "new_by_source": {
+       "binds": 186,
+       "both": 15,
+       "mechanism": 3
+      },
+      "to_union_entities": 518,
+      "drugs_with_a_pair": 112,
+      "drugs_with_a_new_store_rsi4_edge": 75
+     }
+    },
+    "frame_drugs": 139,
+    "frame_drugs_in_coverage_list": 139,
+    "coverage_list_drugs": 153,
+    "other_end_open_share_basis": "0: a hit already requires a store/rsi4 entity at the target end, and the drug end is a store/rsi4 DRUG entity",
+    "note": "realised by RSI-5: inert store/r1cov (R1COV_CANDIDATE, unjudged), adopted by the orchestrator's T3 review; edges to PROTEIN COMPLEX GROUP targets are R1_COMPLEX_GROUP_TARGETS'",
+    "supersedes": {
+     "SAMPLE": {
+      "n": 30,
+      "hits": 27,
+      "rows_est": 126,
+      "rows_est_95": [
+       49,
+       203
+      ],
+      "sha": "cd65451",
+      "source_sha256": "cf7acd89a21a88e5f056b58235825b2e773cc16398e2aa8884ca6b2653544378"
+     }
+    }
+   },
+   "expected_rows": 187.0
+  },
+  {
+   "rank": null,
+   "target": "DRUG_VIA_CHEBI_ONLY",
+   "family": "ENTITY",
+   "diagnosis_scope": "RSI3_QUARANTINE_CLASS",
+   "rows": 427,
+   "rows_basis": "runs/RSI-3/metrics.json quarantine.DRUG_VIA_CHEBI_ONLY (R3 rows with a touched mention, both parts)",
+   "outcomes": 170,
+   "yield": {
+    "basis": "CYCLE",
+    "n": 427,
+    "hits": 63,
+    "rows_est": 63,
+    "other_end_open_share": 0.0,
+    "command": "py -B discovery/mechmap/tools/rsi4_store.py --check; py -B discovery/mechmap/tools/rsi4_yields.py --check",
+    "sha": "6ef3d2a",
+    "date": "2026-10-13",
+    "hits_basis": "RSI4_CANDIDATE statements with a bridged end (runs/RSI-4/metrics.json M1)",
+    "hits_by_diagnosis_cause": {
+     "CHEMBL_SPELLING_VARIANT": 3,
+     "CODE_FORM_NOT_FOUND": 12,
+     "NO_REGISTERED_NAME": 48
+    },
+    "rows_left_by_class": {
+     "DRUG_VIA_CHEBI_ONLY": 224,
+     "SHORT_SYNONYM": 17,
+     "STEREO_SHADOW": 4
+    },
+    "note": "realised by RSI-4 (inert candidates, unjudged); admitted rows already passed their other end"
+   },
+   "expected_rows": 63.0
+  },
+  {
+   "rank": null,
+   "target": "RESOLVED_NOT_ROUTED",
+   "family": "ENTITY",
+   "diagnosis_scope": "RSI3_QUARANTINE_CLASS",
+   "rows": 112,
+   "rows_basis": "runs/RSI-3/metrics.json quarantine.RESOLVED_NOT_ROUTED (rows with a NO_ROUTE small-molecule end)",
+   "outcomes": 52,
+   "distinct_ids": 36,
+   "blocked_on": "[…] \u00a78)",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 112,
+    "hits": 55,
+    "rows_est": 55,
+    "rows_est_strict": 40,
+    "rows_est_without_wrong_sense_ids": 46,
+    "rows_unknown_other_end": 24,
+    "rows_by_other_end": {
+     "AMBIGUOUS": 3,
+     "READOUT": 6,
+     "RESOLVED": 55,
+     "UNKNOWN": 24,
+     "UNRESOLVED": 24
+    },
+    "ids": 36,
+    "unit": "quarantined rows (both parts) joined to a RESOLVED_NOT_ROUTED id; rows_est = rows whose other end is RESOLVED; rows_est_strict drops BY_NAME_OTHER_PAPER",
+    "hits_basis": "the audit's yield.total: n = rows joined to a RESOLVED_NOT_ROUTED id (rows); hits = rows_est, rows whose other end is RESOLVED (an upper bound: places and readouts not replayed); expected_rows = rows_est (the audit's own estimate)",
+    "listed_class": {
+     "ids": 2,
+     "rows": 6,
+     "rows_est": 4,
+     "rows_est_strict": 0,
+     "id_list": [
+      "chebi:4727 dynorphin A",
+      "chebi:18420 magnesium(2+)"
+     ]
+    },
+    "by_class": {
+     "LISTED_CLASS": {
+      "ids": 2,
+      "rows": 6,
+      "rows_est": 4,
+      "rows_est_strict": 0
+     },
+     "DRUG_OR_XENOBIOTIC": {
+      "ids": 8,
+      "rows": 27,
+      "rows_est": 10,
+      "rows_est_strict": 7
+     },
+     "HORMONE": {
+      "ids": 3,
+      "rows": 9,
+      "rows_est": 2,
+      "rows_est_strict": 1
+     },
+     "METABOLITE_OR_NUTRIENT": {
+      "ids": 14,
+      "rows": 46,
+      "rows_est": 28,
+      "rows_est_strict": 23
+     },
+     "CLASS_OR_ROLE_TERM": {
+      "ids": 6,
+      "rows": 16,
+      "rows_est": 8,
+      "rows_est_strict": 7
+     },
+     "OTHER": {
+      "ids": 2,
+      "rows": 5,
+      "rows_est": 3,
+      "rows_est_strict": 2
+     },
+     "NORMALISATION_MISS": {
+      "ids": 1,
+      "rows": 3,
+      "rows_est": 0,
+      "rows_est_strict": 0
+     }
+    },
+    "command": "py -B -I audit.py  (cwd <work>/audits/c3-not-routed)",
+    "sha": "b089fc5",
+    "date": "2026-10-19",
+    "audit": "<work>/audits/c3-not-routed/audit.json",
+    "audit_sha256": "b3507385bf8447c65770c1770b8cc7010bb6756dd125ff9dd52eaa81e412f9b1",
+    "ruled_by": "D-074",
+    "note": "D-074: REJECTED; the r2-admission-v1 list is not extended: the list's own kind yields at most 4 rows (listed_class rows_est), under the 20-row floor",
+    "supersedes": {
+     "BOUND": {
+      "basis": "BOUND",
+      "n": 112,
+      "hits": 112,
+      "rows_est": 103,
+      "other_end_open_share": 0.0804,
+      "command": "py -B discovery/mechmap/tools/rsi4_yields.py --check",
+      "sha": "e278734",
+      "date": "2026-10-13",
+      "hits_basis": "every row (a bound: a perfect route admits at most these)",
+      "other_end_open_share_basis": "rows whose quarantine reason is an AMBIGUOUS end or an unmapped readout, which cannot be the NO_ROUTE (UNRESOLVED) end: a lower bound on the open share, so rows_est is an upper bound",
+      "rows_by_reason": {
+       "AMBIGUOUS_SUBJECT": 3,
+       "UNMAPPED_READOUT": 6,
+       "UNRESOLVED_OBJECT": 34,
+       "UNRESOLVED_SUBJECT": 69
+      }
+     }
+    }
+   },
+   "expected_rows": 55,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C3",
+    "verdict": "REJECTED",
+    "rule": "basis BOUND and 103 > 100, so R6-10 requires a counts-only audit before a brief: it lists the 36 ChEBI ids with names and roles, classifies each against r2-admission-v1's own stated criterion and measures rows; ruled on its output, and the registered exclusion stands until then"
+   }
+  },
+  {
+   "rank": 1,
+   "target": "NO_REGISTERED_NAME",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "rows": 1875,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 902,
+   "by_kind": {
+    "CELL_POPULATION": 326,
+    "DRUG": 468,
+    "PROTEIN": 450,
+    "PROTEIN_FAMILY_OR_COMPLEX": 287,
+    "REGION": 101,
+    "SMALL_MOLECULE": 243
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 15,
+    "BEHAVIOUR_MEASURE": 153,
+    "RESOLVED": 1354,
+    "UNRESOLVED": 353
+   },
+   "upper_bound": 1860,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['NO_REGISTERED_NAME']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 with lookups",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "rsi-v1 layers: a cycle changes the network layer and caps only within an owner box; this fix needs lookups the cache does not hold",
+   "fix": "a lookup source or name table that holds these names (every registered table and cached lookup already missed them)",
+   "notes": "aggregate of six kinds and 902 names; split by kind before any cycle takes it",
+   "yield": {
+    "basis": "CYCLE",
+    "n": 1875,
+    "hits": 29,
+    "rows_est": 29,
+    "other_end_open_share": 0.0,
+    "command": "py -B discovery/mechmap/tools/rsi4_yields.py --check",
+    "sha": "e278734",
+    "date": "2026-10-13",
+    "n_basis": "the target's rows (RSI-1 diagnosis); hits = RSI3_CANDIDATE statements whose v5-resolved end is a mention the RSI-1 diagnosis gives this cause; admitted rows already passed their other end, so the share is 0",
+    "rsi3_candidates": 42,
+    "rsi3_candidates_by_diagnosis_cause": {
+     "CODE_FORM_NOT_FOUND": 8,
+     "NOT_IN_RSI1_DIAGNOSIS": 2,
+     "NO_REGISTERED_NAME": 29,
+     "SYMBOL_VARIANT": 3
+    },
+    "inputs_sha256": {
+     "work/rsi1/diag/r3e-mentions.jsonl": "f5d3ac2da51c62ec37550fac50b99ddf13c79b0398de8bab976bf50d081a9172",
+     "work/rsi1/diag/r3f-mentions.jsonl": "0e1931656967ff43bda3f3ab97d5e1978a3f9cef1c7a524e4251d5a75d3ac932",
+     "work/rsi3/build/v5-hits.jsonl": "ac5a39e4fca1b780192b02eec4154f93fb1821484f2a642bb81bab7a8e98f5ff"
+    },
+    "note": "RSI-4's bridge admitted further rows with this cause; they are counted once, under DRUG_VIA_CHEBI_ONLY"
+   },
+   "expected_rows": 29.0
+  },
+  {
+   "rank": 16,
+   "target": "REGISTERED_CLASS:LOSS_OF_FUNCTION",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 44,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 17,
+   "by_kind": {
+    "PROTEIN": 40,
+    "PROTEIN_FAMILY_OR_COMPLEX": 4
+   },
+   "other_end_state": {
+    "BEHAVIOUR_MEASURE": 7,
+    "RESOLVED": 33,
+    "UNRESOLVED": 4
+   },
+   "upper_bound": 44,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:LOSS_OF_FUNCTION']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (loss of function)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C4",
+    "n": 44,
+    "hits": 19,
+    "rows_est": 19,
+    "rows_admitted": 19,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 7,
+    "pair_list_rows": 32,
+    "rows_new_expected": 16,
+    "verdicts_on_admitted": {
+     "OK": 7
+    },
+    "held_by_rule": {
+     "C4_NOTE_CONFLICT": 2,
+     "SUBTYPE_DROPPED": 4,
+     "UNRESOLVED_OBJECT": 3,
+     "UNRESOLVED_OBJECT_PLACE": 3
+    },
+    "p4_listed_rows": 1,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 44,
+      "hits": 37,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+      "sha": "51ae3e9",
+      "date": "2026-10-13",
+      "rows_est": 16,
+      "other_end_open_share": 0.2162,
+      "rows_est_other_end_only": 29,
+      "open_only_for_a_missing_variable_place": 1,
+      "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+      "audit": "<work>/audits/blocked-2/audit.json",
+      "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e"
+     }
+    }
+   },
+   "expected_rows": 19,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C4",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "one GENOTYPE entity {gene id, LOSS_OF_FUNCTION}, distinct from the gene's own id; genetic-loss words only (knockout, KO, null, -/-, deletion, deficient, deficiency, lacking, lack of, loss of), 'inactivation' only when the same mention says genetic or conditional; knock-in, 'mutant', transgenic lines, strains with no single named gene, '<subunit>-lacking <receptor>' and two-gene forms stay out; a cell-type qualifier is kept as a note"
+   }
+  },
+  {
+   "rank": 18,
+   "target": "REGISTERED_CLASS:RADIOLIGAND",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 40,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 21,
+   "by_kind": {
+    "SMALL_MOLECULE": 40
+   },
+   "other_end_state": {
+    "RESOLVED": 38,
+    "UNRESOLVED": 2
+   },
+   "upper_bound": 40,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:RADIOLIGAND']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (radioligand)",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 40,
+    "hits": 26,
+    "unit": "rows",
+    "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+    "sha": "51ae3e9",
+    "date": "2026-10-13",
+    "rows_est": 13,
+    "other_end_open_share": 0.0,
+    "rows_est_other_end_only": 26,
+    "open_only_for_a_missing_variable_place": 1,
+    "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+    "audit": "<work>/audits/blocked-2/audit.json",
+    "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e"
+   },
+   "expected_rows": 13,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C5",
+    "verdict": "REJECTED",
+    "rule": "the registered exclusion stands: a tracer is the measuring instrument, not the actor ([3H]GABA, [3H]dopamine and [11C]raclopride uptake and binding-potential measures would become edges of the transmitter or the drug), and a ligand-named site hides what else the ligand labels (spiperone: D2, D3, D4, 5-HT2A); a later design may carry such a measure on the protein end as a readout, not this cycle"
+   }
+  },
+  {
+   "rank": 12,
+   "target": "REGISTERED_CLASS:MIXTURE",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 71,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 39,
+   "by_kind": {
+    "DRUG": 66,
+    "SMALL_MOLECULE": 5
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 2,
+    "BEHAVIOUR_MEASURE": 25,
+    "RESOLVED": 30,
+    "UNRESOLVED": 14
+   },
+   "upper_bound": 69,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:MIXTURE']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (mixture)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C6",
+    "n": 71,
+    "hits": 11,
+    "rows_est": 11,
+    "rows_admitted": 11,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 9,
+    "pair_list_rows": 28,
+    "rows_new_expected": 11,
+    "verdicts_on_admitted": {
+     "OK": 8,
+     "UNSURE": 1
+    },
+    "held_by_rule": {
+     "SUBTYPE_DROPPED": 5,
+     "UNRESOLVED_OBJECT": 1,
+     "UNRESOLVED_OBJECT_PLACE": 3,
+     "VALIDATION_M05": 1
+    },
+    "p4_listed_rows": 7,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "flagged": [
+     {
+      "pair": "C6-004",
+      "verdict": "UNSURE",
+      "reason": "Slash form; text does not show co-given rather than sequential."
+     }
+    ],
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 71,
+      "hits": 28,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-1)",
+      "sha": "677f9cd",
+      "date": "2026-10-13",
+      "rows_est": 11,
+      "other_end_open_share": 0.6071,
+      "hits_other_end": {
+       "BEHAVIOUR_MEASURE": 16,
+       "RESOLVED": 11,
+       "UNRESOLVED": 1
+      },
+      "counted": "rows whose failing mention the rule admits (hits) and whose other end the r3e/r3f diagnosis resolver gave RESOLVED (rows_est); BEHAVIOUR_MEASURE, UNRESOLVED and AMBIGUOUS other ends count as open; place per targets.json method ('a row has one failing mention')",
+      "audit": "<work>/audits/blocked-1/audit.json",
+      "audit_sha256": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080"
+     }
+    }
+   },
+   "expected_rows": 11,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C6",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "a co-administered combination of two or more named components, each one store drug or small molecule, is ONE COMBINATION entity, never split; classes, alternatives, sequences, ratios and controls stay out; a racemate '(+/-)-X' maps to X's store id only where that id's own record is the racemate or stereo-unspecified (checked per id and listed), otherwise it stays out"
+   }
+  },
+  {
+   "rank": 7,
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "rows": 231,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 200,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 231,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('VARIABLE_WITHOUT_PLACE',)))\"",
+   "bound_basis": "all rows (count bound). NOT TIGHTENED: the paper-level test (rows whose paper names a place elsewhere in the extraction) needs the row-level quarantine (work/rsi1/build/{r3e,r3f}/work/quarantine.jsonl) and the stored extraction, neither in this probe's read list",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "attach the place a paper names elsewhere in its stored extraction to its place-less measures",
+   "notes": "31 rows moved in when resolution v4 resolved their entities (200 before, 231 after)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-6",
+    "hits": 10,
+    "rows_est": 10,
+    "fix": "OTHER_END_PLACE: the place the same statement's other end names",
+    "unit": "quarantined rows (one statement each): hits are the fix's new RSI6_CANDIDATE statements in store/rsi6",
+    "hits_basis": "metrics.json M1 (rsi6_by_fix.b), equal to new-pairs.json summary.admitted_by_fix; expected_rows = hits (realised)",
+    "pair_list_rows": 29,
+    "verdicts_on_admitted": {
+     "OK": 7,
+     "UNSURE": 3
+    },
+    "held_by_ruling": {
+     "SUBTYPE_DROPPED": 6
+    },
+    "not_admitted_in_pair_list_by_reason": {
+     "UNRESOLVED_OBJECT": 9,
+     "VALIDATION_M05": 1,
+     "VARIABLE_WITHOUT_PLACE": 3
+    },
+    "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check; py -B discovery/mechmap/tools/rsi6_store.py --check",
+    "sha": "0a91acc",
+    "date": "2026-10-14",
+    "inputs_sha256_16": {
+     "runs/RSI-6/metrics.json": "dceb05cd6bcad476",
+     "runs/RSI-6/new-pairs.json": "8195622d1ba8389d"
+    },
+    "note": "realised by RSI-6 (inert store, unwired), adopted by the orchestrator (D-037) after its own re-run of every --check and the self-test; verdicts are the hand check's (new-pairs-verdicts.json)",
+    "n": 231,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 231,
+      "rows_est": 8,
+      "rows_est_conservative": 6,
+      "unit": "quarantined rows (one statement each)",
+      "excluded": {
+       "SUBJECT_ENTITY_NOT_RESOLVED_IN_RSI4": 3,
+       "OTHER_END_NAMES_NO_PLACE": 202,
+       "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4": 10,
+       "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4": 8
+      },
+      "counting": {
+       "rows_est": "the brief's rule: the fix applies as far as the row-level sources decide it (FIX), and the other end's entity and every place on the row resolve in store/rsi4 (RESOLVE; the repaired place is the fix's output)",
+       "rows_est_conservative": "rows_est less rows with a LATER failure: a later store step the row shows (site form, measure list, a measured end left without a place), the repaired end's own entity not confirmed by the rsi4 name map, or a paper definition not found in stored quotes",
+       "resolves_in_rsi4": "exact mention text joined by stmt_id (build mentions -> store/rsi4 statements-b) to one id; a name no admitted rsi4 statement carries is not counted, so both figures can only undercount on this axis",
+       "later_check_fails_among_counted": "the first conservative-only failure of each rows_est row"
+      },
+      "command": "py -B -I audit.py  (cwd <work>/audits/small-bundle)",
+      "sha": "09901f0",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/small-bundle/audit.json",
+      "audit_sha256": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+     }
+    }
+   },
+   "yield_audit_2026_10_24": {
+    "basis": "AUDIT",
+    "audit": "loop audits/c1-yield",
+    "audit_sha256": "933c7e23e72434791feeb8e2beb7f12ee2cd64a3671787134394c27844ce877b",
+    "source": "<work>/audits/c1-yield/audit.json",
+    "date": "2026-10-24",
+    "frame": {
+     "rows": 252,
+     "reason": "VARIABLE_WITHOUT_PLACE",
+     "build": "a3-1 run1 chain10"
+    },
+    "rows_est": 2,
+    "upper_bound_hypothesis": 18,
+    "verdict": "NOT A LANE (D-173)",
+    "ruled_by": "D-192"
+   },
+   "expected_rows": 10,
+   "yield_superseded": {
+    "basis": "AUDIT",
+    "n": 231,
+    "hits": 57,
+    "rows_est": 57,
+    "other_end_open_share": null,
+    "command": "py -B discovery/mechmap/work/places-audit/audit.py",
+    "sha": "30b8bfe",
+    "date": "2026-10-13",
+    "source": "runs/PLACES-AUDIT/audit.json C_variable_without_place",
+    "hits_basis": "rows whose paper's stored extraction resolves exactly one place, counting places and resolved REGION or CELL_POPULATION ends (the audit's stricter count; chosen as the conservative one)",
+    "hits_primary_rule": 86,
+    "other_end_open_share_basis": "not measured: the audit records no other-end state for these rows (null counts as 0)",
+    "caveat": "paper-level only: no stored statement carries a figure, table or section (the audit's NOT RECORDED)"
+   }
+  },
+  {
+   "rank": 8,
+   "target": "PLACE_NOT_IN_SLICE",
+   "family": "PLACE",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "quarantine_reasons": [
+    "UNRESOLVED_OBJECT_PLACE",
+    "UNRESOLVED_SUBJECT_PLACE"
+   ],
+   "rows": 178,
+   "rows_basis": "store rsi1 unresolved-place rows minus the RSI-1 diagnosis's PLACE_CLASS rows (resolution v4 changed no place rule)",
+   "rows_before_rsi1": 169,
+   "distinct_names": 105,
+   "distinct_names_note": "before RSI-1; rows that moved in after resolution v4 add at most their own count",
+   "upper_bound": 178,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('UNRESOLVED_OBJECT_PLACE', 'UNRESOLVED_SUBJECT_PLACE'))-sum(c['mentions'] for k,c in L('runs/RSI-1/diagnosis.json')['causes'].items() if k.startswith('PLACE_CLASS:')))\"",
+   "bound_basis": "rows (count bound): resolution v4 changed no place rule, so the PLACE_CLASS rows of the diagnosis are still in these two reasons and the rest are not-in-slice",
+   "bound_proven": true,
+   "cost_class": "$0 with lookups",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "rsi-v1 layers: a cycle changes the network layer and caps only within an owner box; this fix needs lookups the cache does not hold",
+   "fix": "OLS4 UBERON/CL lookups or region-table rows for the places; plurals and British spellings ('striata', 'neurones') are offline normalisation",
+   "notes": "some names are vague ('any brain region examined'); excluding them needs the names list",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 176,
+    "hits": 7,
+    "rows_est": 7,
+    "other_end_open_share": 0.0,
+    "command": "py -B discovery/mechmap/work/places-audit/audit.py",
+    "sha": "30b8bfe",
+    "date": "2026-10-13",
+    "source": "runs/PLACES-AUDIT/audit.json B_place_not_in_slice",
+    "hits_basis": "bucket 1_NORMALISES_TO_SLICE (normalisation alone reaches exactly one slice entry); bucket 3 (index-unique ids outside the slice) needs a slice change and is not a hit",
+    "other_end_open_share_basis": "bucket 1 rows whose other end is still unresolved in store rsi1",
+    "rows_by_bucket": {
+     "1_NORMALISES_TO_SLICE": 7,
+     "3_INDEX_UNIQUE_NOT_IN_SLICE": 6,
+     "5_NO_HIT": 163,
+     "6_PLACE_CLASS": 94
+    }
+   },
+   "expected_rows": 7.08
+  },
+  {
+   "rank": 14,
+   "target": "REGISTERED_CLASS:GENOTYPE_OR_STRAIN",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 65,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 23,
+   "by_kind": {
+    "CELL_POPULATION": 65
+   },
+   "other_end_state": {
+    "BEHAVIOUR_MEASURE": 2,
+    "RESOLVED": 50,
+    "UNRESOLVED": 13
+   },
+   "upper_bound": 65,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:GENOTYPE_OR_STRAIN']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (genotype or strain)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C4",
+    "n": 65,
+    "hits": 7,
+    "rows_est": 7,
+    "rows_admitted": 7,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 1,
+    "pair_list_rows": 15,
+    "rows_new_expected": 8,
+    "verdicts_on_admitted": {
+     "OK": 1
+    },
+    "held_by_rule": {
+     "UNRESOLVED_OBJECT": 7,
+     "VARIABLE_WITHOUT_PLACE": 1
+    },
+    "p4_listed_rows": 0,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 65,
+      "hits": 15,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-1)",
+      "sha": "677f9cd",
+      "date": "2026-10-13",
+      "rows_est": 8,
+      "other_end_open_share": 0.4667,
+      "hits_other_end": {
+       "RESOLVED": 8,
+       "UNRESOLVED": 7
+      },
+      "counted": "rows whose failing mention the rule admits (hits) and whose other end the r3e/r3f diagnosis resolver gave RESOLVED (rows_est); BEHAVIOUR_MEASURE, UNRESOLVED and AMBIGUOUS other ends count as open; place per targets.json method ('a row has one failing mention')",
+      "audit": "<work>/audits/blocked-1/audit.json",
+      "audit_sha256": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080"
+     }
+    }
+   },
+   "expected_rows": 7,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C4",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "one GENOTYPE entity {gene id, LOSS_OF_FUNCTION}, distinct from the gene's own id; genetic-loss words only (knockout, KO, null, -/-, deletion, deficient, deficiency, lacking, lack of, loss of), 'inactivation' only when the same mention says genetic or conditional; knock-in, 'mutant', transgenic lines, strains with no single named gene, '<subunit>-lacking <receptor>' and two-gene forms stay out; a cell-type qualifier is kept as a note"
+   }
+  },
+  {
+   "rank": 10,
+   "target": "COMPLEX_FORM",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "rows": 94,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 53,
+   "by_kind": {
+    "CELL_POPULATION": 8,
+    "DRUG": 3,
+    "PROTEIN": 1,
+    "PROTEIN_FAMILY_OR_COMPLEX": 80,
+    "REGION": 2
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 2,
+    "BEHAVIOUR_MEASURE": 4,
+    "RESOLVED": 63,
+    "UNRESOLVED": 25
+   },
+   "upper_bound": 92,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['COMPLEX_FORM']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "a heteromer or 'D2/D3' entity is a new entity shape for the map, not a name fix; splitting it into members changes the claim",
+   "fix": "a complex or heteromer entity type, or a ratified split rule",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C2",
+    "n": 94,
+    "hits": 6,
+    "rows_est": 6,
+    "rows_admitted": 6,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 3,
+    "pair_list_rows": 54,
+    "rows_new_expected": 41,
+    "verdicts_on_admitted": {
+     "OK": 3
+    },
+    "held_by_rule": {
+     "AMBIGUOUS_OBJECT": 1,
+     "G3_ALTERNATIVE": 2,
+     "STATE_WITHOUT_REGIMEN": 1,
+     "SUBTYPE_DROPPED": 6,
+     "UNRESOLVED_OBJECT": 5,
+     "UNRESOLVED_SUBJECT_PLACE": 1,
+     "VALIDATION_M05": 24,
+     "VARIABLE_WITHOUT_PLACE": 6
+    },
+    "p4_listed_rows": 2,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 94,
+      "hits": 54,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-1)",
+      "sha": "677f9cd",
+      "date": "2026-10-13",
+      "rows_est": 41,
+      "other_end_open_share": 0.2407,
+      "hits_other_end": {
+       "AMBIGUOUS": 1,
+       "BEHAVIOUR_MEASURE": 2,
+       "RESOLVED": 41,
+       "UNRESOLVED": 10
+      },
+      "counted": "rows whose failing mention the rule admits (hits) and whose other end the r3e/r3f diagnosis resolver gave RESOLVED (rows_est); BEHAVIOUR_MEASURE, UNRESOLVED and AMBIGUOUS other ends count as open; place per targets.json method ('a row has one failing mention')",
+      "audit": "<work>/audits/blocked-1/audit.json",
+      "audit_sha256": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080"
+     }
+    }
+   },
+   "expected_rows": 6,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C2",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "D-069 as amended by D-073 and D-077 (b): members split on '/', ' and ', ' or ', a comma list, or a hyphen between two receptor names, with shared heads carried (blocked-1 rule_complex :162-173); a form whose two or more members each resolve to one store protein or family id is ONE entity, never split into member edges: shape COMPLEX only when the mention carries a word of the audit's COMPLEX_WORD list (:152: heteromer, heterodimer, dimer, complex, homomer, oligomer, heterotrimer, holoenzyme, tetramer), otherwise GROUP; a hyphen form ('A2A-D2') is admitted only as COMPLEX, with a complex word in the mention, otherwise it stays out; the FamPlex family id applies to a GROUP only, where the member set equals exactly one family's member set (RSI-6 fix e's test), and a COMPLEX keeps its members; cascades, processes, ratios and cell populations stay out"
+   }
+  },
+  {
+   "rank": null,
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "family": "R1_COVERAGE",
+   "diagnosis_scope": "STORE_COVERAGE",
+   "rows": 15,
+   "rows_unit": "pairs: (coverage drug, ChEMBL PROTEIN COMPLEX GROUP target); expected_rows is in pairs",
+   "rows_basis": "runs/RSI-5/pairs-t2.json pairs quarantined NON_PROTEIN_TARGET whose target_type is PROTEIN COMPLEX GROUP (resolve.Resolver.chembl_target's registered rule); py -B discovery/mechmap/tools/rsi5_report.py --check",
+   "candidate_lines": 15,
+   "candidate_lines_by_source": {
+    "CHEMBL_BINDS": 9,
+    "CHEMBL_MECHANISM": 6
+   },
+   "drugs": 13,
+   "targets": 7,
+   "pairs": [
+    "CHEMBL3 NICOTINE -> CHEMBL2094132 Serotonin 3 (5-HT3) receptor",
+    "CHEMBL526 PROPOFOL -> CHEMBL2093872 GABA-A receptor; anion channel",
+    "CHEMBL660 AMANTADINE -> CHEMBL2094124 Glutamate [NMDA] receptor",
+    "CHEMBL708 ZIPRASIDONE -> CHEMBL2094132 Serotonin 3 (5-HT3) receptor",
+    "CHEMBL715 OLANZAPINE -> CHEMBL2094132 Serotonin 3 (5-HT3) receptor",
+    "CHEMBL730 NITROGLYCERIN -> CHEMBL2111348 Soluble guanylate cyclase",
+    "CHEMBL742 KETAMINE -> CHEMBL2094124 Glutamate [NMDA] receptor",
+    "CHEMBL807 MEMANTINE -> CHEMBL2094124 Glutamate [NMDA] receptor",
+    "CHEMBL1059 PREGABALIN -> CHEMBL2363032 Voltage-gated calcium channel",
+    "CHEMBL220492 TOPIRAMATE -> CHEMBL2093872 GABA-A receptor; anion channel",
+    "CHEMBL220492 TOPIRAMATE -> CHEMBL2096670 Glutamate receptor ionotropic AMPA",
+    "CHEMBL220492 TOPIRAMATE -> CHEMBL2109241 Glutamate receptor ionotropic kainate",
+    "CHEMBL273481 MUSCIMOL -> CHEMBL2093872 GABA-A receptor; anion channel",
+    "CHEMBL275528 PHENCYCLIDINE -> CHEMBL2094124 Glutamate [NMDA] receptor",
+    "CHEMBL284237 DIZOCILPINE -> CHEMBL2094124 Glutamate [NMDA] receptor"
+   ],
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "[…] (resolve.py's registered rule quarantines them; HANDOFF-2026-10-13e \u00a78 keeps it)",
+   "fix": "a reviewed resolve rule for ChEMBL PROTEIN COMPLEX GROUP targets (orchestrator, T3 review ruling 2)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-6",
+    "hits": 5,
+    "rows_est": 5,
+    "fix": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only",
+    "unit": "pairs: each admitted pair is one R1CG_CANDIDATE statement in store/r1cg, family-level",
+    "hits_basis": "metrics.json M1 (r1cg_new_statements), equal to new-pairs.json summary.admitted_by_fix; expected_rows = hits (realised)",
+    "pair_list_rows": 8,
+    "verdicts_on_admitted": {
+     "OK": 5
+    },
+    "held_by_ruling": {},
+    "not_admitted_in_pair_list_by_reason": {
+     "NO_QUANT": 2,
+     "UNMAPPED_RELATION": 1
+    },
+    "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check; py -B discovery/mechmap/tools/rsi6_store.py --check",
+    "sha": "0a91acc",
+    "date": "2026-10-14",
+    "inputs_sha256_16": {
+     "runs/RSI-6/metrics.json": "dceb05cd6bcad476",
+     "runs/RSI-6/new-pairs.json": "8195622d1ba8389d"
+    },
+    "note": "realised by RSI-6 (inert store, unwired), adopted by the orchestrator (D-037) after its own re-run of every --check and the self-test; verdicts are the hand check's (new-pairs-verdicts.json)",
+    "quarantined": {
+     "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET": 7,
+     "NO_QUANT": 2,
+     "UNMAPPED_RELATION": 1
+    },
+    "quarantined_meaning": {
+     "NO_QUANT": "no human Ki/Kd affinity line for the (drug, target) (D-035 ruling 2)",
+     "UNMAPPED_RELATION": "a line without a relation (ruling 2)",
+     "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET": "only a superset family covers the components; never used"
+    },
+    "by_family": {
+     "fam:FPLX:GRIN": 5
+    },
+    "accounted": 15,
+    "n": 15,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 15,
+      "hits": 8,
+      "rows_est": 8,
+      "unit": "pairs",
+      "hit_lines": 8,
+      "hits_covering_superset": 15,
+      "rows_est_upper": 15,
+      "hits_basis": "conservative: pairs whose drug is a DRUG entity and whose target's component set is identical to the member set of an existing fam:FPLX entity in store/rsi4, store/v3 or store/r1cov (resolve.py's own FPLX_MEMBER_SET test for PROTEIN FAMILY); hits_covering_superset also counts the smallest strict superset family",
+      "rows_est_basis": "one family-level row per hit pair (rows in pairs, as targets.json's rows_unit); rows_est_upper if superset families were accepted",
+      "command": "py -B -I <work>/audits/complex-group/audit.py --reads 09901f017ad83a4e95b1b192618e949c2d340b18",
+      "sha": "09901f0",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/complex-group/audit.json",
+      "audit_sha256": "4ed92806de3e480add0cb85cb02bc690303f1c037f35b414aebaa91d03556b8e"
+     }
+    },
+    "accounts_for_rows": true
+   },
+   "expected_rows": 5,
+   "yield_superseded": {
+    "basis": "CYCLE",
+    "n": 15,
+    "hits": 0,
+    "rows_est": 0,
+    "other_end_open_share": 0.0,
+    "command": "py -B discovery/mechmap/tools/rsi5_report.py --check",
+    "sha": "f8e5fe0",
+    "date": "2026-10-13",
+    "unit": "pairs",
+    "hits_basis": "pairs RSI-5 admitted: none, every pair is quarantined NON_PROTEIN_TARGET by resolve's registered rule",
+    "other_end_open_share_basis": "0: the drug end of every pair is a store/rsi4 DRUG entity"
+   }
+  },
+  {
+   "rank": 25,
+   "target": "SITE_UNPARSED",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "SITE_UNPARSED"
+   ],
+   "rows": 16,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 14,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 16,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('SITE_UNPARSED',)))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any (count bound)",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": false,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "extend the site grammar to the unparsed forms",
+   "notes": "registry_change false assumes the site grammar is code (tools/sites*.py), not a registered table; not checked (outside the read list)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-6",
+    "hits": 5,
+    "rows_est": 5,
+    "fix": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read",
+    "unit": "quarantined rows (one statement each): hits are the fix's new RSI6_CANDIDATE statements in store/rsi6",
+    "hits_basis": "metrics.json M1 (rsi6_by_fix.a), equal to new-pairs.json summary.admitted_by_fix; expected_rows = hits (realised)",
+    "pair_list_rows": 11,
+    "verdicts_on_admitted": {
+     "OK": 5
+    },
+    "held_by_ruling": {},
+    "not_admitted_in_pair_list_by_reason": {
+     "AMBIGUOUS_OBJECT": 3,
+     "UNRESOLVED_OBJECT": 1,
+     "VARIABLE_WITHOUT_PLACE": 2
+    },
+    "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check; py -B discovery/mechmap/tools/rsi6_store.py --check",
+    "sha": "0a91acc",
+    "date": "2026-10-14",
+    "inputs_sha256_16": {
+     "runs/RSI-6/metrics.json": "dceb05cd6bcad476",
+     "runs/RSI-6/new-pairs.json": "8195622d1ba8389d"
+    },
+    "note": "realised by RSI-6 (inert store, unwired), adopted by the orchestrator (D-037) after its own re-run of every --check and the self-test; verdicts are the hand check's (new-pairs-verdicts.json)",
+    "n": 16,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 16,
+      "rows_est": 6,
+      "rows_est_conservative": 4,
+      "unit": "quarantined rows (one statement each)",
+      "excluded": {
+       "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4": 7,
+       "SITE_SEVERAL_RESIDUES": 2,
+       "SITE_NO_RESIDUE_POSITION": 1
+      },
+      "counting": {
+       "rows_est": "the brief's rule: the fix applies as far as the row-level sources decide it (FIX), and the other end's entity and every place on the row resolve in store/rsi4 (RESOLVE; the repaired place is the fix's output)",
+       "rows_est_conservative": "rows_est less rows with a LATER failure: a later store step the row shows (site form, measure list, a measured end left without a place), the repaired end's own entity not confirmed by the rsi4 name map, or a paper definition not found in stored quotes",
+       "resolves_in_rsi4": "exact mention text joined by stmt_id (build mentions -> store/rsi4 statements-b) to one id; a name no admitted rsi4 statement carries is not counted, so both figures can only undercount on this axis",
+       "later_check_fails_among_counted": "the first conservative-only failure of each rows_est row"
+      },
+      "command": "py -B -I audit.py  (cwd <work>/audits/small-bundle)",
+      "sha": "09901f0",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/small-bundle/audit.json",
+      "audit_sha256": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+     }
+    }
+   },
+   "expected_rows": 5
+  },
+  {
+   "rank": 27,
+   "target": "NAME_GUARD",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "rows": 10,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 5,
+   "by_kind": {
+    "PROTEIN": 7,
+    "PROTEIN_FAMILY_OR_COMPLEX": 1,
+    "REGION": 1,
+    "SMALL_MOLECULE": 1
+   },
+   "other_end_state": {
+    "RESOLVED": 9,
+    "UNRESOLVED": 1
+   },
+   "upper_bound": 10,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['NAME_GUARD']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "a context rule letting a guarded short name (TH, AC, OT) through when the paper defines it; the va-v4 guard table changes",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 10,
+    "rows_est": 5,
+    "rows_est_conservative": 0,
+    "unit": "quarantined rows (one statement, one failing mention each; RSI-1 diagnosis mentions joined to the post-v4 build quarantine)",
+    "excluded": {
+     "SUBJECT_ENTITY_NOT_RESOLVED_IN_RSI4": 2,
+     "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4": 2,
+     "KIND_REGION_OUTSIDE_A_UNIPROT_GUARD_FIX": 1
+    },
+    "counting": {
+     "rows_est": "the brief's rule: the fix applies as far as the row-level sources decide it (FIX), and the other end's entity and every place on the row resolve in store/rsi4 (RESOLVE; the repaired place is the fix's output)",
+     "rows_est_conservative": "rows_est less rows with a LATER failure: a later store step the row shows (site form, measure list, a measured end left without a place), the repaired end's own entity not confirmed by the rsi4 name map, or a paper definition not found in stored quotes",
+     "resolves_in_rsi4": "exact mention text joined by stmt_id (build mentions -> store/rsi4 statements-b) to one id; a name no admitted rsi4 statement carries is not counted, so both figures can only undercount on this axis",
+     "later_check_fails_among_counted": "the first conservative-only failure of each rows_est row"
+    },
+    "command": "py -B -I audit.py  (cwd <work>/audits/small-bundle)",
+    "sha": "09901f0",
+    "date": "2026-10-14",
+    "audit": "<work>/audits/small-bundle/audit.json",
+    "audit_sha256": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+   },
+   "expected_rows": 5,
+   "rsi6_excluded": "excluded from RSI-6 (HANDOFF-2026-10-14 \u00a73): short names with no defining quote are the 'FLI' precision class; the yield is recorded, not pursued"
+  },
+  {
+   "rank": 15,
+   "target": "REGISTERED_CLASS:RADIOLIGAND_SITE",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 46,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 23,
+   "by_kind": {
+    "PROTEIN": 2,
+    "PROTEIN_FAMILY_OR_COMPLEX": 44
+   },
+   "other_end_state": {
+    "RESOLVED": 46
+   },
+   "upper_bound": 46,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:RADIOLIGAND_SITE']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (radioligand site)",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 46,
+    "hits": 8,
+    "unit": "rows",
+    "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+    "sha": "51ae3e9",
+    "date": "2026-10-13",
+    "rows_est": 3,
+    "other_end_open_share": 0.0,
+    "rows_est_other_end_only": 8,
+    "open_only_for_a_missing_variable_place": 1,
+    "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+    "audit": "<work>/audits/blocked-2/audit.json",
+    "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e"
+   },
+   "expected_rows": 3,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C5",
+    "verdict": "REJECTED",
+    "rule": "the registered exclusion stands: a tracer is the measuring instrument, not the actor ([3H]GABA, [3H]dopamine and [11C]raclopride uptake and binding-potential measures would become edges of the transmitter or the drug), and a ligand-named site hides what else the ligand labels (spiperone: D2, D3, D4, 5-HT2A); a later design may carry such a measure on the protein end as a readout, not this cycle"
+   }
+  },
+  {
+   "rank": 19,
+   "target": "AMBIGUOUS_FAMILY_NAME_WITH_NON_MEMBER",
+   "family": "ENTITY",
+   "diagnosis_scope": "STAYS_AMBIGUOUS",
+   "rows": 41,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 8,
+   "by_kind": {
+    "PROTEIN": 18,
+    "PROTEIN_FAMILY_OR_COMPLEX": 23
+   },
+   "other_end_state": {
+    "RESOLVED": 39,
+    "UNRESOLVED": 2
+   },
+   "upper_bound": 39,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('UNRESOLVED',0))(L('runs/RSI-1/diagnosis.json')['causes']['AMBIGUOUS_FAMILY_NAME_WITH_NON_MEMBER']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is UNRESOLVED: a perfect disambiguation does not resolve an unknown name at the other end",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "rule P1 keeps these AMBIGUOUS; admitting them changes that rule",
+   "fix": "a ratified rule choosing between the FamPlex family and the non-member that share the name",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C7",
+    "n": 41,
+    "hits": 3,
+    "rows_est": 3,
+    "rows_admitted": 4,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 3,
+    "pair_list_rows": 33,
+    "rows_new_expected": 10,
+    "verdicts_on_admitted": {
+     "OK": 3
+    },
+    "held_by_rule": {
+     "NO_SITE": 6,
+     "SUBTYPE_DROPPED": 8,
+     "UNRESOLVED_OBJECT": 2,
+     "UNRESOLVED_OBJECT_PLACE": 4,
+     "VARIABLE_WITHOUT_PLACE": 6
+    },
+    "p4_listed_rows": 3,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 41,
+      "hits": 33,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+      "sha": "51ae3e9",
+      "date": "2026-10-13",
+      "rows_est": 10,
+      "other_end_open_share": 0.0606,
+      "rows_est_other_end_only": 31,
+      "open_only_for_a_missing_variable_place": 6,
+      "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+      "audit": "<work>/audits/blocked-2/audit.json",
+      "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e"
+     }
+    }
+   },
+   "expected_rows": 3,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C7",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "D-069 as amended by D-076 (a) and D-077 (a): the FamPlex family is chosen only when the name matches the family's own name or label and every non-member candidate is alias-only, its cached primary gene name differing from the normalised mention (EPHB2, TERF2IP, RABGEF1 vs 'ERK', 'Rap1'; no fetch); a '<long form> (<abbr>)' mention is admitted when the abbreviation passes this test and the long form maps to the same fam:FPLX id in the cached FamPlex grounding map (discovery/mechmap/work/cache/rsi3/e80ac29470df2a5c_grounding_map.csv), otherwise it stays AMBIGUOUS; two FamPlex candidates ('PP1') stay AMBIGUOUS; an alias never beats a primary name (D-020)"
+   }
+  },
+  {
+   "rank": 31,
+   "target": "PLACE_AMBIGUOUS",
+   "family": "PLACE",
+   "diagnosis_scope": "STAYS_AMBIGUOUS",
+   "rows": 3,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 2,
+   "by_kind": {
+    "PLACE": 3
+   },
+   "upper_bound": 3,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('runs/RSI-1/diagnosis.json')['causes']['PLACE_AMBIGUOUS']['mentions'])\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "extend the POPULATION_IN_REGION place rule to 'D2-MSNs in the NAc core' forms (the text names a population and a region)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-6",
+    "hits": 2,
+    "rows_est": 2,
+    "fix": "POPULATION_IN_REGION extended: '<population> in the <region>', one CL and one UBERON id",
+    "unit": "quarantined rows (one statement each): hits are the fix's new RSI6_CANDIDATE statements in store/rsi6",
+    "hits_basis": "metrics.json M1 (rsi6_by_fix.c), equal to new-pairs.json summary.admitted_by_fix; expected_rows = hits (realised)",
+    "pair_list_rows": 3,
+    "verdicts_on_admitted": {
+     "OK": 1,
+     "UNSURE": 1
+    },
+    "held_by_ruling": {},
+    "not_admitted_in_pair_list_by_reason": {
+     "AMBIGUOUS_OBJECT": 1
+    },
+    "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check; py -B discovery/mechmap/tools/rsi6_store.py --check",
+    "sha": "0a91acc",
+    "date": "2026-10-14",
+    "inputs_sha256_16": {
+     "runs/RSI-6/metrics.json": "dceb05cd6bcad476",
+     "runs/RSI-6/new-pairs.json": "8195622d1ba8389d"
+    },
+    "note": "realised by RSI-6 (inert store, unwired), adopted by the orchestrator (D-037) after its own re-run of every --check and the self-test; verdicts are the hand check's (new-pairs-verdicts.json)",
+    "n": 3,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 3,
+      "rows_est": 2,
+      "rows_est_conservative": 1,
+      "unit": "quarantined rows (one statement, one failing place mention each; RSI-1 diagnosis mentions joined to the post-v4 build quarantine)",
+      "excluded": {
+       "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4": 1
+      },
+      "counting": {
+       "rows_est": "the brief's rule: the fix applies as far as the row-level sources decide it (FIX), and the other end's entity and every place on the row resolve in store/rsi4 (RESOLVE; the repaired place is the fix's output)",
+       "rows_est_conservative": "rows_est less rows with a LATER failure: a later store step the row shows (site form, measure list, a measured end left without a place), the repaired end's own entity not confirmed by the rsi4 name map, or a paper definition not found in stored quotes",
+       "resolves_in_rsi4": "exact mention text joined by stmt_id (build mentions -> store/rsi4 statements-b) to one id; a name no admitted rsi4 statement carries is not counted, so both figures can only undercount on this axis",
+       "later_check_fails_among_counted": "the first conservative-only failure of each rows_est row"
+      },
+      "command": "py -B -I audit.py  (cwd <work>/audits/small-bundle)",
+      "sha": "09901f0",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/small-bundle/audit.json",
+      "audit_sha256": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+     }
+    }
+   },
+   "expected_rows": 2
+  },
+  {
+   "rank": 11,
+   "target": "PLACE_CLASS:NON_ANATOMICAL",
+   "family": "PLACE",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 83,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 36,
+   "by_kind": {
+    "PLACE": 83
+   },
+   "upper_bound": 83,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('runs/RSI-1/diagnosis.json')['causes']['PLACE_CLASS:NON_ANATOMICAL']['mentions'])\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered place class (non anatomical)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-10",
+    "item": "C1",
+    "n": 83,
+    "hits": 1,
+    "rows_est": 1,
+    "rows_admitted": 1,
+    "unit": "quarantined rows (one statement each; two rows may share one): hits are the ruling's new RSI10_CANDIDATE statements in store/rsi10 behind this target's admitted rows",
+    "hits_basis": "store/rsi10/manifest.json admitted_rows (row#slot -> stmt ids) joined to runs/RSI-10/pairs-t1.json rows' `targets` (audit prefix stripped); distinct stmt ids per target, summing per ruling to metrics.json M1.by_ruling; expected_rows = hits (realised)",
+    "pairs_admitted": 1,
+    "pair_list_rows": 83,
+    "rows_new_expected": {
+     "low": 57,
+     "high": 67
+    },
+    "verdicts_on_admitted": {
+     "OK": 1
+    },
+    "held_by_rule": {
+     "C1_VARIABLE_NEEDS_PLACE": 32,
+     "G2_NOT_ONE_ID": 2,
+     "SUBTYPE_DROPPED": 36,
+     "UNRESOLVED_OBJECT": 1,
+     "UNRESOLVED_OBJECT_PLACE": 1,
+     "VALIDATION_M05": 10
+    },
+    "p4_listed_rows": 0,
+    "command": "py -B discovery/mechmap/tools/rsi10_yields.py --check; py -B discovery/mechmap/tools/rsi10_metrics.py --check; py -B discovery/mechmap/tools/rsi10_store.py --check",
+    "sha": "af6ad33",
+    "sha_basis": "metrics.json and new-pairs.json at af6ad33 (T2-2), store/rsi10 at d5449a0 (T2-1), pairs-t1.json at 03f3618 (T1b-2)",
+    "date": "2026-10-20",
+    "inputs_sha256_16": {
+     "runs/RSI-10/metrics.json": "c3dde163ec025577",
+     "runs/RSI-10/new-pairs.json": "92c5f7deb9fac7bc",
+     "runs/RSI-10/pairs-t1.json": "4bef9b1d2b686165",
+     "store/rsi10/manifest.json": "ef11550157070496"
+    },
+    "note": "realised by RSI-10 (inert store, unwired), adopted by the orchestrator (D-091) after its blind check; verdicts are S10's hand check (runs/RSI-10/new-pairs.json); given rulings D-085 (G1-G3), D-086 and D-089 (B16 c, B16 d)",
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 83,
+      "hits": 83,
+      "unit": "rows",
+      "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+      "sha": "51ae3e9",
+      "date": "2026-10-13",
+      "rows_est": {
+       "low": 57,
+       "high": 67
+      },
+      "rows_est_low": 57,
+      "rows_est_high": 67,
+      "status": "PARTIAL_BOUNDED",
+      "validation": "INVALID_RESPONSE",
+      "other_end_open_share": {
+       "low": 0.1084,
+       "high": 0.3012
+      },
+      "rows_est_other_end_only": {
+       "low": 58,
+       "high": 74
+      },
+      "rows_est_if_a_variable_needs_a_region": {
+       "low": 27,
+       "high": 32
+      },
+      "unknown_object_rows": 16,
+      "why": "the object end of 16 hit row(s) has no verdict in the rsi1 build (no quarantine reason reached it and no admitted row names it): low counts each open; high admits each whose place passes and whose quote is not in store/rsi4",
+      "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+      "audit": "<work>/audits/blocked-2/audit.json",
+      "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e",
+      "by_subclass": {
+       "COMPARTMENT": {
+        "admits_to": [
+         "context.compartment"
+        ],
+        "rows": 45,
+        "hits": 45,
+        "other_end": {
+         "RESOLVED": 26,
+         "UNKNOWN": 12,
+         "UNRESOLVED": 7
+        },
+        "rows_est": {
+         "low": 25,
+         "high": 33
+        },
+        "rows_est_if_a_variable_needs_a_region": {
+         "low": 15,
+         "high": 20
+        },
+        "status": "PARTIAL_BOUNDED"
+       },
+       "CELL_LINE": {
+        "admits_to": [
+         "context.preparation"
+        ],
+        "rows": 32,
+        "hits": 32,
+        "other_end": {
+         "RESOLVED": 29,
+         "UNKNOWN": 2,
+         "UNRESOLVED": 1
+        },
+        "rows_est": {
+         "low": 29,
+         "high": 31
+        },
+        "rows_est_if_a_variable_needs_a_region": {
+         "low": 12,
+         "high": 12
+        },
+        "status": "PARTIAL_BOUNDED"
+       },
+       "CULTURE": {
+        "admits_to": [
+         "context.preparation"
+        ],
+        "rows": 4,
+        "hits": 4,
+        "other_end": {
+         "RESOLVED": 3,
+         "UNRESOLVED": 1
+        },
+        "rows_est": 3,
+        "rows_est_if_a_variable_needs_a_region": 0,
+        "status": "POINT"
+       },
+       "CELL_IN_REGION": {
+        "admits_to": [
+         "context.cell_population + context.region"
+        ],
+        "rows": 2,
+        "hits": 2,
+        "other_end": {
+         "UNKNOWN": 2
+        },
+        "rows_est": 0,
+        "rows_est_if_a_variable_needs_a_region": 0,
+        "status": "POINT"
+       }
+      },
+      "supersedes": {
+       "audit": "<work>/audits/blocked-1/audit.json",
+       "audit_sha256": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080",
+       "status": "INVALID_RESPONSE"
+      }
+     }
+    }
+   },
+   "yield_audit_c1_compartment": {
+    "basis": "AUDIT",
+    "audit": "loop audits/c1-yield",
+    "audit_sha256": "933c7e23e72434791feeb8e2beb7f12ee2cd64a3671787134394c27844ce877b",
+    "source": "<work>/audits/c1-yield/audit.json",
+    "date": "2026-10-24",
+    "frame": {
+     "rows": 32,
+     "reason": "C1_VARIABLE_NEEDS_PLACE",
+     "build": "a3-1 run1 chain10"
+    },
+    "upper_bound": 29,
+    "firm": 11,
+    "rows_est_orchestrator": {
+     "low": 11,
+     "high": 16
+    },
+    "verdict": "NOT_BRIEFED: under the >= 20 rule (D-173)",
+    "supersedes_for_briefing": {
+     "yield.rows_new_expected": {
+      "low": 57,
+      "high": 67
+     }
+    },
+    "ruled_by": "D-192"
+   },
+   "expected_rows": 1,
+   "ruling": {
+    "decision": "D-069",
+    "item": "C1",
+    "verdict": "ADMIT_NARROWED",
+    "rule": "D-069 as amended by D-073, D-076 (b) and D-077 (c): exactly the blocked-2 audit's rule: a cell line, transfected or tumour cell place -> context.system IN_VITRO_CELL_LINE and a culture -> PRIMARY_CULTURE, each with context.preparation its normalised name and region null; a subcellular place -> context.compartment, region null, the compartment list being the audit's code list exactly (blocked-1 PLACE_CLASSES :195), 'postsynaptic' included; compartments read the list words ('nerve terminal' -> terminal, 'postsynaptic densities' -> postsynaptic), and a mention naming several compartments keeps them all, joined ' + '; 'X cells in <region>' -> cell population plus region; anything else stays NON_ANATOMICAL"
+   }
+  },
+  {
+   "rank": 33,
+   "target": "PLACE_RESOLVES_ON_REPLAY",
+   "family": "PLACE",
+   "diagnosis_scope": "DIAGNOSTIC",
+   "rows": 1,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 1,
+   "by_kind": {
+    "PLACE": 1
+   },
+   "upper_bound": 1,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('runs/RSI-1/diagnosis.json')['causes']['PLACE_RESOLVES_ON_REPLAY']['mentions'])\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": false,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "a code fix in the split-part or NEURON_AT_REGION conflict path: the place text resolves alone",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-6",
+    "hits": 1,
+    "rows_est": 1,
+    "fix": "REPLAY_PLACE: the end's own place text, the same words as its NEURON_AT_REGION region, resolves alone",
+    "unit": "quarantined rows (one statement each): hits are the fix's new RSI6_CANDIDATE statements in store/rsi6",
+    "hits_basis": "metrics.json M1 (rsi6_by_fix.d), equal to new-pairs.json summary.admitted_by_fix; expected_rows = hits (realised)",
+    "pair_list_rows": 1,
+    "verdicts_on_admitted": {
+     "OK": 1
+    },
+    "held_by_ruling": {},
+    "not_admitted_in_pair_list_by_reason": {},
+    "command": "py -B discovery/mechmap/tools/rsi6_yields.py --check; py -B discovery/mechmap/tools/rsi6_store.py --check",
+    "sha": "0a91acc",
+    "date": "2026-10-14",
+    "inputs_sha256_16": {
+     "runs/RSI-6/metrics.json": "dceb05cd6bcad476",
+     "runs/RSI-6/new-pairs.json": "8195622d1ba8389d"
+    },
+    "note": "realised by RSI-6 (inert store, unwired), adopted by the orchestrator (D-037) after its own re-run of every --check and the self-test; verdicts are the hand check's (new-pairs-verdicts.json)",
+    "n": 1,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 1,
+      "rows_est": 1,
+      "rows_est_conservative": 1,
+      "unit": "quarantined rows (one statement, one failing place mention each; RSI-1 diagnosis mentions joined to the post-v4 build quarantine)",
+      "excluded": {},
+      "counting": {
+       "rows_est": "the brief's rule: the fix applies as far as the row-level sources decide it (FIX), and the other end's entity and every place on the row resolve in store/rsi4 (RESOLVE; the repaired place is the fix's output)",
+       "rows_est_conservative": "rows_est less rows with a LATER failure: a later store step the row shows (site form, measure list, a measured end left without a place), the repaired end's own entity not confirmed by the rsi4 name map, or a paper definition not found in stored quotes",
+       "resolves_in_rsi4": "exact mention text joined by stmt_id (build mentions -> store/rsi4 statements-b) to one id; a name no admitted rsi4 statement carries is not counted, so both figures can only undercount on this axis",
+       "later_check_fails_among_counted": "the first conservative-only failure of each rows_est row"
+      },
+      "command": "py -B -I audit.py  (cwd <work>/audits/small-bundle)",
+      "sha": "09901f0",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/small-bundle/audit.json",
+      "audit_sha256": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383"
+     }
+    }
+   },
+   "expected_rows": 1
+  },
+  {
+   "rank": 3,
+   "target": "NON_ENTITY_PHRASE",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 395,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 216,
+   "by_kind": {
+    "CELL_POPULATION": 126,
+    "DRUG": 204,
+    "PROTEIN": 17,
+    "PROTEIN_FAMILY_OR_COMPLEX": 17,
+    "REGION": 8,
+    "SMALL_MOLECULE": 23
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 7,
+    "BEHAVIOUR_MEASURE": 76,
+    "RESOLVED": 222,
+    "UNRESOLVED": 90
+   },
+   "upper_bound": 388,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['NON_ENTITY_PHRASE']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "a head-entity rule for regimen phrases ('olanzapine-only treatment', 'O+B co-treatment') over registered names; process, pathway and drug-class phrases stay out",
+   "notes": "the bound counts every row; process and class phrases ('direct pathway', 'PDE10A inhibitors') cannot be admitted, and separating them needs the names list",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 395,
+    "hits": 0,
+    "rows_est": 0,
+    "other_end_open_share": null,
+    "command": "py -B audit.py (from <work>/audits/non-entity; inputs pinned by manifest.json)",
+    "sha": "fdf4f45",
+    "date": "2026-10-13",
+    "source": "<work>/audits/non-entity/audit.json",
+    "source_sha256": "57960b52f3a76cc4e7568afc01a4ed0d0410756d86a6ff10ba5fc5e8a6adbb8c",
+    "other_end_open_share_basis": "share of bucket i rows whose other end is not RESOLVED",
+    "bucket_ii_rows": 31,
+    "bucket_ii_needs_registered_vocabulary_change": true
+   },
+   "expected_rows": 0.0
+  },
+  {
+   "rank": 5,
+   "target": "CODE_FORM_NOT_FOUND",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "rows": 361,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 119,
+   "by_kind": {
+    "CELL_POPULATION": 10,
+    "DRUG": 309,
+    "PROTEIN": 25,
+    "REGION": 6,
+    "SMALL_MOLECULE": 11
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 8,
+    "BEHAVIOUR_MEASURE": 73,
+    "RESOLVED": 200,
+    "UNRESOLVED": 80
+   },
+   "upper_bound": 353,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['CODE_FORM_NOT_FOUND']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 with lookups",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "rsi-v1 layers: a cycle changes the network layer and caps only within an owner box; this fix needs lookups the cache does not hold",
+   "fix": "research-code lookups (synonym search for forms like 'B-HT 920', 'SKF81297') in a source the cache does not hold",
+   "notes": "resolution v4's CODE_FORM_VARIANT rule resolved 2 r3e mentions and admitted no candidate (manifest rule_hits_by_part)",
+   "yield": {
+    "basis": "SAMPLE",
+    "n": 10,
+    "hits": 0,
+    "rows_est": 0,
+    "other_end_open_share": 0.2438,
+    "command": "py -B -I scripts/offline.py -> work/offline.json b",
+    "sha": "aad931b",
+    "date": "2026-10-13",
+    "source": "<work>/audits/drug-identity/audit.json b_CODE_FORM_NOT_FOUND.iexact_variant_sample",
+    "source_sha256": "36b6eb8226b412b84ce1678e2cd96c73ce303c31e849c8c3b3efd15e42f8e0b4",
+    "unit": "names (hyphen/space variants of code names searched in ChEMBL)",
+    "other_end_open_share_basis": "group b rows whose other end is UNRESOLVED or AMBIGUOUS (the audit's other_end)",
+    "this_cycle": {
+     "rsi4_bridged_rows_with_this_cause": 12,
+     "counted_under": "DRUG_VIA_CHEBI_ONLY"
+    }
+   },
+   "expected_rows": 0.0
+  },
+  {
+   "rank": 9,
+   "target": "STEREO_OR_ISOMER_FORM",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_THIS_CYCLE",
+   "rows": 107,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 37,
+   "by_kind": {
+    "DRUG": 107
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 2,
+    "BEHAVIOUR_MEASURE": 31,
+    "RESOLVED": 52,
+    "UNRESOLVED": 22
+   },
+   "upper_bound": 105,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['STEREO_OR_ISOMER_FORM']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 with lookups",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "rsi-v1 layers: a cycle changes the network layer and caps only within an owner box; this fix needs lookups the cache does not hold",
+   "fix": "resolve to the stereo-specific record (L-DOPA to levodopa, (-)-sulpiride to levosulpiride), never by dropping the descriptor",
+   "yield": {
+    "basis": "SAMPLE",
+    "n": 5,
+    "hits": 0,
+    "rows_est": 0,
+    "other_end_open_share": 0.2243,
+    "command": "py -B -I scripts/offline.py -> work/offline.json c",
+    "sha": "aad931b",
+    "date": "2026-10-13",
+    "source": "<work>/audits/drug-identity/audit.json c_STEREO_OR_ISOMER_FORM.chembl_chebi_par_id_sample",
+    "source_sha256": "36b6eb8226b412b84ce1678e2cd96c73ce303c31e849c8c3b3efd15e42f8e0b4",
+    "unit": "names",
+    "sample_classes": {
+     "FILTER_IGNORED_UNFILTERED_TABLE": 3
+    },
+    "other_end_open_share_basis": "group c rows whose other end is UNRESOLVED or AMBIGUOUS (the audit's other_end)",
+    "this_cycle": {
+     "rsi4_bridged_outcomes_with_this_cause": 6,
+     "rsi4_bridged_rows_with_this_cause": 0
+    }
+   },
+   "expected_rows": 0.0
+  },
+  {
+   "rank": 17,
+   "target": "AMBIGUOUS_DISTINCT_IDS",
+   "family": "ENTITY",
+   "diagnosis_scope": "STAYS_AMBIGUOUS",
+   "rows": 53,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 19,
+   "by_kind": {
+    "CELL_POPULATION": 9,
+    "DRUG": 14,
+    "PROTEIN": 29,
+    "REGION": 1
+   },
+   "other_end_state": {
+    "BEHAVIOUR_MEASURE": 6,
+    "RESOLVED": 36,
+    "UNRESOLVED": 11
+   },
+   "upper_bound": 42,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('UNRESOLVED',0))(L('runs/RSI-1/diagnosis.json')['causes']['AMBIGUOUS_DISTINCT_IDS']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is UNRESOLVED: a perfect disambiguation does not resolve an unknown name at the other end",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "rule P1 keeps these AMBIGUOUS; admitting them changes that rule",
+   "fix": "a ratified disambiguation rule (kind or species context)",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 53,
+    "hits": 0,
+    "unit": "rows",
+    "command": "py -B -I audit.py  (cwd <work>/audits/blocked-1)",
+    "sha": "677f9cd",
+    "date": "2026-10-13",
+    "rows_est": 0,
+    "other_end_open_share": null,
+    "hits_other_end": {},
+    "counted": "rows whose failing mention the rule admits (hits) and whose other end the r3e/r3f diagnosis resolver gave RESOLVED (rows_est); BEHAVIOUR_MEASURE, UNRESOLVED and AMBIGUOUS other ends count as open; place per targets.json method ('a row has one failing mention')",
+    "audit": "<work>/audits/blocked-1/audit.json",
+    "audit_sha256": "3417143e6eea26a282115dd4ae6456c4bd6b4d2933be1f684bd48f8dec3ee080"
+   },
+   "expected_rows": 0
+  },
+  {
+   "rank": 20,
+   "target": "RSI1_FIX_CLASS_LEFTOVERS",
+   "family": "RSI1",
+   "diagnosis_scope": "RESOLUTION_FIX_CANDIDATE",
+   "quarantine_reasons": [
+    "AMBIGUOUS_OBJECT",
+    "AMBIGUOUS_SUBJECT",
+    "UNRESOLVED_OBJECT",
+    "UNRESOLVED_SUBJECT"
+   ],
+   "rows": 30,
+   "rows_basis": "rows of RSI-1's four fix classes still failing an entity check after resolution v4: rsi1 entity-reason rows - diagnosis entity-reason rows + diagnosis fix-class rows",
+   "distinct_names": null,
+   "distinct_names_note": "needs the row-level quarantine (outside the read list)",
+   "fix_class_rows_before": 157,
+   "candidates_admitted": 67,
+   "upper_bound": 30,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda D,Q,E:sum(p['quarantined'].get(r,0) for p in Q['parts'].values() for r in E)-sum(sum(v.values()) for run in D['by_run_reason_cause_kind'].values() for r in E for v in run.get(r,{}).values())+sum(c['mentions'] for c in D['causes'].values() if c['scope']=='RESOLUTION_FIX_CANDIDATE'))(L('runs/RSI-1/diagnosis.json'),L('store/rsi1/quarantine-counts.json'),('AMBIGUOUS_OBJECT', 'AMBIGUOUS_SUBJECT', 'UNRESOLVED_OBJECT', 'UNRESOLVED_SUBJECT')))\"",
+   "bound_basis": "all such rows; assumes resolution v4 moved no row out of a non-fix entity class (its only other rule, CODE_FORM_VARIANT, admitted no candidate)",
+   "bound_proven": false,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "none",
+   "blocked_on_why": "method layer (rsi-v1 layers.method_layer_cycles_may_change: resolution, extraction and readout mapping); the adoption rule decides",
+   "fix": "per row: the fix-class mention v4 left unresolved or newly AMBIGUOUS, or the other end's own cause",
+   "notes": "RSI-2 T0 already treated 'RSI-1 leftovers' (runs/RSI-2/leftovers.json, commit 27e6932), outside this probe's read list: reconcile before a cycle takes this target. Resolution v4 made 9 r3e mentions newly AMBIGUOUS (quarantine-counts census)",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 36,
+    "hits": 11,
+    "unit": "rows",
+    "command": "py -B -I audit.py  (cwd <work>/audits/blocked-2)",
+    "sha": "51ae3e9",
+    "date": "2026-10-13",
+    "rows_est": 0,
+    "other_end_open_share": 0.0909,
+    "rows_est_other_end_only": 10,
+    "open_only_for_a_missing_variable_place": 2,
+    "counted": "hits whose other end resolves (entity targets: the r3e/r3f diagnosis's other_end state; PLACE: the statement's entity ends) and whose places pass r3_store's place and measure checks on replay (a null place passes unless the end carries a measure and is not a cell population or region; a named place must have passed at the build), less rows whose quote already carries an rsi3/rsi4 candidate in store/rsi4; rows_est_other_end_only is audit #1's count",
+    "audit": "<work>/audits/blocked-2/audit.json",
+    "audit_sha256": "c6bfc447806723be038548ac1ab367e99415e2c8a922cb9895a6e5892619371e",
+    "n_differs_from_rows": "the audit's frame n 36 is not this entry's rows 30"
+   },
+   "expected_rows": 0
+  },
+  {
+   "rank": null,
+   "target": "R1_COVERAGE_PROTEINS",
+   "family": "R1_COVERAGE",
+   "diagnosis_scope": "STORE_COVERAGE",
+   "lane": 1,
+   "rows": 35,
+   "rows_unit": "frame entities (uniprot:/fam: ends of store/rsi4 statements with no R1 end in store/v3 or store/r1cov); expected_rows is in rows: new R1 edges whose both ends are store entities",
+   "rows_basis": "uniprot:/fam: ends (var: stripped to its entity) of store/rsi4 statements-b with no R1 statement end (var: stripped) in store/v3 statements-b.jsonl.gz or store/r1cov statements-b.jsonl",
+   "yield": {
+    "basis": "MIXED (SIGNOR AUDIT; ChEMBL SAMPLE; UniProt AUDIT)",
+    "command": "py -B -I audit.py  (cwd <work>/audits/r1-proteins)",
+    "date": "2026-10-14",
+    "rows_est": 0,
+    "sha": "09901f017ad83a4e95b1b192618e949c2d340b18",
+    "sources_missing": [],
+    "unit": "new R1 edges whose both ends are store entities",
+    "n": 35,
+    "hits": 0,
+    "by_source": {
+     "chembl": {
+      "basis": "SAMPLE",
+      "command": "py -B -I audit.py  (cwd <work>/audits/r1-proteins)",
+      "date": "2026-10-14",
+      "hits": 0,
+      "n": 20,
+      "new_drug_edges_est": 319,
+      "new_drug_edges_in_sample": 304,
+      "new_drugs_in_sample": 304,
+      "rows_est": 0,
+      "rows_in_sample": 0,
+      "sha": "09901f017ad83a4e95b1b192618e949c2d340b18",
+      "status": "DONE",
+      "unit": "edges (drug -> frame protein, drug already a store entity); rows_est = rows_in_sample x 21 / 20 frame accessions (linear extrapolation)"
+     },
+     "signor": {
+      "basis": "AUDIT",
+      "command": "py -B -I audit.py  (cwd <work>/audits/r1-proteins)",
+      "date": "2026-10-14",
+      "edges": 0,
+      "hits": 0,
+      "input_sha256": "c18493f43ed48c3ab7d4e67ab742f0d0289e0f0d7c6449ab7223bc563df68401",
+      "n": 35,
+      "rows_est": 0,
+      "sha": "09901f017ad83a4e95b1b192618e949c2d340b18",
+      "status": "DONE",
+      "unit": "SIGNOR rows admissible under unchanged rules, other end a store entity (n: frame entities; hits: frame entities with such a row)"
+     },
+     "uniprot_ca": {
+      "basis": "AUDIT",
+      "command": "py -B -I audit.py  (cwd <work>/audits/r1-proteins)",
+      "date": "2026-10-14",
+      "hits": 7,
+      "n": 21,
+      "rows_est": 0,
+      "rows_in_sample": 0,
+      "sha": "09901f017ad83a4e95b1b192618e949c2d340b18",
+      "status": "DONE",
+      "unit": "edges (enzyme -> ChEBI participant already a store entity), hits: enzymes with Rhea annotations"
+     }
+    },
+    "audit": "<work>/audits/r1-proteins/audit.json",
+    "audit_sha256": "82c304a982616bc37d3545ecd562bd410d01eb98416fb1a673377c6ee3948d00"
+   },
+   "expected_rows": 0
+  },
+  {
+   "rank": 2,
+   "target": "READOUT_REVIEW_RSI2",
+   "family": "READOUT",
+   "diagnosis_scope": "READOUT_TABLE_PANEL",
+   "quarantine_reasons": [
+    "UNMAPPED_READOUT"
+   ],
+   "readout_cause": "NO_PHRASE",
+   "inventory_state": "TO_REVIEW",
+   "rows": 711,
+   "rows_basis": "RSI-2 inventory (rsi1 quarantine)",
+   "distinct_names": 521,
+   "phrases": 512,
+   "upper_bound": 711,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(ph['rows'] for ph in L('runs/RSI-2/inventory.json')['phrases'] if ph['state']=='TO_REVIEW'))\"",
+   "bound_basis": "every row of a TO_REVIEW phrase (a perfect review enters every phrase for some construct)",
+   "bound_proven": true,
+   "cost_class": "paid (panel)",
+   "price_usd": 9.0,
+   "items": 3559,
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "the RSI-2 readout review ($9.00, review-price.json) needs an owner box (RSI-1 decisions, commit 9d1fc00)",
+   "fix": "run the RSI-2 review set (3,559 items, 512 phrases) under the unchanged readout-review task; entered phrases extend the readout table",
+   "notes": "cut points: 80% of the 711 rows for $6.54, 50% for $2.77 (review-price.json)",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-2",
+    "hits": 45,
+    "rows_admitted": 40,
+    "rows_est": 40,
+    "rows_new_expected": {
+     "low": 151,
+     "high": 267
+    },
+    "held_by_reason": {
+     "AMBIGUOUS_SUBJECT": 5,
+     "STATE_WITHOUT_REGIMEN": 8,
+     "UNRESOLVED_SUBJECT": 197,
+     "UNRESOLVED_SUBJECT_PLACE": 7,
+     "VARIABLE_WITHOUT_PLACE": 6
+    },
+    "listed": {
+     "CHAIN10": 2,
+     "MULTI_CONFLICT": 2
+    },
+    "unit": "quarantined rows (statements = rows \u00d7 entered constructs)",
+    "hits_basis": "store/rsi2/manifest.json counts",
+    "verdict": "ADOPTED (D-191)",
+    "review": "registry/review-rsi-2-2026-10-24.json",
+    "review_sha256": "40f2be7ff809a22d998a81f48857df1cc8444e08a95e126b62daf495066f81db",
+    "ruled_by": "D-192"
+   }
+  },
+  {
+   "rank": 4,
+   "target": "VALIDATION_M05",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "VALIDATION_M05"
+   ],
+   "rows": 355,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 342,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 355,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('VALIDATION_M05',)))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any (count bound)",
+   "bound_proven": true,
+   "cost_class": "paid (extraction)",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "spends money: a panel or extraction run needs an owner box (RSI-1 decisions, commit 9d1fc00)",
+   "fix": "the binding quantity must come from the paper: a targeted re-extraction task (a new registered prompt); relaxing M05 instead would need an owner ratification",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-11",
+    "rows_in_scope": 393,
+    "rows_admitted": 342,
+    "statements": 342,
+    "held_by_reason": {
+     "F2_HOLD": 8,
+     "F2_HOLD+TARGET_SHAPE_HOLD": 9,
+     "SUBUNIT_HOLD": 1,
+     "TARGET_SHAPE_HOLD": 33
+    },
+    "source": "store/rsi11/manifest.json",
+    "source_sha256": "35cb551aa8fcead275678e7253fa86eec10c434011070dc32134127cf51fffdb",
+    "verdict": "ADOPTED (D-236)",
+    "review": "registry/review-rsi-11-2026-10-26.json",
+    "review_sha256": "6304b2a17f5bf1b6f5b3c8d65c692ec506850bfe4505227afed423f921cf93fd",
+    "ruled_by": "D-238"
+   },
+   "status": "CLOSED_BY_CYCLE"
+  },
+  {
+   "rank": 6,
+   "target": "READOUT:AS_SUBJECT",
+   "family": "READOUT",
+   "diagnosis_scope": "READOUT_TABLE_PANEL",
+   "quarantine_reasons": [
+    "UNMAPPED_READOUT"
+   ],
+   "readout_cause": "AS_SUBJECT",
+   "rows": 251,
+   "rows_basis": "store rsi1 quarantine-counts",
+   "distinct_names": 113,
+   "upper_bound": 251,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p.get('unmapped_readouts_by_cause',{}).get('AS_SUBJECT',0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values()))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "paid (panel)",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "a behaviour measure as subject ('exercise', 'seizures') is outside the map's statement shape; admitting it is a design decision before any panel spend",
+   "fix": "a ratified statement shape for behaviour-as-cause, then construct mapping for the phrases",
+   "yield_audit_2026_10_25": {
+    "basis": "BOUND",
+    "rows_est_upper": 18,
+    "rows": 251,
+    "note": "subject phrases known to the readout tables: locomotion 9, tardive dyskinesia 9",
+    "source": "orchestrator, D-211"
+   }
+  },
+  {
+   "rank": 13,
+   "target": "RSI1_CANDIDATES_AWAITING_JUDGING",
+   "family": "JUDGING",
+   "quarantine_reasons": [],
+   "rows": 67,
+   "rows_basis": "store rsi1 manifest new_candidates (label RSI1_CANDIDATE; inert until judged)",
+   "distinct_names": null,
+   "distinct_names_note": "not in the read list; the v4 rules resolved 98 mentions (an upper bound on the names behind the candidates)",
+   "by_rule": {
+    "CHEMBL_SPELLING_VARIANT": 35,
+    "FAMPLEX_FAMILY_NAME": 3,
+    "FAMPLEX_FAMILY_OVER_DESCENDANTS": 17,
+    "SYMBOL_VARIANT": 12
+   },
+   "upper_bound": 67,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('store/rsi1/manifest.json')['new_candidates'])\"",
+   "bound_basis": "every candidate passes the unchanged gate",
+   "bound_proven": true,
+   "cost_class": "paid (panel)",
+   "registry_change": false,
+   "blocked_on": "owner box",
+   "blocked_on_why": "judging spends only under an owner box (rsi-v1 adoption_rule; RSI-1 decisions, commit 9d1fc00)",
+   "fix": "run the unchanged gate on the 67 candidates",
+   "notes": "price is outside this probe's read list",
+   "note_2026_10_25": "not a distinct lane: every store statement is panel NOT_JUDGED; judging is the whole store's paid gate (D-211)"
+  },
+  {
+   "rank": 21,
+   "target": "LOOKUP_STOP:LOOKUP_CAP",
+   "family": "ENTITY",
+   "diagnosis_scope": "LOOKUP",
+   "rows": 30,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 18,
+   "by_kind": {
+    "CELL_POPULATION": 7,
+    "PROTEIN": 20,
+    "PROTEIN_FAMILY_OR_COMPLEX": 3
+   },
+   "other_end_state": {
+    "AMBIGUOUS": 1,
+    "RESOLVED": 23,
+    "UNRESOLVED": 6
+   },
+   "upper_bound": 29,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['LOOKUP_STOP:LOOKUP_CAP']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 with lookups",
+   "registry_change": false,
+   "blocked_on": "owner box",
+   "blocked_on_why": "rsi-v1 layers: a cycle changes the network layer and caps only within an owner box; this fix needs lookups the cache does not hold",
+   "fix": "resume the stopped lookups on a warm cache (same caps) or under a raised cap",
+   "notes": "rows are r3f's before resolution v4; the rsi1 census still holds 28 r3f LOOKUP_CAP mentions and 1 new r3e DRUG LOOKUP_CAP mention (manifest lookup_stops_by_part)",
+   "yield_audit_2026_10_25": {
+    "basis": "BOUND",
+    "pending_lookups": 31,
+    "pending_lookups_by_part": {
+     "r3e": 1,
+     "r3f": 30
+    },
+    "pending_lookups_at": "rsi2 run1",
+    "rows_est_upper": 23,
+    "status": "NOT_A_LANE",
+    "status_basis": "D-107: no fetch lane",
+    "source": "orchestrator, D-211"
+   }
+  },
+  {
+   "rank": 22,
+   "target": "NO_SITE",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "NO_SITE"
+   ],
+   "rows": 23,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 17,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 23,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('NO_SITE',)))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any (count bound)",
+   "bound_proven": true,
+   "cost_class": "paid (extraction)",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "spends money: a panel or extraction run needs an owner box (RSI-1 decisions, commit 9d1fc00)",
+   "fix": "re-extract the site from the paper (a new registered prompt)"
+  },
+  {
+   "rank": 23,
+   "target": "REGISTERED_CLASS:PROCEDURE",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 17,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 8,
+   "by_kind": {
+    "DRUG": 7,
+    "REGION": 10
+   },
+   "other_end_state": {
+    "BEHAVIOUR_MEASURE": 4,
+    "RESOLVED": 12,
+    "UNRESOLVED": 1
+   },
+   "upper_bound": 17,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:PROCEDURE']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (procedure)"
+  },
+  {
+   "rank": 24,
+   "target": "REGISTERED_CLASS:DIET",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 16,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 3,
+   "by_kind": {
+    "DRUG": 16
+   },
+   "other_end_state": {
+    "RESOLVED": 15,
+    "UNRESOLVED": 1
+   },
+   "upper_bound": 16,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:DIET']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (diet)"
+  },
+  {
+   "rank": 26,
+   "target": "STATE_WITHOUT_REGIMEN",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "STATE_WITHOUT_REGIMEN"
+   ],
+   "rows": 14,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 14,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 14,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('STATE_WITHOUT_REGIMEN',)))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any (count bound)",
+   "bound_proven": true,
+   "cost_class": "paid (extraction)",
+   "registry_change": true,
+   "blocked_on": "owner box",
+   "blocked_on_why": "spends money: a panel or extraction run needs an owner box (RSI-1 decisions, commit 9d1fc00)",
+   "fix": "re-extract the regimen behind the state (a new registered prompt)"
+  },
+  {
+   "rank": 28,
+   "target": "READOUT_EXCLUDED_ON_PURPOSE",
+   "family": "READOUT",
+   "diagnosis_scope": "READOUT_TABLE_PANEL",
+   "quarantine_reasons": [
+    "UNMAPPED_READOUT"
+   ],
+   "readout_cause": "NO_PHRASE",
+   "inventory_state": "EXCLUDED_ON_PURPOSE",
+   "rows": 7,
+   "rows_basis": "RSI-2 inventory",
+   "distinct_names": 2,
+   "phrases": 2,
+   "upper_bound": 7,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(ph['rows'] for ph in L('runs/RSI-2/inventory.json')['phrases'] if ph['state']=='EXCLUDED_ON_PURPOSE'))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "paid (panel)",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "readout_v5 excludes these phrases on purpose; sending them changes that rule",
+   "fix": "ratify an exception, then judge the phrases"
+  },
+  {
+   "rank": 29,
+   "target": "REGISTERED_CLASS:NON_NEURONAL",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 7,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 3,
+   "by_kind": {
+    "CELL_POPULATION": 7
+   },
+   "other_end_state": {
+    "RESOLVED": 7
+   },
+   "upper_bound": 7,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:NON_NEURONAL']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (non neuronal)"
+  },
+  {
+   "rank": 30,
+   "target": "PLACE_CLASS:PROCEDURE",
+   "family": "PLACE",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 6,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 4,
+   "by_kind": {
+    "PLACE": 6
+   },
+   "upper_bound": 6,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('runs/RSI-1/diagnosis.json')['causes']['PLACE_CLASS:PROCEDURE']['mentions'])\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered place class (procedure)"
+  },
+  {
+   "rank": 32,
+   "target": "PLACE_CLASS:VAGUE",
+   "family": "PLACE",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 3,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 2,
+   "by_kind": {
+    "PLACE": 3
+   },
+   "upper_bound": 3,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(L('runs/RSI-1/diagnosis.json')['causes']['PLACE_CLASS:VAGUE']['mentions'])\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered place class (vague)"
+  },
+  {
+   "rank": 34,
+   "target": "READOUT:RELATION",
+   "family": "READOUT",
+   "diagnosis_scope": "READOUT_TABLE_PANEL",
+   "quarantine_reasons": [
+    "UNMAPPED_READOUT"
+   ],
+   "readout_cause": "RELATION",
+   "rows": 1,
+   "rows_basis": "store rsi1 quarantine-counts",
+   "distinct_names": 1,
+   "upper_bound": 1,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p.get('unmapped_readouts_by_cause',{}).get('RELATION',0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values()))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "the relation (MODULATES_POSITIVELY) is quarantined by a registered relation rule",
+   "fix": "a ratified relation-to-readout rule"
+  },
+  {
+   "rank": 35,
+   "target": "REGISTERED_CLASS:NON_ANATOMICAL",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 1,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 1,
+   "by_kind": {
+    "REGION": 1
+   },
+   "other_end_state": {
+    "UNRESOLVED": 1
+   },
+   "upper_bound": 1,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:NON_ANATOMICAL']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (non anatomical)"
+  },
+  {
+   "rank": 36,
+   "target": "REGISTERED_CLASS:VAGUE",
+   "family": "ENTITY",
+   "diagnosis_scope": "NOT_AN_ENTITY_OF_THE_KIND",
+   "rows": 1,
+   "rows_basis": "RSI-1 diagnosis (stores r3e+r3f before resolution v4)",
+   "distinct_names": 1,
+   "by_kind": {
+    "REGION": 1
+   },
+   "other_end_state": {
+    "RESOLVED": 1
+   },
+   "upper_bound": 1,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print((lambda c:c['mentions']-c['other_end_state'].get('AMBIGUOUS',0))(L('runs/RSI-1/diagnosis.json')['causes']['REGISTERED_CLASS:VAGUE']))\"",
+   "bound_basis": "diagnosis rows minus rows whose other end is AMBIGUOUS: fixing an unresolved name does not disambiguate the other end. Rows whose other end is UNRESOLVED stay in (both ends may share the cause); BEHAVIOUR_MEASURE other ends stay in",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "reverses a registered exclusion (scope NOT_AN_ENTITY_OF_THE_KIND): what kinds of thing the map admits is a maintainer decision, not a cycle's",
+   "fix": "reverse or narrow the registered class (vague)"
+  },
+  {
+   "rank": 37,
+   "target": "VALIDATION_M04",
+   "family": "NOT_RESOLUTION",
+   "diagnosis_scope": "NOT_RESOLUTION",
+   "quarantine_reasons": [
+    "VALIDATION_M04"
+   ],
+   "rows": 1,
+   "rows_basis": "store rsi1 quarantine-counts (after resolution v4)",
+   "rows_before_rsi1": 1,
+   "distinct_names": null,
+   "distinct_names_note": "not a name cause (the diagnosis records 0)",
+   "upper_bound": 1,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(p['quarantined'].get(r,0) for p in L('store/rsi1/quarantine-counts.json')['parts'].values() for r in ('VALIDATION_M04',)))\"",
+   "bound_basis": "all rows: no other-end or row-level data in the read list excludes any (count bound)",
+   "bound_proven": true,
+   "cost_class": "$0 offline",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "changes a registered validation rule",
+   "fix": "relax or amend validation rule M04",
+   "notes": "M04's definition is outside this probe's read list"
+  },
+  {
+   "rank": 38,
+   "target": "READOUT_JUDGED_ALL_SEVEN",
+   "family": "READOUT",
+   "diagnosis_scope": "READOUT_TABLE_PANEL",
+   "quarantine_reasons": [
+    "UNMAPPED_READOUT"
+   ],
+   "readout_cause": "NO_PHRASE",
+   "inventory_state": "JUDGED_ALL_SEVEN",
+   "rows": 706,
+   "rows_basis": "RSI-2 inventory",
+   "distinct_names": 361,
+   "phrases": 348,
+   "upper_bound": 0,
+   "upper_bound_command": "py -B -c \"import sys,json;sys.path.insert(0,'discovery/mechmap/tools');import rsi1_guard as G;G.install(network=False);L=lambda p:json.load(open('discovery/mechmap/'+p,encoding='utf-8'));print(sum(ph['rows'] for ph in L('runs/RSI-2/inventory.json')['phrases'] if ph['state']=='JUDGED_ALL_SEVEN' and ph['constructs_to_judge']))\"",
+   "bound_basis": "rows of JUDGED_ALL_SEVEN phrases with a construct still to judge: every one was judged against all seven constructs (reviews v2-v5) and entered for none, so under the standing verdicts no fix admits a row",
+   "bound_proven": true,
+   "upper_bound_if_rejudged": 706,
+   "price_usd_if_rejudged": 6.16,
+   "cost_class": "paid (panel)",
+   "registry_change": true,
+   "blocked_on": "owner ratification",
+   "blocked_on_why": "re-judging changes readout_v5's candidate rule and re-asks settled verdicts (rsi-v1: a cycle never tunes to the panel's verdicts)",
+   "fix": "none under the registered rule"
+  },
+  {
+   "rank": null,
+   "target": "STORE_SUBTYPE_PAREN",
+   "family": "STORE_PRECISION",
+   "diagnosis_scope": "STORE_PRECISION",
+   "rows": 1,
+   "rows_unit": "store/rsi4 statements with an end R-SUBTYPE-PAREN quarantines",
+   "rows_basis": "rsi6_rules.store_subtype_paren (rsi6-rules/v1.2): a mention '<name>(<one capital or digit>)', no space, resolved to chebi:; end names from work/rsi4/build mentions; 0 store rows without a mention row; py -B discovery/mechmap/tools/rsi6_yields.py --check",
+   "ruling": "D-034 ruling 1 (R-SUBTYPE-PAREN); RSI-6 does not change store/rsi4, a later cycle corrects these rows",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-8b",
+    "hits": 1,
+    "rows_est": 1,
+    "fix": "MARK_KEYED_QUARANTINE: the statement leaves store/rsi8b by the store-precision audit's own per-statement mark (P5), quarantined with reason SUBTYPE_PAREN and never re-resolved (P1)",
+    "unit": "store/rsi6 statements (one per stmt_id) quarantined in store/rsi8b: hits are realised removals",
+    "hits_basis": "metrics.json M3.removed with reason SUBTYPE_PAREN; its stmt_ids equal this entry's stmt_rows; expected_rows stays null (a precision target removes statements)",
+    "by_class": {
+     "R-SUBTYPE-PAREN": 1
+    },
+    "by_origin": {
+     "BASE": 1
+    },
+    "marks_check": {
+     "NOT_IN_THE_CHECK": 1
+    },
+    "marks_check_ruling": "D-051: gate PASS, NOT_CONFIRMED none",
+    "command": "py -B discovery/mechmap/tools/rsi8b_yields.py --check; py -B discovery/mechmap/tools/rsi8b_store.py --check",
+    "sha": "31e3d1d",
+    "date": "2026-10-19",
+    "inputs_sha256_16": {
+     "runs/RSI-8b/metrics.json": "8ab53d21af3d6195"
+    },
+    "note": "realised by RSI-8b (inert store, unwired), built at 31e3d1d and re-checked by the orchestrator with its own code (D-052); a dated data correction of known statements keyed on the audit's own marks (D-045), not a rule: a future build is not covered by it",
+    "n": 1
+   },
+   "stmt_rows": [
+    {
+     "stmt_id": "S-c2dee5b711234f27",
+     "pmid": "12351741",
+     "ends": [
+      {
+       "role": "SUBJECT",
+       "as_written": "GABA(B)",
+       "id": "chebi:16865"
+      }
+     ]
+    }
+   ],
+   "expected_rows": null
+  },
+  {
+   "rank": null,
+   "target": "STORE_SUBTYPE_DROP",
+   "family": "STORE_PRECISION",
+   "diagnosis_scope": "STORE_PRECISION",
+   "rows": 119,
+   "rows_unit": "store/rsi4 statements whose worst R-SUBTYPE-DROP mention the audit marks a real cell-subtype loss (a named class or an activity-defined subset, not subregion only) or another resolution error",
+   "rows_basis": "R-SUBTYPE-DROP (rsi6_rules.subtype_drops(statement-as-named, row, fixes=[], names=rsi6_rules.slice_names()), rsi6-rules/v1.4) over store/rsi4, per-case marks of the store-precision audit; py -B discovery/mechmap/tools/rsi7_yields.py --check",
+   "ruling": "D-038: the real cell-subtype losses and OTHER_RESOLUTION_ERROR rows are corrected by quarantine in the inert store/rsi7 (RSI-7) under a refined test (R-SUBTYPE-DROP-v2), never by re-resolving; store/rsi4 is unchanged",
+   "yield": {
+    "basis": "CYCLE",
+    "cycle": "RSI-8b",
+    "hits": 119,
+    "rows_est": 119,
+    "fix": "MARK_KEYED_QUARANTINE: the statement leaves store/rsi8b by the store-precision audit's own per-statement mark (P5), quarantined with reason SUBTYPE_DROPPED_BY_MARK and never re-resolved (P1)",
+    "unit": "store/rsi6 statements (one per stmt_id) quarantined in store/rsi8b: hits are realised removals",
+    "hits_basis": "metrics.json M3.removed with reason SUBTYPE_DROPPED_BY_MARK; its stmt_ids equal this entry's stmt_rows; expected_rows stays null (a precision target removes statements)",
+    "by_class": {
+     "OTHER_RESOLUTION_ERROR": 17,
+     "named class (patch/matrix, cell class, pathway, lesion state)": 91,
+     "subset only": 11
+    },
+    "by_origin": {
+     "BASE": 112,
+     "RSI1_CANDIDATE": 6,
+     "RSI4_CANDIDATE": 1
+    },
+    "marks_check": {
+     "NOT_IN_THE_CHECK": 72,
+     "OTHER CONFIRMED": 17,
+     "SAMPLE CONFIRMED": 30
+    },
+    "marks_check_ruling": "D-051: gate PASS, NOT_CONFIRMED none",
+    "command": "py -B discovery/mechmap/tools/rsi8b_yields.py --check; py -B discovery/mechmap/tools/rsi8b_store.py --check",
+    "sha": "31e3d1d",
+    "date": "2026-10-19",
+    "inputs_sha256_16": {
+     "runs/RSI-8b/metrics.json": "8ab53d21af3d6195"
+    },
+    "note": "realised by RSI-8b (inert store, unwired), built at 31e3d1d and re-checked by the orchestrator with its own code (D-052); a dated data correction of known statements keyed on the audit's own marks (D-045), not a rule: a future build is not covered by it",
+    "n": 119,
+    "supersedes": {
+     "AUDIT": {
+      "basis": "AUDIT",
+      "n": 657,
+      "hits": 119,
+      "rows_est": 119,
+      "unit": "store/rsi4 statements (one per stmt_id); n is the statements the RSI-6 token test refuses",
+      "by_class": {
+       "named class (patch/matrix, cell class, pathway, lesion state)": 91,
+       "subset only": 11,
+       "OTHER_RESOLUTION_ERROR": 17
+      },
+      "by_origin": {
+       "BASE": 112,
+       "RSI1_CANDIDATE": 6,
+       "RSI3_CANDIDATE": 0,
+       "RSI4_CANDIDATE": 1
+      },
+      "counting": "a statement takes its worst mention (audit.py judge(): REAL_WORDS, FP_WORDS, SUBREGION_EXP, PATH_OF, OVERRIDES); class as audit.py real_statements_by_class; recounted from the audit's cases and checked against its totals",
+      "command": "py -B -I audit.py  (cwd <work>/audits/store-precision)",
+      "sha": "bd93ec7",
+      "date": "2026-10-14",
+      "audit": "<work>/audits/store-precision/audit.json",
+      "audit_sha256": "89846a8bc28ff93645e36f2862b4570db74cad93b211061bc7ede1ecb5a8c3ca"
+     }
+    }
+   },
+   "stmt_rows": [
+    "S-003d57b44ad97063",
+    "S-01fb96813150eaa4:p2",
+    "S-09a8a236e47ce836:c1",
+    "S-09a8a236e47ce836:c2",
+    "S-0e66e57b2cafa166",
+    "S-0f56bbb5838f4b7f",
+    "S-10e86979cf0a12a8",
+    "S-11f1f26d097b8f19",
+    "S-1545bf3d54d03e94",
+    "S-1659be5de9c769e8",
+    "S-1b93127a9472d685",
+    "S-1d6f7c5c899fd0f2",
+    "S-1f7b5f431106204f",
+    "S-23f603f8f8a1c166",
+    "S-2529ab1f52d995fe",
+    "S-276c607163bb3ed8",
+    "S-2efc83c42ef3de18",
+    "S-2ff575ea6d475e38",
+    "S-31ecb8f85d4be17a",
+    "S-33b05aaa238248e2",
+    "S-33c533711b49fbfc",
+    "S-345a11ed198278e2",
+    "S-3603747fe0c10b2b",
+    "S-37e9f53a6c2f1d7b:c1",
+    "S-37e9f53a6c2f1d7b:c2",
+    "S-3a4edf71749e993c",
+    "S-3f261d4fa728adc0",
+    "S-3fecebaa568812f2",
+    "S-44621eb0cb215413",
+    "S-47cc4f56e2a15df4:c1",
+    "S-47cc4f56e2a15df4:c2",
+    "S-4b5846e39bb06b40",
+    "S-4c6eb03203862f2a",
+    "S-54474e5bb3cff9f9",
+    "S-5501704f7e2dcac5",
+    "S-583630b74635817e",
+    "S-5901b4030e0e7f86",
+    "S-59fa6b882e6918ff",
+    "S-68b307f3752f8725:c1",
+    "S-68b307f3752f8725:c2",
+    "S-6b5f6b93bb9e9373",
+    "S-6c814b03311f475a",
+    "S-6d138ebd17186e11",
+    "S-6dcc20f456d5670f",
+    "S-7275d08f370a8342",
+    "S-72abf9071ff3ebce",
+    "S-78977c01b7e450d5",
+    "S-78d9b34b3c2bf297",
+    "S-78fff85d6f1504b3",
+    "S-7a36690d0118dedf",
+    "S-7b0e52ecb5330662",
+    "S-7b874a9d57118cfd",
+    "S-801d635110d10153",
+    "S-822974c4cb90332c",
+    "S-883f23fdf136fb80",
+    "S-88f8240e57a99fec",
+    "S-8a1bb55155fbeb2c",
+    "S-8ddd58f7cdabfd6a",
+    "S-8fea837d5067794f",
+    "S-92f95116c1223853",
+    "S-942b6d65de95adb5:c1",
+    "S-942b6d65de95adb5:c2",
+    "S-94c8bb6df32a82e9",
+    "S-95394c18b87b6843",
+    "S-9963c2d16ffe6daa",
+    "S-9b76cc76a3949d9d",
+    "S-a134372e1069bca5",
+    "S-a5e5644f60f494d7",
+    "S-a7ddf7d11bb23c4c",
+    "S-b16cad9cf22cfeae",
+    "S-b4b6dd56d2674c90",
+    "S-b75bd86b8c5449b5",
+    "S-bc4c9bfb0c0995bf",
+    "S-bdaec433d5c5fe49",
+    "S-bdc11416632a9526",
+    "S-c226fadf1414b8b6",
+    "S-c36ef132a883e637",
+    "S-c5d38c6db4049065",
+    "S-c7ee542e68c6c83d:c1",
+    "S-c7ee542e68c6c83d:c2",
+    "S-c8b8b9155a12714a",
+    "S-c98280e5a82048b1",
+    "S-cabd78dbd7e50e38",
+    "S-cb57608369f065b0",
+    "S-cc1a84ecd0826cab",
+    "S-cd5e2daf76395799",
+    "S-cdc406c5e0856621",
+    "S-cdfe95f70e7cd047",
+    "S-ce4b099525d4ffc3",
+    "S-cee1ff2e0a71fc47",
+    "S-d42ac133b6417d00:p1",
+    "S-d6046467814885ad",
+    "S-d68094b0254bd1e0",
+    "S-d8659ca65e660698",
+    "S-dc7369e8544331aa",
+    "S-dd54edd69d49152b",
+    "S-dd923cd98d96f84c:c1",
+    "S-dd923cd98d96f84c:c2",
+    "S-dd923cd98d96f84c:c3",
+    "S-deabb542e1ee16ea",
+    "S-dfe0cd40d398a3fa",
+    "S-e144f5a3d5830c27",
+    "S-e38b3b3f33c25064",
+    "S-e42a18f431efae1c",
+    "S-e85aa456bc59bc3c",
+    "S-eab2d3bd0a503bbc",
+    "S-eda3e280b0a41dbf",
+    "S-ef40c4d8981c159f",
+    "S-efdde7eef0031d37",
+    "S-f2e0eed81ba3ed35",
+    "S-f60544bc4e1f6f60",
+    "S-f75bb7219814e78d",
+    "S-f7f4938e90c09acb:c1",
+    "S-f7f4938e90c09acb:c2",
+    "S-fa369aa776f485e1",
+    "S-fba516ad802fcec9",
+    "S-fbc7c9d09d2d26f2",
+    "S-fc2d293b537f3611",
+    "S-ff08c1c51234e63a"
+   ],
+   "expected_rows": null
+  },
+  {
+   "rank": null,
+   "target": "GRANULARITY_SUBREGION",
+   "family": "STORE_PRECISION",
+   "diagnosis_scope": "STORE_PRECISION",
+   "rows": 56,
+   "rows_unit": "store/rsi4 statements whose only real loss the audit marks is a subregion (REAL_SUBTYPE_LOST, subregion only)",
+   "rows_basis": "R-SUBTYPE-DROP (rsi6_rules.subtype_drops(statement-as-named, row, fixes=[], names=rsi6_rules.slice_names()), rsi6-rules/v1.4) over store/rsi4, per-case marks of the store-precision audit; py -B discovery/mechmap/tools/rsi7_yields.py --check",
+   "ruling": "D-038: subregion-only loss is a known granularity limit of the registered region slice (r3-slice-v1); not corrected by RSI-7",
+   "blocked_on": "the next registration's slice design (region granularity of the registered slice), not a cycle",
+   "yield": {
+    "basis": "AUDIT",
+    "n": 657,
+    "hits": 56,
+    "rows_est": 56,
+    "unit": "store/rsi4 statements (one per stmt_id); n is the statements the RSI-6 token test refuses",
+    "by_class": {
+     "subregion only": 56
+    },
+    "by_origin": {
+     "BASE": 54,
+     "RSI1_CANDIDATE": 1,
+     "RSI3_CANDIDATE": 1,
+     "RSI4_CANDIDATE": 0
+    },
+    "counting": "a statement takes its worst mention (audit.py judge(): REAL_WORDS, FP_WORDS, SUBREGION_EXP, PATH_OF, OVERRIDES); class as audit.py real_statements_by_class; recounted from the audit's cases and checked against its totals",
+    "command": "py -B -I audit.py  (cwd <work>/audits/store-precision)",
+    "sha": "bd93ec7",
+    "date": "2026-10-14",
+    "audit": "<work>/audits/store-precision/audit.json",
+    "audit_sha256": "89846a8bc28ff93645e36f2862b4570db74cad93b211061bc7ede1ecb5a8c3ca"
+   },
+   "stmt_rows": [
+    "S-02f50990f4ec65d2",
+    "S-04da48c1cd83e6b9",
+    "S-0605a2f02b30ef52",
+    "S-0cc8566f4b276c4a",
+    "S-0db0ddfc60839f08:p2",
+    "S-1b12d95203eb0769",
+    "S-214c7622bb955e71:c1",
+    "S-214c7622bb955e71:c2",
+    "S-278e4676091c9a7e",
+    "S-2d8d04c33f87985b",
+    "S-31e4477dbabd4a14",
+    "S-3d7798ff27549e4e",
+    "S-3d7818c4c77e659a",
+    "S-5161139eaf5ff2fe",
+    "S-565c7d16943ee1c0",
+    "S-56b5baa63414619c",
+    "S-5d9ed9e8110a1717",
+    "S-6240dae1b51ea667",
+    "S-6fda70ef7a2b002f",
+    "S-701f360e5c6454b5",
+    "S-71afd2e0ef9e32d5",
+    "S-77bb3e468539615f",
+    "S-7bd22d60057fbe63",
+    "S-82e94a48e2d0f712",
+    "S-84b7db82bf325236",
+    "S-8a11223b9a4cfe5a",
+    "S-8fd8adcc231623e8",
+    "S-9683c545a5e00fd5",
+    "S-9fee99a22a7974c2",
+    "S-a67fafdab3af155f",
+    "S-a745505d2f1a4a21",
+    "S-a9c41b470c67e66c",
+    "S-aae131e75328e759",
+    "S-aea6b4e55771c8e2",
+    "S-aeb3fffbd14a5060",
+    "S-b075af322cc60430",
+    "S-b786faf217995896",
+    "S-baa626b9148fad67",
+    "S-bf0d3db48e3f1956",
+    "S-bf36715f1c7e67f7",
+    "S-c155cd76c709cdc3",
+    "S-c259fd2724c281e3:c1",
+    "S-c259fd2724c281e3:c2",
+    "S-c3b84f1cd0f6f335",
+    "S-c5be61437b5ad0d1",
+    "S-c5f4bf366857f832",
+    "S-cd9735ddfe138e5c",
+    "S-d0fce34c5f828fab",
+    "S-d3900c3176a049b0",
+    "S-dd38ca9b65857eed",
+    "S-e056665889c6fb61",
+    "S-e1fa48add59ad96a",
+    "S-e29f7b18bf14b918",
+    "S-ed9e50bba62cba3a",
+    "S-f43b829577fedff7",
+    "S-f517047805c70859"
+   ],
+   "expected_rows": null
+  },
+  {
+   "rank": 39,
+   "target": "RSI2_UNRESOLVED_SUBJECT",
+   "family": "RESOLUTION",
+   "quarantine_reasons": [
+    "UNRESOLVED_SUBJECT"
+   ],
+   "rows": 197,
+   "rows_basis": "RSI-2 store/rsi2 manifest held_by_reason (D-176)",
+   "yield": {
+    "basis": "BOUND",
+    "n": 197,
+    "rows_est": null,
+    "note": "a counts-only audit of the distinct subject names comes first (R6-10)"
+   },
+   "yield_audit_2026_10_24": {
+    "basis": "AUDIT",
+    "rows_est": 0,
+    "upper": 10,
+    "source": "loop audit us-yield, D-197"
+   },
+   "status": "NOT_A_LANE",
+   "ruled_by": "D-192"
+  },
+  {
+   "rank": 40,
+   "target": "MARKER_ABBREVIATION_CELL",
+   "family": "ENTITY",
+   "rows": 85,
+   "rows_basis": "frame ends (loop audit marker-yield, D-204)",
+   "yield": {
+    "basis": "AUDIT",
+    "rows_est": 5,
+    "upper": 13,
+    "firm": 2,
+    "source": "loop audit marker-yield, D-204"
+   },
+   "status": "NOT_BRIEFED",
+   "ruled_by": "D-238"
+  }
+ ]
+}

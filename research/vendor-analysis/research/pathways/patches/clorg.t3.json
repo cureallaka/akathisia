@@ -1,0 +1,353 @@
+{
+ "patch_version": "1.0",
+ "compound": "Clorgyline",
+ "add_nodes": [
+  {
+   "id": "pn_igl",
+   "label": "Intergeniculate leaflet (IGL) neurons / geniculohypothalamic tract",
+   "layer": 8,
+   "kind": "circuit",
+   "primary_id": "UBERON:0002930",
+   "xrefs": {
+    "note": "IGL projects to SCN; relays photic/non-photic information to the circadian pacemaker"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Chronic clorgyline lowers IGL neuronal firing rate in both light and dark without changing luminance-coding pattern; IGL firing is suppressed by 5-HT (5-HT1A) and melatonin, both elevated by clorgyline."
+  },
+  {
+   "id": "pn_nicotine_reward",
+   "label": "Enhanced nicotine reinforcement / motivation to self-administer nicotine",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Clorgyline alone (irreversible MAO-A inhibitor) increases nicotine intake on FR5 and potentiates reinforcement on progressive ratio. Clorgyline alone does NOT produce a nicotine locomotor response; only combined irreversible MAO-A + MAO-B blockade (clorgyline+selegiline) does. Models the non-nicotine MAOI contribution of tobacco smoke to addiction."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p30",
+   "source": "n_5ht",
+   "target": "pn_igl",
+   "type": "causes",
+   "sign": -1,
+   "quant": {
+    "metric": "IGL firing rate",
+    "value": null,
+    "unit": "decreased in light and dark",
+    "assay": "single-unit extracellular recording",
+    "species": "golden hamster"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic clorgyline",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "5-HT1A-mediated (and melatonin-receptor-mediated) suppression of IGL discharge",
+   "evidence": {
+    "grade": "E3",
+    "species": "hamster",
+    "system": "intergeniculate leaflet",
+    "citations": [
+     {
+      "id": "PMID:1933321",
+      "title": "Luminance Coding Properties of Intergeniculate Leaflet Neurons in the Golden Hamster and the Effects of Chronic Clorgyline",
+      "year": 1991
+     },
+     {
+      "id": "PMID:8313174",
+      "title": "Effects of Serotonin Agonists and Melatonin on Photic Responses of Hamster Intergeniculate Leaflet Neurons",
+      "year": 1993
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic link between clorgyline's monoamine/melatonin elevation and its circadian actions; the second citation establishes the 5-HT1A/melatonin receptor basis for IGL suppression."
+  },
+  {
+   "id": "p31",
+   "source": "pn_igl",
+   "target": "pn_circadian",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic clorgyline",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced IGL output alters photic sensitivity of the entrainment pathway (mimics IGL ablation)",
+   "evidence": {
+    "grade": "E3",
+    "species": "hamster",
+    "system": "circadian behaviour / photic phase-response",
+    "citations": [
+     {
+      "id": "PMID:1933321",
+      "title": "Luminance Coding Properties of Intergeniculate Leaflet Neurons in the Golden Hamster and the Effects of Chronic Clorgyline",
+      "year": 1991
+     },
+     {
+      "id": "PMID:9711508",
+      "title": "Decreased Sensitivity to Light of the Photic Entrainment Pathway During Chronic Clorgyline and Lithium Treatments",
+      "year": 1998
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Chronic clorgyline decreases photic sensitivity (raises threshold, lowers 1/sigma) and phase-shift magnitude, paralleling reduced IGL firing; extends the circadian branch (pn_circadian) with a defined circuit substrate."
+  },
+  {
+   "id": "p32",
+   "source": "n_da",
+   "target": "pn_nicotine_reward",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "nicotine self-administration",
+    "value": null,
+    "unit": "increased FR5 intake + potentiated progressive-ratio breakpoint",
+    "assay": "IV nicotine self-administration, 30 µg/kg/infusion",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "selegiline (MAO-B)",
+    "note": "clorgyline (MAO-A) increased reinforcement; selegiline (MAO-B) had no effect"
+   },
+   "condition": {
+    "applies_when": "chronic clorgyline 2 mg/kg/day; co-exposure to nicotine",
+    "route": "SC/minipump",
+    "dose_threshold": null
+   },
+   "via": "MAO-A inhibition raising monoaminergic (DA and 5-HT) tone that synergises with nicotine",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "nicotine self-administration & locomotion",
+    "citations": [
+     {
+      "id": "PMID:17229101",
+      "title": "Monoamine Oxidase A Rather Than Monoamine Oxidase B Inhibition Increases Nicotine Reinforcement in Rats",
+      "year": 2006
+     },
+     {
+      "id": "PMID:16395299",
+      "title": "Monoamine Oxidase Inhibitors Allow Locomotor and Rewarding Responses to Nicotine",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Primary citation is clorgyline-specific (MAO-A, not MAO-B, increases nicotine reinforcement). The second (listed) paper shows clorgyline ALONE does not enable a nicotine locomotor response — only combined irreversible MAO-A+MAO-B blockade (clorgyline+selegiline) does; 5-HT transmission is critical to that locomotor effect. Relevant to substance-use pharmacology, not a therapeutic effect."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e8",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:26825854",
+     "title": "Treatment With the MAO-A Inhibitor Clorgyline Elevates Monoamine Neurotransmitter Levels and Improves Affective Phenotypes in a Mouse Model of Huntington Disease",
+     "year": 2016
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:26825854",
+     "title": "Treatment With the MAO-A Inhibitor Clorgyline Elevates Monoamine Neurotransmitter Levels and Improves Affective Phenotypes in a Mouse Model of Huntington Disease",
+     "year": 2016
+    },
+    {
+     "id": "PMID:2117053",
+     "title": "Effects of Selective Monoamine Oxidase Inhibitors on the in Vivo Release and Metabolism of Dopamine in the Rat Striatum",
+     "year": 1990
+    },
+    {
+     "id": "PMID:18712476",
+     "title": "Characterization of Phenytoin, Carbamazepine, Vinpocetine and Clorgyline Simultaneous Effects on Sodium Channels and Catecholamine Metabolism in Rat Striatal Nerve Endings",
+     "year": 2009
+    }
+   ],
+   "reason": "Add direct striatal-DA evidence: clorgyline reduces DA deamination (↓DOPAC/HVA) and raises internal/released DA; effect is dose-dependent — 1 mg/kg reduces metabolite efflux without raising DA efflux, whereas 10 mg/kg raises basal and depolarization-evoked DA efflux to ~250% of control (a dose-switch consistent with the schema's disjoint-condition rule). MAO-A, not MAO-B, governs striatal DA metabolism.",
+   "citations": [
+    {
+     "id": "PMID:2117053",
+     "title": "Effects of Selective Monoamine Oxidase Inhibitors on the in Vivo Release and Metabolism of Dopamine in the Rat Striatum",
+     "year": 1990
+    },
+    {
+     "id": "PMID:18712476",
+     "title": "Characterization of Phenytoin, Carbamazepine, Vinpocetine and Clorgyline Simultaneous Effects on Sodium Channels and Catecholamine Metabolism in Rat Striatal Nerve Endings",
+     "year": 2009
+    },
+    {
+     "id": "PMID:6439273",
+     "title": "Release of Endogenous Dopamine From Rat Isolated Striatum: Effect of Clorgyline and (-)-Deprenyl",
+     "year": 1984
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:8293303",
+     "title": "Diurnal Variations of Serotonin and Dopamine Levels in Discrete Brain Regions of Syrian Hamsters and Their Modification by Chronic Clorgyline Treatment",
+     "year": 1993
+    },
+    {
+     "id": "PMID:2979641",
+     "title": "Chronic Clorgyline Treatment of Syrian Hamsters: An Analysis of Effects on the Circadian Pacemaker",
+     "year": 1988
+    },
+    {
+     "id": "PMID:6286039",
+     "title": "Clorgyline Delays the Phase-Position of Circadian Neurotransmitter Receptor Rhythms",
+     "year": 1982
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:8293303",
+     "title": "Diurnal Variations of Serotonin and Dopamine Levels in Discrete Brain Regions of Syrian Hamsters and Their Modification by Chronic Clorgyline Treatment",
+     "year": 1993
+    },
+    {
+     "id": "PMID:2979641",
+     "title": "Chronic Clorgyline Treatment of Syrian Hamsters: An Analysis of Effects on the Circadian Pacemaker",
+     "year": 1988
+    },
+    {
+     "id": "PMID:6286039",
+     "title": "Clorgyline Delays the Phase-Position of Circadian Neurotransmitter Receptor Rhythms",
+     "year": 1982
+    },
+    {
+     "id": "PMID:9711508",
+     "title": "Decreased Sensitivity to Light of the Photic Entrainment Pathway During Chronic Clorgyline and Lithium Treatments",
+     "year": 1998
+    }
+   ],
+   "reason": "Add the photic-sensitivity paper confirming clorgyline decreases the entrainment pathway's sensitivity to light (higher threshold, reduced phase-shift magnitude), reinforcing the circadian phenotype now given an IGL substrate (p30/p31).",
+   "citations": [
+    {
+     "id": "PMID:9711508",
+     "title": "Decreased Sensitivity to Light of the Photic Entrainment Pathway During Chronic Clorgyline and Lithium Treatments",
+     "year": 1998
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior 'cardiac/neuronal ion-channel activity of clorgyline: none found'",
+   "detail": "PMID:18712476 (rat striatal synaptosomes) DID study sodium channels: clorgyline does NOT block Na+ channels — it facilitated veratridine (Na+-channel-opener)-evoked dopamine release and raised resting DA release while lowering DOPAC. So the effect on DA is MAO-A-mediated, not a channel action, and no direct Na+/Ca2+/hERG channel block is demonstrated. Cardiac ion-channel data specifically remain absent."
+  },
+  {
+   "topic": "Clorgyline effect on the apoptotic adaptor FADD / p-FADD (cortex)",
+   "detail": "PMID:27259485 tested clorgyline directly: unlike phenelzine (MAO-A/B) and chronic desipramine/fluoxetine, clorgyline, Ro 41-1049 and rasagiline did NOT modulate cortical FADD or p-FADD/FADD ratio. So no FADD-linked anti-apoptotic/neuroplasticity edge is supported for clorgyline (negative result, confirmed retrieved)."
+  },
+  {
+   "topic": "Clorgyline and opioid (morphine) reinforcement",
+   "detail": "PMID:17157368 (excerpt only) reports clorgyline decreased BOTH morphine-reinforced and non-reinforced responding, which indicates nonspecific behavioural/rate suppression rather than a selective anti-reward action; therefore no specific opioid-reward edge was added. Corroborating clorgyline-specific data (PMID:16794857) show clorgyline attenuates morphine hyperlocomotion via MAO inhibition, again nonspecific."
+  },
+  {
+   "topic": "Clorgyline as a specific sigma-1 ligand from the dichlorophenoxy scaffold",
+   "detail": "PMID:27044839 concerns a different molecule (2-(3,4-dichlorophenoxy)-N-(2-morpholin-4-ylethyl)acetamide), a designed sigma-1 ligand sharing only the dichlorophenoxy scaffold. Its sigma binding does not transfer to clorgyline; the existing tentative sigma edge (e4) is unchanged."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "16395299",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Clorgyline ALONE did not enable a nicotine locomotor response; only combined irreversible MAO-A+MAO-B blockade (clorgyline+selegiline) did, and the effect was β2-nAChR- and 5-HT-dependent. Cited as secondary support (combination context) on the new nicotine-reinforcement edge p32; primary support is the clorgyline-alone paper PMID:17229101."
+  },
+  {
+   "pmid": "27259485",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Direct clorgyline test with a NEGATIVE result — clorgyline did not modulate cortical FADD/p-FADD. No edge; recorded as a negative in searched_not_found."
+  },
+  {
+   "pmid": "37544256",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Medicinal-chemistry/design paper on new peripheral MAO-A inhibitors; mentions clorgyline only as background context. No primary clorgyline mechanistic result to graft."
+  },
+  {
+   "pmid": "1933321",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3) evidence that chronic clorgyline lowers intergeniculate-leaflet neuronal firing; added node pn_igl and edges p30/p31 linking monoamine/melatonin elevation to the circadian phenotype."
+  },
+  {
+   "pmid": "1522016",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Methodological/radiochemistry paper ([14C]clorgyline synthesis for MAO-A autoradiography). Confirms clorgyline labels MAO-A but adds no new mechanism beyond the established primary-target edge e2."
+  },
+  {
+   "pmid": "18712476",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Ex vivo (E4) synaptosome data: clorgyline raises resting/internal DA and lowers DOPAC and facilitates veratridine-evoked DA release. Added as supporting citation on e8 and used to correct the prior ion-channel 'not found' entry (clorgyline does not block Na+ channels)."
+  },
+  {
+   "pmid": "27044839",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Results are for a different compound (a designed sigma-1 ligand) sharing only the dichlorophenoxy scaffold; per rules, findings for other compounds do not transfer to clorgyline."
+  },
+  {
+   "pmid": "17157368",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Clorgyline decreased both morphine-reinforced and non-reinforced behaviour, indicating nonspecific response suppression rather than a selective reward effect; insufficient to support a specific opioid-reward edge. Noted in searched_not_found."
+  },
+  {
+   "pmid": "7957717",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Methodological in vivo autoradiographic mapping of MAO-A distribution using [14C]clorgyline; confirms regional MAO-A binding but provides no new downstream mechanism."
+  },
+  {
+   "pmid": "33521442",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "In-silico/biological study of Aegle marmelos aegeline on MAO-A/iNOS; results pertain to aegeline, not clorgyline, and do not transfer."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

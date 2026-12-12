@@ -1,0 +1,17 @@
+{
+ "schema": "mechmap/engine-x/v6",
+ "spec": "SPEC.md §7 and §17 (v1.11); registry/review-p3e-p5u-2026-10-08.json",
+ "status": "DRAFT (P5s): registered in P5S before any on-demand judging call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "every path rule of engine-x-v5.json (and through it v4 to v1 and templates-v3); this file changes lanes and outputs only",
+ "inputs": {"store": "store v3 plus store/r3e"},
+ "lanes": "a path's lane is the set of its flags: BRIDGED (any bridge step), MULTI_READOUT, NECESSITY, SUFFICIENCY; the HEADLINE lane has none. Tables are filed by class, sign and lane, never mixed",
+ "outputs": {
+  "strata": "for each stratum (question, state, start, end construct, class, sign, lane), its paths in order of hop count, then the stmt_id sequence, at most 25 per stratum; the number of paths in the stratum is reported when enumeration finishes within 100,000 steps per stratum, else 'more than' that bound",
+  "via": "for each question, state, start and construct, every cell-population (L3) and circuit (L4) node that lies on at least one SIGNED path, by lane, with the sign of each and one shortest exemplar path; computed by forward and backward reachability over node states, without enumerating paths",
+  "storage": "no tracked output file over 20 MB; a larger output goes to MM/work/p5s/ with its sha256 and row count in metrics.json; engine/v6/run.py --check regenerates every output, tracked or not, byte for byte",
+  "summary": "per construct: the SIGNED HEADLINE paths' populations and regions, then the same for each other lane"
+ },
+ "queue": "as engine-x-v4 (reachability); verdicts from P5Y, P5Z, P5V and P5U are carried by stmt_id; only statements no earlier run judged are queued",
+ "cap_usd": 3
+}

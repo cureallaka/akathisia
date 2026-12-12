@@ -1,0 +1,166 @@
+{
+  "id": "d2-sensitivity-challenge-stratification#c4",
+  "pass": "C",
+  "round": "r3",
+  "registration": "swarm/curriculum/preregistration-passc-r3.json",
+  "registration_commit": "2f3bbcf",
+  "target": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanism_count": 4,
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ]
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "openai/gpt-6-astra",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 3052,
+      "completion_tokens": 3862,
+      "reasoning_tokens": 1034,
+      "billed_usd": 0.2147745,
+      "router_estimate_usd": 0.22361999999999999,
+      "content_chars": 14342,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.214775,
+  "response": {
+    "verdict": "WEAKENED",
+    "mechanism_verdicts": [
+      {
+        "id": "M1",
+        "verdict": "FALSIFIED",
+        "reason": "The stated ligand-independent occupancy mechanism conflates receptor binding with inhibition: agonist-occupied D2 receptors need not lose inhibitory signalling, so total occupancy cannot define the proposed universal threshold."
+      },
+      {
+        "id": "M2",
+        "verdict": "WEAKENED",
+        "reason": "Acute akathisia after brief antagonist exposure challenges chronic adaptation as a necessary cause; neither timescale separation nor the proposed longitudinal test establishes an identifiable supersensitivity parameter."
+      },
+      {
+        "id": "M3",
+        "verdict": "INSUFFICIENT",
+        "reason": "Infusion-rate effects do not isolate occupancy slope from peak exposure, and no identified evidence establishes the proposed pathway desynchronization or a symptom-generating slope threshold."
+      },
+      {
+        "id": "M4",
+        "verdict": "INSUFFICIENT",
+        "reason": "Clinical dissociation does not establish the proposed mesolimbic–nigrostriatal localization, and different or shared fitted response curves cannot by themselves distinguish separate circuits from separate readouts of one circuit."
+      }
+    ],
+    "challenges": [
+      {
+        "attack_surface": "1. Negative and null trials",
+        "claim_targeted": "M2: chronic D2 blockade and compensatory supersensitivity are necessary antecedents of akathisia.",
+        "polarity": "MIXED",
+        "argument": "A randomized emergency-department study found acute akathisia following a single administered 10-mg metoclopramide dose, with incidence differing between two-minute and fifteen-minute administration. This challenges a mechanism requiring adaptation generated over chronic treatment. It is not a definitive drug-naive falsification: an acute-dose study does not establish lifetime absence of dopamine-blocker exposure or measure pre-existing adaptation. Source: Parlak et al., 'Rate of metoclopramide infusion affects the severity and incidence of akathisia,' Emergency Medicine Journal, 2005;22:621–624.",
+        "evidence_id": "DOI:10.1136/emj.2004.014712",
+        "severity": "major",
+        "experiment_needed": "Prospectively ascertain prior dopamine-blocker exposure in patients receiving clinically indicated treatment, measure baseline vulnerability, and determine whether first-exposure akathisia occurs before any independently measurable sensitivity change. Analyze acute and tardive/withdrawal presentations separately."
+      },
+      {
+        "attack_surface": "2. The drug that should and doesn't",
+        "claim_targeted": "M1: antagonist and apomorphine responses should collapse onto a common function of total D2 occupancy.",
+        "polarity": "CONTRADICTS",
+        "argument": "An antagonist and an agonist can occupy the same receptor fraction while producing different receptor activation. Apomorphine binding therefore cannot be treated as equivalent to antagonist binding that removes tonic D2 signalling. During coadministration, an agonist can replace antagonist occupancy without materially changing total occupied fraction, yet restore signalling. This falsifies the stated occupancy-only, ligand-independent mechanism; it does not establish whether apomorphine clinically relieves akathisia. The relevant distinction between occupancy and efficacy is formalized in operational models of agonism.",
+        "evidence_id": "DOI:10.1098/rspb.1983.0093",
+        "severity": "critical",
+        "experiment_needed": "Replace total occupancy with a model distinguishing antagonist-bound, agonist-bound, and dopamine-bound receptors and their signalling efficacies. Test matched total occupancy with different ligand composition. A clinical comparison is needed to quantify symptoms, but the claimed equivalence of occupancy and blockade is already invalid."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1–M4: apomorphine challenge identifies postsynaptic striatal D2 sensitivity or a D2-specific adaptation parameter.",
+        "polarity": "MIXED",
+        "argument": "Apomorphine is not a selective postsynaptic D2 probe: it activates multiple dopamine receptor subtypes, and D2 agonism also engages autoreceptors. Exposure measurement does not remove these pharmacodynamic ambiguities. A challenge response can change because of presynaptic regulation, non-D2 dopamine receptors, or background antagonist pharmacology rather than postsynaptic D2 adaptation. Sumanirole is a D2-preferring agonist that could improve subtype discrimination, but it is not a selective postsynaptic-versus-presynaptic probe. It has been investigated in Parkinson disease; a matched-occupancy akathisia test of the proposed kind is not established here.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Compare apomorphine with a D2-preferring probe such as sumanirole under verified selectivity and exposure conditions, subject to safety review. Add cell-type-specific D2 manipulations in animals to separate autoreceptor and postsynaptic effects. No single systemic D2 agonist settles that anatomical distinction."
+      },
+      {
+        "attack_surface": "4. Anatomical and expression impossibility",
+        "claim_targeted": "M1: indirect-pathway overactivity directly produces the restless motor output.",
+        "polarity": "MIXED",
+        "argument": "Selective activation of indirect-pathway striatal neurons in mice produced movement suppression, including freezing and reduced locomotor initiation, rather than a straightforward hypermotor phenotype. That is a directional counterexample to treating indirect-pathway overactivity as a sufficient explanation of restless movement. It does not exclude an indirect contribution to human discomfort or compensatory movement, but those require additional causal steps absent from M1.",
+        "evidence_id": "DOI:10.1038/nature09159",
+        "severity": "major",
+        "experiment_needed": "Measure indirect-pathway activity alongside movement initiation and movement pattern during antagonist exposure. Determine whether akathisia-like motor activity requires additional circuits rather than following directly from indirect-pathway activation."
+      },
+      {
+        "attack_surface": "4. Anatomical and expression impossibility",
+        "claim_targeted": "M4: subjective urge localizes to mesolimbic dysregulation while motor signs localize to nigrostriatal involvement.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Different clinical outputs do not anatomically localize their generators. Shared circuitry with different downstream transformations, voluntary suppression, anxiety, sedation, or measurement thresholds can dissociate reported urge from observed movement. No receptor-expression impossibility is established, but the proposed localization is not demonstrated by dissociation alone.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Use repeated, separately scored subjective and objective outcomes with region-sensitive measurements or perturbations. Require selective alteration of one component while preserving the other after accounting for sedation, motor impairment, and reporting ability."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M1 and M3: direct/indirect pathway activity specifies a human urge-to-move state.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Rodent locomotion, freezing, stereotypy, and avoidance do not directly measure subjective akathisia. Circuit experiments can test motor mechanisms but cannot by themselves establish that a particular activity pattern generates the human interoceptive urge. The indirect-pathway manipulation cited against M1 has this limitation as well.",
+        "evidence_id": "DOI:10.1038/nature09159",
+        "severity": "major",
+        "experiment_needed": "Establish a human association between circuit measures and subjective urge independently of objective movement, parkinsonism, anxiety, and sedation. Use animal experiments only for the causal components their endpoints can measure."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M4: different response curves kill single-system mechanisms, while fixed coupling kills the two-system account.",
+        "polarity": "MIXED",
+        "argument": "These decision rules do not identify circuit architecture. One latent circuit state can produce two curves through different output gains, thresholds, delays, or rating-scale properties. Conversely, two distinct circuits can remain tightly coupled because they share drug exposure and upstream drive. Thus neither differential plateaus nor fixed coupling is the anatomical falsifier claimed. M1 and M3 would not automatically die if the symptom components decoupled.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Compare explicit shared-latent-state and separate-state models using calibrated outcome measurements and selective perturbations. Require a result that competing architectures cannot reproduce, rather than relying on curve similarity alone."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M3: rapid occupancy transitions, rather than achieved occupancy or exposure, cause akathisia.",
+        "polarity": "MIXED",
+        "argument": "The metoclopramide administration-rate study is relevant but not a selective test of this mechanism: changing infusion duration also changes early plasma concentrations and likely effect-site concentrations. Greater akathisia with faster administration can reflect a higher transient peak, not an occupancy derivative or direct/indirect desynchronization. It also does not establish that equally rapid increases and decreases have equivalent effects.",
+        "evidence_id": "DOI:10.1136/emj.2004.014712",
+        "severity": "major",
+        "experiment_needed": "Use measured pharmacokinetics and validated effect-site modelling to construct clinically acceptable profiles that distinguish slope from peak and cumulative exposure. Test positive and negative slopes separately and measure candidate circuit dynamics rather than inferring desynchronization from symptoms."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M1: occupancy equilibrates within hours, making later symptoms incompatible with an occupancy account.",
+        "polarity": "MIXED",
+        "argument": "There is no universal hours-scale equilibration across antagonists, active metabolites, and long-acting formulations. Standardizing time since the latest dose does not ensure matched exposure or matched occupancy after a regimen change. Persistence over days therefore does not, without compound-specific kinetics, prove adaptation or falsify an occupancy contribution.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Specify each compound's kinetic class, formulation, active metabolites, and effect-site equilibration. Verify comparable longitudinal exposure before interpreting persistent symptoms as pharmacodynamic memory."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M2: a slower timescale guarantees adaptation-parameter identifiability, and absence of continued drift falsifies supersensitivity.",
+        "polarity": "MIXED",
+        "argument": "Timescale separation does not guarantee structural or practical identifiability. Slow changes in metabolites, adherence, endogenous dopamine, effect-site exposure, symptom reporting, or disease state can mimic an adaptation parameter. Conversely, genuine homeostatic adaptation can reach a steady state: no drift during an observation window does not refute its presence. The prediction of continually increasing sensitivity also does not follow from homeostasis without a specified exposure-dependent equilibrium.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Specify adaptation dynamics, demonstrate parameter identifiability and recovery in simulations, and test predictions in held-out exposure histories. Include observations spanning an expected adaptation or recovery interval and an independent sensitivity measurement where feasible."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M3: no association with occupancy slope between assessments falsifies the transition-rate mechanism.",
+        "polarity": "MIXED",
+        "argument": "An average slope between sparse assessments can miss a brief transition or have the wrong sign relative to the biologically relevant interval. Circuit responses can also lag occupancy changes. A null association with that proxy is not a valid falsifier. Conversely, a slope association can arise from correlation with peak exposure and does not establish the proposed circuit mechanism.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Prespecify the relevant derivative, time window, sign dependence, and permitted lag. Obtain sufficiently dense exposure and symptom measurements, propagate occupancy uncertainty, and test slope effects conditional on occupancy level, peak exposure, and adaptation history."
+      }
+    ],
+    "summary": "M1 fails as written because it makes total D2 occupancy interchangeable with functional blockade across antagonists and an agonist; a narrower, efficacy-aware D2 mechanism remains possible. Acute antagonist-associated akathisia weakens M2 as a general explanation but does not eliminate adaptation in chronic or withdrawal presentations. Administration-rate findings are compatible with M3, yet do not isolate occupancy slope or demonstrate circuit desynchronization. M4 remains an ungrounded anatomical hypothesis, and its proposed curve-based killing conditions do not distinguish circuit architectures. The mechanisms are also not necessarily mutually exclusive: occupancy-dependent signalling, adaptation, transition dynamics, and distinct symptom outputs can coexist. No definitive negative trial of the exact proposed models was identified here; the cited evidence and mechanistic contradictions should not be mistaken for a completed systematic search."
+  },
+  "raw": "{\n  \"verdict\": \"WEAKENED\",\n  \"mechanism_verdicts\": [\n    {\n      \"id\": \"M1\",\n      \"verdict\": \"FALSIFIED\",\n      \"reason\": \"The stated ligand-independent occupancy mechanism conflates receptor binding with inhibition: agonist-occupied D2 receptors need not lose inhibitory signalling, so total occupancy cannot define the proposed universal threshold.\"\n    },\n    {\n      \"id\": \"M2\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"Acute akathisia after brief antagonist exposure challenges chronic adaptation as a necessary cause; neither timescale separation nor the proposed longitudinal test establishes an identifiable supersensitivity parameter.\"\n    },\n    {\n      \"id\": \"M3\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"Infusion-rate effects do not isolate occupancy slope from peak exposure, and no identified evidence establishes the proposed pathway desynchronization or a symptom-generating slope threshold.\"\n    },\n    {\n      \"id\": \"M4\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"Clinical dissociation does not establish the proposed mesolimbic–nigrostriatal localization, and different or shared fitted response curves cannot by themselves distinguish separate circuits from separate readouts of one circuit.\"\n    }\n  ],\n  \"challenges\": [\n    {\n      \"attack_surface\": \"1. Negative and null trials\",\n      \"claim_targeted\": \"M2: chronic D2 blockade and compensatory supersensitivity are necessary antecedents of akathisia.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"A randomized emergency-department study found acute akathisia following a single administered 10-mg metoclopramide dose, with incidence differing between two-minute and fifteen-minute administration. This challenges a mechanism requiring adaptation generated over chronic treatment. It is not a definitive drug-naive falsification: an acute-dose study does not establish lifetime absence of dopamine-blocker exposure or measure pre-existing adaptation. Source: Parlak et al., 'Rate of metoclopramide infusion affects the severity and incidence of akathisia,' Emergency Medicine Journal, 2005;22:621–624.\",\n      \"evidence_id\": \"DOI:10.1136/emj.2004.014712\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Prospectively ascertain prior dopamine-blocker exposure in patients receiving clinically indicated treatment, measure baseline vulnerability, and determine whether first-exposure akathisia occurs before any independently measurable sensitivity change. Analyze acute and tardive/withdrawal presentations separately.\"\n    },\n    {\n      \"attack_surface\": \"2. The drug that should and doesn't\",\n      \"claim_targeted\": \"M1: antagonist and apomorphine responses should collapse onto a common function of total D2 occupancy.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"An antagonist and an agonist can occupy the same receptor fraction while producing different receptor activation. Apomorphine binding therefore cannot be treated as equivalent to antagonist binding that removes tonic D2 signalling. During coadministration, an agonist can replace antagonist occupancy without materially changing total occupied fraction, yet restore signalling. This falsifies the stated occupancy-only, ligand-independent mechanism; it does not establish whether apomorphine clinically relieves akathisia. The relevant distinction between occupancy and efficacy is formalized in operational models of agonism.\",\n      \"evidence_id\": \"DOI:10.1098/rspb.1983.0093\",\n      \"severity\": \"critical\",\n      \"experiment_needed\": \"Replace total occupancy with a model distinguishing antagonist-bound, agonist-bound, and dopamine-bound receptors and their signalling efficacies. Test matched total occupancy with different ligand composition. A clinical comparison is needed to quantify symptoms, but the claimed equivalence of occupancy and blockade is already invalid.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1–M4: apomorphine challenge identifies postsynaptic striatal D2 sensitivity or a D2-specific adaptation parameter.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Apomorphine is not a selective postsynaptic D2 probe: it activates multiple dopamine receptor subtypes, and D2 agonism also engages autoreceptors. Exposure measurement does not remove these pharmacodynamic ambiguities. A challenge response can change because of presynaptic regulation, non-D2 dopamine receptors, or background antagonist pharmacology rather than postsynaptic D2 adaptation. Sumanirole is a D2-preferring agonist that could improve subtype discrimination, but it is not a selective postsynaptic-versus-presynaptic probe. It has been investigated in Parkinson disease; a matched-occupancy akathisia test of the proposed kind is not established here.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Compare apomorphine with a D2-preferring probe such as sumanirole under verified selectivity and exposure conditions, subject to safety review. Add cell-type-specific D2 manipulations in animals to separate autoreceptor and postsynaptic effects. No single systemic D2 agonist settles that anatomical distinction.\"\n    },\n    {\n      \"attack_surface\": \"4. Anatomical and expression impossibility\",\n      \"claim_targeted\": \"M1: indirect-pathway overactivity directly produces the restless motor output.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Selective activation of indirect-pathway striatal neurons in mice produced movement suppression, including freezing and reduced locomotor initiation, rather than a straightforward hypermotor phenotype. That is a directional counterexample to treating indirect-pathway overactivity as a sufficient explanation of restless movement. It does not exclude an indirect contribution to human discomfort or compensatory movement, but those require additional causal steps absent from M1.\",\n      \"evidence_id\": \"DOI:10.1038/nature09159\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure indirect-pathway activity alongside movement initiation and movement pattern during antagonist exposure. Determine whether akathisia-like motor activity requires additional circuits rather than following directly from indirect-pathway activation.\"\n    },\n    {\n      \"attack_surface\": \"4. Anatomical and expression impossibility\",\n      \"claim_targeted\": \"M4: subjective urge localizes to mesolimbic dysregulation while motor signs localize to nigrostriatal involvement.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Different clinical outputs do not anatomically localize their generators. Shared circuitry with different downstream transformations, voluntary suppression, anxiety, sedation, or measurement thresholds can dissociate reported urge from observed movement. No receptor-expression impossibility is established, but the proposed localization is not demonstrated by dissociation alone.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use repeated, separately scored subjective and objective outcomes with region-sensitive measurements or perturbations. Require selective alteration of one component while preserving the other after accounting for sedation, motor impairment, and reporting ability.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M1 and M3: direct/indirect pathway activity specifies a human urge-to-move state.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Rodent locomotion, freezing, stereotypy, and avoidance do not directly measure subjective akathisia. Circuit experiments can test motor mechanisms but cannot by themselves establish that a particular activity pattern generates the human interoceptive urge. The indirect-pathway manipulation cited against M1 has this limitation as well.\",\n      \"evidence_id\": \"DOI:10.1038/nature09159\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Establish a human association between circuit measures and subjective urge independently of objective movement, parkinsonism, anxiety, and sedation. Use animal experiments only for the causal components their endpoints can measure.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M4: different response curves kill single-system mechanisms, while fixed coupling kills the two-system account.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"These decision rules do not identify circuit architecture. One latent circuit state can produce two curves through different output gains, thresholds, delays, or rating-scale properties. Conversely, two distinct circuits can remain tightly coupled because they share drug exposure and upstream drive. Thus neither differential plateaus nor fixed coupling is the anatomical falsifier claimed. M1 and M3 would not automatically die if the symptom components decoupled.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Compare explicit shared-latent-state and separate-state models using calibrated outcome measurements and selective perturbations. Require a result that competing architectures cannot reproduce, rather than relying on curve similarity alone.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M3: rapid occupancy transitions, rather than achieved occupancy or exposure, cause akathisia.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The metoclopramide administration-rate study is relevant but not a selective test of this mechanism: changing infusion duration also changes early plasma concentrations and likely effect-site concentrations. Greater akathisia with faster administration can reflect a higher transient peak, not an occupancy derivative or direct/indirect desynchronization. It also does not establish that equally rapid increases and decreases have equivalent effects.\",\n      \"evidence_id\": \"DOI:10.1136/emj.2004.014712\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use measured pharmacokinetics and validated effect-site modelling to construct clinically acceptable profiles that distinguish slope from peak and cumulative exposure. Test positive and negative slopes separately and measure candidate circuit dynamics rather than inferring desynchronization from symptoms.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M1: occupancy equilibrates within hours, making later symptoms incompatible with an occupancy account.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"There is no universal hours-scale equilibration across antagonists, active metabolites, and long-acting formulations. Standardizing time since the latest dose does not ensure matched exposure or matched occupancy after a regimen change. Persistence over days therefore does not, without compound-specific kinetics, prove adaptation or falsify an occupancy contribution.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Specify each compound's kinetic class, formulation, active metabolites, and effect-site equilibration. Verify comparable longitudinal exposure before interpreting persistent symptoms as pharmacodynamic memory.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M2: a slower timescale guarantees adaptation-parameter identifiability, and absence of continued drift falsifies supersensitivity.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Timescale separation does not guarantee structural or practical identifiability. Slow changes in metabolites, adherence, endogenous dopamine, effect-site exposure, symptom reporting, or disease state can mimic an adaptation parameter. Conversely, genuine homeostatic adaptation can reach a steady state: no drift during an observation window does not refute its presence. The prediction of continually increasing sensitivity also does not follow from homeostasis without a specified exposure-dependent equilibrium.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Specify adaptation dynamics, demonstrate parameter identifiability and recovery in simulations, and test predictions in held-out exposure histories. Include observations spanning an expected adaptation or recovery interval and an independent sensitivity measurement where feasible.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M3: no association with occupancy slope between assessments falsifies the transition-rate mechanism.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"An average slope between sparse assessments can miss a brief transition or have the wrong sign relative to the biologically relevant interval. Circuit responses can also lag occupancy changes. A null association with that proxy is not a valid falsifier. Conversely, a slope association can arise from correlation with peak exposure and does not establish the proposed circuit mechanism.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Prespecify the relevant derivative, time window, sign dependence, and permitted lag. Obtain sufficiently dense exposure and symptom measurements, propagate occupancy uncertainty, and test slope effects conditional on occupancy level, peak exposure, and adaptation history.\"\n    }\n  ],\n  \"summary\": \"M1 fails as written because it makes total D2 occupancy interchangeable with functional blockade across antagonists and an agonist; a narrower, efficacy-aware D2 mechanism remains possible. Acute antagonist-associated akathisia weakens M2 as a general explanation but does not eliminate adaptation in chronic or withdrawal presentations. Administration-rate findings are compatible with M3, yet do not isolate occupancy slope or demonstrate circuit desynchronization. M4 remains an ungrounded anatomical hypothesis, and its proposed curve-based killing conditions do not distinguish circuit architectures. The mechanisms are also not necessarily mutually exclusive: occupancy-dependent signalling, adaptation, transition dynamics, and distinct symptom outputs can coexist. No definitive negative trial of the exact proposed models was identified here; the cited evidence and mechanistic contradictions should not be mistaken for a completed systematic search.\"\n}",
+  "timestamp": "2026-10-14T20:29:18.457Z"
+}

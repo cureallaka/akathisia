@@ -1,0 +1,31 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-6 (HANDOFF-2026-10-14.md; commits 53caa63, 134bc67, c52ab8e, b8f60b4, 6b336b5, 1554e03, 0a91acc, 2daf8b0)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {"fact": "stores", "command": "py -B discovery/mechmap/tools/rsi6_store.py --check; rsi4_store.py --check; rsi5_store.py --check", "output": "identical; identical; identical"},
+  {"fact": "rules, yields, report", "command": "py -B discovery/mechmap/tools/rsi6_rules.py --check; rsi6_yields.py --check; rsi6_report.py --check", "output": "identical; identical; REPORT.md identical"},
+  {"fact": "self-test", "command": "py -B discovery/mechmap/tools/rsi6_selftest.py", "output": "PASS"},
+  {"fact": "M5, the orchestrator's blind check of pairs-t1.json at b8f60b4 (R7-3)", "command": "the 24 expected admissions read hop by hop against their labels", "output": "OK 19; WRONG 1 ('GABA(B) activity' -> chebi:16865, the GABA molecule); UNSURE 4. The same GABA(B) error was found once in the adopted store/rsi4 (scan of store/rsi4 against mentions)"},
+  {"fact": "M5, the orchestrator's check of admissions outside its first list, at 1554e03 (R8-18)", "command": "runs/RSI-6/new-pairs.json admitted rows not in pairs-t1 expected", "output": "WRONG by claim change: 4 (arkypallidal and prototypic GPe neurons -> generic neuron; patch and matrix dMSN -> dMSN). The other new rows are OK"},
+  {"fact": "M5 after both rules, at 0a91acc", "command": "runs/RSI-6/new-pairs.json", "output": "23 admitted: OK 19, UNSURE 4 (statement content, left to the unchanged gate), WRONG 0"}
+ ],
+ "metrics": {
+  "M1": "store/rsi6 = store/rsi4's 2227 + 18 RSI6_CANDIDATE (site grammar 5, same-statement place 10, population-in-region 2, replay path 1); store/r1cg = 5 R1CG_CANDIDATE family-level BINDS (amantadine, ketamine, memantine, phencyclidine and dizocilpine -> fam:FPLX:GRIN)",
+  "M2": "see runs/RSI-6/metrics.json",
+  "M3": "0: store/rsi4, store/v3 and store/r1cov byte-identical",
+  "M4": "$0, no model call, no network request",
+  "M5": "0 WRONG after R-SUBTYPE-PAREN and R-SUBTYPE-DROP",
+  "M6": "see runs/RSI-6/metrics.json; the r1cg part has both-ends-known share 1.0 (5 of 5)",
+  "realised_vs_audit": "SITE_UNPARSED 5 (audit 6), VARIABLE_WITHOUT_PLACE 10 (8), PLACE_AMBIGUOUS 2 (2), PLACE_RESOLVES_ON_REPLAY 1 (1), R1_COMPLEX_GROUP_TARGETS 5 (8: 2 had no human affinity line and stay NO_QUANT)"
+ },
+ "decisions": [
+  {"id": "RSI6-D1", "decision": "ADOPT store/rsi6 and store/r1cg (rules v1.4) for the RSI method layer", "reason": "M1 +23, M3 0, M5 0 WRONG after two general precision rules, all checks reproduce. All stores stay inert"},
+  {"id": "RSI6-D2", "decision": "R-SUBTYPE-PAREN: a mention whose name is followed directly by a single capital letter or digit in parentheses never resolves to a small molecule", "reason": "'GABA(B)' (the GABA-B receptor) resolved to the GABA molecule. One existing instance in store/rsi4 is queued as targets.json STORE_SUBTYPE_PAREN for a later correction, never patched silently"},
+  {"id": "RSI6-D3", "decision": "R-SUBTYPE-DROP: a place-fix admission is refused when the source cell or place mention carries a content word missing from the resolved label (a token test, no list of subtype names)", "reason": "subtype-specific findings (FOXP2 in arkypallidal GPe neurons; patch vs matrix dMSN) were being generalised to all neurons of the type, which changes the claim. Its two further removals ('denervated', a lesion state; 'striatal', an adjective) are accepted"},
+  {"id": "RSI6-D4", "decision": "Interim: the unchanged registered R3 chain may read runs/P0/engagement/drugs.json inside a store build (rsi4_guard scope); cycle code never reads it", "reason": "r3_store.py:369 and :381 use it as the drug-name pool and for labels; every RSI store inherited this. drugs.json is built over seeds-v1, newdrugs-v1 and controls-v1. PUT TO THE OWNER (sheet item A3); if ruled evaluation layer, all RSI stores are rebuilt with a non-evaluation drug pool and the change measured"},
+  {"id": "RSI6-D5", "decision": "Correction to review-rsi-5-2026-10-13.json M6", "reason": "the independent check (loop audit rsi5-check) reproduced the +65 growth and the 2 merges, but not the absolute largest-component size 5095 -> 5160; it gets 9120 -> 9185 with variables stripped to their entity. The absolute figure depends on the graph definition and was recorded without one; the growth figure the adoption rested on stands"},
+  {"id": "RSI6-D6", "decision": "No further $0 cycle is briefed until the maintainer rules", "reason": "every measured $0 lane is now realised or at 0 (lane 1 R1 proteins 0; non-entity 0; code forms about 0). The remaining targets need money (judging, readout panel, re-extraction) or a ratification (C1-C7 on the maintainer's sheet). The next step that can produce a finding is judging the candidates plus a new registered milestone run, which needs the maintainer's word"},
+  {"id": "RSI6-D7", "decision": "PUSH after the standing checks", "status": "this commit"}
+ ]
+}

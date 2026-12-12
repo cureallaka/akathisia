@@ -1,0 +1,183 @@
+{
+ "patch_version": "1.0",
+ "compound": "SkQ1 Bromide",
+ "revise": [
+  {
+   "target": "e19",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Nuclear Factor-κB — A Pivotal Transcription Factor in Chronic Inflammatory Diseases",
+     "year": 1997
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Nuclear Factor-κB — A Pivotal Transcription Factor in Chronic Inflammatory Diseases",
+     "year": 1997
+    },
+    {
+     "id": null,
+     "title": "Mitochondrial Targeted Antioxidant SKQ1 Ameliorates Acute Kidney Injury by Inhibiting Ferroptosis",
+     "year": 2022
+    },
+    {
+     "id": null,
+     "title": "Mitochondria-Targeted Antioxidant SkQ1 Prevents Anesthesia-Induced Dry Eye Syndrome",
+     "year": 2017
+    }
+   ],
+   "reason": "Restates the turn-2 deferred revision as a valid JSON citation list. Adds the two SkQ1-specific studies that document NF-κB-dependent cytokine downregulation (MCP-1/TNF-α/IL-6/IL-1β/COX-2), supplementing the generic NF-κB redox-biology review. Grade stays E4 because the transcription-factor step itself is still measured only indirectly through its cytokine output.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Mitochondrial Targeted Antioxidant SKQ1 Ameliorates Acute Kidney Injury by Inhibiting Ferroptosis",
+     "year": 2022
+    },
+    {
+     "id": null,
+     "title": "Mitochondria-Targeted Antioxidant SkQ1 Prevents Anesthesia-Induced Dry Eye Syndrome",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "e12",
+   "field": "condition.applies_when",
+   "from": "oxidative stress present",
+   "to": "oxidative stress present AND non-malignant cell at low/medium NADH/NAD+ (antioxidant window)",
+   "reason": "Makes the antioxidant edge explicitly disjoint from the prooxidant edges e46 (high dose/high NADH/NAD+) and p5 (NDUFV2-mediated burst in tumor cells), so SkQ1's opposite effects on mtROS no longer appear to contradict.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Antioxidant Mechanism of Mitochondria-Targeted Plastoquinone SkQ1 Is Suppressed in Aglycemic HepG2 Cells Dependent on Oxidative Phosphorylation",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "condition.applies_when",
+   "to": "non-malignant cell under oxidative stress (cardiolipin peroxidation → cyt c release)",
+   "from": null,
+   "reason": "Scopes the pro-apoptotic lipid-peroxidation→apoptosis driver (which SkQ1 BLOCKS in normal tissue) to non-malignant cells, keeping it disjoint from the NDUFV2 pathway (p4→p5→p6) where SkQ1 instead PROMOTES apoptosis of tumor cells.",
+   "citations": [
+    {
+     "id": null,
+     "title": "SKQ1 Promotes Tumor Cell Apoptosis by Directly Interacting With NDUFV2 and Inducing Superoxide Production",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e5",
+   "e6",
+   "e8",
+   "e12",
+   "e13",
+   "e17",
+   "e18",
+   "e20",
+   "e22",
+   "e23",
+   "e24",
+   "e25",
+   "e30",
+   "e34",
+   "e35",
+   "e36",
+   "e37",
+   "e39",
+   "e40",
+   "e41",
+   "e42",
+   "e45"
+  ],
+  "secondary": [
+   "e2",
+   "e9",
+   "e11",
+   "e19",
+   "e21",
+   "e26",
+   "e28",
+   "e31",
+   "e46",
+   "e47",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "e43",
+   "p23",
+   "p24",
+   "p25",
+   "p45",
+   "p46",
+   "p47",
+   "p49",
+   "p50",
+   "p54",
+   "p33"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e12",
+    "e46",
+    "p5"
+   ],
+   "resolution": "mtROS sign conflict (SkQ1 lowers vs raises mitochondrial ROS). Resolved by disjoint conditions: e12 (−1) applies in non-malignant cells at the nM antioxidant window with low/medium NADH/NAD+; e46 (+1) applies at supratherapeutic dose or high NADH/NAD+ (hyperglycemic/glycolytic cells) where SkQ1H2 regeneration fails; p5 (+1) applies in NDUFV2-expressing tumor cells via a complex I superoxide burst. No sign change needed beyond the condition tightening in the revise block."
+  },
+  {
+   "edges": [
+    "e20",
+    "e21",
+    "e34",
+    "e35",
+    "p49",
+    "p50",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "resolution": "Apoptosis direction conflict. In non-malignant tissue SkQ1 is ANTIapoptotic (reduces lipid-peroxidation/cyt c-driven apoptosis in cornea, lacrimal gland, kidney, and normalizes brain CASP3/caspase-3 under oxidative stress via p49/p50). In NDUFV2-expressing tumor cells it is PROapoptotic (p4→p5→p6), and it is pro-apoptotic in neutrophils (minor edge p39, arthritis resolution). Reconciled by cell type via the e20 condition revision; both arms retained."
+  },
+  {
+   "edges": [
+    "e43",
+    "p26",
+    "p27",
+    "p31"
+   ],
+   "resolution": "Cognition conflict. SkQ1 improves LTP/memory and ameliorates neurodegeneration under pathological oxidative stress (e43, p26, p27, E3–E4) but IMPAIRS Morris-water-maze learning in healthy Wistar rats (p31). Already carried on disjoint applies_when (disease/high-oxidative-stress vs healthy animal); the paradox is attributed to disruption of physiological redox signalling needed for plasticity. Both retained; p31 kept minor and flagged unreplicated."
+  },
+  {
+   "edges": [
+    "p52",
+    "p53",
+    "p58"
+   ],
+   "resolution": "Retina conflict. SkQ1/Visomitin protects the diseased retina (OXYS AMD-like retinopathy, light-induced degeneration; p52/p53, treats/ameliorates) but worsens the glutamate/GABA protein profile of the healthy aging Wistar retina (p58, adverse_effect). Separated by model/strain (senescence-accelerated/injured vs normal aging); evidence noted as mixed (an earlier VEGF/PEDF study found no Wistar harm). Both retained; p58 minor."
+  },
+  {
+   "edges": [
+    "p37"
+   ],
+   "resolution": "Muscle/cachexia sexual dimorphism. Single edge p37 carries an internally opposite effect (attenuates wasting in male C26 mice but decreases muscle mass in females). Left as one edge with the dimorphism recorded in selectivity/notes rather than split, since it derives from one study; kept minor."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

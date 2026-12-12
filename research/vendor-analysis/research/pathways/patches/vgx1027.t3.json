@@ -1,0 +1,258 @@
+{
+ "patch_version": "1.0",
+ "compound": "VGX-1027 (GIT-27)",
+ "add_nodes": [
+  {
+   "id": "pn_kidney",
+   "label": "Renal glomerulus / mesangium / tubulointerstitium (macrophage-infiltrated)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0000074",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "GIT27 reduced renal macrophage (F4/80+) infiltration, mesangial expansion, albuminuria and inflammatory mediators in db/db type-2-diabetic kidney. New tissue branch from PMID:23568555, not in prior graph/patch."
+  },
+  {
+   "id": "pn_dn",
+   "label": "Type 2 diabetic nephropathy / diabetic kidney disease",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005300",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Renoprotection in db/db mice via TLR4- and TLR2/6-mediated macrophage signaling blockade. Extends the diabetes branch beyond the first-pass T1D node into a distinct TYPE 2 diabetic complication (preclinical, E3)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p18",
+   "source": "macrophage",
+   "target": "pn_kidney",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "type 2 diabetes (db/db)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "renal macrophage infiltration",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "db/db type-2-diabetic kidney",
+    "citations": [
+     {
+      "id": "PMID:23568555",
+      "title": "Renal protective effects of toll-like receptor 4 signaling blockade in type 2 diabetic mice",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "GIT27 reduced F4/80+ macrophage infiltration and downstream renal inflammatory injury; same-layer (8->8) effector-to-tissue edge."
+  },
+  {
+   "id": "p19",
+   "source": "pn_kidney",
+   "target": "pn_dn",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical db/db",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TLR4- and TLR2/6-mediated macrophage signaling blockade",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "db/db type-2-diabetic kidney",
+    "citations": [
+     {
+      "id": "PMID:23568555",
+      "title": "Renal protective effects of toll-like receptor 4 signaling blockade in type 2 diabetic mice",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced albuminuria and mesangial expansion; renoprotection. Preclinical only."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e4",
+   "field": "evidence",
+   "from": "in vitro macrophage only (zymosan TNF-alpha)",
+   "to": "In vivo support added: GIT27 explicitly described as targeting macrophages through inhibition of BOTH TLR4- and TLR2/6-mediated signaling in db/db diabetic mice, corroborating the TLR2/6 functional branch beyond the original in vitro zymosan data.",
+   "reason": "Re-verification: an independent in vivo paper restates VGX-1027/GIT27 as a dual TLR4 + TLR2/6 pathway inhibitor, strengthening node tlr2_tlr6.",
+   "citations": [
+    {
+     "id": "PMID:23568555",
+     "title": "Renal protective effects of toll-like receptor 4 signaling blockade in type 2 diabetic mice",
+     "year": 2013
+    }
+   ]
+  },
+  {
+   "target": "t1d",
+   "field": "notes",
+   "from": "Preclinical only.",
+   "to": "Preclinical only. Diabetes relevance now spans TWO distinct contexts: autoimmune T1D (islet protection, NOD/MLD-STZ) and a separate TYPE 2 diabetic COMPLICATION — diabetic nephropathy in db/db mice (see pn_dn) — which is driven by renal macrophage TLR signaling rather than islet autoimmunity.",
+   "reason": "New paper adds a type-2-diabetes complication branch distinct from the existing autoimmune-T1D node; note clarifies the two are not the same indication.",
+   "citations": [
+    {
+     "id": "PMID:23568555",
+     "title": "Renal protective effects of toll-like receptor 4 signaling blockade in type 2 diabetic mice",
+     "year": 2013
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior 'off-target receptor/channel/transporter' negative",
+   "detail": "Re-checked against the supplied list. No paper adds a measured off-target affinity for VGX-1027/GIT-27; the prior negative stands. Papers matching only the loose string '3-phenyl-4' (phenibut GABA-mimetic PMID:18275958, PSI MAO-B inhibitor PMID:32184159, mazindol analogs PMID:1151711) are unrelated compounds and do NOT confer GABAergic, MAO-B, or monoamine-transporter activity on VGX-1027."
+  },
+  {
+   "topic": "MIF tautomerase activity of VGX-1027 (re-checked)",
+   "detail": "PMID:32903462 and PMID:24041932 concern ISO-1 (and its methyl ester), a DIFFERENT isoxazoline MIF antagonist, in hippocampal proliferation and NMDA retinal damage respectively. Neither measures VGX-1027/GIT-27; the e5 MIF edge remains E6/inferred and is NOT upgraded. Prior negative stands."
+  },
+  {
+   "topic": "Dihydroisoxazole-scaffold anticancer / ER-targeting derivatives",
+   "detail": "PMID:42302654 (2026) evaluates 5-(1-benzyl-indol-3-yl)-3-phenyl-4,5-dihydroisoxazole HYBRIDS against ER-positive breast cancer — these are distinct synthesized derivatives, not VGX-1027; results do not transfer. No estrogen-receptor or breast-cancer edge added for VGX-1027 itself."
+  },
+  {
+   "topic": "Podocyte / TLR-pathway renal apoptosis with VGX-1027",
+   "detail": "PMID:25950482 ('Podocyte apoptosis is prevented by blocking the Toll-like receptor pathway') was available as title only, with no excerpt confirming GIT-27/VGX-1027 as the agent used. Thematically consistent with the new diabetic-nephropathy branch, but the specific compound could not be verified, so no edge was added; flagged for future confirmation."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:18275958",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Phenibut (3-phenyl-4-aminobutyric acid) is an unrelated GABA-mimetic; matched only on the loose '3-phenyl-4' string. No relevance to VGX-1027."
+  },
+  {
+   "pmid": "PMID:32903462",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Uses ISO-1 (S,R-3-(4-hydroxyphenyl)-4,5-dihydro-5-isoxazole acetic acid methyl ester), a different MIF-antagonist congener. Results for another compound do not transfer to VGX-1027."
+  },
+  {
+   "pmid": "PMID:123188",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Centchroman (a chroman contraceptive); unrelated compound and mechanism."
+  },
+  {
+   "pmid": "PMID:32184159",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "PSI (3-phenyl-4-(phenylseleno)isoquinoline), a reversible MAO-B inhibitor; different compound, no transfer."
+  },
+  {
+   "pmid": "PMID:16751986",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Pyrazolyl-thiazole (B50) antinociception; unrelated scaffold and compound."
+  },
+  {
+   "pmid": "PMID:17897069",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Benzopyranone estrogen-receptor ligands; unrelated compound."
+  },
+  {
+   "pmid": "PMID:614211",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Centchroman in human (oligo/normospermic) subjects; unrelated compound."
+  },
+  {
+   "pmid": "PMID:23568555",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uses GIT27 = (S,R)-3-phenyl-4,5-dihydro-5-isoxasole acetic acid (OUR compound) in db/db mice; documents renoprotection via TLR4 + TLR2/6 macrophage-signaling blockade. Supports a new type-2 diabetic-nephropathy indication branch (E3, animal) and corroborates the TLR2/6 node."
+  },
+  {
+   "pmid": "PMID:11861784",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "CHF 4056, a nonsteroidal estrogen agonist/antagonist (benzopyran); unrelated compound."
+  },
+  {
+   "pmid": "PMID:42302654",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "5-(1-benzyl-indol-3-yl)-3-phenyl-4,5-dihydroisoxazole hybrids are distinct synthesized derivatives, not VGX-1027; results do not transfer even within the shared scaffold."
+  },
+  {
+   "pmid": "PMID:25950482",
+   "used": false,
+   "access": "title_only",
+   "reason": "Title concerns TLR-pathway blockade preventing podocyte apoptosis, thematically adjacent to the new renal branch, but title-only with no excerpt confirming VGX-1027/GIT-27 as the agent. Compound unverifiable, so rejected; recorded in searched_not_found for future check."
+  },
+  {
+   "pmid": "PMID:11671344",
+   "used": false,
+   "access": "title_only",
+   "reason": "Europium(III) squarate luminescence; inorganic chemistry, no relevance."
+  },
+  {
+   "pmid": "PMID:8272408",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "CI-981 (atorvastatin) lactone/hydroxyacid kinetics; unrelated compound."
+  },
+  {
+   "pmid": "PMID:1151711",
+   "used": false,
+   "access": "title_only",
+   "reason": "Mazindol (anorectic) analogs; unrelated compound matched only on loose string."
+  },
+  {
+   "pmid": "PMID:24041932",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "ISO-1 MIF antagonist in NMDA retinal damage; different compound, no transfer to VGX-1027."
+  },
+  {
+   "pmid": "PMID:11738615",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "cis-3,4-diaryl-hydroxychromane estrogen-receptor partial agonists; unrelated compound."
+  },
+  {
+   "pmid": "PMID:6834394",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "3,4-diarylchroman antifertility agents; unrelated compound."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

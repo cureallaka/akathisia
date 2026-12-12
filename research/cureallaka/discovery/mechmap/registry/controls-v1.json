@@ -1,0 +1,76 @@
+{
+  "schema": "mechmap/controls/v1",
+  "spec": "SPEC.md §6.1, §7.3 (E_neg)",
+  "status": "DRAFT (P0)",
+  "treatment_side": {
+    "status": "DERIVED (pending G0 v3)",
+    "rule": "every C-literature NEG treatment fact (TREATS/PREVENTS with NULL_RESULT or CONTRADICTS): the perturbation must NOT reach a candidate with the treating sign in the fact's form and state",
+    "source": "c-facts-v1.jsonl, role_full_run = CONTROL_TREAT_NULL (9 facts in the draft)",
+    "note": "a drug can carry both a SEED_TREAT and a CONTROL_TREAT_NULL fact (clonazepam, cyproheptadine, pyridoxine, zolmitriptan): forms, doses and designs differ, and both facts are kept (EPISTEMICS: preserve disagreement). Gate G1's IM-vs-oral anticholinergic split is the same pattern"
+  },
+  "cause_side": {
+    "status": "DERIVED (HANDOFF-2026-10-04 P9, T5)",
+    "rule": "drugs that act on network entities but whose placebo-controlled trials (or a meta-analysis of them) show akathisia incidence not above placebo; each with its PMID; compiled from the C-literature through R4(c), never from memory",
+    "standing": "used for E_neg in the full run. A drug used here may not also be a held-out new drug in a time-slice run of the same registration",
+    "derivation": "universe drugs (registry/drug-universe-v1.json) whose first-trial date is before 2011-01-01 and whose P10 aggregate over CLEARED incidence-check papers is NOT_ELEVATED; new_for lists any earlier cutoff at which the drug is also new (a time-slice run at that cutoff must not use it as a control)",
+    "drugs": [
+      {
+        "chembl": "CHEMBL71",
+        "label": "chlorpromazine",
+        "first_trial": "1964-07-06",
+        "new_for": [],
+        "evidence_pmids": [
+          "24825770",
+          "24395698",
+          "20927765",
+          "17443500",
+          "37291500",
+          "32479786",
+          "21102969",
+          "11448094"
+        ]
+      },
+      {
+        "chembl": "CHEMBL12713",
+        "label": "sertindole",
+        "first_trial": "1996-03-01",
+        "new_for": [],
+        "evidence_pmids": [
+          "16437455",
+          "16034864",
+          "9167505"
+        ]
+      },
+      {
+        "chembl": "CHEMBL14376",
+        "label": "iloperidone",
+        "first_trial": "1995-07-01",
+        "new_for": [],
+        "evidence_pmids": [
+          "31065941",
+          "28141623",
+          "38236020",
+          "27379654",
+          "23312567",
+          "22161738",
+          "18334909"
+        ]
+      },
+      {
+        "chembl": "CHEMBL21536",
+        "label": "xanomeline",
+        "first_trial": "1994-10-01",
+        "new_for": [],
+        "evidence_pmids": [
+          "39880004",
+          "40215379",
+          "38104575"
+        ]
+      }
+    ]
+  },
+  "cause_null_evidence": {
+    "status": "DERIVED",
+    "rule": "a CAUSE fact with NEG polarity (e.g. a study where a known cause did not raise akathisia) is context, not a control: it is reported beside that drug's SEED_CAUSE fact and checked for form, dose and design differences"
+  }
+}

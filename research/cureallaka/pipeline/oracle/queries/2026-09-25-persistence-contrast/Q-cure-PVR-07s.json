@@ -1,0 +1,75 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-PVR-07s",
+  "title": "predisposition: prior drug sensitivity/adverse reaction (completeness_min 4 twin)",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "docs/HANDOFF-2026-09-25.md#T4",
+    "sha": "a0f249c"
+  },
+  "hypothesis_under_test": "PPW-strict greater than RES in prevalence of: predisposition: prior drug sensitivity/adverse reaction (general drug sensitivity marks a vulnerable system). Hypothesis-lane; not an effect estimate; not a risk factor. Sensitivity twin: completeness_min 4 in both cohorts.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      },
+      {
+        "completeness_min": 4
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "predisposition_bucket": "prior drug sensitivity/adverse reaction"
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      },
+      {
+        "completeness_min": 4
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25,
+    "expected_direction": "greater"
+  }
+}

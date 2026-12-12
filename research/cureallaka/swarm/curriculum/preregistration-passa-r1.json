@@ -1,0 +1,133 @@
+{
+  "registration": "swarm curriculum r2, Pass-A round 1",
+  "brief": "swarm/HANDOFF-2026-10-14b.md",
+  "registered_before_any_call": "This file is committed before the first model call; swarm/tools/run-a.mjs --run refuses unless it is committed, unmodified and --check-identical.",
+  "input": {
+    "seeds": "swarm/curriculum/seeds-v1.json",
+    "sha256": "61f1435194343a048e651eaad24ac676ea75e9fe6098c5a6bf12d4a186969d0b",
+    "commit": "a1557b3"
+  },
+  "selection": {
+    "prng": "mulberry32",
+    "seed": 20261014,
+    "n": 80,
+    "slug_cap": 2,
+    "falsified": "one seed per FALSIFIED record",
+    "minimums": [
+      {
+        "verdict": "INSUFFICIENT",
+        "severity": "critical",
+        "count": 12
+      },
+      {
+        "verdict": "INSUFFICIENT",
+        "severity": "major",
+        "count": 18
+      },
+      {
+        "verdict": "WEAKENED",
+        "severity": "critical",
+        "count": 10
+      }
+    ],
+    "remainder_strata": [
+      "INSUFFICIENT|minor",
+      "WEAKENED|major",
+      "WEAKENED|minor"
+    ],
+    "realized": {
+      "FALSIFIED": 20,
+      "INSUFFICIENT|critical": 12,
+      "INSUFFICIENT|major": 18,
+      "WEAKENED|critical": 10,
+      "remainder WEAKENED|major": 18,
+      "remainder WEAKENED|minor": 2
+    },
+    "by_verdict_severity": {
+      "FALSIFIED|critical": 5,
+      "FALSIFIED|major": 13,
+      "FALSIFIED|minor": 2,
+      "INSUFFICIENT|critical": 12,
+      "INSUFFICIENT|major": 18,
+      "WEAKENED|critical": 10,
+      "WEAKENED|major": 18,
+      "WEAKENED|minor": 2
+    },
+    "distinct_slugs": 79,
+    "max_per_slug": 2,
+    "procedure": "One Fisher-Yates shuffle of seeds-v1.json's seeds (file order) driven by mulberry32(seed). Scanning the shuffled order: (1) the first seed of each FALSIFIED record; (2) the minimums, in the order listed; (3) the remainder from remainder_strata. A slug is taken at most slug_cap times sheet-wide. The sheet lists the picks in file order.",
+    "brief_correction": "C1: FALSIFIED is 20 records holding 121 seeds; 'all 20 FALSIFIED' is read as one seed per FALSIFIED record."
+  },
+  "sheet": {
+    "json": "swarm/curriculum/sheet-r1.json",
+    "json_sha256": "3b9eb828c57255337d0c9785d9e2f7aed16468697ceb7398444587bb35126f50",
+    "md": "swarm/curriculum/sheet-r1.md",
+    "md_sha256": "4b1fca8b6ae6012bbcba328a4fab987f1ad01e01867fe4f3bda8d005072109fd",
+    "n": 80
+  },
+  "model": {
+    "tier": "cheap (TIER_CHEAP)",
+    "model": "z-ai/glm-5.3-flash",
+    "max_tokens": 16384,
+    "temperature": 0.6,
+    "reasoning": {
+      "effort": "low"
+    },
+    "seed": 20261014,
+    "usage_accounting": "OpenRouter usage.include = true; each call's billed usage.cost is the cost of record",
+    "pilot_rule": "Before the round, the first 3 sheet seeds run as a pilot under these settings (records kept under swarm/runs/A/pilot/). If at least 2 of the 3 end with empty or unparseable content after their one retry, the whole round runs on deepseek/deepseek-v4.1-flash instead, with the identical prompt. Otherwise it runs on z-ai/glm-5.3-flash. Pilot calls count toward the cap.",
+    "fallback_model": "deepseek/deepseek-v4.1-flash"
+  },
+  "prompt": {
+    "builder": "swarm/passes/expand.mjs buildMessages(seed)",
+    "contract": "agents/roles/scientist.md",
+    "contract_sha256": "76f6e126f65dc54e0459e7b748e781cedc1f2ba359e7abf2564dc8e61e512071",
+    "system_prompt_sha256": "da3d3d8582909ff0b7dad6acbe97eb5e2fe89683ad9261da261fb0aee6186cac",
+    "messages_sha256": "6524cf2876ee5189469238a05d4edba18f7467c4d330f44145769480a1b4c688",
+    "user_message": "the seed's experiment_needed verbatim as OPEN QUESTION, then an ORIGIN line (slug, verdict, severity) labelled context only, not a thesis to defend (P6)",
+    "phrase_checks": {
+      "find_evidence_outside_contract": 0
+    }
+  },
+  "run": {
+    "concurrency": "5 (at most 10)",
+    "retry": "one retry per seed, only on a transport error, empty content, or content with no parseable JSON object. No retry on a schema or compliance shortfall: that is a recorded finding, not a re-draw.",
+    "cap_stop": "Before each call the runner projects billed spend + (calls in flight + 1) x a per-call bound; it stops launching, finishes the calls in flight and checkpoints when the projection crosses $20.",
+    "checkpoint": "swarm/runs/A/checkpoint.json (pilot: swarm/runs/A/pilot/checkpoint.json); --run resumes from it",
+    "router_ledger": "router.mjs's own ledger lands at swarm/runs/A/router/swarm/ledger.json (estimate only; brief C2)"
+  },
+  "cost": {
+    "pricing_source": "router.mjs TIERS.cheap table (maintainer ruling 2026-10-02), an estimate. The September run found a router table 6x low for another model, so T2 meters billed cost.",
+    "price_per_mtok_usd": {
+      "input": 0.15,
+      "output": 0.5
+    },
+    "basis": "input tokens from the 80 actual prompts (characters / 4 central, / 3 worst); output 6,000 tokens per call central (reasoning plus content, an assumption), the 16,384 max_tokens ceiling worst; worst also assumes every seed needs its retry. September basis (RUN-REPORT-2026-09-18.md section 3): Pass B, 106 cheap-tier calls, about $0.50.",
+    "prompt_chars": {
+      "min": 6939,
+      "max": 7199,
+      "total": 564392
+    },
+    "per_seed_usd": {
+      "central_max": 0.00327,
+      "worst_max": 0.017104
+    },
+    "total_usd": {
+      "central": 0.26117,
+      "worst": 1.367167
+    },
+    "cap_usd": 20,
+    "shrink_rule": "N shrinks if the central total exceeds $10",
+    "shrink_triggered": false
+  },
+  "success_criteria": {
+    "a": "Every record carries at least 2 mutually incompatible mechanisms (outcome COMPETING_MECHANISMS, >= 2 mechanisms, each naming at least one other listed mechanism in incompatible_with), or the contract's valid outcome ADEQUATELY_EXPLAINED_NO_COMPETITOR with a non-empty reason.",
+    "b": "Every mechanism has non-empty statement, explains, fails_to_explain and kills, and a level from: receptor-level, circuit-level, compensatory/homeostatic, network-timing, non-neural.",
+    "c": "Zero mechanism statements match /\\bclearly\\b|\\bstrongly suggests\\b|\\bwell[- ]established\\b/i.",
+    "d": "Billed spend for the round, pilot included, is at most $20.",
+    "judged": "In T3, as pass/fail compliance facts over all records (swarm/passes/expand.mjs compliance()); a record that failed after its retry counts as failing (a) and (b). Not scores. A criterion that fails is a recorded finding, never a hidden repair."
+  },
+  "kill_condition_rule": "Every mechanism's kills field states the observation that would kill it (scientist.md: mandatory; Gate 0 enforces it on graph nodes).",
+  "no_self_grading": "T3 checks compliance only. Nothing is ranked, rated, deleted or rewritten; verdicts on substance come only from a later Pass C by a different role and model.",
+  "out_of_scope": "Pass B/C on the A records is a later brief with its own preregistration and cap."
+}

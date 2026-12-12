@@ -1,0 +1,593 @@
+{
+ "patch_version": "1.0",
+ "compound": "Naltrexone hydrochloride",
+ "add_nodes": [
+  {
+   "id": "pn_vlntx",
+   "label": "Very-low-dose / ultra-low-dose naltrexone (adjunct to opioid agonist)",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Distinct from LDN 1–5 mg node: sub-milligram/very-low doses co-administered WITH an opioid agonist (methadone taper, morphine pellet). Paradoxically attenuates rather than precipitates withdrawal."
+  },
+  {
+   "id": "pn_implant",
+   "label": "Slow-release naltrexone implant (subcutaneous)",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Depot implant studied outside the US (e.g., Russia); superior treatment retention/relapse prevention vs oral in RCTs."
+  },
+  {
+   "id": "pn_mapk",
+   "label": "MAPK pathway (ERK/p38)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "μ-opioid receptor blockade activates MAPK signaling in airway tissue in a murine asthma model — context-specific PRO-inflammatory effect."
+  },
+  {
+   "id": "pn_oxstress",
+   "label": "Oxidative stress / airway eosinophilic inflammation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006979",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Exaggerated ROS and airway inflammation on MOR blockade in allergen-challenged mice; opposite direction to the LDN anti-inflammatory branch."
+  },
+  {
+   "id": "pn_anxiety",
+   "label": "Anxiety (reduced with LDN)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reduced anxiety reported in MS patients on LDN; small/observational, mechanism unspecified."
+  },
+  {
+   "id": "pn_autism",
+   "label": "Autism spectrum disorder (investigational, historical)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Small double-blind studies (1990s) showed only modest benefit, correlated with plasma chemistry profiles; not an established use."
+  },
+  {
+   "id": "pn_asthma",
+   "label": "Worsened asthma / airway inflammation (context-dependent adverse)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical only; MOR antagonism exaggerated allergic airway inflammation in mice. No human signal established; flagged because it opposes the LDN anti-inflammatory narrative."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p42",
+   "source": "pn_vlntx",
+   "target": "cmpd",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adjunct to opioid agonist during detox/dependence",
+    "route": null,
+    "dose_threshold": "sub-milligram to very-low dose"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "detox trial",
+    "citations": [
+     {
+      "id": "PMID:21513688",
+      "title": "Problem drinking and low-dose naltrexone-assisted opioid detoxification",
+      "year": 2011
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p43",
+   "source": "pn_vlntx",
+   "target": "withdrawal_phys",
+   "type": "causes",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "very-low-dose co-administered with opioid agonist (paradoxical)",
+    "route": null,
+    "dose_threshold": "very-low dose"
+   },
+   "via": "attenuation of withdrawal-induced forebrain noradrenergic (NE) efflux",
+   "evidence": {
+    "grade": "E2",
+    "species": "rat/human",
+    "system": "microdialysis (rat) + methadone-taper detox (human)",
+    "citations": [
+     {
+      "id": "PMID:18367303",
+      "title": "Low dose naltrexone administration in morphine dependent rats attenuates withdrawal-induced norepinephrine efflux in forebrain",
+      "year": 2008
+     },
+     {
+      "id": "PMID:21513688",
+      "title": "Problem drinking and low-dose naltrexone-assisted opioid detoxification",
+      "year": 2011
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PARADOX vs e29/e30: standard/high-dose naltrexone precipitates withdrawal, but very-low-dose co-administration attenuates it and reduces forebrain NE efflux. Dose-disjoint from e29."
+  },
+  {
+   "id": "p44",
+   "source": "cmpd",
+   "target": "pn_anxiety",
+   "type": "causes",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "LDN, multiple sclerosis",
+    "route": null,
+    "dose_threshold": "low dose"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "MS cohort (COVID-era)",
+    "citations": [
+     {
+      "id": "PMID:36379151",
+      "title": "Low-dose naltrexone reduced anxiety in persons with multiple sclerosis during the COVID-19 pandemic",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Small/observational; mechanism unspecified. Note directional tension with the anhedonia/dysphoria branch (p35–p37)."
+  },
+  {
+   "id": "p45",
+   "source": "cmpd",
+   "target": "pn_autism",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "low-dose, historical",
+    "route": null,
+    "dose_threshold": "low dose"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "small double-blind placebo-controlled study",
+    "citations": [
+     {
+      "id": "PMID:8570775",
+      "title": "Low-dose naltrexone effects on plasma chemistries and clinical symptoms in autism: a double-blind, placebo-controlled study",
+      "year": 1995
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Only modest benefit, marginally over placebo, related to plasma chemical profile; graded E2 due to small size."
+  },
+  {
+   "id": "p46",
+   "source": "mor",
+   "target": "pn_mapk",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "allergic airway challenge (murine asthma)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MOR antagonism disinhibiting MAPK signaling",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ovalbumin asthma model",
+    "citations": [
+     {
+      "id": "PMID:38142953",
+      "title": "Blocking mu-opioid receptor by naltrexone exaggerates oxidative stress and airway inflammation via the MAPkinase pathway in a murine model of asthma",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Context-specific PRO-inflammatory action; contrasts with the microglial TLR4 anti-inflammatory branch."
+  },
+  {
+   "id": "p47",
+   "source": "pn_mapk",
+   "target": "pn_oxstress",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "asthma model",
+    "citations": [
+     {
+      "id": "PMID:38142953",
+      "title": "Blocking mu-opioid receptor by naltrexone exaggerates oxidative stress and airway inflammation via the MAPkinase pathway in a murine model of asthma",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.28,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p48",
+   "source": "pn_oxstress",
+   "target": "pn_asthma",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "murine model only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "asthma model",
+    "citations": [
+     {
+      "id": "PMID:38142953",
+      "title": "Blocking mu-opioid receptor by naltrexone exaggerates oxidative stress and airway inflammation via the MAPkinase pathway in a murine model of asthma",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical; no confirmed human airway signal."
+  },
+  {
+   "id": "p49",
+   "source": "pn_implant",
+   "target": "cmpd",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "OUD relapse prevention",
+    "route": "subcutaneous implant",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "double-blind RCT (HIV+ opioid-dependent)",
+    "citations": [
+     {
+      "id": "PMID:30880163",
+      "title": "Slow-release naltrexone implant versus oral naltrexone for improving treatment outcomes in people with HIV who are addicted to opioids: a double-blind, placebo-controlled, randomised trial",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Implant improved retention/relapse outcomes vs oral; adherence-driven, not a new molecular mechanism."
+  },
+  {
+   "id": "p50",
+   "source": "xr",
+   "target": "aud",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "time to relapse (LAI vs oral)",
+    "value": "longer with LAI",
+    "unit": null,
+    "assay": "comparative cohort/trial",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AUD, veterans",
+    "route": "IM",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "comparative effectiveness study",
+    "citations": [
+     {
+      "id": "PMID:31857935",
+      "title": "Treatment outcomes of long-acting injectable naltrexone versus oral naltrexone in alcohol use disorder in veterans",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adherence advantage of LAI; supports formulation-level (not molecular) effect on AUD outcomes."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e16",
+   "field": "evidence.citations",
+   "from": "[Medications for Alcohol Use Disorder 2026]",
+   "to": "add PMID:11784454 and PMID:15850502",
+   "reason": "Add primary RCT and RCT meta-analysis directly supporting naltrexone efficacy for alcohol dependence (relapse/consumption reduction).",
+   "citations": [
+    {
+     "id": "PMID:11784454",
+     "title": "Naltrexone for alcohol dependence: a randomized controlled trial",
+     "year": 2001
+    },
+    {
+     "id": "PMID:15850502",
+     "title": "Naltrexone for the treatment of alcoholism: a meta-analysis of randomized controlled trials",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "e18",
+   "field": "evidence.citations",
+   "from": "[Low-Dose Naltrexone narrative review; LDN chronic pain review]",
+   "to": "add PMID:22089316",
+   "reason": "Human RCT confirms naltrexone reduces alcohol craving; upgrades support for the craving-reduction edge with direct trial evidence.",
+   "citations": [
+    {
+     "id": "PMID:22089316",
+     "title": "Noradrenergic vs serotonergic antidepressant with or without naltrexone for veterans with PTSD and comorbid alcohol dependence",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "e19",
+   "field": "notes",
+   "from": null,
+   "to": "Nuance: in PTSD + alcohol-dependence comorbidity, naltrexone reduced craving but conferred no advantage on drinking outcomes (PMID:22089316) — craving reduction does not uniformly translate to abstinence in all populations.",
+   "reason": "Dissociation between craving reduction and drinking outcome in a comorbid population qualifies the craving→AUD causal path.",
+   "citations": [
+    {
+     "id": "PMID:22089316",
+     "title": "Noradrenergic vs serotonergic antidepressant with or without naltrexone for veterans with PTSD and comorbid alcohol dependence",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "p37",
+   "field": "notes",
+   "from": "Oral: no causal excess over placebo. XR-NTX carries a Depression/Suicidality warning; 2 completed suicides on XR in alcohol trial. FAERS depressed-mood/agitation signals.",
+   "to": "Oral: a dedicated opioid-dependence RCT found naltrexone did NOT lead to depression (PMID:16496034), reinforcing no causal excess over placebo. XR-NTX still carries a Depression/Suicidality label warning; 2 completed suicides on XR in an alcohol trial; FAERS depressed-mood/agitation signals persist. Net: causal depression unproven; risk appears formulation/population-specific.",
+   "reason": "Add RCT evidence directly addressing whether naltrexone causes depression.",
+   "citations": [
+    {
+     "id": "PMID:16496034",
+     "title": "Does naltrexone treatment lead to depression? Findings from a randomized controlled trial in subjects with opioid dependence",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "evidence.citations",
+   "from": "[Medications for OUD review; ASAM 2020 guideline]",
+   "to": "add PMID:30880163",
+   "reason": "Add RCT evidence for sustained-release (implant) naltrexone improving OUD treatment outcomes vs oral.",
+   "citations": [
+    {
+     "id": "PMID:30880163",
+     "title": "Slow-release naltrexone implant versus oral naltrexone for improving treatment outcomes in people with HIV who are addicted to opioids: a double-blind, placebo-controlled, randomised trial",
+     "year": 2019
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:34781989",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Trial PROTOCOL only — no results/outcomes reported, so no primary evidence for any edge. Fibromyalgia is already within the existing chronicpain (LDN) node."
+  },
+  {
+   "pmid": "PMID:21513688",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human detox trial: very-low-dose naltrexone added to methadone taper reduced withdrawal intensity. Supports paradoxical VLNTX withdrawal-attenuation edge (p42/p43), graded E2 (small adjunct human study)."
+  },
+  {
+   "pmid": "PMID:31857935",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Comparative human study: LAI (XR) naltrexone gave longer time to relapse than oral in AUD. Supports minor formulation-level edge xr→aud (p50), E2."
+  },
+  {
+   "pmid": "PMID:22089316",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human RCT: naltrexone reduced alcohol craving but not drinking outcomes in PTSD+AD. Used as added citation to craving edge (e18) and as a nuance on e19; not a standalone PTSD indication."
+  },
+  {
+   "pmid": "PMID:36379151",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human (MS) study reporting LDN reduced anxiety. Supports new minor anxiety phenotype edge (p44), E2 given small/observational design."
+  },
+  {
+   "pmid": "PMID:8570775",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small double-blind study in autism with modest benefit. Supports minor autism indication edge (p45), graded E2 due to small size."
+  },
+  {
+   "pmid": "PMID:18367303",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal microdialysis: low-dose naltrexone attenuated withdrawal-induced forebrain NE efflux in morphine-dependent rats. Mechanistic support (E3) for paradoxical VLNTX withdrawal-attenuation edge (p43)."
+  },
+  {
+   "pmid": "PMID:11784454",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "RCT showing naltrexone reduces drinking/relapse. Added as E1 citation to AUD efficacy edge (e16)."
+  },
+  {
+   "pmid": "PMID:15850502",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Meta-analysis of naltrexone RCTs in alcoholism. Added as E1 citation to AUD efficacy edge (e16)."
+  },
+  {
+   "pmid": "PMID:41982589",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Case report primarily about mitragynine pseudoindoxyl withdrawal; naltrexone mentioned only as generic post-detox relapse prevention (already captured by e20/OUD). Case report + off-target compound — no new naltrexone-specific evidence."
+  },
+  {
+   "pmid": "PMID:16496034",
+   "used": true,
+   "access": "title_only",
+   "reason": "RCT addressing whether naltrexone causes depression in opioid dependence. Used to revise depression adverse edge (p37) — reinforces no causal excess over placebo, E1."
+  },
+  {
+   "pmid": "PMID:30880163",
+   "used": true,
+   "access": "title_only",
+   "reason": "RCT: slow-release naltrexone implant improved OUD outcomes vs oral. Added implant formulation node/edge (p49) and citation to e20, E1."
+  },
+  {
+   "pmid": "PMID:38142953",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (murine asthma) study: MOR blockade by naltrexone exaggerated oxidative stress/airway inflammation via MAPK. Supports novel context-dependent PRO-inflammatory branch (p46–p48), E3."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "High-level RCT efficacy of LDN for fibromyalgia/pain",
+   "detail": "PMID:34781989 is a protocol without outcomes; no completed high-level RCT result for LDN in fibromyalgia was extractable from this set. The fibromyalgia/LDN pain claim remains at the pre-existing E2-level (small trials) captured under the chronicpain node — not upgradeable from this paper."
+  },
+  {
+   "topic": "PTSD as a standalone naltrexone indication",
+   "detail": "PMID:22089316 shows craving reduction but explicitly NO drinking-outcome benefit in PTSD+alcohol dependence; insufficient to add a PTSD treatment indication node. Recorded so this negative is distinguishable from not-looking."
+  },
+  {
+   "topic": "Contradiction check of prior searched_not_found entries",
+   "detail": "None of the 13 papers contradict the previous negatives (Russian peptide-bioregulator literature, QT/hERG safety, sigma receptor, NMDA, peptidases, thyroid/insulin). The asthma MAPK paper (PMID:38142953) does not overturn the earlier TLR4 'no NF-κB/p38/JNK block' note, since it describes a distinct MOR-blockade-driven MAPK effect in airway tissue, added as a separate context-dependent branch rather than a correction."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

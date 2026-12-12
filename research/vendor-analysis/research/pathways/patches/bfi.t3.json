@@ -1,0 +1,595 @@
+{
+ "patch_version": "1.0",
+ "compound": "2-BFI (2-(2-benzofuranyl)-2-imidazoline)",
+ "add_nodes": [
+  {
+   "id": "pn_eae_ms",
+   "label": "Multiple sclerosis / autoimmune demyelination (EAE) (investigational indication)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005301",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Replicated direct 2-BFI EAE evidence (brain + spinal cord): reduces paralysis, demyelination, inflammatory infiltration, BBB permeability; long-term dosing reported safe in mice"
+  },
+  {
+   "id": "pn_glun1",
+   "label": "NMDA receptor GluN1 (NR1) obligatory subunit",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q05586",
+   "xrefs": {
+    "HGNC": "GRIN1"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "2-BFI suppresses TNF-α/EAE-induced NR1 upregulation and downstream NR1-ERK signaling at the neurovascular unit; expression-level action distinct from NR2B channel block"
+  },
+  {
+   "id": "pn_erk",
+   "label": "ERK1/2 (MAPK) signaling",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:P28482",
+   "xrefs": {
+    "HGNC": "MAPK1"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "p-ERK downstream of NMDAR/NR1; 2-BFI reduces TNF-α-induced ERK phosphorylation, non-additive with MK801 (same pathway)"
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p32",
+   "source": "cmpd_2bfi",
+   "target": "pn_glun1",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": {
+    "metric": "concentration (in vitro)",
+    "value": "100",
+    "unit": "uM",
+    "assay": "Western blot NR1; bEnd.3 TNF-α model + EAE mouse brain",
+    "species": "mouse / endothelial"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "inflammatory BBB injury (EAE / TNF-α)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "EAE in vivo + bEnd.3 BBB model",
+    "citations": [
+     {
+      "id": "PMID:33772673",
+      "title": "2-(2-Benzofuranyl)-2-Imidazoline Attenuates the Disruption of the Blood-Brain Barrier in EAE via NMDAR",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Distinct NR1 target captured for the first time; complements NR2B (nr2b) channel block"
+  },
+  {
+   "id": "p33",
+   "source": "pn_glun1",
+   "target": "pn_erk",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "inflammatory BBB injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NR1-ERK signaling",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "bEnd.3 endothelial monolayer",
+    "citations": [
+     {
+      "id": "PMID:33772673",
+      "title": "2-(2-Benzofuranyl)-2-Imidazoline Attenuates the Disruption of the Blood-Brain Barrier in EAE via NMDAR",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p34",
+   "source": "pn_erk",
+   "target": "bbb_integrity",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "inflammatory injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "occludin loss",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "bEnd.3 BBB model + EAE",
+    "citations": [
+     {
+      "id": "PMID:33772673",
+      "title": "2-(2-Benzofuranyl)-2-Imidazoline Attenuates the Disruption of the Blood-Brain Barrier in EAE via NMDAR",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NR1-ERK activation drives BBB breakdown; 2-BFI blocks it, non-additive with MK801"
+  },
+  {
+   "id": "p35",
+   "source": "bbb_integrity",
+   "target": "pn_eae_ms",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "EAE",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "EAE in vivo",
+    "citations": [
+     {
+      "id": "PMID:33772673",
+      "title": "2-(2-Benzofuranyl)-2-Imidazoline Attenuates the Disruption of the Blood-Brain Barrier in EAE via NMDAR",
+      "year": 2021
+     },
+     {
+      "id": "PMID:25522738",
+      "title": "Brain Protection Conferred by Long-Term Administration of 2-(2-Benzofuranyl)-2-Imidazoline Against Experimental Autoimmune Encephalomyelitis",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Long-term 2-BFI (5-20 mg/kg x14d) dose-dependently reduced paralysis and reduced cytochrome c, AIF, β-APP; reported safe"
+  },
+  {
+   "id": "p36",
+   "source": "th17_treg",
+   "target": "pn_eae_ms",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "EAE early phase (1-10 d post-immunization)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "IL-17A suppression / Th17 targeting",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "EAE in vivo",
+    "citations": [
+     {
+      "id": "PMID:25522738",
+      "title": "Brain Protection Conferred by Long-Term Administration of 2-(2-Benzofuranyl)-2-Imidazoline Against Experimental Autoimmune Encephalomyelitis",
+      "year": 2015
+     },
+     {
+      "id": "PMID:22985669",
+      "title": "2-BFI Ameliorates EAE-induced Mouse Spinal Cord Damage: Effective Therapeutic Time Window and Possible Mechanisms",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Therapeutic time window: effective pre-paralysis, not after deficits appear; IL-17 proposed as early biomarker"
+  },
+  {
+   "id": "p37",
+   "source": "cmpd_2bfi",
+   "target": "pn_alzheimers",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD model rats",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant + anti-inflammatory + anti-apoptotic (Bcl-2 up / Bax, caspase-3 down)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "AD rat model in vivo",
+    "citations": [
+     {
+      "id": "PMID:28891528",
+      "title": "2-(2-benzofuranyl)-2-imidazoline (2-BFI) improved the impairments in AD rat models by inhibiting oxidative stress, inflammation and apoptosis",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Upgrades pn_alzheimers from class-only (BU224/CR4056) to DIRECT 2-BFI evidence; corroborated by fluorosis paper PMID:36222959 citing AD efficacy. Caveat: 2-BFI did not improve cognition in NON-AD middle-aged rats (PMID:33415506)"
+  },
+  {
+   "id": "p38",
+   "source": "th17_treg",
+   "target": "neuroinflammation",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ischemic stroke",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "IL-17A up / IL-10 down when Th17/Treg skewed",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "MCAO in vivo + flow cytometry",
+    "citations": [
+     {
+      "id": "PMID:33239134",
+      "title": "2-(-2-Benzofuranyl)-2-Imidazoline Reciprocally Regulates Th17/Treg Balance Induced by Ischemic Stroke in Rats",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct stroke evidence: 2-BFI blunts stroke-induced Th17/Treg ratio rise (suppresses Th17, raises Treg), lowering neuroinflammation — connects the overflow th17_treg node into the main inflammation path"
+  },
+  {
+   "id": "p39",
+   "source": "th17_treg",
+   "target": "ischemic_stroke",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "MCAO in vivo",
+    "citations": [
+     {
+      "id": "PMID:33239134",
+      "title": "2-(-2-Benzofuranyl)-2-Imidazoline Reciprocally Regulates Th17/Treg Balance Induced by Ischemic Stroke in Rats",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Immune-modulatory arm of stroke neuroprotection; 2-BFI reduced infarct volume and deficits with Th17/Treg rebalancing"
+  }
+ ],
+ "revise": [
+  {
+   "target": "e10",
+   "field": "evidence.citations",
+   "from": "[{id: PMID:23741413}, {id: PMID:39423961}]",
+   "to": "add {\"id\":\"PMID:19958763\",\"title\":\"Reversible Inhibition of Intracellular Calcium Influx Through NMDA Receptors by Imidazoline I(2) Receptor Antagonists\",\"year\":2010}",
+   "reason": "Earliest direct 2-BFI evidence (ratiometric Ca imaging, cortical neurons) that 2-BFI, like idazoxan, transiently and reversibly blocks NMDAR-mediated [Ca2+]i influx in a memantine-like uncompetitive manner; strengthens this edge.",
+   "citations": [
+    {
+     "id": "PMID:19958763",
+     "title": "Reversible Inhibition of Intracellular Calcium Influx Through NMDA Receptors by Imidazoline I(2) Receptor Antagonists",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e18",
+   "field": "evidence.citations",
+   "from": "[{title: EAE ... B-CK, CaATPase ... calpain, 2011}]",
+   "to": "add {\"id\":\"PMID:19958763\",\"title\":\"Reversible Inhibition of Intracellular Calcium Influx Through NMDA Receptors by Imidazoline I(2) Receptor Antagonists\",\"year\":2010}",
+   "reason": "This paper directly shows 2-BFI suppresses NMDAR-mediated calpain activity as a RESULT of blocking NMDAR Ca2+ influx, not by direct calpain inhibition — exactly the causal direction this edge encodes.",
+   "citations": [
+    {
+     "id": "PMID:19958763",
+     "title": "Reversible Inhibition of Intracellular Calcium Influx Through NMDA Receptors by Imidazoline I(2) Receptor Antagonists",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e18",
+   "field": "notes",
+   "from": "Calpain reduced secondary to lower Ca2+; B-CK/CaATPase restored",
+   "to": "Calpain reduced secondary to lower NMDAR Ca2+ influx (NOT direct calpain inhibition — confirmed with 2-BFI by PMID:19958763); B-CK/CaATPase restored in EAE",
+   "reason": "Clarify mechanism now directly demonstrated for 2-BFI.",
+   "citations": [
+    {
+     "id": "PMID:19958763",
+     "title": "Reversible Inhibition of Intracellular Calcium Influx Through NMDA Receptors by Imidazoline I(2) Receptor Antagonists",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e44",
+   "field": "evidence.citations",
+   "from": "[{id: PMID:22122878}]",
+   "to": "add {\"id\":\"PMID:33415506\",\"title\":\"Evaluating the effects of 2-BFI and tracizoline, two potent I2-imidazoline receptor agonists, on cognitive performance and affect in middle-aged rats\",\"year\":2021}",
+   "reason": "Independent confirmation of the antidepressant-like phenotype for 2-BFI in a second species (rat forced-swim test), extending the original mouse TST/FST finding.",
+   "citations": [
+    {
+     "id": "PMID:33415506",
+     "title": "Evaluating the effects of 2-BFI and tracizoline, two potent I2-imidazoline receptor agonists, on cognitive performance and affect in middle-aged rats",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e48",
+   "field": "evidence.citations",
+   "from": "[{title: Characterization of the Hypothermic Effects ...}, {id: PMID:29451703}]",
+   "to": "add {\"id\":\"PMID:33415506\",\"title\":\"Evaluating the effects of 2-BFI and tracizoline, two potent I2-imidazoline receptor agonists, on cognitive performance and affect in middle-aged rats\",\"year\":2021}",
+   "reason": "Confirms 2-BFI (but not tracizoline) induces hypothermia over a treatment course in middle-aged rats, supporting the hypothermia edge and its compound-specificity.",
+   "citations": [
+    {
+     "id": "PMID:33415506",
+     "title": "Evaluating the effects of 2-BFI and tracizoline, two potent I2-imidazoline receptor agonists, on cognitive performance and affect in middle-aged rats",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "eo5",
+   "field": "evidence.citations",
+   "from": "[{title: EAE ... B-CK, CaATPase ... calpain, 2011}]",
+   "to": "replace with [{\"id\":\"PMID:33239134\",\"title\":\"2-(-2-Benzofuranyl)-2-Imidazoline Reciprocally Regulates Th17/Treg Balance Induced by Ischemic Stroke in Rats\",\"year\":2020},{\"id\":\"PMID:25522738\",\"title\":\"Brain Protection Conferred by Long-Term Administration of 2-(2-Benzofuranyl)-2-Imidazoline Against Experimental Autoimmune Encephalomyelitis\",\"year\":2015},{\"id\":\"PMID:22985669\",\"title\":\"2-BFI Ameliorates EAE-induced Mouse Spinal Cord Damage: Effective Therapeutic Time Window and Possible Mechanisms\",\"year\":2012}]",
+   "reason": "Direct, dedicated 2-BFI Th17/Treg flow-cytometry study (stroke) plus two EAE studies measuring IL-17A/Th17 suppression replace the indirect original citation; this upgrades the Th17/Treg edge from inference to direct measurement.",
+   "citations": [
+    {
+     "id": "PMID:33239134",
+     "title": "2-(-2-Benzofuranyl)-2-Imidazoline Reciprocally Regulates Th17/Treg Balance Induced by Ischemic Stroke in Rats",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "eo5",
+   "field": "condition.applies_when",
+   "from": "stroke/EAE",
+   "to": "ischemic stroke and EAE (Th17 suppressed, Treg increased; IL-17A down, IL-10 up)",
+   "reason": "Refine with the now-documented bidirectional cytokine shift.",
+   "citations": [
+    {
+     "id": "PMID:33239134",
+     "title": "2-(-2-Benzofuranyl)-2-Imidazoline Reciprocally Regulates Th17/Treg Balance Induced by Ischemic Stroke in Rats",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p19",
+   "field": "notes",
+   "from": "Class-level; 2-BFI itself tested on affect/cognition in middle-aged rats (antidepressant-like, no clear cognitive effect)",
+   "to": "Class-level cognition benefit (BU224/CR4056 in 5xFAD). IMPORTANT caveat now cited: 2-BFI itself did NOT improve cognitive performance in normal middle-aged rats (PMID:33415506), while it DID improve AD-model rats (PMID:28891528) — cognitive benefit appears disease-/model-specific, not a general pro-cognitive effect",
+   "reason": "Incorporate the direct negative 2-BFI cognition finding so the class-level pro-cognitive claim is not over-extended.",
+   "citations": [
+    {
+     "id": "PMID:33415506",
+     "title": "Evaluating the effects of 2-BFI and tracizoline, two potent I2-imidazoline receptor agonists, on cognitive performance and affect in middle-aged rats",
+     "year": 2021
+    },
+    {
+     "id": "PMID:28891528",
+     "title": "2-(2-benzofuranyl)-2-imidazoline (2-BFI) improved the impairments in AD rat models by inhibiting oxidative stress, inflammation and apoptosis",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "pn_alzheimers",
+   "field": "mechanism_confidence",
+   "from": "low",
+   "to": "moderate",
+   "reason": "Direct 2-BFI AD-rat efficacy (PMID:28891528) plus corroborating statements in the systematic review and fluorosis paper raise confidence above class-only inference.",
+   "citations": [
+    {
+     "id": "PMID:28891528",
+     "title": "2-(2-benzofuranyl)-2-imidazoline (2-BFI) improved the impairments in AD rat models by inhibiting oxidative stress, inflammation and apoptosis",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "pn_alzheimers",
+   "field": "notes",
+   "from": "Class rationale (CR4056/BU224 in 5xFAD; I2 density elevated as PET biomarker with [11C]BU99008); 2-BFI itself not tested in AD models",
+   "to": "DIRECT 2-BFI evidence now exists: improves impairments in AD rat models via antioxidant/anti-inflammatory/anti-apoptotic actions (PMID:28891528); plus class rationale (CR4056/BU224 in 5xFAD; [11C]BU99008 I2 PET biomarker). Preclinical only",
+   "reason": "Correct the prior statement that 2-BFI had not been tested in AD models.",
+   "citations": [
+    {
+     "id": "PMID:28891528",
+     "title": "2-(2-benzofuranyl)-2-imidazoline (2-BFI) improved the impairments in AD rat models by inhibiting oxidative stress, inflammation and apoptosis",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Abuse liability / self-administration / conditioned place preference for 2-BFI",
+   "detail": "PMID:32871174 reports rewarding/reinforcing effects of the substituted benzofurans 2-EAPB and 5-EAPB — amphetamine-type entactogens structurally unrelated to 2-BFI; it does NOT test 2-BFI and does not contradict the prior negative. No CPP/self-administration data for 2-BFI itself found. The 2026 systematic review notes 'addiction-related outcomes' only as neurotransmitter-system modulation, not reinforcement."
+  },
+  {
+   "topic": "Motor adverse effects (dyskinesia, EPS, akathisia) for 2-BFI",
+   "detail": "PMID:9860105 (orofacial dyskinesia, cats) and PMID:435693 (cortical neuron electrophysiology) both study DPI ((3,4-dihydroxyphenylimino/amino)-2-imidazoline), a dopamine-receptor agonist, not 2-BFI; results do not transfer. No 2-BFI motor-toxicity data found, so this negative stands."
+  },
+  {
+   "topic": "Serotonin reuptake / transporter activity attributable to 2-BFI",
+   "detail": "PMID:572774 concerns CGP 6085 A (4-(5,6-dimethyl-2-benzofuranyl)-piperidine), a distinct serotonin-uptake inhibitor; not 2-BFI. No evidence that 2-BFI inhibits SERT; its serotonergic effects remain attributed to MAO-A inhibition / release, not reuptake block."
+  },
+  {
+   "topic": "Cardiovascular/antiarrhythmic actions of 2-BFI",
+   "detail": "PMID:3566836 (prifuroline, antiarrhythmic/hemodynamic) is a different compound (title-only); no direct 2-BFI cardiac electrophysiology or antiarrhythmic data identified."
+  },
+  {
+   "topic": "Agmatine/HD-depression as 2-BFI evidence",
+   "detail": "PMID:42070762 studies agmatine (a non-selective endogenous imidazoline ligand), not 2-BFI; the imidazoline-receptor involvement in HD-associated depression does not transfer to 2-BFI. No 2-BFI Huntington's or direct antidepressant-in-HD data found."
+  },
+  {
+   "topic": "Sleep architecture, BDNF/GDNF, GAD/GABA synthesis, direct sigma/opioid/nicotinic/muscarinic binding, Eastern-European (Bull Exp Biol Med etc.) literature, human pharmacovigilance/LD50",
+   "detail": "Carried forward from the prior pass; none of the 12 supplied papers address these, so all remain genuine negatives (not merely unexamined)."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:28891528",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct 2-BFI AD-rat study (E3); establishes direct 2-BFI Alzheimer's efficacy via antioxidant/anti-inflammatory/anti-apoptotic actions. Added p37; upgraded pn_alzheimers confidence and notes. Corroborated by retrieved PMID:36222959 and the systematic review."
+  },
+  {
+   "pmid": "PMID:42070762",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Studies agmatine, not 2-BFI; agmatine is a non-selective endogenous imidazoline ligand and not a named I2-class precedent in this graph. Results do not transfer."
+  },
+  {
+   "pmid": "PMID:33772673",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct 2-BFI EAE study (E3/E4) showing NR1-ERK–mediated BBB protection, non-additive with MK801. Added pn_glun1, pn_erk, pn_eae_ms nodes and edges p32-p35."
+  },
+  {
+   "pmid": "PMID:33239134",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Dedicated direct 2-BFI stroke study (E3) measuring Th17/Treg by flow cytometry and IL-17A/IL-10 by ELISA. Revised eo5 citations; added p38, p39."
+  },
+  {
+   "pmid": "PMID:25522738",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct long-term 2-BFI EAE study (E3): dose-dependent protection, reduced TNF-α/IFN-γ/IL-17A, cytochrome c/AIF/β-APP, and an explicit long-term safety statement. Supports pn_eae_ms (p35/p36) and eo5."
+  },
+  {
+   "pmid": "PMID:9860105",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns DPI (a dihydroxyphenylimino-imidazoline dopamine agonist) in cats, not 2-BFI. Different compound; no transfer."
+  },
+  {
+   "pmid": "PMID:572774",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns CGP 6085 A (a benzofuranyl-piperidine serotonin-uptake inhibitor) and other SSRIs, not 2-BFI. Different compound."
+  },
+  {
+   "pmid": "PMID:435693",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns DPI ((3,4-dihydroxyphenylamino)-2-imidazoline) microelectrophoresis, not 2-BFI. Different compound."
+  },
+  {
+   "pmid": "PMID:32871174",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns substituted benzofuran entactogens 2-EAPB/5-EAPB (amphetamine-type), not 2-BFI. Different compounds; does not establish 2-BFI reward/reinforcement. Noted in searched_not_found so the abuse-liability negative is explicitly not contradicted."
+  },
+  {
+   "pmid": "PMID:33415506",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct 2-BFI study (E3) in middle-aged rats: confirms antidepressant-like FST effect and hypothermia (revised e44, e48) and provides a key NEGATIVE cognition finding for 2-BFI itself (revised p19)."
+  },
+  {
+   "pmid": "PMID:3566836",
+   "used": false,
+   "access": "title_only",
+   "reason": "Concerns prifuroline (antiarrhythmic), a different compound; no 2-BFI content."
+  },
+  {
+   "pmid": "PMID:19958763",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Confirmed 2-BFI IS a named tested ligand (alongside idazoxan): reversibly inhibits NMDAR-mediated [Ca2+]i influx and suppresses NMDA-mediated calpain secondary to NMDAR block (not direct calpain inhibition). Strengthened e10 and e18; corrects my prior-pass hesitation to use it."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

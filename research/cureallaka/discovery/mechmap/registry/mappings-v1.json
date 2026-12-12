@@ -1,0 +1,388 @@
+{
+ "brief": "HANDOFF-2026-10-05 P7-P10 (T3); rows for every value seen in the R1 cache",
+ "chembl_action_types": [
+  {
+   "action_type": "AGONIST",
+   "relation": "AGONIZES"
+  },
+  {
+   "action_type": "ANTAGONIST",
+   "relation": "ANTAGONIZES"
+  },
+  {
+   "action_type": "INHIBITOR",
+   "relation": "INHIBITS",
+   "relation_if_target_gene_starts_SLC": "INHIBITS_TRANSPORT"
+  },
+  {
+   "action_type": "INVERSE AGONIST",
+   "relation": "INVERSE_AGONIZES"
+  },
+  {
+   "action_type": "MODULATOR",
+   "relation": "UNMAPPED"
+  },
+  {
+   "action_type": "PARTIAL AGONIST",
+   "relation": "PARTIAL_AGONIZES"
+  },
+  {
+   "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+   "relation": "MODULATES_POSITIVELY"
+  }
+ ],
+ "chembl_rules": "P7: listed action types as mapped; INHIBITOR -> INHIBITS_TRANSPORT when the target's gene symbol starts with SLC, else INHIBITS; BLOCKER -> INHIBITS; any other type -> UNMAPPED",
+ "indra": {
+  "database_note": "named in P9, plus INDRA DB's other curated-database sources ('and the like'); a source_api on neither list is UNKNOWN_SOURCE",
+  "database_source_apis": [
+   "ctd",
+   "signor",
+   "biopax",
+   "bel",
+   "hprd",
+   "phosphoelm",
+   "drugbank",
+   "biogrid",
+   "trrust",
+   "acsn",
+   "bel_lc",
+   "cbn",
+   "conib",
+   "creeds",
+   "crog",
+   "dgi",
+   "lincs_drug",
+   "minerva",
+   "omnipath",
+   "pe",
+   "tas",
+   "ubibrowser",
+   "virhostnet",
+   "wormbase"
+  ],
+  "locus": {
+   "ABSTRACT": [
+    "pubmed",
+    "xdd-pubmed",
+    "cord19_abstract"
+   ],
+   "OA_FULLTEXT": [
+    "pmc_oa",
+    "manuscripts",
+    "cord19_pmc_xml"
+   ],
+   "V4": "anything else (elsevier, cord19_pdf, none)"
+  },
+  "reader_source_apis": [
+   "reach",
+   "sparser",
+   "trips",
+   "rlimsp",
+   "isi",
+   "medscan",
+   "eidos",
+   "mti",
+   "semrep",
+   "gnbr",
+   "tees",
+   "geneways"
+  ],
+  "type_rules": "P9: Phosphorylation / Dephosphorylation need residue and position (else NO_SITE); Complex with two members -> FORMS_COMPLEX (subject = the smaller id), more -> NARY_COMPLEX; every other type, including one first seen after T3 -> UNMAPPED",
+  "types": {
+   "Activation": "ACTIVATES",
+   "Complex": "FORMS_COMPLEX",
+   "DecreaseAmount": "DECREASES_AMOUNT",
+   "Dephosphorylation": "DEPHOSPHORYLATES",
+   "IncreaseAmount": "INCREASES_AMOUNT",
+   "Inhibition": "INHIBITS",
+   "Phosphorylation": "PHOSPHORYLATES",
+   "Translocation": "TRANSLOCATES"
+  }
+ },
+ "p10": {
+  "cell_line_descriptors": [
+   "Cell Line",
+   "Cell Line, Tumor",
+   "HEK293 Cells",
+   "CHO Cells",
+   "PC12 Cells",
+   "HeLa Cells",
+   "COS Cells"
+  ],
+  "published": "PubDate as YYYY-MM-DD, a missing month or day as 01 (MedlineDate: its first year and month)",
+  "scope": {
+   "keep_terms": [
+    "Brain",
+    "Neuron",
+    "Nervous",
+    "Striat",
+    "Accumbens",
+    "Basal Ganglia",
+    "Synap",
+    "Dopamin",
+    "Cerebral Cortex",
+    "Hippocamp",
+    "Neuroglia",
+    "Astrocyte",
+    "Spinal Cord",
+    "Neurotransmitter"
+   ],
+   "out_terms": [
+    "Neoplasm",
+    "Carcinoma",
+    "Tumor",
+    "Cancer",
+    "Leukemia",
+    "Lymphoma",
+    "Melanoma",
+    "Glioma",
+    "Sarcoma",
+    "Heart",
+    "Myocardi",
+    "Cardiac",
+    "Macrophage",
+    "Lymphocyte",
+    "Leukocyte",
+    "Neutrophil",
+    "Monocyte",
+    "Mast Cell",
+    "Immun",
+    "Liver",
+    "Hepatocyte",
+    "Kidney"
+   ],
+   "rule": "OUT_OF_SCOPE when a descriptor contains an out term and none contains a keep term (substring, case as written); otherwise IN_SCOPE; database records NOT_ASSESSED"
+  },
+  "species": {
+   "HUMAN": [
+    "Humans"
+   ],
+   "MOUSE": [
+    "Mice"
+   ],
+   "NONHUMAN_PRIMATE": [
+    "Macaca",
+    "Macaca mulatta",
+    "Primates",
+    "Callithrix",
+    "Saimiri",
+    "Chlorocebus aethiops"
+   ],
+   "NONMAMMAL": [
+    "Xenopus",
+    "Drosophila",
+    "Zebrafish",
+    "Caenorhabditis elegans",
+    "Saccharomyces cerevisiae"
+   ],
+   "OTHER_MAMMAL": [
+    "Cattle",
+    "Swine",
+    "Dogs",
+    "Cats",
+    "Rabbits",
+    "Guinea Pigs",
+    "Cricetinae",
+    "Sheep",
+    "Gerbillinae"
+   ],
+   "RAT": [
+    "Rats"
+   ]
+  },
+  "species_rule": "with a cell-line descriptor: CELL_LINE_HUMAN when Humans is present, else CELL_LINE_NONHUMAN; exactly one class -> that class; more than one -> NOT_STATED; none -> NOT_STATED",
+  "system": {
+   "cell_line": "IN_VITRO_CELL_LINE",
+   "clinical_pubtypes": [
+    "Clinical Trial",
+    "Randomized Controlled Trial",
+    "Observational Study",
+    "Case Reports"
+   ],
+   "in_vivo_descriptor": "Animals",
+   "primary_culture_descriptors": [
+    "Cells, Cultured"
+   ],
+   "rule": "a cell-line descriptor -> IN_VITRO_CELL_LINE; Cells, Cultured -> PRIMARY_CULTURE; In Vitro Techniques or Organ Culture Techniques with no cell-line descriptor -> SLICE; Animals and none of these -> IN_VIVO; Humans with a clinical publication type -> HUMAN; otherwise NOT_STATED",
+   "slice_descriptors": [
+    "In Vitro Techniques",
+    "Organ Culture Techniques"
+   ]
+  }
+ },
+ "schema": "mechmap/mappings/v1",
+ "signor_pairs": [
+  {
+   "effect": "down-regulates",
+   "mechanism": "binding",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "down-regulates",
+   "mechanism": "chemical inhibition",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "down-regulates",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "down-regulates",
+   "mechanism": "relocalization",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "down-regulates activity",
+   "mechanism": "binding",
+   "relation": "INHIBITS"
+  },
+  {
+   "effect": "down-regulates activity",
+   "mechanism": "chemical inhibition",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "down-regulates activity",
+   "mechanism": "dephosphorylation",
+   "relation": "DEPHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "down-regulates activity",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "down-regulates quantity",
+   "mechanism": "binding",
+   "relation": "DECREASES_AMOUNT"
+  },
+  {
+   "effect": "down-regulates quantity",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "down-regulates quantity",
+   "mechanism": "ubiquitination",
+   "relation": "DECREASES_AMOUNT"
+  },
+  {
+   "effect": "down-regulates quantity by destabilization",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "down-regulates quantity by repression",
+   "mechanism": "transcriptional regulation",
+   "relation": "EXPRESSION_DOWN"
+  },
+  {
+   "effect": "form complex",
+   "mechanism": "",
+   "relation": "FORMS_COMPLEX"
+  },
+  {
+   "effect": "form complex",
+   "mechanism": "binding",
+   "relation": "FORMS_COMPLEX"
+  },
+  {
+   "effect": "unknown",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates",
+   "mechanism": "",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "up-regulates",
+   "mechanism": "chemical activation",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "up-regulates",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates activity",
+   "mechanism": "binding",
+   "relation": "ACTIVATES"
+  },
+  {
+   "effect": "up-regulates activity",
+   "mechanism": "chemical activation",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "up-regulates activity",
+   "mechanism": "dephosphorylation",
+   "relation": "DEPHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates activity",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates activity",
+   "mechanism": "relocalization",
+   "relation": "UNMAPPED"
+  },
+  {
+   "effect": "up-regulates quantity",
+   "mechanism": "chemical modification",
+   "relation": "INCREASES_AMOUNT"
+  },
+  {
+   "effect": "up-regulates quantity",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates quantity",
+   "mechanism": "relocalization",
+   "relation": "INCREASES_AMOUNT"
+  },
+  {
+   "effect": "up-regulates quantity by expression",
+   "mechanism": "transcriptional regulation",
+   "relation": "EXPRESSION_UP"
+  },
+  {
+   "effect": "up-regulates quantity by stabilization",
+   "mechanism": "binding",
+   "relation": "INCREASES_AMOUNT"
+  },
+  {
+   "effect": "up-regulates quantity by stabilization",
+   "mechanism": "hydroxylation",
+   "relation": "INCREASES_AMOUNT"
+  },
+  {
+   "effect": "up-regulates quantity by stabilization",
+   "mechanism": "phosphorylation",
+   "relation": "PHOSPHORYLATES",
+   "requires_site": true
+  },
+  {
+   "effect": "up-regulates quantity by stabilization",
+   "mechanism": "stabilization",
+   "relation": "INCREASES_AMOUNT"
+  }
+ ],
+ "signor_rules": "P8: phosphorylation / dephosphorylation with a RESIDUE -> PHOSPHORYLATES / DEPHOSPHORYLATES (site), whatever the EFFECT, without -> NO_SITE; up-/down-regulates activity with binding, catalytic activity, guanine nucleotide exchange factor, GTPase-activating protein or empty -> ACTIVATES / INHIBITS; up-/down-regulates quantity by expression and transcriptional regulation -> EXPRESSION_UP / EXPRESSION_DOWN; up-/down-regulates quantity otherwise -> INCREASES_AMOUNT / DECREASES_AMOUNT; form complex -> FORMS_COMPLEX; anything else -> UNMAPPED; DIRECT f -> INDIRECT_EFFECT"
+}

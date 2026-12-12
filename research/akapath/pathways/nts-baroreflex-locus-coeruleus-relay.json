@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_nts_baroreflex_locus_coeruleus_relay",
+  "slug": "nts-baroreflex-locus-coeruleus-relay",
+  "canonical_name": "Nucleus tractus solitarius baroreflex relay gating locus coeruleus noradrenergic tone",
+  "aliases": [
+    "NTS-LC baroreflex relay",
+    "baroreceptor-NTS-locus coeruleus relay",
+    "baroreflex afferent gating of LC tone",
+    "nucleus tractus solitarius locus coeruleus pathway",
+    "baroreceptor afferent arousal brake"
+  ],
+  "one_line": "Baroreceptor afferents loaded by slow ~0.1 Hz breathing synapse in the nucleus tractus solitarius, whose projections gate locus coeruleus noradrenergic tone - the shared neural relay through which paced breathing, carotid baroreflex stimulation and the baroreflex arm of beta-blockade dampen arousal-driven restlessness.",
+  "system": "network_circuit",
+  "secondary_systems": [
+    "noradrenergic",
+    "vascular_perfusion",
+    "interoceptive_salience"
+  ],
+  "circuit_loci": [
+    "locus_coeruleus",
+    "systemic_peripheral",
+    "other"
+  ],
+  "targets": [
+    {
+      "symbol": "Nucleus tractus solitarius",
+      "name": "Nucleus tractus solitarius (medullary visceral sensory relay)",
+      "kind": "circuit",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Not in the circuit_loci enum; carried as a named entity. Helpful direction is increased baroreflex-afferent drive onto NTS second-order neurons."
+    },
+    {
+      "symbol": "LOCUS_COERULEUS_NOREPINEPHRINE_NEURON_POPULATION",
+      "name": "Locus coeruleus noradrenergic neuron population",
+      "kind": "cell_population",
+      "direction": "other",
+      "confidence": 0.55,
+      "note": "Helpful direction is reduced tonic discharge and lower central noradrenergic tone, engaged through afferent inhibitory modulation rather than receptor pharmacology."
+    },
+    {
+      "symbol": "Arterial baroreceptor afferent fibres (carotid sinus and aortic arch)",
+      "name": "Arterial baroreceptor stretch afferents (glossopharyngeal and vagal)",
+      "kind": "circuit",
+      "direction": "physical_stimulation",
+      "confidence": 0.6,
+      "note": "The input handle: phase-locked loading of baroreceptor afferents is the helpful direction, shared by every route in the baroreflex-resonance family."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Baroreceptor mechanosensory afferents fire phase-locked to arterial wall stretch and drive glutamatergic excitation of second-order nucleus tractus solitarius neurons; ascending NTS output converges on the locus coeruleus, where increased afferent load engages inhibitory modulation of tonic noradrenergic discharge, partly GABAergic and partly via recruitment of alpha-2-mediated autoinhibitory machinery.",
+    "cellular": "During each loaded cardiac cycle LC noradrenergic neurons receive net inhibitory drive, lowering tonic firing rate and biasing discharge toward the phasic mode; between windows the effect washes out, so repeated sessions deliver intermittent rather than sustained suppression.",
+    "circuit": "The baroreflex-NTS-LC axis couples cardiac timing to arousal-gain control: loaded at respiratory-cardiac resonance (~0.1 Hz), the relay converts a breathing-paced peripheral rhythm into a brainstem brake on LC tonic output, and in parallel drives the NTS-to-CVLM-RVLM sympathoinhibitory axis lowering sympathetic gain.",
+    "symptom": "Damped LC tone lowers the arousal and urge amplifier that renders internal stillness intolerable, easing mainly the subjective inner restlessness and the autonomic surge that drives pacing, while the striatal D2-blockade motor driver itself is untouched.",
+    "chain": [
+      "Slow breathing near resonance frequency (~0.1 Hz) or direct carotid baroreflex stimulation produces a high-amplitude periodic baroreceptor stretch barrage through the glossopharyngeal and vagus nerves.",
+      "Baroreceptor afferents excite second-order nucleus tractus solitarius neurons, synchronising NTS output to the cardiac cycle.",
+      "NTS output reaches the locus coeruleus directly and via pontine relays, engaging inhibitory modulation of LC tonic discharge.",
+      "Reduced LC tonic firing lowers central noradrenergic tone and cortical norepinephrine release.",
+      "Lower arousal gain damps the sensitised alertness/urge amplifier, reducing the subjective urgency of movement during the loaded window.",
+      "In parallel, NTS output engages the CVLM-RVLM sympathoinhibitory axis, reducing peripheral sympathetic surge."
+    ],
+    "mode": "restorative",
+    "acts_on_component": "subjective",
+    "onset_estimate": "minutes per session; weeks of repeated sessions for a sustained tonal shift",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Baroreceptor-induced inhibition of LC unit activity is established in animals, but the human NTS-LC link is inferred; paced-breathing benefits may be carried by attention, expectancy, vagal (non-baroreceptor) afferents or respiratory neural phase-locking rather than the baroreflex arm specifically, and because the relay cannot be engaged without a route, its measured effect is inseparable from the non-baroreflex components of whichever route delivers it."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Acute akathisia names locus coeruleus noradrenergic hyperactivity as a secondary contributor - the reason lipophilic beta-blockade works at all - and this relay is the convergent substrate through which baroreflex loading dampens that tone. The mechanism addresses the noradrenergic arousal component, not the D2-blockade motor driver, so it sits below the D2-directed band: modest amelioration, mostly of the subjective component.",
+      "caveat": "Mechanism-level contribution only; intervention ratings for each engagement route are owned by the route records in the baroreflex-resonance family.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 0,
+      "confidence": 0.35,
+      "rationale": "Unknown-leaning-neutral at low confidence. In tardive akathisia the substrate is postsynaptic D2 supersensitivity, corticostriatal plasticity and interneuron loss, and noradrenergic tone is explicitly the axis that matters least there; arousal dampening may soften distress but touches none of the entrenched substrate, so neither amelioration nor worsening is supported.",
+      "caveat": "Structural zero pending evidence that arousal loading alters the tardive substrate; the route records independently rate tardive near zero for the same reason.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Withdrawal akathisia includes a noradrenergic surge shared with the classic withdrawal syndromes, and the rubric's responding arms for that component (alpha-2 agonism, beta-blockade) act on the same LC-sympathetic axis this relay gates. Baroreflex loading is a physiologic counterweight to the surge exactly during the exposure window when it bites, and repeated loading across the taper window plausibly narrows the surge-driven escalation loop.",
+      "caveat": "Component-bounded: no effect on the GABA-A deficit arm of benzodiazepine or alcohol withdrawal, nor on glutamatergic rebound.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Chronic akathisia's account includes HPA-axis dysregulation, disrupted sleep architecture and a sensitised interoceptive-salience network, and sustained arousal loading is one plausible maintainer input the relay could quieten; the direction is restorative (re-engaging a native brake) rather than suppressive. The inner/outer decoupling documented in chronic cases bounds the reach: relief of arousal amplification may not reach the torment where the striatal driver has faded.",
+      "caveat": "Marginal and untested in this population; expected to help arousal-amplified cases and to miss subjective-dominant decoupled cases.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Resonance-frequency breathing (~6 breaths/min, paced, stationary or ambulatory)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "route": "respiratory",
+      "bbb_penetration": "not_applicable",
+      "typical_dose_note": "Descriptive: published resonance-breathing protocols pace respiration near each individual's ~0.1 Hz resonance frequency for 10-20 minutes per session. Protocol ownership and ratings live in the route records.",
+      "notes": "Listed here only as the loading input of the substrate; the stationary practice is owned by resonance-frequency-breathing-hrv-biofeedback and the walking-coupled practice by locomotor-respiratory-coupling-entrainment."
+    },
+    {
+      "name": "Carotid baroreflex activation therapy (implantable electrode system)",
+      "kind": "device_stimulation",
+      "availability": "prescription_specialist",
+      "route": "carotid sinus field stimulation",
+      "bbb_penetration": "not_applicable",
+      "typical_dose_note": "Descriptive: approved in some jurisdictions for resistant hypertension; stimulation parameters set to produce sustained baroreceptor activation.",
+      "notes": "Device route; ownership and sympatholysis attribution live in carotid-baroreflex-activation-sympatholysis."
+    },
+    {
+      "name": "Lipophilic beta-blockade (systemic)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Descriptive: propranolol-class dosing as used in published acute-akathisia trials.",
+      "notes": "Only the baroreflex feedback arm of this drug belongs to this record; the multi-arm attribution decomposition is owned by baroreflex-feedback-arm-of-systemic-beta-blockade and the class mechanism by lipophilic-beta-adrenoceptor-antagonism."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "animal_adjacent",
+      "claim": "Baroreceptor activation inhibits locus coeruleus noradrenergic unit activity in animal preparations, establishing an afferent-to-LC inhibitory link at the level the relay claims.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Baroreceptor activation suppresses locus coeruleus noradrenergic neuronal activity (cardiovascular afferent control of LC firing)",
+          "year": null,
+          "source_note": "recalled 1980s animal physiology literature on cardiovascular afferent control of LC firing; PMID not recalled with confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.079Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "16022602",
+          "title": "An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance.",
+          "year": 2005,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.62, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.819Z",
+            "actual_title": "An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance.",
+            "title_similarity": null,
+            "cosine": 0.6201,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "rule:cosine-below-0.64",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "BELOW_COSINE_THRESHOLD"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Slow resonance-frequency breathing with HRV biofeedback raises baroreflex gain and lowers self-reported anxiety and sympathetic arousal measures in human trials of non-akathisia populations, demonstrating that the loading route reaches this relay in humans.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Heart rate variability biofeedback: how and why does it work?",
+          "year": 2014,
+          "source_note": "recalled HRV-biofeedback review/trial literature (Lehrer and colleagues); PMID not recalled with confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.079Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "35167847",
+          "title": "Heart rate variability and slow-paced breathing:when coherence meets resonance.",
+          "year": 2022,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.68, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.819Z",
+            "actual_title": "Heart rate variability and slow-paced breathing:when coherence meets resonance.",
+            "title_similarity": null,
+            "cosine": 0.6807,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Because LC noradrenergic hyperactivity is a named contributor in acute and withdrawal akathisia, a physiologic brake on LC tonic output engaged through NTS baroreflex gating is predicted to dampen those components without pharmacologic load.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.079Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The NTS also projects to parabrachial and hypothalamic arousal/autonomic stations, so the relay plausibly carries interoceptive-alarm traffic in parallel with the LC arm; this sister arm is distinct and unwritten.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.079Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Attribution risk: benefits credited to this relay may actually arise from non-baroreflex components of the delivering route (attention, expectancy, vagal chemosensory afferents, respiratory neural phase-locking), misleading route selection and overvaluing baroreflex-targeted devices.",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Route-within-patient comparisons at matched respiratory rate on and off resonance frequency, with on-line baroreflex-stimulation amplitude (HF power at 0.1 Hz) as covariate."
+    },
+    {
+      "risk": "Route-level physical hazards (hypotension or syncope from carotid field stimulation, bradycardia from beta-blockade, breath-focus anxiety in panic-prone patients) enter through any route that loads the relay and belong to the route records, not the substrate.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Route records carry severity, monitoring and contraindications; the substrate adds no independent hazard because baroreflex loading is self-limiting."
+    }
+  ],
+  "contraindications": [
+    "Carotid routes: carotid bruit, prior carotid surgery or radiation, and unstable cardiac conduction belong to the device/drug route records, not to behavioural loading."
+  ],
+  "interactions": [
+    {
+      "slug": "baroreflex-resonance-family-rule",
+      "type": "downstream_of",
+      "note": "The family rule routes engagement across the routes into this substrate; this record carries the convergent NTS-to-LC mechanism the routes share.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "vagal-afferent-gut-to-brain-signalling",
+      "type": "downstream_of",
+      "note": "The gut-afferent conduit is an upstream input feeding the same NTS station; the downstream NTS-to-LC relay arm is carried here in detail.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "locomotor-respiratory-coupling-entrainment",
+      "type": "downstream_of",
+      "note": "Ambulatory route: pacing step cadence to slow respiration loads the relay during necessary walking; protocol and ratings owned there.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "resonance-frequency-breathing-hrv-biofeedback",
+      "type": "downstream_of",
+      "note": "Stationary behavioural route into this substrate; the practice record and its intervention ratings are still unwritten (dangling).",
+      "confidence": 0.7
+    },
+    {
+      "slug": "carotid-baroreflex-activation-sympatholysis",
+      "type": "downstream_of",
+      "note": "Device route: direct baroreceptor field stimulation loads the relay without behavioural compliance; ownership there.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "baroreflex-feedback-arm-of-systemic-beta-blockade",
+      "type": "downstream_of",
+      "note": "The baroreflex feedback arm of lipophilic beta-blockade modulates the same relay; the multi-arm attribution decomposition is owned there.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "respiratory-phase-locus-coeruleus-entrainment",
+      "type": "same_final_common_path",
+      "note": "Reciprocal edge: the haemodynamic baroreflex route (this record) and the respiratory neural phase-locking route (that record) converge on LC tonic output via distinct afferent arms.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "alpha2a-adrenoceptor-agonism",
+      "type": "same_final_common_path",
+      "note": "Alpha-2A autoreceptor agonism (pharmacologic handle) and baroreflex loading (physiologic handle) both engage inhibitory restraint of LC discharge; convergent endpoint, different entry point.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "withdrawal-surge-alpha1-coupled-da-supersensitivity-loading",
+      "type": "compensates_for",
+      "note": "Baroreflex loading counterweights the withdrawal noradrenergic surge that otherwise loads supersensitive dopaminergic signalling during the deblockade window.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "lc-thalamic-relay-gating-of-interoceptive-traffic",
+      "type": "upstream_of",
+      "note": "This relay's LC arm feeds the LC-to-thalamus gate on interoceptive traffic; damping LC tonic tone weakens that gate, which is how the substrate reaches subjective salience.",
+      "phenotypes": [
+        "chronic",
+        "withdrawal"
+      ],
+      "confidence": 0.45
+    },
+    {
+      "slug": "interoceptive-salience-network-sensitisation",
+      "type": "upstream_of",
+      "note": "Sustained LC arousal loading is one maintainer input of insula-ACC salience sensitisation; the relay is the arousal-arm input to that maintainer.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.4
+    },
+    {
+      "slug": "parabrachial-nucleus-interoceptive-relay",
+      "type": "shares_target",
+      "note": "Sister NTS output arm carrying interoceptive alarm via the parabrachial complex toward insula, parallel to the LC arm carried here; not yet written (dangling) and worth writing as the interoceptive-trajectory counterpart.",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "Beat-to-beat HF-band HRV power centred at ~0.1 Hz during paced breathing (on-line loading amplitude)",
+    "Baroreflex sensitivity by the sequence method, before and after route engagement",
+    "Baseline pupil diameter and pupil dilations as LC-tone proxies",
+    "Skin conductance and sympathetic-surge indices during withdrawal windows",
+    "Actigraphic pacing-bout frequency during and after loading windows",
+    "Exploratory: neuromelanin-sensitive LC MRI signal as a slow tonic-tone index"
+  ],
+  "testable_predictions": [
+    "Paced breathing at resonance frequency should reduce subjective akathisia ratings more than matched-rate non-resonance pacing, with the between-condition difference tracking on-line HF power at 0.1 Hz.",
+    "The acute-akathisia effect of a lipophilic beta-blocker should correlate with its baroreflex-sensitivity enhancement rather than with resting heart-rate reduction, separating the baroreflex arm from membrane and central arms.",
+    "During resonance-frequency loading in withdrawal akathisia, LC-tone proxies (baseline pupil diameter, skin conductance) should fall in proportion to within-window symptom relief.",
+    "Baroreflex loading placed at the patient's daily symptom peak should reduce same-day actigraphic pacing-bout counts versus loading at an asymptomatic matched time.",
+    "Repeated loading over weeks should shift baseline (unloaded) baroreflex sensitivity upward, predicting between-session symptom trajectory rather than only acute within-session relief."
+  ],
+  "open_questions": [
+    "How much of the human paced-breathing effect is baroreflex-mediated versus vagal chemosensory, respiratory neural phase-locking and cognitive route?",
+    "Does the NTS-to-LC inhibitory pathway in humans run direct, via pontine relays, or both, and does chronic loading shift its gain?",
+    "Can the parabrachial sister arm be measured independently (e.g., fMRI insula response under baroreceptor loading) to decompose subjective relief?"
+  ],
+  "differential_notes": "Reading chosen and stated in every rationale: this record is the shared substrate relay, not an intervention; intervention ratings live on the route records (resonance-frequency-breathing-hrv-biofeedback, locomotor-respiratory-coupling-entrainment, carotid-baroreflex-activation-sympatholysis, baroreflex-feedback-arm-of-systemic-beta-blockade) and the family rule is the all-zero routing record. The ratings here describe the convergent mechanism's own marginal contribution through the noradrenergic arm: acute +2 because LC hyperactivity is a named acute secondary contributor and this is the substrate beta-blockade and paced breathing engage; withdrawal +2 because the noradrenergic surge is a named withdrawal component with drug arms that already respond; tardive 0 (unknown-leaning-neutral, low confidence) because noradrenergic tone is the axis that matters least against D2 supersensitivity and entrenched plasticity; chronic +1 because sustained arousal loading is a plausible salience-sensitisation maintainer the relay could quieten, bounded by the documented inner/outer decoupling. These numbers are held at or below the route records' to avoid double counting the family.",
+  "provenance": {
+    "created_at": "2026-08-29T12:45:52Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "manual_dangling_closure_20260829",
+    "domain": "dangling-closure",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 16,
+    "confidence": 0.45,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 12.5,
+    "translational_readiness": 0.6,
+    "discovery_value": 11.9,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+0 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+0 W+2 C+1 | POS=5 NEG=0 breadth=2 raw=5x1.18=5.9 breadth_score=16 conf=0.45 evid=0.05(mechanistic_inference) contra=0 => composite=12.5 translational=0.6 discovery=11.9"
+  },
+  "review_notes": [
+    "[akagrid backfill] attached PMID 16022602 to evidence[0] (animal_adjacent, cosine 0.62) - pending promotion to verified; top-3 candidates: 16022602, 11445255, 2546022",
+    "[akagrid backfill] attached PMID 35167847 to evidence[1] (rct_human_adjacent, cosine 0.68) - pending promotion to verified; top-3 candidates: 35167847, 30741702, 10389219"
+  ]
+}

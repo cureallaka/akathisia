@@ -1,0 +1,94 @@
+{
+ "schema": "mechmap/hosts/v6",
+ "spec": "SPEC.md Appendix D and §17 (v1.17); registry/rsi-v1.json; cycle RSI-4 (drug identity: ChEBI to ChEMBL through UniChem)",
+ "status": "DRAFT (RSI-4)",
+ "rule": "a brief's network rule may allow only hosts listed here, and only those its task needs; hosts marked acceptance_box need an owner-ticked box in that brief",
+ "hosts": [
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "use": "PubMed records, dates, MeSH headings for firewall routing; also NCBI PMC open-access full text (efetch db=pmc, batched) for quote checks"
+  },
+  {
+   "host": "www.ebi.ac.uk",
+   "use": "Europe PMC REST (open-access full text), ChEMBL (including molecule/<id> records for molecule_hierarchy parents; note: the molecule list filter chebi_par_id is ignored by the API and returns every molecule, drug-identity audit 2026-10-13), OLS4, Complex Portal; UniChem's licence or terms page once per cycle"
+  },
+  {
+   "host": "rest.uniprot.org",
+   "use": "isoforms, sites; also catalytic-activity annotations (Rhea reactions with evidence) for seed enzymes"
+  },
+  {
+   "host": "db.indra.bio",
+   "use": "INDRA DB REST (R2)",
+   "note": "licence UNVERIFIED (licences-v1.json)"
+  },
+  {
+   "host": "omnipathdb.org",
+   "use": "signed interactions (R1), per-resource licences"
+  },
+  {
+   "host": "signor.uniroma2.it",
+   "use": "signed causal interactions (R1); also the full human dataset in one request (getData.php?organism=9606), for the calibration frame"
+  },
+  {
+   "host": "www.guidetopharmacology.org",
+   "use": "affinities (R1, engagement)"
+  },
+  {
+   "host": "reactome.org",
+   "use": "pathway membership (R1)",
+   "acceptance_box": true
+  },
+  {
+   "host": "nlm.nih.gov",
+   "use": "MeSH files (also closes akagrid BC-3)",
+   "acceptance_box": true
+  },
+  {
+   "host": "lhncbc.nlm.nih.gov",
+   "use": "SemMedDB (R2)",
+   "acceptance_box": true,
+   "note": "only after the maintainer's UMLS account exists"
+  },
+  {
+   "host": "OpenEvidence MCP",
+   "use": "R3 depth only",
+   "note": "budgets-v1.json cap; neutral asks"
+  },
+  {
+   "host": "openrouter.ai",
+   "use": "panel",
+   "note": "budgets-v1.json cap; through swarm/router.mjs"
+  },
+  {
+   "host": "api.fda.gov",
+   "use": "drug labels (dose-class sources, engagement)",
+   "acceptance_box": true
+  },
+  {
+   "host": "raw.githubusercontent.com",
+   "use": "FamPlex relations.csv, entities.csv and equivalences.csv at commit e19b3a971f2bc64b3bcdb99fce223c020448a966 only (protein families, SPEC v1.1)"
+  },
+  {
+   "host": "www.proteinatlas.org",
+   "use": "Human Protein Atlas bulk download download/tsv/rna_tissue_consensus.tsv.zip only (tissue expression for the engine's context rule, engine-x-v8)",
+   "note": "one file, cached; licence in licences-v4.json"
+  },
+  {
+   "host": "storage.googleapis.com",
+   "use": "HGNC complete set only: public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt, once per cycle, cached (probed 2026-10-13: HTTP 200, 16,973,159 bytes)"
+  },
+  {
+   "host": "ftp.ebi.ac.uk",
+   "use": "ChEBI flat files: pub/databases/chebi/flat_files/ (names.tsv.gz probed 2026-10-13: HTTP 200, 9,506,977 bytes; database_accession if present); and UniChem's ChEMBL-to-ChEBI whole-source mapping only: pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1/src1src7.txt.gz (probed by the orchestrator 2026-10-13: HTTP 200, 354,286 bytes, sha256 2b08e543932bd2eaad022c72a153b0d03c8b7e49d3f4396615f6d0ef81caac29, 50,122 pairs; Last-Modified 2026-10-10 per the drug-identity audit); each once per cycle, cached"
+  },
+  {
+   "host": "purl.obolibrary.org",
+   "use": "Cell Ontology cl.obo and UBERON uberon-basic.obo (probed 2026-10-13: HTTP 200, 17,353,259 and 12,155,980 bytes), with the redirects they follow, once per cycle, cached"
+  },
+  {
+   "host": "raw.githubusercontent.com",
+   "use": "FamPlex files at the pinned commit e19b3a971f2bc64b3bcdb99fce223c020448a966 only (grounding_map.csv probed 2026-10-13: HTTP 200, 105,725 bytes), and the OBO redirects' targets"
+  }
+ ],
+ "supersedes": "hosts-v5.json"
+}

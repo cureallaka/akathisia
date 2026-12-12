@@ -1,0 +1,148 @@
+{
+ "patch_version": "1.0",
+ "compound": "Flecainide",
+ "revise": [
+  {
+   "target": "e_slow_flutter",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Wide Complex Tachycardia and Flecainide",
+     "year": 2022
+    }
+   ],
+   "to": [
+    {
+     "id": "LABEL:flecainide",
+     "title": "Flecainide Acetate (FDA label)",
+     "year": 2026
+    }
+   ],
+   "reason": "The originally cited title could not be verified in PubMed/Crossref. The 1:1 atrial-flutter / accelerated-ventricular-rate warning (slowing of the flutter rate allowing 1:1 AV conduction, with recommendation to co-administer an AV-nodal blocking agent) is stated directly in the FDA label, a verifiable regulatory source. Grade retained at E4.",
+   "citations": [
+    {
+     "id": "LABEL:flecainide",
+     "title": "Flecainide Acetate (FDA label)",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e_cav_inotropy",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E2",
+   "reason": "Human mechanistic systolic-time-interval study (n=6 healthy subjects) demonstrates contractility depression at therapeutic exposure, upgrading the evidence basis from case/in-vitro (E4) to human mechanistic (E2).",
+   "citations": [
+    {
+     "id": "PMID:6617715",
+     "title": "The effect of a new antiarrhythmic agent, flecainide acetate, on systolic time intervals",
+     "year": 1983
+    }
+   ]
+  },
+  {
+   "target": "e_cav_inotropy",
+   "field": "condition.applies_when",
+   "from": "high / toxic dose",
+   "to": "therapeutic exposure (measurable contractility depression) through high/toxic dose (overt negative inotropy, hypotension, HF exacerbation)",
+   "reason": "Reconciles an internal contradiction created in turn 3: the added STI data show negative inotropy begins at therapeutic exposure, so restricting the condition to 'high/toxic dose' is no longer accurate. CaV1.2 L-type block (e_cav) remains the supratherapeutic/toxic amplifier.",
+   "citations": [
+    {
+     "id": "PMID:6617715",
+     "title": "The effect of a new antiarrhythmic agent, flecainide acetate, on systolic time intervals",
+     "year": 1983
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_nav_ud",
+   "e_nav_ina",
+   "e_ina_cond",
+   "e_cond_atrial",
+   "e_atrial_antiar",
+   "e_antiar_af",
+   "e_cond_slow",
+   "e_cond_vcm",
+   "e_vcm_antiar",
+   "e_cond_isch",
+   "e_isch_reentry",
+   "e_reentry_cast",
+   "e_ryr2",
+   "e_ryr_ca",
+   "e_ca_iti",
+   "e_iti_dad",
+   "e_dad_vcm",
+   "e_antiar_cpvt",
+   "p10"
+  ],
+  "secondary": [
+   "e_modf",
+   "e_herg",
+   "e_herg_ikr",
+   "e_nav_dad",
+   "e_cx43",
+   "e_cx30",
+   "e_cx43_coup",
+   "e_cx30_coup",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p11",
+   "p12",
+   "p13",
+   "p15",
+   "p27",
+   "e_cav_inotropy",
+   "e_slow_flutter"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_vcm_antiar",
+    "e_antiar_cpvt",
+    "e_antiar_af",
+    "e_cond_isch",
+    "e_isch_reentry",
+    "e_reentry_cast"
+   ],
+   "resolution": "Central therapeutic paradox: the same conduction-slowing action suppresses arrhythmia in a structurally normal heart (e_antiar_af, e_vcm_antiar, e_antiar_cpvt) but facilitates reentry and raises mortality in ischemic/structural disease (e_cond_isch -> e_isch_reentry -> e_reentry_cast). No sign change needed — already disjoint on condition.applies_when (structurally normal/CPVT vs post-MI/ischemia/structural heart disease). Retained as parallel, condition-separated branches."
+  },
+  {
+   "edges": [
+    "e_ryr2",
+    "e_bannister"
+   ],
+   "resolution": "Direct open-state RyR2 block (e_ryr2, disease/use-dependent, supports CPVT efficacy) contradicts the counter-hypothesis that flecainide does not block physiological luminal->cytosolic Ca2+ flux (e_bannister, overflow, sign 0). Unresolved directionality (possible cytosol->lumen countercurrent block). Both retained; e_ryr2 kept primary as the prevailing mechanism (N-methyl-analogue evidence), e_bannister kept in overflow as the documented dissent. No edge altered."
+  },
+  {
+   "edges": [
+    "e_nav_ud",
+    "e_nav_rest",
+    "e_modf_nav",
+    "p30"
+   ],
+   "resolution": "All are same-sign (-1) NaV1.5 block and do not conflict: they are separated by state/condition — use-dependent open-state (e_nav_ud, IC50 7-29 uM), resting/tonic (e_nav_rest, ~345 uM), metabolite-mediated (e_modf_nav), and an extracellular-K+ potentiation modifier (p30, 'Lankenau approach'). Kept as condition-disjoint edges; no correction required."
+  },
+  {
+   "edges": [
+    "e_ikr_cast",
+    "e_kchan_antiar",
+    "e_herg_ikr",
+    "p13"
+   ],
+   "resolution": "Apparent opposing consequences of K+-current block: reduced IKr/IK can be mildly antiarrhythmic (e_kchan_antiar) yet also pro-arrhythmic via impaired repolarization reserve (e_ikr_cast -> reentry; p13 -> bradycardia-dependent TdP). Reconciled by context rather than sign change — net APD effect is small in Class IC because Na+/plateau block offsets K+ block; the pro-arrhythmic branch applies only when repolarization reserve is compromised or at bradycardia/high dose (condition.applies_when already distinguishes them). Both retained as minor/secondary."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

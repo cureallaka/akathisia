@@ -1,0 +1,134 @@
+{
+ "schema": "mechmap/validation/v1",
+ "spec": "SPEC.md §7.3, §7.4, §8 and §17 (v1.14); registry/review-next-phase-2026-10-08.json NEXT-D2; registry/review-p5q-2026-10-09.json P5Q-D1, P5Q-D2; registry/review-b-plan-2026-10-11.json",
+ "status": "DRAFT (P5p builds and measures it; P5o registers it, with the repetition counts this file's rule yields from P5p's measured runtimes, before any null network of the real graph is built)",
+ "label": "REGISTERED once REGISTRATION-P5O.json is committed; until then every output of code built from this file is a BUILD artefact: synthetic fixtures, timings, sizes and coverage only",
+ "engine": {
+  "paths": "engine v8 (MM/engine/v8/, engine-x-v8.json and every earlier engine-x file it keeps), frozen at its P5Q file hashes (P5Q-D1). The validation layer imports it and changes no path rule",
+  "graph": "the pass-2 graph of engine v8 on store v3 plus store/r3e: TRAVERSE statements plus every statement CLEARED by the gate or by on-demand judging through P5Q; COUNTER statements as context only; GATED statements, among them the 77 P5q left unjudged, are never traversed and are counted (P5Q-D2)",
+  "context_rule": "on, as engine-x-v8.json; runs/P5Q/expression.json at its sha256 and the HPA source at sha256 b001903da23f802c8dfbd1b6b3a8c20b831fedd4932f4bb721b06622d83ae60b, read from the cache, never downloaded again",
+  "readings": "P5q's logged interpretations I8-1 to I8-7 (HANDOFF-2026-10-08h.md §10) are rules of this registration",
+  "no_model_call_on_paths": "no on-demand judging; the only model calls of option B are V-A's (below)"
+ },
+ "roles": {
+  "source": "registry/c-facts-v3.jsonl (role_full_run) and registry/controls-v1.json cause_side",
+  "CAUSE": "the perturbation of every SEED_CAUSE fact. A chemical class (CHEBI:48561 dopaminergic antagonist, CHEBI:50949 serotonin uptake inhibitor) stands for every start drug whose ChEBI entry has that role or a descendant of it (OLS4 has_role and is_a ancestors, cached)",
+  "TREAT": "the perturbation of every SEED_TREAT fact",
+  "CONTROL_CAUSE": "every drug of controls-v1.json cause_side (chlorpromazine, sertindole, iloperidone, xanomeline): E_neg",
+  "CONTROL_TREAT": "the perturbation of every CONTROL_TREAT_NULL fact (CHEBI:48873 cholinergic antagonist expanded as above): the treatment-side check and gate G1",
+  "UNLABELLED": "every other start (most GtoPdb-qualified D2 drugs, the A2A ligands, the lasting-adaptation starts): graph context only, never counted in E_cause, E_treat or E_neg, but part of N2's permutation",
+  "precedence": "a drug-level fact outranks a class-level fact: a drug that is a CONTROL_CAUSE or TREAT by its own fact is not a CAUSE through its class (chlorpromazine, sertindole, clozapine); haloperidol's CAUSE_NULL_EVIDENCE fact is context and does not block its class membership",
+  "both_treat_and_control": "a drug with both a SEED_TREAT and a CONTROL_TREAT_NULL fact (clonazepam, cyproheptadine, zolmitriptan) counts in E_treat and in the treatment-side check, flagged MIXED_EVIDENCE in both; the disagreement is never resolved (controls-v1.json, EPISTEMICS: preserve disagreement)",
+  "not_starts": "STATE_CHANGE perturbations are read by gates G3 and G9; MODULATOR perturbations (iron) by gate G8; CAUSE_NULL_EVIDENCE is reported beside the drug",
+  "ids": "a compound/ id resolves to its ChEMBL id through the ChEMBL search route, cached (iexact filters return HTTP 500); an id that does not resolve is UNRESOLVED and counted"
+ },
+ "starts": {
+  "existing": "every start of runs/P5Q/starts.json, unchanged (Q1, Q2 in ADAPTED, EARLY_WITHDRAWAL and LATE_WITHDRAWAL, Q3)",
+  "added": "every CAUSE, TREAT, CONTROL_CAUSE and CONTROL_TREAT drug not already a start, when the pool holds at least one usable statement with the drug as subject; it starts at L0 in ACUTE, ADAPTED, EARLY_WITHDRAWAL and LATE_WITHDRAWAL under engine v8's state rules for Q1 and Q2 drugs, and its BINDS steps follow engine-x-v3 (only to a target its CHEMBL_MECHANISM or GTOPDB_ACTION basis names, from the cached ChEMBL and GtoPdb 2026.3 files). A role drug with no usable statement is NO_START and counted",
+  "engagement": "every start-to-target step is ENGAGEMENT_UNKNOWN (SPEC §7.2 tier 3): no occupancy value has been extracted and the dose classes and unbound concentrations are OPEN (engagement-sources-v1.json). Tier counts are reported per role; gate G9 is UNASSESSABLE for every candidate"
+ },
+ "trigger_classes": {
+  "rule": "SPEC §6.1 and §13.2. A CAUSE start's class is a property of the drug and the state, never of its label",
+  "D2_BLOCKADE": "a drug meeting engine-x-v2's Q1 start rule (antagonist, inverse agonist or partial agonist at DRD2), in ACUTE or ADAPTED",
+  "WITHDRAWAL_EMERGENT": "the same drugs in EARLY_WITHDRAWAL or LATE_WITHDRAWAL, and the lasting-adaptation starts (withdrawal-emergent forms after dopamine-blocker exposure, SPEC §13.2)",
+  "SSRI_SNRI": "a drug with ChEBI role CHEBI:50949 (or a descendant) or a CHEMBL_MECHANISM inhibitor action on SLC6A4 or SLC6A2, in ACUTE or ADAPTED",
+  "CALCIUM_CHANNEL_BLOCKER": "a drug with ChEBI role calcium channel blocker (CHEBI:38215) or a descendant",
+  "TCA_and_DEPLETER": "SPEC §6.1 classes with no CAUSE fact in c-facts-v3: listed with zero members",
+  "OTHER": "a CAUSE drug in none of the above: its own class OTHER:<chembl id>",
+  "disclosed": "D2_BLOCKADE and WITHDRAWAL_EMERGENT share their drugs; two classes reached only through them are weaker breadth than SPEC §13.2 intends, and the report says so beside every G5 verdict"
+ },
+ "mapping_sets": {
+  "rule": "SPEC §6.3 and bridge-v1.json runs: M1 for every C-term, then each C-term's alternatives swapped in one at a time",
+  "sets": ["ALL_M1", "subjective:M2", "subjective:M3", "objective:M2", "objective:M3", "relief:M2", "relief:M3", "relief:M4"],
+  "causal_sign": "+1 at the construct (every bridge-v1 construct is defined in the direction of the akathisia feature); the treating sign is -1"
+ },
+ "candidates": {
+  "what": "every node at L1 to L4 (protein, protein state, family, complex, chebi:, GO:, var: and proj: nodes) lying on at least one pass-2 path from any start to any construct of any mapping set",
+  "deferred": "state-specific edges and connected modules (SPEC §7.3) are not built in this registration and are reported as not assessed"
+ },
+ "vectors": {
+  "per": "candidate x mapping set; every component reported, never combined",
+  "E_cause": "the distinct CAUSE drugs with a SIGNED path (net sign +1) from one of their starts through the candidate to a construct the mapping set assigns to a C-term; with the set of trigger classes of those (drug, state) starts, and the per-C-term breakdown",
+  "E_treat": "the distinct TREAT drugs with a SIGNED path of net sign -1 through the candidate to such a construct",
+  "E_neg": "the distinct CONTROL_CAUSE drugs with a SIGNED path of net sign +1 through the candidate to such a construct",
+  "treat_control": "the distinct CONTROL_TREAT drugs with a SIGNED path of net sign -1 through the candidate (reported, not a shortlist criterion; controls-v1.json treatment_side)",
+  "unsigned": "the same counts over UNSIGNED paths, reported beside each component and never used by the shortlist",
+  "ambiguity": "CAUSE drugs reaching the candidate with both net signs",
+  "lanes": "for each component, the lanes of its supporting paths; the shortlist uses all lanes",
+  "weakest_link": "for each supporting drug, one shortest exemplar path; its lowest verification level and its routes",
+  "evidence_mix": "routes, verification levels and species over the exemplar paths' statements",
+  "state_profile": "the states of the supporting starts, and the reversal classes of the adaptation statements on the exemplar paths",
+  "method": "forward and backward reachability over engine v8's search states (node, template position, sign, context-rule mask, hop count), generalising engine v6's VIA table from L3 and L4 nodes to every candidate; a candidate counts for a drug only with a witness path that engine v8's enumeration would list (simple, within the hop cap, passing every v8 rule). The self-test must show the counts equal full enumeration on every synthetic graph, cyclic ones included"
+ },
+ "nulls": {
+  "source": "nulls-v1.json methods and seeds, with the readings below",
+  "N1": {
+   "method": "double-edge swaps within each (source level, target level, relation sign class) of the pass-2 graph's distinct edges (subject, object, relation); parallel statements move as one edge with their attributes (state, place context, verification, route); self-loops and duplicate edges are rejected; 10 x edges successful swaps per network; seed 20261004",
+   "fixed": "start-to-target (L0 to L1) edges are never swapped: the drugs' pharmacology is the input, and N2 permutes the drugs. Node properties (level, place, tissue flags) stay with the node, so the context rule applies unchanged",
+   "networks": "n_N1 = min(1000, floor(21600 s / t_network)), where t_network = P5p's measured time to rewire a SYNTHETIC graph with the real graph's per-class edge counts plus the measured time of the statistic on the real graph (all starts, all mapping sets); if n_N1 < 200, P5o runs 200 only when 200 x t_network <= 43200 s, else option B stops at this step and reports to the owner",
+   "statistic": "every vector component above, recomputed on each network for every candidate and mapping set"
+  },
+  "N2": {
+   "method": "shuffle the CAUSE, TREAT, CONTROL_CAUSE, CONTROL_TREAT and UNLABELLED labels among the drug starts within bins of target count (1, 2-3, 4-7, 8+), where a drug's target count is the number of distinct L1 nodes its usable start steps reach (ENGAGEMENT_UNKNOWN; P5Q-D2's reading of 'engaged'); seed 20261005",
+   "permutations": "n_N2 = min(1000, floor(7200 s / t_permutation))",
+   "statistic": "every vector component, from the real graph's per-drug reachability, which a permutation does not change"
+  },
+  "N3": {
+   "method": "nulls-v1.json: comparators of the same candidate kind whose PubMed record counts lie within +/-0.25 log10 (at least 20 comparators, else widen in 0.05 steps, width recorded); the candidate's E_cause percentile among its comparators on the real graph; seed 20261006 for any tie-break sampling",
+   "counts": "PubMed esearch counts of each candidate's preferred label and its registered aliases (at most 6 names, OR-joined, [tiab]), fetched once in P5p and cached; the cache's sha256 is registered",
+   "standing": "reported per candidate; not a shortlist criterion (thresholds-v1.json nulls_required N1 and N2)"
+  },
+  "percentile": "a component is at or above the 95th percentile of a null when p_upper = (1 + number of null values >= the observed value) / (n + 1) <= 0.05; ties count against the candidate",
+  "order": "N2 and N3 may run in any order; no repetition count, seed or method changes after any null value exists"
+ },
+ "gates": {
+  "spec": "SPEC Appendix C, as queries against each candidate under each mapping set; verdicts PASS, FAIL or UNASSESSABLE (a gap); presence only, never order",
+  "G1": "ACUTE paths from CONTROL_TREAT anticholinergic starts (CHEBI:48873 members): FAIL when one reaches the candidate with the treating sign; PASS when such a start has a SIGNED path to some construct and none through the candidate with the treating sign; else UNASSESSABLE",
+  "G2": "UNASSESSABLE for every candidate: the feedback template FB1 stays OPEN (bridge-v1.json fb1_note)",
+  "G3": "PASS when the candidate has causal-sign support from CAUSE starts in ACUTE (drug present) and in EARLY_WITHDRAWAL or LATE_WITHDRAWAL (drug absent); FAIL when it has causal-sign support in one of those two groups and only treating-sign support in the other; else UNASSESSABLE. STATE_CHANGE facts are listed beside the verdict",
+  "G4": "for a candidate with causal-sign support to both the subjective and the objective C-term's constructs: PASS when the node sets of the CAUSE exemplar paths to the two constructs differ in at least one node, FAIL when they are identical; else UNASSESSABLE",
+  "G5": "PASS when E_cause spans at least two trigger classes, FAIL when one; the shared-drug disclosure is printed beside it",
+  "G6": "on the candidate's ACUTE causal exemplar paths: PASS when at least one has every stated onset at WEEKS or faster; FAIL when every one has a stated onset of MONTHS_PLUS; else UNASSESSABLE (onsets UNKNOWN)",
+  "G7": "PREDICTED, weight 0: adaptation statements on the candidate's withdrawal-state causal paths with reversal MONTHS_PLUS, IRREVERSIBLE_REPORTED or UNKNOWN are listed; never a rejection",
+  "G8": "REPORTED as PRESENT, ABSENT or UNASSESSABLE, never FAIL, in this registration: c-facts-v3 keeps only NEG iron facts (MODULATOR_NEG x2), so the C-literature gives no positive iron association to require. PRESENT when a path of at most 4 steps, either direction, joins an iron entity (CHEBI:18248, local:iron-deficiency, GO:0006879, readout/serum-ferritin, transferrin receptor, ferritin, hepcidin) and the candidate; UNASSESSABLE when the pool holds no iron entity",
+  "G9": "UNASSESSABLE for every candidate (engagement above)",
+  "G10": "when CAUSE starts have at least one SIGNED path to construct:orofacial-dyskinesia: FAIL when the candidate lies on every such path (removing it leaves none), PASS otherwise; else UNASSESSABLE",
+  "G11": "as G10 for construct:urge-to-move-at-rest-circadian",
+  "calibration": "each TREAT drug: REACHED when it has a SIGNED path of net sign -1 to a construct of the mapping set, else NOT_REACHED or NO_START; presence only"
+ },
+ "shortlist": {
+  "rule": "thresholds-v1.json shortlist, per mapping set: E_cause from at least 2 trigger classes; E_cause at or above the 95th percentile of both N1 and N2; E_neg <= 0; no FAIL among G1-G6 and G8-G11; then bridge-stable across mapping sets",
+  "bridge_stable": "shortlisted under ALL_M1, and, for every C-term whose M1 construct it reaches with causal-sign support, under at least one of that C-term's alternative mapping sets; a candidate shortlisted under only one mapping is BRIDGE_DEPENDENT and reported apart",
+  "listing": "alphabetical by node id, never ranked; every candidate that fails is listed with its failing criteria; when none qualifies the answer is NO_CANDIDATE (constraint 8, INSUFFICIENT) and it is reportable"
+ },
+ "va": {
+  "spec": "SPEC §8 V-A; thresholds-v1.json precision_floors (R1 0.90, R2 0.70, R3 0.80)",
+  "frame": "every statement on at least one pass-2 path from any start to any construct, by route (extraction.route; R1 split by source as routes-v4.json names them)",
+  "sample": "per route, 60 statements drawn without replacement with seed 20261011 (all of them when a route has 60 or fewer), drawn and written to the registration before any V-A judging call",
+  "judging": "the registered panel (seats-v2.json: J1, J2, seat S on J2's content-filter abstentions; the arbiter on splits for R1 and R2 routes; R3 by the both-judges rule) with the statement-check prompt of gate-v2.json and engine-x-v3's rendering; abstentions are counted, never retried",
+  "measure": "precision = CLEARED / (judged - abstained), with a Wilson 95% interval",
+  "standing": "for a TRAVERSE route (never judged before) it is a precision estimate; for a route whose statements the same panel cleared before it is a re-clearance rate, an upper bound on precision and not independent of the clearance. The report states which is which",
+  "consequence": "a route whose point estimate is below its floor stops being traversed (SPEC §8 V-A): the registered run then uses the pool without it and reports both",
+  "cap_usd": 8
+ },
+ "vb": "vb-v2.json, rerun on the pool the registered run traverses (after V-A's consequence); a failure is stop-line criterion 1",
+ "time_slice": {
+  "spec": "SPEC §8 V-D; cutoffs-v1.json; heldout-rule-v1.json; c-facts-v3.jsonl time_slices; newdrugs-v1.jsonl",
+  "rebuild": "the pool filtered to statements with evidence.published before the cutoff (2011-01-01 primary; 2006-01-01 and 2016-01-01 sensitivity); undated statements excluded and counted; the same validation run (vectors, N1 and N2 at the full run's counts, gates, shortlist) on each sliced pool",
+  "held_out_starts": "a held-out drug starts from its own start-to-target statements at any date (its receptor profile, B-side and akathisia-free); every other step must be pre-cutoff",
+  "held_out_facts": "the c-facts-v3 facts whose role at the cutoff is HELD_OUT, and the newdrugs-v1.jsonl drugs; a drug that is a CONTROL_CAUSE in this registration is never also held out",
+  "metric": "the share of held-out facts whose perturbation has, in the sliced network, a SIGNED path with the fact's sign (CAUSE +1, TREAT -1) through a candidate shortlisted in that slice; the same share on every N1 network and every N2 permutation of the slice, as a percentile; exact counts, no post-hoc subsets",
+  "standing": "corroborating only: printed beside the stop-line decision, never as its reason; leak channels disclosed as SPEC §8 lists them"
+ },
+ "stop_line": {
+  "spec": "SPEC §8 V-F, stated here before any result",
+  "criteria": [
+   "V-B fails on the traversed pool",
+   "no bridge-stable candidate at or above the 95th percentile of both N1 and N2 across two or more trigger classes",
+   "every candidate that clears N1 and N2 fails a gate other than G7"
+  ],
+  "decision": "when any criterion holds, the approach as specified stops, to be re-registered or parked by the maintainer; the report states which criteria hold and gives the time-slice result beside the decision"
+ },
+ "outputs": "runs/P5O/: candidates (per mapping set, every component and null percentile), shortlist and failures, gate profiles, calibration and controls, V-A, V-B, time slice, coverage, gap register, metrics.json and a generated REPORT.md; all byte-reproducible with --check from the registered inputs and the recorded null seeds; no tracked file over 20 MB",
+ "budget_usd": {"P5p": 0, "P5o": 8, "P6_unseal": 0, "reserve_within_NEXT_D2": 12}
+}

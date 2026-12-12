@@ -1,0 +1,212 @@
+{
+ "patch_version": "1.1",
+ "compound": "Long-R3-IGF-1 (Long-[Arg3]-insulin-like growth factor-1)",
+ "add_nodes": [
+  {
+   "id": "pn_antinociception",
+   "label": "Antinociception / analgesia",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Intrathecal IGF-I produces dose-dependent antinociception; IGF-I and IGF-1R mRNA are expressed in lumbar spinal cord dorsal horn, implicating an endogenous spinal IGF-1 nociceptive-modulating system. Class evidence (native IGF-I); LR3 untested for this endpoint."
+  },
+  {
+   "id": "pn_primary_igfd",
+   "label": "Severe primary IGF-1 deficiency / growth hormone insensitivity (Laron syndrome)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0010724",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "This is the actual FDA/EMA-approved indication for native rhIGF-1 (mecasermin), used here as the closest class-level therapeutic precedent for IGF-1R agonism. Long-term rhIGF-I increases height velocity in children with GH-receptor defects. No approved indication exists for LR3 itself."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p63",
+   "source": "igf1r",
+   "target": "pn_antinociception",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "intrathecal/spinal administration",
+    "route": "intrathecal",
+    "dose_threshold": null
+   },
+   "via": "spinal dorsal-horn IGF-1R (endogenous IGF-I/IGF-1R expressed in lumbar cord)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "intrathecal injection, nociceptive behavioral assays",
+    "citations": [
+     {
+      "id": "PMID:8930378",
+      "title": "Antinociceptive action of intrathecally administered IGF-I and the expression of its receptor in rat spinal cord",
+      "year": 1996
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "New branch: spinal antinociception. Mechanistically consistent with the TRPV1/ion-channel modulation (p31/p32) and NR2B effects (p24) already in the graph. Native-IGF-I evidence; LR3 retains IGF-1R binding so the effect is plausible but not directly demonstrated for LR3."
+  },
+  {
+   "id": "p64",
+   "source": "igf1r",
+   "target": "pn_primary_igfd",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "height velocity (long-term rhIGF-I, severe primary IGFD)",
+    "value": null,
+    "unit": "increased vs baseline",
+    "assay": "auxology over multi-year treatment",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "approved therapeutic use of native rhIGF-1 (class precedent)",
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": "direct IGF-1R agonism bypassing defective GH signaling",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "long-term open-label/non-randomized treatment study in children with GH insensitivity",
+    "citations": [
+     {
+      "id": "PMID:17192294",
+      "title": "Long-term treatment with recombinant insulin-like growth factor (IGF)-I in children with severe IGF-I deficiency due to growth hormone insensitivity",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Fills a prior gap: the one genuinely approved indication for the class. Graded E2 (long-term uncontrolled/open-label, not an RCT). Confirms the growth-promoting causal chain (growth→clinical benefit) and co-reports class adverse effects (hypoglycemia, lymphoid hypertrophy) already in the graph."
+  }
+ ],
+ "revise": [
+  {
+   "target": "pn_als_tx",
+   "field": "mechanism_confidence",
+   "from": "medium",
+   "to": "medium",
+   "reason": "No change warranted; none of the supplied papers address IGF-I in ALS with primary data. Entry left as previously graded.",
+   "citations": []
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "IGF-1 LR3 / native IGF-I effects on opioid, benzodiazepine, methamphetamine, cocaine or cannabis dependence, withdrawal or reward circuitry",
+   "detail": "Numerous returned papers (PMID:6145190, 6134609, 40028159, 33897066, 23347952, 8624183, 37193782, 342551, 21590283, 16801510, 41853081) concern substance-use, sedative/hypnotic, or psychopharmacology topics with NO IGF-1 content — several matched only because of generic query terms ('Long', 'long-term') or the Arc/Arg3.1 gene (a false match for 'Arg3'). No admissible IGF-1/LR3 evidence on addiction, reward-via-drugs, or withdrawal was found in this set; the pro-reward edge (p20) remains based only on sucrose-preference/anhedonia data, not drug reward."
+  },
+  {
+   "topic": "Prior-turn negatives (Russian bioregulator literature, MAO regulation, DAT/D1-D2 expression, EPS/akathisia/dyskinesia, compulsivity, in-silico docking)",
+   "detail": "None of the 13 supplied papers contradict or resolve any prior-turn 'searched_not_found' entry; all remain negatives. No correction required."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "41853081",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Smoking-cessation metabolomic/gut-microbial RCT protocol; no IGF-1 content. Matched on generic 'long-term' phrasing. Irrelevant."
+  },
+  {
+   "pmid": "6145190",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Benzodiazepine dependence; no IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "8930378",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary rat study: intrathecal native IGF-I is antinociceptive and IGF-I/IGF-1R are expressed in lumbar spinal cord. Admissible class evidence (native IGF-I), animal design → E3. Supports new edge p63 (antinociception) and node pn_antinociception."
+  },
+  {
+   "pmid": "6134609",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of anxiolytic/sedative drug use; no IGF-1 content and reviews are not primary evidence. Irrelevant."
+  },
+  {
+   "pmid": "40028159",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Methamphetamine self-administration/mPFC dysfunction; no IGF-1 data despite mPFC overlap with the ketamine/IGF-1 mechanism. Does not transfer."
+  },
+  {
+   "pmid": "33897066",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cannabis adverse-effects review; no IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "23347952",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Morphine-withdrawal epigenetics in nucleus accumbens; 'Arg3' matched the Arc/Arg3.1 gene, not IGF-1 [Arg3]. No IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "8624183",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Buprenorphine vs methadone maintenance trial; no IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "37193782",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cannabidiol neuroinflammation in songbird; no IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "342551",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Temazepam sleep-laboratory trial; matched 'long-term'. No IGF-1 content. Irrelevant to IGF-1 sleep edges (p18/p21), which stand on their own cited evidence."
+  },
+  {
+   "pmid": "21590283",
+   "used": false,
+   "access": "title_only",
+   "reason": "Stress/cocaine modulation of Arc/Arg3.1; 'Arg3' is the Arc gene, not IGF-1 [Arg3]. No IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "16801510",
+   "used": false,
+   "access": "title_only",
+   "reason": "Methadone-induced long QT in injection drug users; no IGF-1 content. Irrelevant."
+  },
+  {
+   "pmid": "17192294",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Long-term human treatment study of native rhIGF-I in children with GH insensitivity (severe primary IGF-I deficiency) — the approved class indication. Admissible class evidence; long-term, non-randomized/open-label → graded E2. Supports new indication node pn_primary_igfd and edge p64, filling a genuine gap (the one approved use of the mechanism class)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

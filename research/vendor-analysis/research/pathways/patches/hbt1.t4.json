@@ -1,0 +1,149 @@
+{
+ "patch_version": "1.0",
+ "compound": "HBT1",
+ "revise": [
+  {
+   "target": "e3",
+   "field": "quant",
+   "from": {
+    "metric": "radioligand assay conc",
+    "value": 40,
+    "unit": "nM",
+    "assay": "[3H]-HBT1 SPA binding to His-GluA2o LBD",
+    "species": "recombinant human GluA2o LBD"
+   },
+   "to": null,
+   "reason": "Restating the earlier revision as a valid field value: the unverifiable 40 nM figure (an assay concentration, not a confirmed affinity constant) is removed by setting the whole quant object to null, which is a permitted value for the field. The qualitative glutamate-dependent binding and S518 H-bond remain supported by Kunugi 2018.",
+   "citations": [
+    {
+     "id": "PMID:29298820",
+     "title": "HBT1, a Novel AMPA Receptor Potentiator With Lower Agonistic Effect, Avoided Bell-Shaped Response in in Vitro BDNF Production",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "e5",
+   "field": "condition.applies_when",
+   "from": "agonist-driven AMPA-R activation",
+   "to": "physiologic/low-impact agonist-dependent AMPA-R activation (short-term); drives BDNF/plasticity branch, distinct from the sustained high-impact Ca2+ load that engages calpain/excitotoxicity",
+   "reason": "Make e5 (beneficial Ca2+ -> BDNF/plasticity) disjoint from the pathologic Ca2+ branch (p10 calpain, p13 excitotoxicity, p14 ER Ca2+), which already carry high-impact/sustained conditions. Same ion, opposite outcomes, separated by exposure/time course.",
+   "citations": [
+    {
+     "id": "PMID:29298820",
+     "title": "HBT1, a Novel AMPA Receptor Potentiator With Lower Agonistic Effect, Avoided Bell-Shaped Response in in Vitro BDNF Production",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "e17",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "acute/short-term potentiation (GluA1 surface insertion increases); opposite in direction to prolonged high-impact dosing, which causes net AMPA-R down-regulation (p9/p12)",
+   "reason": "Reconcile the opposite effects on AMPA-R surface expression: acute potentiation increases trafficking/insertion (e17), whereas prolonged high-impact potentiation causes calpain-mediated scaffold loss and subunit down-regulation (p9/p12). Separated by time course.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Regulation of AMPAR trafficking in synaptic plasticity by BDNF and the impact of neurodegenerative disease",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p8",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "direct/acute AMPA-R potentiation (anxiogenic); dissociable from the chronic BDNF/mTOR-dependent antidepressant branch (p4/p5)",
+   "reason": "Reconcile the opposite mood-valence phenotypes: AMPA-R potentiation is acutely anxiogenic (p8) yet produces a chronic antidepressant-like effect via BDNF/mTOR plasticity (p4/p5). Both are retained; the branches are separated by mechanism/time course rather than one being wrong.",
+   "citations": [
+    {
+     "id": "PMID:25578259",
+     "title": "Differential Role of AMPA Receptors in Mouse Tests of Antidepressant and Anxiolytic Action",
+     "year": 2015
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e2",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e17",
+   "e18",
+   "e20",
+   "e21",
+   "e23",
+   "p4",
+   "p5"
+  ],
+  "secondary": [
+   "e1",
+   "e3",
+   "e4",
+   "e12",
+   "e14",
+   "e15",
+   "e16",
+   "e19",
+   "e22",
+   "e24",
+   "p2",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p13",
+   "p16",
+   "p19"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e5",
+    "p10",
+    "p13",
+    "p14",
+    "p15"
+   ],
+   "resolution": "Ca2+ influx through potentiated AMPA-R has opposite consequences by exposure: physiologic/low-impact, short-term Ca2+ (e5) drives CREB/BDNF and plasticity (beneficial), whereas sustained high-impact Ca2+ load activates calpain (p10) and, via a high-impact-only Gq/IP3 ER-Ca2+ release (p14/p15), drives excitotoxicity (p13). Separated by condition.applies_when (e5 revised to physiologic/short-term; p10/p13/p14 already carry sustained/high-impact conditions). No sign change; low-agonism HBT1 is predicted to favor the e5 branch."
+  },
+  {
+   "edges": [
+    "e17",
+    "p9",
+    "p11",
+    "p12"
+   ],
+   "resolution": "Opposite effects on AMPA-R surface expression reconciled by time course: acute potentiation increases GluA1 trafficking/insertion (e17, condition revised to acute/short-term), while prolonged high-impact potentiation causes calpain-mediated scaffold degradation (p11) and net AMPA-R down-regulation (p9) with negative feedback onto the receptor (p12). Both retained as disjoint temporal branches."
+  },
+  {
+   "edges": [
+    "p4",
+    "p5",
+    "p8"
+   ],
+   "resolution": "Opposite mood-valence phenotypes reconciled as dissociable branches, not a sign error: AMPA-R potentiation produces a chronic antidepressant-like effect via BDNF/mTOR plasticity (p4->p5, with positive human Phase 2 MDD data) yet is acutely anxiogenic by direct receptor potentiation (p8, condition revised). Separated by mechanism/time course; both kept."
+  },
+  {
+   "edges": [
+    "e8",
+    "p9"
+   ],
+   "resolution": "No contradiction after annotation: BDNF up-regulation (e8) occurs at lower doses/shorter exposures than the AMPA-R subunit down-regulation (p9), so the therapeutic BDNF readout is dissociable from receptor loss. Already documented in p9 notes; retained with e8 primary and p9 secondary."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

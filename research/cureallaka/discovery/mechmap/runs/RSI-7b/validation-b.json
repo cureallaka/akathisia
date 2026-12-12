@@ -1,0 +1,200 @@
+{
+ "schema": "mechmap/rsi7b-validation/v1",
+ "rules_version": "rsi7b-rules/v2.0",
+ "rsi7_rules_version": "rsi7-rules/v1.0",
+ "rsi6_rules_version": "rsi6-rules/v1.4",
+ "subtype_paren_version": "rsi6-rules/v1.2",
+ "wordlists_version": "rsi7b-wordlists/v1.0",
+ "wordlists_sha256": "b2e9ca0835ba33da7ebdf36053a2df0326ec96b728e1aaea3be54cd1ba5aee53",
+ "holdout_sha256": "7bdde8763965619b91cbc523dc249b6847e9161de27d75b7d99a7ec142bcfbc0",
+ "holdout_seed": 20261014,
+ "audit": "<work>/audits/store-precision/audit.json",
+ "audit_sha256": "89846a8bc28ff93645e36f2862b4570db74cad93b211061bc7ede1ecb5a8c3ca",
+ "store": "store/rsi6/statements-b.jsonl",
+ "store_sha256": "91c180eeb3aac5a454f21f884d80468bd0f29e0daf26ba7514f1f9b7b6360cd7",
+ "store_rows": 2245,
+ "rows_without_end_names": {
+  "RSI6_ADMISSION": 18
+ },
+ "command": "py -B tools/rsi7b_rules.py",
+ "foldings": {
+  "v1_foldings": "rsi7_rules v1.0 (read-only)",
+  "wordlist_terms": 87,
+  "conjunction_terms": [
+   "and",
+   "or"
+  ],
+  "readings": [
+   "context-field (the row's context cell_population joins the cell check)",
+   "hyphen-compound (two region words survive as one token, unless the compound is a registered name's own form)"
+  ]
+ },
+ "targets": {
+  "rule": "W4: full set - named 91/91, subset 11/11, OTHER 17/17, subregion-only flags = 0; holdout - FP share <= 0.10 of holdout flags and FN = 0 among holdout TPs",
+  "full": {
+   "named_caught": 91,
+   "named_total": 91,
+   "subset_caught": 11,
+   "subset_total": 11,
+   "other_caught": 17,
+   "other_total": 17,
+   "subregion_only_flags": 1,
+   "flagged_statements": 152,
+   "true_positives": 119,
+   "false_positives": 33,
+   "false_positive_share": 0.2171
+  },
+  "holdout": {
+   "true_positives": 34,
+   "false_positives": 11,
+   "flags": 45,
+   "false_positive_share": 0.2444,
+   "false_negatives": 0
+  },
+  "met": false
+ },
+ "confusion_full": {
+  "NAMED_CLASS": {
+   "n": 91,
+   "true_positives": 91,
+   "false_negatives": 0
+  },
+  "SUBSET_ONLY": {
+   "n": 11,
+   "true_positives": 11,
+   "false_negatives": 0
+  },
+  "OTHER_RESOLUTION_ERROR": {
+   "n": 17,
+   "true_positives": 17,
+   "false_negatives": 0
+  },
+  "SUBREGION_ONLY": {
+   "n": 56,
+   "false_positives": 1,
+   "true_negatives": 55
+  },
+  "FALSE_POSITIVE": {
+   "n": 482,
+   "false_positives": 32,
+   "true_negatives": 450
+  }
+ },
+ "confusion_holdout": {
+  "NAMED_CLASS": {
+   "n": 27,
+   "true_positives": 27,
+   "false_negatives": 0
+  },
+  "SUBSET_ONLY": {
+   "n": 1,
+   "true_positives": 1,
+   "false_negatives": 0
+  },
+  "OTHER_RESOLUTION_ERROR": {
+   "n": 6,
+   "true_positives": 6,
+   "false_negatives": 0
+  },
+  "SUBREGION_ONLY": {
+   "n": 10,
+   "false_positives": 1,
+   "true_negatives": 9
+  },
+  "FALSE_POSITIVE": {
+   "n": 120,
+   "false_positives": 10,
+   "true_negatives": 110
+  }
+ },
+ "class_labels": {
+  "NAMED_CLASS": "named class (patch/matrix, cell class, pathway, lesion state)",
+  "SUBREGION_ONLY": "subregion only",
+  "SUBSET_ONLY": "subset only",
+  "OTHER_RESOLUTION_ERROR": "OTHER_RESOLUTION_ERROR",
+  "FALSE_POSITIVE": "FALSE_POSITIVE"
+ },
+ "flagged_outside_rsi6_refusals": [],
+ "missed_flag_class_detail": [],
+ "remaining_false_positive_statements": [
+  "S-24640d0c31f49740",
+  "S-269625fd0db4722e",
+  "S-2d3ecd0029fc6cc5",
+  "S-2da48c15e88c9b48:c1",
+  "S-2da48c15e88c9b48:c2",
+  "S-33da90416757e3eb",
+  "S-43da33118e6cfbac",
+  "S-5161139eaf5ff2fe",
+  "S-52cd3d0e610b41ac",
+  "S-52d7600e5febb3f5",
+  "S-58f6ca76c0ebb1bc",
+  "S-800352025186579e",
+  "S-810459e0c2c6b03f",
+  "S-886bf82ae276d39f",
+  "S-9383ba2888240305",
+  "S-a91d9575fc46aeb3",
+  "S-a97108140e82cb30",
+  "S-ac68eef576e052f3:c1",
+  "S-ac68eef576e052f3:c2",
+  "S-adbeef7739996a6c",
+  "S-af9104fd0d453c97",
+  "S-b3239c07fea24c99",
+  "S-b8935d0e86d5563e",
+  "S-bb62f95f59cde1c0",
+  "S-c2c6ab3655aaccdc",
+  "S-d21ee07ae7b090cc",
+  "S-db7cf455f65e9395",
+  "S-e1790b92c8c1b890",
+  "S-e967d0cb5f633186",
+  "S-f6bf433c1b94ea3d",
+  "S-f7c713bb59480598",
+  "S-fbd781c8d2ebce53",
+  "S-fea106d673fbfc36"
+ ],
+ "remaining_false_positive_words": {
+  "co": 5,
+  "cultured": 5,
+  "gabaergic": 4,
+  "receptor": 4,
+  "expressing": 3,
+  "d2r": 3,
+  "dopamine": 2,
+  "da": 2,
+  "or": 2,
+  "5": 2,
+  "ht": 2,
+  "tans": 2,
+  "chis": 2,
+  "and": 2,
+  "interneurons": 2,
+  "isolated": 2,
+  "nerve": 2,
+  "terminals": 2,
+  "synaptosomes": 2,
+  "pn": 2,
+  "non": 2,
+  "daergic": 2,
+  "ppn": 1,
+  "3": 1,
+  "d1": 1,
+  "d2": 1,
+  "gaba": 1,
+  "direct": 1,
+  "indirect": 1,
+  "pathway": 1,
+  "most": 1,
+  "projection": 1,
+  "mesencephalic": 1,
+  "enkephalin": 1,
+  "imsns": 1
+ },
+ "R-SUBTYPE-PAREN": {
+  "statements": [
+   "S-c2dee5b711234f27"
+  ],
+  "audit": [
+   "S-c2dee5b711234f27"
+  ],
+  "same": true
+ }
+}

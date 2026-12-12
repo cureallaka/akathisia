@@ -1,0 +1,54 @@
+{
+  "job": "lit-index-heldout",
+  "started_at_utc": "2026-09-23T23:51:23Z",
+  "ended_at_utc": "2026-09-23T23:54:34Z",
+  "akagrid_commit": "b21a7f925cd2cc657411fa744e24fd81d1f1df96",
+  "budget_usd": 0.5,
+  "prices_verified": "2026-09-18",
+  "status": "ran",
+  "platform": "modal",
+  "gpu": "L4",
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "sentence_transformers": "5.2.3",
+  "lane": "O (open data; akasynth model-edge claims are model-generated literature-synthesis prose, no patient provenance)",
+  "inputs": {
+    "gold": "jobs/lit_index/gold_heldout_v1.json",
+    "gold_sha256": "4beee783282a71bed52d0c589038a92671221974c0fb34b17ce11246fa803a4d",
+    "gold_rows": 246,
+    "gold_distinct_pmids": 76,
+    "gold_provenance": "akasynth@2f9ee84915b3 models/*.json + blind/models/*.json edges with evidence_id PMID:<n> whose PMID is in the corpus and NOT among akapath@a4a55206 cited PMIDs (union set = 95, == meta.json akapath_pmids); token-Jaccard(claim,title) > 0.6 drops: 0; query-membership check: all 76 gold PMIDs confirmed inside the windowed corpus query result (4 cached E-utilities calls, 2026-09-23)",
+    "queries": "jobs/lit_index/gold_heldout_v1.queries.json",
+    "queries_sha256": "89b7797933487eb13480ea485ccbfab0e9b126121a275ef5ee06c2a9465bc4ed",
+    "corpus": "out/lit/pubmed-2026-09-18/corpus.jsonl",
+    "n_docs": 17003,
+    "index": "pubmed-2026-09-18_Qwen3-Embedding-0.6B",
+    "k": 50
+  },
+  "params": {
+    "search_only": true,
+    "no_index_rebuild": true
+  },
+  "decision_rule": "primary metric = recall@10 per distinct PMID (first claim per PMID in file order, so 76 targets are 76 independent units) with Wilson 95% CI; secondary = per-claim recall@10 (all rows) and per-arm/per-relation splits; PROCEED stands if the primary point estimate \u2265 0.5, STOP if < 0.5 (the job README's own threshold and its point-estimate reading, now applied to unbiased gold; the CI is reported beside it, never substituted for it); unindexed excluded as in eval_recall.py",
+  "cost_estimate_usd": 0.133,
+  "cost_model": "embed_index.py search-only formula: (2x240s cold-load) x L4 0.000222 USD/s x 1.25 = 0.133; the backfill search measured 0.0075 on the warm path (31.3s container)",
+  "budget_note": "A1 (owner box, ticked): Modal spend <= 0.50 USD total for T1 (one smoke + one search-only run); AKAGRID_MAX_JOB_USD=0.50",
+  "planned_command": "py -m modal run jobs/lit_index/embed_index.py --search-index pubmed-2026-09-18_Qwen3-Embedding-0.6B --queries jobs/lit_index/gold_heldout_v1.queries.json --k 50",
+  "notes": "Pre-registration commit BEFORE any search (handoff 2026-09-23 T1 step 2). The gold file was frozen before this record was written; its sha256 above must equal the committed file. A separate runs/<stamp>_lit-index/ record will be written by embed_index.py itself for the actual launch (its cost_actual_usd is the measured figure); this record is finalised from it. Smoke test runs first per AGENTS.md rule 5.",
+  "launch_record": "runs\\20260923T235219Z_lit-index",
+  "launch_record_status": "ran",
+  "cost_actual_usd": 0.0,
+  "cost_basis": "this record carried the pre-registration; the container cost was measured by embed_index.py in its own launch record (status ran): cost_actual_usd=0.0057 for the 246-query search (wall 44.3s, n_indexed 17003). Not restated as a nonzero number here so that summing cost_actual_usd across runs/*/record.json equals true spend without double-counting one search. Smoke record for T1: runs/20260923T235156Z_smoke (0.0008).",
+  "search_record": {
+    "dir": "runs\\20260923T235219Z_lit-index",
+    "cost_actual_usd": 0.0057,
+    "cost_estimate_usd": 0.133,
+    "wall_seconds": 44.3,
+    "n_indexed": 17003,
+    "timing": {
+      "build": null,
+      "search": {
+        "container_total_s": 23.2
+      }
+    }
+  }
+}

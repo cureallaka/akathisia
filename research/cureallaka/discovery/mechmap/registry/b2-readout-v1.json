@@ -1,0 +1,153 @@
+{
+  "schema": "mechmap/b2-readout/v1",
+  "brief": "discovery/mechmap/HANDOFF-2026-10-20d.md §4 P5 and §5 T3 (written before any request)",
+  "plan": "<work>/audits/b2-plan/PLAN.md §4 (P5 as proposed)",
+  "decisions": "D-081 (box B2), D-122 (panel budget restored), D-124 (this plan approved, rulings 1-4), D-136 (b2_guard.mjs's closures and the driver's extra refusals accepted)",
+  "status": "REGISTERED in registry/REGISTRATION-B2.json before any request (P4); never edited, only superseded by a new version",
+  "tool": "tools/b2_readout.py (--check holds this file to P5 and its run block to the disk)",
+  "run": {
+    "run_dir": "runs/B2",
+    "phase": "review",
+    "driver": "tools/panel/panel-b2.mjs, run from the cureallaka root with MM_RUN unset (B3's brief correction B5, carried)",
+    "preflight": "tools/panel/preflight_b2.mjs (two free GETs; credits and the key limit, when not null, at least C)",
+    "guard": "tools/panel/b2_guard.mjs (ruling 4; its closures accepted, D-136)",
+    "task": "readout-review-v2",
+    "prompt": "registry/prompts/readout-review-v2.txt",
+    "prompt_sha256_lf": "9d1c00b31659a79b32d8eb3c943be64c79bf0ed3288f9979554aa6568dd3ff3f",
+    "rule": "readout-v2",
+    "rule_text": "the unchanged readout rule (P1; readout_v5.py, readout_v3.py entry): J1 judges every item; J2 only J1's SAME_DIRECTION or OPPOSITE_DIRECTION answers; seat S only J2's content-filter abstentions; an item is ENTERED when J1 and J2, or S standing in for J2, give the same direction; no arbiter, no retry, no rewording, no re-run",
+    "seats": {
+      "j1": "z-ai/glm-5.3-flash",
+      "j2": "anthropic/claude-opus-5.5",
+      "s": "google/gemini-3.8-flash"
+    },
+    "seat_sources": {
+      "j1": "registry/seats-v1.json seats.j1",
+      "j2": "registry/seats-v1.json seats.j2",
+      "s": "registry/seats-v2.json substitute; the candidate runs/P3B/seat-gate.json selected"
+    },
+    "batch": {
+      "items_file": "runs/RSI-2/review-items.jsonl",
+      "items": 3559,
+      "phrases": 512,
+      "rows": 711,
+      "constructs": [
+        "construct:locomotor-hyperactivity",
+        "construct:drug-induced-parkinsonism",
+        "construct:orofacial-dyskinesia",
+        "construct:repetitive-motor-output",
+        "construct:aversive-internal-state",
+        "construct:failed-motor-suppression",
+        "construct:anxiety-like-arousal"
+      ],
+      "items_by_construct": {
+        "construct:anxiety-like-arousal": 508,
+        "construct:aversive-internal-state": 511,
+        "construct:drug-induced-parkinsonism": 508,
+        "construct:failed-motor-suppression": 508,
+        "construct:locomotor-hyperactivity": 508,
+        "construct:orofacial-dyskinesia": 507,
+        "construct:repetitive-motor-output": 509
+      },
+      "items_by_constructs_per_phrase": {
+        "1": 2,
+        "2": 2,
+        "4": 1,
+        "7": 507
+      },
+      "bands": {
+        "1": {"items": 2613, "phrases": 376, "rows": 376},
+        "2": {"items": 701, "phrases": 101, "rows": 202},
+        "3": {"items": 140, "phrases": 20, "rows": 60},
+        "4": {"items": 63, "phrases": 9, "rows": 36},
+        "5": {"items": 14, "phrases": 2, "rows": 10},
+        "6": {"items": 14, "phrases": 2, "rows": 12},
+        "7": {"items": 7, "phrases": 1, "rows": 7},
+        "8": {"items": 7, "phrases": 1, "rows": 8}
+      },
+      "order": "P3 (RSI-2's P4): phrases by descending rows, ties by phrase; a phrase's items together, constructs in r3-readouts-v1.json's order; judged in this file order, so a cap stop cuts the tail (the 376 single-row phrases last)",
+      "first_item": "RR6-e502e34607",
+      "last_item": "RR6-5b680fc586"
+    },
+    "box": "B2",
+    "box_usd": 10,
+    "cap_usd": 10.00,
+    "cap_why": "C = box (ruling 1, P7): the box carries no one-batch condition, so a cap stop leaves only P3's tail NOT_JUDGED:CAP; no fit check",
+    "planning_rate_usd_per_item": 0.002290,
+    "planning_note": "ruling 1's planning rate (readout-review-v3; PLAN.md §3): 3559 x $0.002290 = $8.15 expected at seat prices; printed by the dry run, never a check",
+    "cap_measured_by": "runs/B2/ledger.json at seat prices (registry/seats-v1.json rates); the item-level check reserves each item's worst case (J1, J2 and S) before it starts",
+    "concurrency": 4,
+    "ledger": "runs/B2/ledger.json",
+    "verdicts": "runs/B2/review/verdicts.jsonl",
+    "run_json": "runs/B2/review/run.json",
+    "heartbeat": "work/b2/review.heartbeat.json",
+    "pid": "work/panel-b2.pid",
+    "raw": "work/raw/b2/ (gitignored)",
+    "never": "a retry of an abstention, a re-run of any item, a resume after a stop, a Fable model, any spend over C, a top-up or a key-limit change, a store write (P6)"
+  },
+  "inputs": {
+    "review_items": {
+      "file": "runs/RSI-2/review-items.jsonl",
+      "sha256_lf": "dd8bbc22689bafcae665d3e9e11d07a2f32925a01affd2fb2623c0140cc50234",
+      "read": "item_id, phrase, construct; the phrase is held in memory only, to join an item to its phrase's row count"
+    },
+    "inventory": {
+      "file": "runs/RSI-2/inventory.json",
+      "sha256_lf": "86435fbcb7af3ea76f83527133dad86ec0ae76f09a610b7d00fb02115c770183",
+      "read": "by key only: phrases[state = TO_REVIEW].rows and .constructs_to_judge (the band and the order check); nothing else"
+    }
+  },
+  "readout": {
+    "output": "runs/B2/readout.json",
+    "states": [
+      "ENTERED",
+      "NOT_ENTERED",
+      "NOT_JUDGED:CAP",
+      "NOT_JUDGED:NOT_REACHED"
+    ],
+    "states_rule": "readout_v3.py entered_pairs: ENTERED and NOT_ENTERED are the verdict row's final_state as the driver wrote it (P1; the readout re-decides nothing); an item with no verdict row is NOT_JUDGED:CAP when run.json's status is CAP_REACHED, else NOT_JUDGED:NOT_REACHED (any other stop, or the run not ended)",
+    "abstained": {
+      "key": "J2_FILTERED_NOT_ENTERED",
+      "definition": "P5's abstained: a NOT_ENTERED item whose J2 answer was a content-filter abstention (J2 filtered), so S stood in and did not enter it (S not called, filtered, unparseable, or answering otherwise; each counted in abstained_by_s_answer)",
+      "why": "the readout rule has no abstained state (an abstention is NOT_ENTERED, P1), so abstained is a sub-count of NOT_ENTERED, reported beside it and never subtracted from it. J1's abstentions and J2's unparseable answers are not P5's (S is never called for them); they stay NOT_ENTERED and show in each seat's answers"
+    },
+    "per": [
+      "phrase",
+      "construct"
+    ],
+    "cells": "by_phrase: one entry per phrase in P3's order (rank, rows, first_item; never the phrase's text), its cells one per construct judged: ENTERED:<direction>, NOT_ENTERED, NOT_ENTERED:ABSTAINED, NOT_JUDGED:CAP or NOT_JUDGED:NOT_REACHED (one item a cell); the counts per construct (by_construct) and in all (totals)",
+    "band": {
+      "key": "rows_per_phrase",
+      "rule": "a phrase's band is its row count in runs/RSI-2/inventory.json (the quarantined rows the phrase stands for), one band per value (1 to 8 on disk), fixed before any verdict; a coarser band is a sum of these, never chosen after the verdicts",
+      "counts": "per band: phrases, rows, items, the four states and abstained"
+    },
+    "test": "none (P5): no share, no rate, no threshold, no outcome, no ranking of phrases, constructs or bands; counts only",
+    "also_reported": "ENTERED by direction; each seat's answers (FILTERED, UNPARSEABLE, else the raw verdict, OUT_OF_VOCABULARY outside the task's four) and its problem enum (NOT_GIVEN when absent); S calls; abstained by S's answer; the items with no verdict row before the last item with one under a CAP_REACHED stop (in flight at the stop; counted, never re-labelled); the rows whose final_state or direction is not the rule recomputed from their seats (expected 0; counted, never corrected); the run's status; spend at seat prices and billed against C"
+  },
+  "registration": {
+    "stage": "B2",
+    "files": [
+      "discovery/mechmap/registry/seats-v1.json",
+      "discovery/mechmap/registry/seats-v2.json",
+      "discovery/mechmap/registry/bridge-v1.json",
+      "discovery/mechmap/registry/prompts/readout-review-v2.txt",
+      "discovery/mechmap/tools/readout_v5.py",
+      "discovery/mechmap/tools/readout_v3.py",
+      "discovery/mechmap/tools/rsi2_readout.py",
+      "discovery/mechmap/tools/panel/panel-b2.mjs",
+      "discovery/mechmap/tools/panel/preflight_b2.mjs",
+      "discovery/mechmap/tools/panel/b2_guard.mjs",
+      "discovery/mechmap/tools/b2_readout.py",
+      "discovery/mechmap/registry/b2-readout-v1.json",
+      "discovery/mechmap/runs/RSI-2/review-items.jsonl"
+    ],
+    "when": "register.py write B2 with these thirteen files, verify B2, the record committed alone before any on-demand judging call (P4); nothing committed between write and that commit"
+  },
+  "never": [
+    "re-deciding or correcting any verdict",
+    "a test, a threshold, a share read as a signal, or a ranking",
+    "printing or writing a phrase, a slot text or a quote",
+    "writing or correcting any store (P6)",
+    "tuning this rule, the readout rule, the prompt or the seats to the verdicts"
+  ]
+}

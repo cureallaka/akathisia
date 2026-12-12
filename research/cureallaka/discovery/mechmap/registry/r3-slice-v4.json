@@ -1,0 +1,26 @@
+{
+ "schema": "mechmap/r3-slice/v4",
+ "spec": "SPEC.md §5.1 R3, §6.3 and §17 (v1.10); registry/review-p5v-2026-10-08.json",
+ "status": "DRAFT (P3e): the selection is registered in P3E-R3 before any model call",
+ "keeps": "r3-slice-v2.json's extractor (seed 20261081 here), prompt, quote rule, routing and gate with seat S; r3-resolution-v2 with r3-slice-v2's fixes and r3-resolution-v3; readout table v4 with its multi-construct rule; r3-slice-v3's S audit and diagnostic rules",
+ "selection": {
+  "query": "QF_cell_to_circuit as registered in r3-slice-v2.json, esearch sort=relevance",
+  "take": "ranks 126 to 375 of the relevance order (250 PMIDs); every PMID P3a or P3c read is dropped, counted; routing as before, C-routed papers dropped",
+  "record": "runs/P3E/selection.json (no text)"
+ },
+ "rendering": "a bare cell-population or region end is shown as 'activity of <standard name> (\"<text form>\")'; everything else as P3c's rendering",
+ "rerender": "every store r3d statement with a bare population or region end that was NOT_CLEARED with at least one NOT_IN_TEXT or WRONG_SIGN answer is rendered again and judged by J1 and J2 (S on a J2 abstention); its earlier verdicts stay on record and the new verdicts decide its store r3e outcome",
+ "readout_relations": "an object-side behaviour measure in readout table v4 with relation SUFFICIENT_FOR or NECESSARY_FOR gives CONTRIBUTES_TO the construct (sign +1 for a SAME_DIRECTION phrase, -1 for an OPPOSITE_DIRECTION one), flagged SUFFICIENCY or NECESSITY; P3a's, P3c's and P3e's extractions alike",
+ "readout_review": "new object-side phrases from P3e, judged as r3-readouts-v3.json judges them (seeded order, seed 20261084), cap $2",
+ "store": {
+  "name": "store/r3e",
+  "inputs": "P3a's, P3c's and P3e's extractions under the rules above",
+  "carry_over": "every store r3d statement reappears with the same stmt_id and projected record; its gate outcome is carried over except for the re-rendered statements"
+ },
+ "gate": {
+  "items": "every FINDING statement in store r3e that store r3d does not hold, then the re-rendered statements",
+  "order": "group 1: an end that is a cell population or region, or a SUFFICIENCY or NECESSITY flag; group 2: neither end a drug; group 3: the rest; stmt_id order within each group; stop at the cap and record the rest NOT_JUDGED:CAP",
+  "cap_usd": 6
+ },
+ "caps_usd": {"extraction": 7, "readout_review": 2, "r3_judging_and_rerender": 6, "seat_s_audit": 0.5, "diagnostic": 0.5}
+}

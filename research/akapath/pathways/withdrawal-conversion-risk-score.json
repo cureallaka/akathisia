@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_withdrawal_conversion_risk_score",
+  "slug": "withdrawal-conversion-risk-score",
+  "canonical_name": "Composite withdrawal-to-chronic conversion risk score (episode, velocity, inflammation, sleep)",
+  "aliases": [
+    "conversion risk index",
+    "WCC risk score",
+    "chronification risk instrument",
+    "taper milestone risk vector"
+  ],
+  "one_line": "Scored instrument integrating prior episode count, taper velocity, inflammatory markers and sleep quality at each taper milestone to quantify risk of withdrawal akathisia converting to the chronic phenotype and to prioritise which corrective branch to engage first.",
+  "system": "other",
+  "secondary_systems": [
+    "pharmacokinetic",
+    "circadian_sleep",
+    "neuroinflammatory_glial",
+    "noradrenergic"
+  ],
+  "circuit_loci": [
+    "not_localised",
+    "dorsal_striatum",
+    "insula"
+  ],
+  "targets": [
+    {
+      "symbol": "Withdrawal-conversion composite risk index",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Weighted sum of four process domains, recomputed at each taper milestone"
+    },
+    {
+      "symbol": "CRP",
+      "kind": "cytokine",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Peripheral inflammatory-marker arm flagging consolidation biology"
+    },
+    {
+      "symbol": "IL6",
+      "kind": "cytokine",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Inflammatory arm; IL-6-hepcidin coupling also gates iron availability"
+    },
+    {
+      "symbol": "FKBP5",
+      "kind": "gene",
+      "direction": "other",
+      "confidence": 0.3,
+      "note": "Stress-axis load proxy for the allostatic term"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Four measurable processes drive conversion: unmasked D2 supersensitivity, glutamatergic rebound, inflammatory consolidation and failed overnight renormalisation. The index weights prior withdrawal episode count highest (kindling sensitises each subsequent episode), adds taper velocity (slope of exposure loss predicts unmasking sharpness), adds inflammatory markers (elevated CRP/IL-6 mark active consolidation) and adds sleep indices (PSQI or actigraphy-derived continuity marks failed synaptic downscaling).",
+    "cellular": "Episode-count term proxies accumulated receptor and synaptic remodelling; velocity term proxies the rate at which counter-adaptations are revealed faster than they decay; inflammatory and sleep terms proxy whether glial and homeostatic repair systems are currently overwhelmed.",
+    "circuit": "High scores identify which of the four converging circuit disturbances dominates in a given patient, allowing branch-matched intervention rather than uniform care.",
+    "symptom": "By acting before chronification, the instrument aims to shorten the withdrawal course and prevent the persistence of both inner restlessness and motor signs into the chronic window.",
+    "chain": [
+      "Measure the four-domain vector at every taper milestone",
+      "Weight prior episode count highest as the kindling carrier",
+      "Use velocity term to select taper deceleration when unmasking slope is steep",
+      "Use inflammatory and sleep terms to route to anti-inflammatory or sleep-architecture branches first",
+      "Recompute after each intervention to steer the next decrement"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate scoring; preventive effect over weeks-months",
+    "reversibility": "unknown",
+    "counter_argument": "Weights are arbitrary until prospectively validated; CRP and IL-6 are wildly nonspecific; sleep measures are noisy; the instrument risks anchoring clinicians to a number that crowds out case formulation, and worst-case it merely decorates decisions that would have been made anyway."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "In acute akathisia the score adds attribution discipline and flags which patients entering unplanned discontinuation later will convert, but it does not itself ameliorate the acute state.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Tardive akathisia is the endpoint the score tries to prevent rather than a state it treats; retrospective use can identify which maintenance branches to intensify in established tardive cases, a marginal contribution.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 4,
+      "confidence": 0.55,
+      "rationale": "The withdrawal phenotype is where conversion happens and where the four processes the score integrates are simultaneously live; proactive branch routing directly targets the documented drivers of non-remission instead of reacting after persistence is established.",
+      "caveat": "Instrument validity is unproven; the +4 assumes branch-matched routing outperforms uniform care."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Applied retrospectively the score reconstructs which branch failed and redirects the chronic management mix, but it cannot reverse entrenched plasticity, so its chronic value is directional rather than reparative.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured milestone risk assessment (episode count, taper velocity, hsCRP/IL-6, PSQI or actigraphy)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Descriptive research instrument; no drug component"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Kindling literature shows each successive withdrawal episode is more severe and harder to resolve, supporting episode count as the highest-weighted term.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "withdrawal kindling literature synthesis",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.915Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Elevated peripheral inflammatory markers predict poorer psychiatric outcomes and slower symptomatic resolution across several conditions, supporting the inflammatory term.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "observational inflammation-outcome literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.915Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "41477435",
+          "title": "An Exploratory Study of Inflammatory Biomarkers and Extrapyramidal Side Effects in Patients with Schizophrenia.",
+          "year": 2025,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.65, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "An Exploratory Study of Inflammatory Biomarkers and Extrapyramidal Side Effects in Patients with Schizophrenia.",
+            "title_similarity": null,
+            "cosine": 0.6484,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Poor sleep continuity independently lowers restlessness thresholds and impairs overnight synaptic renormalisation, supporting the sleep term as a conversion predictor.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "sleep-plasticity literature synthesis",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.915Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "False reassurance from a low score delays indicated branch interventions",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "Score recalibrated at every milestone; never a stand-alone decision"
+    },
+    {
+      "risk": "Over-medicalisation of routine tapers in low-risk patients",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "Reserve full panel for second or later episodes or abnormal trajectories"
+    },
+    {
+      "risk": "Instrument false negatives grant false reassurance and accelerate a taper in a vulnerable patient",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "A low score never overrides clinical judgement; rescore at every decrement"
+    },
+    {
+      "risk": "Over-medicalisation of genuinely low-risk tapers",
+      "severity": "low"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "withdrawal-to-chronic-conversion-prevention",
+      "type": "synergy",
+      "note": "Instrument quantifies which of that record's four processes dominate, enabling branch-first sequencing",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "synergy",
+      "note": "Emergence-shape taxonomy supplies the trajectory input the score consumes",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "withdrawal-kindling-prevention",
+      "type": "shares_target",
+      "note": "Episode-count term operationalises kindling avoidance",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "sleep-architecture-repair",
+      "type": "synergy",
+      "note": "First-routed branch when the sleep term dominates",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "systemic-proinflammatory-driver-audit",
+      "type": "shares_target",
+      "note": "Marker arm extends the audit into the taper window",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "synergy",
+      "note": "Velocity term selects hyperbolic parameters",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "downstream_of",
+      "note": "Receptor-arm outcome the score monitors",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "actigraphy-diurnal-restlessness-phenotyping",
+      "type": "shares_target",
+      "note": "Actigraphy supplies both sleep and motor terms",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "brief-reinstatement-with-controlled-retaper",
+      "type": "synergy",
+      "note": "Threshold breach triggers the reinstatement branch",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "withdrawal-to-chronic-conversion-prevention",
+      "type": "same_final_common_path",
+      "note": "The score is the triage front-end selecting which prevention branch opens first",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "actigraphy-diurnal-restlessness-phenotyping",
+      "type": "prerequisite_for",
+      "note": "Supplies the objective sleep and activity items",
+      "confidence": 0.6
+    },
+    {
+      "slug": "sleep-architecture-repair",
+      "type": "downstream_of",
+      "note": "High sleep-item weight routes to this branch",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "tlr4-microglial-priming-suppression",
+      "type": "downstream_of",
+      "note": "High inflammatory-axis weight routes here",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "downstream_of",
+      "note": "High velocity-item weight mandates slowing the taper itself before anything else",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "brief-reinstatement-with-controlled-retaper",
+      "type": "downstream_of",
+      "note": "Very high scores route to the reinstatement-rescue branch",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "systemic-proinflammatory-driver-audit",
+      "type": "downstream_of",
+      "note": "Elevated inflammatory scores trigger the occult-source audit before symptomatic stacking.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "withdrawal-restlessness-multichannel-package",
+      "type": "prerequisite_for",
+      "note": "The package consumes the risk vector as its branch-ordering input; score without package is inert, package without score is blind.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "shares_target",
+      "note": "Emergence-shape classification feeds the attribution component of the vector.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "sympathetically-driven-emergency-myelopoiesis-limitation",
+      "type": "same_final_common_path",
+      "note": "Noradrenergic surge intensity and myeloid priming are two views of one conversion-risk axis; NLR and classical monocyte counts could join the score.",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "hsCRP",
+    "IL-6",
+    "PSQI total",
+    "Actigraphic sleep-efficiency and interdaily stability",
+    "Cumulative episode count",
+    "Weekly percent exposure decrement",
+    "Prior akathisia or withdrawal episode count",
+    "Taper velocity as percent decrement per fortnight",
+    "hs-CRP and IL-6",
+    "PSQI and actigraphic sleep efficiency with WASO",
+    "FKBP5 expression or methylation (exploratory)",
+    "Post-decrement BARS trajectory slope",
+    "prior withdrawal-episode count and worst-episode duration",
+    "taper velocity in percent of current dose per week",
+    "hsCRP (threshold near 3 mg/L as provisional cut)",
+    "insomnia severity index and actigraphic interdaily stability",
+    "FKBP5 genotype where available",
+    "Neutrophil-to-lymphocyte ratio",
+    "Plasma CCL2"
+  ],
+  "testable_predictions": [
+    "The score predicts six-month non-remission with AUROC above 0.75 in a prospective taper cohort",
+    "Branch-matched intervention in high scorers outperforms uniform supportive care on time-to-remission",
+    "The episode-count term carries the largest variance share, confirming kindling dominance",
+    "A weighted score built from episode count, decrement velocity, hs-CRP and sleep efficiency will predict six-month non-remission with AUC of at least 0.75 in a prospectively enrolled taper cohort.",
+    "Branch-directed intervention, treating the highest-weight abnormal component first, will halve conversion versus usual taper care.",
+    "Score performance will degrade gracefully: in patients with normal CRP and IL-6, removing the inflammatory axis will preserve most predictive power.",
+    "The composite achieves AUC >= 0.75 for six-month non-remission in a prospective taper cohort",
+    "Episode count contributes independently of taper velocity, supporting a kindling component",
+    "Branch-first allocation guided by the dominant component outperforms uniform care on remission time",
+    "Adding the sleep component to episode-plus-velocity improves discrimination materially"
+  ],
+  "open_questions": [
+    "Calibration cohort and cut-point derivation",
+    "Whether inflammatory terms add information beyond sleep and velocity",
+    "Optimal milestone spacing during hyperbolic tapers",
+    "Item weights require a derivation cohort with six-month follow-up",
+    "Whether FKBP5 adds prediction beyond CRP",
+    "Rescoring cadence sensitivity (weekly versus fortnightly)",
+    "Weights require a derivation cohort; is a registry feasible or must weights begin as expert priors?",
+    "Should suicide-risk items from the safety protocol enter the vector or remain a separate axis?"
+  ],
+  "differential_notes": "Withdrawal earns the maximum because conversion is the withdrawal phenotype's defining failure event; acute and tardive receive marginal scores because the instrument is preventive scaffolding rather than therapy; chronic receives a moderate score for its retrospective steering role.",
+  "provenance": {
+    "created_at": "2026-08-26T23:21:03.699Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T10:31:17.895Z",
+    "revision": 4,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p7:gap-review-gaps",
+      "run_20260826100454._pkxis_p9:gap-review-gaps",
+      "run_20260826100454._pkxis_p10:neuroinflammatory-glial"
+    ]
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 25.7,
+    "confidence": 0.48,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 20.3,
+    "translational_readiness": 1,
+    "discovery_value": 19.3,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+4 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+4 C+2 | POS=8 NEG=0 breadth=2 raw=8x1.18=9.44 breadth_score=25.7 conf=0.48 evid=0.05(mechanistic_inference) contra=0 => composite=20.3 translational=1 discovery=19.3"
+  },
+  "review_notes": [
+    "[run_20260827072930._7ae6y] The only prospective instrument for the conversion event the rubric calls clinically decisive; it deserves edges from all four branch records (withdrawal-glutamate-rebound-dampening, lc-adenylyl-cyclase-sensitisation-reversal, tlr4-microglial-priming-suppression, sleep-architecture-repair) that supply its inputs.",
+    "[run_20260828011223._kgc9w] Weights episode count, taper velocity, inflammation and sleep but cites no validation source for the weighting; either mark weights as provisional in the record body or add the withdrawal-conversion-risk-score to the multilayer-tardive-response-tracking-panel as its outcome measure.",
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 41477435 to evidence[1] (case_series_human, cosine 0.65) - pending promotion to verified; top-3 candidates: 41477435, 10895402, 31509578",
+    "[falsify-2026-09-25] INSUFFICIENT: 5 queries, 10 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+ "patch_version": "1.0",
+ "compound": "Cyclazodone",
+ "revise": [
+  {
+   "target": "e7",
+   "field": "condition.applies_when",
+   "from": "reuptake blockade",
+   "to": "acute reuptake blockade (single/early dosing)",
+   "reason": "Disambiguate from the chronic-dosing feedback edge p9, which decreases synaptic DA. Acute DAT blockade raises extracellular DA (e7); adaptive downregulation with repeated dosing lowers it (p9). Making the condition explicit renders the two edges non-contradictory.",
+   "citations": []
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e2",
+   "e4",
+   "e5",
+   "e7",
+   "e9",
+   "e11",
+   "e12"
+  ],
+  "secondary": [
+   "e3",
+   "e6",
+   "e8",
+   "e13",
+   "e14",
+   "e17",
+   "p5",
+   "p8",
+   "p11",
+   "p12",
+   "p13",
+   "p15"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e7",
+    "p9"
+   ],
+   "resolution": "Opposite signs on node 'da' (synaptic dopamine) reconciled by time course: e7 (dat -> da, +1) now scoped to ACUTE reuptake blockade; p9 (pn_tolerance -> da, -1, feedback:true) is the CHRONIC/abstinence downregulation loop. Disjoint condition.applies_when, so no true contradiction; both retained."
+  },
+  {
+   "edges": [
+    "e5",
+    "e7",
+    "p16"
+   ],
+   "resolution": "Two routes to raised DA from the same compound: e5/e7 (transporter_inhibition, primary hypothesized mechanism) and p16 (releases, +1). Reconciled by keeping reuptake inhibition as the primary mechanism and the weak-releaser component as a minor, higher-dose branch (p16 condition='hypothesized, higher dose', tier minor). No sign conflict — both increase DA — so both retained without retraction."
+  },
+  {
+   "edges": [
+    "e17",
+    "p4"
+   ],
+   "resolution": "Two edges terminate on hepp (hepatotoxicity): e17 (c1 -> hepp direct scaffold concern) and p4 (pn_hepatocyte -> hepp, terminus of the hypothesized reactive-metabolite -> necrosis branch p1-p4). These are consistent, not contradictory — e17 is the summary scaffold-based link (kept secondary); p1-p4 are the mechanistic detail (kept minor). Both retained."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

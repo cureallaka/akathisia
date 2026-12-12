@@ -1,0 +1,22 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-7 (HANDOFF-2026-10-14b.md; commits effb62f, 2f3dfc1, a23ca0d)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {"fact": "self-test", "command": "py -B discovery/mechmap/tools/rsi7_selftest.py", "output": "PASS"},
+  {"fact": "targets entries", "command": "py -B discovery/mechmap/tools/rsi7_yields.py --check", "output": "rsi7_yields --check: identical"},
+  {"fact": "validation against the store-precision audit's per-case marks (audit.json sha256 89846a8b...)", "command": "runs/RSI-7/validation.json (py -B tools/rsi7_rules.py)", "output": "the refined token test flags 401 of the 657 statements the bare test flags: true positives 118 (named class 90 of 91, subset 11 of 11, other 17 of 17), false positives 283 (240 of the audit's false positives + 43 subregion-only), false negative 1, true negatives 255. The false-positive share is 70.6% against P5's limit of 10%"}
+ ],
+ "findings": {
+  "over_generalisation": "about 119 adopted statements (91 named cell classes, 11 activity-defined subsets, 17 other) encode a finding about a specific cell type as a finding about a broader one; 149 of the 158 real cases (subregion-only included) come from the registered base build that fed P5o. Source: the loop audit store-precision",
+  "why_a_token_rule_cannot_fix_it": "the remaining false-positive classes are region short forms not registered or defined in the mention (GP, NAcc, SNpc, PFC), species and preparation words, sides, and function or marker phrasing. Telling them from real subtype words needs either closed word lists (barred: no word tables) or reading the quote. The function or marker phrasing class alone keeps the false-positive share at 22% or more",
+  "where_the_error_arises": "after judging: the panel judged the extracted statement with its subtype words, and resolution then mapped the cell mention to a broader CL id. The unchanged gate never saw the resolved form"
+ },
+ "decisions": [
+  {"id": "RSI7-D1", "decision": "NOT ADOPTED: no store/rsi7 is built; the cycle ends at T1", "reason": "P5's hard gate failed (70.6% false positives against 10%). Quarantining 401 statements to remove 118 errors would remove 283 good statements. The validation result is the cycle's deliverable"},
+  {"id": "RSI7-D2", "decision": "The over-generalisation correction goes through the unchanged gate, not a token rule: re-judge the encoded (resolved) form of the 657 flagged statements against their quotes", "status": "PUT TO THE OWNER (decision sheet item B3; estimated $8.31 at $0.012652 per item)"},
+  {"id": "RSI7-D3", "decision": "STORE_SUBTYPE_PAREN (1 statement) stays queued for the next store-producing cycle; GRANULARITY_SUBREGION (56) goes to the next registration's slice design", "reason": "a cycle for one statement costs more than it yields"},
+  {"id": "RSI7-D4", "decision": "rsi6_yields.py --check is retired as superseded by rsi7_yields.py", "reason": "same as RSI5-D4"},
+  {"id": "RSI7-D5", "decision": "PUSH the tools, validation and this record after the standing checks", "status": "this commit"}
+ ]
+}

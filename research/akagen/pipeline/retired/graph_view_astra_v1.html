@@ -1,0 +1,2311 @@
+<!-- akagen agent | openai/gpt-6-astra | 2026-09-20T08:40:29.558Z | tokens 6591 in / 32258 out | $1.68 | 554.3s | finish stop -->
+
+<!doctype html>
+<!--
+  akagen graph viewer — PASS A, offline and dependency-free.
+  Implementation shortcuts: main-thread O(n²) repulsion; two deterministic
+  sort-by-x collision sweeps; conservative edge bounding-box culling; rectangular
+  label collision tests. No performance benchmark is claimed by this file.
+  Reduced motion computes the same fixed-tick layout in bounded batches without
+  displaying intermediate positions. No animation frame is requested while idle.
+  System names are source-defined: sorted named systems use a fixed eight-color,
+  Tol-derived palette, cycling if necessary. Unknown/other and multi-system nodes
+  are gray. Names and shapes remain available independently of color.
+  The compact input schema does not supply historical dates or label variants:
+  missing fields are reported as not supplied, never inferred from run timestamps.
+  The builder must serialize embedded JSON safely for an HTML script context.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>akagen · hypothesis graph</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #17191D;
+    --surface: #202329;
+    --surface-raised: #292D35;
+    --fg: #D8DCE3;
+    --muted: #9DA5B1;
+    --border: #414752;
+    --focus: #88CCEE;
+    --amber: #E8AF55;
+    --selection: #FFFFFF;
+    --gray: #939AA5;
+    --shadow: 0 8px 32px #0005;
+  }
+  :root.light {
+    color-scheme: light;
+    --bg: #F3F4F6;
+    --surface: #FFFFFF;
+    --surface-raised: #E9ECF1;
+    --fg: #202630;
+    --muted: #535E6E;
+    --border: #B4BDC9;
+    --focus: #21618A;
+    --amber: #8C5800;
+    --selection: #202630;
+    --gray: #707987;
+    --shadow: 0 8px 32px #17202B18;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 13px/1.5 system-ui, sans-serif;
+  }
+  button, input { font: inherit; color: inherit; }
+  button {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    padding: 5px 9px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  button:hover:not(:disabled) { background: var(--surface-raised); }
+  button:disabled { opacity: .45; cursor: default; }
+  button[aria-pressed="true"] {
+    border-color: var(--focus);
+    background: var(--surface-raised);
+    box-shadow: inset 0 -2px var(--focus);
+  }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  input {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 7px 9px;
+    min-width: 0;
+  }
+  input[type="search"] { width: 100%; }
+  input[type="number"] { width: 80px; }
+  h1, h2, h3, h4, p { margin-top: 0; }
+  h2 { font-size: 20px; line-height: 1.35; overflow-wrap: anywhere; }
+  h3 { font-size: 14px; margin-bottom: 9px; }
+  h4 { font-size: 13px; margin: 12px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code, kbd, .mono { font-family: ui-monospace, monospace; }
+  kbd { color: var(--muted); font-size: 11px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .plain-summary {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 10px 0;
+    padding: 9px 11px;
+    background: var(--surface-raised);
+    border-left: 3px solid var(--focus);
+    border-radius: 6px;
+  }
+  .verbatim { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .warning { color: var(--amber); }
+  .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .stack { display: grid; gap: 8px; }
+  #graph {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    outline-offset: -4px;
+  }
+  #graph.grabbing { cursor: grabbing; }
+  #graph.pointing { cursor: pointer; }
+  #controls {
+    position: fixed;
+    z-index: 4;
+    top: 14px;
+    left: 14px;
+    width: min(420px, calc(100vw - 205px));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+  }
+  .toolbar { margin-top: 8px; }
+  .toolbar button { font-size: 12px; }
+  #filterDrawer, #nodeBrowser {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    overflow: auto;
+    max-height: min(58vh, 560px);
+    overscroll-behavior: contain;
+  }
+  fieldset { border: 0; padding: 0; margin: 0 0 13px; min-width: 0; }
+  legend { color: var(--muted); font-size: 12px; margin-bottom: 6px; padding: 0; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { font-size: 11px; padding: 4px 7px; min-height: 29px; }
+  .swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 2px;
+    border: 1px solid #80808080;
+    vertical-align: baseline;
+    flex: 0 0 auto;
+  }
+  .filter-row { margin-bottom: 10px; }
+  .browser-header { justify-content: space-between; }
+  #nodeResults { list-style: none; padding: 0; margin: 8px 0; }
+  #nodeResults li { margin: 3px 0; }
+  .node-link {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    display: block;
+  }
+  .node-link .muted { display: block; font-size: 11px; }
+  #badge {
+    position: fixed;
+    z-index: 7;
+    right: 14px;
+    top: 14px;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 12px;
+    letter-spacing: .04em;
+    box-shadow: var(--shadow);
+  }
+  #panel {
+    position: fixed;
+    z-index: 5;
+    right: 14px;
+    top: 59px;
+    bottom: 48px;
+    width: 360px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  #panelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  #panelEyebrow { font-size: 11px; letter-spacing: .04em; color: var(--muted); }
+  #panelClose { min-width: 32px; padding: 3px 8px; }
+  #panelBody {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+  #panel section + section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+  #panel dl { margin: 0; }
+  #panel dt { color: var(--muted); font-size: 11px; margin-top: 9px; }
+  #panel dd { margin: 1px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  #panel table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+  #panel th, #panel td {
+    text-align: left;
+    vertical-align: top;
+    padding: 7px 5px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  #panel th { font-weight: 500; }
+  #panel caption { text-align: left; margin-bottom: 6px; color: var(--muted); }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    margin: 7px 0;
+  }
+  summary { cursor: pointer; overflow-wrap: anywhere; }
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  details[open] summary { margin-bottom: 9px; }
+  blockquote { margin: 0; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .refs { color: var(--muted); font-size: 11px; margin: 8px 0 0; padding-left: 16px; overflow-wrap: anywhere; }
+  .citation { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .citation p { margin-bottom: 5px; }
+  .page-more { margin-top: 9px; width: 100%; font-size: 12px; }
+  .linked-entity { margin-bottom: 8px; }
+  .linked-entity p { margin: 4px 2px; font-size: 11px; }
+  .legend-item { margin-bottom: 7px; }
+  .shape-symbol { display: inline-block; width: 24px; font: 18px ui-monospace, monospace; }
+  #tooltip {
+    position: fixed;
+    z-index: 8;
+    pointer-events: none;
+    max-width: min(340px, calc(100vw - 24px));
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 11px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+  }
+  #tooltip strong { display: block; margin-bottom: 3px; }
+  #tooltip p { margin: 2px 0; font-size: 12px; }
+  #emptyState {
+    position: fixed;
+    z-index: 2;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--muted);
+    width: min(420px, calc(100vw - 40px));
+    pointer-events: none;
+  }
+  #emptyState button { pointer-events: auto; margin-top: 8px; }
+  #statusBar {
+    position: fixed;
+    z-index: 6;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 14px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  #status { white-space: nowrap; overflow-x: auto; flex: 1; min-width: 0; }
+  #layoutStatus { white-space: nowrap; }
+  #loadError { margin: 8px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+  @media (max-width: 699px) {
+    #controls { top: 57px; left: 12px; width: calc(100vw - 24px); padding: 8px; }
+    #badge { top: 12px; right: 12px; }
+    #panel {
+      top: auto;
+      right: 12px;
+      left: 12px;
+      bottom: 46px;
+      width: auto;
+      height: 53vh;
+      max-height: calc(100dvh - 180px);
+      border-radius: 12px 12px 6px 6px;
+    }
+    #filterDrawer, #nodeBrowser { max-height: 34vh; }
+    #statusBar { padding: 9px 12px; gap: 6px; }
+    #layoutStatus { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; }
+  }
+  /* Symptom-first entry (delegate recommendation #1): the full map is
+     secondary; the opening view is one symptom and its proposed connections. */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 10, 13, 0.72);
+    padding: 20px;
+  }
+  :root.light #intro { background: rgba(240, 242, 246, 0.8); }
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px 18px;
+    max-width: 660px;
+    width: 100%;
+    max-height: 84vh;
+    overflow: auto;
+    box-shadow: var(--shadow);
+  }
+  .intro-card h2 { font-size: 22px; margin-bottom: 6px; }
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .symptom-grid button {
+    text-align: left;
+    padding: 10px 12px;
+    min-height: 52px;
+    border-radius: 9px;
+  }
+  .symptom-grid button span { display: block; font-size: 14.5px; }
+  .symptom-grid button .muted { margin-top: 3px; font-size: 11.5px; }
+  .intro-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1 class="sr-only">akagen hypothesis graph viewer</h1>
+<p id="graphHelp" class="sr-only">
+  Source-reported hypotheses, not an inferred biological network.
+  Drag the background to pan, drag a node to move it, and use the wheel to zoom.
+  With the graph focused, arrow keys pan. F fits, L toggles local view,
+  plus and minus zoom, slash focuses search, and Escape closes the panel,
+  then exits local view, then clears filters. Browse nodes provides a keyboard-accessible alternative.
+</p>
+<canvas id="graph" tabindex="0" role="application" aria-label="Hypothesis graph" aria-describedby="graphHelp">
+  Use Search or Browse nodes to navigate the graph without the canvas.
+</canvas>
+
+<div id="controls" role="region" aria-label="Graph controls">
+  <label for="search" class="sr-only">Search labels, targets, systems, quotes, and citations. All words must match.</label>
+  <input id="search" type="search" autocomplete="off" spellcheck="false"
+         placeholder="Search hypotheses…  /" aria-controls="nodeResults">
+  <div class="row toolbar">
+    <button id="filterToggle" type="button" aria-expanded="false" aria-controls="filterDrawer">Filters</button>
+    <button id="fit" type="button" title="Fit visible nodes (F)">Fit <kbd>F</kbd></button>
+    <button id="local" type="button" aria-pressed="false" title="One-hop local view (L)" disabled>Local view <kbd>L</kbd></button>
+    <button id="expandLocal" type="button" hidden>Expand to two hops</button>
+    <button id="browseToggle" type="button" aria-expanded="false" aria-controls="nodeBrowser">List all</button>
+    <button id="plainToggle" type="button" aria-pressed="true" title="Canvas titles in plain words (as-given titles stay in every detail panel)">Plain words</button>
+  </div>
+
+  <div id="filterDrawer" hidden>
+      <legend>Show only these types</legend>
+      <div id="kindChips" class="chips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Body system · as reported by the runs</legend>
+      <div id="systemChips" class="chips"></div>
+      <p class="muted small" style="margin-top:8px">
+        Empty, unknown, “other,” and multiple systems are gray. Color does not imply spatial territory.
+      </p>
+    </fieldset>
+    <div class="row filter-row">
+      <label for="minRuns">Mentioned by at least this many runs</label>
+      <input id="minRuns" type="number" min="0" step="1" value="0" inputmode="numeric">
+    </div>
+    <div class="row filter-row">
+      <button id="conflictOnly" type="button" class="chip" aria-pressed="false">Only ideas the runs disagreed about · ≠</button>
+      <button id="citedOnly" type="button" class="chip" aria-pressed="false">Only ones that included references</button>
+    </div>
+    <p class="muted small">Filters change visibility, not coordinates or the agreement denominator.</p>
+    <div class="row">
+      <button id="clearFilters" type="button">Clear filters &amp; search</button>
+      <button id="resetLayout" type="button">Reset layout</button>
+      <button id="openGraph" type="button">Open graph JSON</button>
+    </div>
+  </div>
+
+  <div id="nodeBrowser" hidden>
+    <div class="row browser-header">
+      <span id="resultCount" class="muted small"></span>
+      <button id="closeBrowser" type="button" aria-label="Close node browser">Close</button>
+    </div>
+    <p class="muted small" style="margin:7px 0">
+      Search ANDs words across labels, targets, systems, all quotes, and citations. Results obey filters and local view.
+    </p>
+    <ul id="nodeResults" aria-label="Matching graph nodes"></ul>
+    <div class="row">
+      <button id="prevPage" type="button">Previous 20</button>
+      <span id="pageLabel" class="muted small"></span>
+      <button id="nextPage" type="button">Next 20</button>
+    </div>
+  </div>
+  <p id="loadError" role="alert" class="warning" hidden></p>
+</div>
+
+<button id="badge" type="button" aria-controls="panel" aria-expanded="false">HYPOTHESIS ⓘ</button>
+
+<aside id="panel" aria-labelledby="panelTitle" hidden>
+  <div id="panelHeader">
+    <span id="panelEyebrow">SOURCE-REPORTED HYPOTHESIS</span>
+    <button id="panelClose" type="button" aria-label="Close panel">✕</button>
+  </div>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="emptyState">
+  <p id="emptyMessage">no graph embedded — build one</p>
+  <button id="emptyClear" type="button" hidden>Clear filters</button>
+</div>
+<div id="intro" hidden>
+  <div class="intro-card" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <p class="eyebrow muted small" style="letter-spacing:.08em">HYPOTHESIS WING · IDEAS FROM AI RUNS, NOT EVIDENCE</p>
+    <h2 id="introTitle">Start from a symptom</h2>
+    <p class="small" style="margin-bottom:2px">
+      Each AI run proposed ideas that might explain parts of akathisia. Pick a symptom to see
+      only the ideas the runs connected to it — or look at the whole map. Click any idea for
+      its plain-words summary, the exact wording it came from, and how many runs mentioned it.
+    </p>
+    <p class="muted small" style="margin-top:0">Agreement between runs is not proof. Nothing here is treatment advice.</p>
+    <div id="introGrid" class="symptom-grid"></div>
+    <div class="intro-actions">
+      <button id="introFull" type="button">Show the full map</button>
+    </div>
+  </div>
+</div>
+<footer id="statusBar" aria-label="Graph status">
+  <div id="status" role="status" aria-live="polite">No graph embedded.</div>
+  <span id="layoutStatus" hidden>Settling layout…</span>
+</footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+<input id="fileInput" type="file" accept=".json,application/json" hidden>
+
+<script>
+(function () {
+  const DATA = /*__GRAPH_DATA__*/null;
+  // Plain-words catalog, injected by build_graph.py from
+  // pipeline/graph_language.json (display-only wording; never new claims).
+  const LANGUAGE = /*__GRAPH_LANGUAGE__*/null;
+
+  let lang = null;          // id -> {label, summary}; display-only wording
+  let plainMode = true;     // canvas titles use plain words when available
+  function initLanguage() {
+    if (!LANGUAGE || typeof LANGUAGE !== "object") return;
+    if (LANGUAGE.lane && LANGUAGE.lane !== "HYPOTHESIS") return;
+    if (!LANGUAGE.nodes || typeof LANGUAGE.nodes !== "object") return;
+    lang = LANGUAGE.nodes;
+  }
+  function langEntry(id) { return lang ? (lang[id] || null) : null; }
+  // Canvas and list titles: plain-words label when the catalog has one, the
+  // as-given label otherwise. As-given text is always one click away.
+  function displayLabel(node) {
+    const entry = langEntry(node.id);
+    return plainMode && entry && entry.label ? entry.label : node.label;
+  }
+  function plainSummary(node) {
+    const entry = langEntry(node.id);
+    return entry && typeof entry.summary === "string" ? entry.summary : "";
+  }
+
+  const $ = function (id) { return document.getElementById(id); };
+  const canvas = $("graph");
+  const ctx = canvas.getContext("2d");
+  const search = $("search");
+  const panel = $("panel");
+  const panelBody = $("panelBody");
+  const tooltip = $("tooltip");
+  const KINDS = ["mechanism", "symptom", "compound", "pathway-import", "corpus-evidence"];
+  const KIND_NAMES = {
+    "mechanism": "Mechanism",
+    "symptom": "Symptom",
+    "compound": "Compound",
+    "pathway-import": "Pathway import",
+    "corpus-evidence": "Corpus evidence"
+  };
+  const SHAPES = {
+    "mechanism": "●",
+    "symptom": "◆",
+    "compound": "■",
+    "pathway-import": "⬡",
+    "corpus-evidence": "▲"
+  };
+  // Eight restrained categorical tints, derived from Paul Tol's muted palette.
+  // Darkest green/rose are lifted for charcoal; text and shape are redundant cues.
+  const SYSTEM_PALETTE = [
+    "#88CCEE", "#44AA99", "#669977", "#999933",
+    "#DDCC77", "#CC6677", "#B27788", "#AA4499"
+  ];
+  const NO_SYSTEM = "\u0000no-system";
+  const UNKNOWN_SYSTEMS = new Set([
+    "", "unknown", "other", "none", "null", "n/a", "na", "unspecified",
+    "unassigned", "unclassified", "not specified", "not supplied"
+  ]);
+  const PAGE_SIZE = 20;
+  const TWO_PI = Math.PI * 2;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = motionQuery.matches;
+  let graph = null;
+  let nodes = [];
+  let edges = [];
+  let springs = [];
+  let adjacency = [];
+  let incident = [];
+  let idToIndex = new Map();
+  let runMap = new Map();
+  let systems = [];
+  let systemColors = new Map();
+  let x = new Float64Array(0), y = new Float64Array(0);
+  let vx = new Float64Array(0), vy = new Float64Array(0);
+  let fx = new Float64Array(0), fy = new Float64Array(0);
+  let fixed = new Uint8Array(0);
+  let collisionOrder = [];
+  let sweepX = new Float64Array(0);
+  let screenX = new Float64Array(0), screenY = new Float64Array(0);
+  let visibility = new Uint8Array(0);
+  let visibleNodes = [], visibleEdges = [];
+  let onScreen = [], hitOrder = [];
+  let selected = -1, hovered = -1;
+  let localRoot = -1, localHops = 1, localCamera = null;
+  let panelMode = null, panelOpener = null;
+  let browserOpen = false, resultPage = 0;
+  let width = 1, height = 1, dpr = 1;
+  const camera = { x: 0, y: 0, zoom: 1 };
+  const filters = { kinds: new Set(), systems: new Set(), min: 0, conflict: false, cited: false };
+  let queryTokens = [];
+  let raf = 0, dirty = true;
+  let remainingTicks = 0, alpha = 1;
+  let silentSettle = false;
+  let autoFit = true;
+  let drag = null;
+  let pointer = null;
+  let colors = {};
+  let activeNeighbors = new Set();
+  let activeDirty = true;
+  let lastTooltipNode = -1;
+
+  function compare(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
+  function array(value) { return Array.isArray(value) ? value : []; }
+  function text(value) {
+    if (value === null || value === undefined) return "Not supplied";
+    return typeof value === "object" ? JSON.stringify(value) : String(value);
+  }
+  function unique(values) { return Array.from(new Set(values)); }
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value !== undefined && value !== null) node.textContent = String(value);
+    if (className) node.className = className;
+    return node;
+  }
+  function makeButton(label, action, className) {
+    const button = element("button", label, className);
+    button.type = "button";
+    button.addEventListener("click", action);
+    return button;
+  }
+  function announce(message) { $("announcement").textContent = message; }
+  function kindName(kind) { return KIND_NAMES[kind] || kind; }
+  function section(parent, title) {
+    const result = element("section");
+    result.appendChild(element("h3", title));
+    parent.appendChild(result);
+    return result;
+  }
+  function keyValue(parent, key, value) {
+    parent.appendChild(element("dt", key));
+    parent.appendChild(element("dd", text(value)));
+  }
+  function appendRefs(parent, refs) {
+    if (!refs.length) {
+      parent.appendChild(element("p", "No reference labels supplied.", "muted small"));
+      return;
+    }
+    const list = element("ul", null, "refs");
+    refs.forEach(function (ref) {
+      list.appendChild(element("li", ref && ref.label != null ? ref.label : "Unlabeled reference"));
+    });
+    parent.appendChild(list);
+  }
+  function appendPaged(parent, items, renderItem) {
+    const container = element("div");
+    parent.appendChild(container);
+    let shown = 0;
+    const more = makeButton("", add, "page-more");
+    function add() {
+      const end = Math.min(items.length, shown + PAGE_SIZE);
+      for (; shown < end; shown++) container.appendChild(renderItem(items[shown], shown));
+      if (shown < items.length) {
+        more.textContent = "Show next " + Math.min(PAGE_SIZE, items.length - shown) +
+          " (" + (items.length - shown) + " remaining)";
+      } else {
+        if (document.activeElement === more) {
+          container.tabIndex = -1;
+          container.focus({ preventScroll: true });
+        }
+        more.remove();
+      }
+    }
+    add();
+    if (shown < items.length) parent.appendChild(more);
+  }
+  function hash(value) {
+    let h = 2166136261;
+    for (let i = 0; i < value.length; i++) {
+      h ^= value.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x7feb352d);
+    h ^= h >>> 15;
+    h = Math.imul(h, 0x846ca68b);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function seededPoint(id, radius) {
+    const angle = ((hash(id + "\u0000angle") + 0.5) / 4294967296) * TWO_PI;
+    const radiusPart = Math.sqrt((hash(id + "\u0000radius") + 0.5) / 4294967296) * radius;
+    return [Math.cos(angle) * radiusPart, Math.sin(angle) * radiusPart];
+  }
+  function tieAngle(i, j) {
+    return (hash(nodes[Math.min(i, j)].id + "\u0000" + nodes[Math.max(i, j)].id) / 4294967296) * TWO_PI;
+  }
+  function isUnknownSystem(name) { return UNKNOWN_SYSTEMS.has(name.trim().toLowerCase()); }
+  function colorIndexForSystem(name) {
+    return systemColors.has(name) ? systemColors.get(name) : -1;
+  }
+  function bodyColor(node) {
+    return node.colorIndex < 0 ? colors.gray : SYSTEM_PALETTE[node.colorIndex];
+  }
+  function readColors() {
+    const style = getComputedStyle(document.documentElement);
+    colors = {
+      bg: style.getPropertyValue("--bg").trim(),
+      fg: style.getPropertyValue("--fg").trim(),
+      muted: style.getPropertyValue("--muted").trim(),
+      amber: style.getPropertyValue("--amber").trim(),
+      selection: style.getPropertyValue("--selection").trim(),
+      gray: style.getPropertyValue("--gray").trim()
+    };
+  }
+
+  function validateGraph(data) {
+    if (!data || typeof data !== "object" || !data.meta ||
+        !Array.isArray(data.nodes) || !Array.isArray(data.edges)) {
+      throw new Error("Expected an object containing meta, nodes, and edges.");
+    }
+    if (data.meta.schema_version !== "akagen-graph/1.0") {
+      throw new Error("Unsupported schema; expected akagen-graph/1.0.");
+    }
+    if (data.meta.lane !== "HYPOTHESIS") throw new Error("Only the HYPOTHESIS lane is supported.");
+    if (!Number.isInteger(data.meta.runs_count) || data.meta.runs_count < 0) {
+      throw new Error("meta.runs_count must be a nonnegative integer.");
+    }
+    if (!Array.isArray(data.meta.runs) || typeof data.meta.disclaimer !== "string") {
+      throw new Error("The run registry and full disclaimer must be supplied.");
+    }
+    const ids = new Set();
+    data.nodes.forEach(function (node) {
+      if (!node || typeof node.id !== "string" || !node.id ||
+          typeof node.label !== "string" || !KINDS.includes(node.kind)) {
+        throw new Error("Each node needs a stable ID, a label, and a supported kind.");
+      }
+      if (ids.has(node.id)) throw new Error("Duplicate node ID: " + node.id);
+      ids.add(node.id);
+      ["systems", "run_ids", "intervention_directions", "extractor_confirmed_run_ids"].forEach(function (key) {
+        if (!Array.isArray(node[key]) || node[key].some(function (value) { return typeof value !== "string"; })) {
+          throw new Error(node.id + ": " + key + " must be an array of strings.");
+        }
+      });
+      ["why_quotes", "citations"].forEach(function (key) {
+        if (!Array.isArray(node[key])) throw new Error(node.id + ": missing " + key + ".");
+        node[key].forEach(function (item) {
+          if (!item || typeof item.text !== "string" || !Array.isArray(item.refs) ||
+              item.refs.some(function (ref) { return !ref || typeof ref.label !== "string"; })) {
+            throw new Error(node.id + ": malformed text or reference in " + key + ".");
+          }
+        });
+      });
+      if (typeof node.direction_conflict !== "boolean" ||
+          !node.directions_by_run || typeof node.directions_by_run !== "object" ||
+          Array.isArray(node.directions_by_run)) {
+        throw new Error(node.id + ": direction metadata is malformed.");
+      }
+    });
+    const edgeIds = new Set();
+    data.edges.forEach(function (edge) {
+      if (!edge || typeof edge.id !== "string" || edgeIds.has(edge.id) ||
+          !ids.has(edge.source) || !ids.has(edge.target) ||
+          typeof edge.kind !== "string" || typeof edge.directed !== "boolean" ||
+          typeof edge.attribution !== "string") {
+        throw new Error("An edge has a duplicate/missing ID, invalid endpoint, or missing relationship metadata.");
+      }
+      edgeIds.add(edge.id);
+    });
+    const runIds = new Set();
+    data.meta.runs.forEach(function (run) {
+      if (!run || typeof run.id !== "string" || runIds.has(run.id)) {
+        throw new Error("Run registry IDs must be present and unique.");
+      }
+      runIds.add(run.id);
+    });
+    return data;
+  }
+
+  function loadGraph(data, preserve) {
+    validateGraph(data);
+    const oldPositions = new Map();
+    const oldSelected = selected >= 0 ? nodes[selected].id : null;
+    const oldRoot = localRoot >= 0 ? nodes[localRoot].id : null;
+    if (preserve) {
+      nodes.forEach(function (node, i) { oldPositions.set(node.id, [x[i], y[i]]); });
+    }
+    if (drag) releaseDrag(true);
+    graph = data;
+    const sortedNodes = data.nodes.slice().sort(function (a, b) { return compare(a.id, b.id); });
+    const sortedEdges = data.edges.slice().sort(function (a, b) { return compare(a.id, b.id); });
+    idToIndex = new Map();
+    runMap = new Map(data.meta.runs.map(function (run) { return [run.id, run]; }));
+    systems = unique(sortedNodes.flatMap(function (node) { return node.systems; })).sort(compare);
+    systemColors = new Map();
+    let nextColor = 0;
+    systems.forEach(function (name) {
+      if (!isUnknownSystem(name)) systemColors.set(name, (nextColor++) % SYSTEM_PALETTE.length);
+    });
+    nodes = sortedNodes.map(function (source, i) {
+      idToIndex.set(source.id, i);
+      const assignedSystems = unique(source.systems);
+      const friendly = langEntry(source.id);
+      const searchable = [
+        source.label,
+        friendly && friendly.label ? friendly.label : "",
+        friendly && friendly.summary ? friendly.summary : "",
+        source.target || "", assignedSystems.join(" "),
+        array(source.aliases).join(" "),
+        source.why_quotes.map(function (quote) { return quote.text; }).join(" "),
+        source.citations.map(function (citation) { return citation.text; }).join(" ")
+      ].join("\n").toLowerCase();
+      return {
+        id: source.id,
+        kind: source.kind,
+        label: source.label,
+        systems: assignedSystems,
+        runs: unique(source.run_ids),
+        n: unique(source.run_ids).length,
+        colorIndex: assignedSystems.length === 1 ? colorIndexForSystem(assignedSystems[0]) : -1,
+        search: searchable,
+        source: source
+      };
+    });
+    const count = nodes.length;
+    x = new Float64Array(count); y = new Float64Array(count);
+    vx = new Float64Array(count); vy = new Float64Array(count);
+    fx = new Float64Array(count); fy = new Float64Array(count);
+    fixed = new Uint8Array(count);
+    screenX = new Float64Array(count); screenY = new Float64Array(count);
+    sweepX = new Float64Array(count);
+    visibility = new Uint8Array(count);
+    collisionOrder = nodes.map(function (_, i) { return i; });
+    adjacency = nodes.map(function () { return new Set(); });
+    incident = nodes.map(function () { return []; });
+    const pairSet = new Set();
+    const pairs = [];
+    edges = sortedEdges.map(function (source, index) {
+      const u = idToIndex.get(source.source), v = idToIndex.get(source.target);
+      adjacency[u].add(v);
+      adjacency[v].add(u);
+      incident[u].push(index);
+      if (v !== u) incident[v].push(index);
+      if (u !== v) {
+        const a = Math.min(u, v), b = Math.max(u, v);
+        const pairKey = a + ":" + b;
+        if (!pairSet.has(pairKey)) {
+          pairSet.add(pairKey);
+          pairs.push([a, b]);
+        }
+      }
+      return { u: u, v: v, source: source };
+    });
+    adjacency = adjacency.map(function (set, i) {
+      set.delete(i);
+      return Array.from(set).sort(function (a, b) { return a - b; });
+    });
+    pairs.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    springs = pairs.map(function (pair) {
+      // Spring strength by the WEAKER endpoint: a leaf pulled by a big hub
+      // otherwise gets a flabby link and the graph freezes as a long-spoke
+      // starburst (maintainer feedback 2026-09-20).
+      return {
+        u: pair[0], v: pair[1],
+        k: 0.025 / Math.sqrt(Math.max(1, Math.min(adjacency[pair[0]].length, adjacency[pair[1]].length)))
+      };
+    });
+    seedLayout(oldPositions);
+    selected = preserve && oldSelected !== null && idToIndex.has(oldSelected) ? idToIndex.get(oldSelected) : -1;
+    localRoot = preserve && oldRoot !== null && idToIndex.has(oldRoot) ? idToIndex.get(oldRoot) : -1;
+    if (localRoot < 0) { localCamera = null; localHops = 1; }
+    hovered = -1;
+    pointer = null;
+    hideTooltip();
+    hitOrder = [];
+    activeDirty = true;
+    resultPage = 0;
+    autoFit = !preserve;
+    $("loadError").hidden = true;
+    search.disabled = false;
+    $("resetLayout").disabled = !count;
+    $("browseToggle").disabled = false;
+    buildFilterChips();
+    applyVisibility();
+    if (panelMode === "detail") {
+      if (selected >= 0) renderDetail(true);
+      else closePanel(false);
+    } else if (panelMode === "info") renderInfo(false);
+    if (!preserve) fitVisible(false);
+    startSimulation(preserve ? 180 : 1400, preserve ? 0.25 : 1);
+    silentSettle = !preserve;
+    if (!preserve && nodes.length && location.hash.toLowerCase().indexOf("full") === -1) showIntro();
+    announce("Loaded " + nodes.length + " nodes and " + edges.length + " source-reported relationships.");
+  }
+
+  function seedLayout(oldPositions) {
+    const radius = 35 * Math.sqrt(nodes.length);
+    nodes.forEach(function (node, i) {
+      const position = oldPositions.get(node.id) || seededPoint(node.id, radius);
+      x[i] = position[0]; y[i] = position[1];
+      vx[i] = 0; vy[i] = 0; fixed[i] = 0;
+    });
+    if (oldPositions.size) {
+      nodes.forEach(function (node, i) {
+        if (oldPositions.has(node.id)) return;
+        let bx = 0, by = 0, count = 0;
+        adjacency[i].forEach(function (j) {
+          const previous = oldPositions.get(nodes[j].id);
+          if (previous) { bx += previous[0]; by += previous[1]; count++; }
+        });
+        if (count) {
+          const jitter = seededPoint(node.id + "\u0000addition", 25);
+          x[i] = bx / count + jitter[0];
+          y[i] = by / count + jitter[1];
+        } else {
+          const angle = hash(node.id + "\u0000outer") / 4294967296 * TWO_PI;
+          const fraction = (hash(node.id + "\u0000outer-radius") + 0.5) / 4294967296;
+          const r = radius * (0.85 + 0.15 * fraction);
+          x[i] = Math.cos(angle) * r;
+          y[i] = Math.sin(angle) * r;
+        }
+      });
+    }
+  }
+
+  function resolveCollisions() {
+    // Body radius ~9 per node (ring outer 15), plus a gap: minimum center 36.
+    // Enlarged 2026-09-20 so node bodies and labels are readable at fit zoom.
+    const separation = 36;
+    for (let pass = 0; pass < 2; pass++) {
+      collisionOrder.sort(function (a, b) { return x[a] - x[b] || a - b; });
+      for (let k = 0; k < collisionOrder.length; k++) sweepX[k] = x[collisionOrder[k]];
+      for (let a = 0; a < collisionOrder.length; a++) {
+        const i = collisionOrder[a];
+        for (let b = a + 1; b < collisionOrder.length && sweepX[b] - sweepX[a] < separation; b++) {
+          const j = collisionOrder[b];
+          if (fixed[i] && fixed[j]) continue;
+          let dx = x[j] - x[i], dy = y[j] - y[i];
+          if (Math.abs(dy) >= separation) continue;
+          let distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared >= separation * separation) continue;
+          let distance = Math.sqrt(distanceSquared);
+          if (distance < 1e-9) {
+            const angle = tieAngle(i, j);
+            dx = Math.cos(angle); dy = Math.sin(angle);
+            distance = 1;
+            distanceSquared = 0;
+          }
+          const overlap = separation - Math.sqrt(distanceSquared);
+          const shiftX = dx / distance * overlap;
+          const shiftY = dy / distance * overlap;
+          if (fixed[i]) { x[j] += shiftX; y[j] += shiftY; }
+          else if (fixed[j]) { x[i] -= shiftX; y[i] -= shiftY; }
+          else {
+            x[i] -= shiftX * 0.5; y[i] -= shiftY * 0.5;
+            x[j] += shiftX * 0.5; y[j] += shiftY * 0.5;
+          }
+        }
+      }
+    }
+  }
+
+  function simulationStep() {
+    const count = nodes.length;
+    for (let i = 0; i < count; i++) {
+      fx[i] = -0.0035 * x[i];
+      fy[i] = -0.0035 * y[i];
+    }
+    for (let i = 0; i < count; i++) {
+      const xi = x[i], yi = y[i];
+      for (let j = i + 1; j < count; j++) {
+        let dx = xi - x[j], dy = yi - y[j];
+        if (dx === 0 && dy === 0) {
+          const angle = tieAngle(i, j);
+          dx = Math.cos(angle) * 0.01;
+          dy = Math.sin(angle) * 0.01;
+        }
+        const strength = 600 / (dx * dx + dy * dy + 36);
+        const rx = strength * dx, ry = strength * dy;
+        fx[i] += rx; fy[i] += ry;
+        fx[j] -= rx; fy[j] -= ry;
+      }
+    }
+    for (let k = 0; k < springs.length; k++) {
+      const spring = springs[k], u = spring.u, v = spring.v;
+      let dx = x[v] - x[u], dy = y[v] - y[u];
+      let distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 1e-9) {
+        const angle = tieAngle(u, v);
+        dx = Math.cos(angle) * 0.01;
+        dy = Math.sin(angle) * 0.01;
+        distance = 0.01;
+      }
+      const strength = spring.k * (distance - 110) / distance;
+      const sx = dx * strength, sy = dy * strength;
+      fx[u] += sx; fy[u] += sy;
+      fx[v] -= sx; fy[v] -= sy;
+    }
+    for (let i = 0; i < count; i++) {
+      if (fixed[i]) { vx[i] = 0; vy[i] = 0; continue; }
+      let ux = (vx[i] + fx[i] * alpha) * 0.82;
+      let uy = (vy[i] + fy[i] * alpha) * 0.82;
+      const speedSquared = ux * ux + uy * uy;
+      if (speedSquared > 36) {
+        const factor = 6 / Math.sqrt(speedSquared);
+        ux *= factor; uy *= factor;
+      }
+      vx[i] = ux; vy[i] = uy;
+      x[i] += ux; y[i] += uy;
+    }
+    resolveCollisions();
+    // Slow decay with a floor: forces must stay alive for the whole silent
+    // settle so stray nodes get reeled back in (0.99 alone froze a chaotic
+    // transient around tick ~700 — maintainer feedback 2026-09-20).
+    alpha = Math.max(alpha * 0.9985, 0.0015);
+    remainingTicks--;
+    dirty = true;
+  }
+
+  function startSimulation(ticks, initialAlpha) {
+    remainingTicks = nodes.length ? ticks : 0;
+    alpha = initialAlpha;
+    $("layoutStatus").hidden = !remainingTicks;
+    $("layoutStatus").textContent = reducedMotion ? "Settling · reduced motion" : "Settling layout…";
+    canvas.setAttribute("aria-busy", remainingTicks ? "true" : "false");
+    invalidate();
+  }
+
+  function invalidate() {
+    dirty = true;
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function frame() {
+    raf = 0;
+    const pauseForReducedDrag = reducedMotion && drag !== null;
+    if (remainingTicks > 0 && !pauseForReducedDrag) {
+      if (reducedMotion || silentSettle) {
+        const start = performance.now();
+        do { simulationStep(); }
+        while (remainingTicks > 0 && performance.now() - start < 12);
+        if (remainingTicks > 0) {
+          // Keep the previous picture, rather than showing intermediate positions.
+          // The initial settle is silent: the graph appears already calm, with no
+          // visible gravity pull-in (maintainer feedback 2026-09-20).
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+        silentSettle = false;
+      } else simulationStep();
+      if (autoFit) fitVisible(false);
+      if (!remainingTicks) {
+        $("layoutStatus").hidden = true;
+        canvas.setAttribute("aria-busy", "false");
+      }
+    }
+    if (dirty) {
+      dirty = false;
+      draw();
+    }
+    if (remainingTicks > 0 && !pauseForReducedDrag && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  function viewRectangle() {
+    let right = width - 30;
+    let bottom = height - 66;
+    const top = width < 700 ? 150 : 115;
+    if (!panel.hidden) {
+      const box = panel.getBoundingClientRect();
+      if (width >= 700) right = Math.max(100, box.left - 24);
+      else bottom = Math.min(bottom, box.top - 20);
+    }
+    return {
+      left: 30,
+      top: Math.min(top, Math.max(30, bottom - 80)),
+      right: Math.max(100, right),
+      bottom: Math.max(130, bottom)
+    };
+  }
+
+  function fitVisible(manual) {
+    if (!visibleNodes.length) return;
+    if (manual) autoFit = false;
+    // Percentile bounds: a few stray nodes must not dictate the camera.
+    const xs = visibleNodes.map(function (i) { return x[i]; }).sort(compare);
+    const ys = visibleNodes.map(function (i) { return y[i]; }).sort(compare);
+    const lo = Math.floor((visibleNodes.length - 1) * 0.04);
+    const hi = Math.ceil((visibleNodes.length - 1) * 0.96);
+    const minX = xs[lo] - 30, maxX = xs[hi] + 30;
+    const minY = ys[lo] - 30, maxY = ys[hi] + 30;
+    const box = viewRectangle();
+    const availableWidth = Math.max(60, box.right - box.left);
+    const availableHeight = Math.max(60, box.bottom - box.top);
+    camera.zoom = clamp(Math.min(availableWidth / (maxX - minX), availableHeight / (maxY - minY),
+      visibleNodes.length <= 40 ? 4.5 : 2.6), 0.08, 6);
+    camera.x = (box.left + box.right) * 0.5 - (minX + maxX) * 0.5 * camera.zoom;
+    camera.y = (box.top + box.bottom) * 0.5 - (minY + maxY) * 0.5 * camera.zoom;
+    dirty = true;
+    if (manual) invalidate();
+  }
+
+  function worldPoint(px, py) {
+    return { x: (px - camera.x) / camera.zoom, y: (py - camera.y) / camera.zoom };
+  }
+
+  function zoomAt(px, py, multiplier) {
+    autoFit = false;
+    const world = worldPoint(px, py);
+    camera.zoom = clamp(camera.zoom * multiplier, 0.08, 6);
+    camera.x = px - world.x * camera.zoom;
+    camera.y = py - world.y * camera.zoom;
+    invalidate();
+  }
+
+  function resize() {
+    const previousWidth = width, previousHeight = height;
+    width = Math.max(1, window.innerWidth);
+    height = Math.max(1, window.innerHeight);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    camera.x += (width - previousWidth) * 0.5;
+    camera.y += (height - previousHeight) * 0.5;
+    if (autoFit && visibleNodes.length) fitVisible(false);
+    invalidate();
+  }
+
+  function updateActive() {
+    activeNeighbors = new Set();
+    [selected, hovered].forEach(function (i) {
+      if (i >= 0) adjacency[i].forEach(function (j) { activeNeighbors.add(j); });
+    });
+    activeDirty = false;
+  }
+
+  function prepareScreen() {
+    const margin = 15 * camera.zoom + 24;
+    onScreen = [];
+    for (let k = 0; k < visibleNodes.length; k++) {
+      const i = visibleNodes[k];
+      const sx = x[i] * camera.zoom + camera.x, sy = y[i] * camera.zoom + camera.y;
+      screenX[i] = sx; screenY[i] = sy;
+      if (sx >= -margin && sx <= width + margin && sy >= -margin && sy <= height + margin) onScreen.push(i);
+    }
+    hitOrder = onScreen.slice().sort(function (a, b) { return screenX[a] - screenX[b] || a - b; });
+  }
+
+  function hitTest(px, py) {
+    const radius = Math.max(22, 15 * camera.zoom + 11);
+    let low = 0, high = hitOrder.length;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (screenX[hitOrder[mid]] < px - radius) low = mid + 1;
+      else high = mid;
+    }
+    let best = -1, bestDistance = radius * radius;
+    for (let k = low; k < hitOrder.length; k++) {
+      const i = hitOrder[k], sx = screenX[i];
+      if (sx > px + radius) break;
+      const dx = sx - px, dy = screenY[i] - py;
+      const distance = dx * dx + dy * dy;
+      if (distance <= bestDistance) {
+        if (distance < bestDistance || best < 0 || i < best) { best = i; bestDistance = distance; }
+      }
+    }
+    return best;
+  }
+
+  function edgeOnScreen(edge) {
+    const ax = screenX[edge.u], ay = screenY[edge.u];
+    const bx = screenX[edge.v], by = screenY[edge.v];
+    return !(Math.max(ax, bx) < -10 || Math.min(ax, bx) > width + 10 ||
+      Math.max(ay, by) < -10 || Math.min(ay, by) > height + 10);
+  }
+
+  function isActiveEdge(edge) {
+    return edge.u === selected || edge.v === selected || edge.u === hovered || edge.v === hovered;
+  }
+
+  function drawEdges() {
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = "#626B79";
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    for (let k = 0; k < visibleEdges.length; k++) {
+      const edge = edges[visibleEdges[k]];
+      if (isActiveEdge(edge) || !edgeOnScreen(edge)) continue;
+      ctx.moveTo(screenX[edge.u], screenY[edge.u]);
+      ctx.lineTo(screenX[edge.v], screenY[edge.v]);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 0.72;
+    ctx.beginPath();
+    for (let k = 0; k < visibleEdges.length; k++) {
+      const edge = edges[visibleEdges[k]];
+      if (!isActiveEdge(edge) || !edgeOnScreen(edge)) continue;
+      ctx.moveTo(screenX[edge.u], screenY[edge.u]);
+      ctx.lineTo(screenX[edge.v], screenY[edge.v]);
+    }
+    ctx.stroke();
+    // V1 "explains" is always drawn undirected. Other supplied directed kinds,
+    // if opened later, receive an arrowhead only in the active neighborhood.
+    ctx.fillStyle = "#626B79";
+    ctx.beginPath();
+    for (let k = 0; k < visibleEdges.length; k++) {
+      const edge = edges[visibleEdges[k]];
+      if (edge.source.kind === "explains" || !edge.source.directed ||
+          !isActiveEdge(edge) || !edgeOnScreen(edge)) continue;
+      const dx = screenX[edge.v] - screenX[edge.u], dy = screenY[edge.v] - screenY[edge.u];
+      const length = Math.sqrt(dx * dx + dy * dy);
+      if (length < 25) continue;
+      const ux = dx / length, uy = dy / length;
+      const tipX = screenX[edge.v] - ux * (15 * camera.zoom + 4);
+      const tipY = screenY[edge.v] - uy * (15 * camera.zoom + 4);
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(tipX - ux * 7 + uy * 3, tipY - uy * 7 - ux * 3);
+      ctx.lineTo(tipX - ux * 7 - uy * 3, tipY - uy * 7 + ux * 3);
+      ctx.closePath();
+    }
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function bodyPath(i) {
+    const node = nodes[i], sx = screenX[i], sy = screenY[i], z = camera.zoom;
+    if (node.kind === "mechanism") {
+      ctx.moveTo(sx + 9 * z, sy);
+      ctx.arc(sx, sy, 9 * z, 0, TWO_PI);
+      return;
+    }
+    if (node.kind === "compound") {
+      const half = Math.sqrt(Math.PI * 81) * 0.5 * z;
+      ctx.rect(sx - half, sy - half, half * 2, half * 2);
+      return;
+    }
+    const sides = node.kind === "symptom" ? 4 : node.kind === "pathway-import" ? 6 : 3;
+    // Polygon area equals the area of a radius-9 circle.
+    const radius = Math.sqrt((Math.PI * 81 * 2) / (sides * Math.sin(TWO_PI / sides))) * z;
+    const start = -Math.PI / 2;
+    for (let k = 0; k < sides; k++) {
+      const angle = start + k * TWO_PI / sides;
+      const px = sx + Math.cos(angle) * radius, py = sy + Math.sin(angle) * radius;
+      if (!k) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function hasRing(node) {
+    return graph && graph.meta.runs_count > 0 && (node.kind === "mechanism" || node.n > 0);
+  }
+
+  function drawNodes() {
+    const buckets = Array.from({ length: 9 }, function () { return []; });
+    onScreen.forEach(function (i) { buckets[nodes[i].colorIndex + 1].push(i); });
+    const ringRadius = 15 * camera.zoom;
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = colors.gray;
+    ctx.globalAlpha = 0.24;
+    ctx.beginPath();
+    onScreen.forEach(function (i) {
+      if (!hasRing(nodes[i])) return;
+      ctx.moveTo(screenX[i] + ringRadius, screenY[i]);
+      ctx.arc(screenX[i], screenY[i], ringRadius, 0, TWO_PI);
+    });
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    for (let b = 0; b < buckets.length; b++) {
+      if (!buckets[b].length) continue;
+      const color = b === 0 ? colors.gray : SYSTEM_PALETTE[b - 1];
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      buckets[b].forEach(bodyPath);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      buckets[b].forEach(function (i) {
+        const node = nodes[i];
+        if (!hasRing(node) || !node.n) return;
+        const end = -Math.PI / 2 + TWO_PI * clamp(node.n / graph.meta.runs_count, 0, 1);
+        ctx.moveTo(screenX[i], screenY[i] - ringRadius);
+        ctx.arc(screenX[i], screenY[i], ringRadius, -Math.PI / 2, end);
+      });
+      ctx.stroke();
+    }
+    drawMarkers();
+  }
+
+  function drawBrackets(i) {
+    const sx = screenX[i], sy = screenY[i], r = 15 * camera.zoom + 5, length = 5;
+    ctx.strokeStyle = colors.selection;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    [-1, 1].forEach(function (dx) {
+      [-1, 1].forEach(function (dy) {
+        const px = sx + dx * r, py = sy + dy * r;
+        ctx.moveTo(px - dx * length, py);
+        ctx.lineTo(px, py);
+        ctx.lineTo(px, py - dy * length);
+      });
+    });
+    ctx.stroke();
+  }
+
+  function drawMarkers() {
+    const offset = Math.max(5, 15 * camera.zoom) + 3;
+    ctx.lineWidth = 1;
+    ctx.fillStyle = colors.muted;
+    ctx.strokeStyle = colors.muted;
+    ctx.beginPath();
+    onScreen.forEach(function (i) {
+      if (!nodes[i].source.citations.length) return;
+      ctx.rect(screenX[i] + offset, screenY[i] + offset, 4, 4);
+    });
+    ctx.fill();
+    ctx.beginPath();
+    onScreen.forEach(function (i) {
+      if (nodes[i].source.citations.length) return;
+      ctx.rect(screenX[i] + offset + 0.5, screenY[i] + offset + 0.5, 4, 4);
+    });
+    ctx.stroke();
+    ctx.font = "bold 11px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    onScreen.forEach(function (i) {
+      if (!nodes[i].source.direction_conflict) return;
+      const px = screenX[i] + offset, py = screenY[i] - offset - 12;
+      ctx.fillStyle = colors.amber;
+      ctx.fillRect(px, py, 12, 12);
+      ctx.fillStyle = colors.bg;
+      ctx.fillText("≠", px + 6, py + 6);
+    });
+    if (selected >= 0 && onScreen.includes(selected)) drawBrackets(selected);
+  }
+
+  function overlaps(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function drawLabels() {
+    const ordinaryAlpha = clamp((camera.zoom - 0.15) / 0.35, 0, 1);
+    if (!ordinaryAlpha && selected < 0 && hovered < 0) return;
+    function priority(i) {
+      if (i === selected) return 0;
+      if (i === hovered) return 1;
+      if (activeNeighbors.has(i)) return 2;
+      if (nodes[i].kind === "symptom") return 3;
+      return 4;
+    }
+    const order = onScreen.slice().sort(function (a, b) { return priority(a) - priority(b) || a - b; });
+    const placed = [];
+    let ordinaryCount = 0;
+    ctx.font = "16px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    for (let k = 0; k < order.length; k++) {
+      const i = order[k], important = i === selected || i === hovered;
+      if (!important && (!ordinaryAlpha || ordinaryCount >= 120)) continue;
+      const label = displayLabel(nodes[i]);
+      const labelWidth = ctx.measureText(label).width;
+      const offset = Math.max(10, 15 * camera.zoom) + 9;
+      const sx = screenX[i], sy = screenY[i];
+      const positions = [
+        { x: sx + offset, y: sy - 10, w: labelWidth + 8, h: 21 },
+        { x: sx - labelWidth - offset - 8, y: sy - 10, w: labelWidth + 8, h: 19 },
+        { x: sx - labelWidth / 2 - 4, y: sy + offset + 3, w: labelWidth + 8, h: 19 },
+        { x: sx - labelWidth / 2 - 4, y: sy - offset - 24, w: labelWidth + 8, h: 19 }
+      ];
+      let chosen = null;
+      for (let p = 0; p < positions.length; p++) {
+        const box = positions[p];
+        if (box.x < 5 || box.y < 5 || box.x + box.w > width - 5 || box.y + box.h > height - 40) continue;
+        if (!placed.some(function (other) { return overlaps(box, other); })) { chosen = box; break; }
+      }
+      if (!chosen && important) {
+        chosen = positions[0];
+        chosen.x = Math.max(5, Math.min(chosen.x, width - chosen.w - 5));
+        chosen.y = clamp(chosen.y, 5, Math.max(5, height - 58));
+      }
+      if (!chosen) continue;
+      placed.push(chosen);
+      ctx.globalAlpha = important ? 0.94 : ordinaryAlpha * 0.88;
+      ctx.fillStyle = colors.bg;
+      ctx.fillRect(chosen.x, chosen.y, chosen.w, chosen.h);
+      ctx.globalAlpha = important ? 1 : ordinaryAlpha;
+      ctx.fillStyle = important ? colors.fg : colors.muted;
+      ctx.fillText(label, chosen.x + 4, chosen.y + chosen.h / 2);
+      if (!important) ordinaryCount++;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, width, height);
+    if (!graph || !nodes.length) return;
+    prepareScreen();
+    if (pointer && !drag) {
+      const hit = hitTest(pointer.x, pointer.y);
+      if (hit !== hovered) {
+        hovered = hit;
+        activeDirty = true;
+        updateTooltip();
+      }
+    }
+    if (activeDirty) updateActive();
+    drawEdges();
+    drawNodes();
+    drawLabels();
+    canvas.classList.toggle("pointing", hovered >= 0 && !drag);
+  }
+
+  function localNodeSet() {
+    if (localRoot < 0) return null;
+    const allowed = new Set([localRoot]);
+    let frontier = [localRoot];
+    for (let hop = 0; hop < localHops; hop++) {
+      const next = [];
+      frontier.forEach(function (i) {
+        adjacency[i].forEach(function (j) {
+          if (!allowed.has(j)) { allowed.add(j); next.push(j); }
+        });
+      });
+      frontier = next;
+    }
+    return allowed;
+  }
+
+  function passesFilters(node) {
+    if (filters.kinds.size && !filters.kinds.has(node.kind)) return false;
+    if (filters.systems.size) {
+      const match = node.systems.length
+        ? node.systems.some(function (name) { return filters.systems.has(name); })
+        : filters.systems.has(NO_SYSTEM);
+      if (!match) return false;
+    }
+    if (node.n < filters.min) return false;
+    if (filters.conflict && !node.source.direction_conflict) return false;
+    if (filters.cited && !node.source.citations.length) return false;
+    return queryTokens.every(function (token) { return node.search.includes(token); });
+  }
+
+  function applyVisibility() {
+    const localSet = localNodeSet();
+    visibleNodes = [];
+    for (let i = 0; i < nodes.length; i++) {
+      visibility[i] = passesFilters(nodes[i]) && (!localSet || localSet.has(i)) ? 1 : 0;
+      if (visibility[i]) visibleNodes.push(i);
+    }
+    visibleEdges = [];
+    edges.forEach(function (edge, i) {
+      if (visibility[edge.u] && visibility[edge.v]) visibleEdges.push(i);
+    });
+    if (hovered >= 0 && !visibility[hovered]) { hovered = -1; hideTooltip(); }
+    hitOrder = [];
+    activeDirty = true;
+    updateControls();
+    updateStatus();
+    updateEmpty();
+    renderResults();
+    const visibilityNote = $("selectionVisibility");
+    if (visibilityNote) {
+      visibilityNote.hidden = selected < 0 || !!visibility[selected];
+      visibilityNote.textContent = "This entity is hidden by the current filters or local view. Its supplied details remain available.";
+    }
+    invalidate();
+  }
+
+  function filterCount() {
+    return filters.kinds.size + filters.systems.size + (filters.min > 0 ? 1 : 0) +
+      (filters.conflict ? 1 : 0) + (filters.cited ? 1 : 0);
+  }
+
+  function updateControls() {
+    const count = filterCount();
+    $("filterToggle").textContent = count ? "Filters · " + count : "Filters";
+    $("fit").disabled = !visibleNodes.length;
+    $("local").disabled = selected < 0 && localRoot < 0;
+    $("local").setAttribute("aria-pressed", String(localRoot >= 0));
+    $("expandLocal").hidden = localRoot < 0;
+    $("expandLocal").textContent = localHops === 1 ? "Expand to two hops" : "Use one hop";
+    $("conflictOnly").setAttribute("aria-pressed", String(filters.conflict));
+    $("citedOnly").setAttribute("aria-pressed", String(filters.cited));
+    $("minRuns").value = String(filters.min);
+    document.querySelectorAll("#kindChips button, #systemChips button").forEach(function (button) {
+      if (button._updatePressed) button._updatePressed();
+    });
+  }
+
+  function buildFilterChips() {
+    $("kindChips").replaceChildren();
+    $("systemChips").replaceChildren();
+    function addChip(parent, label, set, value, swatchColor) {
+      const button = makeButton("", function () {
+        if (value === null) set.clear();
+        else if (set.has(value)) set.delete(value);
+        else set.add(value);
+        resultPage = 0;
+        applyVisibility();
+      }, "chip");
+      if (swatchColor) {
+        const swatch = element("span", null, "swatch");
+        swatch.style.backgroundColor = swatchColor;
+        swatch.setAttribute("aria-hidden", "true");
+        button.appendChild(swatch);
+      }
+      button.appendChild(element("span", label));
+      button._updatePressed = function () {
+        button.setAttribute("aria-pressed", String(value === null ? !set.size : set.has(value)));
+      };
+      button._updatePressed();
+      parent.appendChild(button);
+    }
+    addChip($("kindChips"), "Any kind", filters.kinds, null);
+    KINDS.forEach(function (kind) {
+      addChip($("kindChips"), SHAPES[kind] + " " + kindName(kind), filters.kinds, kind);
+    });
+    addChip($("systemChips"), "Any system", filters.systems, null);
+    addChip($("systemChips"), "No system supplied", filters.systems, NO_SYSTEM, colors.gray);
+    systems.forEach(function (name) {
+      const index = colorIndexForSystem(name);
+      addChip($("systemChips"), name || "(empty system)", filters.systems, name,
+        index < 0 ? colors.gray : SYSTEM_PALETTE[index]);
+    });
+  }
+
+  function updateEmpty() {
+    let message = "";
+    if (!graph) message = "no graph embedded — build one";
+    else if (!nodes.length) message = "This snapshot has no nodes.";
+    else if (!visibleNodes.length) message = "No nodes match the current filters or local view.";
+    $("emptyState").hidden = !message;
+    $("emptyMessage").textContent = message;
+    $("emptyClear").hidden = !graph || !nodes.length || !!visibleNodes.length;
+  }
+
+  function updateStatus() {
+    if (!graph) {
+      $("status").textContent = "No graph embedded.";
+      return;
+    }
+    const meta = graph.meta;
+    const profiles = unique(meta.runs.map(function (run) {
+      return run.profile == null || run.profile === "" ? "profile not supplied" : String(run.profile);
+    }));
+    const parts = [
+      visibleNodes.length + "/" + nodes.length + " nodes",
+      visibleEdges.length + "/" + edges.length + " connections",
+      meta.runs_count + " AI runs (" + (profiles.length ? profiles.join(", ") : "profiles not supplied") + ")",
+      typeof meta.sources_count === "number" ? meta.sources_count + " sources" : "",
+      "snapshot: " + text(meta.generated_at)
+    ].filter(Boolean);
+    if (localRoot >= 0) {
+      const localSet = localNodeSet();
+      parts.push("local view · " + localHops + (localHops === 1 ? " hop" : " hops") +
+        " · " + (nodes.length - localSet.size) + " nodes outside neighborhood");
+    }
+    parts.push((nodes.length - visibleNodes.length) + " hidden total");
+    $("status").textContent = parts.join(" · ");
+  }
+
+  function clearFilters() {
+    filters.kinds.clear(); filters.systems.clear();
+    filters.min = 0; filters.conflict = false; filters.cited = false;
+    search.value = ""; queryTokens = [];
+    resultPage = 0;
+    applyVisibility();
+  }
+
+  function setBrowser(open) {
+    browserOpen = open;
+    $("nodeBrowser").hidden = !open;
+    $("browseToggle").setAttribute("aria-expanded", String(open));
+    if (open) {
+      $("filterDrawer").hidden = true;
+      $("filterToggle").setAttribute("aria-expanded", "false");
+      renderResults();
+    }
+  }
+
+  // Symptom-first entry: the opening card lists every symptom with the number
+  // of connected ideas; picking one opens a one-hop local view (calm, large,
+  // readable). The full map stays one click away. Delegate recommendation #1.
+  function showIntro() {
+    if (!graph || !nodes.length) return;
+    const grid = $("introGrid");
+    grid.replaceChildren();
+    const symptoms = [];
+    nodes.forEach(function (node, i) { if (node.kind === "symptom") symptoms.push(i); });
+    if (!symptoms.length) { $("intro").hidden = true; return; }
+    symptoms.sort(function (a, b) { return compare(displayLabel(nodes[a]), displayLabel(nodes[b])); });
+    symptoms.forEach(function (i) {
+      const button = makeButton("", function () {
+        closeIntro();
+        selectNode(i, false, false, button);
+        toggleLocal();
+      });
+      button.appendChild(element("span", displayLabel(nodes[i])));
+      button.appendChild(element("span", adjacency[i].length + " connected ideas", "muted"));
+      grid.appendChild(button);
+    });
+    $("intro").hidden = false;
+    const first = grid.querySelector("button");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closeIntro() {
+    $("intro").hidden = true;
+    if (!remainingTicks) fitVisible(true);
+    invalidate();
+  }
+
+  function renderResults() {
+    if (!browserOpen) return;
+    const count = visibleNodes.length;
+    const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
+    resultPage = clamp(resultPage, 0, pages - 1);
+    $("nodeResults").replaceChildren();
+    const start = resultPage * PAGE_SIZE;
+    for (let k = start; k < Math.min(start + PAGE_SIZE, count); k++) {
+      const i = visibleNodes[k], node = nodes[i];
+      const item = element("li");
+      const button = makeButton("", function () { selectNode(i, true, true, button); }, "node-link");
+      button.dataset.node = String(i);
+      button.appendChild(element("span", displayLabel(node)));
+      button.appendChild(element("span", kindName(node.kind) + " · " + agreementText(node), "muted"));
+      item.appendChild(button);
+      $("nodeResults").appendChild(item);
+    }
+    if (!count) $("nodeResults").appendChild(element("li", "No matching nodes.", "muted"));
+    $("resultCount").textContent = count + (count === 1 ? " matching node" : " matching nodes");
+    $("pageLabel").textContent = "Page " + (resultPage + 1) + " / " + pages;
+    $("prevPage").disabled = resultPage === 0;
+    $("nextPage").disabled = resultPage + 1 >= pages;
+  }
+
+  function agreementText(node) {
+    const denominator = graph ? graph.meta.runs_count : 0;
+    if (!denominator) return "No registered runs — agreement cannot be shown.";
+    if (node.kind !== "mechanism" && !node.n) {
+      return "A connecting idea — agreement is counted on the idea nodes, not on the symptom it is proposed to explain.";
+    }
+    let value = "Mentioned by " + node.n + " of " + denominator + " AI runs" +
+      " — agreement between runs, not proof";
+    if (node.n === 1) value += " · single run";
+    return value;
+  }
+
+  function selectNode(i, center, focusTitle, opener) {
+    if (i < 0 || !nodes[i]) return;
+    selected = i;
+    hovered = -1;
+    autoFit = false;
+    hideTooltip();
+    activeDirty = true;
+    panelMode = "detail";
+    panelOpener = opener || canvas;
+    panel.hidden = false;
+    $("badge").setAttribute("aria-expanded", "false");
+    if (localRoot >= 0) {
+      localRoot = i;
+      applyVisibility();
+    } else updateControls();
+    renderDetail(true);
+    if (center) {
+      const box = viewRectangle();
+      camera.x = (box.left + box.right) / 2 - x[i] * camera.zoom;
+      camera.y = (box.top + box.bottom) / 2 - y[i] * camera.zoom;
+    }
+    if (focusTitle) $("panelTitle").focus({ preventScroll: true });
+    announce(nodes[i].label + ". " + agreementText(nodes[i]));
+    invalidate();
+  }
+
+  function closePanel(returnFocus) {
+    const previousMode = panelMode;
+    panelMode = null;
+    panel.hidden = true;
+    $("badge").setAttribute("aria-expanded", "false");
+    if (previousMode === "detail") {
+      selected = -1;
+      activeDirty = true;
+    }
+    updateControls();
+    if (returnFocus) {
+      if (panelOpener && panelOpener.isConnected) panelOpener.focus({ preventScroll: true });
+      else canvas.focus({ preventScroll: true });
+    }
+    invalidate();
+  }
+
+  function renderDetail(resetScroll) {
+    panelBody.replaceChildren();
+    $("panelEyebrow").textContent = "SOURCE-REPORTED HYPOTHESIS";
+    const identity = element("section");
+    const shownLabel = displayLabel(node);
+    const title = element("h2", shownLabel);
+    title.id = "panelTitle"; title.tabIndex = -1;
+    identity.appendChild(title);
+    identity.appendChild(element("p", kindName(node.kind), "muted"));
+    const friendlyText = plainSummary(node);
+    if (friendlyText) identity.appendChild(element("p", friendlyText, "plain-summary"));
+    const values = element("dl");
+    if (shownLabel !== node.label) keyValue(values, "As listed in the source data", node.label);
+    keyValue(values, "Stable ID", node.id);
+    keyValue(values, "Stable ID", node.id);
+    keyValue(values, "Systems · as given", source.systems.length ? source.systems.join("\n") : "None supplied");
+    keyValue(values, "Target · as given", source.target);
+    keyValue(values, "Label variants / aliases", array(source.aliases).length ? source.aliases.join("\n") : "Not supplied in this snapshot");
+    identity.appendChild(values);
+    identity.appendChild(element("p",
+      "Labels, targets, and system assignments are preserved as given; semantic mismatches are not corrected here.",
+      "muted small"));
+    const visibilityNote = element("p",
+      "This entity is hidden by the current filters or local view. Its supplied details remain available.", "warning small");
+    visibilityNote.id = "selectionVisibility";
+    visibilityNote.hidden = !!visibility[selected];
+    identity.appendChild(visibilityNote);
+    if (node.n > graph.meta.runs_count) {
+      identity.appendChild(element("p",
+        "Integrity warning: mentioning runs exceed the supplied denominator. The ring is visually capped; the exact count is retained.",
+        "warning"));
+    }
+    const unregistered = node.runs.filter(function (id) { return !runMap.has(id); });
+    if (unregistered.length) {
+      identity.appendChild(element("p", "Run IDs absent from the supplied registry: " + unregistered.join(", "), "warning small"));
+    }
+    panelBody.appendChild(identity);
+
+    const consistency = section(panelBody, "Model consistency & direction");
+    consistency.appendChild(element("p", agreementText(node)));
+    consistency.appendChild(element("p",
+      "Cohort: all " + graph.meta.runs_count + " aggregated runs in this snapshot. " +
+      "n is the number of distinct supplied run IDs mentioning this entity; N is meta.runs_count. " +
+      "Search, filters, and local view do not change N. No cohort subdivisions are supplied.",
+      "muted small"));
+    consistency.appendChild(element("p", "Agreement is shared-bias-prone model consistency, not biological validity.", "muted small"));
+    if (node.kind !== "mechanism" && !node.n) {
+      consistency.appendChild(element("p", "No run mentions supplied for this entity; no agreement ring.", "muted small"));
+    }
+    consistency.appendChild(element("p", "Modal direction · as given: " + text(source.direction), "verbatim"));
+    consistency.appendChild(element("p", source.direction_conflict
+      ? "Direction conflict reported. The modal value does not resolve disagreement; per-run values are retained below."
+      : "No direction conflict reported in the supplied flag. Missing directions are not evidence of agreement.",
+      source.direction_conflict ? "warning" : "muted small"));
+    const directionIds = unique(node.runs.concat(Object.keys(source.directions_by_run))).sort(compare);
+    if (!directionIds.length) consistency.appendChild(element("p", "No per-run direction records supplied.", "muted"));
+    else {
+      const table = element("table");
+      table.appendChild(element("caption", "Per-run directions · as given"));
+      const head = element("thead"), headerRow = element("tr");
+      ["Run / profile", "Direction"].forEach(function (label) {
+        const th = element("th", label); th.scope = "col"; headerRow.appendChild(th);
+      });
+      head.appendChild(headerRow); table.appendChild(head);
+      const body = element("tbody");
+      directionIds.forEach(function (id) {
+        const row = element("tr"), name = element("th", id);
+        name.scope = "row";
+        const run = runMap.get(id);
+        if (run && run.profile != null) name.appendChild(element("div", run.profile, "muted small"));
+        row.appendChild(name);
+        row.appendChild(element("td",
+          Object.prototype.hasOwnProperty.call(source.directions_by_run, id)
+            ? text(source.directions_by_run[id]) : "Not supplied", "verbatim"));
+        body.appendChild(row);
+      });
+      table.appendChild(body); consistency.appendChild(table);
+    }
+
+    const rationale = section(panelBody, "Why · verbatim source rationale");
+    const groups = new Map();
+    source.why_quotes.forEach(function (quote) {
+      if (!groups.has(quote.text)) groups.set(quote.text, { text: quote.text, refs: [] });
+      groups.get(quote.text).refs.push.apply(groups.get(quote.text).refs, quote.refs);
+    });
+    if (!groups.size) rationale.appendChild(element("p", "No rationale quotes supplied.", "muted"));
+    else {
+      rationale.appendChild(element("p", "Exact-text groups retain every supplied reference label; no quote text is repaired or shortened.", "muted small"));
+      appendPaged(rationale, Array.from(groups.values()), function (group, index) {
+        const details = element("details");
+        details.open = index === 0;
+        details.appendChild(element("summary", "Rationale " + (index + 1) + " · " + group.refs.length + " reference labels"));
+        details.appendChild(element("blockquote", group.text));
+        appendRefs(details, group.refs);
+        return details;
+      });
+    }
+
+    const citations = section(panelBody, "As-given citations · not re-verified");
+    citations.appendChild(element("p",
+      "Supplied citation strings are not verification. References remain in their source context; bracket numbers are not globally resolved.",
+      "muted small"));
+    if (!source.citations.length) {
+      citations.appendChild(element("p", "No citations supplied. This is not evidence that no literature exists.", "muted"));
+    } else {
+      appendPaged(citations, source.citations, function (citation, index) {
+        const item = element("div", null, "citation");
+        item.appendChild(element("p", "Citation " + (index + 1) + " · as given, not re-verified", "muted small"));
+        item.appendChild(element("p", citation.text, "verbatim"));
+        appendRefs(item, citation.refs);
+        return item;
+      });
+    }
+
+    const linked = section(panelBody, "Linked entities · grouped by kind");
+    linked.appendChild(element("p",
+      "“Explains” means proposed to explain and is drawn without arrows. Aggregate-only attribution is not proof that every mentioning run asserted the relationship.",
+      "muted small"));
+    const linksByKind = new Map();
+    incident[selected].forEach(function (edgeIndex) {
+      const edge = edges[edgeIndex];
+      const other = edge.u === selected ? edge.v : edge.u;
+      const kind = nodes[other].kind;
+      if (!linksByKind.has(kind)) linksByKind.set(kind, new Map());
+      const group = linksByKind.get(kind);
+      if (!group.has(other)) group.set(other, []);
+      group.get(other).push(edge.source);
+    });
+    if (!linksByKind.size) linked.appendChild(element("p", "No source-supplied relationships.", "muted"));
+    KINDS.forEach(function (kind) {
+      if (!linksByKind.has(kind)) return;
+      const entries = Array.from(linksByKind.get(kind).entries()).sort(function (a, b) { return a[0] - b[0]; });
+      linked.appendChild(element("h4", kindName(kind) + " · " + entries.length));
+      appendPaged(linked, entries, function (entry) {
+        const i = entry[0], item = element("div", null, "linked-entity");
+        const navigate = makeButton(nodes[i].label, function () { selectNode(i, true, true, canvas); }, "node-link");
+        item.appendChild(navigate);
+        entry[1].forEach(function (edge) {
+          const relation = edge.kind === "explains" ? "Proposed to explain" : edge.kind;
+          item.appendChild(element("p",
+            relation + " · " + edge.attribution +
+            (edge.attribution === "aggregate-only" ? " · rationale belongs to the entity, not to each run–edge pair" : ""),
+            "muted"));
+        });
+        return item;
+      });
+    });
+
+    const hypotheses = section(panelBody, "Source hypotheses · not instructions");
+    hypotheses.appendChild(element("h4", "Supplied falsification test"));
+    hypotheses.appendChild(element("p", text(source.test), "verbatim"));
+    hypotheses.appendChild(element("h4", "Intervention directions · source hypotheses"));
+    if (!source.intervention_directions.length) hypotheses.appendChild(element("p", "None supplied.", "muted"));
+    else {
+      const list = element("ul");
+      source.intervention_directions.forEach(function (direction) { list.appendChild(element("li", direction, "verbatim")); });
+      hypotheses.appendChild(list);
+    }
+    hypotheses.appendChild(element("p", "These are preserved source hypotheses, not treatment guidance.", "muted small"));
+
+    const provenance = section(panelBody, "Source & pipeline metadata");
+    provenance.appendChild(element("h4", "Extractor-confirmed runs"));
+    if (!source.extractor_confirmed_run_ids.length) provenance.appendChild(element("p", "None supplied.", "muted"));
+    else {
+      const list = element("ul", null, "mono small");
+      source.extractor_confirmed_run_ids.forEach(function (id) { list.appendChild(element("li", id)); });
+      provenance.appendChild(list);
+    }
+    provenance.appendChild(element("p",
+      "Extractor agreement measures pipeline stability, not independent biological replication. Two extractors of one answer still represent one run.",
+      "muted small"));
+    const metadata = element("dl");
+    keyValue(metadata, "Legacy tier · source metadata only", source.tier_as_given);
+    keyValue(metadata, "Literature-anchored flag · as given, not verification", source.literature_anchored);
+    keyValue(metadata, "First seen · graph history, not discovery", source.first_seen || "Not supplied in this snapshot");
+    keyValue(metadata, "Last seen · graph history, not discovery", source.last_seen || "Not supplied in this snapshot");
+    provenance.appendChild(metadata);
+    panelBody.scrollTop = resetScroll ? 0 : previousScroll;
+  }
+
+  function renderInfo(focusTitle) {
+    const oldScroll = panelBody.scrollTop;
+    panelMode = "info";
+    panel.hidden = false;
+    $("badge").setAttribute("aria-expanded", "true");
+    $("panelEyebrow").textContent = "ABOUT THIS OFFLINE SNAPSHOT";
+    panelBody.replaceChildren();
+    const intro = element("section");
+    const title = element("h2", "HYPOTHESIS");
+    title.id = "panelTitle"; title.tabIndex = -1;
+    intro.appendChild(title);
+    if (graph) intro.appendChild(element("p", graph.meta.disclaimer, "verbatim"));
+    else intro.appendChild(element("p", "no graph embedded — build one", "muted"));
+    const honesty = element("ul");
+    [
+      "Agreement is shared-bias-prone model consistency, not biological validity.",
+      "Extractor agreement measures pipeline stability, not independent biological confirmation.",
+      "Citations are not verification; as-given citation strings have not been re-verified.",
+      "Proximity is not biology. Positions and distances are layout consequences, not evidence of causation.",
+      "This is HYPOTHESIS, not treatment guidance."
+    ].forEach(function (sentence) { honesty.appendChild(element("li", sentence)); });
+    intro.appendChild(honesty);
+    panelBody.appendChild(intro);
+
+    const legend = section(panelBody, "Reading the graph");
+    KINDS.forEach(function (kind) {
+      const line = element("div", null, "legend-item");
+      line.appendChild(element("span", SHAPES[kind], "shape-symbol"));
+      line.appendChild(element("span", kindName(kind)));
+      legend.appendChild(line);
+    });
+    legend.appendChild(element("p",
+      "Comparable body area; mechanism radius 9 world units. Agreement uses only the radius-15 outer arc, starting at 12 o’clock: n/N. A singleton is labeled “single run.” Other kinds get a ring only when run mentions are supplied; N=0 has no ring.",
+      "small"));
+    legend.appendChild(element("p",
+      "≠ amber chip: reported direction conflict. Lower-right square: filled means citations supplied; hollow means none supplied. White corner brackets select an entity. These encodings do not certify a claim.",
+      "small"));
+    legend.appendChild(element("p",
+      "Edges have constant width and represent only supplied relationships. “Explains” is an undirected-drawn proposed explanation with aggregate-only attribution in v1.",
+      "small"));
+    legend.appendChild(element("p",
+      "System colors use an eight-color, Tol-derived categorical palette in sorted source-name order; colors repeat beyond eight named systems. Empty, unknown, other, and multi-system assignments are gray. Consult names, not color alone.",
+      "muted small"));
+    const swatches = element("div", null, "row");
+    SYSTEM_PALETTE.forEach(function (color) {
+      const swatch = element("span", color, "mono small");
+      const mark = element("span", null, "swatch"); mark.style.backgroundColor = color;
+      swatch.prepend(mark); swatches.appendChild(swatch);
+    });
+    legend.appendChild(swatches);
+
+    const snapshot = section(panelBody, "Snapshot & registered runs");
+    if (graph) {
+      const meta = graph.meta, values = element("dl");
+      keyValue(values, "Schema", meta.schema_version);
+      keyValue(values, "Generated / source update snapshot", meta.generated_at);
+      keyValue(values, "Agreement denominator", meta.runs_count);
+      keyValue(values, "Sources", meta.sources_count);
+      keyValue(values, "Diagnostics count · details not embedded", meta.diagnostics_count);
+      snapshot.appendChild(values);
+      if (meta.runs.length !== meta.runs_count) {
+        snapshot.appendChild(element("p",
+          "Integrity warning: run registry length differs from meta.runs_count. The supplied denominator is retained.",
+          "warning small"));
+      }
+      if (meta.runs.length) {
+        appendPaged(snapshot, meta.runs, function (run) {
+          const item = element("div", null, "citation");
+          item.appendChild(element("p", run.id, "mono small"));
+          item.appendChild(element("p", "Profile: " + text(run.profile), "small"));
+          item.appendChild(element("p", "Completed: " + text(run.completed_at), "muted small"));
+          return item;
+        });
+      }
+    } else snapshot.appendChild(element("p", "No snapshot is loaded.", "muted"));
+
+    const settings = section(panelBody, "View & local files");
+    const themeButton = makeButton("Light palette", function () {
+      document.documentElement.classList.toggle("light");
+      themeButton.setAttribute("aria-pressed", String(document.documentElement.classList.contains("light")));
+      readColors();
+      buildFilterChips();
+      invalidate();
+    });
+    themeButton.setAttribute("aria-pressed", String(document.documentElement.classList.contains("light")));
+    settings.appendChild(themeButton);
+    settings.appendChild(element("p",
+      "The light palette keeps the same encodings, using dark selection brackets for contrast.",
+      "muted small"));
+    settings.appendChild(makeButton("Open graph JSON", function () { $("fileInput").click(); }));
+    settings.appendChild(element("p",
+      "Reads only a file you choose. No network requests, external fonts, background polling, or remote verification. Opening a valid updated snapshot preserves existing coordinates by ID and relaxes the layout for 180 ticks.",
+      "muted small"));
+
+    const navigation = section(panelBody, "Navigation & accessibility");
+    navigation.appendChild(element("p",
+      "/ search · F fit · L local view · + / − zoom · arrow keys pan when the canvas is focused. Escape closes the panel, then leaves local view, then clears filters and search.",
+      "small"));
+    navigation.appendChild(element("p",
+      "Browse nodes provides a paginated, keyboard-accessible alternative to canvas picking. Search matches all entered words across source text. Results use stable ID order, not agreement ranking.",
+      "small"));
+    navigation.appendChild(element("p",
+      "Drag a node to temporarily fix it; release unfixes it and starts 120 relaxation ticks at alpha 0.25. Local view retains coordinates and restores the previous camera on exit. Filters never rerun layout.",
+      "small"));
+
+    const implementation = section(panelBody, "Layout implementation");
+    implementation.appendChild(element("p",
+      "Deterministic ID-hashed seeds, equal mass and charge, one physical spring per unordered pair, no system attraction. Initial layout freezes after 480 ticks. Reset layout restores the canonical seed.",
+      "small"));
+    implementation.appendChild(element("p",
+      "This pass uses main-thread O(n²) repulsion rather than a Worker or Barnes–Hut. Two sort-by-x sweeps approximate collision resolution. Edge culling uses conservative bounds; labels use rectangular collision tests and at most 120 ordinary labels. Canvas DPR is capped at 2. Idle rendering sleeps. Performance depends on hardware; this file does not claim a measured benchmark.",
+      "muted small"));
+    implementation.appendChild(element("p",
+      reducedMotion
+        ? "Reduced motion is active: intermediate simulation positions are not animated; the settled layout appears when computation finishes."
+        : "The system reduced-motion preference is respected. With it enabled, intermediate simulation positions are not animated.",
+      "muted small"));
+    panelBody.scrollTop = focusTitle ? 0 : oldScroll;
+    if (focusTitle) title.focus({ preventScroll: true });
+    invalidate();
+  }
+
+  function toggleLocal() {
+    if (localRoot >= 0) {
+      localRoot = -1;
+      localHops = 1;
+      if (localCamera) {
+        camera.x = localCamera.x; camera.y = localCamera.y; camera.zoom = localCamera.zoom;
+      }
+      localCamera = null;
+      autoFit = false;
+      applyVisibility();
+      announce("Global view restored.");
+      return;
+    }
+    if (selected < 0) { announce("Select an entity before enabling local view."); return; }
+    localCamera = { x: camera.x, y: camera.y, zoom: camera.zoom };
+    localRoot = selected;
+    localHops = 1;
+    autoFit = false;
+    applyVisibility();
+    fitVisible(true);
+    announce("One-hop local view. Coordinates are unchanged.");
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+    lastTooltipNode = -1;
+  }
+
+  function updateTooltip() {
+    if (hovered < 0 || !pointer || drag) { hideTooltip(); return; }
+    if (hovered !== lastTooltipNode) {
+      const node = nodes[hovered];
+      tooltip.replaceChildren();
+      tooltip.appendChild(element("strong", displayLabel(node)));
+      tooltip.appendChild(element("p", kindName(node.kind) + " · " +
+        (node.systems.length ? node.systems.join(", ") : "no system supplied"), "muted"));
+      const friendly = plainSummary(node);
+      if (friendly) tooltip.appendChild(element("p", friendly, "plain-summary"));
+      tooltip.appendChild(element("p", agreementText(node)));
+      tooltip.appendChild(element("p", agreementText(node)));
+      if (node.n > graph.meta.runs_count) tooltip.appendChild(element("p", "Integrity warning: n exceeds N.", "warning"));
+      if (node.source.direction_conflict) tooltip.appendChild(element("p", "≠ Direction conflict reported", "warning"));
+      tooltip.appendChild(element("p", node.source.citations.length
+        ? "■ As-given citations supplied · not re-verified"
+        : "□ No citations supplied · not negative literature evidence", "muted"));
+      lastTooltipNode = hovered;
+    }
+    tooltip.hidden = false;
+    const box = tooltip.getBoundingClientRect();
+    let left = pointer.x + 18, top = pointer.y + 18;
+    if (left + box.width > width - 10) left = pointer.x - box.width - 18;
+    if (top + box.height > height - 48) top = pointer.y - box.height - 18;
+    tooltip.style.left = Math.max(10, left) + "px";
+    tooltip.style.top = Math.max(10, top) + "px";
+  }
+
+  function releaseDrag(cancelled) {
+    if (!drag) return;
+    const previous = drag;
+    drag = null;
+    if (canvas.hasPointerCapture(previous.pointerId)) canvas.releasePointerCapture(previous.pointerId);
+    canvas.classList.remove("grabbing");
+    if (previous.node >= 0) {
+      fixed[previous.node] = 0;
+      vx[previous.node] = 0; vy[previous.node] = 0;
+      startSimulation(120, 0.25);
+    } else if (!cancelled && !previous.moved && panelMode === "detail") closePanel(false);
+    invalidate();
+  }
+
+  canvas.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0 || drag || !graph) return;
+    event.preventDefault();
+    canvas.focus({ preventScroll: true });
+    autoFit = false;
+    const hit = hitTest(event.clientX, event.clientY);
+    drag = {
+      pointerId: event.pointerId, node: hit,
+      startX: event.clientX, startY: event.clientY,
+      lastX: event.clientX, lastY: event.clientY, moved: false
+    };
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("grabbing");
+    pointer = { x: event.clientX, y: event.clientY };
+    if (hit >= 0) {
+      selectNode(hit, false, false, canvas);
+      const world = worldPoint(event.clientX, event.clientY);
+      x[hit] = world.x; y[hit] = world.y;
+      fixed[hit] = 1; vx[hit] = 0; vy[hit] = 0;
+      if (!remainingTicks) startSimulation(120, 0.25);
+    }
+    hovered = -1;
+    activeDirty = true;
+    hideTooltip();
+    invalidate();
+  });
+
+  canvas.addEventListener("pointermove", function (event) {
+    pointer = { x: event.clientX, y: event.clientY };
+    if (drag) {
+      if (drag.pointerId !== event.pointerId) return;
+      const dx = event.clientX - drag.lastX, dy = event.clientY - drag.lastY;
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 3) drag.moved = true;
+      if (drag.node >= 0) {
+        const world = worldPoint(event.clientX, event.clientY);
+        x[drag.node] = world.x; y[drag.node] = world.y;
+        vx[drag.node] = 0; vy[drag.node] = 0;
+      } else {
+        camera.x += dx; camera.y += dy;
+      }
+      drag.lastX = event.clientX; drag.lastY = event.clientY;
+      invalidate();
+      return;
+    }
+    const hit = hitTest(event.clientX, event.clientY);
+    if (hit !== hovered) { hovered = hit; activeDirty = true; invalidate(); }
+    updateTooltip();
+  });
+
+  canvas.addEventListener("pointerup", function (event) {
+    if (drag && drag.pointerId === event.pointerId) releaseDrag(false);
+  });
+  canvas.addEventListener("pointercancel", function (event) {
+    if (drag && drag.pointerId === event.pointerId) releaseDrag(true);
+  });
+  canvas.addEventListener("lostpointercapture", function (event) {
+    if (drag && drag.pointerId === event.pointerId) releaseDrag(true);
+  });
+  canvas.addEventListener("pointerleave", function () {
+    if (drag) return;
+    pointer = null; hovered = -1; activeDirty = true;
+    hideTooltip(); invalidate();
+  });
+  canvas.addEventListener("wheel", function (event) {
+    event.preventDefault();
+    if (!graph) return;
+    const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+    const delta = clamp(event.deltaY * multiplier, -1000, 1000);
+    zoomAt(event.clientX, event.clientY, Math.exp(-delta * 0.0015));
+  }, { passive: false });
+
+  search.addEventListener("input", function () {
+    queryTokens = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    resultPage = 0;
+    if (queryTokens.length) setBrowser(true);
+    applyVisibility();
+  });
+  search.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown") {
+      setBrowser(true);
+      const first = $("nodeResults").querySelector("button[data-node]");
+      if (first) { event.preventDefault(); first.focus(); }
+    } else if (event.key === "Enter") {
+      setBrowser(true);
+      const first = $("nodeResults").querySelector("button[data-node]");
+      if (first) { event.preventDefault(); first.click(); }
+    }
+  });
+  $("nodeResults").addEventListener("keydown", function (event) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const buttons = Array.from($("nodeResults").querySelectorAll("button[data-node]"));
+    const current = buttons.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const next = current + (event.key === "ArrowDown" ? 1 : -1);
+    if (next < 0) search.focus();
+    else if (next < buttons.length) buttons[next].focus();
+  });
+  $("filterToggle").addEventListener("click", function () {
+    const open = $("filterDrawer").hidden;
+    $("filterDrawer").hidden = !open;
+    $("filterToggle").setAttribute("aria-expanded", String(open));
+    if (open) setBrowser(false);
+  });
+  $("browseToggle").addEventListener("click", function () { setBrowser(!browserOpen); });
+  $("introFull").addEventListener("click", function () {
+    closeIntro();
+    announce("Full map. Select any idea and use Local view for a calmer picture.");
+  });
+  $("plainToggle").addEventListener("click", function () {
+    plainMode = !plainMode;
+    $("plainToggle").setAttribute("aria-pressed", String(plainMode));
+    announce(plainMode ? "Plain-language titles on. As-given titles remain in every detail panel."
+                       : "As-given technical titles on the canvas.");
+    invalidate();
+  });
+  $("closeBrowser").addEventListener("click", function () {
+    setBrowser(false);
+    $("browseToggle").focus();
+  });
+  $("prevPage").addEventListener("click", function () { resultPage--; renderResults(); });
+  $("nextPage").addEventListener("click", function () { resultPage++; renderResults(); });
+  $("minRuns").addEventListener("input", function () {
+    filters.min = Math.max(0, Math.floor(Number($("minRuns").value) || 0));
+    resultPage = 0;
+    applyVisibility();
+  });
+  $("conflictOnly").addEventListener("click", function () {
+    filters.conflict = !filters.conflict; resultPage = 0; applyVisibility();
+  });
+  $("citedOnly").addEventListener("click", function () {
+    filters.cited = !filters.cited; resultPage = 0; applyVisibility();
+  });
+  $("clearFilters").addEventListener("click", clearFilters);
+  $("emptyClear").addEventListener("click", function () {
+    clearFilters();
+    if (localRoot >= 0) toggleLocal();
+    fitVisible(true);
+  });
+  $("fit").addEventListener("click", function () { fitVisible(true); });
+  $("local").addEventListener("click", toggleLocal);
+  $("expandLocal").addEventListener("click", function () {
+    localHops = localHops === 1 ? 2 : 1;
+    applyVisibility();
+    fitVisible(true);
+    announce(localHops + "-hop local view.");
+  });
+  $("resetLayout").addEventListener("click", function () {
+    if (!graph) return;
+    if (drag) releaseDrag(true);
+    seedLayout(new Map());
+    autoFit = true;
+    hovered = -1;
+    activeDirty = true;
+    hideTooltip();
+    fitVisible(false);
+    silentSettle = true;
+    startSimulation(4000, 1);
+    announce("Layout reset. The settled arrangement appears without a visible pull-in.");
+  });
+  $("panelClose").addEventListener("click", function () { closePanel(true); });
+  $("badge").addEventListener("click", function () {
+    if (panelMode === "info") closePanel(true);
+    else {
+      panelOpener = $("badge");
+      renderInfo(true);
+    }
+  });
+  $("openGraph").addEventListener("click", function () { $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function () {
+    const file = $("fileInput").files[0];
+    if (!file) return;
+    file.text().then(function (contents) {
+      const incoming = JSON.parse(contents);
+      loadGraph(incoming, graph !== null);
+      $("fileInput").value = "";
+    }).catch(function (error) {
+      $("loadError").textContent = "Could not open graph: " + error.message + " The current snapshot was not replaced.";
+      $("loadError").hidden = false;
+      $("fileInput").value = "";
+    });
+  });
+
+  function escapeProgressively() {
+    if (!$("intro").hidden) { closeIntro(); canvas.focus({ preventScroll: true }); return; }
+    if (panelMode) { closePanel(true); return; }
+    if (localRoot >= 0) { toggleLocal(); return; }
+    if (selected >= 0) { selected = -1; activeDirty = true; updateControls(); invalidate(); return; }
+    if (filterCount() || queryTokens.length || search.value) {
+      clearFilters();
+      announce("Filters and search cleared.");
+      return;
+    }
+    if (!$("filterDrawer").hidden) {
+      $("filterDrawer").hidden = true;
+      $("filterToggle").setAttribute("aria-expanded", "false");
+      $("filterToggle").focus();
+      return;
+    }
+    if (browserOpen) { setBrowser(false); $("browseToggle").focus(); return; }
+    canvas.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      escapeProgressively();
+      return;
+    }
+    const target = event.target;
+    const editing = target && (target.matches("input, textarea, select") || target.isContentEditable);
+    if (editing || event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (key === "/") {
+      event.preventDefault();
+      if (!search.disabled) { search.focus(); search.select(); }
+    } else if (key === "f") {
+      event.preventDefault(); fitVisible(true);
+    } else if (key === "l") {
+      event.preventDefault(); toggleLocal();
+    } else if (event.key === "+" || event.key === "=") {
+      event.preventDefault(); zoomAt(width / 2, height / 2, 1.25);
+    } else if (event.key === "-" || event.key === "_") {
+      event.preventDefault(); zoomAt(width / 2, height / 2, 1 / 1.25);
+    } else if (target === canvas && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault();
+      autoFit = false;
+      const distance = event.shiftKey ? 100 : 40;
+      if (event.key === "ArrowLeft") camera.x += distance;
+      if (event.key === "ArrowRight") camera.x -= distance;
+      if (event.key === "ArrowUp") camera.y += distance;
+      if (event.key === "ArrowDown") camera.y -= distance;
+      invalidate();
+    }
+  });
+
+  function motionChanged(event) {
+    reducedMotion = event.matches;
+    if (remainingTicks) {
+      $("layoutStatus").textContent = reducedMotion ? "Settling · reduced motion" : "Settling layout…";
+    }
+    if (panelMode === "info") renderInfo(false);
+    invalidate();
+  }
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", motionChanged);
+  else motionQuery.addListener(motionChanged);
+  window.addEventListener("resize", resize);
+  window.addEventListener("blur", function () {
+    if (drag) releaseDrag(true);
+    pointer = null; hovered = -1; activeDirty = true;
+    hideTooltip(); invalidate();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) invalidate();
+  });
+
+  readColors();
+  resize();
+  buildFilterChips();
+  initLanguage();
+  $("plainToggle").hidden = !lang;
+  if (!lang) plainMode = true;
+  search.disabled = true;
+  $("resetLayout").disabled = true;
+  $("browseToggle").disabled = true;
+  updateControls();
+  if (DATA !== null) {
+    try {
+      loadGraph(DATA, false);
+    } catch (error) {
+      $("loadError").textContent = "The embedded graph could not be read: " + error.message;
+      $("loadError").hidden = false;
+      $("emptyMessage").textContent = "The embedded graph could not be read. Open a valid graph JSON or rebuild this file.";
+      $("status").textContent = "Invalid embedded graph.";
+    }
+  } else updateEmpty();
+  if (!ctx) {
+    $("emptyState").hidden = false;
+    $("emptyMessage").textContent = "Canvas is unavailable. Use Search or Browse nodes to read the graph.";
+    if (graph) setBrowser(true);
+  }
+})();
+</script>
+</body>
+</html>

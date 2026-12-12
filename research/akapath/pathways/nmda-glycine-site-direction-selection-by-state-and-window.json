@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "nmda-glycine-site-direction-selection-by-state-and-window",
+  "canonical_name": "Phenotype- and window-contingent direction selection at the NMDA glycine co-agonist site",
+  "aliases": [
+    "glycine-site direction rule",
+    "co-agonist windowing rule",
+    "NMDA co-agonist state-gated pharmacology",
+    "DCS windowing rationale",
+    "tonic-versus-windowed glycine-site engagement"
+  ],
+  "one_line": "Routing rule that resolves the corpus's co-agonist-site contradiction: the sign of any glycine-site intervention is set by baseline D-serine/glycine tone, dose relative to baseline occupancy, and temporal window - tonic loading is net-harmful, tonic antagonism blocks repair, and only windowed state-gated engagement is defensible.",
+  "system": "glutamatergic",
+  "secondary_systems": [
+    "neurotrophic_plasticity",
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "corticostriatal_projection",
+    "motor_cortex",
+    "premotor_sma",
+    "ventral_striatum_nacc",
+    "acc",
+    "insula"
+  ],
+  "targets": [
+    {
+      "symbol": "GRIN1",
+      "name": "glutamate ionotropic receptor NMDA type subunit 1 (strychnine-insensitive glycine co-agonist site)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "no fixed direction is helpful; raise, lower, or window-locked partial agonism is selected by measured tone state and temporal window"
+    },
+    {
+      "symbol": "SRR",
+      "name": "serine racemase",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "sets D-serine synthesis; the tone state this rule reads"
+    },
+    {
+      "symbol": "DAO",
+      "name": "D-amino acid oxidase",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "sets D-serine degradation; the tone state this rule reads"
+    },
+    {
+      "symbol": "SLC6A5",
+      "name": "solute carrier family 6 member 5 (GlyT1 glycine transporter)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "glycine clearance shapes synaptic co-agonist tone"
+    }
+  ],
+  "mechanism": {
+    "molecular": "The strychnine-insensitive glycine co-agonist site on GluN1 must be occupied for NMDA channel opening; ambient D-serine and glycine set the fraction of receptors permissive for activation, so the same molecular manoeuvre (raising or lowering co-agonist occupancy) has opposite circuit consequences depending on whether baseline tone sits above, at, or below the level matching current network demand.",
+    "cellular": "At corticostriatal and corticoaccumbens synapses, co-agonist tone gates NMDA-dependent plasticity induction and expression; sustained supra-baseline agonism additionally drives glycine-induced NMDA receptor desensitisation (a use-dependent receptor-state change), while sustained sub-baseline tone removes the NMDA activation required for depotentiation of maladaptive potentiation.",
+    "circuit": "In the D2-blockaded striatum, relieved D2 restraint on NMDA currents in indirect-pathway MSNs (D2-NMDA coupling) leaves the overactive population NMDA-gain-elevated; the rule routes lowering-direction levers there and forbids raising-direction levers that would amplify indirect-pathway overdrive. Where plasticity repair is the goal, the rule reserves NMDA signalling for depotentiation windows rather than imposing tonic gain reduction.",
+    "symptom": "The rule predicts that tonic loading worsens both motor restlessness (amplified indirect-pathway drive) and subjective dread (amplified cortical NMDA gain); that tonic antagonism gives partial motor relief at the cost of blocking the synaptic repair that would make relief durable; and that only session-windowed partial agonism paired with extinction training can act on the conditioned-dread component without touching the motor driver.",
+    "chain": [
+      "Measure or infer baseline co-agonist tone state (elevated / normal / deficient) via the co-agonist tone phenotyping panel",
+      "If tone is elevated (putative chronic and tardive overdrive): select lowering-direction levers - graded antagonism, downward D-serine renormalisation, or raised endogenous kynurenic acid tone - and forbid all loading",
+      "If tone is normal: forbid tonic engagement in either direction; permit only session-windowed partial agonism (D-cycloserine) locked to extinction-consolidation windows, acting on the conditioned component only",
+      "If tone is deficient (post-antagonist or redox-suppressed SRR states): restore toward baseline only, never above, and re-measure before further adjustment",
+      "In all states preserve NMDA signalling windows for depotentiation: no sustained high-dose antagonism and no sustained supra-baseline agonism, because glycine-induced desensitisation makes tonic loading self-limiting and rebound-prone"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "rule-level routing benefit is immediate; selected levers range from minutes-hours (direct antagonism) to weeks (renormalisation)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The rule's tone states are currently inferred, not measured in akathisia; if D-serine/glycine tone does not actually deviate across phenotypes, the routing collapses into do-nothing-at-this-site-except-windowed-DCS, a far weaker claim than the rule's structure suggests. It also assumes the D2-NMDA coupling account of acute overdrive is correct; if the acute syndrome is dominated by mesocorticolimbic D2 blockade with little corticostriatal NMDA contribution, the acute routing value is near zero."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "The acute driver is D2 blockade, not co-agonist tone; the rule's acute value is almost entirely protective routing - it forbids the loading direction, which would acutely amplify the relieved-D2-restraint NMDA overdrive in indirect-pathway MSNs, and it caps antagonism expectations via the parvalbumin-interneuron NMDA-dependence paradox. A rule that correctly says do-not-engage-this-site-tonically prevents real acute harm, earning a marginal positive rather than a zero.",
+      "caveat": "routing value only; no ameliorative effect of its own",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Tardive is the phenotype where the direction question is most consequential: tonic antagonism would trim maladaptive potentiation but simultaneously block the NMDA-dependent depotentiation that reverses it, while tonic loading would amplify the over-potentiated state. Correct routing between graded lowering levers and repair-window preservation is worth a solid amelioration rating as a programme-level instrument.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Withdrawal glutamate rebound is fast (days) while renormalisation is slow (weeks); the rule assigns fast dampening levers to the rebound window and reserves tone renormalisation for the chronification-prevention phase, preventing the common error of deploying a slow restorative lever against an acute rebound.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 3,
+      "confidence": 0.35,
+      "rationale": "Chronic akathisia is where direction-ambiguity is most dangerous and where the rubric explicitly rewards restorative routing: the rule selects renormalisation-over-suppression and windowed-over-tonic engagement, and its desensitisation constraint explains why tonic loading strategies predictably fade and rebound. It routes both the motor-overdrive and conditioned-dread arms to appropriate levers.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured direction-selection decision node: tone-panel assignment plus window assignment preceding any glycine-site lever",
+      "kind": "other",
+      "availability": "not_applicable",
+      "notes": "a decision procedure, not a compound; consumes the co-agonist tone panel and phenotype context"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Glycine co-agonist site occupancy is permissive for NMDA channel opening, so ambient D-serine/glycine tone sets the gain of NMDA-dependent transmission and plasticity; the sign of raising versus lowering tone depends on baseline state, which is the logical basis of a direction-selection rule",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "The glycine site of the NMDA receptor - five years on",
+          "year": 1993,
+          "source_note": "Kemp and Leeson, Trends Pharmacol Sci; recall-only, not verified",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:19:24.516Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ],
+      "direction": "supports"
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "Sustained glycine-site agonism induces use-dependent desensitisation of NMDA receptors, making tonic co-agonist loading self-limiting and rebound-prone - the receptor-state mechanism behind the rule's no-tonic-loading constraint",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "glycine-induced desensitisation of NMDA receptors, electrophysiology literature; recall-only",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:19:24.516Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ],
+      "direction": "supports"
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Depotentiation of corticostriatal synapses requires NMDA receptor activation, so sustained glycine-site antagonism removes the repair machinery the tardive programme depends on - the basis of the repair-window-preservation constraint",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from NMDA-dependent depotentiation literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:19:24.516Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ],
+      "direction": "supports"
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Session-windowed D-cycloserine augments extinction consolidation in human exposure-based psychotherapy without evidence of tonic NMDA overdrive harm, supporting the window-locked regime as the only defensible engagement when tone state is unmeasured",
+      "phenotypes": [
+        "chronic"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "DCS augmentation of exposure therapy RCTs (Ressler et al. 2004; Hofmann et al. 2006); recall-only",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:19:24.516Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "28122091",
+          "title": "D-Cycloserine Augmentation of Exposure-Based Cognitive Behavior Therapy for Anxiety, Obsessive-Compulsive, and Posttraumatic Stress Disorders: A Systematic Review and Meta-analysis of Individual Participant Data.",
+          "year": 2017,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that Session-windowed D-cycloserine augments extinction consolidation in human exposure-based psychotherapy without evidence of tonic NMDA overdrive harm, supporting the window-locked regime as the only defensible engagement when tone state is unmeasured?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T18:13:25.231Z",
+            "actual_title": "D-Cycloserine Augmentation of Exposure-Based Cognitive Behavior Therapy for Anxiety, Obsessive-Compulsive, and Posttraumatic Stress Disorders: A Systematic Review and Meta-analysis of Individual Participant Data.",
+            "title_similarity": 1
+          }
+        }
+      ],
+      "direction": "supports"
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "A network meta-analysis of 148 randomised trials (12,339 patients) finds that sustained daily co-agonist-site loading - sarcosine and D-serine, given tonically rather than in windows - carries moderate-to-high-certainty benefit in one or more symptom domains, which contradicts this record's rule that tonic loading is net-harmful and only windowed engagement is defensible.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "direction": "refutes",
+      "citations": [
+        {
+          "pmid": "40945815",
+          "title": "Augmentation with glutamatergic modulators for schizophrenia: A network meta-analysis.",
+          "year": 2025,
+          "source_note": "[falsify-2026-09-25] Pass C, skeptic contract v1 (bears_on: core) - quote: \"Other agents, including d-serine 2000-4000 mg/day, evenamide 30-60 mg/day, iclepertine 10-25 mg/day, lamotrigine, luvadaxistat 50 mg/day, minocycline 100-300 mg/day, N-acetylcysteine 2000 mg/day, sarcosine 2000 mg/day, and topiramate demonstrated benefits with moderate to high certainty in one or more domains.\"",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-26T15:19:24.516Z",
+            "actual_title": "Augmentation with glutamatergic modulators for schizophrenia: A network meta-analysis.",
+            "title_similarity": 1
+          },
+          "publication_types": [
+            "Journal Article",
+            "Network Meta-Analysis",
+            "Systematic Review"
+          ],
+          "design_class": "rct_human_adjacent"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Routing on an unmeasured tone state can select the wrong direction; a false elevated-tone inference would license antagonism in a tone-normal patient, blocking plasticity repair",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Require panel measurement before lowering-direction levers; default to no tonic engagement when tone is unmeasured"
+    },
+    {
+      "risk": "The rule may be read as licensing windowed D-cycloserine broadly; outside extinction-training pairing, windowed partial agonism has no established benefit and retains desensitisation risk with frequent dosing",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Restrict windowed DCS to structured extinction protocols"
+    }
+  ],
+  "contraindications": [
+    "Do not apply the rule's lowering-direction licenses without a measured or strongly inferred elevated-tone state"
+  ],
+  "interactions": [
+    {
+      "slug": "nmda-glycine-co-agonist-site-antagonism",
+      "type": "same_final_common_path",
+      "note": "antagonism is the lowering-direction lever the rule selects when tone is elevated; the rule caps it with repair-window preservation",
+      "confidence": 0.7
+    },
+    {
+      "slug": "astrocytic-d-serine-tone-renormalisation",
+      "type": "same_final_common_path",
+      "note": "renormalisation is the restorative lowering/restoring lever the rule prefers for tardive and chronic",
+      "confidence": 0.7
+    },
+    {
+      "slug": "nmda-glycine-site-co-agonist-loading",
+      "type": "opposes_in_phenotype",
+      "note": "the rule forbids the loading direction in elevated and normal tone states; the loading record's negative ratings are this rule's output, not a contradiction",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "dcs-windowed-urge-extinction-augmentation",
+      "type": "prerequisite_for",
+      "note": "the rule licenses session-windowed partial agonism only in tone-normal states and only when paired with extinction training; the DCS record is the rule's licensed application",
+      "confidence": 0.7
+    },
+    {
+      "slug": "glycine-site-partial-agonism-tone-dependent-sign-inversion",
+      "type": "upstream_of",
+      "note": "the sign-inversion pharmacology is why direction must be state-gated rather than fixed",
+      "confidence": 0.65
+    },
+    {
+      "slug": "kynurenic-acid-endogenous-glycine-site-antagonism",
+      "type": "same_final_common_path",
+      "note": "endogenous antagonist tone raise is the graded restorative implementation of the lowering direction",
+      "confidence": 0.6
+    },
+    {
+      "slug": "nmda-co-agonist-tone-phenotyping-panel",
+      "type": "prerequisite_for",
+      "note": "the rule's first step is a measured tone state; without the panel it degenerates to a default of no tonic engagement",
+      "confidence": 0.7
+    },
+    {
+      "slug": "nmdar-dependent-depotentiation-of-corticostriatal-synapses",
+      "type": "compensates_for",
+      "note": "repair-window preservation exists to keep depotentiation possible; the two records jointly define the engagement envelope",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-nmda-coupling-in-striatal-msns",
+      "type": "upstream_of",
+      "note": "D2 occupancy state sets the NMDA gain baseline the rule reads; acute D2 blockade shifts the tone requirement",
+      "confidence": 0.55
+    },
+    {
+      "slug": "nmda-dampening-fsi-drive-paradox",
+      "type": "compensates_for",
+      "note": "the rule's capping of tonic antagonism is the operational response to the FSI NMDA-dependence paradox",
+      "confidence": 0.55
+    },
+    {
+      "slug": "a2a-direction-selection-by-d2-occupancy-state",
+      "type": "redundant_with",
+      "note": "structural analogue: both are state-gated direction rules; this one adds the window axis",
+      "confidence": 0.5
+    },
+    {
+      "slug": "withdrawal-glutamate-rebound-dampening",
+      "type": "same_final_common_path",
+      "note": "the rule assigns fast dampening levers to the rebound window",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "plasma D-serine and D/L-serine ratio",
+    "CSF D-serine and glycine (research)",
+    "1H-MRS Glx in dorsal striatum and SMA",
+    "plasma kynurenic acid",
+    "SRR and DAO genotyping",
+    "low-dose D-cycloserine challenge response"
+  ],
+  "testable_predictions": [
+    "In a panel-confirmed elevated-tone tardive subgroup, graded glycine-site antagonism will reduce striatal Glx and improve BARS motor scores, whereas the same agent in tone-normal subjects will produce neither effect and will impair motor-sequence learning - the direction rule's central falsifiable claim",
+    "Tonic D-serine supplementation in tone-normal subjects will show a non-monotonic trajectory: initial NMDA gain rise, desensitisation-linked fade, then rebound above baseline on discontinuation",
+    "Session-windowed DCS paired with urge-extinction training will improve conditioned-dread measures (urge distress ratings, anticipatory arousal) without changing actigraphy-derived motor restlessness, demonstrating component selectivity",
+    "Measured D-serine/glycine tone will correlate with the acute-versus-chronic gradient (near-normal in acute D2-blockade akathisia; deviated in tardive and chronic), validating the rule's state assignment"
+  ],
+  "open_questions": [
+    "Does D-serine/glycine tone actually deviate in any akathisia phenotype, or is the three-state structure vacuous in this population?",
+    "What is the minimal window duration and dose of DCS that augments urge extinction without detectable desensitisation?",
+    "Can depotentiation windows be scheduled (for example sleep-aligned) to coexist with daytime gain trimming?"
+  ],
+  "differential_notes": "The four ratings differ because the rule's routing value tracks how consequential the direction question is in each phenotype. Acute: the direction question is nearly moot (D2 blockade dominates; tone likely near-normal), so the rule's value is protective-only (+1). Tardive: the direction question is maximal - tonic antagonism and tonic loading are both actively wrong in different ways - so correct routing is worth +2. Withdrawal: the timescale split (fast dampening for rebound, slow renormalisation for chronification prevention) is the main contribution (+2). Chronic: the phenotype rewards restorative routing and the rule encodes exactly that preference, plus it explains the predictable fade-and-rebound of tonic loading (+3). This record is the canonical statement of the reconciled reading used to repair the contested glycine-site cluster.",
+  "provenance": {
+    "created_at": "2026-08-27T22:53:28.274Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "fix-contested-1._6m4yk-8",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:53:28.274Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "cite-oe",
+      "falsify-2026-09-25"
+    ]
+  },
+  "status": "contested",
+  "id": "pw_nmda_glycine_site_direction_selection_by_state_and_window",
+  "scores": {
+    "breadth_score": 29.6,
+    "confidence": 0.38,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0.85,
+    "best_contradiction_tier": "rct_human_adjacent",
+    "composite": 22.2,
+    "translational_readiness": 0,
+    "discovery_value": 3.2,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+1 T+2 W+2 C+3",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+2 W+2 C+3 | POS=8 NEG=0 breadth=3 raw=8x1.36=10.88 breadth_score=29.6 conf=0.38 evid=0.05(mechanistic_inference) contra=0.85(rct_human_adjacent) => composite=22.2 translational=0 discovery=3.2"
+  },
+  "review_notes": [
+    "[run_20260828011223._kgc9w] This is the corpus's best adjudication of a live contradiction (loading-hazard vs DCS-windowed records); promote its logic as the template for the A2A and HTR2C direction conflicts, which currently have direction-selection records but no windowed-engagement counterpart.",
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-oe] attached PMID 28122091 to evidence[3] (rct_human_adjacent, sim 1) from OE ask <id> - pending promotion to verified",
+    "[falsify-2026-09-25] WEAKENED: 1 contradicting finding(s) appended as direction=refutes evidence; 5 queries, 10 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

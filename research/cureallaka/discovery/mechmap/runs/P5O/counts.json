@@ -1,0 +1,31 @@
+{
+ "check_networks": [
+  0,
+  1,
+  -1
+ ],
+ "check_rule": "run.py registered --check re-derives N1 networks 0, 1 and the last one used of every build from their seeds and compares them with the cache; --all-networks re-derives every one",
+ "cutoffs": [
+  "2011-01-01",
+  "2006-01-01",
+  "2016-01-01"
+ ],
+ "cutoffs_rule": "2011-01-01 primary, 2006-01-01 and 2016-01-01 sensitivity (cutoffs-v1.json); each slice uses the full run's n_N1 and n_N2",
+ "label": "REGISTERED",
+ "n1_guard_rule": "N1 networks are built and scored in seed order (k = 0, 1, ...); a network completing after the build's cumulative N1 wall time reaches 86400 s is recorded and discarded, and N1 stops; the count used is the number of complete networks before it; below n1_min N1 is N1_INFEASIBLE and option B stops at that step. Each time-slice build has its own guard. The guard reads time only, never a value",
+ "n1_min": 200,
+ "n1_wall_time_guard_s": 86400,
+ "n_N1": 519,
+ "n_N2": 1000,
+ "registry": "validation-amendment-1.json counts; review-p5p-2026-10-11.json P5P-D5; HANDOFF-2026-10-11b P2, T2 s2",
+ "schema": "mechmap/p5o/counts/v1",
+ "seeds": {
+  "N1": 20261004,
+  "N2": 20261005,
+  "N3": 20261006,
+  "VA": 20261011
+ },
+ "source": "runs/P5P/timings.json: t_stat_real 41.579 s + t_rewire_synth 0.017 s = t_network 41.596 s; floor(21600 / 41.596) = 519; t_permutation 0.0335 s gives min(1000, 214925) = 1000 (validation-amendment-1.json counts.source)",
+ "workers": 16,
+ "workers_rule": "the statistic runs in 16 worker processes, as P5p timed (runs/P5P/timings.json measured.workers)"
+}

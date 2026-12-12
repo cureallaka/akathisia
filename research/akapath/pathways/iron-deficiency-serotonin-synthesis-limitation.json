@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "iron-deficiency-serotonin-synthesis-limitation",
+  "canonical_name": "Iron-deficiency limitation of tryptophan hydroxylase 2 and serotonin synthesis headroom",
+  "aliases": [
+    "TPH2 iron cofactor deficit",
+    "iron-dependent serotonin synthesis floor",
+    "serotonergic synthesis arm of iron deficiency"
+  ],
+  "one_line": "The same labile Fe2+ pool that limits tyrosine hydroxylase also limits tryptophan hydroxylase 2, so iron deficiency lowers serotonin synthesis capacity and narrows the adaptive corridor under serotonergic drugs.",
+  "system": "trace_metal_iron",
+  "secondary_systems": [
+    "serotonergic"
+  ],
+  "circuit_loci": [
+    "dorsal_raphe",
+    "prefrontal_dlpfc",
+    "insula",
+    "acc"
+  ],
+  "targets": [
+    {
+      "symbol": "TPH2",
+      "kind": "enzyme",
+      "direction": "cofactor_supplementation",
+      "confidence": 0.6,
+      "note": "TPH2 is an Fe2+- and BH4-dependent monooxygenase; brain serotonin synthesis is structurally iron-limited."
+    },
+    {
+      "symbol": "iron",
+      "kind": "cofactor",
+      "direction": "repletion",
+      "confidence": 0.6,
+      "note": "The shared labile Fe2+ pool is the handle."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Tryptophan hydroxylase 2 requires ferrous iron coordinated with tetrahydrobiopterin to convert tryptophan to 5-hydroxytryptophan; iron deficiency lowers TPH2 catalytic turnover and, with sustained deficiency, alters TPH2 expression, reducing raphe serotonin synthesis capacity.",
+    "cellular": "Dorsal raphe neurons produce less serotonin per unit firing; terminal 5-HT availability and the dynamic range for activity-dependent release both fall, while postsynaptic serotonergic receptor states adapt to the lower tone.",
+    "circuit": "Raphe output to prefrontal, insular and striatal targets operates with a lowered floor; under SERT blockade the system has less synthetic reserve to buffer occupancy swings, and on discontinuation the hypofunction window is deeper for a given taper speed.",
+    "symptom": "Predicted to deepen the subjective component: a lowered serotonergic synthesis floor constrains the mood and arousal stabilisation that serotonergic tone provides, amplifying dysphoric restlessness during SSRI/SNRI initiation and especially discontinuation, and compounding the iron-deficiency restlessness of the RLS-overlap subtype.",
+    "chain": [
+      "Iron deficit lowers the neuronal labile Fe2+ pool in dorsal raphe neurons",
+      "TPH2 catalytic turnover falls, reducing 5-HTP and downstream serotonin synthesis capacity",
+      "Raphe terminal serotonin availability and release dynamic range fall",
+      "Under serotonergic drug exposure or withdrawal the system buffers occupancy changes less well",
+      "Subjective dysphoric restlessness thresholds fall; iron repletion restores serotonergic synthesis headroom over weeks"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "subjective",
+    "onset_estimate": "2-8 weeks after repletion",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The direction is not settled: lowering serotonin synthesis could theoretically blunt serotonergic-excess contributions to SSRI-induced akathisia, and human evidence that iron status modifies SSRI-induced akathisia specifically is absent; the claim rests on TPH2 iron dependence plus the iron-deficiency neurotransmission literature."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "For serotonergic-agent-induced acute akathisia a lowered 5-HT synthesis floor plausibly narrows the adaptive corridor during initiation, making repletion a modest stabiliser; for pure D2-blockade acute akathisia the contribution is negligible, hence the low confidence.",
+      "caveat": "Applies to serotonergic-agent-induced acute akathisia in iron-deficient individuals only."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Tardive akathisia is dopamine-receptor and plasticity dominated; the serotonergic synthesis arm at most supports the subjective component and any coexisting serotonergic exposure, so the effect is marginal."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Serotonergic withdrawal is where a lowered synthesis floor bites hardest: the post-discontinuation hypofunction window is deeper when TPH2 capacity is already iron-limited, so repletion during serotonergic tapers is the most plausible use case."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "In chronic akathisia with a sensitised interoceptive-salience network, serotonergic tone supports affective stabilisation of the subjective component; restorative but weakly evidenced."
+    }
+  },
+  "evidence": [
+    {
+      "tier": "animal_adjacent",
+      "claim": "Iron-deficient animals show altered brain serotonin content and turnover, with normalisation on iron repletion, consistent with TPH2 iron limitation.",
+      "direction": "supports",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Iron deficiency alters brain serotonin in rodent models",
+          "source_note": "animal iron-deficiency neurotransmission literature recall; verify",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.984Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "12650948",
+          "title": "Serum iron levels in schizophrenic patients with or without akathisia.",
+          "year": 2003,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.67, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Serum iron levels in schizophrenic patients with or without akathisia.",
+            "title_similarity": null,
+            "cosine": 0.6724,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "TPH2 is a non-heme Fe2+-dependent monooxygenase of the same pterin family as TH, so its catalytic capacity is structurally iron-limited.",
+      "direction": "supports",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook biochemistry of aromatic amino-acid hydroxylases",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.984Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Framing iron as serotonergic support could encourage supplementation in iron-sufficient patients on serotonergic agents with no expected benefit.",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Restrict to documented deficiency."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "iron-repletion-ferritin-deficiency",
+      "type": "same_final_common_path",
+      "note": "One Fe2+ pool limits TH and TPH2 in parallel; the monoamine synthesis floor moves together.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "htr1a-autoreceptor-desensitisation-timeline",
+      "type": "compensates_for",
+      "note": "Iron repletion narrows the depth of the post-SSRI hypofunction window in deficient individuals.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "serotonergic-withdrawal-allopregnanolone-cliff",
+      "type": "synergy",
+      "note": "Withdrawal-window deficits compound: serotonergic synthesis floor and allopregnanolone cliff stack in the same window.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "synergy",
+      "note": "Correcting iron deficiency before or during serotonergic deprescribing plausibly flattens the withdrawal trough.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "restless-legs-overlap-endophenotype",
+      "type": "same_final_common_path",
+      "note": "The RLS-overlap subtype carries both the iron deficit and serotonergic sensitivity.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "trace-metal-status-phenotyping-panel",
+      "type": "shares_target",
+      "note": "Iron axis of the routing panel feeds this arm.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "serum ferritin (CRP-adjusted)",
+    "plasma tryptophan and large neutral amino acids",
+    "CSF 5-HIAA (research only)"
+  ],
+  "testable_predictions": [
+    "Iron-deficient subjects initiating an SSRI show a higher rate of activation or restlessness events than iron-sufficient controls, and the difference attenuates after repletion.",
+    "Raphe-region iron (high-field QSM) correlates with serotonergic withdrawal symptom depth during a standardised SSRI taper.",
+    "Ex vivo TPH2 activity scales with Fe2+ availability in a saturable manner matching the TH dose-response."
+  ],
+  "open_questions": [
+    "Direction of the iron-TPH2 effect under acute SSRI initiation (stabilising versus blunting)",
+    "Whether raphe-region iron can be imaged with sufficient resolution in humans"
+  ],
+  "differential_notes": "Withdrawal is rated highest because the serotonergic hypofunction window is where a lowered synthesis floor has the most direct mechanistic bite; acute is +1 restricted to serotonergic-agent cases via caveat; tardive is marginal because the phenotype is dopamine-receptor dominated.",
+  "provenance": {
+    "created_at": "2026-08-27T17:34:32.808Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "trace-metals-iron",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:34:32.808Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_iron_deficiency_serotonin_synthesis_limitation",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.35,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 10.1,
+    "translational_readiness": 0.5,
+    "discovery_value": 9.6,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+2 C+1 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.35 evid=0.05(mechanistic_inference) contra=0 => composite=10.1 translational=0.5 discovery=9.6"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 12650948 to evidence[0] (animal_adjacent, cosine 0.67) - pending promotion to verified; top-3 candidates: 12650948, 1683097, 1676049"
+  ]
+}

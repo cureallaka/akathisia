@@ -1,0 +1,116 @@
+{
+  "id": "d2-autoreceptor-selective-agonism#c1#c0",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "d2-autoreceptor-selective-agonism#c1#c0",
+    "slug": "d2-autoreceptor-selective-agonism#c1",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "DOI:10.1124/pr.110.002642",
+    "experiment_needed": "Use sumanirole with the compartment-selective perturbation adult DAT-CreERT2;Drd2-flox deletion, validated for specificity and deletion completeness, plus matched postsynaptic assays. Dopamine-neuron-specific Drd2 deletion has experimental precedent, but the exact adult-inducible sumanirole comparison is not verified here. No established autoreceptor-versus-postsynaptic-selective D2 agonist is identified; substituting another ordinary D2 agonist would not resolve the confound.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "CoreWeave",
+      "prompt_tokens": 1640,
+      "completion_tokens": 1358,
+      "reasoning_tokens": 54,
+      "billed_usd": 0.00073364,
+      "router_estimate_usd": 0.000925,
+      "content_chars": 6026,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000734,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Sumanirole acts predominantly as a D2 autoreceptor agonist on midbrain dopamine neurons; presynaptic activation of D2S suppresses firing and release, and akathisia-relevant subjective urge arises from the resulting dip in striatal dopamine tone rather than from any postsynaptic action.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Accounts for rapid onset and dechallenge-reversible temporal signature, since autoreceptor effects track drug levels directly, and explains why a compound with weak postsynaptic agonism could still produce a dopamine-depletion-like urge phenotype.",
+        "fails_to_explain": "The observable motor output component: a pure presynaptic release-suppression story predicts hypokinesia or parkinsonian slowing, not the stereotyped restless movement of akathisia. Partial mechanism.",
+        "kills": "Deletion of Drd2 specifically in dopamine neurons fails to blunt the sumanirole-induced urge phenotype while postsynaptic assays remain intact.",
+        "experiment_prediction": "In the DAT-CreERT2;Drd2-flox animals, sumanirole loses most of its akathisia-relevant effect and matched postsynaptic assays show little direct D2 activation; wild-type and postsynaptic-deletion controls retain the phenotype.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Sumanirole's akathisia-relevant effect is postsynaptic: agonism at D2-class receptors on striatal medium spiny neurons of the indirect pathway shifts the direct/indirect balance, and the subjective urge is a cortical readout of this basal-ganglia imbalance rather than of presynaptic dopamine depletion.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Covers both the urge and the motor restlessness, since indirect-pathway overdrive is a circuit-level account that naturally produces both the felt need to move and the movement itself — which M1 cannot.",
+        "fails_to_explain": "Dose-related temporal features that track drug clearance rather than circuit adaptation, and it gives no reason why a nominally autoreceptor-preferring agonist would produce the phenotype at doses where postsynaptic occupancy should be minimal.",
+        "kills": "Postsynaptic-side perturbation (or matched postsynaptic assays showing no pathway shift) abolishes the phenotype while dopamine-neuron-specific Drd2 deletion leaves it fully intact.",
+        "experiment_prediction": "The phenotype persists after dopamine-neuron Drd2 deletion, and postsynaptic assays show altered indirect-pathway responsiveness under sumanirole; presynaptic deletion makes no difference.",
+        "incompatible_with": [
+          "M1"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "The acute autoreceptor agonism is only a trigger; the akathisia-relevant phenotype is a compensatory/homeostatic response in which dopamine neurons upregulate firing or release machinery in response to sustained D2S activation, and the urge reflects this unstable, overshooting dopamine state rather than either the drug's direct action or a static postsynaptic imbalance.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Explains delayed or accumulating temporal signatures and persistence patterns that neither a purely acute presynaptic (M1) nor a purely acute postsynaptic (M2) account handles, and predicts asymmetry between first-dose and steady-state effects.",
+        "fails_to_explain": "The immediate motor restlessness seen at first exposure, which precedes any plausible homeostatic compensation; it is a partial mechanism for the motor component.",
+        "kills": "The phenotype appears fully formed on first exposure with no change in magnitude across repeated dosing, and dopamine-neuron Drd2 deletion does not alter the time course.",
+        "experiment_prediction": "Dopamine-neuron Drd2 deletion abolishes the phenotype only after the compensation window (or abolishes the delayed component while sparing an acute residual), and postsynaptic assays show no primary pathway shift — the effect is presynaptically driven but time-dependent.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The urge phenotype is generated by drug-induced disruption of the timing relationship between midbrain dopaminergic bursts and striatal beta/gamma oscillatory phases; sumanirole's autoreceptor action flattens phasic firing, and the subjective urge and motor restlessness are consequences of desynchronised cortico-striatal timing, not of mean dopamine level or receptor occupancy in any single compartment.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely addresses why akathisia can involve urge and movement without a matching change in mean dopamine tone or pathway balance — a mean-level account (M1, M2) cannot distinguish a timing disruption from a level disruption.",
+        "fails_to_explain": "Why the phenotype tracks dose magnitude in a monotonic way, if the critical variable is phase relationship rather than occupancy; and it offers no account of receptor-compartment specificity at all, deferring that to the trigger.",
+        "kills": "Oscillatory phase measures (LFP or equivalent) show no desynchronisation under sumanirole at doses that produce the full phenotype, while mean-level measures do change.",
+        "experiment_prediction": "The phenotype is reduced in proportion to preserved phasic firing patterns rather than to compartment of Drd2 deletion; both deletion arms show partial, comparable attenuation, and postsynaptic assays show intact mean responses with altered timing.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Sumanirole acts predominantly as a D2 autoreceptor agonist on midbrain dopamine neurons; presynaptic activation of D2S suppresses firing and release, and akathisia-relevant subjective urge arises from the resulting dip in striatal dopamine tone rather than from any postsynaptic action.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Accounts for rapid onset and dechallenge-reversible temporal signature, since autoreceptor effects track drug levels directly, and explains why a compound with weak postsynaptic agonism could still produce a dopamine-depletion-like urge phenotype.\",\n      \"fails_to_explain\": \"The observable motor output component: a pure presynaptic release-suppression story predicts hypokinesia or parkinsonian slowing, not the stereotyped restless movement of akathisia. Partial mechanism.\",\n      \"kills\": \"Deletion of Drd2 specifically in dopamine neurons fails to blunt the sumanirole-induced urge phenotype while postsynaptic assays remain intact.\",\n      \"experiment_prediction\": \"In the DAT-CreERT2;Drd2-flox animals, sumanirole loses most of its akathisia-relevant effect and matched postsynaptic assays show little direct D2 activation; wild-type and postsynaptic-deletion controls retain the phenotype.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Sumanirole's akathisia-relevant effect is postsynaptic: agonism at D2-class receptors on striatal medium spiny neurons of the indirect pathway shifts the direct/indirect balance, and the subjective urge is a cortical readout of this basal-ganglia imbalance rather than of presynaptic dopamine depletion.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Covers both the urge and the motor restlessness, since indirect-pathway overdrive is a circuit-level account that naturally produces both the felt need to move and the movement itself — which M1 cannot.\",\n      \"fails_to_explain\": \"Dose-related temporal features that track drug clearance rather than circuit adaptation, and it gives no reason why a nominally autoreceptor-preferring agonist would produce the phenotype at doses where postsynaptic occupancy should be minimal.\",\n      \"kills\": \"Postsynaptic-side perturbation (or matched postsynaptic assays showing no pathway shift) abolishes the phenotype while dopamine-neuron-specific Drd2 deletion leaves it fully intact.\",\n      \"experiment_prediction\": \"The phenotype persists after dopamine-neuron Drd2 deletion, and postsynaptic assays show altered indirect-pathway responsiveness under sumanirole; presynaptic deletion makes no difference.\",\n      \"incompatible_with\": [\"M1\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"The acute autoreceptor agonism is only a trigger; the akathisia-relevant phenotype is a compensatory/homeostatic response in which dopamine neurons upregulate firing or release machinery in response to sustained D2S activation, and the urge reflects this unstable, overshooting dopamine state rather than either the drug's direct action or a static postsynaptic imbalance.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Explains delayed or accumulating temporal signatures and persistence patterns that neither a purely acute presynaptic (M1) nor a purely acute postsynaptic (M2) account handles, and predicts asymmetry between first-dose and steady-state effects.\",\n      \"fails_to_explain\": \"The immediate motor restlessness seen at first exposure, which precedes any plausible homeostatic compensation; it is a partial mechanism for the motor component.\",\n      \"kills\": \"The phenotype appears fully formed on first exposure with no change in magnitude across repeated dosing, and dopamine-neuron Drd2 deletion does not alter the time course.\",\n      \"experiment_prediction\": \"Dopamine-neuron Drd2 deletion abolishes the phenotype only after the compensation window (or abolishes the delayed component while sparing an acute residual), and postsynaptic assays show no primary pathway shift — the effect is presynaptically driven but time-dependent.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The urge phenotype is generated by drug-induced disruption of the timing relationship between midbrain dopaminergic bursts and striatal beta/gamma oscillatory phases; sumanirole's autoreceptor action flattens phasic firing, and the subjective urge and motor restlessness are consequences of desynchronised cortico-striatal timing, not of mean dopamine level or receptor occupancy in any single compartment.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely addresses why akathisia can involve urge and movement without a matching change in mean dopamine tone or pathway balance — a mean-level account (M1, M2) cannot distinguish a timing disruption from a level disruption.\",\n      \"fails_to_explain\": \"Why the phenotype tracks dose magnitude in a monotonic way, if the critical variable is phase relationship rather than occupancy; and it offers no account of receptor-compartment specificity at all, deferring that to the trigger.\",\n      \"kills\": \"Oscillatory phase measures (LFP or equivalent) show no desynchronisation under sumanirole at doses that produce the full phenotype, while mean-level measures do change.\",\n      \"experiment_prediction\": \"The phenotype is reduced in proportion to preserved phasic firing patterns rather than to compartment of Drd2 deletion; both deletion arms show partial, comparable attenuation, and postsynaptic assays show intact mean responses with altered timing.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:03:42.008Z"
+}

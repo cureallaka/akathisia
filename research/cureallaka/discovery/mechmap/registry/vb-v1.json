@@ -1,0 +1,102 @@
+{
+  "schema": "mechmap/vb/v1",
+  "spec": "SPEC.md §8 V-B",
+  "status": "DRAFT (P2)",
+  "links": [
+    {
+      "id": "VB1",
+      "chain": "D2 -> Gi/o -| AC5 -> cAMP -> PKA -> DARPP-32@T34 -| PP1",
+      "subject": "uniprot:P14416",
+      "object": "fam:FPLX:G_i_alpha",
+      "relations": [
+        "ACTIVATES"
+      ]
+    },
+    {
+      "id": "VB2",
+      "subject": "fam:FPLX:G_i_alpha",
+      "object": "uniprot:O95622",
+      "relations": [
+        "INHIBITS"
+      ]
+    },
+    {
+      "id": "VB3",
+      "subject": "uniprot:O95622",
+      "object": "chebi:17489",
+      "relations": [
+        "INCREASES_AMOUNT",
+        "ACTIVATES"
+      ]
+    },
+    {
+      "id": "VB4",
+      "subject": "chebi:17489",
+      "object": "fam:FPLX:PKA",
+      "relations": [
+        "ACTIVATES"
+      ]
+    },
+    {
+      "id": "VB5",
+      "subject": "fam:FPLX:PKA",
+      "object": "uniprot:Q9UD71",
+      "relations": [
+        "PHOSPHORYLATES"
+      ],
+      "site": "T34"
+    },
+    {
+      "id": "VB6",
+      "subject": "uniprot:Q9UD71@T34:p",
+      "object": "fam:FPLX:PPP1C",
+      "relations": [
+        "INHIBITS"
+      ],
+      "partial": "a statement with the unmodified subject uniprot:Q9UD71 is reported as PARTIAL, not FOUND",
+      "note": "PP1 is the catalytic subunit family PPP1C; FamPlex PPP1 (the holoenzyme) also contains PPP1R1B itself, so it would match trivially"
+    },
+    {
+      "id": "VB7",
+      "chain": "A2A -> Golf -> AC5",
+      "subject": "uniprot:P29274",
+      "object": "uniprot:P38405",
+      "relations": [
+        "ACTIVATES"
+      ]
+    },
+    {
+      "id": "VB8",
+      "subject": "uniprot:P38405",
+      "object": "uniprot:O95622",
+      "relations": [
+        "ACTIVATES"
+      ]
+    },
+    {
+      "id": "VB9",
+      "chain": "PDE10A hydrolyses cAMP and cGMP",
+      "subject": "uniprot:Q9Y233",
+      "object": "chebi:17489",
+      "relations": [
+        "DECREASES_AMOUNT",
+        "CATALYZES_CONVERSION",
+        "INHIBITS"
+      ]
+    },
+    {
+      "id": "VB10",
+      "subject": "uniprot:Q9Y233",
+      "object": "chebi:16356",
+      "relations": [
+        "DECREASES_AMOUNT",
+        "CATALYZES_CONVERSION",
+        "INHIBITS"
+      ]
+    }
+  ],
+  "match": "a link is FOUND when at least one admitted B-side statement that templates-v2 lets a path traverse has one of the link's relations and both endpoints, where an endpoint matches itself (EXACT), or a member or part of it, or a family or complex containing it (FAMILY; vocab-v2 family_ids); the match level and the matching statements' routes and verification levels are reported",
+  "noise": "admitted statements with the same endpoints and the opposite sign are counted beside each link as NOISE",
+  "pass": "all ten links FOUND",
+  "on_fail": "name the missing links; never add or edit a statement to make a link pass (SPEC §8: a failure means the extraction is broken)"
+}

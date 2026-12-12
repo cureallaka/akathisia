@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "symptom-triggered-closed-loop-neuromodulation",
+  "canonical_name": "Symptom-triggered closed-loop neuromodulation gated on detected urge-onset signatures",
+  "aliases": [
+    "responsive neuromodulation for akathisia",
+    "JITAI stimulation",
+    "event-triggered stimulation",
+    "closed-loop urge-gated delivery"
+  ],
+  "one_line": "Delivery-layer principle releasing brief inhibitory stimulation only when wearable or LFP detectors flag urge-onset signatures, concentrating brake force at symptom crests.",
+  "system": "network_circuit",
+  "secondary_systems": [
+    "sensorimotor_integration",
+    "pharmacokinetic"
+  ],
+  "circuit_loci": [
+    "premotor_sma",
+    "dorsal_striatum",
+    "corticostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "Urge-onset detection feature set (wearable actigraphy/HRV and LFP beta bursts)",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.4
+    },
+    {
+      "symbol": "SMA/pre-SMA excitability",
+      "kind": "circuit",
+      "direction": "physical_stimulation",
+      "confidence": 0.35,
+      "note": "Event-locked inhibitory stimulation protocol."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Rather than continuous stimulation, brief inhibitory neuromodulation (cTBS-class bursts, low-frequency trains or DBS burst packets) is released only when a multimodal detector flags urge-onset signatures — rising motor agitation on actigraphy, falling HRV, pre-movement beta resets — concentrating intervention at moments of maximal pathologic gain.",
+    "cellular": "Event-locked stimulation exploits the heightened plasticity of the aroused state while sparing inter-event periods from constant perturbation, theoretically reducing tolerance development and preserving endogenous adaptation.",
+    "circuit": "Akathisia urges crest in waves; gating stimulation to the crest applies brake force where the circuit actually exceeds threshold, mimicking successful PRN pharmacology without pharmacodynamic carryover.",
+    "symptom": "Directly targets the crescendo phases patients experience as unbearable, aiming at the subjective spike even when baseline motor output looks quiescent; component coverage depends on the detector features chosen.",
+    "chain": [
+      "Wearable and LFP detectors identify urge-onset signatures in real time",
+      "Closed-loop controller releases a brief inhibitory stimulation packet",
+      "Crest-phase circuit gain is clipped before the full urge crystallises",
+      "Perceived urge amplitude and behavioural disruption fall without continuous stimulation burden"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "seconds-minutes per event; detector calibration weeks",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Detection latency may exceed urge rise-time, delivering stimulation after the peak; false positives could condition anxiety around stimulation; and no validated urge-predictive feature set exists for akathisia."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "Acute akathisia waxes and wanes with ideal timing structure for event-gated relief, but deployment implies hardware already in place — realistically a chronic-care technology offering retrograde insight into acute dynamics.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "For implanted tardive patients, event-gated delivery promises equal symptom control at lower total stimulation, reducing tolerance and plasticity-interference concerns of continuous therapy.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.25,
+      "rationale": "Wave-crest gating suits withdrawal's fluctuating restlessness; realistic only for already-implanted patients, so rated as a transferable design principle.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "Chronic akathisia's unpredictable surges are the hardest to medicate; on-demand circuit braking mirrors the on-demand behavioural toolkit and could integrate with JITAI prompting infrastructure.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Closed-loop neuromodulation platform with wearable trigger layer",
+      "kind": "device_stimulation",
+      "availability": "investigational_clinical_trial",
+      "route": "wrist-worn sensors coupled to TMS/tDCS unit or implanted pulse generator",
+      "bbb_penetration": "not_applicable",
+      "typical_dose_note": "Design parameters drawn from adaptive DBS and responsive neurostimulation literature (detection-to-stimulation latencies tens of ms to seconds); descriptive.",
+      "notes": "No akathisia-specific platform exists; specification record."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Adaptive DBS and responsive neurostimulation demonstrate that event-gated delivery matches or exceeds continuous therapy in movement and epileptic disorders with lower energy and fewer adverse events.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Adaptive deep brain stimulation controlled by beta-band oscillations (proof-of-principle trials)",
+          "year": 2013,
+          "source_note": "aDBS pilot trial literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.630Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "36471098",
+          "title": "Adaptive deep brain stimulation for Parkinson's disease: looking back at the past decade on motor outcomes.",
+          "year": 2023,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that Adaptive DBS and responsive neurostimulation demonstrate that event-gated delivery matches or exceeds continuous therapy in movement and epileptic disorders with lower energy and fewer adverse events?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T12:01:50.984Z",
+            "actual_title": "Adaptive deep brain stimulation for Parkinson's disease: looking back at the past decade on motor outcomes.",
+            "title_similarity": 1
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Extension to urge-gated akathisia stimulation is design inference from the wave-like phenomenology of the symptom.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.630Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Detector errors: missed crests leave patients unprotected; false positives condition fear responses and erode trust.",
+      "severity": "moderate",
+      "mitigation": "Conservative thresholds with user override; transparent logging.",
+      "note": "Human-factors problem as much as engineering."
+    },
+    {
+      "risk": "Stimulation delivered during anxious anticipation could pair stimulation with distress, conditioning an aversive response.",
+      "severity": "low",
+      "mitigation": "Sham-calibrated onboarding; avoid visible cueing."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "just-in-time-adaptive-urge-regulation-prompts",
+      "type": "synergy",
+      "note": "Shared detection layer: the same wearable feature stream can trigger behavioural prompts or stimulation packets, enabling within-patient comparison of lever types.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "gpi-deep-brain-stimulation",
+      "type": "compensates_for",
+      "note": "Adds duty-cycle intelligence to continuous pallidal therapy, mitigating tolerance and masking-complacency concerns.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.45
+    },
+    {
+      "slug": "basal-ganglia-beta-oscillation-modulation",
+      "type": "prerequisite_for",
+      "note": "LFP beta-burst detection presupposes the oscillatory substrate that record characterises.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "actigraphy-diurnal-restlessness-phenotyping",
+      "type": "prerequisite_for",
+      "note": "Detector training consumes the diurnal phenotyping data that record specifies.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Detection latency and hit/false-positive rates",
+    "Energy delivery per day versus continuous equivalent",
+    "Per-event urge numeric-rating trajectories",
+    "HRV-drop lead time before behavioural urge onset"
+  ],
+  "testable_predictions": [
+    "HRV decline will precede patient-marked urge crests by a consistent interval (>30 s) in a majority of events, validating a predictive window.",
+    "Event-gated stimulation will achieve equal BARS-objective control at <=40% of continuous energy delivery in an implanted cohort.",
+    "A false-positive rate below 15% will be achievable using fused actigraphy-plus-HRV features within 8 weeks of personalised training."
+  ],
+  "open_questions": [
+    "What is the minimal reliable urge-predictive feature set across phenotypes?",
+    "Does event-locked stimulation avoid the tolerance that plagues continuous delivery?"
+  ],
+  "differential_notes": "Evenly +2 across phenotypes by design: the record is a delivery-layer principle whose value derives from matching intervention timing to symptom structure in each phenotype. Acute rated +2 while acknowledging unrealistic hardware requirements; the honest uniformity is itself informative — timing optimisation is phenotype-agnostic.",
+  "provenance": {
+    "created_at": "2026-08-27T06:56:57.671Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p9",
+    "domain": "circuit-neuromodulation",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T06:56:57.671Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "cite-oe"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_symptom_triggered_closed_loop_neuromodulation",
+  "scores": {
+    "breadth_score": 49.8,
+    "confidence": 0.29,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 35.6,
+    "translational_readiness": 1.8,
+    "discovery_value": 33.8,
+    "breadth": 4,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+2 C+2 | POS=8 NEG=0 breadth=4 raw=8x1.54+6=18.32 breadth_score=49.8 conf=0.29 evid=0.05(mechanistic_inference) contra=0 => composite=35.6 translational=1.8 discovery=33.8"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-oe] attached PMID 36471098 to evidence[0] (rct_human_adjacent, sim 1) from OE ask <id> - pending promotion to verified",
+    "[falsify-2026-09-23] INSUFFICIENT: 4 queries, 10 abstracts screened; see runs/falsify-2026-09-23/verdicts.json"
+  ]
+}

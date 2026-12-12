@@ -1,0 +1,14 @@
+{
+  "schema": "schema-g0-registration-amendment/v1",
+  "amends": "g0/v2/preregistration-v2.json (37a0b65) and amendment 1 (e30c431)",
+  "amendment": 2,
+  "finding": "The empty J2 responses were not transient: all 168 retries during the amendment-1 redo returned finish_reason content_filter, the provider safety filter refusing seat J2 (anthropic/claude-opus-5.5) on ordinary pharmacology abstracts (genotyping, PET occupancy, rodent models). Retrying is futile and must not be used to get around a safety filter.",
+  "decision": "Amendment 1 redo aborted after 16 items. The 128 original rows (118 first-pass, 10 repeat) are restored unchanged; under the registered rule J2 counts as CANNOT_DETERMINE on them (an abstention), so a split goes to the arbiter and a load-bearing item cannot clear. The 16 redo rows are kept only in verdicts-discarded.jsonl. The choice of rows is mechanical (original rows stand), not outcome-based.",
+  "runner_change": "panel-v2.mjs: finish_reason content_filter now ends the call at once as an abstention (filtered: true), with no transport or parse retry.",
+  "reporting": "metrics-v2.mjs reports seat abstentions by pass, seat and set (seat_abstentions_content_filter). The 32 J2 unparseable verdicts in v1 are probably the same filter; v1 did not record finish_reason.",
+  "redo_spend_usd": 0.3744,
+  "tools_sha256_after": {
+    "tools/panel-v2.mjs": "1f6f8a80047040f354c79c63bae2f99581dd43b1a4c8b02e5db8019f8fca1b5a",
+    "tools/metrics-v2.mjs": "100a4da464a12d9a8eac83a251fc52d56b40b90f1a1b76df3dffe7bea73c392d"
+  }
+}

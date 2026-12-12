@@ -1,0 +1,98 @@
+{
+ "gate": {
+  "basis_file": "runs/P2D/metrics.json",
+  "basis_value": {
+   "TF1": 0.6667,
+   "TF2": 1.0,
+   "calibration_v4": "FAIL",
+   "catch_per_type": {
+    "DIR": 1.0,
+    "ENT": 1.0,
+    "SIGN": 1.0,
+    "SITE": 1.0
+   }
+  },
+  "state": "CLOSED"
+ },
+ "next_version": "P5 reads the latest version",
+ "producing_commit": "1341a93d8568c5dc203ad8efb9b0efacf17bfed5",
+ "routes": [
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2B/chembl-check.json",
+    "basis_value": {
+     "all_confirmed": true,
+     "statements_checked": 353
+    },
+    "state": "TRAVERSE"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R1-ChEMBL",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2C/uniprot-ca-check.json",
+    "basis_value": {
+     "mismatch_count": 0,
+     "statements_checked": 18
+    },
+    "state": "TRAVERSE"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R1-UniProt-CA",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "runs/P2D/metrics.json",
+   "basis_value": {
+    "floor": 0.9,
+    "gate": "CLOSED",
+    "precision": 0.433,
+    "state": "COMPLETE",
+    "wilson95": [
+     0.3388,
+     0.5323
+    ]
+   },
+   "route": "R1-SIGNOR",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2B/metrics.json",
+    "basis_value": {
+     "R2-V1": 0.4733,
+     "R2-V2": 0.3
+    },
+    "state": "GATED"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R2",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "registry/routes-v1.json",
+    "basis_value": null,
+    "state": "GATED"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R3",
+   "state": "GATED"
+  }
+ ],
+ "rule": {
+  "GATED": "a statement of the route enters a path only after the statement-check panel, under a passing calibration, has cleared it",
+  "PENDING": "not traversed until its measurement is registered and run",
+  "TRAVERSE": "statements of the route are traversed in bulk (verification V1-V3 and templates-v3 rules still apply)"
+ },
+ "schema": "mechmap/routes/v3",
+ "spec": "SPEC.md §8 V-A and §17 (v1.4); HANDOFF-2026-10-06 P6",
+ "status": "GENERATED (P2d; tools/p2d_report.py from runs/P2D/metrics.json and the files each row cites)",
+ "supersedes": "routes-v2.json"
+}

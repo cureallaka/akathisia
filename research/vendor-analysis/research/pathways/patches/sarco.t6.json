@@ -1,0 +1,287 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_ketamine_ud",
+   "label": "Reduced ketamine motivation / ketamine-seeking (ketamine use disorder)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Sarcosine (NMDAR glycine-site modulator) decreased progressive-ratio breakpoints for ketamine self-administration and prevented reinstatement of ketamine-seeking in rats, WITHOUT altering sucrose motivation, cue/sucrose reinstatement, or spontaneous locomotion — i.e., selective for drug (ketamine) reinforcement, not natural reward. Reconciles with the earlier ICSS null (p25): sarcosine does not blunt natural/brain-stimulation reward but opposes NMDA-antagonist drug reinforcement. Investigational use."
+  },
+  {
+   "id": "pn_hypomania",
+   "label": "Drug-induced hypomania / affective switch (↓need for sleep, ↑mood, ↑libido, ↑activity)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0003621",
+   "xrefs": {
+    "MedDRA": "hypomania"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Single case report: hypomania emerged in a schizophrenia patient after 10–12 wks of sarcosine 2 g/day added to venlafaxine+olanzapine; resolved on lowering venlafaxine. Described as the SECOND case of sarcosine-induced affect change (companion to the irritability/inner-tension case, e27), attributed to a glutamate–serotonin interaction with concomitant antidepressant. Also the first documented sarcosine sleep-related signal (decreased need for sleep, within the hypomanic syndrome)."
+  },
+  {
+   "id": "pn_lofc",
+   "label": "Lateral orbitofrontal cortex (lOFC) neurons",
+   "layer": 8,
+   "kind": "circuit",
+   "primary_id": "UBERON:0002894",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "lOFC neuron excitability is reduced by strychnine-sensitive glycine receptors; GlyT1 inhibition (sarcosine) raises ambient glycine and inhibits lOFC firing. This inhibitory effect was blunted after chronic intermittent ethanol exposure, linking the mechanism to OFC-dependent behavioral flexibility/compulsivity circuitry."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p29",
+   "source": "n_nmdar",
+   "target": "pn_ketamine_ud",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "progressive-ratio breakpoint / reinstatement",
+    "value": "decreased breakpoint; reinstatement prevented",
+    "unit": null,
+    "assay": "ketamine self-administration, PR schedule + extinction/reinstatement",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "sucrose",
+    "note": "no effect on sucrose motivation, sucrose/cue reinstatement, or spontaneous locomotion — specific to ketamine reinforcement"
+   },
+   "condition": {
+    "applies_when": "ketamine self-administering rats",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NMDAR glycine-binding-site modulation opposing ketamine's NMDAR channel block",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo operant self-administration",
+    "citations": [
+     {
+      "id": "PMID:37375760",
+      "title": "NMDA Receptor Glycine Binding Site Modulators for Prevention and Treatment of Ketamine Use Disorder",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reward/addiction gap now filled with a positive, drug-specific finding; contrasts with the natural-reward null (p25)."
+  },
+  {
+   "id": "p30",
+   "source": "n_glyt1",
+   "target": "pn_lofc",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": {
+    "metric": "current-evoked spiking",
+    "value": "decreased; effect blunted after chronic intermittent ethanol",
+    "unit": null,
+    "assay": "whole-cell patch-clamp, lOFC slices",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "strychnine-sensitive glycine-receptor-dependent (sarcosine mimics the GlyR-mediated ethanol inhibition)"
+   },
+   "condition": {
+    "applies_when": "ex vivo lOFC; attenuated in CIE-exposed (esp. female) mice",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "↑ambient glycine acting on inhibitory GlyR (pn_glyr)",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "ex vivo electrophysiology",
+    "citations": [
+     {
+      "id": "PMID:30468275",
+      "title": "Sex-dependent differences in ethanol inhibition of mouse lateral orbitofrontal cortex neurons",
+      "year": 2020
+     },
+     {
+      "id": "PMID:33965399",
+      "title": "Ethanol inhibition of lateral orbitofrontal cortex neuron excitability is mediated via dopamine D1/D5 receptor-induced release of astrocytic glycine",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific circuit effect: sarcosine inhibits lOFC neuron firing via the GlyR pathway (mechanistic link between its GlyT1 inhibition/GlyR agonism and OFC-dependent behavioral flexibility)."
+  },
+  {
+   "id": "p31",
+   "source": "n_sarcosine",
+   "target": "pn_hypomania",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "affective state",
+    "value": "hypomanic switch after ~10-12 wks; resolved on lowering venlafaxine",
+    "unit": null,
+    "assay": "single case report (PULSAR participant)",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "co-administered with venlafaxine + olanzapine",
+    "route": "oral",
+    "dose_threshold": "2 g/day"
+   },
+   "via": "proposed glutamate-serotonin interaction with concomitant serotonergic antidepressant",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "single case report (lowest human tier)",
+    "citations": [
+     {
+      "id": "PMID:25784808",
+      "title": "Hypomania after augmenting venlafaxine and olanzapine with sarcosine in a patient with schizophrenia: a case study",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mood-activation adverse signal, companion to the irritability case (e27, PMID:24523591); both implicate a glutamate-serotonin interaction when sarcosine is combined with antidepressants. Includes the only documented sarcosine sleep signal (decreased need for sleep)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p21",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:25578890",
+     "title": "Sarcosine-Based Glycine Transporter Type-1 (GlyT-1) Inhibitors Containing Pyridazine Moiety: A Further Search for Drugs With Potential to Influence Schizophrenia Negative Symptoms",
+     "year": 2015
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:25578890",
+     "title": "Sarcosine-Based Glycine Transporter Type-1 (GlyT-1) Inhibitors Containing Pyridazine Moiety: A Further Search for Drugs With Potential to Influence Schizophrenia Negative Symptoms",
+     "year": 2015
+    },
+    {
+     "id": "PMID:20637735",
+     "title": "Glycine transporter (GlyT1) inhibitors with reduced residence time increase prepulse inhibition without inducing hyperlocomotion in DBA/2 mice",
+     "year": 2010
+    }
+   ],
+   "reason": "Adds a second class-level source directly stating that sarcosine-based GlyT1 inhibitors (named members of the class) produce compulsive walking and respiratory distress, reinforcing the compulsive-running/motor class-liability edge.",
+   "citations": [
+    {
+     "id": "PMID:20637735",
+     "title": "Glycine transporter (GlyT1) inhibitors with reduced residence time increase prepulse inhibition without inducing hyperlocomotion in DBA/2 mice",
+     "year": 2010
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "23983922",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review ('Glutamatergic antipsychotic drugs'); reviews are not primary evidence and add no sarcosine-specific edge beyond the existing negative-symptom efficacy edge (e19)."
+  },
+  {
+   "pmid": "23430553",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Case of inherited sarcosinemia whose active content is failure of MEMANTINE (a different compound); documents the sarcosinemia phenotype already represented (pn_sarcosinemia) but provides no sarcosine mechanism or new edge."
+  },
+  {
+   "pmid": "25784808",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Case report of sarcosine-induced hypomania (with decreased need for sleep) added to antidepressant+antipsychotic — new adverse-effect node pn_hypomania and edge p31 (E2, single case), companion to e27."
+  },
+  {
+   "pmid": "21393249",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Describes TMEFF2 tumor suppressor MODULATING sarcosine levels (upstream regulation of sarcosine), the reverse direction; not a downstream action of sarcosine, so no edge."
+  },
+  {
+   "pmid": "37375760",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat self-administration study: sarcosine reduced ketamine breakpoint and prevented reinstatement, selectively vs sucrose/locomotion — new indication node pn_ketamine_ud and edge p29 (E3); fills the reward/addiction gap and reconciles with the ICSS null (p25)."
+  },
+  {
+   "pmid": "30467297",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical biosensor for detecting sarcosine (prostate-cancer sensing); a measurement method, not a pharmacological action — no edge."
+  },
+  {
+   "pmid": "12667895",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Pharmacology of NFPS and Org 24461 — distinct compounds, not sarcosine; per transfer rule their results do not apply to sarcosine."
+  },
+  {
+   "pmid": "30468275",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Shows sarcosine directly inhibits lateral OFC neuron firing (GlyR-dependent), blunted after chronic ethanol — new circuit node pn_lofc and compound-specific edge p30 (E4)."
+  },
+  {
+   "pmid": "22821849",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Dog toxicology of a cannabinoid antagonist that inhibits sarcosine dehydrogenase among flavin enzymes; about another drug inhibiting a sarcosine-metabolizing enzyme, not sarcosine's action — no edge."
+  },
+  {
+   "pmid": "20637735",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "States sarcosine-based GlyT1 inhibitors (named class members) cause compulsive walking and respiratory distress — added as a second citation to the class motor-liability edge p21."
+  },
+  {
+   "pmid": "29275640",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of animal models of OCD for drug discovery; not primary evidence and not sarcosine-specific — no edge."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

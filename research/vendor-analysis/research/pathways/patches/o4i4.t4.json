@@ -1,0 +1,69 @@
+{
+ "patch_version": "1.0",
+ "compound": "O4I4",
+ "revise": [],
+ "retract": [
+  {
+   "target": "e4",
+   "reason": "Orphaned after e3 (o4i4->wdr5) was retracted in the prior patch: nothing now feeds the wdr5 node, so wdr5->mll_set1 no longer connects to the compound. The OCT4-driven WDR5/MLL writer biology that remains valid is already captured by the feedback edge e7 (oct4->h3k4me3, via OCT4 recruiting WDR5). Edge removed for legibility; nodes wdr5 and mll_set1 become vestigial and should move to overflow.",
+   "citations": [
+    {
+     "id": "PMID:30685712",
+     "title": "Imidazopyridines as Potent KDM5 Demethylase Inhibitors Promoting Reprogramming Efficiency of Human iPSCs",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "e5",
+   "reason": "Opposite-sign conflict with p2 on the shared node h3k4me3 (e5 writes H3K4me3 +1 via MLL; p2 erases it -1 via KDM5A). e5 is generic, orphaned (its upstream e4 is retracted), and not specific to any O4I compound, whereas p2 reflects the actual characterized series mechanism (KDM5A inhibition, PMID:30685712). The weaker/orphaned edge is retracted; OCT4-recruited writer activity remains represented by e7.",
+   "citations": [
+    {
+     "id": "PMID:30685712",
+     "title": "Imidazopyridines as Potent KDM5 Demethylase Inhibitors Promoting Reprogramming Efficiency of Human iPSCs",
+     "year": 2019
+    }
+   ]
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e8",
+   "e9",
+   "e11",
+   "e12"
+  ],
+  "secondary": [
+   "p1",
+   "p2",
+   "e6",
+   "e7",
+   "e10",
+   "e14"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e5",
+    "p2"
+   ],
+   "resolution": "Opposite signs on h3k4me3 (e5 +1 MLL writer vs p2 -1 KDM5A eraser). Reconciled by retracting e5: it is an orphaned, compound-nonspecific writer edge left dangling by the e3/e4 removals, whereas p2 is the operative, citation-backed mechanism for this series. No condition-split needed because the two are no longer both on a compound-connected path."
+  },
+  {
+   "edges": [
+    "p1",
+    "p2",
+    "e6",
+    "e1"
+   ],
+   "resolution": "No true sign contradiction — a double-negative cascade. O4I4 inhibits KDM5A (p1, sign -1); KDM5A otherwise decreases H3K4me3 (p2, sign -1); loss of that erasure raises H3K4me3, which increases OCT4 (e6, +1). Net direction is OCT4 induction, consistent with the directly observed e1 (o4i4->oct4, +1). Signs are internally coherent and retained as-is."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

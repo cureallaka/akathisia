@@ -1,0 +1,184 @@
+{
+  "id": "glycine-induced-nmdar-desensitisation-guard-rail#c6",
+  "pass": "C",
+  "round": "r3",
+  "registration": "swarm/curriculum/preregistration-passc-r3.json",
+  "registration_commit": "2f3bbcf",
+  "target": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanism_count": 4,
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ]
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "openai/gpt-6-astra",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 2962,
+      "completion_tokens": 4149,
+      "reasoning_tokens": 1034,
+      "billed_usd": 0.2279995,
+      "router_estimate_usd": 0.23707,
+      "content_chars": 15636,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.228,
+  "response": {
+    "verdict": "WEAKENED",
+    "mechanism_verdicts": [
+      {
+        "id": "M1",
+        "verdict": "WEAKENED",
+        "reason": "Glycine-dependent trafficking is plausible, but glycine binding need not itself execute internalisation, the blockade-based kill condition is reversed, and calcium-dependent regulation is not incompatible with trafficking."
+      },
+      {
+        "id": "M2",
+        "verdict": "WEAKENED",
+        "reason": "The proposed kill condition actually predicts the mechanism, calcium entry requires conditions not specified here, and phosphorylation does not inherently explain hours-to-days kinetics."
+      },
+      {
+        "id": "M3",
+        "verdict": "INSUFFICIENT",
+        "reason": "No evidence establishes a network-dependent persistent phenotype; slices do not necessarily eliminate the relevant network, and the proposed assay cannot establish unique relevance to subjective urge."
+      },
+      {
+        "id": "M4",
+        "verdict": "WEAKENED",
+        "reason": "Incomplete clearance remains testable, but GlyT blockade can increase rather than remove extracellular glycine, and bulk effluent measurements plus antagonist responses do not exclude local residual agonist."
+      }
+    ],
+    "challenges": [
+      {
+        "attack_surface": "1. Negative and null trials",
+        "claim_targeted": "M1–M4: an hours-to-days, post-washout persistent change exists and needs one of these explanations.",
+        "polarity": "INSUFFICIENT",
+        "argument": "The supplied material contains no defined persistent endpoint, exposure concentration, preparation, washout verification, or negative intervention result. Consequently, none of the mechanisms can be empirically falsified from these inputs. Classical within-application glycine-dependent kinetics are not themselves evidence of an additional persistent adaptation.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "First establish a reproducible post-washout effect against time-matched vehicle and recording-rundown controls. Separate conditioning exposure from a standardised agonist challenge, measure local ligand clearance, and sample recovery from seconds through the claimed hours-to-days interval."
+      },
+      {
+        "attack_surface": "2. The drug that should and doesn't",
+        "claim_targeted": "M1: abolishing persistence with a trafficking blocker is a kill condition.",
+        "polarity": "CONTRADICTS",
+        "argument": "This criterion has the causal direction reversed. If a selective intervention prevents the proposed trafficking event during induction and thereby prevents persistence, that is the predicted result, not a falsification. Blocking trafficking only during washout is additionally ambiguous: blocking endocytosis and blocking reinsertion can have different or opposite effects on recovery.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Separate blockade during exposure from blockade during recovery, and independently verify which trafficking step is inhibited. Persistence despite verified prevention of the proposed redistribution would challenge trafficking necessity; preventing reinsertion should instead delay recovery under the internalisation model."
+      },
+      {
+        "attack_surface": "2. The drug that should and doesn't",
+        "claim_targeted": "M2: eliminating persistence with calcium buffering or kinase/phosphatase inhibition kills the mechanism.",
+        "polarity": "CONTRADICTS",
+        "argument": "The stated kill condition is identical in direction to the experiment prediction. Prevention by an effective, selective intervention is consistent with calcium-signalling dependence. A genuine necessity test would ask whether persistence remains despite verified interruption of the specified calcium-dependent pathway.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Specify the enzyme and molecular modification first. Verify pathway inhibition while preserving the relevant conditioning response, then test whether persistence remains. Include an orthogonal genetic perturbation and rescue to distinguish pathway interruption from nonspecific loss of cellular responsiveness."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1: dynamin/pitstop-style blockade can specifically identify receptor endocytosis as the persistent mechanism.",
+        "polarity": "MIXED",
+        "argument": "Pitstop 2 is not a selective diagnostic for clathrin-mediated NMDAR internalisation: it also inhibits clathrin-independent endocytosis. Dynamin perturbation likewise affects numerous membrane-trafficking processes. Loss of the phenotype under these manipulations cannot uniquely attribute it to glycine-primed NMDAR endocytosis.",
+        "evidence_id": "10.1371/journal.pone.0045799",
+        "severity": "major",
+        "experiment_needed": "Use a receptor-targeted disruption of the relevant AP-2/endocytic interaction, with wild-type rescue and verification of baseline gating and surface abundance. Whether such a probe has been tested in the specified prolonged-exposure/washout protocol is not established by the supplied evidence."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1 and M2: trafficking and calcium-dependent receptor regulation are mutually incompatible.",
+        "polarity": "CONTRADICTS",
+        "argument": "These are not mutually exclusive causal classes. Modification of a receptor or its associated proteins can change endocytosis, recycling, or anchoring. A calcium-dependent modification upstream of trafficking could satisfy both mechanisms, and broad signalling inhibitors could therefore eliminate a trafficking-mediated phenotype without demonstrating a persistent change in channel properties.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Measure surface abundance and receptor function per surface receptor in the same protocol. Cross receptor-specific trafficking interference with an identified signalling perturbation, and test whether the molecular modification precedes and controls redistribution."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M2–M4: responses to extracellular glycine identify NMDAR glycine-site regulation or clearance.",
+        "polarity": "MIXED",
+        "argument": "Extracellular glycine is not an NMDAR-selective probe. Depending on preparation and concentration, it can activate inhibitory glycine receptors and engage transporters. Thus altered inhibition, transporter currents, or extracellular buffering could mimic parts of the proposed network or recording phenotype without demonstrating persistent NMDAR regulation.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Determine which glycine-sensitive targets are functional in the preparation. Isolate NMDAR currents electrophysiologically and use a validated GlyR-selective strychnine concentration or an orthogonal GlyR genetic perturbation. Compare co-agonists while measuring their clearance rather than assuming matched pharmacokinetics. No such tests are supplied for this protocol."
+      },
+      {
+        "attack_surface": "4. Anatomical and expression impossibility",
+        "claim_targeted": "M3: persistence should disappear in slice preparations because the circuit is disrupted.",
+        "polarity": "CONTRADICTS",
+        "argument": "A slice is not generally a network-free preparation. Local recurrent excitation, inhibition, and some relevant circuit interactions remain functional. Persistence in a slice therefore cannot by itself kill a network mechanism. Conversely, loss in a slice could reflect removal of a required projection or neuromodulatory input rather than demonstrate an intrinsically slow network re-equilibration process.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Identify the circuit interaction claimed to be necessary and verify whether it survives the preparation. Compare connected tissue with genuinely isolated cells exposed in isolation, and selectively interrupt the proposed circuit during induction and expression rather than treating all slices as equivalent."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M3: this mechanism uniquely explains subjective urge, and persistence in isolated cells kills its relevance.",
+        "polarity": "INSUFFICIENT",
+        "argument": "E/I ratios, spontaneous event frequencies, and motor-circuit gain do not establish subjective urge or distinguish akathisia from other motor states. A cell-autonomous persistent effect would refute the strict claim that the entire measured effect is network-only, but would not exclude a concurrent network contribution in intact tissue. M1 or M2 could also alter circuit gain downstream, so uniqueness is not established.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Separate cellular, circuit, motor, and subjective endpoints. Demonstrate that an identified circuit manipulation changes a validated restlessness phenotype beyond effects on general movement, arousal, or sedation; assessing subjective urge requires an appropriate human endpoint."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M1: glycine-bound receptors are internalised as a direct consequence of prolonged glycine-site occupancy.",
+        "polarity": "MIXED",
+        "argument": "The established glycine-priming result distinguishes priming from execution: glycine binding primes NMDARs for endocytosis, while subsequent receptor activation by NMDA and glycine produces internalisation. This does not justify equating prolonged glycine occupancy alone with internalisation. The additional alternative 'or retained at the surface' also leaves the predicted direction unspecified.",
+        "evidence_id": "10.1038/nature01497",
+        "severity": "major",
+        "experiment_needed": "Compare glycine alone, glutamate-site agonist alone, and combined exposure under controlled activation conditions. Track internalisation and recycling separately, and prespecify whether the claimed persistent response is an increase or decrease in functional surface receptors."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M2: glycine exposure necessarily generates the calcium entry responsible for persistent regulation.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Glycine-site occupancy alone does not establish NMDAR-mediated calcium entry. Glutamate-site occupancy, membrane voltage, magnesium block, receptor composition, and baseline co-agonist occupancy determine whether added glycine changes calcium influx. None is specified. Without an exposure-induced calcium signal, the proposed initiating event remains unestablished.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Measure NMDAR-dependent calcium entry during the actual conditioning protocol, with defined glutamate availability, magnesium, voltage, and glycine concentration. For a specified CaMKII branch, a CaMKII inhibitory peptide such as tatCN21 is a candidate probe, paired with genetic validation; testing in this exact protocol is not established."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M4: a glycine-transport blocker should remove residual extracellular glycine and abolish the persistent component.",
+        "polarity": "CONTRADICTS",
+        "argument": "GlyT1 blockade can elevate extracellular glycine and potentiate NMDAR responses by preventing uptake. It is therefore not generally a clearance-enhancing intervention and may prolong, rather than abolish, a residual-glycine effect. A transporter-release explanation would require separate evidence for the relevant transport direction and conditions.",
+        "evidence_id": "10.1073/pnas.95.26.15730",
+        "severity": "major",
+        "experiment_needed": "Measure local extracellular glycine during washout with and without a selective GlyT1 inhibitor such as NFPS, separately applying it during loading and clearance. The cited work tests glycine-transport modulation of NMDAR function, not this exact persistent-washout phenotype. Do not infer clearance from the current response alone."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M4: residual glycine explains a desensitisation-like loss of responsiveness, and the proposed kill test excludes residual ligand.",
+        "polarity": "MIXED",
+        "argument": "The sign of the persistent endpoint is unspecified. Classical glycine-dependent NMDAR desensitisation is reduced by increasing glycine, so residual glycine is not a generic explanation for depressed responsiveness. Furthermore, clean bulk effluent does not establish clearance at receptors in tissue, and applying an antagonist does not by itself establish a normal agonist EC50. Normal intrinsic receptor pharmacology is compatible with the residual-agonist hypothesis.",
+        "evidence_id": "10.1038/338425a0",
+        "severity": "major",
+        "experiment_needed": "Prespecify the response direction, measure glycine close to the recorded receptors, and calibrate a preparation-specific ligand-exchange model. Obtain full agonist concentration-response curves under controlled co-agonist conditions rather than interpreting a single antagonist response as an EC50 measurement."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M1–M3: trafficking, phosphorylation, and network processes inherently explain an hours-to-days onset and slow recovery.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Naming a process does not establish the claimed timescale. Trafficking, phosphorylation, and network-state changes can all operate on shorter timescales. M2 supplies no mechanism by which calcium exposure accumulates a stable modification for days, and 'until dephosphorylation' is not a coherent universal recovery rule when phosphatase-driven dephosphorylation is itself a proposed inducing event. M3 likewise does not demonstrate that circuit reorganisation is necessary for its proposed timing.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Measure induction and reversal kinetics of the functional phenotype alongside surface redistribution, defined phosphosites, calcium, and circuit activity. Specify a molecular or circuit memory state, its decay process, and whether interrupting that state after exposure accelerates recovery."
+      }
+    ],
+    "summary": "No mechanism is empirically falsified by the supplied record, because a defined persistent phenotype and matched intervention data have not been provided. Nevertheless, several stated claims fail: M1 and M2 reverse their own necessity-test logic; M1 conflates glycine priming with execution of endocytosis; M3 incorrectly treats slices as necessarily network-free; and M4 predicts the wrong general effect of glycine-uptake blockade. Published glycine-priming work leaves a narrower trafficking hypothesis viable, but does not establish the proposed prolonged-exposure phenotype. Trafficking, calcium signalling, circuit adaptation, and extracellular ligand dynamics may coexist, so the blanket incompatibility assignments should not be used to select a winner. The decisive next step is verified local washout followed by standardised receptor challenges, with induction and recovery manipulations separated in time."
+  },
+  "raw": "{\n  \"verdict\": \"WEAKENED\",\n  \"mechanism_verdicts\": [\n    {\n      \"id\": \"M1\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"Glycine-dependent trafficking is plausible, but glycine binding need not itself execute internalisation, the blockade-based kill condition is reversed, and calcium-dependent regulation is not incompatible with trafficking.\"\n    },\n    {\n      \"id\": \"M2\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"The proposed kill condition actually predicts the mechanism, calcium entry requires conditions not specified here, and phosphorylation does not inherently explain hours-to-days kinetics.\"\n    },\n    {\n      \"id\": \"M3\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"No evidence establishes a network-dependent persistent phenotype; slices do not necessarily eliminate the relevant network, and the proposed assay cannot establish unique relevance to subjective urge.\"\n    },\n    {\n      \"id\": \"M4\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"Incomplete clearance remains testable, but GlyT blockade can increase rather than remove extracellular glycine, and bulk effluent measurements plus antagonist responses do not exclude local residual agonist.\"\n    }\n  ],\n  \"challenges\": [\n    {\n      \"attack_surface\": \"1. Negative and null trials\",\n      \"claim_targeted\": \"M1–M4: an hours-to-days, post-washout persistent change exists and needs one of these explanations.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"The supplied material contains no defined persistent endpoint, exposure concentration, preparation, washout verification, or negative intervention result. Consequently, none of the mechanisms can be empirically falsified from these inputs. Classical within-application glycine-dependent kinetics are not themselves evidence of an additional persistent adaptation.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"First establish a reproducible post-washout effect against time-matched vehicle and recording-rundown controls. Separate conditioning exposure from a standardised agonist challenge, measure local ligand clearance, and sample recovery from seconds through the claimed hours-to-days interval.\"\n    },\n    {\n      \"attack_surface\": \"2. The drug that should and doesn't\",\n      \"claim_targeted\": \"M1: abolishing persistence with a trafficking blocker is a kill condition.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"This criterion has the causal direction reversed. If a selective intervention prevents the proposed trafficking event during induction and thereby prevents persistence, that is the predicted result, not a falsification. Blocking trafficking only during washout is additionally ambiguous: blocking endocytosis and blocking reinsertion can have different or opposite effects on recovery.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Separate blockade during exposure from blockade during recovery, and independently verify which trafficking step is inhibited. Persistence despite verified prevention of the proposed redistribution would challenge trafficking necessity; preventing reinsertion should instead delay recovery under the internalisation model.\"\n    },\n    {\n      \"attack_surface\": \"2. The drug that should and doesn't\",\n      \"claim_targeted\": \"M2: eliminating persistence with calcium buffering or kinase/phosphatase inhibition kills the mechanism.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"The stated kill condition is identical in direction to the experiment prediction. Prevention by an effective, selective intervention is consistent with calcium-signalling dependence. A genuine necessity test would ask whether persistence remains despite verified interruption of the specified calcium-dependent pathway.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Specify the enzyme and molecular modification first. Verify pathway inhibition while preserving the relevant conditioning response, then test whether persistence remains. Include an orthogonal genetic perturbation and rescue to distinguish pathway interruption from nonspecific loss of cellular responsiveness.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1: dynamin/pitstop-style blockade can specifically identify receptor endocytosis as the persistent mechanism.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Pitstop 2 is not a selective diagnostic for clathrin-mediated NMDAR internalisation: it also inhibits clathrin-independent endocytosis. Dynamin perturbation likewise affects numerous membrane-trafficking processes. Loss of the phenotype under these manipulations cannot uniquely attribute it to glycine-primed NMDAR endocytosis.\",\n      \"evidence_id\": \"10.1371/journal.pone.0045799\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use a receptor-targeted disruption of the relevant AP-2/endocytic interaction, with wild-type rescue and verification of baseline gating and surface abundance. Whether such a probe has been tested in the specified prolonged-exposure/washout protocol is not established by the supplied evidence.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1 and M2: trafficking and calcium-dependent receptor regulation are mutually incompatible.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"These are not mutually exclusive causal classes. Modification of a receptor or its associated proteins can change endocytosis, recycling, or anchoring. A calcium-dependent modification upstream of trafficking could satisfy both mechanisms, and broad signalling inhibitors could therefore eliminate a trafficking-mediated phenotype without demonstrating a persistent change in channel properties.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure surface abundance and receptor function per surface receptor in the same protocol. Cross receptor-specific trafficking interference with an identified signalling perturbation, and test whether the molecular modification precedes and controls redistribution.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M2–M4: responses to extracellular glycine identify NMDAR glycine-site regulation or clearance.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Extracellular glycine is not an NMDAR-selective probe. Depending on preparation and concentration, it can activate inhibitory glycine receptors and engage transporters. Thus altered inhibition, transporter currents, or extracellular buffering could mimic parts of the proposed network or recording phenotype without demonstrating persistent NMDAR regulation.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Determine which glycine-sensitive targets are functional in the preparation. Isolate NMDAR currents electrophysiologically and use a validated GlyR-selective strychnine concentration or an orthogonal GlyR genetic perturbation. Compare co-agonists while measuring their clearance rather than assuming matched pharmacokinetics. No such tests are supplied for this protocol.\"\n    },\n    {\n      \"attack_surface\": \"4. Anatomical and expression impossibility\",\n      \"claim_targeted\": \"M3: persistence should disappear in slice preparations because the circuit is disrupted.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"A slice is not generally a network-free preparation. Local recurrent excitation, inhibition, and some relevant circuit interactions remain functional. Persistence in a slice therefore cannot by itself kill a network mechanism. Conversely, loss in a slice could reflect removal of a required projection or neuromodulatory input rather than demonstrate an intrinsically slow network re-equilibration process.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Identify the circuit interaction claimed to be necessary and verify whether it survives the preparation. Compare connected tissue with genuinely isolated cells exposed in isolation, and selectively interrupt the proposed circuit during induction and expression rather than treating all slices as equivalent.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M3: this mechanism uniquely explains subjective urge, and persistence in isolated cells kills its relevance.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"E/I ratios, spontaneous event frequencies, and motor-circuit gain do not establish subjective urge or distinguish akathisia from other motor states. A cell-autonomous persistent effect would refute the strict claim that the entire measured effect is network-only, but would not exclude a concurrent network contribution in intact tissue. M1 or M2 could also alter circuit gain downstream, so uniqueness is not established.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Separate cellular, circuit, motor, and subjective endpoints. Demonstrate that an identified circuit manipulation changes a validated restlessness phenotype beyond effects on general movement, arousal, or sedation; assessing subjective urge requires an appropriate human endpoint.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M1: glycine-bound receptors are internalised as a direct consequence of prolonged glycine-site occupancy.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The established glycine-priming result distinguishes priming from execution: glycine binding primes NMDARs for endocytosis, while subsequent receptor activation by NMDA and glycine produces internalisation. This does not justify equating prolonged glycine occupancy alone with internalisation. The additional alternative 'or retained at the surface' also leaves the predicted direction unspecified.\",\n      \"evidence_id\": \"10.1038/nature01497\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Compare glycine alone, glutamate-site agonist alone, and combined exposure under controlled activation conditions. Track internalisation and recycling separately, and prespecify whether the claimed persistent response is an increase or decrease in functional surface receptors.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M2: glycine exposure necessarily generates the calcium entry responsible for persistent regulation.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Glycine-site occupancy alone does not establish NMDAR-mediated calcium entry. Glutamate-site occupancy, membrane voltage, magnesium block, receptor composition, and baseline co-agonist occupancy determine whether added glycine changes calcium influx. None is specified. Without an exposure-induced calcium signal, the proposed initiating event remains unestablished.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure NMDAR-dependent calcium entry during the actual conditioning protocol, with defined glutamate availability, magnesium, voltage, and glycine concentration. For a specified CaMKII branch, a CaMKII inhibitory peptide such as tatCN21 is a candidate probe, paired with genetic validation; testing in this exact protocol is not established.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M4: a glycine-transport blocker should remove residual extracellular glycine and abolish the persistent component.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"GlyT1 blockade can elevate extracellular glycine and potentiate NMDAR responses by preventing uptake. It is therefore not generally a clearance-enhancing intervention and may prolong, rather than abolish, a residual-glycine effect. A transporter-release explanation would require separate evidence for the relevant transport direction and conditions.\",\n      \"evidence_id\": \"10.1073/pnas.95.26.15730\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure local extracellular glycine during washout with and without a selective GlyT1 inhibitor such as NFPS, separately applying it during loading and clearance. The cited work tests glycine-transport modulation of NMDAR function, not this exact persistent-washout phenotype. Do not infer clearance from the current response alone.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M4: residual glycine explains a desensitisation-like loss of responsiveness, and the proposed kill test excludes residual ligand.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The sign of the persistent endpoint is unspecified. Classical glycine-dependent NMDAR desensitisation is reduced by increasing glycine, so residual glycine is not a generic explanation for depressed responsiveness. Furthermore, clean bulk effluent does not establish clearance at receptors in tissue, and applying an antagonist does not by itself establish a normal agonist EC50. Normal intrinsic receptor pharmacology is compatible with the residual-agonist hypothesis.\",\n      \"evidence_id\": \"10.1038/338425a0\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Prespecify the response direction, measure glycine close to the recorded receptors, and calibrate a preparation-specific ligand-exchange model. Obtain full agonist concentration-response curves under controlled co-agonist conditions rather than interpreting a single antagonist response as an EC50 measurement.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M1–M3: trafficking, phosphorylation, and network processes inherently explain an hours-to-days onset and slow recovery.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Naming a process does not establish the claimed timescale. Trafficking, phosphorylation, and network-state changes can all operate on shorter timescales. M2 supplies no mechanism by which calcium exposure accumulates a stable modification for days, and 'until dephosphorylation' is not a coherent universal recovery rule when phosphatase-driven dephosphorylation is itself a proposed inducing event. M3 likewise does not demonstrate that circuit reorganisation is necessary for its proposed timing.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure induction and reversal kinetics of the functional phenotype alongside surface redistribution, defined phosphosites, calcium, and circuit activity. Specify a molecular or circuit memory state, its decay process, and whether interrupting that state after exposure accelerates recovery.\"\n    }\n  ],\n  \"summary\": \"No mechanism is empirically falsified by the supplied record, because a defined persistent phenotype and matched intervention data have not been provided. Nevertheless, several stated claims fail: M1 and M2 reverse their own necessity-test logic; M1 conflates glycine priming with execution of endocytosis; M3 incorrectly treats slices as necessarily network-free; and M4 predicts the wrong general effect of glycine-uptake blockade. Published glycine-priming work leaves a narrower trafficking hypothesis viable, but does not establish the proposed prolonged-exposure phenotype. Trafficking, calcium signalling, circuit adaptation, and extracellular ligand dynamics may coexist, so the blanket incompatibility assignments should not be used to select a winner. The decisive next step is verified local washout followed by standardised receptor challenges, with induction and recovery manipulations separated in time.\"\n}",
+  "timestamp": "2026-10-14T20:32:42.897Z"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "d2-autoreceptor-selective-agonism#c1",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "d2-autoreceptor-selective-agonism#c1",
+    "slug": "d2-autoreceptor-selective-agonism",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "DOI:10.1124/pr.110.002642",
+    "experiment_needed": "Compare sumanirole exposure-response relationships in adult animals with intact versus inducibly deleted dopamine-neuron Drd2 autoreceptors, while measuring dopamine transients and postsynaptic D2 signaling. Repeat under antagonist exposure and experimentally established postsynaptic supersensitivity. This tests whether a supply-suppressing window actually exists.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "BaseTen",
+      "prompt_tokens": 1553,
+      "completion_tokens": 1472,
+      "reasoning_tokens": 40,
+      "billed_usd": 0.00096895,
+      "router_estimate_usd": 0.00096895,
+      "content_chars": 6847,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000969,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "A supply-suppressing window exists: D2 autoreceptor-selective agonism (sumanirole) suppresses dopamine neuron firing and vesicular release at exposures below the threshold for postsynaptic D2 activation, because autoreceptors have higher agonist affinity/sensitivity than postsynaptic receptors.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why an autoreceptor-selective agonist could reduce dopamine release without immediate postsynaptic D2-mediated motor effects, and predicts a narrow exposure band whose boundaries are set by receptor affinity ratios — a dose-window prediction the alternatives do not make.",
+        "fails_to_explain": "Partial: it addresses motor output and dose-dependent temporal onset but not the subjective urge component of akathisia, which may depend on postsynaptic striatal circuits rather than dopamine supply per se. Also does not explain why effects would persist after dechallenge.",
+        "kills": "If dopamine transients are not suppressed at any exposure below the level that produces postsynaptic D2 signaling (measured as postsynaptic D2-dependent downstream markers), the window does not exist and the mechanism dies.",
+        "experiment_prediction": "In intact animals, sumanirole shows a two-phase exposure-response: dopamine transient amplitude falls at low exposures with no postsynaptic D2 signal change, and postsynaptic signaling rises only at higher exposures. In inducibly Drd2-autoreceptor-deleted animals, the low-exposure suppression phase disappears entirely while the postsynaptic phase is unchanged.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "No supply-suppressing window exists at the receptor level: sumanirole activates postsynaptic D2 receptors in proportion to autoreceptor activation at all behaviorally relevant exposures, so any observed suppression of dopamine transients is offset by direct postsynaptic agonism and the net circuit effect is never a clean 'supply reduction'.",
+        "level": "receptor-level",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Explains why autoreceptor-selective agonism has historically failed to separate from ordinary D2 agonist effects: the selectivity is a property of binding assays, not of in-vivo dose-response, and postsynaptic activation tracks autoreceptor activation continuously.",
+        "fails_to_explain": "Partial: addresses motor output only. Says nothing about the subjective urge, and nothing about delayed or compensatory temporal phenomena — it is a static pharmacology claim.",
+        "kills": "If a clean separation is observed — a dose range with suppressed dopamine transients and flat postsynaptic D2 signaling in intact animals — the continuous-coupling claim is falsified.",
+        "experiment_prediction": "Dopamine transient suppression and postsynaptic D2 signaling rise on the same exposure-response curve in intact animals; deleting autoreceptors shifts the transient curve but produces no exposure range where transients fall without postsynaptic activation.",
+        "incompatible_with": [
+          "M1"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Any apparent supply-suppressing window is a homeostatic illusion: acute autoreceptor-mediated suppression of firing is rapidly counteracted by compensatory upregulation of release probability, tyrosine hydroxylase activity, or firing rebound, so dopamine supply is restored within a time scale comparable to dosing intervals, and the 'window' is only a transient dip that homeostasis closes.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Explains the temporal signature component: why any benefit of autoreceptor agonism would be short-lived, why tolerance develops, and why dechallenge behaviour (rebound) is a feature — the system is actively defending its set point, which a purely receptor-level account (M1/M2) treats as static.",
+        "fails_to_explain": "Does not explain the subjective urge component at all, and does not by itself specify the acute pharmacology — it is agnostic about whether M1 or M2 describes the first minutes of exposure.",
+        "kills": "If dopamine transients remain suppressed at a stable exposure for the full dosing interval with no rebound or TH/release compensation markers rising, the homeostatic counteraction claim is dead.",
+        "experiment_prediction": "In intact animals, dopamine transients show an initial suppression that decays back toward baseline within the observation window despite maintained sumanirole exposure, with compensatory markers rising; this decay is absent or slowed in autoreceptor-deleted animals (which instead show no suppression at all). Under postsynaptic supersensitivity, the rebound overshoots baseline.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The clinically relevant variable is not dopamine supply at all but the ratio of phasic to tonic dopamine signaling: autoreceptor agonism preferentially suppresses the high-frequency phasic transients that drive postsynaptic D2 signaling dynamics, while tonic extracellular dopamine is largely autoreceptor-insensitive, so 'supply suppression' is a category error and the discriminating measurement is transient kinetics, not amplitude.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Explains the subjective urge component as arising from phasic-timing disruption in mesostriatal/mesocortical circuits rather than from total dopamine amount, and explains why amplitude-only measures have given inconsistent results across prior studies.",
+        "fails_to_explain": "Does not explain dose-related motor output changes driven by total postsynaptic D2 occupancy, and predicts little difference between intact and autoreceptor-deleted animals for tonic measures — it is silent on tonic supply regulation.",
+        "kills": "If phasic and tonic dopamine measures change proportionally under sumanirole (no selective effect on transient frequency/duration relative to tonic levels), the phasic-selectivity claim is falsified.",
+        "experiment_prediction": "In intact animals, sumanirole reduces transient frequency and peak-to-trough kinetics while tonic dopamine is preserved, and postsynaptic D2 signaling follows the phasic pattern; in autoreceptor-deleted animals the phasic selectivity vanishes. Under antagonist or supersensitivity conditions, phasic dynamics change without any change in total supply.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"A supply-suppressing window exists: D2 autoreceptor-selective agonism (sumanirole) suppresses dopamine neuron firing and vesicular release at exposures below the threshold for postsynaptic D2 activation, because autoreceptors have higher agonist affinity/sensitivity than postsynaptic receptors.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why an autoreceptor-selective agonist could reduce dopamine release without immediate postsynaptic D2-mediated motor effects, and predicts a narrow exposure band whose boundaries are set by receptor affinity ratios — a dose-window prediction the alternatives do not make.\",\n      \"fails_to_explain\": \"Partial: it addresses motor output and dose-dependent temporal onset but not the subjective urge component of akathisia, which may depend on postsynaptic striatal circuits rather than dopamine supply per se. Also does not explain why effects would persist after dechallenge.\",\n      \"kills\": \"If dopamine transients are not suppressed at any exposure below the level that produces postsynaptic D2 signaling (measured as postsynaptic D2-dependent downstream markers), the window does not exist and the mechanism dies.\",\n      \"experiment_prediction\": \"In intact animals, sumanirole shows a two-phase exposure-response: dopamine transient amplitude falls at low exposures with no postsynaptic D2 signal change, and postsynaptic signaling rises only at higher exposures. In inducibly Drd2-autoreceptor-deleted animals, the low-exposure suppression phase disappears entirely while the postsynaptic phase is unchanged.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"No supply-suppressing window exists at the receptor level: sumanirole activates postsynaptic D2 receptors in proportion to autoreceptor activation at all behaviorally relevant exposures, so any observed suppression of dopamine transients is offset by direct postsynaptic agonism and the net circuit effect is never a clean 'supply reduction'.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Explains why autoreceptor-selective agonism has historically failed to separate from ordinary D2 agonist effects: the selectivity is a property of binding assays, not of in-vivo dose-response, and postsynaptic activation tracks autoreceptor activation continuously.\",\n      \"fails_to_explain\": \"Partial: addresses motor output only. Says nothing about the subjective urge, and nothing about delayed or compensatory temporal phenomena — it is a static pharmacology claim.\",\n      \"kills\": \"If a clean separation is observed — a dose range with suppressed dopamine transients and flat postsynaptic D2 signaling in intact animals — the continuous-coupling claim is falsified.\",\n      \"experiment_prediction\": \"Dopamine transient suppression and postsynaptic D2 signaling rise on the same exposure-response curve in intact animals; deleting autoreceptors shifts the transient curve but produces no exposure range where transients fall without postsynaptic activation.\",\n      \"incompatible_with\": [\"M1\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Any apparent supply-suppressing window is a homeostatic illusion: acute autoreceptor-mediated suppression of firing is rapidly counteracted by compensatory upregulation of release probability, tyrosine hydroxylase activity, or firing rebound, so dopamine supply is restored within a time scale comparable to dosing intervals, and the 'window' is only a transient dip that homeostasis closes.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Explains the temporal signature component: why any benefit of autoreceptor agonism would be short-lived, why tolerance develops, and why dechallenge behaviour (rebound) is a feature — the system is actively defending its set point, which a purely receptor-level account (M1/M2) treats as static.\",\n      \"fails_to_explain\": \"Does not explain the subjective urge component at all, and does not by itself specify the acute pharmacology — it is agnostic about whether M1 or M2 describes the first minutes of exposure.\",\n      \"kills\": \"If dopamine transients remain suppressed at a stable exposure for the full dosing interval with no rebound or TH/release compensation markers rising, the homeostatic counteraction claim is dead.\",\n      \"experiment_prediction\": \"In intact animals, dopamine transients show an initial suppression that decays back toward baseline within the observation window despite maintained sumanirole exposure, with compensatory markers rising; this decay is absent or slowed in autoreceptor-deleted animals (which instead show no suppression at all). Under postsynaptic supersensitivity, the rebound overshoots baseline.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The clinically relevant variable is not dopamine supply at all but the ratio of phasic to tonic dopamine signaling: autoreceptor agonism preferentially suppresses the high-frequency phasic transients that drive postsynaptic D2 signaling dynamics, while tonic extracellular dopamine is largely autoreceptor-insensitive, so 'supply suppression' is a category error and the discriminating measurement is transient kinetics, not amplitude.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Explains the subjective urge component as arising from phasic-timing disruption in mesostriatal/mesocortical circuits rather than from total dopamine amount, and explains why amplitude-only measures have given inconsistent results across prior studies.\",\n      \"fails_to_explain\": \"Does not explain dose-related motor output changes driven by total postsynaptic D2 occupancy, and predicts little difference between intact and autoreceptor-deleted animals for tonic measures — it is silent on tonic supply regulation.\",\n      \"kills\": \"If phasic and tonic dopamine measures change proportionally under sumanirole (no selective effect on transient frequency/duration relative to tonic levels), the phasic-selectivity claim is falsified.\",\n      \"experiment_prediction\": \"In intact animals, sumanirole reduces transient frequency and peak-to-trough kinetics while tonic dopamine is preserved, and postsynaptic D2 signaling follows the phasic pattern; in autoreceptor-deleted animals the phasic selectivity vanishes. Under antagonist or supersensitivity conditions, phasic dynamics change without any change in total supply.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:08:14.951Z"
+}

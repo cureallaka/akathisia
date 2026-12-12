@@ -1,0 +1,75 @@
+{
+ "schema": "mechmap/p3b-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P3b brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P3b outputs, which are unchanged (constraint 12); every change runs under a new registration",
+ "sources_read": [
+  "runs/P3B/REPORT.md",
+  "HANDOFF-2026-10-06d.md section 10 (brief corrections C1 to C3, LOG, final report)",
+  "store/r3b/statements-b.jsonl and store/r3b/gate.jsonl"
+ ],
+ "measured": {
+  "seat_gate": "google/gemini-3.8-flash passed every bar: with J1 on calibration v5 TF1 0.8611, TF2 1.0, each corruption type 6/6; R3 diagnostic v1 PLACE, STATE and ENT 6/6 (SIGN 4/6); 0 abstentions; $0.2192. deepseek/deepseek-v4-pro-0813 was never served: the OpenRouter account's privacy setting excludes its only pinned endpoint (C3)",
+  "resolution_v2": "2,143 v1-unresolved mentions looked up; newly resolved include DRUG by ChEMBL 387 and by the drug universe 109, PROTEIN by the receptor table 145 and the marker table 70, PLACE by OLS4 UBERON 72. All 6 family-marker rows were dropped (no FamPlex entry). 6 mentions LOOKUP_FAILED",
+  "readout_review_v2": "stopped at its $3 cap: 1,487 of 2,107 items judged; 65 pairs entered, 24 phrases AMBIGUOUS; 87 phrases (147 candidate statements) never reached; one phrase entered for anxiety-like arousal after 6 of its 7 constructs",
+  "store_r3b": "743 admitted (all 123 store/r3 statements identical), 2,669 quarantined, 13 duplicates",
+  "gate": "601 new FINDING statements judged: CLEARED 433, NOT_CLEARED 168. P3a's 28 J2-abstained items under S: CLEARED 15, NOT_CLEARED 13. CLEARED in store/r3b: 525",
+  "second_judge_abstentions": "J2 abstained by content filter on 234 of 601 new items (39%, against 24% in P3a); S judged exactly those 234 and, with J1, decided 129 of the 433 new clearances",
+  "q2_inputs": "cleared ADAPTS_UP 12 and ADAPTS_DOWN 5; their reversal: UNKNOWN 15, DAYS 1, WEEKS 1; none MONTHS_PLUS or IRREVERSIBLE_REPORTED. Cleared EARLY_WITHDRAWAL 32, ADAPTED 71, LATE_WITHDRAWAL 0",
+  "constructs": "all seven have cleared statements: locomotor hyperactivity 116, drug-induced parkinsonism 27, repetitive motor output 12, aversive internal state 8, anxiety-like arousal 2, failed motor suppression 2, orofacial dyskinesia 1",
+  "diagnostic_v2": "not cleared PLACE 6/6, STATE 5/6, SIGN 6/6, ENT 6/6",
+  "rendering_defect": "twelve judged items showed a ChEMBL id instead of a name: nine for four drug-universe entities (the registered resolver records names only for ChEMBL-route hits; P3b's report counted these) and three for ChEMBL compounds without a preferred name (found by the deciding session in work/items/r3b-judging.jsonl)",
+  "spend": "$11.9323 of box A3's $23 (J1 $3.18, J2 $6.72, S $2.03)"
+ },
+ "decisions": [
+  {
+   "id": "P3B-D1",
+   "question": "seat S, and whether the account should allow DeepSeek's endpoint for a second candidate",
+   "decision": "ACCEPT_S (google/gemini-3.8-flash); DO_NOT_CHANGE_THE_ACCOUNT_PRIVACY_SETTING",
+   "reason": "S passed every bar of its registered gate, so no second candidate is needed. The account's data policy is the maintainer's standing choice, and widening it only to try a backup judge is not worth the exposure",
+   "if_a_backup_is_needed_later": "only a candidate whose endpoint the account's current policy already serves, confirmed by a test call before its registration"
+  },
+  {
+   "id": "P3B-D2",
+   "question": "S, with J1, decided 129 of the 433 new clearances",
+   "decision": "ACCEPT; ADD_A_SEPARATE_S_AUDIT; FLAG_J1_S_CLEARANCES_ON_PATHS",
+   "reason": "S passed the same bars as the J2 pairing, but its share grew from a fifth to two fifths of the items as the new names brought in psychostimulant and lesion papers. Its agreement with J2 on items both could judge is unmeasured",
+   "audit": "S judges a seeded sample of 60 items J2 answered (30 that J2 found SUPPORTED, 30 it did not), recorded apart and never used for clearance, to measure S's agreement with J2 (r3-slice-v2.json seat_s_audit)",
+   "flag": "every path statement cleared with S in J2's place carries CLEARED_J1_S (engine-x-v2.json)"
+  },
+  {
+   "id": "P3B-D3",
+   "question": "Q2 and a withdrawal-focused reading (P3c)",
+   "decision": "RUN_P3C (r3-slice-v2.json)",
+   "reason": "Q2 now has adaptation and early-withdrawal input, but no adaptation reports a reversal of months or a lasting change, so no late-withdrawal path can start; P5x also found no L2>L3 or L3>L4 statements. P3c reads three targeted queries: persistence after withdrawal, signalling to MSN excitability, and MSN to circuit to behaviour"
+  },
+  {
+   "id": "P3B-D4",
+   "question": "the readout phrases the cap left unreviewed",
+   "decision": "COMPLETE_THE_REVIEW_IN_P3C (r3-readouts-v3.json)",
+   "rule": "the 87 unreached phrases, the boundary phrase's seventh construct, and P3c's new phrases, under a separate cap. If the boundary phrase enters a second construct, it becomes AMBIGUOUS in table v3 and its statement leaves the store",
+   "reason": "an alphabetical cut-off is an arbitrary selection; completing it removes the bias"
+  },
+  {
+   "id": "P3B-D5",
+   "question": "the twelve judged items rendered with a ChEMBL id instead of a name",
+   "decision": "FIX_THE_NAMES_AND_REJUDGE_THE_TWELVE_ITEMS_IN_P3C",
+   "rule": "a drug-universe hit takes the universe's label as its standard name; a ChEMBL hit without a preferred name shows the synonym it matched, marked as such; the twelve items are rendered again and judged under P3C's registration; their P3b verdicts stay on record and the new verdicts decide their store r3c outcome"
+  },
+  {
+   "id": "P3B-D6",
+   "question": "the six LOOKUP_FAILED mentions",
+   "decision": "LOOK_UP_AGAIN_IN_P3C"
+  },
+  {
+   "id": "P3B-D7",
+   "question": "re-running the engine on store/r3b",
+   "decision": "YES, AS P5Y UNDER ENGINE-X-V2 (review-p5x-2026-10-07.json)"
+  },
+  {
+   "id": "P3B-D8",
+   "question": "push",
+   "decision": "PUSH",
+   "how": "after the repository was confirmed private (unauthenticated API 404) and a secret scan of the outgoing commits found nothing"
+  }
+ ]
+}

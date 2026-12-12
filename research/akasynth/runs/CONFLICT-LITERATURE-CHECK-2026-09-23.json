@@ -1,0 +1,551 @@
+{
+  "generated_at": "2026-09-24T00:45Z",
+  "adjudicator": "GLM 5.3 Flash (Max-Thinking), knowing session, 2026-09-23 handoff T1",
+  "adjudicator_caveat": "model judgement (GLM 5.3 Flash): all relevance calls, design-class labels and verdicts below are model judgement, not human adjudication, and not a pre-registered test. The blind models being tested were authored by run-2 agent sessions tagged 'phase1-blind v3 rescue'; the specific LLM family of those sessions is not recorded in their provenance fields. Screening was by title and abstract only (no fulltexts), via NCBI E-utilities and Europe PMC, with every response cached under runs/_handoff-cache/ (gitignored) and every query logged in runs/conflict-search-log.jsonl. Quotes are verbatim from the fetched abstracts and are machine-verified as whitespace-normalised substrings of the cached records by tools/conflict-check-verify.mjs.",
+  "conflicts": [
+    {
+      "id": "X1",
+      "manipulation": "Flumazenil reversal of lorazepam benefit (P-G1)",
+      "side_a": { "models": ["gaba-restraint-of-movement-programs"], "predicts": "Benefit abolished (GABA-specific)" },
+      "side_b": { "models": ["stereotypy-striatal-program-release", "fear-dysphoric-aversion-circuit"], "predicts": "Benefit persists (any sedation/anxiolysis account, incl. fear-model's anxiolytic reading)" },
+      "decisive_between": "#3 vs #4/fear",
+      "verdict": "UNTESTED",
+      "queries": [
+        "akathisia AND flumazenil (Europe PMC, hitCount 83)",
+        "(akathisia OR tardive OR extrapyramidal) AND flumazenil (Europe PMC, hitCount 304)",
+        "flumazenil AND (tardive OR dyskinesia OR akathisia OR neuroleptic) (Europe PMC, hitCount 402)",
+        "akathisia AND (flumazenil OR \"benzodiazepine antagonist\") (Europe PMC, hitCount 85)",
+        "flumazenil AND akathisia (E-utilities esearch, count 22)"
+      ],
+      "studies": [],
+      "reason": "No indexed study has ever administered flumazenil in akathisia or its tardive form — the sharpest cheap test of the GABA-specific claim has not been run. The nearest screened analogues are flumazenil reversals of paradoxical midazolam reactions in endoscopy populations (e.g. PMID 10710082), which do not test the conflict. 'Nobody has done it' is itself the finding: the conflict remains the strongest argument for the experiment."
+    },
+    {
+      "id": "X2",
+      "manipulation": "Sedation-matched benzo vs non-GABAergic sedative (P-G2)",
+      "side_a": { "models": ["gaba-restraint-of-movement-programs"], "predicts": "GABAergic arm separates at equal drowsiness" },
+      "side_b": { "models": ["stereotypy-striatal-program-release", "fear-dysphoric-aversion-circuit", "noradrenergic-arousal-gating"], "predicts": "Equal benefit at equal sedation (Gagrat 1978 pattern)" },
+      "decisive_between": "#3 vs #4, fear, noradrenergic-arousal",
+      "verdict": "TESTED_FAVOURS_B",
+      "queries": [
+        "akathisia AND (diazepam OR diphenhydramine) (Europe PMC, hitCount 1035)",
+        "akathisia AND (lorazepam OR clonazepam OR benzodiazepine) AND (randomized OR crossover OR \"double-blind\" OR controlled OR trial) (Europe PMC, hitCount 1672)",
+        "Gagrat AND akathisia (Europe PMC, hitCount 8)",
+        "\"acute akathisia\" AND (lorazepam OR diazepam OR clonazepam) AND (placebo OR double-blind) (Europe PMC, hitCount 32)",
+        "akathisia AND (diazepam OR lorazepam OR clonazepam) AND (double-blind OR placebo OR crossover) (E-utilities esearch, count 66)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:29498",
+          "title": "Intravenous diazepam in the treatment of neuroleptic-induced acute dystonia and akathisia.",
+          "year": 1978,
+          "publication_types": ["Journal Article"],
+          "design_class": "double-blind controlled therapeutic comparison (letter; no indexed abstract)",
+          "population": "neuroleptic-induced acute dystonia and akathisia patients",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": null,
+          "quote_note": "The primary report is a 1978 letter with no indexed abstract; no verbatim quote is available from the fetched record. The result enters the programme only second-hand via Ball 1985 (PMID 2864445, blind corpus), which is how the blind models carry it.",
+          "note": "COVERAGE FINDING: the primary trial behind the blind corpus's own Gagrat edge is absent from the corpus as a primary record; the blind arm carries it only as 'Gagrat 1978 trial as reported in Ball's review'. The reported pattern — diazepam and diphenhydramine each producing 'considerable but incomplete amelioration' with no significant difference — is the equal-benefit-at-equal-sedation pattern side B predicts."
+        },
+        {
+          "pmid": "PMID:9316669",
+          "title": "A double-blind comparison of clonazepam and placebo in the treatment of neuroleptic-induced akathisia.",
+          "year": 1994,
+          "publication_types": ["Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial"],
+          "design_class": "double-blind randomized placebo-controlled trial, n=12",
+          "population": "neuroleptic-induced akathisia patients",
+          "pre2011": true,
+          "in_blind_corpus": true,
+          "quote": "Clonazepam (0.5-2.5 mg/day) induced a significantly higher reduction in the akathisia scores than placebo (p < 0.05).",
+          "note": "Confirms genuine benzodiazepine efficacy against placebo, but is not sedation-matched against a non-GABAergic comparator, so it does not separate the sides by itself."
+        },
+        {
+          "pmid": "PMID:11869614",
+          "title": "Benzodiazepines for neuroleptic-induced acute akathisia.",
+          "year": 2002,
+          "publication_types": ["Journal Article; Systematic Review"],
+          "design_class": "Cochrane systematic review (2 RCTs, N=27)",
+          "population": "antipsychotic-induced acute akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "By seven to 14 days, there was a reduction in symptoms for those patients receiving clonazepam compared with placebo (2 RCTs, N=26, RR 0.09 CI 0.01 to 0.6, NNT 1.2 CI 0.9 to 1.5).",
+          "note": "COVERAGE FINDING: a T1 systematic review directly on the blind corpus's therapeutic edges, published pre-2011, is absent from the blind arm (and from the main-arm index)."
+        },
+        {
+          "pmid": "PMID:38451521",
+          "title": "Drug Efficacy in the Treatment of Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-Analysis.",
+          "year": 2024,
+          "publication_types": ["Systematic Review; Journal Article; Network Meta-Analysis"],
+          "design_class": "network meta-analysis, 15 RCTs, 492 participants",
+          "population": "antipsychotic-induced akathisia",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "Cyproheptadine, clonazepam, zolmitriptan, and valproate did not yield significant effects.",
+          "note": "Post-2011 NMA: clonazepam not significant in the modern network (contrasting the small 2002 Cochrane signal), and valproate not significant — the latter independently concords with the manuscript's §9 valproate adjudication. Present in the main-arm index."
+        }
+      ],
+      "reason": "The only controlled attempt at the separation the conflict turns on is Gagrat 1978, and its reported pattern is equal (incomplete) benefit for a GABAergic and a non-GABAergic sedative — side B's prediction. No sedation-matched crossover has ever been run beyond it (the blind model's own weakest_link concedes this). Post-2011 evidence is unkind to the specific claim: the 2024 NMA finds clonazepam not significant. Favours B, with the caveat that Gagrat's primary report carries no indexed abstract and the blind corpus knows it only through Ball's review."
+    },
+    {
+      "id": "X3",
+      "manipulation": "Propranolol vs atenolol crossover (P-N2)",
+      "side_a": { "models": ["noradrenergic-arousal-gating"], "predicts": "Atenolol inferior (central site)" },
+      "side_b": { "models": ["fear-dysphoric-aversion-circuit", "opioid-buffer-failure"], "predicts": "Equal benefit (peripheral haemodynamic or non-noradrenergic site)" },
+      "decisive_between": "#5 vs fear, opioid-buffer",
+      "verdict": "ANALOGUE_ONLY",
+      "queries": [
+        "akathisia AND atenolol (Europe PMC, hitCount 71)",
+        "akathisia AND propranolol AND atenolol (Europe PMC, hitCount 39)",
+        "akathisia AND (propranolol OR nadolol) AND (crossover OR \"double-blind\" OR randomized) (Europe PMC, hitCount 384)",
+        "TITLE:\"akathisia\" AND (atenolol OR nadolol OR sotalol OR metoprolol) (Europe PMC, hitCount 21)",
+        "akathisia AND propranolol AND (atenolol OR betaxolol OR nadolol OR placebo) (E-utilities esearch, count 31)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:2884889",
+          "title": "Comparison of propranolol, sotalol, and betaxolol in the treatment of neuroleptic-induced akathisia.",
+          "year": 1987,
+          "publication_types": ["Clinical Trial; Comparative Study; Controlled Clinical Trial; Journal Article"],
+          "design_class": "within-patient controlled comparison, n=16, three beta-blockers",
+          "population": "severe neuroleptic-induced akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "The efficacy of propranolol and betaxolol and failure of sotalol in treating neuroleptic-induced akathisia suggest a central mechanism of action.",
+          "note": "COVERAGE FINDING: a pre-2011 controlled comparison directly probative of the central/peripheral split (lipophilic propranolol and betaxolol work; hydrophilic sotalol fails) is present in the main-arm index but absent from the pre-2011 blind corpus."
+        },
+        {
+          "pmid": "PMID:1349458",
+          "title": "Randomized, double-blind, crossover, placebo-controlled comparison of propranolol and betaxolol in the treatment of neuroleptic-induced akathisia.",
+          "year": 1992,
+          "publication_types": ["Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial"],
+          "design_class": "randomized double-blind crossover, n=19",
+          "population": "propranolol-responsive neuroleptic-induced akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "There was no significant difference in the antiakathisia effects of propranolol and betaxolol.",
+          "note": "COVERAGE FINDING: same as above — pre-2011 crossover, main-arm index only, not in the blind corpus. Lipophilic beta-1-selective betaxolol equals propranolol, consistent with a central site; atenolol itself was never compared."
+        },
+        {
+          "pmid": "PMID:2877708",
+          "title": "A controlled assessment of propranolol in the treatment of neuroleptic-induced akathisia.",
+          "year": 1986,
+          "publication_types": ["Clinical Trial; Journal Article; Randomized Controlled Trial"],
+          "design_class": "randomized double-blind crossover vs placebo, n=12",
+          "population": "neuroleptic-induced akathisia",
+          "pre2011": true,
+          "in_blind_corpus": true,
+          "quote": "Propranolol caused significant decrements in both subjective and objective ratings of akathisia, but not in anxiety scores.",
+          "note": "Context: efficacy dissociated from anxiolysis; in both corpora."
+        }
+      ],
+      "reason": "The literal manipulation (propranolol vs the hydrophilic atenolol) has never been run, but its closest analogues have, pre-2011: hydrophilic sotalol fails while lipophilic propranolol and betaxolol both work — the direction side A's central-site reading predicts. Verdict ANALOGUE_ONLY (partial manipulation: sotalol/betaxolol substitute for atenolol), leaning to A; and the two deciding comparisons are absent from the blind corpus, a coverage finding."
+    },
+    {
+      "id": "X4",
+      "manipulation": "Naloxone in opioid responders (P-O1)",
+      "side_a": { "models": ["opioid-buffer-failure"], "predicts": "Worsening (buffer restored by agonist)" },
+      "side_b": { "models": ["dopaminergic-compartment-state-inversion"], "predicts": "Relief (opioid-excess account)" },
+      "decisive_between": "#11 vs any dopaminergic account with opioid-anxiolysis reading",
+      "verdict": "TESTED_FAVOURS_A",
+      "queries": [
+        "akathisia AND naloxone (Europe PMC, hitCount 181)",
+        "(akathisia OR \"restless legs\") AND (naloxone OR naltrexone) (Europe PMC, hitCount 369)",
+        "(akathisia OR \"restless legs\") AND naloxone (Europe PMC, hitCount 369)",
+        "akathisia AND (opioid OR endorphin OR enkephalin) (Europe PMC, hitCount 773)",
+        "TITLE:\"akathisia\" AND (naloxone OR naltrexone OR endorphin OR enkephalin OR opioid) (Europe PMC, hitCount 14)",
+        "akathisia AND (naloxone OR naltrexone OR opioid) (E-utilities esearch, count 396)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:2904116",
+          "title": "Opioid responsiveness in patients with neuroleptic-induced akathisia.",
+          "year": 1986,
+          "publication_types": ["Clinical Trial; Controlled Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't"],
+          "design_class": "blinded-video case series with a single naloxone challenge, n=5",
+          "population": "acute and tardive neuroleptic-induced akathisia (5 weeks to 1.5 years)",
+          "pre2011": true,
+          "in_blind_corpus": true,
+          "quote": "One patient who had improved on opioids was challenged with naloxone while on the opioids. There was a brief but severe reactivation of the akathisia.",
+          "note": "In the blind corpus (the blind opioid model carries it as a contradicts edge). Direction of the single challenge matches side A's polarity."
+        }
+      ],
+      "reason": "The manipulation was performed exactly as stated, once: in Walters 1986's series, naloxone briefly and severely reactivated akathisia in the one opioid responder challenged — the buffer model's predicted polarity. n=1, no replication found, so the verdict rests on a single observation, but it is the right experiment and it favours A."
+    },
+    {
+      "id": "X5",
+      "manipulation": "[18F]-dopa/DAT imaging >= 1 y post-withdrawal (P-L1)",
+      "side_a": { "models": ["lesion-analog-mesocortical-denervation"], "predicts": "Persistent mesocortical presynaptic deficit" },
+      "side_b": { "models": ["supersensitivity-adaptation-timecourse", "autoreceptor-turnover-mismatch", "sensorimotor-striatal-gate-instability"], "predicts": "All regions normalized (reversible-adaptation accounts: #14, #15, #2)" },
+      "decisive_between": "#1 vs #14/#15/#2",
+      "verdict": "UNTESTED",
+      "queries": [
+        "akathisia AND (PET OR SPECT OR neuroimaging) (Europe PMC, hitCount 1086)",
+        "\"tardive akathisia\" AND (\"dopamine transporter\" OR fluorodopa OR raclopride OR IBZM) (Europe PMC)",
+        "\"tardive akathisia\" AND (SPECT OR PET OR transporter OR raclopride OR IBZM) (Europe PMC, hitCount 73)",
+        "akathisia AND (PET OR SPECT OR positron emission) (E-utilities esearch, count 60)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:11374328",
+          "title": "Dopamine transporter density in patients with tardive dyskinesia: a single photon emission computed tomography study.",
+          "year": 2001,
+          "publication_types": ["Journal Article; Research Support, Non-U.S. Gov't"],
+          "design_class": "SPECT case-control, n=7 TD vs 8 controls",
+          "population": "schizophrenic patients with tardive dyskinesia (adjacent phenotype, not akathisia)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "No significant difference was found between striatal [123I]FP-CIT binding ratios in patients with tardive dyskinesia and controls.",
+          "note": "Closest screened analogue: dopaminergic imaging in the adjacent tardive phenotype; no regional presynaptic deficit. Does not test the manipulation in akathisia."
+        }
+      ],
+      "reason": "No imaging study of akathisia patients >= 1 year post-withdrawal exists — the persistence-imaging battery at the heart of the lesion-analog vs reversible-adaptation split has never been run in akathisia. The only adjacent data (DAT imaging in tardive dyskinesia) is null but cannot decide the conflict."
+    },
+    {
+      "id": "X6",
+      "manipulation": "Apomorphine, low-dose, in acute vs tardive (P-AR2)",
+      "side_a": { "models": ["autoreceptor-turnover-mismatch"], "predicts": "Ameliorates acute, aggravates tardive (autoreceptor brake)" },
+      "side_b": { "models": ["catecholamine-store-biphasic-urgency-gate", "supersensitivity-adaptation-timecourse"], "predicts": "Ameliorates both (store-output floor: #10) or aggravates both (postsynaptic gain: #14)" },
+      "decisive_between": "#15 vs #10/#14",
+      "verdict": "TESTED_FAVOURS_B",
+      "queries": [
+        "akathisia AND apomorphine (Europe PMC, hitCount 234)",
+        "apomorphine AND (akathisia OR restless) AND (neuroleptic OR antipsychotic OR tardive) (Europe PMC, hitCount 309)",
+        "TITLE:\"akathisia\" AND apomorphine (Europe PMC, hitCount 6)",
+        "akathisia AND apomorphine (E-utilities esearch, count 19)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:8450998",
+          "title": "Low-dose apomorphine challenge in tardive akathisia.",
+          "year": 1993,
+          "publication_types": ["Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't"],
+          "design_class": "double-blind randomized within-patient challenge vs placebo, n=7",
+          "population": "tardive akathisia",
+          "pre2011": true,
+          "in_blind_corpus": true,
+          "quote": "Apomorphine caused a significantly greater reduction in the objective (movement) but not the subjective (distress) component of akathisia.",
+          "note": "In the blind corpus. Tardive limb result: amelioration (objective), no aggravation — against side A's tardive prediction and against the aggravate-both form of B; supports the ameliorate-both form."
+        },
+        {
+          "pmid": "PMID:2272022",
+          "title": "Akathisia, motility, and locomotion in healthy volunteers.",
+          "year": 1990,
+          "publication_types": ["Clinical Trial; Controlled Clinical Trial; Journal Article"],
+          "design_class": "double-blind Latin-square challenge, n=9 healthy volunteers",
+          "population": "healthy volunteers given sultopride/apomorphine (adjacent: induction, not reversal)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "Akathisia was observed in four of nine subjects with sultopride.",
+          "note": "Adjacent: documents acute akathisia induction under dopamine blockade in volunteers, not the therapeutic challenge split."
+        }
+      ],
+      "reason": "The tardive limb of the conflict was performed to standard (double-blind, placebo-controlled, n=7) and low-dose apomorphine did not aggravate tardive akathisia — it objectively ameliorated it, subjective distress unchanged. That is against side A's tardive prediction and supports side B's ameliorate-both arm. The acute limb has never been run in acute akathisia patients, so the verdict is partial (one limb), but the limb that was tested went against A."
+    },
+    {
+      "id": "X7",
+      "manipulation": "U-shaped depleter titration (P-C2)",
+      "side_a": { "models": ["catecholamine-store-biphasic-urgency-gate"], "predicts": "Non-monotonic dose–response (two-sided set-point)" },
+      "side_b": { "models": ["dopaminergic-compartment-state-inversion", "supersensitivity-adaptation-timecourse"], "predicts": "Strictly monotonic improvement (simple depletion-normalization: #12, #14)" },
+      "decisive_between": "#10 vs #12/#14",
+      "verdict": "UNTESTED",
+      "queries": [
+        "akathisia AND (reserpine OR tetrabenazine) (Europe PMC, hitCount 485)",
+        "\"tardive akathisia\" AND (reserpine OR tetrabenazine) (Europe PMC, hitCount 60)",
+        "(reserpine OR tetrabenazine) AND (akathisia OR restless) AND (dose OR titration) (Europe PMC, hitCount 644)",
+        "tetrabenazine AND akathisia (E-utilities esearch, count 49)",
+        "reserpine AND (akathisia OR restlessness) (E-utilities esearch, count 32)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:22014129",
+          "title": "Tetrabenazine for the treatment of chorea and other hyperkinetic movement disorders.",
+          "year": 2011,
+          "publication_types": ["Journal Article; Review"],
+          "design_class": "narrative review",
+          "population": "chorea and other hyperkinetic movement disorders (adjacent population)",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "Dose-limiting adverse events, consisting mainly of sedation, parkinsonism, akathisia and depression, are usually rapidly reversible upon dosage reduction.",
+          "note": "Documents the 'excessive depletion produces de novo akathisia' limb of the U as a dose-limiting adverse event in depleter-treated patients — one side of side A's non-monotonic curve — but no titration curve in akathisia patients has ever been mapped."
+        }
+      ],
+      "reason": "No dose-ranging reserpine/tetrabenazine titration study in akathisia exists; depleter-akathisia data are adverse-event reports and open tardive-dyskinesia series. The one-limb fact (de novo akathisia on depleters) is documented, but the non-monotonic-in-akathisia curve the conflict turns on has not been produced."
+    },
+    {
+      "id": "X8",
+      "manipulation": "Repertoire quantification vs agitated controls (P-ST1)",
+      "side_a": { "models": ["stereotypy-striatal-program-release"], "predicts": "Compressed, repetitive repertoire (program release)" },
+      "side_b": { "models": ["fear-dysphoric-aversion-circuit"], "predicts": "Repertoire indistinguishable from random agitation (fear/anxiety-driven movement)" },
+      "decisive_between": "#4 vs #4-adjacent fear account",
+      "verdict": "ANALOGUE_ONLY",
+      "queries": [
+        "TITLE:\"akathisia\" AND (stereotypy OR stereotyped) (Europe PMC, hitCount 8)",
+        "TITLE:\"akathisia\" AND (actigraphy OR accelerometry OR kinematic OR quantification OR videotape) (Europe PMC, hitCount 10)",
+        "(akathisia OR pseudoakathisia) AND (accelerometry OR actigraphy OR videotape OR quantification) (E-utilities esearch, count 134)",
+        "akathisia AND (stereotypy OR accelerometry OR actigraphy OR \"movement pattern\") (E-utilities esearch, count 169)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:7989279",
+          "title": "Akathisia and pseudoakathisia: clinical observations and accelerometric recordings.",
+          "year": 1994,
+          "publication_types": ["Journal Article"],
+          "design_class": "accelerometric observational study, n=16",
+          "population": "chronic schizophrenic patients with neuroleptic-induced (mostly tardive) akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "The accelerometric recordings demonstrated in all cases a constant and regular wave form, frequency (below 4 Hz), and amplitude.",
+          "note": "Pre-2011, akathisia-specific, quantified — yet absent from both corpora (logged as an observation; the conflict's control comparison is missing, so it is not a formal coverage finding under the brief's rule)."
+        },
+        {
+          "pmid": "PMID:10793319",
+          "title": "Actigraphic monitoring (actigraphy) of circadian locomotor activity in schizophrenic patients with acute neuroleptic-induced akathisia.",
+          "year": 2000,
+          "publication_types": ["Journal Article; Research Support, Non-U.S. Gov't"],
+          "design_class": "24-h actigraphy case-control, n=16+16",
+          "population": "schizophrenic patients with acute neuroleptic-induced akathisia vs non-akathisic controls",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "NIA patients demonstrated persistent higher daytime motor activity from 11:30 to 14:15 and from 18:00 to 21:00 than controls.",
+          "note": "Quantified against controls — but the controls are non-akathisic, not psychiatrically agitated; the repertoire-compression comparison the conflict states was never made."
+        }
+      ],
+      "reason": "The right population and the right instrument exist (accelerometry/actigraphy in akathisia, pre-2011), and what they show — a constant, regular, reproducible sub-4-Hz waveform — is the opposite of random agitation and gestures toward side A. But the stated manipulation (blinded repertoire quantification vs matched agitated controls) was never performed, so the verdict is ANALOGUE_ONLY, leaning to A."
+    },
+    {
+      "id": "X9",
+      "manipulation": "Tryptophan depletion / 5-HT challenge (P-5H1)",
+      "side_a": { "models": ["serotonergic-dopaminergic-gain-shift"], "predicts": "Depletion protective, challenge unmasks" },
+      "side_b": { "models": ["sensorimotor-striatal-gate-instability", "supersensitivity-adaptation-timecourse"], "predicts": "No effect of either (pure D2-occupancy: #2, #14)" },
+      "decisive_between": "#6 vs #2/#14",
+      "verdict": "UNTESTED",
+      "queries": [
+        "akathisia AND (\"tryptophan depletion\" OR tryptophan OR serotonin) (Europe PMC, hitCount 3047)",
+        "akathisia AND (paroxetine OR fluoxetine OR sertraline OR citalopram OR SSRI) (Europe PMC, hitCount 1857)",
+        "akathisia AND (cyproheptadine OR mianserin OR ritanserin OR mirtazapine OR trazodone) (Europe PMC, hitCount 1004)",
+        "(\"acute akathisia\" OR \"tardive akathisia\") AND (serotonergic OR \"5-HT\" OR \"5-HT2\") (Europe PMC, hitCount 94)",
+        "akathisia AND (serotonin OR tryptophan OR cyproheptadine OR mianserin OR ritanserin) (E-utilities esearch, count 605)",
+        "akathisia AND (paroxetine OR fluoxetine) AND (challenge OR depletion) (E-utilities esearch, count 5)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:10448449",
+          "title": "Treatment of neuroleptic-induced akathisia with the 5-HT2 antagonist mianserin. Double-blind, placebo-controlled study.",
+          "year": 1999,
+          "publication_types": ["Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't"],
+          "design_class": "double-blind randomized placebo-controlled trial, n=30",
+          "population": "neuroleptic-treated schizophrenia patients with acute akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "Compared with the placebo group, the mianserin-treated patients showed a significant reduction in all four BARS subscales by Day 5, with mean reductions in the BARS global score of 9.9% and 52.2%, respectively (P = 0.006).",
+          "note": "COVERAGE-RELEVANT: a pre-2011 positive 5-HT2-antagonist RCT, directly probative of the blind serotonergic model's add-on prediction (P-5H2), present in the main-arm index but absent from the blind corpus. Tests the add-on analogue, not the depletion/challenge manipulation itself."
+        },
+        {
+          "pmid": "PMID:1980375",
+          "title": "Treatment of neuroleptic induced akathisia with the 5-HT2 antagonist ritanserin.",
+          "year": 1990,
+          "publication_types": ["Clinical Trial; Journal Article"],
+          "design_class": "single-blind open series, n=10",
+          "population": "neuroleptic-induced akathisia",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "After 3 days of treatment, these values dropped to 7.4 (+/- 5.2). This amelioration was statistically significant (p = .0069 matched-pairs signed rank test).",
+          "note": "The small single-blind series the main-arm serotonergic model already carries as its weakest controlled evidence; main-arm index only."
+        },
+        {
+          "pmid": "PMID:41670043",
+          "title": "Evaluating the Effectiveness of Cyproheptadine on Acute Neuroleptic-induced Akathisia: A Double-blind Randomized Controlled Trial.",
+          "year": 2026,
+          "publication_types": ["Journal Article; Randomized Controlled Trial"],
+          "design_class": "double-blind randomized placebo-controlled trial, n=50",
+          "population": "acute neuroleptic-induced akathisia",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "Cyproheptadine significantly reduces symptoms of antipsychotic-induced akathisia.",
+          "note": "Post-2011: the 5-HT2 add-on prediction (P-5H2) now has a modern positive RCT — though the 2024 NMA (PMID 38451521) found cyproheptadine non-significant, so the add-on literature is mixed and drowsiness was higher on cyproheptadine."
+        },
+        {
+          "pmid": "PMID:38451521",
+          "title": "Drug Efficacy in the Treatment of Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-Analysis.",
+          "year": 2024,
+          "publication_types": ["Systematic Review; Journal Article; Network Meta-Analysis"],
+          "design_class": "network meta-analysis, 15 RCTs",
+          "population": "antipsychotic-induced akathisia",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "In this systematic review and network meta-analysis, mirtazapine, biperiden, and vitamin B6 were associated with the greatest efficacy for AIA, with vitamin B6 having the best efficacy and tolerance profile.",
+          "note": "Serotonergic-acting agents (mirtazapine, trazodone, mianserin) rank at/near the top of the modern network — consistent with the serotonergic family, still not the stated manipulation."
+        }
+      ],
+      "reason": "The literal manipulation — acute tryptophan depletion and a 5-HT challenge in akathisia-rated patients — has never been performed. The adjacent add-on literature is consistently positive for serotonergic agents (pre-2011 mianserin RCT; ritanserin series; 2026 cyproheptadine RCT; 2024 NMA ranking mirtazapine first), which supports the serotonergic family without performing the test; the conflict's own decisive experiment remains undone."
+    },
+    {
+      "id": "X10",
+      "manipulation": "Orthostatic unloading without movement (P-A1/P-A2)",
+      "side_a": { "models": ["axial-afference-postural-comparator"], "predicts": "Urge falls within minutes of unloading" },
+      "side_b": { "models": ["stereotypy-striatal-program-release", "catecholamine-store-biphasic-urgency-gate"], "predicts": "Urge unchanged without movement (motor-program or urge-first accounts: #4, #10)" },
+      "decisive_between": "#8 vs #4/#10",
+      "verdict": "ANALOGUE_ONLY",
+      "queries": [
+        "TITLE:\"akathisia\" AND (posture OR postural OR standing OR supine OR lying OR position) (Europe PMC, hitCount 62)",
+        "TITLE:\"akathisia\" AND (tilt OR orthostatic) (Europe PMC, hitCount 6)",
+        "\"restless legs\" AND (\"tilt-table\" OR \"compression stockings\" OR \"head-up tilt\" OR \"body position\") (Europe PMC, hitCount 648)",
+        "\"restless legs\" AND (posture OR standing OR supine OR walking) AND (symptoms) (Europe PMC, hitCount 3514)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:11134400",
+          "title": "Hypotensive akathisia: autonomic failure associated with leg fidgeting while sitting.",
+          "year": 2000,
+          "publication_types": ["Case Reports; Journal Article"],
+          "design_class": "clinical case series, n=6",
+          "population": "autonomic-failure patients with sitting-induced leg fidgeting (adjacent syndrome, not drug-induced akathisia)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "Repetitive leg crossing, muscle tensing, foot twirling or wiggling, or heel or toe floor tapping while sitting may have compensated for orthostatic hypotension and raised systolic blood pressure by a mean of 28 mm Hg and diastolic pressure by a mean of 11 mm Hg.",
+          "note": "Adjacent: restless movement appearing only while sitting and compensating orthostatic load — the inverted direction of the axial-afference prediction, in a different syndrome."
+        },
+        {
+          "pmid": "PMID:39166663",
+          "title": "The effect of compression stockings on the complaints well-being and sleep quality of pregnant women with restless legs syndrome: a randomized controlled study.",
+          "year": 2024,
+          "publication_types": ["Journal Article; Randomized Controlled Trial"],
+          "design_class": "randomized placebo-controlled trial, n=63",
+          "population": "pregnant women with restless legs syndrome (adjacent population)",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "However, the post-test restless legs syndrome Severity Rating Scale of the experimental group was lower than that of the placebo group (p<0.05).",
+          "note": "P-A2's countermeasure (compression stockings) beats placebo — in RLS, not akathisia."
+        }
+      ],
+      "reason": "No tilt-table, compression, or any unloading-without-movement study exists in drug-induced akathisia; the closest tests are positive in the adjacent populations (stockings in RLS; orthostatic-compensatory fidgeting in autonomic failure). ANALOGUE_ONLY, leaning to A; the akathisia experiment remains undone."
+    },
+    {
+      "id": "X11",
+      "manipulation": "AMPT in acute vs tardive (P-D1)",
+      "side_a": { "models": ["dopaminergic-compartment-state-inversion"], "predicts": "Improves tardive, worsens acute (compartment inversion)" },
+      "side_b": { "models": ["autoreceptor-turnover-mismatch", "supersensitivity-adaptation-timecourse"], "predicts": "Worsens both (turnover/brake accounts: #15) or improves both (excess accounts: #14)" },
+      "decisive_between": "#12 vs #15/#14",
+      "verdict": "ANALOGUE_ONLY",
+      "queries": [
+        "akathisia AND (metyrosine OR AMPT OR \"alpha-methyl-para-tyrosine\" OR \"alpha-methyl-p-tyrosine\") (Europe PMC, hitCount 136)",
+        "\"tardive dyskinesia\" AND (AMPT OR metyrosine OR \"alpha-methyl-para-tyrosine\") (Europe PMC, hitCount 35)",
+        "(akathisia OR restlessness) AND (catecholamine depletion OR \"tyrosine hydroxylase inhibition\") (Europe PMC, hitCount 1522)",
+        "(metyrosine OR AMPT) AND (akathisia OR tardive) (E-utilities esearch, count 13)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:770362",
+          "title": "The movement pattern of oral tardive dyskinesia in relation to anticholinergic and antidopaminergic treatment.",
+          "year": 1976,
+          "publication_types": ["Clinical Trial; Journal Article"],
+          "design_class": "blinded videotape-rated treatment trial, n=24",
+          "population": "psychiatric inpatients with oral tardive dyskinesia (adjacent phenotype)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "The frequency of tardive dyskinesia was significantly reduced by AMPT and significantly increased by biperiden.",
+          "note": "AMPT ameliorates the tardive-like dyskinesia phenotype — consistent with side A's tardive limb — but dyskinesia is not akathisia and no acute arm exists."
+        },
+        {
+          "pmid": "PMID:869056",
+          "title": "The relationship between parkinsonism and tardive dyskinesia.",
+          "year": 1977,
+          "publication_types": ["Journal Article"],
+          "design_class": "clinical treatment study with blinded movement analysis",
+          "population": "psychiatric patients with tardive dyskinesia (adjacent phenotype)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "AMPT and baclofen had similar influences on oral dyskinesia, resulting in reduced frequency, unchanged or slightly reduced amplitude, and increased duration of each movement.",
+          "note": "Same direction as 1976; again dyskinesia, not akathisia."
+        },
+        {
+          "pmid": "PMID:17308229",
+          "title": "Low dose alpha-methyl-para-tyrosine (AMPT) in the treatment of dystonia and dyskinesia.",
+          "year": 2007,
+          "publication_types": ["Case Reports; Journal Article"],
+          "design_class": "case histories",
+          "population": "neuroleptic-induced dystonia/dyskinesia (adjacent phenotype)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "This paper presents case histories of the clinical efficacy of AMPT for treating certain individuals with neuroleptic-induced dystonia or dyskinesia.",
+          "note": "Modern continuation of the same adjacent-phenotype signal."
+        }
+      ],
+      "reason": "AMPT has been given repeatedly in tardive dyskinesia (amelioration, pre-2011, blinded movement analysis) but never in acute or tardive akathisia, and never with the within-subject acute-vs-tardive split the conflict turns on. ANALOGUE_ONLY, with the adjacent results favouring 'depletion ameliorates the tardive-like state' (side A's tardive limb) and disfavouring 'worsens both'."
+    },
+    {
+      "id": "X12",
+      "manipulation": "Ferritin x exposure interaction (P-F3)",
+      "side_a": { "models": ["iron-modulated-dopaminergic-reserve"], "predicts": "Significant interaction, no binary separation" },
+      "side_b": { "models": [], "predicts": "No interaction (modulator absent: most others)" },
+      "decisive_between": "#9 vs field",
+      "verdict": "TESTED_INCONCLUSIVE",
+      "queries": [
+        "TITLE:\"akathisia\" AND (ferritin OR iron) (Europe PMC, hitCount 51)",
+        "akathisia AND (ferritin OR \"serum iron\") (Europe PMC, hitCount 240)",
+        "(antipsychotic OR neuroleptic) AND akathisia AND (ferritin OR iron OR transferrin) (Europe PMC, hitCount 352)",
+        "akathisia AND (\"iron deficiency\" OR \"iron supplementation\" OR \"iron therapy\") (Europe PMC, hitCount 265)",
+        "akathisia AND (ferritin OR iron) (E-utilities esearch, count 65)"
+      ],
+      "studies": [
+        {
+          "pmid": "PMID:32444336",
+          "title": "Iron homeostasis alterations and risk for akathisia in patients treated with antipsychotics: A systematic review and meta-analysis of cross-sectional studies.",
+          "year": 2020,
+          "publication_types": ["Journal Article; Meta-Analysis; Research Support, Non-U.S. Gov't; Systematic Review"],
+          "design_class": "systematic review and meta-analysis of 10 cross-sectional studies (n=395)",
+          "population": "antipsychotic-treated patients with vs without akathisia",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "This meta-analysis suggests lower iron levels in akathisia patients, while ferritin differences were significant only in the fixed-effect model.",
+          "note": "In the main-arm index. Lower iron robust; ferritin fragile under random effects; no incidence prediction and no interaction analysis — P-F1 and P-F3 untested."
+        },
+        {
+          "pmid": "PMID:42349828",
+          "title": "The role of genetic variants and iron homeostasis in antipsychotic-induced akathisia: A systematic review and meta-analysis.",
+          "year": 2026,
+          "publication_types": ["Journal Article; Review"],
+          "design_class": "systematic review and meta-analysis (6 studies, N=806)",
+          "population": "antipsychotic-treated patients",
+          "pre2011": false,
+          "in_blind_corpus": false,
+          "quote": "Preliminary analysis of one biomarker study suggests an association between lower serum ferritin levels and the presence of akathisia (SMD = -0.59; 95% CI: -1.13 to -0.05).",
+          "note": "Preliminary ferritin signal from a single biomarker study; still cross-sectional, no exposure interaction."
+        },
+        {
+          "pmid": "PMID:7559375",
+          "title": "Is there a rationale for iron supplementation in the treatment of akathisia? A review of the evidence.",
+          "year": 1995,
+          "publication_types": ["Journal Article; Review"],
+          "design_class": "critical review",
+          "population": "akathisia (pre-2011 mechanism debate)",
+          "pre2011": true,
+          "in_blind_corpus": false,
+          "quote": "The rationale for iron supplementation in the treatment of akathisia is relatively weak, and there are potentially adverse long-term consequences as outlined in our review.",
+          "note": "Pre-2011 caution: peripheral iron measures may not reflect central iron under neuroleptic chelation — the same objection the main-arm iron model's weakest link records. Main-arm index only."
+        }
+      ],
+      "reason": "The closest analogues (cross-sectional iron/ferritin comparisons) have been done repeatedly and are directionally supportive but weak: iron levels robustly lower in akathisia, ferritin fragile under random-effects modelling, study quality poor, and no study has tested incidence prediction (P-F1) or the ferritin x exposure interaction (P-F3). Done but underpowered and confounded -> TESTED_INCONCLUSIVE; the decisive test does not exist."
+    }
+  ],
+  "verdict_distribution": {
+    "TESTED_FAVOURS_A": 1,
+    "TESTED_FAVOURS_B": 2,
+    "TESTED_MIXED": 0,
+    "TESTED_INCONCLUSIVE": 1,
+    "ANALOGUE_ONLY": 4,
+    "UNTESTED": 4
+  },
+  "coverage_findings": [
+    "X2: Gagrat 1978 (PMID 29498) — the primary controlled trial behind the blind corpus's own benzodiazepine edge is absent from the blind corpus as a primary record (carried only via Ball 1985's review); its reported pattern (diazepam = diphenhydramine, both incomplete) is probative of the sedation-confound side of X2.",
+    "X2: Lima 2002 Cochrane review 'Benzodiazepines for neuroleptic-induced acute akathisia' (PMID 11869614) — a pre-2011 T1 systematic review on the blind corpus's therapeutic edges, absent from the blind arm and from the main-arm index.",
+    "X3: Dupuis 1987 (PMID 2884889) and Dumon 1992 (PMID 1349458) — pre-2011 controlled beta-blocker comparisons (sotalol fails; betaxolol equals propranolol) directly probative of the central/peripheral site question, present in the main-arm index but absent from the pre-2011 blind corpus.",
+    "Observation (not a formal finding): Rapoport 1994 (PMID 7989279, accelerometric waveform regularity) and Poyurovsky 2000 (PMID 10793319, actigraphy) are pre-2011 akathisia quantification studies absent from both corpora; they bear on X8 but do not decide it because the control comparison was never made."
+  ],
+  "quote_check": {
+    "tool": "tools/conflict-check-verify.mjs",
+    "abstract_source": "runs/_handoff-cache/abstract-cache.json (parsed from one cached E-utilities XML fetch)",
+    "note": "Studies with quote=null (no indexed abstract) are counted separately, not as failures."
+  }
+}

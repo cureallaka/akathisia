@@ -1,0 +1,137 @@
+{
+  "schema": "mechmap/b3-readout/v1",
+  "brief": "discovery/mechmap/HANDOFF-2026-10-20.md §4 P5 and §5 T2 (written before any request)",
+  "plan": "<work>/audits/b3-plan/PLAN.md §4 (the rule as proposed; the numbers are P5's)",
+  "decisions": "D-038, D-039 (why B3), D-081 (box B3), D-091 (plan approved), D-098 and D-099 (rulings on brief corrections B1-B7)",
+  "status": "REGISTERED in registry/REGISTRATION-B3.json before any request (P4); never edited, only superseded by a new version",
+  "tool": "tools/b3_readout.py (--check holds this file to P5 and its run block to the disk)",
+  "run": {
+    "run_dir": "runs/B3",
+    "phase": "judging",
+    "driver": "tools/panel/panel-b3.mjs, run from the cureallaka root with MM_RUN unset (brief correction B5)",
+    "task": "statement-check-v5",
+    "prompt": "registry/prompts/statement-check-v5.txt",
+    "gate": "registry/gate-v2.json clearance R3, unchanged (P1): CLEARED only if J1 and J2, or seat S standing in for J2's content-filter abstention, both say SUPPORTED; any other answer, an abstention included, is NOT_CLEARED; no arbiter",
+    "rule": "both-judges-s",
+    "seats": {
+      "j1": "z-ai/glm-5.3-flash",
+      "j2": "anthropic/claude-opus-5.5",
+      "s": "google/gemini-3.8-flash"
+    },
+    "seat_sources": {
+      "j1": "registry/seats-v1.json seats.j1",
+      "j2": "registry/seats-v1.json seats.j2",
+      "s": "registry/seats-v2.json substitute; the candidate runs/P3B/seat-gate.json selected"
+    },
+    "batch": {
+      "items_file": "runs/B3/judging/items.jsonl",
+      "tracked": 657,
+      "judged": 626,
+      "not_judged": {
+        "PROPOSAL": 31
+      },
+      "tracked_by_mark": {
+        "FP": 482,
+        "NAMED": 91,
+        "OTHER": 17,
+        "SUBREGION_ONLY": 56,
+        "SUBSET_ONLY": 11
+      },
+      "judged_by_mark": {
+        "FP": 459,
+        "NAMED": 86,
+        "OTHER": 17,
+        "SUBREGION_ONLY": 56,
+        "SUBSET_ONLY": 8
+      },
+      "removed": 119,
+      "order": "P3: the 119 removed from store/rsi9 (marks NAMED, SUBSET_ONLY, OTHER) as one block by stmt_id, then SUBREGION_ONLY 56 by stmt_id, then FP 482 by stmt_id; items are judged in this file order, so a cap stop cuts the FP tail, never the calibration",
+      "first_item": "B3-828d84620af4",
+      "last_item": "B3-c3529be7c89b"
+    },
+    "box": "B3",
+    "cap_usd": 10,
+    "cap_measured_by": "runs/B3/ledger.json at seat prices (registry/seats-v1.json rates); the item-level check reserves each item's worst case before it starts",
+    "concurrency": 4,
+    "never": "a retry of an abstention, a re-run of a NOT_CLEARED item, a resume after a stop, a Fable model, any spend over $10"
+  },
+  "readout": {
+    "output": "runs/B3/readout.json",
+    "inputs": "runs/B3/judging/items.jsonl (mark = group, judged, present_rsi9), runs/B3/judging/verdicts.jsonl, runs/B3/judging/run.json, runs/B3/ledger.json",
+    "marks": [
+      "NAMED",
+      "SUBSET_ONLY",
+      "OTHER",
+      "SUBREGION_ONLY",
+      "FP"
+    ],
+    "real": [
+      "NAMED",
+      "SUBSET_ONLY"
+    ],
+    "share": "c(X) = CLEARED / (CLEARED + NOT_CLEARED) over the judged items with mark X that have a verdict row; a judged item with no row (not reached, or dropped by the stop-only 400 guard) is NO_VERDICT and a PROPOSAL row is NOT_JUDGED; both are counted beside the share, never in it. c(REAL) pools NAMED and SUBSET_ONLY; c(OTHER) and c(SUBREGION_ONLY) are reported and enter no test",
+    "difference": "d = c(FP) - c(REAL), compared in exact rational arithmetic (no rounding before a comparison)",
+    "fisher": {
+      "table": "[[FP CLEARED, FP NOT_CLEARED], [REAL CLEARED, REAL NOT_CLEARED]]",
+      "sided": "one-sided; alternative: FP clears more often than REAL",
+      "p": "P(FP CLEARED >= observed) under the hypergeometric law with every margin fixed, computed exactly"
+    },
+    "confirm": {
+      "outcome": "CONFIRMED",
+      "min_difference": 0.30,
+      "max_p_exclusive": 0.01,
+      "reads": "the gate confirms the marks as a class (d >= 0.30 and p < 0.01); the NOT_CLEARED among the 538 present are then a candidate list for a later cycle the maintainer approves; B3 edits no store"
+    },
+    "blind": {
+      "outcome": "BLIND",
+      "difference_below": 0.10,
+      "p_at_least": 0.01,
+      "reads": "d < 0.10, or the test is not significant (p >= 0.01): […]"
+    },
+    "between": {
+      "outcome": "BETWEEN",
+      "reads": "0.10 <= d < 0.30 with p < 0.01: report the numbers; no conclusion"
+    },
+    "overturn_as_class": {
+      "outcome": "OVERTURNED_AS_CLASS",
+      "requires": "c(FP) <= c(REAL) and e(FP) > e(REAL)",
+      "entity_share": "e(X) = the share of X's NOT_CLEARED items that cite an entity-type problem; with no NOT_CLEARED item e(X) is undefined and the condition is not met",
+      "reads": "the marks are overturned as a class; no single mark changes and no store is written (P5, P6)"
+    },
+    "insufficient": {
+      "outcome": "INSUFFICIENT",
+      "when": "FP or REAL has no item with a verdict row (no share, no test; constraint 8)"
+    },
+    "precedence": [
+      "INSUFFICIENT",
+      "OVERTURNED_AS_CLASS",
+      "CONFIRMED",
+      "BLIND",
+      "BETWEEN"
+    ],
+    "precedence_why": "the overturn condition implies d <= 0 < 0.10, so it is tested before BLIND, as P5 names it the outcome in that case; CONFIRMED and BLIND cannot both hold",
+    "entity_type_problems": [
+      "WRONG_ENTITY",
+      "WRONG_PLACE_OR_MEASURE"
+    ],
+    "entity_type_problems_why": "statement-check-v5's problem enum (registry/prompts/statement-check-v5.txt; v2lib.mjs) has no single entity-type value: a mark's lost or wrong cell class or region shows in the encoded form either as an entity (WRONG_ENTITY) or as a variable's place, which the prompt defines as 'a brain region or a cell population' (WRONG_PLACE_OR_MEASURE). NOT_IN_TEXT is left out because it also covers 'reports no relation'. The readout also reports every problem's count by mark, so the share can be recomputed with WRONG_ENTITY alone",
+    "cites": "an item cites a problem when its verdict row's problems (J1's, and S's when S was called, else J2's) include it",
+    "contested": {
+      "not_cleared_with_entity_problem": "FP",
+      "cleared": [
+        "NAMED",
+        "SUBSET_ONLY",
+        "OTHER"
+      ],
+      "never": "SUBREGION_ONLY (either outcome is consistent with its ruling, decisions:598-599) and any item with no verdict row",
+      "then": "listed (ids, mark, verdict, problems; no text) for a later $0 reading against the quote; only that reading changes a mark"
+    },
+    "also_reported": "the verdict x mark x present table (CLEARED, NOT_CLEARED, NO_VERDICT, NOT_JUDGED), each seat's verdicts by mark (FILTERED for a content-filter abstention), S calls by mark, problems of NOT_CLEARED items by mark, the run's status, and spend at seat prices and billed against the $10 cap"
+  },
+  "never": [
+    "overturning a single mark by the gate alone",
+    "writing or correcting any store (P6)",
+    "tuning this rule, the gate, the prompt or the seats to the verdicts",
+    "merging the gate's verdict with the mark into one score"
+  ]
+}

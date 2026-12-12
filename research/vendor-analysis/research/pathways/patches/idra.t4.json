@@ -1,0 +1,89 @@
+{
+ "patch_version": "1.0",
+ "compound": "IDRA-21",
+ "revise": [],
+ "retract": [
+  {
+   "target": "e13",
+   "reason": "Point 1 (unverified citation): e13 cited PMID:22532546 'Effects of positive modulators of AMPA-type glutamate receptors in a benzodiazepine-induced...', which cannot be located in PubMed/Crossref by ID or exact title, and no real substitute source supports the claim that IDRA-21 secondarily ENHANCES NMDA-receptor activation. The claim is also contradicted by direct data (IDRA-21 is an NMDA negative modulator, PMID:15111017). e13 was already retracted in the turn-2 patch; this restates and confirms the retraction, so no citation fix or downgrade is applied. e14 (its downstream inferred edge) and node nmda_act remain retracted from turn 2.",
+   "citations": [
+    {
+     "id": "PMID:15111017",
+     "title": "IDRA-21, a Positive AMPA Receptor Modulator, Inhibits Synaptic and Extrasynaptic NMDA Receptor Mediated Events in Cultured Cerebellar Granule Cells",
+     "year": 2004
+    }
+   ]
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e2",
+   "e3",
+   "e8",
+   "e9",
+   "e10",
+   "e12",
+   "e15",
+   "e16",
+   "e17",
+   "e19",
+   "e20",
+   "e21",
+   "e22"
+  ],
+  "secondary": [
+   "e4",
+   "e5",
+   "p1",
+   "e11",
+   "p3",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e6",
+    "e7"
+   ],
+   "resolution": "Opposite-sign GABA-A actions of the same compound on the same target are kept and separated by condition.applies_when, not merged: e6 (pam, +1) is the ~27% augmentation of synaptically released (autaptic) GABA currents, whereas e7 (nam, -1) is the ~41% inhibition of whole-cell currents evoked by high-concentration exogenous GABA (200 uM IDRA-21). Disjoint conditions already present; both retiered to minor (low-confidence off-target)."
+  },
+  {
+   "edges": [
+    "e13",
+    "e14",
+    "p1",
+    "p2"
+   ],
+   "resolution": "The NMDA-direction contradiction between the first-pass assumption (e13/e14: IDRA-21 enhances NMDA activation) and the turn-2 direct data (p1: GluN2B/glycine-site negative modulation; p2: inferred anti-excitotoxic consequence) is resolved by retaining the retraction of e13/e14/nmda_act and keeping p1 (E4, nam) as the sole, correctly-signed NMDA edge. No residual conflict."
+  },
+  {
+   "edges": [
+    "e9",
+    "e11",
+    "e19"
+   ],
+   "resolution": "The dual fate of AMPA-driven Ca2+ influx is reconciled by condition, not by opposing signs: at cognition-enhancing exposures Ca2+/depolarization feeds plasticity (e9->ca_flux, e11->exsyn), whereas under high exposure plus concurrent excessive glutamate/ischemia the same flux drives excitotoxicity (e19->excitox, condition.applies_when='concurrent glutamate/AMPA and high IDRA-21 exposure'). Both branches retained; e9/e19 primary, e11 secondary."
+  },
+  {
+   "edges": [
+    "e3",
+    "e10",
+    "e12",
+    "p4",
+    "p5"
+   ],
+   "resolution": "Acute potentiation versus chronic down-regulation is a time-course reconciliation: the acute AMPA-potentiation spine (e3->e10->e12, increased synaptic strength/LTP) and the inferred chronic branch (p4 calpain-mediated AMPAR/scaffold loss -> p5 reduced excitatory strength, feedback:true, applies_when='chronic/prolonged exposure') act over disjoint time windows. The acute spine stays primary; the inferred chronic-tolerance branch (E6) stays minor."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

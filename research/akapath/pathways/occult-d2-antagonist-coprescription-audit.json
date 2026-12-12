@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "occult-d2-antagonist-coprescription-audit",
+  "canonical_name": "Occult D2-antagonist co-prescription audit (non-psychiatric culprits)",
+  "aliases": [
+    "hidden antiemetic D2 blockade",
+    "metoclopramide-induced akathisia workup",
+    "prokinetic EPS audit",
+    "non-psychiatric dopamine blocker screen",
+    "OTC sleep-aid D2 audit",
+    "antihistamine occult-D2 screen"
+  ],
+  "one_line": "Systematic identification of D2-blocking agents prescribed for non-psychiatric indications - metoclopramide, prochlorperazine, droperidol, promethazine, levosulpiride, clebopride - that silently stack occupancy onto an existing antipsychotic burden or constitute the sole unrecognized cause.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic",
+    "cholinergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "systemic_peripheral"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.9,
+      "note": "the audited harmful direction; the pathway's helpful direction is withdrawal_of_agent applied to these prescriptions"
+    }
+  ],
+  "mechanism": {
+    "molecular": "These agents are full D2 antagonists at CNS-accessible concentrations: prochlorperazine, droperidol and promethazine are potent penetrants, and metoclopramide reaches sufficient brain exposure at prokinetic doses to produce EPS and akathisia despite being unsuitable as an antipsychotic; their prescriptions live in surgical, GI and emergency records that psychiatric reconciliation never reads.",
+    "cellular": "Striatal MSN D2 signalling is blocked by molecules the patient and the psychiatric team both believe are irrelevant to movement.",
+    "circuit": "Identical indirect-pathway overdrive and mesocortical damping to any other D2 blockade, arising in a context where nobody connects restlessness to a nausea prescription written days earlier.",
+    "symptom": "Typically acute akathisia in a medically ill patient without psychiatric change to blame - frequently misattributed to anxiety, delirium or the underlying illness, and treated with more sedation rather than prescription subtraction.",
+    "chain": [
+      "Patient receives a D2-blocking antiemetic, prokinetic or vertigo agent, optionally on top of an existing antipsychotic.",
+      "Additive occupancy crosses the threshold, or blockade begins de novo in an unmedicated patient.",
+      "Restlessness emerges in a setting where the connection is invisible to all parties.",
+      "Audit identifies the agent; it is stopped or substituted with a 5-HT3-class antiemetic where the indication permits.",
+      "Resolution follows washout, confirming attribution."
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days - recognition plus washout",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Metoclopramide's limited BBB penetration argues its contribution is smaller than psychiatric antipsychotics'; akathisia during short metoclopramide courses may reflect intermittent high dosing rather than steady occupancy; and substitutions carry their own profiles (QT prolongation with setrons, constipation), so the audit must weigh indication against subtraction."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 4,
+      "confidence": 0.75,
+      "rationale": "Removing an unrecognized full D2 antagonist withdraws the causative blockade itself - among the most decisive acute interventions whenever the culprit is found."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Chronic metoclopramide or prochlorperazine exposure can induce tardive syndromes independently and perpetuate existing ones; the audit removes a standing contributor to the substrate."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "An occult agent occasionally masquerades as withdrawal non-remission; a real but minor role confined to attribution.",
+      "caveat": "value here is diagnostic, not curative of true withdrawal"
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Identification occasionally unlocks otherwise static chronic pictures, but most chronicity has richer drivers; conservative score."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Whole-record medication reconciliation including non-psychiatric prescribers",
+      "kind": "procedural",
+      "availability": "nonpharmacological",
+      "notes": "The core intervention: reading the GI, emergency and surgical lists with D2 affinity in mind."
+    },
+    {
+      "name": "5-HT3-class antiemetic substitution where antiemetic cover must continue",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good",
+      "selectivity_note": "ondansetron-class lacks D2 affinity; QT and constipation profile apply",
+      "notes": "Descriptive of published practice patterns, not a recommendation."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Metoclopramide carries regulatory boxed-warning-level evidence for tardive dyskinesia with prolonged use and frequent EPS including akathisia in short use.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Metoclopramide EPS and tardive dyskinesia warning basis",
+          "source_note": "FDA label recall",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.082Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "8512437",
+          "title": "The prevalence of metoclopramide-induced tardive dyskinesia and acute extrapyramidal movement disorders.",
+          "year": 1993,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.83, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-19T13:31:09.819Z",
+            "actual_title": "The prevalence of metoclopramide-induced tardive dyskinesia and acute extrapyramidal movement disorders.",
+            "title_similarity": null,
+            "cosine": 0.8335,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "SUPPORTS"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Akathisia and dystonic reactions are reported with prochlorperazine, droperidol and promethazine at antiemetic doses.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "EPS with antiemetic D2 antagonists",
+          "source_note": "case-report literature recall",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.082Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "15028322",
+          "title": "Diphenhydramine in the treatment of akathisia induced by prochlorperazine.",
+          "year": 2004,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.79, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-19T13:31:09.819Z",
+            "actual_title": "Diphenhydramine in the treatment of akathisia induced by prochlorperazine.",
+            "title_similarity": null,
+            "cosine": 0.7866,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "SUPPORTS"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Non-psychiatric prescriptions escape psychiatric reconciliation, making occult D2-active contributors statistically inevitable in poly-prescribed patients.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Untreated nausea, vomiting or gastroparesis if the D2 antagonist is withdrawn abruptly in active GI illness",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "pair subtraction with an indication-compatible substitute decided by the treating team"
+    }
+  ],
+  "contraindications": [
+    "Stopping prokinetic cover in a patient who depends on it without arranging an alternative"
+  ],
+  "interactions": [
+    {
+      "slug": "dopaminergic-polypharmacy-burden-audit",
+      "type": "synergy",
+      "note": "specialised audit layer for D2-active agents prescribed outside psychiatry",
+      "confidence": 0.85
+    },
+    {
+      "slug": "serotonergic-combination-burden-audit",
+      "type": "redundant_with",
+      "note": "pattern sibling: hidden-aggregator audits per transmitter system",
+      "confidence": 0.7
+    },
+    {
+      "slug": "enteric-dopaminergic-viscerosensory-feedback",
+      "type": "shares_target",
+      "note": "the same prescriptions block enteric D2, adding visceral contributions",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-blockade-indirect-pathway-overdrive",
+      "type": "downstream_of",
+      "note": "these agents instantiate the causative event in disguise",
+      "confidence": 0.8
+    },
+    {
+      "slug": "metabolic-vitamin-deficiency-workup-panel",
+      "type": "synergy",
+      "note": "companion workup pattern for correctable contributors",
+      "confidence": 0.55
+    },
+    {
+      "slug": "gastric-acid-iron-absorption-dependence",
+      "type": "synergy",
+      "note": "GI-heavy patients accumulate acid-suppression and iron-deficiency contributors in parallel",
+      "confidence": 0.5
+    },
+    {
+      "slug": "sedating-antihistamine-multi-arm-attribution",
+      "type": "shares_target",
+      "note": "Provides the arm-resolved binding analysis behind the promethazine weak-D2 flag",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "complete cross-setting medication list",
+    "prolactin rise temporally linked to the suspect agent",
+    "plasma metoclopramide level where assay exists",
+    "BARS before and after washout"
+  ],
+  "testable_predictions": [
+    "Among akathisia presentations without any psychiatric prescription change, structured non-psychiatric reconciliation will find a D2-active agent in a majority.",
+    "Substituting 5-HT3-class antiemetics will resolve incident akathisia without touching psychotropic prescriptions.",
+    "Duration beyond twelve weeks of continuous metoclopramide will associate with tardive-type persistence after cessation."
+  ],
+  "open_questions": [
+    "Quantitative occupancy contribution of metoclopramide at prokinetic doses",
+    "Frequency of occult-contributor akathisia in general-medical referrals versus psychiatric settings",
+    "Whether promethazine's mixed profile (D2 plus anticholinergic plus antihistaminic) nets out differently",
+    "Should promethazine-class and other weak-D2 first-generation antihistamines be added to the standard occult-culprit checklist alongside metoclopramide and prochlorperazine?",
+    "What D2 occupancy do chronic OTC antihistamine users actually sustain?",
+    "Flunarizine and cinnarizine are calcium-channel blockers with dopamine-receptor-blocking properties that produce drug-induced parkinsonism and akathisia yet sit outside the antiemetic and psychiatric screen",
+    "Reserpine-class VMAT2 depleters and tetrabenazine-adjacent exposures produce depletion-mediated restlessness that a D2-occupancy audit alone will miss"
+  ],
+  "differential_notes": "Decisive in acute when the culprit is present; contributes in tardive by removing standing substrate pressure; diagnostic-only in withdrawal; occasionally liberating in chronic.",
+  "provenance": {
+    "created_at": "2026-08-26T21:41:26.323Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p4",
+    "domain": "gap-review-gaps",
+    "revision": 3,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T23:21:03.811Z",
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p6:gap-histaminergic",
+      "run_20260826100454._pkxis_p6:gap-review-gaps"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_occult_d2_antagonist_coprescription_audit",
+  "scores": {
+    "breadth_score": 25.7,
+    "confidence": 0.61,
+    "evidence_strength": 0.55,
+    "best_evidence_tier": "case_series_human",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 21.6,
+    "translational_readiness": 11.9,
+    "discovery_value": 9.7,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+4 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+4 T+2 W+1 C+1 | POS=8 NEG=0 breadth=2 raw=8x1.18=9.44 breadth_score=25.7 conf=0.61 evid=0.55(case_series_human) contra=0 => composite=21.6 translational=11.9 discovery=9.7"
+  },
+  "review_notes": [
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 8512437 to evidence[0] (case_series_human, cosine 0.83) - pending promotion to verified; top-3 candidates: 8512437, 1341603, 3957014",
+    "[akagrid backfill] attached PMID 15028322 to evidence[1] (case_series_human, cosine 0.79) - pending promotion to verified; top-3 candidates: 15028322, 11174228, 10499947"
+  ]
+}

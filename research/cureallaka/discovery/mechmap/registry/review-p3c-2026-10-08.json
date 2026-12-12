@@ -1,0 +1,66 @@
+{
+ "schema": "mechmap/p3c-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P3c brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P3c outputs, which are unchanged; the changes apply to P3a's and P3c's extractions under a new registration (P3d), with no new reading",
+ "sources_read": [
+  "runs/P3C/REPORT.md and metrics.json",
+  "store/r3c/statements-b.jsonl and gate.jsonl",
+  "MM/work/store-r3c/quarantine.jsonl (gitignored; names, places and reversal texts read for counts only)",
+  "runs/P3C/readouts-v3-cleared.json",
+  "NCBI elink pubmed_pmc for the 66 papers behind cleared adaptation and withdrawal statements"
+ ],
+ "measured": {
+  "store_r3c": "1,290 admitted (P3a's extraction 802, P3c's 488); 859 CLEARED (333 new: J1 and J2 228, J1 and S 105); carry-over of r3b 743 of 743 identical",
+  "missing_links_now_cleared": "L2>L3 5, L3>L3 15, L3>L4 17, L4>L4 44, L3>L6 6, L4>L6 7",
+  "persistence": "no cleared adaptation reports a reversal of months or a lasting change; six cleared drug-to-construct statements report months-long persistence; LATE_WITHDRAWAL cleared 4",
+  "persistence_in_quarantine": "75 quarantined statements report a lasting change or a late-withdrawal state. Among them: a persistent increase in D2 and D3 receptors after haloperidol withdrawal, quarantined because its place lists four regions at once (AMBIGUOUS_OBJECT_PLACE); human PET findings six months and one year after stopping haloperidol decanoate, quarantined because the place 'brain' did not resolve; abstinence changes in 'NAc MSNs', where a region and a cell population are named together",
+  "place_failures_overall": "the commonest unresolved or ambiguous places are a whole brain ('rat brain', 'brain'), lists of regions, a cell population named with its region ('NAc medium spiny neurons'), and slices of a region ('rat striatal slices', 'pallidal slices')",
+  "readout_ambiguity": "63 phrases entered for two or more constructs, so 190 statements were quarantined as AMBIGUOUS_PHRASE. The largest are 'dyskinesia' (27 statements; failed motor suppression and orofacial dyskinesia), 'spontaneous locomotor activity' (11), 'motor activity' (10), 'oral dyskinesia' (9), 'locomotor hyperactivity' (7, the construct's own name) and 'haloperidol induced vacuous chewing movement' (7). The constructs overlap, so a measure can defensibly read two of them",
+  "readout_review_v3": "stopped at its cap with 100 items not judged (seeded order)",
+  "s_audit": "S agreed with J2 on 57 of 60 items (kappa 0.90) and with J1 on 53 (kappa 0.77); of 30 items J2 did not support, S supported none",
+  "full_text": "only 13 of the 66 papers behind cleared adaptation and withdrawal statements have a PubMed Central link",
+  "spend": "$20.90 (panels $12.61, extractor $8.29); pilot $69.30 of $120 with P5y's $3.16"
+ },
+ "decisions": [
+  {
+   "id": "P3C-D1",
+   "question": "persistence after withdrawal",
+   "decision": "RECOVER_BY_PLACE_RULES_FIRST (r3-resolution-v3.json); LATE_WITHDRAWAL_SHORTCUTS_REPORTED (engine-x-v3.json); NO_FULL_TEXT_PASS_YET",
+   "reason": "the lasting changes the slice holds were mostly lost to place resolution, as names were in P3a. A full-text pass would reach only 13 of 66 papers. What remains missing after P3d is the discriminating measurement, and goes to the gap register as such"
+  },
+  {
+   "id": "P3C-D2",
+   "question": "places",
+   "decision": "FOUR_PLACE_RULES (r3-resolution-v3.json)",
+   "rule": "a place listing several regions or populations splits into one statement per listed place; a cell population named with its region resolves to the population, with the region kept as context; 'brain' and 'whole brain' resolve to UBERON:0000955; a slice of a region resolves to that region"
+  },
+  {
+   "id": "P3C-D3",
+   "question": "phrases that read two constructs",
+   "decision": "FAN_OUT_WITH_A_FLAG (r3-readouts-v4.json)",
+   "rule": "a phrase the panel entered for several constructs maps to each of them, and every such statement carries MULTI_READOUT; a phrase equal to a construct's own name maps to that construct only. Paths and counts list MULTI_READOUT statements apart, and convergence counts each statement once",
+   "reason": "the panel cleared each pairing in a direction; discarding them lost the dyskinesia and chewing-movement readouts, which are the tardive models the persistence question needs"
+  },
+  {
+   "id": "P3C-D4",
+   "question": "readout items left at the cap",
+   "decision": "JUDGE_THE_REMAINING_100_IN_P3D"
+  },
+  {
+   "id": "P3C-D5",
+   "question": "seat S",
+   "decision": "KEEP; AUDIT_60_MORE_PER_JUDGING_RUN_UNTIL_240",
+   "reason": "agreement with J2 is high, and S was the stricter seat where they differed; 60 items is a small sample"
+  },
+  {
+   "id": "P3C-D6",
+   "question": "engine v2 on store r3c",
+   "decision": "ENGINE_V3_ON_STORE_R3D (review-p5y-2026-10-08.json P5Y-D4)"
+  },
+  {
+   "id": "P3C-D7",
+   "question": "push",
+   "decision": "PUSHED"
+  }
+ ]
+}

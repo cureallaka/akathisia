@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "dopamine-turnover-phenotyping-stratification",
+  "canonical_name": "Presynaptic dopamine turnover phenotyping to stratify depletion-direction suitability",
+  "aliases": [
+    "FDOPA-PET stratification",
+    "HVA-based turnover typing",
+    "release-capacity profiling",
+    "depletion-suitability phenotyping"
+  ],
+  "one_line": "Measuring an individual's dopamine synthesis and release capacity separates patients who will tolerate or benefit from presynaptic depletion from those in whom it will deepen deficit.",
+  "system": "dopaminergic",
+  "secondary_systems": [
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "TH",
+      "name": "tyrosine hydroxylase flux",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Readout of synthesis flux, not a manipulated target"
+    },
+    {
+      "symbol": "SLC6A3",
+      "name": "clearance capacity readout",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Integrated into the turnover metric"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Turnover metrics integrate TH flux, vesicular cycling and catabolic clearance into a single individual-level variable describing how much transmitter the terminal can deliver per unit time.",
+    "cellular": "No cellular intervention is proposed; the unit of analysis is projection-level reserve.",
+    "circuit": "High-turnover profiles imply transmitter excess feeding supersensitive receptors (depletion-friendly); low-reserve profiles imply vulnerability to any further presynaptic squeeze (depletion-hostile).",
+    "symptom": "Stratification predicts which patients lose restlessness versus gain parkinsonism under VMAT2 or synthesis limitation.",
+    "chain": [
+      "Quantify synthesis and release capacity (FDOPA Kapp or plasma HVA proxies)",
+      "Classify the reserve band",
+      "Match presynaptic-depletion intensity to the band",
+      "Re-derive the band after taper milestones"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "measurement immediate; steering benefit accrues over weeks",
+    "reversibility": "fully_reversible",
+    "counter_argument": "No validated human thresholds exist for akathisia decisions; plasma HVA is noisy and FDOPA-PET is inaccessible at scale, so the stratification may remain conceptual."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Identifying low-reserve patients before escalation avoids iatrogenic deepening; modest practical yield in a phenotype usually solved by dose reduction."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Depletion choices dominate tardive management; turnover typing directly informs intensity selection and is the highest-yield application of this axis."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Predicts overshoot magnitude and guides how aggressively to bridge; secondary to taper mechanics themselves."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Clarifies whether persistence still carries a depletion-responsive substrate; exploratory."
+    }
+  },
+  "interventions": [
+    {
+      "name": "[18F]FDOPA PET synthesis-constant measurement",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "not_applicable",
+      "notes": "Research-grade reference standard."
+    },
+    {
+      "name": "Plasma HVA and DOPAC panel with orthostatic and diurnal standardisation",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Crude proxy; interpret cautiously."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Response to VMAT2 depletion in tardive syndromes varies widely, implying an underlying capacity variable worth measuring.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "inference from response heterogeneity in regulatory-trial datasets",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.856Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "Striatal synthesis-rate measures predict behavioural response to synthesis or vesicular depletion in animal paradigms.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "animal pharmacology literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.856Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "20213829",
+          "title": "Effects of chronic subthalamic stimulation on intractable akathisia in Parkinson's disease.",
+          "year": 2010,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.61, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Effects of chronic subthalamic stimulation on intractable akathisia in Parkinson's disease.",
+            "title_similarity": null,
+            "cosine": 0.6104,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "rule:cosine-below-0.64",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "BELOW_COSINE_THRESHOLD"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "False reassurance: a high-reserve label could license overly aggressive depletion.",
+      "severity": "low",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "use bands as priors, not permissions"
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "vmat2-inhibition",
+      "type": "prerequisite_for",
+      "note": "Stratification should gate depletion intensity.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "basal-ganglia-iron-qsm-phenotyping",
+      "type": "synergy",
+      "note": "Parallel stratification axes for the same population.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "tyrosine-hydroxylase-inhibition",
+      "type": "prerequisite_for",
+      "note": "Synthesis limitation should likewise be gated on reserve.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.4
+    },
+    {
+      "slug": "dopaminergic-coexposure-burden-audit",
+      "type": "synergy",
+      "note": "Audit findings change measured turnover; sequence accordingly.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "presynaptic-depletion-safety-corridor",
+      "type": "upstream_of",
+      "note": "phenotyping sets the individual corridor width before titration",
+      "confidence": 0.7
+    },
+    {
+      "slug": "transient-vmat2-scaffolding-across-deblockade-window",
+      "type": "upstream_of",
+      "note": "turnover phenotype selects scaffold candidates",
+      "confidence": 0.5
+    },
+    {
+      "slug": "phase-conditioned-dopamine-synthesis-support",
+      "type": "upstream_of",
+      "note": "the HVA trajectory identifies the clamp window that opens the support gate",
+      "confidence": 0.5
+    },
+    {
+      "slug": "slc6a3-comt-clearance-genotype-stratification",
+      "type": "upstream_of",
+      "note": "Clearance genotype partially determines the turnover phenotype the imaging and metabolite readouts capture",
+      "confidence": 0.4
+    },
+    {
+      "slug": "ampt-catecholamine-depletion-challenge-probe",
+      "type": "compensates_for",
+      "note": "Imaging-based and challenge-based supply phenotyping are parallel instruments",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "[18F]FDOPA Kapp",
+    "plasma HVA",
+    "amphetamine-raclopride displacement delta",
+    "DOPAC and HVA ratios",
+    "[123I]FP-CIT DAT-SPECT (transporter density)",
+    "[11C]dihydrotetrabenazine PET (VMAT2 density)",
+    "amphetamine-challenge [11C]raclopride displacement (evoked release capacity)",
+    "plasma HVA:DOPAC ratio (oxidative turnover index)",
+    "phenylalanine:tyrosine ratio (functional BH4 proxy)",
+    "serum ferritin and transferrin saturation (synthesis cofactor floor)",
+    "Plasma HVA to creatinine ratio as a low-cost turnover surrogate"
+  ],
+  "testable_predictions": [
+    "Baseline FDOPA Kapp predicts magnitude of tardive-akathisia response to titrated VMAT2 inhibition.",
+    "Patients in the lowest turnover quartile develop parkinsonian adverse effects at depletion doses tolerated by upper quartiles.",
+    "Patients with low baseline VMAT2/DAT density require lower depletion doses and hit floors sooner",
+    "Evoked-release displacement measures predict which tardive patients respond to VMAT2 inhibition versus plateau",
+    "Turnover phenotype (high versus low HVA) predicts whether deblockade produces presynaptic overshoot or autoreceptor clamp predominance"
+  ],
+  "open_questions": [
+    "Which accessible proxy best tracks FDOPA Kapp in this population?"
+  ],
+  "differential_notes": "Modest positive ratings everywhere reflect an enabling rather than therapeutic pathway: it changes decision quality in every phenotype without directly touching symptoms, which is why no rating exceeds +2.",
+  "provenance": {
+    "created_at": "2026-08-26T22:49:46.244Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p5",
+    "domain": "dopamine-presynaptic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:14:43.714Z",
+    "revision": 3,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p8:dopamine-presynaptic",
+      "run_20260826100454._pkxis_p11:dopamine-presynaptic"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_dopamine_turnover_phenotyping_stratification",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.4,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 10.3,
+    "translational_readiness": 0.5,
+    "discovery_value": 9.8,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+2 W+1 C+1 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.4 evid=0.05(mechanistic_inference) contra=0 => composite=10.3 translational=0.5 discovery=9.8"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 20213829 to evidence[1] (animal_adjacent, cosine 0.61) - pending promotion to verified; top-3 candidates: 20213829, 10781691, 11886451"
+  ]
+}

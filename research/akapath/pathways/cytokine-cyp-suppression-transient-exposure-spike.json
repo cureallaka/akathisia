@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "cytokine-cyp-suppression-transient-exposure-spike",
+  "canonical_name": "Intercurrent inflammation suppressing CYP-mediated clearance and spiking antipsychotic exposure",
+  "aliases": [
+    "infection-induced antipsychotic toxicity",
+    "inflammatory CYP downregulation",
+    "IL-6 CYP suppression",
+    "vaccination exposure spike",
+    "acute-phase metabolism shutdown"
+  ],
+  "one_line": "Acute infection, vaccination or inflammatory flares transiently downregulate hepatic CYP activity via IL-6-driven repression, raising exposure to CYP-cleared antipsychotics within days and tipping occupancy across the akathisia threshold without any medication change.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "neuroinflammatory_glial",
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "nigrostriatal_projection",
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "systemic_peripheral"
+  ],
+  "targets": [
+    {
+      "symbol": "CYP1A2",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Most infection-sensitive isoform; clearing clozapine, olanzapine and others. Helpful direction is anticipating suppression, not inducing."
+    },
+    {
+      "symbol": "CYP3A4",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Moderately suppressed during acute phase."
+    },
+    {
+      "symbol": "IL6",
+      "name": "interleukin-6",
+      "kind": "cytokine",
+      "direction": "antagonist",
+      "confidence": 0.4,
+      "note": "Blunting the acute-phase signal is the hypothesised protective lever; human evidence is indirect."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Acute-phase cytokines (IL-6, IL-1 beta, TNF-alpha, IFN-gamma) transcriptionally repress CYP genes through NF-kappaB, STAT3 and disruption of PXR/CAR signalling; CYP1A2 is among the most sensitive, with CYP2D6 and CYP3A4 affected to lesser degrees.",
+    "cellular": "Hepatocyte CYP content falls over 24-72 hours of systemic inflammation, dropping clearance of substrate antipsychotics proportionally, then recovers over one to two weeks as the acute phase resolves.",
+    "circuit": "Transiently higher mean D2 occupancy across nigrostriatal and mesocorticolimbic fields pushes indirect-pathway drive and mesocortical blockade past thresholds that were previously comfortable.",
+    "symptom": "Akathisia - often with parkinsonian rigidity or paradoxical sedation - surfacing during or immediately after febrile illness, pneumonia, urinary infection or COVID, then remitting as inflammation clears; it is frequently misread as psychiatric deterioration and answered with dose increases that then overdose once CYPs recover.",
+    "chain": [
+      "A systemic inflammatory event (infection, surgery, vaccination, autoimmune flare) releases IL-6 and companion cytokines",
+      "Hepatic CYP transcription is repressed and substrate clearance falls within one to three days",
+      "Culprit-agent trough levels and mean D2 occupancy rise",
+      "Nigrostriatal indirect-pathway overdrive and mesocortical blockade cross the symptom threshold, producing akathisia",
+      "Inflammation resolves and CYPs recover, so any reactive dose increase now overdoses - a second, iatrogenic spike"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "one to three days to exposure rise; one to two weeks to recovery",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The strongest objection: effect size. Human intercurrent illness suppresses CYP1A2 most consistently (IFN-gamma/IL-6-driven), while 3A4 and 2D6 suppression is cytokine- and context-dependent and often modest, so fever alone rarely produces an occupancy jump large enough to cause de-novo akathisia on a stable dose - most real events involve stacking (infection plus an added inhibitor plus a recent dose change), and the record's predictive value depends on that stacking rather than on inflammatory suppression alone."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "Argued from the acute phenotype's own mechanism: IL-6/IL-1/IFN-driven transcriptional downregulation of hepatic CYP1A2/3A4 within days of an intercurrent infection raises exposure of a previously tolerated D2-antagonist dose into the overshoot band - a recognised acute-EPS/akathisia trigger on a nominally unchanged regimen. The pathway's acute value is recognition and containment: attributing new restlessness on a stable dose to the inflammatory spike prevents the classic compounding error (restlessness misread as relapse, dose increased, then a second larger spike when the infection resolves and clearance recovers). It addresses the driver of the affected episode but only inside the infection-coincident window, hence +3 rather than +4.",
+      "caveat": "Inert between inflammatory episodes; requires an active intercurrent illness."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Each unrecognised overshoot in a chronically exposed patient adds a transient increment to the blockade burden that drives D2 supersensitisation; recurrent infection-associated spikes plausibly accelerate entrenchment at the margin. Containment trims that incremental driver without touching installed receptor or synaptic plasticity - marginal (+1)."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "During an active antipsychotic or serotonergic taper an intercurrent infection transiently raises exposure and can mask taper emergence; when the infection resolves, clearance recovers and a delayed emergence transient appears that must not be read as relapse or taper failure. Recognising the interaction improves attribution and taper steering inside the withdrawal window - a modest, indirect (+1) with no effect on the withdrawal mechanisms themselves.",
+      "caveat": "Applies only to antipsychotic or serotonergic tapers in progress during an intercurrent illness."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "In chronic/persistent akathisia, symptom fluctuations are frequently attributed to disease trajectory when they are exposure transients; identifying the infection-linked spike prevents harmful escalation and removes one reversible amplifier of symptom severity, without affecting the entrenched substrate - marginal (+1)."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Hold-dose-during-febrile-illness rule for CYP-cleared antipsychotics with a narrow extrapyramidal margin",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Descriptive: suspend titration and escalation decisions until inflammation resolves."
+    },
+    {
+      "name": "Point-of-care level check when infection coincides with new akathisia or parkinsonism",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Descriptive: paired sick/well levels carry the diagnostic weight."
+    },
+    {
+      "name": "Mandatory post-recovery level recheck before accepting any dose change made during illness",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Descriptive: guards the second, iatrogenic spike."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Experimental endotoxin challenge in humans reduces hepatic CYP activity and raises exposure to CYP-cleared probe drugs by roughly a quarter to a third.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Effect of experimental endotoxemia on cytochrome P450 activity in humans",
+          "year": null,
+          "source_note": "human endotoxin-challenge CYP study, recalled without identifier",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.824Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Clozapine plasma levels rise substantially during infections, with toxicity reported; the same acute-phase biology extends to other CYP-cleared antipsychotics by inference.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Clozapine level elevation during febrile illness",
+          "year": null,
+          "source_note": "clozapine-infection level literature, recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.824Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "8453823",
+          "title": "Pharmacokinetics and pharmacodynamics of clozapine.",
+          "year": 1993,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.71, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Pharmacokinetics and pharmacodynamics of clozapine.",
+            "title_similarity": null,
+            "cosine": 0.7129,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Because symptom thresholds sit at defined D2 occupancy bands, a 25-50 percent transient clearance dip is arithmetically capable of crossing them in patients sitting near threshold.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "bridging inference from occupancy-threshold literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.824Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Temporary dose cuts during illness destabilise the primary illness if exposure was not actually rising",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Prefer hold-and-resume over cut-and-stay when feasible"
+    },
+    {
+      "risk": "Reactive dose escalation during illness creates a delayed overdose spike after CYP recovery",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Mandatory post-recovery recheck before accepting any escalation"
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "shares_target",
+      "note": "Opposite-sign disturbances of the same hepatic machinery: chronic induction with rebound versus acute suppression with spike.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "synergy",
+      "note": "Chemical and inflammatory CYP loads stack and must be audited together.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "clearance-decline-exposure-creep",
+      "type": "synergy",
+      "note": "Sepsis-era organ dysfunction stacks on cytokine suppression.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "prerequisite_for",
+      "note": "Illness-window emergence needs its own attribution branch.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "restlessness-misattribution-escalation-guard",
+      "type": "synergy",
+      "note": "The guard blocks the escalation reflex that turns a transient spike into a lasting overdose.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "pregnancy-postpartum-clearance-exposure-cliff",
+      "type": "same_final_common_path",
+      "note": "Both produce occupancy overshoot on a previously tolerated dose via clearance change; the postpartum window is where the two curves can stack.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "restlessness-misattribution-escalation-guard",
+      "type": "prerequisite_for",
+      "note": "The spike is dangerous mainly when misread as relapse; the attribution default is the operative safeguard against the dose-escalation compounding error.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "systemic-proinflammatory-driver-audit",
+      "type": "upstream_of",
+      "note": "Identifying the occult inflammatory source is the upstream step that predicts, dates and explains the exposure transient.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "clearance-decline-exposure-creep",
+      "type": "shares_target",
+      "note": "Both are clearance-side exposure modifiers acting on the same CYP determinants; inflammation is the acute, reversible arm of the same axis.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "cytokine-driven-dat-loss-terminal-dysregulation",
+      "type": "synergy",
+      "note": "The same cytokine milieu raises presynaptic exposure (CYP suppression) while impairing terminal dopamine clearance (DAT internalisation) - two arms destabilising striatal signalling in opposite directions within one episode.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "compensates_for",
+      "note": "Patients dosed at the low end of the occupancy corridor carry headroom to absorb an inflammatory spike without crossing the motor threshold.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "compensates_for",
+      "note": "Infection-modulated exposure transients are one of the confounders the emergence-attribution taxonomy must separate from true taper emergence.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "CRP or IL-6 trajectory paired with culprit trough level",
+    "temperature curve",
+    "prolactin spike as occupancy surrogate",
+    "liver synthetic markers",
+    "Serial antipsychotic trough level before, during and after intercurrent illness",
+    "CRP and IL-6 as the inflammatory-intensity readout",
+    "Barnes Akathisia Rating Scale trajectory aligned to the fever curve",
+    "Paraxanthine/caffeine ratio (CYP1A2 activity) and 4-beta-hydroxycholesterol (CYP3A4 activity)"
+  ],
+  "testable_predictions": [
+    "Paired sick-versus-well trough levels in the same patient show at least 25 percent elevation during febrile episodes in a majority of CYP1A2-cleared agent users",
+    "Akathisia onset clusters within three days of fever onset in exposed cohorts",
+    "Doses adjusted downward during illness rebound above baseline toxicity markers after recovery unless rechecked",
+    "In patients on a fixed antipsychotic dose, an intercurrent febrile illness with CRP above ~30 mg/L should produce a trough-level rise proportional to the degree of CYP1A2/3A4 suppression, with the level rise preceding any BARS-score change.",
+    "Agents cleared predominantly by CYP1A2 (clozapine, olanzapine) should show larger infection-associated exposure spikes than CYP3A4-dominant agents at equal inflammatory intensity.",
+    "Restlessness appearing one to two weeks after fever resolution in a recently dose-escalated patient should be attributable to the clearance-recovery transient rather than to relapse, and should not recur at the next infection if the dose has been corrected."
+  ],
+  "open_questions": [
+    "Which CYP isoforms and antipsychotics show the largest human inflammatory effect sizes?",
+    "Do NSAIDs or selective cytokine blockers attenuate the exposure spike clinically?"
+  ],
+  "differential_notes": "Mode retag rationale: the record describes an exposure phenomenon (cytokine-driven clearance suppression spiking steady-state exposure) and its containment; it neither restores the system toward baseline nor adds a suppressive second blockade, so 'restorative' inverted polarity semantics and 'unclear' is the honest tag within the fixed enum. Rating gradient: acute +3 because the spike is a direct, reversible acute-phenotype generator whose recognition prevents iatrogenic compounding; tardive and chronic +1 because only incremental blockade burden and attribution hygiene are affected; withdrawal +1 because the benefit is confined to interpreting infection-modulated tapers. The gradient tracks how directly the exposure transient maps onto each phenotype's own driver.",
+  "provenance": {
+    "created_at": "2026-08-26T23:34:57.683Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "pharmacokinetic-deprescribing",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T16:00:45.634Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p11:fix-contested-5._h6wrc-6"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_cytokine_cyp_suppression_transient_exposure_spike",
+  "scores": {
+    "breadth_score": 16.3,
+    "confidence": 0.47,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 12.8,
+    "translational_readiness": 0.6,
+    "discovery_value": 12.2,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+3 T+1 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+1 W+1 C+1 | POS=6 NEG=0 breadth=1 raw=6x1=6 breadth_score=16.3 conf=0.47 evid=0.05(mechanistic_inference) contra=0 => composite=12.8 translational=0.6 discovery=12.2"
+  },
+  "review_notes": [
+    "[run_20260827103425._h6wrc] CONTRADICTION (medium): Systematic field corruption: hazard and causative records across the PK slice (plus the core causative-lesion record itself) are tagged mechanism_mode 'restorative' while describing exposure overshoot, toxin formation or the primary blockade event. Additionally, serotonin-ht2a-receptor-antagonism carries system 'circadian_sleep' and lipophilic-beta-adrenoceptor-antagonism carries system 'pharmacokinetic' - both wrong. Any mode- or system-based filtering of this corpus will return garbage. -> Retag hazard/audit/causal records to 'unclear' (or introduce an 'exposure_phenomenon' mode); correct the two system labels; run a lint pass comparing mechanism_mode against one_line sentiment across all 1035 records.",
+    "[run_20260827185451._6m4yk] contest cleared: not re-flagged by latest review",
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (2 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 8453823 to evidence[1] (case_series_human, cosine 0.71) - pending promotion to verified; top-3 candidates: 8453823, 507205, 11041319"
+  ]
+}

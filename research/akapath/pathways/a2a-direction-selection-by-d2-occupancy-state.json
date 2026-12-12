@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "a2a-direction-selection-by-d2-occupancy-state",
+  "canonical_name": "Phenotype-contingent direction selection at striatal A2A: antagonism versus tone restoration gated by D2 occupancy and sensitivity state",
+  "aliases": [
+    "A2A direction adjudication",
+    "state-gated A2A pharmacology",
+    "A2A-D2 heteromer direction rule",
+    "adenosine-dopamine direction selection",
+    "blockade-versus-supersensitivity A2A routing",
+    "A2A direction adjudication rule",
+    "occupancy-gated A2A routing",
+    "A2A lever direction decision node"
+  ],
+  "one_line": "A routing rule that selects the direction of striatal A2A modulation from the D2 state: A2A antagonism for blockade-dominated states, A2A tone preservation or restoration for supersensitivity-dominated states.",
+  "system": "adenosinergic",
+  "secondary_systems": [
+    "dopaminergic",
+    "network_circuit",
+    "circadian_sleep"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "striatopallidal_indirect",
+    "corticostriatal_projection",
+    "gpe",
+    "stn"
+  ],
+  "targets": [
+    {
+      "symbol": "ADORA2A",
+      "name": "Adenosine A2A receptor",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Direction of modulation is the selected variable: antagonist in blockade-dominated states; withdrawal of antagonist load or agonist-tone restoration in supersensitivity-dominated states."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine D2 receptor",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "The gating variable: occupancy state (blocked versus unblocked) and sensitivity state (normal versus supersensitive) determine which A2A direction is helpful."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Within striatal A2A-D2 heteromers on indirect-pathway medium spiny neurons, A2A signalling opposes D2 signalling at the cAMP level (Gs versus Gi/o) and allosterically (A2A activation lowers D2 agonist affinity). Removing A2A tone therefore amplifies whatever D2 signalling exists; adding A2A tone suppresses it. Which manipulation helps depends entirely on whether D2 signalling is deficient relative to receptor adaptation (blockade-dominated) or excessive (supersensitivity-dominated).",
+    "cellular": "In blockade-dominated states, A2A antagonism restores cAMP/PKA balance in enkephalinergic MSNs whose D2 braking has been pharmacologically removed. In supersensitivity-dominated states, the same manipulation potentiates signalling through an upregulated D2 population, whereas preserving or restoring A2A tone re-engages the endogenous counterweight.",
+    "circuit": "Blockade-dominated: indirect-pathway overdrive from dorsal striatum through GPe and STN is relieved by A2A antagonism, lowering SNr/GPi output. Supersensitivity-dominated: indirect-pathway output is already suppressed; further A2A antagonism deepens the suppression and favours hyperkinetic phenomena, while A2A tone restoration partially re-tensions the indirect pathway.",
+    "symptom": "In the blockade-dominated acute presentation the rule routes to the manipulation that relieves motor restlessness; in the supersensitivity-dominated tardive presentation it withholds the manipulation that would amplify hyperkinetic phenomena and the dopaminergic-salience component of the urge. The subjective component is expected to track the motor arm only partially in both states.",
+    "chain": [
+      "Attribute the D2 state from agent, dose, time-since-change and emergence pattern (blockade-dominated versus supersensitivity-dominated)",
+      "Blockade-dominated state: select A2A antagonism to disinhibit D2 signalling on overdriven indirect-pathway MSNs",
+      "Supersensitivity-dominated state: withhold A2A antagonism, withdraw methylxanthine load, and consider A2A tone restoration as counterweight",
+      "State-matched direction prevents the sign inversion that makes A2A antagonism helpful acutely and hazardous in tardive",
+      "Assign the D2 occupancy/sensitivity state (blockade-dominated versus supersensitivity-dominated)",
+      "Blockade-dominated states route to A2A antagonism, lifting the adenosinergic opposition to blocked D2 on indirect-pathway MSNs",
+      "Supersensitivity-dominated states route to A2A tone restoration, re-engaging the heteromer counterweight on hypersensitive D2",
+      "Parkinsonism-coexistence and dorsal-versus-ventral compartment screens gate the tardive and chronic routing",
+      "Correctly routed, the selected pole trims indirect-pathway drive and reduces motor restlessness; misrouting inverts the sign"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "motor",
+    "onset_estimate": "decision rule; effect latency follows the routed intervention",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The gating variable has no validated bedside marker: D2 occupancy is inferred from dose, agent and time-since-change, and supersensitivity has no clinical test. Misclassification routes a supersensitivity-dominated patient to the hazard arm or a blockade-dominated patient to needless xanthine withdrawal, so the rule's value is bounded by the accuracy of a crude inference. It is also a routing construct, not a treatment: it earns its ratings by preventing sign errors, and a wrong state model would institutionalise them."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "Acute akathisia is blockade-dominated: the rule selects the antagonism pole (A2A-Gs opposition to blocked D2 on indirect-pathway MSNs), the same direction as adenosine-a2a-receptor-antagonism (+4). The rule is rated +2 rather than +4 because its value is the routed outcome including the screens it must run (parkinsonism coexistence, terminal glutamate-facilitation cost, sleep-pressure cost); rating it at the arm record's level would double-count the pole. First-principles re-derivation confirms +2 with the gating made explicit.",
+      "caveat": "Rating reflects the antagonism pole; the tone pole rates -2 in this phenotype (see the repaired a2a-d2-heteromer-allosteric-targeting).",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Tardive akathisia is supersensitivity-dominated: the rule selects the tone-restoration pole, matching a2a-agonism-supersensitivity-counterweight (+2) and inverting the antagonism pole's hazard (main record T-1; supersensitivity-conditional guard rail T-2). The rating is bounded by two screens the rule must pass before the pole is safe: the parkinsonism-coexistence screen (a2a-agonism-parkinsonian-coexistence-cost-arm, T-1) and the desensitisation guard rail. First-principles re-derivation confirms +2 with the gates now explicit rather than assumed.",
+      "caveat": "Tone-restoration pole only; requires a negative parkinsonism-coexistence screen and a dorsal-compartment-dominant, motor-dominant presentation; ventral or subjective-dominant cases route away (ventral-striatal-a2a-agonism-dysphoria-arm).",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "Withdrawal is the phenotype where the rule must split by arm: the revealed-supersensitivity arm favours the tone pole (+1), while the co-installed A2A upregulation feeding terminal glutamate facilitation favours the antagonism pole (+2, per a2a-terminal-facilitation-of-withdrawal-glutamate-rebound and striatal-a2a-upregulation-under-chronic-d2-blockade W+2). The routed net is modestly positive and arm-dependent; the rule's value here is forcing the two-arm decomposition rather than issuing a single direction.",
+      "caveat": "Applies to D2-antagonist withdrawal only; SSRI/SNRI, gabapentinoid and GABAergic withdrawals have no D2-supersensitivity arm for this lever.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Chronic presentations mix substrate and are frequently subjective-dominant, where the ventral A2A agonism dysphoria arm (ventral-striatal-a2a-agonism-dysphoria-arm) is an active hazard the rule cannot currently exclude without compartment imaging, and the restorative counterweight hypothesis is untested. First-principles re-derivation downgrades the previous +2 to +1: the rule's chronic value is real but conditional on a dorsal-compartment-dominant, motor-dominant presentation.",
+      "caveat": "Only where dorsal motor-dominant substrate is demonstrated or strongly suspected; subjective-dominant chronic cases are contraindicated-direction until compartment gating is available.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured D2-state attribution instrument (agent, dose, occupancy estimate, time-since-change, emergence-pattern taxonomy)",
+      "kind": "other",
+      "availability": "nonpharmacological",
+      "notes": "The operational front end of the rule; borrows the emergence-pattern taxonomy from taper-phase-emergence-attribution."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The sign of A2A modulation in basal-ganglia disorders inverts with D2 signalling state: A2A antagonists are anti-parkinsonian in hypodopaminergic and blockade states, whereas caffeine exacerbates vacuous chewing movements in chronic neuroleptic rodent models - the same state-gated inversion the corpus already encodes for 5-HT2C direction selection.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "State-dependent direction selection at receptor systems opposing striatal dopamine signalling (A2A-D2 heteromer and 5-HT2C analogues)",
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.687Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "Caffeine co-exposure worsens and A2A agonists attenuate haloperidol-induced vacuous chewing movements, demonstrating that the helpful A2A direction inverts between the blockade and supersensitivity phases of neuroleptic exposure.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Adenosine A2A receptor ligand effects on neuroleptic-induced vacuous chewing movements in rats",
+          "source_note": "recall of rodent tardive-model literature; PMID not reliably recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.687Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "11779040",
+          "title": "Effect of 5-HT1A and 5-HT2A/2C receptor modulation on neuroleptic-induced vacuous chewing movements.",
+          "year": 2001,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.75, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.814Z",
+            "actual_title": "Effect of 5-HT1A and 5-HT2A/2C receptor modulation on neuroleptic-induced vacuous chewing movements.",
+            "title_similarity": null,
+            "cosine": 0.752,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misclassification of the D2 state routes a supersensitivity-dominated patient to A2A antagonism, the converged family hazard",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Default to hazard-side routing when state is uncertain; treat recent dose reduction and hyperkinetic phenomena as supersensitivity-dominant until proven otherwise."
+    },
+    {
+      "risk": "The rule could be read as endorsing caffeine cessation universally, unmasking parkinsonian stiffness in patients with residual blockade",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Route by state; in blockade-dominated states the A2A-antagonist component of caffeine is not the target of removal."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "htr2c-direction-selection-by-d2-occupancy-state",
+      "type": "synergy",
+      "note": "Parallel direction-selection rules for the two major brake systems on striatal dopamine; jointly they implement state-gated pharmacology across the serotonergic and adenosinergic families.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "adenosine-a2a-receptor-antagonism",
+      "type": "downstream_of",
+      "note": "The selective-antagonism record is the blockade-arm implementation of this rule; its converged tardive -1 is the rule's tardive hazard arm.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "a2a-agonism-supersensitivity-counterweight",
+      "type": "downstream_of",
+      "note": "The tone-restoration record is the supersensitivity-arm implementation.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "nonselective-xanthine-adenosine-antagonism",
+      "type": "downstream_of",
+      "note": "The xanthine guard-rail is the family-wide instance of the rule: nonselective agents cannot be steered to the blockade arm, so they default to the hazard side wherever supersensitivity may be present.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "prerequisite_for",
+      "note": "The state model this rule routes on; without a supersensitivity model there is nothing to adjudicate.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "synergy",
+      "note": "Pharmacodynamic challenge refines the state inference the rule requires.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "caffeine-challenge-a2a-phenotype-probe",
+      "type": "synergy",
+      "note": "A low-dose caffeine probe operationalises the A2A-gain and arousal-arm separation the rule needs.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "caffeine-cessation-adenosinergic-restoration",
+      "type": "downstream_of",
+      "note": "Load removal is the actionable output of the rule's supersensitivity arm.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "prerequisite_for",
+      "note": "Challenge probing is one of the few ways to estimate the state variable the rule consumes.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "htr2c-direction-selection-by-d2-occupancy-state",
+      "type": "redundant_with",
+      "note": "Parallel state-gated direction rule at a different receptor; the two should be administered together.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "parkinsonism-akathisia-coexistence-direction-conflict",
+      "type": "compensates_for",
+      "note": "Both adjudicate direction conflicts created by mixed D2 regimes.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "prerequisite_for",
+      "note": "Emergence-pattern classification feeds the state variable during tapers.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "striatal-a2a-availability-pet-stratification",
+      "type": "shares_target",
+      "note": "A2A imaging supplies the receptor-side half of the state assessment.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "a2a-d2-heteromer-allosteric-targeting",
+      "type": "prerequisite_for",
+      "note": "The repaired heteromer record is pinned to the tone pole this rule assigns to supersensitivity states; the rule gates its deployment.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "bivalent-a2a-antagonist-d2-agonist-ligands",
+      "type": "prerequisite_for",
+      "note": "The antagonist-pole heteromer strategy is the rule's acute-state arm, carved out of the heteromer record during repair.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "adenosine-a2a-receptor-antagonism",
+      "type": "prerequisite_for",
+      "note": "The plain antagonism pole the rule routes in blockade-dominated states.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "a2a-agonism-supersensitivity-counterweight",
+      "type": "prerequisite_for",
+      "note": "The plain tone pole the rule routes in supersensitivity states.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "downstream_of",
+      "note": "The D2 sensitivity-state assignment is the rule's primary input.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "downstream_of",
+      "note": "Pharmacodynamic challenge supplies the state assignment the rule consumes.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "a2a-agonist-challenge-counterweight-response-probe",
+      "type": "downstream_of",
+      "note": "Dynamic A2A-side state probe feeding the rule.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "a2a-terminal-facilitation-of-withdrawal-glutamate-rebound",
+      "type": "opposes_in_phenotype",
+      "note": "The terminal arm argues the antagonism pole in withdrawal, opposing the tone routing; the rule's W+1 encodes the two-arm decomposition.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "striatal-a2a-upregulation-under-chronic-d2-blockade",
+      "type": "upstream_of",
+      "note": "The co-installed A2A upregulation is a competing arm that shifts the withdrawal routing toward antagonism.",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "ventral-striatal-a2a-d2-heteromer-subjective-driver",
+      "type": "shares_target",
+      "note": "Ventral-compartment arm the rule must route separately from the dorsal motor arm.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "ventral-striatal-a2a-tone-elevation-subjective-arm",
+      "type": "shares_target",
+      "note": "The tone pole's ventral and subjective decomposition.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.4
+    },
+    {
+      "slug": "a2a-lever-direction-conflict-in-parkinsonism-coexistence",
+      "type": "prerequisite_for",
+      "note": "Edge-case extension: in coexistence states the rule's single-direction output is insufficient.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "caffeine-a2a-tone-confound-audit",
+      "type": "compensates_for",
+      "note": "Standing caffeine tone-trim shifts the effective tone the rule assumes; the audit corrects the input.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "d2-compartment-attribution-family-rule",
+      "type": "downstream_of",
+      "note": "Compartment attribution precedes direction selection.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "chronic-akathisia-depletion-component-decoupling",
+      "type": "downstream_of",
+      "note": "Component decomposition determines whether either pole has a target in chronic states.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.4
+    },
+    {
+      "slug": "adenosine-a2a-receptor-antagonism",
+      "type": "shares_target",
+      "note": "Antagonism-pole implementation for blockade-dominated states; the rule's acute routing defers to it.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "a2a-agonism-supersensitivity-counterweight",
+      "type": "shares_target",
+      "note": "Tone-restoration-pole implementation for supersensitivity-dominated states; the rule's tardive routing defers to it.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "a2a-lever-direction-conflict-in-parkinsonism-coexistence",
+      "type": "compensates_for",
+      "note": "The coexistence screen the rule must pass before the tone pole is safe; the cost arm bounds the rule's tardive rating.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "ventral-striatal-a2a-agonism-dysphoria-arm",
+      "type": "opposes_in_phenotype",
+      "note": "The ventral hazard that caps the rule's chronic rating and forces compartment gating.",
+      "phenotypes": [
+        "chronic",
+        "tardive"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "a2a-antagonism-supersensitivity-counterweight-removal-hazard",
+      "type": "opposes_in_phenotype",
+      "note": "The hazard the rule's routing prevents; supersensitivity-conditional pole decomposition of the main antagonism record.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "state-gated-direction-selection-family-rule",
+      "type": "downstream_of",
+      "note": "This record is the A2A instance of the family rule.",
+      "confidence": 0.85
+    }
+  ],
+  "biomarkers": [
+    "Striatal D2 BPND by PET or occupancy inferred from agent, dose and time-since-change",
+    "Emergence-pattern attribution (unmasking decay curve versus relapse insidiousness)",
+    "Hyperkinetic phenomenon inventory (dyskinesia co-occurrence)",
+    "Striatal A2A availability PET ([11C]SCH442416 / [11C]TMSX)",
+    "cumulative D2-occupancy exposure history",
+    "washout-interval clock since last high-affinity D2 exposure",
+    "[11C]PHNO or [11C]raclopride D2 availability where feasible",
+    "Paired D2 (fallypride or PHNO) and A2A (SCH442416/TMSX) BPND panel",
+    "Caffeine-challenge restlessness delta",
+    "ADORA2A rs5751876 genotype",
+    "Serum caffeine and theophylline at assessment"
+  ],
+  "testable_predictions": [
+    "In a chronic-haloperidol rodent design, caffeine will attenuate catalepsy during ongoing blockade but exacerbate vacuous chewing movements after withdrawal - a within-subject double dissociation predicted by the rule.",
+    "Istradefylline-class agents will ameliorate antipsychotic-induced parkinsonian akathisia during ongoing D2 blockade but exacerbate hyperkinetic phenomena after dose reduction, in proportion to estimated occupancy change.",
+    "Across the corpus, A2A-antagonist-direction records should show negative tardive ratings and positive acute ratings, and agonist-direction records the mirror image; the converged family now satisfies this and future additions should be checked against it.",
+    "Across the corpus, A2A-antagonist benefit should correlate negatively with time since high-D2-affinity exposure ceased.",
+    "Prospective application of the rule should reduce wrong-direction A2A prescriptions relative to phenotype-blind use.",
+    "Patients classified transitional should show the weakest and most variable A2A-antagonist responses.",
+    "Within-subject crossover: an A2A agonist challenge worsens restlessness under full D2 blockade and attenuates it in demonstrated supersensitivity - the sign flip is the rule's core falsifiable claim.",
+    "Patients with high striatal A2A BPND (upregulated) should show antagonism-pole benefit in the withdrawal window; those with fallen A2A BPND should show tone-pole benefit.",
+    "Peak-versus-trough D2 occupancy should flip the A2A-lever response sign within the same subject across the dosing day."
+  ],
+  "open_questions": [
+    "Does A2A-antagonist co-exposure during chronic D2 blockade accelerate or retard the emergence of D2 supersensitivity (a prevention question distinct from the treatment ratings here)?",
+    "Is there a bedside marker of the blockade-versus-supersensitivity balance better than dose, agent and time-since-change heuristics?",
+    "Do A2A receptor densities remain elevated years after antipsychotic discontinuation, i.e. is the counterweight still present to preserve?",
+    "What minimum evidence package defines each D2 state at the bedside?",
+    "How quickly does the state variable move during a supervised taper?",
+    "Can the D2 occupancy and sensitivity state be assigned reliably enough per patient to make the routing safe, given that occupancy is not measured in routine care?",
+    "How should the rule route mixed states in which the supersensitivity and A2A-upregulation arms coexist?",
+    "Does within-day occupancy oscillation require time-windowed lever deployment?"
+  ],
+  "differential_notes": "Repair note (contested-flag resolution): this record and a2a-d2-heteromer-allosteric-targeting were converged on the reading that the heteromer lever's polarity is D2-state-dependent - tone-elevation pole for supersensitivity states (tardive, withdrawal, chronic), antagonism pole for blockade states (acute). The heteromer record is pinned to the tone pole; the antagonist pole now lives in bivalent-a2a-antagonist-d2-agonist-ligands; both records' rationales state this reading. The ratings differ across phenotypes because the correct pole differs: the rule routes antagonism in acute (pole value +2 to +4, tone -2), tone in tardive (pole +2, antagonism -1), a forced two-arm split in withdrawal (tone +1 versus antagonism +2 on the terminal-glutamate ledger, net +1), and the restorative tone pole in chronic (+2 best-case, +1 implementation-level, with interoceptive-dominant cases unaddressable by either pole). Strongest counter-argument to the rule itself: the D2 occupancy and sensitivity state is not directly knowable in routine care, the two arms can coexist in one patient, and within-subject occupancy oscillates across the dosing day, so a misrouting is actively harmful in the wrong direction.",
+  "provenance": {
+    "created_at": "2026-08-27T08:30:30.039Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "fix-contested-0._7ae6y-6",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-28T23:59:33.566Z",
+    "revision": 4,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "dedup_20260827120137._5hlin",
+      "run_20260826100454._pkxis_p13:fix-contested-3._kgc9w-3",
+      "run_20260826100454._pkxis_p17:fix-contested-8._pf5uz-2"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_a2a_direction_selection_by_d2_occupancy_state",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.49,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 15.3,
+    "translational_readiness": 0.8,
+    "discovery_value": 14.6,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+1 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.49 evid=0.05(mechanistic_inference) contra=0 => composite=15.3 translational=0.8 discovery=14.6"
+  },
+  "review_notes": [
+    "[dedup_20260827120137._5hlin] absorbed duplicate a2a-engagement-direction-state-gating (ratings/mechanism discarded, cited evidence carried)",
+    "[run_20260828011223._kgc9w] CONTRADICTION (medium): a2a-d2-heteromer-allosteric-targeting rates acute +3 by raising A2A tone to restore D2 signalling efficiency, while the family's own direction-selection record (a2a-direction-selection-by-d2-occupancy-state) and adenosine-a2a-receptor-antagonism rate A2A-tone-elevation tardive-favourable / acute-unfavourable, and a2a-agonism-supersensitivity-counterweight confirms that raising A2A tone suppresses D2 signalling. The heteromer-targeting record's acute +3 therefore points the heteromer in the direction the family rule assigns to the opposite phenotype. -> Re-rate a2a-d2-heteromer-allosteric-targeting per D2 state (supersensitivity-positive, blockade-negative) or mark its acute +3 as conditional on a partial-agonist-occupied D2 population and say so in the caveat field.",
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[run_20260828063308._pf5uz] CONTRADICTION (medium): serotonin-ht2a-receptor-antagonism is a straight 5-HT2A-antagonism record whose system field is 'circadian_sleep' — a metadata error that will corrupt any system-based slicing. Substantively it overlaps two direction-selection records without carrying their state-gating, so a reader could apply its (restorative) rating in supersensitivity-dominated states where the direction-selection records predict the supply arm is hazardous. -> Correct the system field to serotonergic and either merge this record into the 5-HT2A gain-amplifier family rule or add the same D2-state gating caveat the direction-selection records carry.",
+    "[run_20260829013538._dubpc] contest cleared: not re-flagged by latest review",
+    "[akagrid backfill] attached PMID 11779040 to evidence[1] (animal_adjacent, cosine 0.75) - pending promotion to verified; top-3 candidates: 11779040, 8923569, 9134151"
+  ]
+}

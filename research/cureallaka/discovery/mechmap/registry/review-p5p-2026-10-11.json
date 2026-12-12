@@ -1,0 +1,59 @@
+{
+ "schema": "mechmap/p5p-review/v1",
+ "authority": "owner-delegated (maintainer-delegated). Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "effect": "decisions on P5p's final report (HANDOFF-2026-10-11.md §10); registry/validation-amendment-1.json carries the rule changes; the P5o brief is written from these decisions",
+ "verification_by_the_orchestrator": {
+  "acceptance_rerun": "py -B MM/engine/val1/selftest.py → selftest PASS (225 checks); MM/engine/v8/selftest.py → selftest PASS (131 checks); engine/val1/run.py --check → 'run --check: identical' (exit 0, 1 min 44 s); roles.py --check and report.py --check → identical",
+  "recomputed": "starts 168 (92 from P5Q + 76 added) from runs/P5P/starts.json; candidates 233 (PROTEIN 160, VAR 39, FAMILY 31, CHEBI 2, GO 1) from candidates.json; n_N1 = floor(21600 / (41.579 + 0.017)) = 519 and n_N2 = 1000 from timings.json: all equal the worker's report",
+  "blinding": "the orchestrator read roles, starts, candidates by kind, coverage by role, sizes, the V-A frame by route and timings; no file of P5p holds a vector value, gate verdict, null value or shortlist"
+ },
+ "decisions": [
+  {
+   "id": "P5P-D1",
+   "question": "G1 cannot be assessed (diphenhydramine, the only anticholinergic control left after precedence, reaches no construct)",
+   "decision": "ACCEPT_UNASSESSABLE: G1 is UNASSESSABLE for every candidate and the report says why",
+   "recorded_for_after_B": "an anticholinergic control with paths in the pool (for example biperiden or benztropine through R1-ChEMBL), after the C-literature names its form and route"
+  },
+  {
+   "id": "P5P-D2",
+   "question": "role drugs with no start (iloperidone, clonazepam, propoxyphene, pyridoxine, gabapentin enacarbil); xanomeline reaches no construct",
+   "decision": "ACCEPT_AS_COVERAGE: calibration lists the TREAT drugs among them as NO_START; E_neg rests on chlorpromazine and sertindole; both limits are printed beside every E_neg and calibration table"
+  },
+  {
+   "id": "P5P-D3",
+   "question": "lurasidone, asenapine and flunarizine each get an OTHER class, which can widen G5 breadth",
+   "decision": "AMEND: OTHER classes never count toward G5 or the two-class criterion (validation-amendment-1.json other_classes)",
+   "reason": "the three fell to OTHER through gaps in the pool's start rule and in ChEBI roles, not through a distinct mechanism; lurasidone is a member of ChEBI's dopaminergic antagonist class. Counting them would let a classification gap pass a breadth gate. This makes a candidate harder to shortlist and was decided before any real-graph value exists"
+  },
+  {
+   "id": "P5P-D4",
+   "question": "interpretations that could change a result (I9-3, I9-4, I9-6, I9-9, I9-13, I9-16, I9-17, I9-20)",
+   "decision": "ADOPT_ALL: I9-1 to I9-21 become registered rules (validation-amendment-1.json interpretations); each is conservative as logged, and I9-20's bound hits are counted per network"
+  },
+  {
+   "id": "P5P-D5",
+   "question": "the proposed counts and the timing caveat (16 workers; a rewired network may cost more)",
+   "decision": "REGISTER n_N1 519 and n_N2 1000 WITH A WALL-TIME GUARD: N1 runs in seed order and stops after the last complete network if its wall time reaches 24 h (at least 200, else N1_INFEASIBLE); the guard depends on time only"
+  },
+  {
+   "id": "P5P-D6",
+   "question": "V-A for routes with no sentence (R1-ChEMBL 56, R1-UniProt-CA 1 in the frame)",
+   "decision": "DATABASE_RECHECK: every frame statement of those routes is re-checked against its live record ($0), against the R1 floor; the panel samples R1-SIGNOR (4), R2 (60) and R3 (60)"
+  },
+  {
+   "id": "P5P-D7",
+   "question": "the registration list (SPEC.md and the GtoPdb files)",
+   "decision": "ADD SPEC.md, validation-amendment-1.json and this review; the GtoPdb files are covered by the sha256 in the registered starts files"
+  },
+  {
+   "id": "P5P-D8",
+   "question": "push",
+   "decision": "PUSH after the privacy check, the secret scan and the 20 MB check"
+  },
+  {
+   "id": "P5P-D9",
+   "question": "what next",
+   "decision": "WRITE_AND_DISPATCH_P5O: registration, V-A ($8 box), the registered run with its nulls, the time slice and the report; long null computations run detached and the worker may end PARTIAL while they run; P6 stays with the owner"
+  }
+ ]
+}

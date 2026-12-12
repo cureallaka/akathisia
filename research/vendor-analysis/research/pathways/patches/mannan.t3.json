@@ -1,0 +1,524 @@
+{
+ "patch_version": "1.0",
+ "compound": "Alpha-mannan (yeast/Candida cell wall α-mannan)",
+ "add_nodes": [
+  {
+   "id": "pn_oral_prebiotic",
+   "label": "Oral prebiotic yeast mannan / mannan-rich fraction (MOS)",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Ingested (non-immunizing) route. Distinct pharmacology from parenteral PAMP exposure: acts as a non-digestible fermentable fiber reaching the colon; basis of the gut-microbiota/gut-brain branch. Supported by a human RCT and animal supplementation studies."
+  },
+  {
+   "id": "pn_microbiota",
+   "label": "Gut microbiota / fecal metabolome modulation",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "UBERON": null
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Colonic fermentation of yeast mannan shifts microbial composition and fecal metabolites; measured by fecal metabolomics in the human RCT. Presumed upstream of gut-brain and gut-barrier effects."
+  },
+  {
+   "id": "pn_sleep_clin",
+   "label": "Improved sleep quality (reduced N3 sleep latency)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Human RCT endpoint. Mechanistically SEPARATE from the immune biphasic-cytokine sleep node pn_sleep (p23): here the route is oral/prebiotic, not systemic PAMP signaling."
+  },
+  {
+   "id": "pn_bowel",
+   "label": "Improved bowel habits / gut health",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Co-primary endpoint of the prebiotic yeast-mannan RCT."
+  },
+  {
+   "id": "pn_gut_gene",
+   "label": "Intestinal gene-expression modulation (offspring)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Maternal dietary yeast mannan-rich fraction alters piglet intestinal transcriptome (barrier/immune genes). Concrete expression-level (transcriptomic) effect of oral mannan — fills a gap flagged in prior searched_not_found."
+  },
+  {
+   "id": "pn_suicide",
+   "label": "Recent suicide attempt / serious mental illness (ASCA association)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {
+    "MedDRA": null
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "ASSOCIATION only, from a pilot case-control: anti-yeast-mannan antibodies (ASCA) elevated in recent suicide attempters with serious mental illness. Not causal; ASCA is a marker of gut-barrier/immune activation, not proof mannan drives the phenotype."
+  },
+  {
+   "id": "pn_lympho_atopic",
+   "label": "HLA-DR-dependent T-cell lymphoproliferation (atopic)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "In yeast-sensitized atopic eczema, mannan drives HLA-DR-restricted lymphoproliferative responses alongside high specific IgE. Contrasts with the suppressive oligosaccharide branch (p29): native mannan is stimulatory in sensitized atopics."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p36",
+   "source": "pn_oral_prebiotic",
+   "target": "amannan",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral ingestion as prebiotic fiber",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized, double-blind, placebo-controlled trial in healthy adults",
+    "citations": [
+     {
+      "id": "PMID:38201970",
+      "title": "Effects of Prebiotic Yeast Mannan on Gut Health and Sleep Quality in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Study",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Establishes the oral/prebiotic route as a distinct delivery context."
+  },
+  {
+   "id": "p37",
+   "source": "amannan",
+   "target": "pn_microbiota",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral prebiotic dosing",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "colonic fermentation",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "fecal metabolomics within RCT",
+    "citations": [
+     {
+      "id": "PMID:38201970",
+      "title": "Effects of Prebiotic Yeast Mannan on Gut Health and Sleep Quality in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Study",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Fecal metabolome shift is a biomarker; specific taxa/SCFA mediators not fully resolved."
+  },
+  {
+   "id": "p38",
+   "source": "amannan",
+   "target": "pn_sleep_clin",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "N3 (SWS) sleep latency",
+    "value": "improved vs placebo",
+    "unit": "objective sleep measure",
+    "assay": "RCT, healthy adults",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral prebiotic dosing",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "gut-brain axis (presumed)",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized double-blind placebo-controlled trial",
+    "citations": [
+     {
+      "id": "PMID:38201970",
+      "title": "Effects of Prebiotic Yeast Mannan on Gut Health and Sleep Quality in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Study",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Strongest human evidence in the whole graph for any mannan phenotype; mechanism (gut-brain) not molecularly established. Distinct from immune sleep edge p23."
+  },
+  {
+   "id": "p39",
+   "source": "pn_microbiota",
+   "target": "pn_sleep_clin",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "gut-brain signaling",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "SCFA / vagal / serotonergic gut-brain signaling (postulated)",
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inferred bridge; RCT did not prove the mediator",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic bridge: prebiotic microbiota/metabolome change is the presumed cause of the sleep effect, but causal mediation was not demonstrated in the RCT."
+  },
+  {
+   "id": "p40",
+   "source": "amannan",
+   "target": "pn_bowel",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral prebiotic dosing",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "colonic fermentation / microbiota",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized double-blind placebo-controlled trial",
+    "citations": [
+     {
+      "id": "PMID:38201970",
+      "title": "Effects of Prebiotic Yeast Mannan on Gut Health and Sleep Quality in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Study",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p41",
+   "source": "amannan",
+   "target": "pn_gut_gene",
+   "type": "expression_up",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "maternal dietary supplementation, gestation/lactation",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "pig",
+    "system": "piglet intestinal transcriptome after maternal yeast mannan-rich fraction",
+    "citations": [
+     {
+      "id": "PMID:25482612",
+      "title": "Intestinal gene expression profiles of piglets benefit from maternal supplementation with a yeast mannan-rich fraction during gestation and lactation",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign 0 because direction is mixed (both up- and down-regulated barrier/immune genes). Concrete oral-mannan expression-level effect; 'mannan-rich fraction' is a yeast cell-wall preparation, not purified α-mannan."
+  },
+  {
+   "id": "p42",
+   "source": "asca",
+   "target": "pn_suicide",
+   "type": "worsens",
+   "sign": 1,
+   "quant": {
+    "metric": "ASCA in recent suicide attempters vs non-psychiatric controls",
+    "value": "significantly elevated (adjusted)",
+    "unit": "antibody level",
+    "assay": "pilot case-control",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "serious mental illness, recent attempt",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "pilot case-control (small, uncontrolled for reverse causation)",
+    "citations": [
+     {
+      "id": "PMID:28505469",
+      "title": "The association between immune markers and recent suicide attempts in patients with serious mental illness: A pilot study",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ASSOCIATION, not causation. ASCA co-elevated with anti-gliadin and anti-LPS — a nonspecific gut-barrier/immune-activation signature; mannan is not shown to drive suicidality."
+  },
+  {
+   "id": "p43",
+   "source": "amannan",
+   "target": "pn_lympho_atopic",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "non-atopic subjects",
+    "note": "response is HLA-DR-dependent and confined to yeast-sensitized AEDS"
+   },
+   "condition": {
+    "applies_when": "yeast-sensitized atopic eczema/dermatitis syndrome",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "HLA-DR-restricted antigen presentation",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "PBMC lymphoproliferation, atopic eczema cohort",
+    "citations": [
+     {
+      "id": "PMID:12580811",
+      "title": "HLA-DR-dependent increased mannan-induced lymphoproliferative response in atopic eczema dermatitis syndrome",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reinforces the allergy/hypersensitivity branch; native mannan is stimulatory here, opposite to the suppressive oligosaccharide branch (p29)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p23",
+   "field": "notes",
+   "from": "Basis: IL-1β/TNF are physiological NREM regulators; dose-dependent direction.",
+   "to": "Basis: IL-1β/TNF are physiological NREM regulators; dose-dependent direction. NOTE: a human RCT (PMID:38201970) shows ORAL prebiotic yeast mannan improves sleep quality / N3 sleep latency, but via a gut-microbiota (gut-brain) route (edges p38/p39), NOT this systemic-cytokine mechanism — the two sleep pathways are mechanistically distinct and should not be merged.",
+   "reason": "New human RCT establishes a real, oppositely-routed sleep benefit; prevents mis-attributing the clinical effect to the inferred immune pathway.",
+   "citations": [
+    {
+     "id": "PMID:38201970",
+     "title": "Effects of Prebiotic Yeast Mannan on Gut Health and Sleep Quality in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Study",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p26",
+   "field": "evidence.citations",
+   "from": "[Savolainen 2005 atopic eczema IgE/SPT]",
+   "to": "add {id:'PMID:12580811', title:'HLA-DR-dependent increased mannan-induced lymphoproliferative response in atopic eczema dermatitis syndrome', year:2003}",
+   "reason": "Second human cohort confirms highly elevated mannan-specific IgE in yeast-sensitized atopic eczema, strengthening the IgE-hypersensitivity edge.",
+   "citations": [
+    {
+     "id": "PMID:12580811",
+     "title": "HLA-DR-dependent increased mannan-induced lymphoproliferative response in atopic eczema dermatitis syndrome",
+     "year": 2003
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior patch — expression-level and gut-brain effects of ORAL mannan",
+   "detail": "Prior searched_not_found implied no primary expression-level or behavioral data for mannan beyond immune extrapolation. This is now partly corrected: PMID:25482612 (pig, E3) shows maternal oral yeast mannan alters offspring intestinal gene expression, and PMID:38201970 (human RCT, E1) shows oral prebiotic mannan improves sleep quality and bowel habits via the gut microbiota. These are prebiotic/gut-brain effects, not the neurotransmitter-enzyme regulation still not found."
+  },
+  {
+   "topic": "Direct mannan regulation of monoamine/hormone-synthesizing enzymes (still not found)",
+   "detail": "None of the 14 papers demonstrates α-mannan acting on tyrosine hydroxylase, MAO, COMT, tryptophan hydroxylase, or on hormone biosynthesis. The sleep RCT (38201970) did not identify a neurotransmitter mediator; the ASCA-suicide paper (28505469) is an antibody association, not an enzyme/transmitter mechanism."
+  },
+  {
+   "topic": "Physiological human/mammalian target from the flagged lectin-binding papers",
+   "detail": "Yeast-mannan binding to concanavalin A (14980831), FLO1 yeast flocculins (7040343), boar seminal plasma proteins (15288192) and bovine conglutinin (8573143) are real binding events but not human druggable/physiological targets (plant lectin, fungal self-adhesion, porcine reproductive protein, bovine collectin with no functional human ortholog). No new host-target edges warranted."
+  },
+  {
+   "topic": "Novel mannan-specific mechanism from off-target/antibiotic and methods papers",
+   "detail": "Pradimicin/BMY-28864 (8436548) describes the antibiotic's mannan binding, not a mannan mechanism (other compound — excluded). Bacterial 1,6-α-mannanase (11055417), lectin affinity-purification microspheres (25339319) and a daylily plant lectin (23808307) are reagent/enzyme biology, not mammalian pharmacology. IL-8 gingival-epithelial study (16545602) used whole C. albicans, not purified mannan, so effects cannot be attributed to α-mannan."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:38201970",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human RCT (E1) of oral prebiotic yeast mannan improving sleep quality/N3 latency and bowel habits with fecal metabolomics; established a new gut-microbiota/gut-brain branch (nodes pn_oral_prebiotic, pn_microbiota, pn_sleep_clin, pn_bowel; edges p36-p40) and revised p23."
+  },
+  {
+   "pmid": "PMID:28505469",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human pilot (E2) showing ASCA (anti-yeast-mannan antibodies) elevated in recent suicide attempters; added association edge p42 to node pn_suicide, explicitly flagged non-causal and nonspecific (co-elevated anti-gliadin/anti-LPS)."
+  },
+  {
+   "pmid": "PMID:42509727",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Systematic review, not primary evidence; it cites the yeast-mannan N3-sleep finding but adds nothing citable beyond PMID:38201970."
+  },
+  {
+   "pmid": "PMID:14980831",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Glycoclusters inhibiting mannan-concanavalin A binding; ConA is a plant lectin assay tool, not a physiological human target. No mechanism edge."
+  },
+  {
+   "pmid": "PMID:11055417",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cloning of a Bacillus bacterial 1,6-α-mannanase that degrades mannan backbone; microbial enzyme biology, not host pharmacology."
+  },
+  {
+   "pmid": "PMID:7040343",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Yeast FLO1 flocculin binding cell-wall α-mannan (self-adhesion); fungal cell biology, irrelevant to mammalian mechanism."
+  },
+  {
+   "pmid": "PMID:15288192",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Boar seminal plasma proteins binding yeast mannan; porcine reproductive lectin binding, no relevance to the compound's human biopharmacology."
+  },
+  {
+   "pmid": "PMID:8573143",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Bovine conglutinin CRD binds yeast mannan and iC3b (E4), but conglutinin has no functional human ortholog (human gene is a pseudogene); not human-relevant, so no target node added (SP-D/MBL already cover the human collectin family)."
+  },
+  {
+   "pmid": "PMID:12580811",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human study (E2) in yeast-sensitized atopic eczema: mannan drives HLA-DR-dependent lymphoproliferation and high specific IgE; added node pn_lympho_atopic + edge p43 and strengthened IgE edge p26."
+  },
+  {
+   "pmid": "PMID:8436548",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Describes the antifungal mechanism of pradimicin/BMY-28864 (a different compound) binding mannan; results for another compound do not transfer to mannan's own pharmacology."
+  },
+  {
+   "pmid": "PMID:25339319",
+   "used": false,
+   "access": "title_only",
+   "reason": "Methods paper on affinity-purification microspheres using immobilized polysaccharide; reagent/analytical chemistry, no biological mechanism."
+  },
+  {
+   "pmid": "PMID:23808307",
+   "used": false,
+   "access": "title_only",
+   "reason": "Purification of a mannose-specific plant lectin from daylily rhizome; plant biochemistry, not mannan host pharmacology (Eastern-European journal but off-topic)."
+  },
+  {
+   "pmid": "PMID:25482612",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study (E3): maternal dietary yeast mannan-rich fraction alters piglet intestinal gene-expression profiles; added node pn_gut_gene + edge p41, a concrete oral-mannan expression-level effect."
+  },
+  {
+   "pmid": "PMID:16545602",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "IL-8 responses of gingival epithelial cells to whole C. albicans infection, not purified mannan; effect cannot be attributed specifically to α-mannan."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,481 @@
+{
+ "patch_version": "1.0",
+ "compound": "trans-ISRIB",
+ "add_nodes": [
+  {
+   "id": "pn_ponatinib_cardiotox",
+   "label": "TKI (ponatinib)-induced cardiotoxicity (ameliorated)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "ISRIB attenuated ponatinib-induced cardiac dysfunction in mice without affecting ponatinib antitumor activity in vitro. Notable: ISRIB is cardioPROTECTIVE here, contrasting the class/analog CV-toxicity node pn_cv_tox (2BAct)."
+  },
+  {
+   "id": "pn_ferroptosis",
+   "label": "ferroptosis (ATF4-DDIT4/TXNIP driven)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": {
+    "GO": "0097707"
+   },
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "ATF4 drives DDIT4(REDD1)/TXNIP-mediated mitochondrial dysfunction and ferroptosis; suppressed by ISRIB in septic cardiomyopathy model."
+  },
+  {
+   "id": "pn_septic_cm",
+   "label": "Septic cardiomyopathy (therapeutic, preclinical)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": {
+    "MONDO": "0004994"
+   },
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "ISRIB proposed as novel therapy for sepsis-induced cardiomyopathy via ATF4-DDIT4/TXNIP-ferroptosis axis."
+  },
+  {
+   "id": "pn_imol",
+   "label": "MHCII+ immune oligodendroglia (ImOL)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "CL": "0000128"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "In vivo ISR modulation with ISRIB (vs guanabenz, opposite direction) bidirectionally controls prevalence of MHCII-expressing immune oligodendroglia and stress-related behaviors; Pde4-linked."
+  },
+  {
+   "id": "pn_stress_granule",
+   "label": "stress granule assembly",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": {
+    "GO": "0010494"
+   },
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "ISRIB disrupts/reduces stress granule formation (downstream of its translational-de-repression action); demonstrated in MMQ pituitary tumor cells."
+  },
+  {
+   "id": "pn_drd2_prl",
+   "label": "prolactinoma dopamine-agonist resistance (reversed)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "UniProt_DRD2": "P14416"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Cholesterol-induced stress granules sequester/reduce DRD2 membrane localization causing dopamine-agonist resistance; ISRIB reversed this and restored DRD2 surface distribution in MMQ cells — a dopamine-system off-target with therapeutic framing."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p37",
+   "source": "n_transl",
+   "target": "pn_syn_proteins",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "corticosterone-stressed hippocampal neurons",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "primary hippocampal neuron culture",
+    "citations": [
+     {
+      "id": "PMID:32378057",
+      "title": "Corticosterone Induced the Increase of proBDNF in Primary Hippocampal Neurons Via Endoplasmic Reticulum Stress",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "In vitro corroboration of the in vivo p2 synaptic-protein branch: ISRIB protected neuronal viability, lowered maladaptive proBDNF, and increased synaptic-related proteins under corticosterone (ER) stress; links the corticosterone/HPA-depression theme (p13/p14) to synaptic recovery."
+  },
+  {
+   "id": "p38",
+   "source": "n_isrib",
+   "target": "pn_ponatinib_cardiotox",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "did not reduce ponatinib antitumor effect in vitro"
+   },
+   "condition": {
+    "applies_when": "ponatinib (TKI) cardiotoxicity",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo ponatinib cardiotoxicity + cardiomyocytes",
+    "citations": [
+     {
+      "id": "PMID:38323474",
+      "title": "Integrated Stress Response Potentiates Ponatinib-Induced Cardiotoxicity",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific: systemic ISRIB attenuated ponatinib-induced cardiac dysfunction; antitumor efficacy preserved. Cardioprotective direction opposite to the analog-class CV toxicity (pn_cv_tox)."
+  },
+  {
+   "id": "p39",
+   "source": "n_atf4",
+   "target": "pn_ferroptosis",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "DDIT4/REDD1-TXNIP",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/cell",
+    "system": "septic cardiomyopathy model + cardiomyocytes",
+    "citations": [
+     {
+      "id": "PMID:40830971",
+      "title": "Targeting ATF4-DDIT4/TXNIP induced mitochondrial dysfunction and ferroptosis: ISRIB as novel therapy for septic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ATF4 upregulates DDIT4/TXNIP, driving mitochondrial dysfunction and ferroptosis; ISR axis that ISRIB suppresses."
+  },
+  {
+   "id": "p40",
+   "source": "pn_ferroptosis",
+   "target": "pn_septic_cm",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo septic cardiomyopathy",
+    "citations": [
+     {
+      "id": "PMID:40830971",
+      "title": "Targeting ATF4-DDIT4/TXNIP induced mitochondrial dysfunction and ferroptosis: ISRIB as novel therapy for septic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Ferroptosis contributes to sepsis-induced myocardial injury."
+  },
+  {
+   "id": "p41",
+   "source": "n_isrib",
+   "target": "pn_septic_cm",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "ATF4-DDIT4/TXNIP-ferroptosis",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo septic cardiomyopathy",
+    "citations": [
+     {
+      "id": "PMID:40830971",
+      "title": "Targeting ATF4-DDIT4/TXNIP induced mitochondrial dysfunction and ferroptosis: ISRIB as novel therapy for septic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ISRIB suppresses the ATF4-DDIT4/TXNIP-ferroptosis axis, protecting cardiac function — preclinical therapeutic claim."
+  },
+  {
+   "id": "p42",
+   "source": "n_transl",
+   "target": "pn_imol",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "guanabenz (opposite, ISR-activating direction)",
+    "note": "bidirectional ISR control confirms ISR-dependence"
+   },
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo CNS",
+    "citations": [
+     {
+      "id": "PMID:42085152",
+      "title": "Pde4 mediates MHCII expression in oligodendroglia",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ISRIB reduced MHCII+ immune-oligodendroglia prevalence and modulated stress-related behaviors; guanabenz moved them the opposite way, establishing ISR-dependence. New neuro-immune/oligodendroglia branch."
+  },
+  {
+   "id": "p43",
+   "source": "n_transl",
+   "target": "pn_dystonia",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic ISRIB in constitutively elevated eIF2α-P dystonia model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo (bioRxiv preprint, not peer-reviewed)",
+    "citations": [
+     {
+      "id": "PMID:38798458",
+      "title": "eIF2α phosphorylation evokes dystonia-like movements with D2-receptor and cholinergic origin and abnormal neuronal connectivity",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific in vivo test of the dystonia branch (previously only E4 ex vivo, p24/p25): long-term ISRIB restored adult longevity but did NOT rescue the motor assay — sign 0 reflects dissociation of survival benefit from persistent motor-circuit abnormality. Preprint; confidence tempered."
+  },
+  {
+   "id": "p44",
+   "source": "n_transl",
+   "target": "pn_stress_granule",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "MMQ pituitary tumor cells",
+    "citations": [
+     {
+      "id": "PMID:40281543",
+      "title": "Cholesterol-activated stress granules reduce the membrane localization of DRD2 and promote prolactinoma dopamine agonists resistance",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ISRIB disrupted cholesterol-induced stress granules (consistent with its known translational-de-repression action)."
+  },
+  {
+   "id": "p45",
+   "source": "pn_stress_granule",
+   "target": "pn_drd2_prl",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "DRD2 membrane mislocalization",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "MMQ pituitary tumor cells",
+    "citations": [
+     {
+      "id": "PMID:40281543",
+      "title": "Cholesterol-activated stress granules reduce the membrane localization of DRD2 and promote prolactinoma dopamine agonists resistance",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Stress granules reduce DRD2 surface localization and confer dopamine-agonist resistance; ISRIB (via p44) reverses this, restoring DRD2 membrane distribution and dopamine responsiveness."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "32378057",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct ISRIB test in primary hippocampal neurons: increased synaptic-related proteins and protected viability under corticosterone/ER stress. E4; corroborates the synaptic-protein branch (pn_syn_proteins) and the corticosterone/HPA-depression theme. Added as p37 (minor)."
+  },
+  {
+   "pmid": "38323474",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Systemic ISRIB attenuated ponatinib-induced cardiotoxicity in mice without impairing antitumor effect. E3; genuinely new protective phenotype. Added node pn_ponatinib_cardiotox + edge p38 (secondary)."
+  },
+  {
+   "pmid": "33837631",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "ISRIB mitigated CCCP-induced ATF4/CHOP, AKT activation and autophagy in cells. Only re-demonstrates core ATF4/CHOP suppression (already e_atf4) in a generic mitochondrial-uncoupler model; no new defining node or phenotype."
+  },
+  {
+   "pmid": "40830971",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "ISRIB proposed as therapy for septic cardiomyopathy via ATF4-DDIT4/TXNIP-ferroptosis. E3; new disease application plus ferroptosis mechanism. Added nodes pn_ferroptosis, pn_septic_cm + edges p39–p41 (secondary)."
+  },
+  {
+   "pmid": "38798458",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct in vivo ISRIB test in an eIF2α-P dystonia model: restored longevity but NOT motor performance. Compound-specific evidence for the previously ex-vivo-only dystonia/D2/cholinergic branch. Added p43 (secondary, sign 0); bioRxiv preprint noted."
+  },
+  {
+   "pmid": "42085152",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo ISRIB (vs guanabenz) bidirectionally controlled MHCII+ immune-oligodendroglia prevalence and stress-related behaviors. E3; new neuro-immune/oligodendroglia branch. Added node pn_imol + edge p42 (secondary)."
+  },
+  {
+   "pmid": "30877037",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study is about Morin in diabetic hepatotoxicity; ISRIB used only as a confirmatory 'standard ER-stress inhibitor' tool. No distinct ISRIB phenotype characterized; adds no defining edge."
+  },
+  {
+   "pmid": "41422903",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "ISRIB attenuated trifloxystrobin/OMA1-DELE1-HRI-driven apoptosis in neuroblastoma cells. Corroborates the existing ISR→apoptosis path (e_death) in a pesticide toxicology model; upstream OMA1-DELE1-HRI is not an ISRIB-target branch, so no new node."
+  },
+  {
+   "pmid": "40281543",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "ISRIB disrupted cholesterol-induced stress granules, restored DRD2 membrane localization and reversed dopamine-agonist resistance in MMQ cells. E4; new stress-granule/DRD2 dopamine-system off-target. Added nodes pn_stress_granule, pn_drd2_prl + edges p44–p45 (minor)."
+  },
+  {
+   "pmid": "38129015",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "ISRIB used as a tool to attenuate polystyrene-microplastic-induced ER stress/apoptosis. Generic confirmation of ISR→apoptosis already represented; no new defining ISRIB phenotype."
+  },
+  {
+   "pmid": "38217296",
+   "used": false,
+   "access": "title_only",
+   "reason": "In vitro culture utility (ISRIB facilitating trophoblast-/embryonic-stem-cell co-culture). No mechanistic target or physiological/clinical phenotype characterized; peripheral to the biopharmacology graph."
+  },
+  {
+   "pmid": "40836297",
+   "used": false,
+   "access": "title_only",
+   "reason": "Title concerns ISR promoting macrophage inflammation/migration in autoimmune diabetes; ISRIB's specific role and effect direction are not confirmable from the title. Macrophage anti-inflammatory action is already compound-specific in p34, so no edge added without confirmation."
+  },
+  {
+   "pmid": "37410333",
+   "used": false,
+   "access": "title_only",
+   "reason": "Resveratrol-focused study on high-glucose neuronal injury; any ISRIB use would be a confirmatory tool. No distinct ISRIB finding to add."
+  },
+  {
+   "pmid": "37647339",
+   "used": false,
+   "access": "title_only",
+   "reason": "Tumor-associated macrophages in mammary carcinoma; no indication ISRIB was tested (likely a false-positive 'ISR' match). Does not transfer."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

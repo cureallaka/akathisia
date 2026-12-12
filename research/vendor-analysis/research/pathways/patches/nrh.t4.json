@@ -1,0 +1,152 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dihydronicotinamide riboside (NRH)",
+ "revise": [
+  {
+   "target": "e_nad_beta",
+   "field": "condition.applies_when",
+   "from": "obese mice (Zeng)",
+   "to": "diet-induced obese mice (Zeng model, PMID:39710001): increased glucose-stimulated insulin secretion; a separate NRH obese-mouse study reported the opposite (attenuated secretion)",
+   "reason": "Make the conflicting beta-cell findings disjoint within the edge; sign retained for the better-supported PMID:39710001 result and the opposing model stated explicitly.",
+   "citations": [
+    {
+     "id": "PMID:39710001",
+     "title": "NRH, a Potent NAD+ Enhancer, Improves Glucose Homeostasis and Lipid Metabolism in Diet-Induced Obese Mice Through an Active Adenosine Kinase Pathway",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Therapeutic potential of dihydronicotinamide riboside (NRH) on obesity and glucose intolerance in mice",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e_nqo2_ros",
+   "field": "condition.applies_when",
+   "from": "ortho-quinone substrates",
+   "to": "redox-cycling ortho-quinone substrates (toxifying futile cycle); disjoint from the 2-electron protective reduction of stable quinone/drug substrates captured by p31",
+   "reason": "Reconcile the toxifying (e_nqo2_ros) and detoxifying (p31) NQO2 edges by making their substrate conditions explicitly disjoint.",
+   "citations": [
+    {
+     "id": "PMID:32913139",
+     "title": "Molecular Pharmacology of NRH:Quinone Oxidoreductase 2: A Detoxifying Enzyme Acting as an Undercover Toxifying Enzyme",
+     "year": 2020
+    },
+    {
+     "id": "PMID:28346733",
+     "title": "The ontogeny and population variability of human hepatic dihydronicotinamide riboside:quinone oxidoreductase (NQO2)",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_oral_deliver",
+   "e_nrh_ent1",
+   "e_nrh_nmnh",
+   "e_nmnh_nadh",
+   "e_nadh_nad",
+   "e_nad_sirt3",
+   "e_nad_parp1",
+   "e_nad_hepato",
+   "e_nad_muscle",
+   "e_hepato_glu",
+   "e_muscle_glu",
+   "e_wat_bw",
+   "e_glu_tx",
+   "e_bw_tx",
+   "e_nrh_dnadamage",
+   "e_nrh_energy",
+   "e_dnadamage_hepatotox"
+  ],
+  "secondary": [
+   "e_ip_deliver",
+   "e_nrh_ent2",
+   "e_nrh_nqo2",
+   "e_sirt3_sod2",
+   "e_sirt3_gpx4",
+   "e_nad_fxr",
+   "e_sod2_antiox",
+   "e_sirt3_antiox",
+   "e_fxr_lipidcat",
+   "e_lipidcat_lipidprofile",
+   "e_nad_beta",
+   "e_nad_wat",
+   "e_beta_glu",
+   "e_lipid_tx",
+   "e_dnadamage_parp1",
+   "e_parp1_energy",
+   "e_energy_hepatotox",
+   "e_nrh_nephro",
+   "e_nrh_behavior",
+   "e_nrh_cancercell",
+   "e_cancercell_cytotox",
+   "p2",
+   "p3",
+   "p4",
+   "p26",
+   "p27",
+   "p28",
+   "p31"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_nqo2_ros",
+    "p31"
+   ],
+   "resolution": "NQO2 is both toxifying and detoxifying depending on substrate. Separated by condition.applies_when: redox-cycling ortho-quinones drive a ROS-generating futile cycle (e_nqo2_ros), while stable quinone/drug substrates undergo protective 2-electron reduction (p31). Both retained; e_nqo2_ros condition revised for disjointness."
+  },
+  {
+   "edges": [
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "resolution": "Dopaminergic effect is biphasic/time-dependent. Acute, normal-DA-tone: NAD+/SIRT1/CLOCK raise TH and dopamine (p11->p12). Chronic dosing in a proteasome-impaired PD model later DOWNregulates nigral dopamine (p13). Conditions already disjoint (DA tone/time course); all three retained and demoted to minor for legibility."
+  },
+  {
+   "edges": [
+    "e_nrh_cancercell",
+    "p30"
+   ],
+   "resolution": "Opposite effects on cancer reconciled by exposure and mechanism: sustained moderate NAD+ elevation may fuel tumor survival/chemoresistance (p30, class-level, minor), whereas high-concentration NRH (>=100 uM) is directly cytotoxic via ROS/PUMA/BAX in susceptible lines (e_nrh_cancercell). Cell-type and concentration dependent; both retained."
+  },
+  {
+   "edges": [
+    "e_nad_beta"
+   ],
+   "resolution": "Beta-cell insulin-secretion direction is model-dependent (increased in Zeng diet-induced obese model vs attenuated in a separate NRH obese-mouse study). Made explicit in condition.applies_when; sign +1 retained for the better-supported PMID:39710001 finding."
+  },
+  {
+   "edges": [
+    "e_sirt3_gpx4",
+    "e_gpx4_ferro"
+   ],
+   "resolution": "SIRT3-GPX4 anti-ferroptotic axis is scoped to non-malignant cells (condition set on e_gpx4_ferro); SIRT3 can be pro-ferroptotic in some cancers (noted on n_ferroptosis). No contradictory edge was drawn, so context is carried by condition.applies_when and node notes rather than a sign change."
+  },
+  {
+   "edges": [
+    "e_wat_bw",
+    "e_nad_wat"
+   ],
+   "resolution": "Adipose effect is regimen-dependent: prevention (co-initiated with HFD) reduces fat mass (e_wat_bw), whereas intervention in established obesity drives hyperplastic fat redistribution without weight loss (e_nad_wat). Already separated by condition.applies_when; both retained."
+  },
+  {
+   "edges": [
+    "p18",
+    "p19"
+   ],
+   "resolution": "Circadian effects differ by dose/intent: NAD+/NR restores aged circadian oscillations (p18), whereas high-dose NRH perturbs the hepatic circadian transcriptome (p19). Disjoint by dose_threshold; both retained as minor."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

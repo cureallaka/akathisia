@@ -1,0 +1,474 @@
+{
+ "patch_version": "1.0",
+ "compound": "Bremelanotide (PT-141)",
+ "add_nodes": [
+  {
+   "id": "pn_weightloss",
+   "label": "Body-weight reduction (short-term)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Direct human (bremelanotide-specific) effect: two phase 1 RCTs in premenopausal women with obesity showed ~1.3–1.7 kg greater weight loss vs placebo over 4–16 days. Confirms the MC4R anorexia arm for THIS compound, previously supported only by class/animal data. Not an approved indication; discontinued from HSDD development as a non-effect but demonstrable with multiple-daily dosing."
+  },
+  {
+   "id": "pn_fsad",
+   "label": "Female sexual arousal disorder (FSAD, investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Early human trial reported improved subjective sexual response in premenopausal women with sexual arousal disorder; FSAD patients were also enrolled in the phase 2b dose-ranging study. Distinct from the approved HSDD indication."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p49",
+   "source": "n_brem",
+   "target": "pn_anorexia",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "reduction in mean daily caloric intake vs placebo",
+    "value": 400,
+    "unit": "kcal/day (range 398–469 across studies)",
+    "assay": "two phase 1 double-blind placebo-controlled trials, premenopausal women with obesity",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "multiple-daily (2–3×/day) dosing",
+    "route": "subcutaneous",
+    "dose_threshold": "2.0–2.5 mg BID or TID"
+   },
+   "via": "MC4R",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "randomized double-blind placebo-controlled phase 1 proof-of-concept (n=30 and n=27)",
+    "citations": [
+     {
+      "id": "PMID:35170192",
+      "title": "Effect of bremelanotide on body weight of obese women: Data from two phase 1 randomized controlled trials",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.6,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "First human bremelanotide-specific confirmation of the MC4R satiety/anorexia node; graded E2 given small phase 1 proof-of-concept design despite randomization."
+  },
+  {
+   "id": "p50",
+   "source": "pn_anorexia",
+   "target": "pn_weightloss",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "LS mean weight difference vs placebo (Study A, 16 days)",
+    "value": -1.3,
+    "unit": "kg (95% CI -1.9 to -0.8)",
+    "assay": "phase 1 RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "multiple-daily dosing over days",
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "two phase 1 RCTs",
+    "citations": [
+     {
+      "id": "PMID:35170192",
+      "title": "Effect of bremelanotide on body weight of obese women: Data from two phase 1 randomized controlled trials",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Weight loss significant from day 5; Study B crossover showed dose-dependence (1.7 vs 0.9 kg)."
+  },
+  {
+   "id": "p51",
+   "source": "n_brem",
+   "target": "pn_fsad",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "investigational; premenopausal women with sexual arousal disorder",
+    "route": "intranasal (early study)",
+    "dose_threshold": null
+   },
+   "via": "central MC4R",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "early controlled clinical trial of subjective sexual response",
+    "citations": [
+     {
+      "id": "PMID:16839319",
+      "title": "An effect on the subjective sexual response in premenopausal women with sexual arousal disorder by bremelanotide (PT-141), a melanocortin receptor agonist",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Supports a female sexual effect beyond HSDD; small early study, graded E2."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_symptone_bp",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "LABEL:bremelanotide",
+     "title": "VYLEESI (bremelanotide) US Prescribing Information",
+     "year": 2019
+    }
+   ],
+   "to": [
+    {
+     "id": "LABEL:bremelanotide",
+     "title": "VYLEESI (bremelanotide) US Prescribing Information",
+     "year": 2019
+    },
+    {
+     "id": "PMID:27977473",
+     "title": "Usefulness of ambulatory blood pressure monitoring to assess the melanocortin receptor agonist bremelanotide",
+     "year": 2017
+    }
+   ],
+   "reason": "Adds the primary 127-woman open-label ABPM study (the actual source behind the label's pharmacodynamic data: +1.9 mmHg daytime SBP, +1.7 mmHg DBP after 8 days, -0.5 bpm HR), strengthening the pressor/bradycardia edge beyond the label alone.",
+   "citations": [
+    {
+     "id": "PMID:27977473",
+     "title": "Usefulness of ambulatory blood pressure monitoring to assess the melanocortin receptor agonist bremelanotide",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "p32",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Melanocortin 4 receptor agonism enhances sexual brain processing in women with hypoactive sexual desire disorder",
+     "year": 2022
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Melanocortin 4 receptor agonism enhances sexual brain processing in women with hypoactive sexual desire disorder",
+     "year": 2022
+    },
+    {
+     "id": "PMID:35230162",
+     "title": "Prespecified and Integrated Subgroup Analyses from the RECONNECT Phase 3 Studies of Bremelanotide",
+     "year": 2022
+    }
+   ],
+   "reason": "The prespecified phase 3 subgroup analysis shows efficacy was statistically significant across all baseline bioavailable testosterone quartiles, directly supporting (now with E1 human data) the note that the behavioral effect is testosterone-independent and not explained by the small reproductive-hormone changes.",
+   "citations": [
+    {
+     "id": "PMID:35230162",
+     "title": "Prespecified and Integrated Subgroup Analyses from the RECONNECT Phase 3 Studies of Bremelanotide",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p32",
+   "field": "notes",
+   "from": "Also ↑LH +1.1 IU/L, ↑FSH +0.35 IU/L; changes too small to account for behavioral/neural effect, which was testosterone-independent in RECONNECT subgroups.",
+   "to": "Also ↑LH +1.1 IU/L, ↑FSH +0.35 IU/L; changes too small to account for behavioral/neural effect. RECONNECT phase 3 prespecified subgroup analysis (PMID:35230162) confirmed HSDD efficacy across all baseline bioavailable testosterone quartiles, i.e., the effect is testosterone-independent.",
+   "reason": "Incorporate confirmatory phase 3 human evidence.",
+   "citations": [
+    {
+     "id": "PMID:35230162",
+     "title": "Prespecified and Integrated Subgroup Analyses from the RECONNECT Phase 3 Studies of Bremelanotide",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "e_desire_hsdd",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:31599840",
+     "title": "Bremelanotide for the Treatment of Hypoactive Sexual Desire Disorder: Two Randomized Phase 3 Trials",
+     "year": 2019
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:31599840",
+     "title": "Bremelanotide for the Treatment of Hypoactive Sexual Desire Disorder: Two Randomized Phase 3 Trials",
+     "year": 2019
+    },
+    {
+     "id": "PMID:31277966",
+     "title": "Responder Analyses from a Phase 2b Dose-Ranging Study of Bremelanotide",
+     "year": 2019
+    },
+    {
+     "id": "PMID:31599847",
+     "title": "Long-Term Safety and Efficacy of Bremelanotide for Hypoactive Sexual Desire Disorder",
+     "year": 2019
+    },
+    {
+     "id": "PMID:33538638",
+     "title": "The Patient Experience of Premenopausal Women Treated with Bremelanotide for Hypoactive Sexual Desire Disorder: RECONNECT Exit Study Results",
+     "year": 2021
+    }
+   ],
+   "reason": "Adds dose-ranging phase 2b responder data, the open-label long-term extension, and the RECONNECT exit (patient-experience) study, broadening the human efficacy base for the HSDD edge across phase 2b→3→extension.",
+   "citations": [
+    {
+     "id": "PMID:31277966",
+     "title": "Responder Analyses from a Phase 2b Dose-Ranging Study of Bremelanotide",
+     "year": 2019
+    },
+    {
+     "id": "PMID:31599847",
+     "title": "Long-Term Safety and Efficacy of Bremelanotide for Hypoactive Sexual Desire Disorder",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "e_desire_hsdd",
+   "field": "notes",
+   "from": "Also reduced FSDS-DAO item 13 distress (integrated -0.33, p<.001). Modest effect size.",
+   "to": "Also reduced FSDS-DAO item 13 distress (integrated -0.33, p<.001). Effect size is modest (FSFI-D mean change ~0.5–0.6 vs 0.2 placebo); an independent re-analysis (PMID:33678061) argues the between-group differences fall below thresholds for clinical meaningfulness — a secondary critique, not new primary data, but it tempers interpretation of salience.",
+   "reason": "Incorporate the critical re-analysis as an interpretive caveat on effect size without treating it as primary evidence.",
+   "citations": [
+    {
+     "id": "PMID:33678061",
+     "title": "Re-Analyzing Phase III Bremelanotide Trials for \"Hypoactive Sexual Desire Disorder\" in Women",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p39",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Salvage of Sildenafil Failures With Bremelanotide: A Randomized, Double-Blind, Placebo Controlled Study",
+     "year": 2008
+    },
+    {
+     "id": "PMID:12851303",
+     "title": "PT-141: A Melanocortin Agonist for the Treatment of Sexual Dysfunction",
+     "year": 2003
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Salvage of Sildenafil Failures With Bremelanotide: A Randomized, Double-Blind, Placebo Controlled Study",
+     "year": 2008
+    },
+    {
+     "id": "PMID:12851303",
+     "title": "PT-141: A Melanocortin Agonist for the Treatment of Sexual Dysfunction",
+     "year": 2003
+    },
+    {
+     "id": "PMID:14963471",
+     "title": "Double-blind, placebo-controlled evaluation of the safety, pharmacokinetic properties and pharmacodynamic effects of intranasal PT-141, a melanocortin receptor agonist, in healthy males and patients with mild-to-moderate erectile dysfunction",
+     "year": 2004
+    },
+    {
+     "id": "PMID:14999221",
+     "title": "Evaluation of the safety, pharmacokinetics and pharmacodynamic effects of subcutaneously administered PT-141, a melanocortin receptor agonist, in healthy male subjects and in patients with an inadequate response to Viagra (sildenafil)",
+     "year": 2004
+    },
+    {
+     "id": "PMID:15833522",
+     "title": "Co-administration of low doses of intranasal PT-141, a melanocortin receptor agonist, and sildenafil to men with erectile dysfunction results in an enhanced erectile response",
+     "year": 2005
+    }
+   ],
+   "reason": "Adds three primary human PT-141 erectile-function trials: intranasal dose-dependent erection >7 mg with ~30-min onset, significant SC erectile response in sildenafil non-responders, and supra-additive erection when combined with sildenafil — substantially strengthening the male-ED edge and documenting PDE5-inhibitor synergy.",
+   "citations": [
+    {
+     "id": "PMID:15833522",
+     "title": "Co-administration of low doses of intranasal PT-141, a melanocortin receptor agonist, and sildenafil to men with erectile dysfunction results in an enhanced erectile response",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "p39",
+   "field": "notes",
+   "from": "Not an approved indication; development discontinued.",
+   "to": "Not an approved indication; development discontinued. Human data: intranasal PT-141 produced dose-dependent erections at >7 mg (onset ~30 min; PMID:14963471), significant erectile response SC in sildenafil non-responders (PMID:14999221), and a supra-additive erectile response when co-administered with sildenafil (PMID:15833522), indicating a central MC4R mechanism complementary to peripheral PDE5 inhibition.",
+   "reason": "Document the specific human findings and the PDE5-inhibitor synergy mechanism.",
+   "citations": [
+    {
+     "id": "PMID:15833522",
+     "title": "Co-administration of low doses of intranasal PT-141, a melanocortin receptor agonist, and sildenafil to men with erectile dysfunction results in an enhanced erectile response",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "pn_anorexia",
+   "field": "mechanism_confidence",
+   "from": "high",
+   "to": "high",
+   "reason": "No change to confidence label, but note updated: human bremelanotide-specific RCT evidence (PMID:35170192) now supplements the prior animal/class data for this node (see new edge p49).",
+   "citations": [
+    {
+     "id": "PMID:35170192",
+     "title": "Effect of bremelanotide on body weight of obese women: Data from two phase 1 randomized controlled trials",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Dedicated in-silico/molecular-docking of bremelanotide at its targets",
+   "detail": "Correction to the turn-2 entry: a 2026 computational study does exist (PMID:42485063) but it models EPIMERIZATION/degradation chemistry of bremelanotide acetate (LC-HRMS/MS + computational prediction), NOT receptor docking or target binding. So the turn-2 negative stands for target docking; a chemistry-stability in-silico study is now on record but carries no mechanistic (target-level) edge."
+  },
+  {
+   "topic": "Biological activity of bremelanotide degradants / epimers",
+   "detail": "PMID:42485063 characterizes degradants and predicts D-amino-acid epimerization, but reports no pharmacological activity data for any degradant; no active-metabolite or degradant node is warranted on current evidence."
+  },
+  {
+   "topic": "Oral bioavailability / oral PK supporting an oral route node",
+   "detail": "PMID:32353679 developed a UHPLC-MS/MS assay to quantify oral plasma PK of bremelanotide, confirming oral exposure is being studied, but provides no pharmacodynamic/mechanistic endpoint; insufficient to add an oral-route formulation node with a downstream effect."
+  },
+  {
+   "topic": "Human measurement of oxytocin/prolactin after therapeutic-dose bremelanotide",
+   "detail": "Still not found among the supplied papers; the oxytocin 'switch' and prolactin effects remain animal/class-level (turn-2 entry unchanged)."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "16839319",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human trial of PT-141 showing improved subjective sexual response in premenopausal women with sexual arousal disorder; supports new node pn_fsad and edge p51 (E2, small early trial). Excerpt confirms MC3R/MC4R agonism consistent with graph."
+  },
+  {
+   "pmid": "15833522",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human ED trial showing PT-141 + sildenafil produces an enhanced (supra-additive) erectile response; strengthens p39 and documents PDE5-inhibitor synergy (added as citation + note)."
+  },
+  {
+   "pmid": "14999221",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human trial: statistically significant erectile response to SC PT-141 in healthy men and sildenafil non-responders; added to p39 male-ED edge."
+  },
+  {
+   "pmid": "14963471",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human trial: dose-dependent erectile response to intranasal PT-141 >7 mg with ~30-min onset; added to p39, documents dose threshold and onset."
+  },
+  {
+   "pmid": "33538638",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "RECONNECT exit (patient-experience) study corroborating HSDD benefit; added as supporting citation to e_desire_hsdd (does not change sign or effect size)."
+  },
+  {
+   "pmid": "31277966",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Phase 2b dose-ranging responder analysis supporting HSDD efficacy and the 1.75 mg dose selection; added to e_desire_hsdd."
+  },
+  {
+   "pmid": "32460605",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review/practical guide, not primary evidence; nothing novel for this compound beyond what is already cited."
+  },
+  {
+   "pmid": "42485063",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical/degradation chemistry with computational epimerization modelling; no biological target or pharmacodynamic data. Used only to refine two searched_not_found entries, not to add an edge."
+  },
+  {
+   "pmid": "35230162",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Prespecified phase 3 subgroup analysis; efficacy significant across all baseline bioavailable testosterone quartiles — directly confirms testosterone-independence (revised p32) and broadens e_desire_hsdd support."
+  },
+  {
+   "pmid": "27977473",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary 127-woman open-label ABPM study underlying the label's cardiovascular PD data (+1.9/+1.7 mmHg, -0.5 bpm); added to e_symptone_bp (E2 human mechanistic)."
+  },
+  {
+   "pmid": "33678061",
+   "used": true,
+   "access": "title_only",
+   "reason": "Independent critical re-analysis arguing the HSDD effect is below clinically meaningful thresholds; secondary critique, not primary evidence — used only to add an interpretive caveat to e_desire_hsdd notes, not to add/retract an edge."
+  },
+  {
+   "pmid": "31599847",
+   "used": true,
+   "access": "title_only",
+   "reason": "Open-label long-term safety/efficacy extension; added to e_desire_hsdd as durability/safety support (also the source context for the open-label hepatitis case already in overflow)."
+  },
+  {
+   "pmid": "32353679",
+   "used": false,
+   "access": "title_only",
+   "reason": "Bioanalytical UHPLC-MS/MS method for oral PK; no mechanistic/pharmacodynamic endpoint. Recorded under searched_not_found (oral route) rather than used."
+  },
+  {
+   "pmid": "35170192",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Two phase 1 double-blind placebo-controlled RCTs: bremelanotide reduced caloric intake ~400 kcal/day and body weight 1.3–1.7 kg vs placebo — first human bremelanotide-specific evidence for the MC4R anorexia arm; added new node pn_weightloss and edges p49/p50 (E2)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

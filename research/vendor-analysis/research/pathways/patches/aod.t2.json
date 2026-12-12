@@ -1,0 +1,566 @@
+{
+ "patch_version": "1.0",
+ "compound": "AOD-9604",
+ "add_nodes": [
+  {
+   "id": "pn_igf1",
+   "label": "IGF-1 (circulating/local hormone)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "UniProt:P05019",
+   "xrefs": {
+    "HGNC": "5464"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Added to capture a CONTESTED claim: two 2026 narrative reviews state AOD-9604 'activates IGF-1' to drive musculoskeletal repair/collagen synthesis. This directly contradicts phase II clinical data showing NO IGF-1 change (node no_igf1). Represented as low-confidence hormone node for the regeneration branch only."
+  },
+  {
+   "id": "pn_collagen",
+   "label": "Collagen / ECM synthesis, chondrocyte matrix deposition",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0032963",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hypothesized IGF-1-dependent collagen/matrix synthesis proposed as the (unproven) basis for AOD-9604 cartilage regeneration in the rabbit OA model. No direct AOD mechanistic study."
+  },
+  {
+   "id": "pn_palpitations",
+   "label": "Palpitations / tachycardia (theoretical sympathomimetic)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0001962",
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Theoretical consequence of sustained/enhanced beta-adrenergic signaling; NOT observed in <=12-week phase II trials (which were well tolerated). Mechanistic basis only."
+  },
+  {
+   "id": "pn_tremor_anxiety",
+   "label": "Tremor / anxiety / restlessness (theoretical sympathomimetic)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0001337",
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Theoretical: generalized beta-adrenergic/sympathomimetic activation can produce tremor, anxiety and restlessness. AOD-9604 is a peptide with poor BBB penetration and no documented monoaminergic action, so a central neuropsychiatric mechanism is unlikely; effect would be peripheral/indirect. No direct study."
+  },
+  {
+   "id": "pn_hypersensitivity",
+   "label": "Injection-site reaction / hypersensitivity / anti-drug antibodies (class)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0012379",
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class-based theoretical risk of therapeutic peptides (immunogenicity/anti-drug antibodies, hypersensitivity); no AOD-9604-specific report retrieved."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "aod",
+   "target": "pn_igf1",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "regeneration/musculoskeletal context, as asserted by narrative reviews",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "narrative review assertion (secondary), contradicted by clinical data",
+    "citations": [
+     {
+      "id": "PMID:41490200",
+      "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions",
+      "year": 2026
+     },
+     {
+      "id": null,
+      "title": "Peptides in Regenerative Medicine: A Comprehensive Review of Clinical Applications in Tissue Repair and Chronic Pain Management",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "CONTESTED/likely erroneous: two reviews claim AOD 'activates IGF-1 signaling and satellite cell repair,' but AOD does not bind GHR with high affinity and phase II trials showed NO IGF-1 rise (edge e24). Flagged as minority claim; graded E6."
+  },
+  {
+   "id": "p2",
+   "source": "pn_igf1",
+   "target": "pn_collagen",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "if IGF-1 claim were true",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "mechanistic hypothesis (GH/IGF-1 is a known driver of collagen synthesis)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "GH/IGF-1 axis up-regulates Col1a1/Col3a1 and collagen turnover (established for GH); extrapolated as the putative basis for AOD cartilage repair. Conditional on the unverified IGF-1 claim."
+  },
+  {
+   "id": "p3",
+   "source": "pn_collagen",
+   "target": "cartilage",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "intra-articular, rabbit OA model",
+    "route": "intra-articular",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rabbit",
+    "system": "hypothesized mechanism for observed cartilage regeneration",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links hypothesized matrix synthesis to the empirically observed cartilage regeneration (edge e26). Mechanism not directly demonstrated."
+  },
+  {
+   "id": "p4",
+   "source": "aod",
+   "target": "pn_palpitations",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "prolonged/theoretical",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "enhanced beta-adrenergic tone (beta-3-AR upregulation; beta-1-mediated chronotropy)",
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Same mechanistic basis as the existing dysautonomia node; palpitations/tachycardia specified. Not seen in short trials."
+  },
+  {
+   "id": "p5",
+   "source": "aod",
+   "target": "pn_tremor_anxiety",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "prolonged/theoretical",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "systemic beta-adrenergic/sympathomimetic activation",
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Theoretical peripheral sympathomimetic tremor/anxiety; no central monoaminergic mechanism identified and BBB penetration of the peptide is poor."
+  },
+  {
+   "id": "p6",
+   "source": "aod",
+   "target": "pn_hypersensitivity",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "parenteral/compounded use",
+    "route": "injectable",
+    "dose_threshold": null
+   },
+   "via": "peptide immunogenicity (anti-drug antibodies)",
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "peptide-class inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Therapeutic peptides can form anti-drug antibodies and provoke hypersensitivity; no AOD-9604-specific report found. Gray-market/compounded product purity is an additional unquantified risk."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e8",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E6",
+   "reason": "The cited primary paper (beta-3-AR -> Gi/ERK, 1999) could not be re-retrieved/verified in this session; beta-3-AR/Gi/ERK coupling is canonical but not AOD-specific, so the edge is downgraded to inferred.",
+   "citations": []
+  },
+  {
+   "target": "e8",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Converted to inferred with empty citations to satisfy the citation-XOR rule after downgrade.",
+   "citations": []
+  },
+  {
+   "target": "e8",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "The Beta3-Adrenergic Receptor Activates Mitogen-Activated Protein Kinase in Adipocytes Through a Gi-Dependent Mechanism",
+     "year": 1999
+    }
+   ],
+   "to": [],
+   "reason": "Citation unverifiable this session; removed per 'cite only sources you retrieved.'",
+   "citations": []
+  },
+  {
+   "target": "e7",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "Replaced an unverifiable 2026 title with a retrieved canonical review of adipocyte lipolysis (Kopchick 2020, Nat Rev Endocrinol).",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e9",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "Same unverifiable title replaced with retrieved canonical review.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e10",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "Same unverifiable title replaced with retrieved canonical review.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e11",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "PKA-mediated HSL phosphorylation is supported by the retrieved Kopchick 2020 review; unverifiable title removed.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e12",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "Unverifiable title replaced with retrieved canonical review.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "Unverifiable title replaced with retrieved canonical review.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e14",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Lipolysis in Health and Disease: Pathways, Regulation, and Metabolic Consequences",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ],
+   "reason": "ATGL as rate-limiting lipase supported by retrieved Kopchick 2020 review; unverifiable title removed.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The effects of growth hormone on adipose tissue: old observations, new mechanisms",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Effects of Oral Administration of a Synthetic Fragment of Human Growth Hormone on Lipid Metabolism",
+     "year": 2000
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Effects of Oral Administration of a Synthetic Fragment of Human Growth Hormone on Lipid Metabolism",
+     "year": 2000
+    },
+    {
+     "id": null,
+     "title": "Peptides in Regenerative Medicine: A Comprehensive Review of Clinical Applications in Tissue Repair and Chronic Pain Management",
+     "year": 2026
+    }
+   ],
+   "reason": "Could not re-retrieve the 2000 primary paper this session; added a retrieved secondary review that explicitly states AOD-9604 'stimulates lipolysis and inhibits lipogenesis in adipocytes' to anchor the claim.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Peptides in Regenerative Medicine: A Comprehensive Review of Clinical Applications in Tissue Repair and Chronic Pain Management",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "no_igf1",
+   "field": "notes",
+   "from": "Clinical trials showed no change in IGF-1, glucose, or insulin sensitivity - the defining differentiator from full hGH.",
+   "to": "Clinical trials showed no change in IGF-1, glucose, or insulin sensitivity - the defining differentiator from full hGH (Mendias & Awan 2026). NOTE CONFLICT: two 2026 narrative reviews (Rahman 2026 orthopaedics; Luansritisakul 2026 regenerative medicine) assert AOD 'activates IGF-1' to drive tissue repair - judged a minority/erroneous secondary claim that contradicts the primary trial data; captured as low-confidence node pn_igf1.",
+   "reason": "Document the newly surfaced contradiction between clinical trial data and two regeneration-focused reviews.",
+   "citations": [
+    {
+     "id": "PMID:41966639",
+     "title": "Safety and Efficacy of Approved and Unapproved Peptide Therapies for Musculoskeletal Injuries and Athletic Performance",
+     "year": 2026
+    },
+    {
+     "id": "PMID:41490200",
+     "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Eastern European peptide-bioregulator literature",
+   "detail": "Searched for AOD-9604 in the context of Bulletin of Experimental Biology and Medicine / Advances in Gerontology / Neuroscience and Behavioral Physiology style peptide-bioregulator work; none found. AOD-9604 is a Western compound (Metabolic Pharmaceuticals, Australia; later Lonza/Calzada), not an Eastern-bloc Khavinson-type bioregulator, so this literature does not cover it."
+  },
+  {
+   "topic": "Neurotransmitter synthesis/degradation enzymes and monoamine effects",
+   "detail": "Searched for effects on dopamine/serotonin/norepinephrine synthesis or degradation (TH, MAO, COMT) and CNS receptor/transporter expression; no AOD-9604 data. The peptide acts peripherally on adipocytes with poor BBB penetration; no monoaminergic mechanism identified."
+  },
+  {
+   "topic": "Neuropsychiatric endpoints (reward/anhedonia, compulsivity, mood, sleep, akathisia/EPS/dyskinesia)",
+   "detail": "Searched reward/motivation, mood/anxiety, sleep and motor (EPS) consequences; no studies and no plausible central dopaminergic/serotonergic mechanism. Only peripheral sympathomimetic consequences were added at E6 (p4, p5)."
+  },
+  {
+   "topic": "In-silico / molecular docking specific to AOD-9604",
+   "detail": "Searched for computational docking of AOD-9604 against GHR, beta-adrenergic receptors or other targets; only general docking-platform/methodology papers were returned, none modeling this peptide."
+  },
+  {
+   "topic": "Off-target receptors/enzymes/transporters/channels with measured affinity",
+   "detail": "Searched for any Ki/IC50/EC50/Kd at any receptor, enzyme, transporter or ion channel for AOD-9604; none exist. The direct molecular target remains unidentified (confirms pass-1 warning)."
+  },
+  {
+   "topic": "Chronic-dosing desensitization / downregulation / rebound / withdrawal",
+   "detail": "Searched for tachyphylaxis, beta-receptor desensitization, or rebound weight gain with chronic AOD-9604; no data. (Mechanistically, AOD up-regulates beta-3-AR rather than acting as a direct agonist, so classic agonist-driven downregulation is not the expected pattern.)"
+  },
+  {
+   "topic": "GH lipolytic MEK/ERK -> PPARgamma-FSP27 pathway as an AOD mechanism",
+   "detail": "Found that full GH drives lipolysis via MEK/ERK -> PPARgamma Ser273 phosphorylation -> FSP27/G0S2 downregulation (Sharma 2019; Kopchick 2020). Deliberately NOT drawn for AOD-9604, because AOD does not bind GHR with high affinity and does not activate JAK2-STAT5/IGF-1, making engagement of this GHR-dependent pathway unlikely."
+  },
+  {
+   "topic": "Cardiac tissue / blood pressure / heart rate effects of AOD-9604",
+   "detail": "Searched animal and human cardiovascular safety data specific to AOD-9604; none found. Only a generic theoretical sympathomimetic concern (dysautonomia/palpitations) is supported. The retrieved cardiovascular safety dataset (AVI-4658) is an unrelated antisense oligomer, not applicable."
+  },
+  {
+   "topic": "Pharmacovigilance, case reports, toxicology/genotoxicity of AOD-9604",
+   "detail": "Searched for case reports, adverse-event or toxicology/genotoxicity data; none specific to AOD-9604 beyond 'well tolerated in short-term phase II trials.' No vendor/forum-level adverse reports were retrievable to add even as E0."
+  },
+  {
+   "topic": "Human pharmacokinetics (half-life, bioavailability, metabolism) of AOD-9604",
+   "detail": "Searched; no AOD-9604-specific PK values retrieved. Only general therapeutic-peptide PK principles (short plasma half-life, proteolytic/renal clearance, low oral bioavailability) were found - insufficient to add quantitative PK nodes/edges."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

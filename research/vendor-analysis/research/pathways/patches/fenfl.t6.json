@@ -1,0 +1,387 @@
+{
+ "patch_version": "1.0",
+ "compound": "Fenfluramine",
+ "add_nodes": [
+  {
+   "id": "pn_antinoc",
+   "label": "Antinociception / analgesia (neuropathic & tonic pain)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0012531",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Systemic/i.c.v. fenfluramine dose-dependently blocks mechanical (ED50 3.5 mg/kg) and cold (ED50 2.4 mg/kg) allodynia after spinal nerve ligation and tonic formalin pain, outperforming amitriptyline/desipramine at max tolerated doses. SUPRASPINAL 5-HT mechanism: metergoline-blocked, naloxone-INsensitive; intrathecal/spinal dosing ineffective (and the S-(+)-isomer is pronociceptive spinally via 5-HT2A/substance P), so the effect is route-dependent."
+  },
+  {
+   "id": "pn_motor",
+   "label": "Reversal of neuroleptic-induced catalepsy (anti-EPS motor effect)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "d,l-Fenfluramine (5-HT releaser) significantly reversed haloperidol-induced catalepsy in rats via a noncompetitive (non-DA) 5-HT receptor mechanism, suggesting potential to attenuate antipsychotic EPS. CONTRADICTED by Broekkamp 1988 (PMID:2972934), which found fenfluramine had no effect on haloperidol catalepsy and ENHANCED morphine catalepsy; hence low confidence. Relates to the motor-effect axis requested in the second pass."
+  },
+  {
+   "id": "pn_palatability",
+   "label": "Reduced taste palatability / food reward (hedonic eating)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "d-Fenfluramine reduced positive ingestive (hedonic) responses to sucrose while sparing aversive responses to quinine, consistent with a palatability/food-reward reduction component of anorexia (an anhedonia-like effect on feeding motivation). CONTRADICTED by Barnfield 1994 (PMID:7972290), which found fenfluramine did NOT reduce positive hedonic reactions but enhanced aversive ones; taste-reactivity literature is inconsistent, hence low confidence."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p50",
+   "source": "n4_5ht",
+   "target": "pn_antinoc",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "ED50 (mechanical allodynia, SNL)",
+    "value": 3.5,
+    "unit": "mg/kg i.v.",
+    "assay": "L5/L6 spinal nerve ligation neuropathy model",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "amitriptyline/desipramine (ineffective at MTD)",
+    "note": "metergoline-blocked, naloxone-insensitive"
+   },
+   "condition": {
+    "applies_when": "systemic or supraspinal (i.c.v.) administration; NOT intrathecal/spinal",
+    "route": "intravenous/i.c.v.",
+    "dose_threshold": null
+   },
+   "via": "supraspinal 5-HT receptor potentiation",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "neuropathic and tonic pain models",
+    "citations": [
+     {
+      "id": "PMID:10565818",
+      "title": "Antinociceptive Properties of Fenfluramine, a Serotonin Reuptake Inhibitor, in a Rat Model of Neuropathy",
+      "year": 1999
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Route-dependent: intrathecal S-(+)-fenfluramine is instead pronociceptive via spinal 5-HT2A/substance P (PMID:17140659)."
+  },
+  {
+   "id": "p51",
+   "source": "n4_5ht",
+   "target": "pn_motor",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "noncompetitive interaction with haloperidol (flattened dose-effect curve), i.e. not via increased DA release"
+   },
+   "condition": {
+    "applies_when": "haloperidol-induced catalepsy; disputed between studies",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "5-HT receptor subtypes (5-HT1A/5-HT2)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "haloperidol catalepsy model",
+    "citations": [
+     {
+      "id": "PMID:8386235",
+      "title": "Serotonergic Involvement in Haloperidol-Induced Catalepsy",
+      "year": 1993
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Conflicting result in PMID:2972934 (no effect on haloperidol catalepsy, enhanced morphine catalepsy); low confidence."
+  },
+  {
+   "id": "p52",
+   "source": "n4_5ht",
+   "target": "pn_palatability",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "dose range reducing positive sucrose responses",
+    "value": null,
+    "unit": "0.3-3.0 mg/kg i.p.",
+    "assay": "modified taste reactivity test",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "reduced positive hedonic responses to sucrose; aversive responses spared",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "taste reactivity / ingestion",
+    "citations": [
+     {
+      "id": "PMID:8737903",
+      "title": "D-Fenfluramine's Effects on Normal Ingestion Assessed With Taste Reactivity Measures",
+      "year": 1996
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Contradicted by PMID:7972290; taste-reactivity direction inconsistent across studies."
+  },
+  {
+   "id": "p53",
+   "source": "pn_palatability",
+   "target": "n9_appetite",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "palatability-driven component of anorexia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ingestive behavior",
+    "citations": [
+     {
+      "id": "PMID:8737903",
+      "title": "D-Fenfluramine's Effects on Normal Ingestion Assessed With Taste Reactivity Measures",
+      "year": 1996
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Refines the appetite-suppression mechanism with a hedonic/food-reward component; minor given conflicting data."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_seiz_lgs",
+   "field": "evidence.citations[append]",
+   "from": null,
+   "to": {
+    "id": "PMID:41075528",
+    "title": "Final Analysis From an Open-Label Extension Study of Fenfluramine for the Treatment of Seizures in Lennox-Gastaut Syndrome: Long-Term Impact on Patients and Caregivers",
+    "year": 2025
+   },
+   "reason": "Long-term open-label extension (E2) corroborates sustained seizure reduction and global-functioning improvement in LGS with no new safety signals, supporting the existing LGS efficacy edge.",
+   "citations": [
+    {
+     "id": "PMID:41075528",
+     "title": "Final Analysis From an Open-Label Extension Study of Fenfluramine for the Treatment of Seizures in Lennox-Gastaut Syndrome: Long-Term Impact on Patients and Caregivers",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e_seiz_dravet",
+   "field": "evidence.citations[append]",
+   "from": null,
+   "to": {
+    "id": "PMID:27790834",
+    "title": "Low-Dose Fenfluramine Significantly Reduces Seizure Frequency in Dravet Syndrome: A Prospective Study of a New Cohort of Patients",
+    "year": 2017
+   },
+   "reason": "Prospective open-label cohort (E2) independently confirms clinically meaningful anticonvulsant efficacy of low-dose fenfluramine in Dravet syndrome, reinforcing the existing Dravet efficacy edge.",
+   "citations": [
+    {
+     "id": "PMID:27790834",
+     "title": "Low-Dose Fenfluramine Significantly Reduces Seizure Frequency in Dravet Syndrome: A Prospective Study of a New Cohort of Patients",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "p37",
+   "field": "evidence.citations[append]",
+   "from": null,
+   "to": {
+    "id": "PMID:41175602",
+    "title": "Fenfluramine for Developmental and Epileptic Encephalopathy With Spike-Wave Activation in Sleep (DEE-SWAS): An Exploratory Study",
+    "year": 2025
+   },
+   "reason": "Exploratory study (E2) extends the compound-specific evidence for fenfluramine in DEEs beyond Dravet/LGS to DEE-SWAS, within the scope of the existing 'other DEEs' indication node.",
+   "citations": [
+    {
+     "id": "PMID:41175602",
+     "title": "Fenfluramine for Developmental and Epileptic Encephalopathy With Spike-Wave Activation in Sleep (DEE-SWAS): An Exploratory Study",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p21",
+   "field": "evidence.citations[append]",
+   "from": null,
+   "to": [
+    {
+     "id": "PMID:11959359",
+     "title": "Relationship of Temperament and Behaviour Measures to the Prolactin Response to Fenfluramine in Depressed Men",
+     "year": 2002
+    },
+    {
+     "id": "PMID:14712170",
+     "title": "Neurobiologic Function and Temperament in Subjects With Personality Disorders",
+     "year": 2003
+    },
+    {
+     "id": "PMID:18279498",
+     "title": "Prolactin Response to Fenfluramine in Abstinent, Alcohol-Dependent Patients",
+     "year": 2008
+    }
+   ],
+   "reason": "Three additional human challenge studies (E2) across depression, personality disorders, and alcohol dependence further document the fenfluramine prolactin challenge test as a probe of central serotonergic function, broadening the applications of pn_fct.",
+   "citations": [
+    {
+     "id": "PMID:11959359",
+     "title": "Relationship of Temperament and Behaviour Measures to the Prolactin Response to Fenfluramine in Depressed Men",
+     "year": 2002
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:11959359",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human challenge study (E2): prolactin response to fenfluramine relates to temperament/aggression in depressed men; appended to p21 (fenfluramine challenge test applications)."
+  },
+  {
+   "pmid": "PMID:10565818",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat neuropathy model (E3): systemic/supraspinal fenfluramine blocks mechanical/cold allodynia and tonic pain, metergoline-blocked and naloxone-insensitive. New node pn_antinoc and edge p50; route-dependence noted."
+  },
+  {
+   "pmid": "PMID:41075528",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "LGS open-label extension (E2) confirming sustained efficacy/safety; citation appended to e_seiz_lgs."
+  },
+  {
+   "pmid": "PMID:8737903",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat taste reactivity (E3): d-fenfluramine reduces positive hedonic responses to sucrose (palatability/food-reward reduction). New node pn_palatability and edges p52/p53; conflicting PMID:7972290 flagged."
+  },
+  {
+   "pmid": "PMID:27790834",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Prospective open-label Dravet cohort (E2) confirming low-dose fenfluramine efficacy; citation appended to e_seiz_dravet."
+  },
+  {
+   "pmid": "PMID:41175602",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Exploratory study (E2) of fenfluramine in DEE-SWAS; compound-specific extension within the existing 'other DEEs' node, appended to p37."
+  },
+  {
+   "pmid": "PMID:3283785",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Explicitly a review in the affective spectrum; reviews are not primary evidence. The fenfluramine challenge-test application is already captured by pn_fct/p21 with primary human studies."
+  },
+  {
+   "pmid": "PMID:28336340",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns BASAL (not fenfluramine-stimulated) plasma prolactin as a predictor in a rat depression model, and questions PRF correlation; does not support a fenfluramine mechanistic edge."
+  },
+  {
+   "pmid": "PMID:14712170",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human study (E2): prolactin response to fenfluramine as a serotonin-function measure in personality disorders; appended to p21."
+  },
+  {
+   "pmid": "PMID:8386235",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat (E3): fenfluramine reverses haloperidol-induced catalepsy via a noncompetitive 5-HT mechanism (anti-EPS). New node pn_motor and edge p51 at low confidence; direct contradiction (PMID:2972934) noted."
+  },
+  {
+   "pmid": "PMID:7643092",
+   "used": false,
+   "access": "title_only",
+   "reason": "Title only; cannot confirm fenfluramine was the test compound (title describes serotonergic regulation of acetylcholine release generically). No compound-specific edge added."
+  },
+  {
+   "pmid": "PMID:35156171",
+   "used": false,
+   "access": "title_only",
+   "reason": "Practical treatment-guide review of Dravet syndrome; not primary evidence."
+  },
+  {
+   "pmid": "PMID:34942077",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of cardiac adverse effects of antiseizure medications; not primary evidence. Valvulopathy branch already evidenced by primary sources (e_vic_valve, p49)."
+  },
+  {
+   "pmid": "PMID:18279498",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human challenge study (E2): prolactin response to fenfluramine in abstinent alcohol-dependent patients; appended to p21."
+  },
+  {
+   "pmid": "PMID:12761331",
+   "used": false,
+   "access": "title_only",
+   "reason": "Not in this round's list (already adjudicated in the prior literature check as p49); listed here only for completeness — no action."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

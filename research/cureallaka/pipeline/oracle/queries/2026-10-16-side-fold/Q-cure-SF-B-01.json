@@ -1,0 +1,99 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-SF-B-01",
+  "title": "reinstatement of a causative-linked agent improved: disc-only vs init-only users",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "pipeline/oracle/queries/2026-10-16-side-fold/REGISTRATION.md#B",
+    "sha": "a11f6fb"
+  },
+  "hypothesis_under_test": "Side-folder HB-08: reinstatement rescues withdrawal-caused cases and fails drug-caused cases. User-level reading: among users with a causative-linked reinstatement whose direction is improved or worsened, the share with an improved one is greater in discontinuation-onset-only users than in initiation-onset-only users. A user with both directions counts as improved. Hypothesis-lane; not an effect estimate; not a risk factor; UNDERPOWERED rows carry no signal language.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "onset_context": [
+            "on_or_after_discontinuation"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "onset_context": [
+              "on_initiation_or_increase"
+            ]
+          }
+        }
+      },
+      {
+        "dechallenge.any": {
+          "type": [
+            "reinstatement"
+          ],
+          "causative_linked": true,
+          "direction": [
+            "improved",
+            "worsened"
+          ]
+        }
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "dechallenge.any": {
+        "type": [
+          "reinstatement"
+        ],
+        "causative_linked": true,
+        "direction": [
+          "improved"
+        ]
+      }
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "onset_context": [
+            "on_initiation_or_increase"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "onset_context": [
+              "on_or_after_discontinuation"
+            ]
+          }
+        }
+      },
+      {
+        "dechallenge.any": {
+          "type": [
+            "reinstatement"
+          ],
+          "causative_linked": true,
+          "direction": [
+            "improved",
+            "worsened"
+          ]
+        }
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25,
+    "expected_direction": "greater"
+  }
+}

@@ -1,0 +1,21 @@
+You are checking whether one edge of a knowledge graph faithfully encodes what a paper's abstract reports. Judge the EDGE, not the paper: both entities, the relation and its direction, the polarity, the perturbation, the species and the clinical form must all be supported by the title and abstract below. Do not use outside knowledge.
+
+Answer with one JSON object and nothing else:
+{"verdict": "FAITHFUL" | "NOT_FAITHFUL" | "CANNOT_DETERMINE", "problem": "NONE" | "WRONG_DIRECTION" | "WRONG_ENTITY" | "RELATION_TOO_STRONG" | "POLARITY_WRONG" | "PERTURBATION_LOST" | "SPECIES_WRONG" | "FORM_WRONG" | "NOT_IN_ABSTRACT" | "OTHER", "quote": "<one sentence copied exactly from the title or abstract that bears most on the edge, or an empty string>"}
+
+Rules:
+- FAITHFUL only if every part of the edge is supported. Otherwise NOT_FAITHFUL with the first problem that applies, in the order listed.
+- WRONG_DIRECTION: the abstract supports the relation with the two entities the other way round.
+- RELATION_TOO_STRONG: the abstract reports an association, a hypothesis or a proposal, and the edge states a cause or an established effect.
+- PERTURBATION_LOST: the abstract reports the effect of blocking, raising, lowering or varying an entity, and the edge's perturbation label is missing or inverted.
+- An edge with polarity NULL_RESULT is faithful when the abstract reports looking for that relation and not finding it. Polarity CONTRADICTS is faithful when the abstract reports evidence against the relation.
+- clinical_form=UNCLASSIFIABLE claims no particular form of akathisia, so it never counts as FORM_WRONG.
+- CANNOT_DETERMINE when the title and abstract do not contain enough information to decide.
+
+TITLE: {{TITLE}}
+ABSTRACT: {{ABSTRACT}}
+EDGE: {{EDGE}}
+LABELS: polarity={{POLARITY}}; perturbation={{PERTURBATION}}; species={{SPECIES}}; clinical_form={{FORM}}
+Two judges disagreed or could not decide. Their answers follow. Read the abstract yourself and give your own answer in the same JSON format; do not average or defer to either judge.
+JUDGE 1: {{J1_JSON}}
+JUDGE 2: {{J2_JSON_OR_ABSTAINED}}

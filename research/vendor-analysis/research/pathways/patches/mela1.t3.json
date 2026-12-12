@@ -1,0 +1,296 @@
+{
+ "patch_version": "1.0",
+ "compound": "Afamelanotide (Melanotan-I / NDP-α-MSH)",
+ "add_nodes": [
+  {
+   "id": "pn_ethanol",
+   "label": "Modulation of ethanol intake / alcohol reward (region-specific)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Paradoxical, site-dependent: NDP-MSH (and α-MSH) into posterior VTA INCREASE ethanol self-administration (+89% lever presses, MC4R-mediated, HS014-blocked), whereas MC4R agonism in nucleus accumbens shell / lateral hypothalamus DECREASES ethanol intake and palatability (shown with cyclic selective MC4R agonists and MTII — class members, not NDP-MSH itself). Net direction of a systemic non-selective agonist is uncertain."
+  },
+  {
+   "id": "pn_opioid_tol",
+   "label": "Opioid (morphine) tolerance / withdrawal hyperalgesia modulation",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Central MC4R antagonism (HS014) prevents morphine tolerance and withdrawal hyperalgesia; by inference, MC4R agonism (the action of NDP-MSH/afamelanotide at this off-target) could facilitate opioid tolerance/withdrawal hyperalgesia. Not tested directly with NDP-MSH — inference only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p44",
+   "source": "pn_vta",
+   "target": "pn_ethanol",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "ethanol-reinforced lever presses (intra-pVTA NDP-MSH/α-MSH)",
+    "value": 89,
+    "unit": "% increase",
+    "assay": "operant self-administration",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Attenuated by MC4R antagonist HS014"
+   },
+   "condition": {
+    "applies_when": "posterior VTA; increases reward",
+    "route": "intra-pVTA",
+    "dose_threshold": null
+   },
+   "via": "MC4R",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo operant self-administration + IHC",
+    "citations": [
+     {
+      "id": "PMID:24635847",
+      "title": "Alpha-Melanocyte Stimulating Hormone Modulates Ethanol Self-Administration in Posterior Ventral Tegmental Area Through Melanocortin-4 Receptors",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct NDP-MSH (and α-MSH) data; α-MSH fibres run close to TH+ dopamine cells in pVTA. Opposing NAc/LH-reducing effect (class agonists) is captured in the node note, not drawn here."
+  },
+  {
+   "id": "p45",
+   "source": "n_mc4r",
+   "target": "pn_opioid_tol",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "central access; co-administration with opioids",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rat",
+    "system": "mechanistic inference from antagonist data",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Basis: central MC4R antagonist HS014 prevents morphine tolerance and withdrawal hyperalgesia (PMID:17915196), implying MC4R agonism facilitates them. Not directly tested with NDP-MSH; graded E6/inferred (no citation per XOR rule)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p39",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E2",
+   "reason": "Acne vulgaris efficacy is supported by a primary phase II open-label study of afamelanotide itself (3 patients): total and inflammatory lesion count fell from 68±27.6 to 30±19.7 by day 56 with DLQI improvement. Small uncontrolled human study → E2 (max for this design).",
+   "citations": [
+    {
+     "id": "PMID:22845050",
+     "title": "Beneficial Effects of the Melanocortin Analogue Nle4-D-Phe7-Α-MSH in Acne Vulgaris",
+     "year": 2014
+    }
+   ]
+  },
+  {
+   "target": "p39",
+   "field": "evidence.citations",
+   "from": "[{\"id\": \"PMID:33683075\", \"title\": \"Afamelanotide: An Orphan Drug With Potential for Broad Dermatologic Applications\", \"year\": 2021}]",
+   "to": "[{\"id\": \"PMID:22845050\", \"title\": \"Beneficial Effects of the Melanocortin Analogue Nle4-D-Phe7-Α-MSH in Acne Vulgaris\", \"year\": 2014}, {\"id\": \"PMID:33683075\", \"title\": \"Afamelanotide: An Orphan Drug With Potential for Broad Dermatologic Applications\", \"year\": 2021}]",
+   "reason": "Add the primary acne trial as a direct citation for the acne arm of pn_otherderm.",
+   "citations": [
+    {
+     "id": "PMID:22845050",
+     "title": "Beneficial Effects of the Melanocortin Analogue Nle4-D-Phe7-Α-MSH in Acne Vulgaris",
+     "year": 2014
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "notes",
+   "from": "Chronic NDP-α-MSH; HS024-blocked. No human data.",
+   "to": "Chronic NDP-α-MSH; HS024/MC4R-dependent. Effect is stage-dependent: in ADVANCED-stage 5XFAD/3xTg mice NDP-α-MSH improved cognition and reduced hyperphosphorylated tau but did NOT reduce Aβ burden, and anti-microglial effects were restricted to specific stages. No human data.",
+   "reason": "New primary study refines the earlier 'reduces Aβ/tau/microgliosis' claim: amyloidosis is unaffected in advanced AD and glial effects are age/stage-dependent.",
+   "citations": [
+    {
+     "id": "PMID:36703981",
+     "title": "Melanocortin Receptor Agonist NDP-α-MSH Improves Cognitive Deficits and Microgliosis but Not Amyloidosis in Advanced Stages of AD Progression in 5XFAD and 3xTg Mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "evidence.citations",
+   "from": "[{\"id\": null, \"title\": \"Melanocortins Protect Against Brain Damage and Counteract Cognitive Decline in a Transgenic Mouse Model of Moderate Alzheimer's Disease\", \"year\": 2014}]",
+   "to": "[{\"id\": null, \"title\": \"Melanocortins Protect Against Brain Damage and Counteract Cognitive Decline in a Transgenic Mouse Model of Moderate Alzheimer's Disease\", \"year\": 2014}, {\"id\": \"PMID:36703981\", \"title\": \"Melanocortin Receptor Agonist NDP-α-MSH Improves Cognitive Deficits and Microgliosis but Not Amyloidosis in Advanced Stages of AD Progression in 5XFAD and 3xTg Mice\", \"year\": 2023}]",
+   "reason": "Add the advanced-stage AD study as a second direct NDP-α-MSH citation.",
+   "citations": [
+    {
+     "id": "PMID:36703981",
+     "title": "Melanocortin Receptor Agonist NDP-α-MSH Improves Cognitive Deficits and Microgliosis but Not Amyloidosis in Advanced Stages of AD Progression in 5XFAD and 3xTg Mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p29",
+   "field": "evidence.citations",
+   "from": "[{\"id\": null, \"title\": \"NDP-α-MSH Induces Intense Neurogenesis and Cognitive Recovery in Alzheimer Transgenic Mice Through Activation of Melanocortin MC4 Receptors\", \"year\": 2015}]",
+   "to": "[{\"id\": \"PMID:26003413\", \"title\": \"NDP-α-MSH Induces Intense Neurogenesis and Cognitive Recovery in Alzheimer Transgenic Mice Through Activation of Melanocortin MC4 Receptors\", \"year\": 2015}]",
+   "reason": "Verified the PMID for the previously null-id citation (confirmed via retrieval).",
+   "citations": [
+    {
+     "id": "PMID:26003413",
+     "title": "NDP-α-MSH Induces Intense Neurogenesis and Cognitive Recovery in Alzheimer Transgenic Mice Through Activation of Melanocortin MC4 Receptors",
+     "year": 2015
+    }
+   ]
+  },
+  {
+   "target": "e5",
+   "field": "notes",
+   "from": "Non-selective agonism; contributes to central/energy-balance effects.",
+   "to": "Non-selective agonism; contributes to central/energy-balance effects. [125I]NDP-MSH binds MC1/MC3/MC4/MC5R with evidence for cooperative/interacting binding sites across subtypes (baculovirus-expressed membranes), consistent with complex off-target engagement.",
+   "reason": "Primary in vitro binding study of NDP-MSH across all four MCR subtypes supports and nuances the off-target binding edges.",
+   "citations": [
+    {
+     "id": "PMID:15840392",
+     "title": "Co-operative Regulation of Ligand Binding to Melanocortin Receptor Subtypes: Evidence for Interacting Binding Sites",
+     "year": 2005
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "22845050",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct afamelanotide phase II open-label acne study (3 patients): lesion count 68→30 by day 56, DLQI improved. Small uncontrolled human = E2; upgrades the acne arm of p39/pn_otherderm from E4 to E2 with a primary citation."
+  },
+  {
+   "pmid": "7504568",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns [D-Pro2,D-Phe7]substance P(1-7), a substance P N-terminal antagonist — a different compound matched only by the 'D-Phe7' string. No melanocortin relevance; results do not transfer."
+  },
+  {
+   "pmid": "28003770",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of afamelanotide in EPP. Reviews are not primary evidence and the content (identity, approved EPP use) is already in the graph."
+  },
+  {
+   "pmid": "41547183",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "LC-HRMS analytical stability/degradation-profile study of afamelanotide. Characterizes chemical degradants, not in vivo metabolism or any target/transduction step; supports no mechanism edge."
+  },
+  {
+   "pmid": "1978634",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "[D-Pro2-D-Phe7-D-Trp9]-substance P acting in substantia nigra — a substance P analogue, different compound (string match on 'D-Phe7'). Does not transfer."
+  },
+  {
+   "pmid": "8183922",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "[Thi5,8,D-Phe7]bradykinin at a B2 bradykinin receptor — different compound and receptor family (string match on 'D-Phe7'). Does not transfer."
+  },
+  {
+   "pmid": "15840392",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary in vitro binding of [125I]NDP-MSH to MC1/MC3/MC4/MC5R showing cooperative/interacting binding sites (E4). Direct compound; used to nuance the off-target binding edges (revise e5 note), no new structural edge."
+  },
+  {
+   "pmid": "41766687",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Tests adjunctive Polypodium leucotomos extract (a different compound) in EPP patients already on afamelanotide. The intervention is not afamelanotide, so it supports no afamelanotide edge."
+  },
+  {
+   "pmid": "36703981",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct NDP-α-MSH study in advanced 5XFAD/3xTg AD mice (E3): improved cognition and microgliosis and reduced phospho-tau but NOT amyloidosis. Refines p42 (note + added citation)."
+  },
+  {
+   "pmid": "24635847",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct NDP-α-MSH (and α-MSH) into posterior VTA increased ethanol self-administration +89%, MC4R-mediated (HS014-blocked) (E3). Added new node pn_ethanol and edge p44; region-specific paradox noted."
+  },
+  {
+   "pmid": "17915196",
+   "used": true,
+   "access": "title_only",
+   "reason": "Tests MC4R antagonist HS014 (not NDP-MSH), so it does not transfer as direct evidence; but it provides the mechanistic basis for an E6 inferred edge (p45) that MC4R agonism may worsen opioid tolerance/withdrawal hyperalgesia."
+  },
+  {
+   "pmid": "6181662",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of substance P antagonists — different compound class, not melanocortin. Not primary and does not transfer."
+  },
+  {
+   "pmid": "41542313",
+   "used": false,
+   "access": "title_only",
+   "reason": "Single pediatric afamelanotide EPP case report; confirms the existing approved EPP effect (e27) in a 9-year-old but adds no new mechanism or edge (case report, E2 at most, no mechanistic content)."
+  },
+  {
+   "pmid": "15591139",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Goldfish agouti-signaling protein gene structure — concerns an endogenous MCR antagonist/inverse agonist in fish, not Melanotan-I. Does not transfer."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Direct NDP-MSH/afamelanotide study of opioid tolerance or withdrawal",
+   "detail": "The only retrieved morphine-tolerance evidence (PMID:17915196) uses the MC4R antagonist HS014, not the agonist; no direct agonist study found, so the opioid-tolerance edge (p45) is kept E6/inferred."
+  },
+  {
+   "topic": "Human addiction/alcohol-use data for afamelanotide",
+   "detail": "Ethanol/reward evidence is rodent and intracerebral only (pVTA increase, NAc/LH decrease); no human afamelanotide data on alcohol intake were found."
+  },
+  {
+   "topic": "Prior negative on non-MCR off-targets",
+   "detail": "Not contradicted by this set — PMID:15840392 characterizes binding only within the MC1/3/4/5R family (cooperative sites), adding no non-melanocortin receptor/transporter/channel target."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

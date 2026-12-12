@@ -1,0 +1,69 @@
+{
+  "schema": "wing-export/v1",
+  "wing": "vendor-analysis",
+  "generator": "research/pathways/tools/export-manifest.mjs",
+  "check": "node research/pathways/tools/export-manifest.mjs --check",
+  "status": "draft (2026-10-21): not yet registered in cureallaka/PROGRAM.json; no consumer may rely on it until a pin exists there",
+  "caveat": "HYPOTHESIS LANE: mechanism research only; not evidence, not treatment guidance. Every record is an OpenEvidence answer produced and post-processed by LLM sessions; a checked citation exists, it does not prove the claim attached to it. Model consistency, not truth.",
+  "withheld": [
+    {
+      "path": "research/pathways/rank/mpr/",
+      "reason": "The MPR lane has prior exposure to the sealed mechmap comparator: never import it into cureallaka evaluation cycles or treat its scores as evidence (AGENTS.md)."
+    },
+    {
+      "path": "research/akathisia-rank-data.js",
+      "reason": "The accepted v3 rank covers only the historical 119 of 241 records and must be re-sealed against the live corpus before it is current; a rank is not an import surface."
+    },
+    {
+      "path": "research/claim-support-data.js",
+      "reason": "Partial: the 529 condition-inventory pairs are not checked."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "akathisia-evidence-corpus",
+      "path": "research/akathisia-v2-data.js",
+      "schema": "vendor-akathisia-v2-data/1",
+      "lane": "model-recall",
+      "consumers": [
+        "akalist (after its anchor pass, through this manifest only; akalist README firewall)"
+      ],
+      "description": "The live akathisia evidence corpus as built for akathisia-v2.html (window.AKATHISIA_V2, from pathways/akathisia/ by build-akathisia-v2.mjs): one record per compound, schema v2.1 or v2.2 per row, with per-state evidence status (acute, tardive, withdrawal, chronic_persistent), sourced findings and existence-checked citations. Evidence-typed, not role-typed: no verdicts, no ranking. v2.1 and v2.2 file absence findings differently; keep the explicit absence flags.",
+      "present": true,
+      "sha256": "4a7bc995420c605f6d5ea12807dc3bff012ff2a86e5a53fa214b89a18a9a9ef3",
+      "bytes": 3517888,
+      "records": 241,
+      "record_schema": "2.1+2.2",
+      "generated": "2026-10-16T17:17:50.745Z"
+    },
+    {
+      "id": "akathisia-v21-batch-2026-10-15",
+      "path": "research/pathways/rank/backup-pre-tolerability-20261015-123315/akathisia-v2-data.js",
+      "schema": "vendor-akathisia-v2-data/1",
+      "lane": "model-recall",
+      "consumers": [
+        "akalist tools/ingest-vendor-v2.mjs (carry-through cross-check of data/akawors/culprit-register.json)"
+      ],
+      "description": "Frozen serialization of the historical schema v2.1 batch (generated 2026-10-15T01:10:08.413Z), taken before the tolerability pass. It is the only surviving copy of that batch since the 2026-10-15 handoff snapshot left the disk. Same row format as the live corpus without the per-row ver field.",
+      "present": true,
+      "sha256": "c26180ab93ccd6274c9cfa1d73bb7c4f7d491bd68518565f3e7513c4937a106f",
+      "bytes": 1839018,
+      "records": 119,
+      "record_schema": "2.1",
+      "generated": "2026-10-15T01:10:08.413Z"
+    },
+    {
+      "id": "akathisia-schema-v2-registration",
+      "path": "research/pathways/AKATHISIA_SCHEMA_V2_REGISTRATION.md",
+      "schema": "markdown",
+      "lane": "design",
+      "consumers": [
+        "any wing reading the two records artifacts above"
+      ],
+      "description": "Pre-registration of the v2 record schema, probe protocol and acceptance criteria (written 2026-10-14, before the first v2 ask), with the v2.1 and v2.2 amendments the two batches were asked under.",
+      "present": true,
+      "sha256": "4d021a4023a3299ff9ed281e5f2bf53129df1656f57a7091c5cc2f41c3c4cba3",
+      "bytes": 16998
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+ "patch_version": "1.0",
+ "compound": "Urolithin B",
+ "add_nodes": [
+  {
+   "id": "pn_gbm",
+   "label": "Glioblastoma cell (U87)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000030",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Free UB reduces U-87 malignant glioblastoma viability, raises ROS and upregulates apoptosis-related genes; a cerium-oxide nanoparticle formulation (CeO2-UB) amplifies the effect. Single in-vitro study."
+  },
+  {
+   "id": "pn_ceo2",
+   "label": "CeO2-UB (cerium oxide nanoparticle formulation)",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Nanoparticle carrier that enhances free UB's anti-glioblastoma activity in vitro; delivers UB."
+  },
+  {
+   "id": "pn_ppara",
+   "label": "PPARα (NR1C1)",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": "UniProt:Q07869",
+   "xrefs": {
+    "HGNC": "9232"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "UB upregulates hepatic PPARα in cholestatic liver injury; no direct-binding assay, so activation vs expression change is not disambiguated."
+  },
+  {
+   "id": "pn_hepatocyte",
+   "label": "Hepatocyte / cholestatic liver",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000182",
+   "xrefs": {
+    "UBERON": "UBERON:0002107"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "ANIT-induced cholestasis model; distinct pathology from the metabolic adipose/liver node (pn_adipose). UB reduces hepatocellular injury, cholestasis markers and inflammation."
+  },
+  {
+   "id": "pn_chol",
+   "label": "Cholestatic liver injury (indication, preclinical)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0002442",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "mechanism_confidence": "low",
+   "tier": "minor",
+   "notes": "Mouse ANIT model only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p26",
+   "source": "n0_ub",
+   "target": "pn_gbm",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "cell viability / ROS / pro-apoptotic gene expression",
+    "value": null,
+    "unit": "↓viability, ↑ROS, ↑apoptosis genes",
+    "assay": "MTT/qPCR/ROS probe",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "U87 glioblastoma; free UB (potentiated by CeO2 nanoparticle)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "U-87 MG glioblastoma cell line",
+    "citations": [
+     {
+      "id": "PMID:37148696",
+      "title": "Urolithin B loaded in cerium oxide nanoparticles enhances the anti-glioblastoma effects of free urolithin B in vitro",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Induces apoptosis/ROS in glioblastoma; extends UB antitumor scope beyond HCC/CRC/breast/prostate."
+  },
+  {
+   "id": "p27",
+   "source": "pn_gbm",
+   "target": "n9_antitum",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "U-87 MG",
+    "citations": [
+     {
+      "id": "PMID:37148696",
+      "title": "Urolithin B loaded in cerium oxide nanoparticles enhances the anti-glioblastoma effects of free urolithin B in vitro",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p28",
+   "source": "pn_ceo2",
+   "target": "n0_ub",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "glioblastoma in vitro",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "U-87 MG",
+    "citations": [
+     {
+      "id": "PMID:37148696",
+      "title": "Urolithin B loaded in cerium oxide nanoparticles enhances the anti-glioblastoma effects of free urolithin B in vitro",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Formulation enhances free-UB anti-glioblastoma activity."
+  },
+  {
+   "id": "p29",
+   "source": "n0_ub",
+   "target": "pn_ppara",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ANIT cholestatic liver injury",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ANIT-induced cholestasis",
+    "citations": [
+     {
+      "id": "PMID:40863335",
+      "title": "The Gut Microbiota Metabolite Urolithin B Mitigates Cholestatic Liver Injury in Mice via Modulating the Crosstalk Between PPARα, Nrf2, and NF-κB Signaling Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PPARα upregulation coordinated with Nrf2 (existing n6_nrf2) induction and NF-κB (n6_nfkb) suppression."
+  },
+  {
+   "id": "p30",
+   "source": "pn_ppara",
+   "target": "pn_hepatocyte",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cholestasis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "coordinated Nrf2 antioxidant induction + NF-κB inhibition",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ANIT cholestasis",
+    "citations": [
+     {
+      "id": "PMID:40863335",
+      "title": "The Gut Microbiota Metabolite Urolithin B Mitigates Cholestatic Liver Injury in Mice via Modulating the Crosstalk Between PPARα, Nrf2, and NF-κB Signaling Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p31",
+   "source": "pn_hepatocyte",
+   "target": "pn_chol",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ANIT cholestasis",
+    "citations": [
+     {
+      "id": "PMID:40863335",
+      "title": "The Gut Microbiota Metabolite Urolithin B Mitigates Cholestatic Liver Injury in Mice via Modulating the Crosstalk Between PPARα, Nrf2, and NF-κB Signaling Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p32",
+   "source": "n0_ub",
+   "target": "n8_neuron",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excitotoxic injury (glutamate in PC12; quinolinic acid/NMDA in SH-SY5Y)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant (ROS reduction), anti-apoptotic",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat/human",
+    "system": "PC12 and SH-SY5Y neuronal cell lines",
+    "citations": [
+     {
+      "id": "PMID:38402341",
+      "title": "Urolithin B protects PC12 cells against glutamate-induced toxicity",
+      "year": 2024
+     },
+     {
+      "id": "PMID:36550678",
+      "title": "The Effects of Urolithin B and Auraptene on Quinolinic Acid-induced Toxicity in the SH-SY5Y Neuroblastoma Cell Line",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "First direct evidence that UB counters glutamatergic/NMDA excitotoxicity; mechanistically coherent with the IDO/kynurenine arm (quinolinic acid is an NMDA-agonist kynurenine metabolite)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "eo1",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Urolithin B Promotes the Functional Recovery of Spinal Cord Injury by Alleviating Neuroinflammation via the Inhibition of NLRP3 Signaling Pathway",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:38360072",
+     "title": "Intestinal metabolite UroB alleviates cerebral ischemia/reperfusion injury by promoting competition between TRIM65 and TXNIP for binding to NLRP3 inflammasome in response to neuroinflammation",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Urolithin B Promotes the Functional Recovery of Spinal Cord Injury by Alleviating Neuroinflammation via the Inhibition of NLRP3 Signaling Pathway",
+     "year": 2025
+    }
+   ],
+   "reason": "Adds the specific cerebral I/R primary source for the TRIM65/TXNIP→NLRP3 mechanism named in ov_nlrp3; provides an identifier (PMID) and a second independent model (MCAO) supporting the NLRP3 branch.",
+   "citations": [
+    {
+     "id": "PMID:38360072",
+     "title": "Intestinal metabolite UroB alleviates cerebral ischemia/reperfusion injury by promoting competition between TRIM65 and TXNIP for binding to NLRP3 inflammasome in response to neuroinflammation",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p12",
+   "field": "notes",
+   "from": null,
+   "to": "CAVEAT: in cultured human adipocytes and hepatocytes, UroB did NOT attenuate triglyceride accumulation (UroA, C and D did), so UB's in-vivo anti-steatotic/metabolic benefit is likely indirect — microbiota- and inflammation-mediated — rather than a direct cell-autonomous lipid-lowering action.",
+   "reason": "An in-vitro human study specifically found UroB inactive on triglyceride accumulation, qualifying the in-vivo HFHS finding and reclassifying the mechanism as indirect.",
+   "citations": [
+    {
+     "id": "PMID:26872561",
+     "title": "Urolithin A, C, and D, but not iso-urolithin A and urolithin B, attenuate triglyceride accumulation in human cultures of adipocytes and hepatocytes",
+     "year": 2016
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "α2-adrenergic (and broader GPCR) receptor binding by native UB",
+   "detail": "CORRECTS prior patch entry: an explicit computational+in-vitro test now shows UroA — but NOT UroB (nor UroC) — binds/activates α2-adrenoceptor subtypes (PMID:40435837). This is a confirmed NEGATIVE for UB at presynaptic α2 receptors, strengthening the no-GPCR-binding conclusion rather than contradicting it."
+  },
+  {
+   "topic": "CB2 / cannabinoid receptor activity of native UB",
+   "detail": "Benzo[c]chromen-6-one 'cannabilactone' CB2 agonists (AM1710; PMID:30504240, PMID:27927913) share the UB scaffold but are distinct synthetic compounds carrying a dimethylheptyl/methoxy substitution; per transfer rules their CB2 agonism does NOT apply to native UB. No cannabinoid-receptor binding demonstrated for UB itself."
+  },
+  {
+   "topic": "Cholinesterase / PDE2 inhibition by native UB",
+   "detail": "6H-benzo[c]chromen-6-one derivatives were reported as AChE/BuChE (PMID:25189690) and phosphodiesterase-2 (PMID:34073595) inhibitors, but these are engineered analogs, not UB; consistent with the existing pn_ache note that potent cholinesterase inhibition is a derivative property, not native UB's."
+  },
+  {
+   "topic": "Direct effect of UB on brain monoamine levels (5-HT, NE, DA, GABA)",
+   "detail": "Still no study measuring brain monoamine concentrations after UB; the new excitotoxicity (glutamate/quinolinic acid) and IDO data are mechanistically adjacent but do not quantify monoamine levels. The one α2 paper reinforces that UB lacks the adrenergic engagement UroA shows."
+  },
+  {
+   "topic": "Sleep, anxiety behavior, motor side effects, chronic-dosing tolerance/withdrawal for UB",
+   "detail": "Re-checked against the supplied list; none of these papers address sleep, anxiety paradigms, EPS/dyskinesia, or desensitization/rebound for UB. These remain untested."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:30504240",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "AM1710 is a synthetic cannabilactone CB2 agonist sharing only the benzo[c]chromen-6-one scaffold; results for a different compound do not transfer to native UB. Logged in searched_not_found."
+  },
+  {
+   "pmid": "PMID:25189690",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Benzo[c]chromen-6-one/tetrahydro derivatives as cholinesterase inhibitors — engineered analogs, not UB. Consistent with existing pn_ache framing but not transferable."
+  },
+  {
+   "pmid": "PMID:27927913",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "GW405833 and AM1710 Janus cannabinoids (CB2 agonist/CB1 antagonist) — not UB; no transfer."
+  },
+  {
+   "pmid": "PMID:38360072",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine UroB study: cerebral I/R neuroprotection via TRIM65/TXNIP competition for NLRP3 (E3, mouse/rat). Added as citation to existing NLRP3 edge eo1, supplying a PMID and a second model."
+  },
+  {
+   "pmid": "PMID:37148696",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Free UroB reduces U87 glioblastoma viability, raises ROS and induces apoptosis genes (E4). Added glioblastoma node + antitumor edges and a CeO2-UB formulation node."
+  },
+  {
+   "pmid": "PMID:40435837",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Explicit NEGATIVE for UB: UroA but not UroB binds/activates α2 receptors. No edge; used to correct the GPCR searched_not_found entry."
+  },
+  {
+   "pmid": "PMID:38402341",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "UroB protects PC12 cells against glutamate excitotoxicity (E4). Added to new neuronal-excitotoxicity edge p32."
+  },
+  {
+   "pmid": "PMID:36550678",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "UroB protects SH-SY5Y against quinolinic acid (NMDA-agonist) toxicity (E4). Combined with the glutamate study into edge p32; coherent with the IDO/kynurenine arm."
+  },
+  {
+   "pmid": "PMID:34073595",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Alkoxylated 6H-benzo[c]chromen-6-one PDE2 inhibitor derivatives — synthetic analogs, not UB; no transfer."
+  },
+  {
+   "pmid": "PMID:40863335",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "UroB mitigates ANIT cholestatic liver injury via PPARα/Nrf2/NF-κB (E3, mouse). Added PPARα node, hepatocyte node, cholestasis indication and edges p29–p31."
+  },
+  {
+   "pmid": "PMID:26872561",
+   "used": true,
+   "access": "title_only",
+   "reason": "Explicit in-vitro NEGATIVE: UroB does NOT attenuate triglyceride accumulation in human adipocytes/hepatocytes (unlike UroA/C/D). Used to revise p12 — recasts UB's metabolic benefit as indirect."
+  },
+  {
+   "pmid": "PMID:18836714",
+   "used": false,
+   "access": "title_only",
+   "reason": "Bacterial oxidation products of 9H-carbazole; unrelated to UB."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

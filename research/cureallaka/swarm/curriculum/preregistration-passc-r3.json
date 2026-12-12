@@ -1,0 +1,83 @@
+{
+  "tool": "swarm/tools/run-c-r3.mjs v1",
+  "what_this_is": "Preregistration for r3: Pass C (Falsify) on the r1 Pass-A records. Registered before any model call; re-registered on the expensive tier by amendment 1 (registered.amendments). Continues swarm/HANDOFF-2026-10-14b.md under the maintainer's 2026-10-14 delegation; the round was announced before this file was written.",
+  "round": "r3",
+  "inputs": {
+    "round_records": 77,
+    "pilot_records": 3,
+    "total": 80,
+    "mechanisms_total": 343,
+    "source_brief": "swarm/HANDOFF-2026-10-14b.md",
+    "parent_round": "r1"
+  },
+  "registered": {
+    "tier": "expensive",
+    "model_expected": "openai/gpt-6-astra",
+    "temperature": 0.3,
+    "request_seed": 20261015,
+    "max_tokens": 8192,
+    "usage_include": true,
+    "concurrency_default": 5,
+    "retry_rule": "one retry, only on transport error, empty content or unparseable JSON; never on a compliance shortfall",
+    "guard": "TIER_EXPENSIVE must be unset in the environment (the registered model is the router default)",
+    "amendments": [
+      "v2 (registered amendment 1): the v1 registration put Pass C on the mid tier (anthropic/claude-opus-5.5). Its pilot returned finish_reason content_filter on 166/166 calls (2 attempts x 83 records; empty content, no usage reported; served 'Claude Platform on AWS') - the same provider-side rejection that flagged the Opus 5.5 continuation session and that September's RUN-REPORT recorded as fable-5-1 anomaly 2. The registered pilot rule (stop, no silent fallback) was followed. This amendment re-registers Pass C on the expensive tier (openai/gpt-6-astra), which completed 1,223/1,223 Pass C calls on this corpus in September (RUN-REPORT-2026-09-18.md) with zero filter hits; cap unchanged at $20, with the runner's cap guard truncating the round before the cap rather than crossing it.",
+      "v3 (registered amendment 2): the amended pilot on openai/gpt-6-astra returned 2/2 OK with billed per-call costs of $0.209 and $0.252 (average $0.231) - roughly twice the v1 central estimate. The full 83-record round projects to about $19.2, which the $20 cap would truncate near its end. The cap moves to $25 for headroom; the round's spend was re-announced at this actual before it ran.",
+      "v4 (registered amendment 3): r1's pilot seeds were the sheet's first three, which the r1 round also ran, so runs/A/pilot/records duplicates three ids of runs/A/records with independently generated mechanisms. The un-deduped input list ran those three twice (83 calls; the later, pilot-generation verdicts overwrote the main-generation ones under the same filename). Correction: aRecords() now dedupes by id with the main generation winning; the three mismatched C records were deleted and their ids re-queued, and this round re-attacks them against the main generation (~$0.75). The duplicated first-pass calls (~$0.60) remain in the billed total as recorded spend. Effective inputs: 80 unique A records."
+    ]
+  },
+  "pass_b": {
+    "decision": "structurally inapplicable: skipped",
+    "basis": "The A records were generated under a prompt that asked for no citations, and v1's scan found zero citation-like strings. The scan below re-verifies over every response; a nonzero count would change this decision.",
+    "evidence": {
+      "records_scanned": 80,
+      "hits": {}
+    }
+  },
+  "prompt_rules": [
+    "the Skeptic contract (agents/roles/skeptic.md) is the system prompt, as in swarm/passes/falsify.mjs",
+    "the seed's experiment_needed is included verbatim as the open question; the origin claim the challenge attacked is NOT included (the seeds-v1 schema carries no claim or argument field)",
+    "the origin slug/verdict/severity are labelled context only, never a thesis to defend (P6)",
+    "per-mechanism verdicts cover every mechanism id, each with a one-line reason",
+    "challenge edges use the pathway Pass C schema: attack_surface, claim_targeted, polarity, argument, evidence_id, severity, experiment_needed; polarity has no SUPPORTS",
+    "INSUFFICIENT, not CONTRADICTS, when the only complaint is absent evidence",
+    "no score, confidence, probability or weight key anywhere in the response"
+  ],
+  "cost": {
+    "table": {
+      "per_m_input": 10,
+      "per_m_output": 50,
+      "max_tokens": 8192
+    },
+    "tokens": {
+      "in_central": 4200,
+      "out_central": 1400,
+      "in_worst": 5200,
+      "out_worst": 2600,
+      "attempts_worst": 2
+    },
+    "per_call_usd": {
+      "central": 0.112,
+      "worst": 0.182
+    },
+    "total_usd": {
+      "central": 8.96,
+      "worst": 29.12
+    },
+    "cap_usd": 25,
+    "cap_note": "the unbounded worst-case estimate exceeds the cap by design margin; the runner's per-launch bound stops the round before the cap rather than crossing it, and a truncation is reported, not hidden"
+  },
+  "pilot": {
+    "n": 2,
+    "rule": "the first 2 A records in r1 file order; both must return status OK with a verdict for every mechanism; otherwise stop and report - no silent model fallback on the expensive tier"
+  },
+  "success_criteria": {
+    "a": "every record: status OK, and response.mechanism_verdicts covers exactly the record's mechanism ids, each verdict in SURVIVES|WEAKENED|FALSIFIED|INSUFFICIENT with a non-empty reason",
+    "b": "every challenge carries exactly the seven schema keys with polarity in CONTRADICTS|NULL_RESULT|MIXED|INSUFFICIENT and severity in critical|major|minor; no SUPPORTS anywhere",
+    "c": "every record's overall verdict is in the same enum",
+    "d": "billed spend for the round, pilot included, is at most the cap"
+  },
+  "no_self_grading": "the C model (anthropic/claude-opus-5.5) differs from the A model (z-ai/glm-5.3-flash); this round's reviewer is the GLM 5.3 Flash continuation session and reviews compliance only - findings recorded, nothing rewritten (P3/P8)",
+  "review_plan": "mechanical criteria over every record via --report; full read of a seeded 10-record sample (mulberry32 seed 20261016 over the round records, not the pilot) merged from review-notes-r3.json",
+  "movement_note": "r3 verdicts are first-class on the A mechanisms and live under swarm/runs/A/C/; origin-claim movement events fill only when a later round re-runs Pass C on the origin pathways (movement.mjs --since lists that trigger)"
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "nadph-regeneration-capacity",
+  "canonical_name": "NADPH regeneration flux as the shared fuel constraint of reductive antioxidant systems",
+  "aliases": [
+    "pentose phosphate oxidative branch",
+    "G6PD flux",
+    "NADPH reserve"
+  ],
+  "one_line": "Glutathione reductase, thioredoxin reductase and peroxiredoxin repair all draw electrons from NADPH; the pentose-phosphate branch, malic enzyme and mitochondrial IDH2 regenerate the pool, setting a hard ceiling on total reductive antioxidant capacity.",
+  "system": "oxidative_redox",
+  "secondary_systems": [
+    "mitochondrial_metabolic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "snc"
+  ],
+  "targets": [
+    {
+      "symbol": "G6PD",
+      "kind": "enzyme",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.45,
+      "note": "Rate-setting first step of the oxidative pentose-phosphate branch"
+    },
+    {
+      "symbol": "PGD",
+      "kind": "enzyme",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.4,
+      "note": "Second NADPH-generating decarboxylation of the branch"
+    },
+    {
+      "symbol": "ME1",
+      "kind": "enzyme",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.35,
+      "note": "Cytosolic malic enzyme; auxiliary NADPH source"
+    },
+    {
+      "symbol": "IDH2",
+      "kind": "enzyme",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.4,
+      "note": "Mitochondrial NADPH source feeding matrix glutathione and peroxiredoxin repair"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Every turn of glutathione reductase and thioredoxin reductase transfers electrons from NADPH; the oxidative pentose-phosphate branch (G6PD, PGD) plus malic enzyme and mitochondrial IDH2 regenerate the pool, so reductive capacity is bounded by regeneration flux rather than enzyme abundance.",
+    "cellular": "When chronic oxidant demand outruns NADPH regeneration, the reduced-glutathione fraction falls despite unchanged enzyme abundance, peroxiredoxins accumulate hyperoxidised, and lipid peroxide clearance stalls in dopaminergic terminals.",
+    "circuit": "Ceiling-limited reductive capacity in high-turnover nigrostriatal neurons determines how much peroxide injury accumulates in dorsal striatum across years of exposure.",
+    "symptom": "Purely enabling: shapes the rate of entrenchment underlying persistent restlessness rather than producing near-term symptomatic change in any phenotype.",
+    "chain": [
+      "Chronic oxidant demand from catecholamine turnover drains NADPH into reductive repair cycles",
+      "If G6PD/ME1/IDH2 flux cannot keep pace, GSSG accumulates and peroxiredoxins hyperoxidise",
+      "Lipid peroxide clearance stalls despite intact antioxidant enzymes",
+      "NADPH regeneration capacity sets the true ceiling of every downstream repair pathway",
+      "Accumulated injury translates into entrenchment of restlessness over years"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "unclear",
+    "onset_estimate": "unknown; conceptual rate-setter rather than an intervention",
+    "reversibility": "partly_reversible",
+    "counter_argument": "No intervention currently raises neuronal NADPH flux selectively, systemic NADPH manipulation is essentially untouchable pharmacologically, and the rate-limiting role is inferred from stoichiometry rather than measured in striatum."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.5,
+      "rationale": "Occupancy-level signalling produces acute symptoms without waiting for reductive-capacity ceilings; recorded as honest neutral with low confidence because the pathway is a rate-setter, not an effector."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Tardive injury accrual plausibly runs into NADPH ceilings that stall glutathione and thioredoxin repair; understanding and relieving the constraint would serve the oxidative-repair goal, but no lever exists to pull."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Withdrawal dynamics are receptor- and neurotransmitter-driven; NADPH capacity influences only the background injury bookkeeping during taper."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "Chronic entrenchment is where exhausted reductive reserve would bite hardest; the record exists to make the constraint explicit and testable, not because any intervention is ready."
+    }
+  },
+  "interventions": [],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Glutathione and thioredoxin reductases are obligate NADPH consumers, making regeneration flux the shared stoichiometric constraint across all reductive antioxidant systems",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Boosting pentose-phosphate flux systemically could perturb nucleotide biosynthesis and glucose handling; no selective neuronal tool exists to even attempt it",
+      "severity": "low",
+      "note": "Recorded as theoretical; the pathway is currently observation-only"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "glutathione-repletion",
+      "type": "prerequisite_for",
+      "note": "Glutathione reductase drains NADPH; without regeneration flux the reduced pool cannot be held regardless of cysteine supply",
+      "confidence": 0.75
+    },
+    {
+      "slug": "thioredoxin-peroxiredoxin-system-restoration",
+      "type": "prerequisite_for",
+      "note": "Thioredoxin reductase consumes NADPH stoichiometrically",
+      "confidence": 0.7
+    },
+    {
+      "slug": "oxidative-redox-mitochondrial-support",
+      "type": "same_final_common_path",
+      "note": "NADPH flux is the shared currency beneath the hub's oxidant-source-versus-cellular-sink accounting",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "erythrocyte G6PD activity",
+    "NADPH:NADP+ ratio in PBMCs",
+    "hyperoxidised peroxiredoxin fraction as inverse proxy"
+  ],
+  "testable_predictions": [
+    "G6PD activity and NADPH:NADP+ ratio in PBMCs correlate with whole-blood GSH:GSSG and predict responsiveness to antioxidant-adjunct interventions",
+    "Hyperoxidised PRDX3 in CSF extracellular vesicles marks exhausted NADPH reserve before conventional antioxidant markers move",
+    "Cell lines with engineered G6PD limitation show exaggerated peroxide accumulation under catecholamine challenge relative to controls"
+  ],
+  "open_questions": [
+    "Whether striatal NADPH:NADP+ can be assayed in living humans at all",
+    "Whether any nutritional or pharmacological lever shifts neuronal NADPH regeneration without systemic metabolic cost"
+  ],
+  "differential_notes": "Deliberately flat-modest profile: the pathway constrains how fast injury accumulates in tardive and chronic states and barely touches the acute occupancy event or the withdrawal rebound; zeros and low-confidence positives reflect its enabling rather than effector nature.",
+  "provenance": {
+    "created_at": "2026-08-26T21:17:05.930Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p4",
+    "domain": "oxidative-redox",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T21:17:05.930Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_nadph_regeneration_capacity",
+  "scores": {
+    "breadth_score": 16,
+    "confidence": 0.36,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 11.9,
+    "translational_readiness": 0.6,
+    "discovery_value": 11.3,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+1 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+1 C+2 | POS=5 NEG=0 breadth=2 raw=5x1.18=5.9 breadth_score=16 conf=0.36 evid=0.05(mechanistic_inference) contra=0 => composite=11.9 translational=0.6 discovery=11.3"
+  }
+}

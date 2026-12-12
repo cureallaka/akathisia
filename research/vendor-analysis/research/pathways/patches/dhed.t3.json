@@ -1,0 +1,370 @@
+{
+ "patch_version": "1.0",
+ "compound": "DHED (10β,17β-dihydroxyestra-1,4-dien-3-one)",
+ "add_nodes": [
+  {
+   "id": "pn_klf5",
+   "label": "KLF5–NF-κB pathway modulation (anti-neuroinflammatory)",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": "UniProt:Q13887",
+   "xrefs": {
+    "HGNC": "6349",
+    "note": "KLF5; downstream NF-κB (RELA UniProt Q04206)"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "DHED-specific: a brain-selective 17β-estradiol prodrug improved cognition in AD mice by regulating the KLF5–NF-κB pathway, suppressing NF-κB-driven neuroinflammation. Provides a defined transcriptional mechanism linking brain E2 to the anti-inflammatory/cognitive arms already in the graph."
+  },
+  {
+   "id": "pn_viscortex",
+   "label": "Visual cortex (male; proteome normalization)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0000411",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "DHED-specific: retina-targeted DHED eye drops reversed orchiectomy-induced proteomic shifts in the male rat visual cortex, demonstrating a retina→central visual-pathway consequence of brain/retina-restricted E2 delivery in males, without raising circulating E2."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p18",
+   "source": "n_e2",
+   "target": "pn_klf5",
+   "type": "upstream_activates",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Alzheimer's disease pathology",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "KLF5 regulation with net suppression of NF-κB neuroinflammatory transcription",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "AD mouse model treated with brain-selective 17β-estradiol prodrug (DHED)",
+    "citations": [
+     {
+      "id": "PMID:30879099",
+      "title": "Treatment with a brain-selective prodrug of 17β-estradiol improves cognitive function in Alzheimer's disease mice by regulating klf5-NF-κB pathway",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "DHED-specific transcriptional mechanism; sign 0 because net direction is pathway modulation (KLF5 up / NF-κB inflammatory output down)."
+  },
+  {
+   "id": "p19",
+   "source": "pn_klf5",
+   "target": "pn_neuroinflam",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD neuroinflammation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NF-κB suppression",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "AD mouse model, DHED",
+    "citations": [
+     {
+      "id": "PMID:30879099",
+      "title": "Treatment with a brain-selective prodrug of 17β-estradiol improves cognitive function in Alzheimer's disease mice by regulating klf5-NF-κB pathway",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Connects the new KLF5 node to the anti-inflammatory microglial-polarization node added in the second pass."
+  },
+  {
+   "id": "p20",
+   "source": "pn_klf5",
+   "target": "n_cogclin",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Alzheimer's disease",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "AD mouse cognitive testing, DHED",
+    "citations": [
+     {
+      "id": "PMID:30879099",
+      "title": "Treatment with a brain-selective prodrug of 17β-estradiol improves cognitive function in Alzheimer's disease mice by regulating klf5-NF-κB pathway",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Second independent DHED-specific mechanistic route to the AD cognitive-benefit node, complementing the amyloid-lowering route (p2)."
+  },
+  {
+   "id": "p21",
+   "source": "n_e2",
+   "target": "pn_viscortex",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "orchiectomy-induced visual-cortex proteome shift",
+    "value": "normalized",
+    "unit": null,
+    "assay": "quantitative proteomics",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "systemic androgen/estrogen",
+    "note": "achieved via retina-targeted eye drops without increasing circulating E2 in males"
+   },
+   "condition": {
+    "applies_when": "orchiectomized males; retina-targeted delivery",
+    "route": "topical ocular",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "orchiectomy male rat, DHED eye drops, visual cortex proteomics",
+    "citations": [
+     {
+      "id": "PMID:42650240",
+      "title": "Bypassing Androgens: Retina-Targeted 17β-Estradiol Delivery via DHED Eye Drops Ameliorates Orchiectomy-Induced Shifts in the Male Rat Visual Cortex Proteome",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Extends the ocular/retinal branch to a central visual-pathway effect and to male subjects."
+  },
+  {
+   "id": "p22",
+   "source": "pn_viscortex",
+   "target": "n_neuro",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "male ocular/visual neuroprotection",
+    "route": "topical ocular",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "male rat visual cortex, DHED eye drops",
+    "citations": [
+     {
+      "id": "PMID:42650240",
+      "title": "Bypassing Androgens: Retina-Targeted 17β-Estradiol Delivery via DHED Eye Drops Ameliorates Orchiectomy-Induced Shifts in the Male Rat Visual Cortex Proteome",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  }
+ ],
+ "revise": [
+  {
+   "target": "e4",
+   "field": "evidence.citations",
+   "from": "[{\"id\":\"PMID:38994978\",\"title\":\"The Prodrug DHED Delivers 17β-Estradiol Into the Retina for Protection of Retinal Ganglion Cells and Preservation of Visual Function in an Animal Model of Glaucoma\",\"year\":2024}]",
+   "to": "[{\"id\":\"PMID:38994978\",\"title\":\"The Prodrug DHED Delivers 17β-Estradiol Into the Retina for Protection of Retinal Ganglion Cells and Preservation of Visual Function in an Animal Model of Glaucoma\",\"year\":2024},{\"id\":\"PMID:34575465\",\"title\":\"Proteomics-Based Retinal Target Engagement Analysis and Retina-Targeted Delivery of 17β-Estradiol by the DHED Prodrug for Ocular Neurotherapy in Males\",\"year\":2021}]",
+   "reason": "Additional DHED-specific proteomics study directly confirms retinal target engagement (E2 formation in retina) after topical DHED, and specifically in males, strengthening the topical-ocular delivery edge.",
+   "citations": [
+    {
+     "id": "PMID:34575465",
+     "title": "Proteomics-Based Retinal Target Engagement Analysis and Retina-Targeted Delivery of 17β-Estradiol by the DHED Prodrug for Ocular Neurotherapy in Males",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e39",
+   "field": "notes",
+   "from": null,
+   "to": "Retinal target engagement (retinal E2 formation with no rise in circulating E2) independently confirmed by proteomics in males, supporting therapeutic safety of ocular DHED in male subjects as well as the glaucoma efficacy shown in the original citation.",
+   "reason": "Male retinal proteomics study reinforces the retina-protection edge and its peripheral-sparing safety.",
+   "citations": [
+    {
+     "id": "PMID:34575465",
+     "title": "Proteomics-Based Retinal Target Engagement Analysis and Retina-Targeted Delivery of 17β-Estradiol by the DHED Prodrug for Ocular Neurotherapy in Males",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "n_safety",
+   "field": "notes",
+   "from": "No uterine weight gain (even 3× brain-effective dose), no endometrial proliferation, no MCF-7 xenograft growth, no galanin induction.",
+   "to": "No uterine weight gain (even 3× brain-effective dose), no endometrial proliferation, no MCF-7 xenograft growth, no galanin induction. Peripheral E2-sparing also confirmed in males: topical/retinal DHED did not increase circulating E2 (PMID:34575465), consistent with brain/retina-restricted bioactivation in both sexes.",
+   "reason": "Adds male-specific confirmation of the no-peripheral-exposure safety claim.",
+   "citations": [
+    {
+     "id": "PMID:34575465",
+     "title": "Proteomics-Based Retinal Target Engagement Analysis and Retina-Targeted Delivery of 17β-Estradiol by the DHED Prodrug for Ocular Neurotherapy in Males",
+     "year": 2021
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian-language 'DHED' cerebrovascular papers (PMID:18819437, PMID:23025047)",
+   "detail": "Retrieved via excerpt: in these Eksp Klin Farmakol papers 'DHED' = GABA–docosahexaenoyldopamine conjugate (docosahexaenoyldopamine), a completely different compound from the 17β-estradiol prodrug. They report cerebral blood-flow effects in ischemia, not estrogenic mechanisms. This does NOT contradict the prior-pass negative: there remains no Russian-language/Eastern-European primary literature on the estradiol prodrug DHED. Corrected only to clarify the source of the naming collision."
+  },
+  {
+   "topic": "Dehydroevodiamine ('DHED'/'cx-DHED') papers (PMID:29691238, PMID:36142509, PMID:41131764, PMID:24634597, PMID:10617126)",
+   "detail": "These concern dehydroevodiamine, an Evodia/Euodia rutaecarpa alkaloid abbreviated DHED — unrelated to the estradiol prodrug. Reported activities (AHR activation and bile-acid homeostasis, glucose-transporter effects in 5xFAD, HepG2 cytotoxicity modulation, memory/antidepressant effects) belong to that alkaloid and do not transfer. No new edges. Confirms and refines the prior note that 'DHED' is an ambiguous abbreviation."
+  },
+  {
+   "topic": "Off-target receptor activity (AHR) attributable to the estradiol prodrug",
+   "detail": "PMID:29691238 shows AHR activation, but by dehydroevodiamine, not the estradiol prodrug; therefore the prior-pass negative on intrinsic off-target affinity of the estradiol prodrug DHED stands — no transferable off-target target was found."
+  },
+  {
+   "topic": "Curcumin-analog penta-1,4-dien-3-one anti-Alzheimer's derivatives (PMID:42653713)",
+   "detail": "Excerpt/title concern (1E,4E)-1,5-bis[(het)aryl]penta-1,4-dien-3-one (curcumin-type dienones) for AD; different chemical class from estra-1,4-dien-3-one steroid prodrug. Not relevant; no edge."
+  },
+  {
+   "topic": "Microbial steroid bioconversion (PMID:1419889) and nickel chelation (PMID:7881873)",
+   "detail": "PMID:1419889 concerns Cochliobolus lunatus 11β-hydroxylation of a pregnadienedione (different steroid, fungal biotransformation); PMID:7881873 concerns nickel-chelating agents. Neither involves DHED; no edge."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "18819437",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'DHED' here is GABA–docosahexaenoyldopamine conjugate (docosahexaenoyldopamine), not the 17β-estradiol prodrug; cerebrovascular effect does not transfer."
+  },
+  {
+   "pmid": "29691238",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'DHED' = dehydroevodiamine, an Euodia rutaecarpa alkaloid; AHR activation/bile-acid effects belong to a different compound."
+  },
+  {
+   "pmid": "36142509",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "cx-DHED is a carboxy derivative of dehydroevodiamine, not the estradiol prodrug; glucose-transporter/AD data do not transfer."
+  },
+  {
+   "pmid": "41131764",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'DHED' = dehydroevodiamine (Euodiae Fructus alkaloid) in a Zuojin Pill cytotoxicity study; different compound."
+  },
+  {
+   "pmid": "42653713",
+   "used": false,
+   "access": "title_only",
+   "reason": "Curcumin-type bis-aryl penta-1,4-dien-3-one dienones; different chemical class, not the estra-1,4-dien-3-one steroid prodrug."
+  },
+  {
+   "pmid": "23025047",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Again the GABA–docosahexaenoyldopamine conjugate; cerebrovascular study of a different compound."
+  },
+  {
+   "pmid": "34575465",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine estradiol-prodrug DHED study: retinal target engagement/proteomics with no rise in circulating E2 in males — strengthens topical-ocular delivery (e4/e39) and the peripheral-sparing safety claim (n_safety)."
+  },
+  {
+   "pmid": "1419889",
+   "used": false,
+   "access": "title_only",
+   "reason": "Fungal 11β-hydroxylation of a pregnadienedione; unrelated steroid biotransformation, not DHED."
+  },
+  {
+   "pmid": "24634597",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Dehydroevodiamine·HCl (stress memory/depression); different compound sharing the abbreviation."
+  },
+  {
+   "pmid": "10617126",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Dehydroevodiamine·HCl (learning/memory, neuronal loss); different compound."
+  },
+  {
+   "pmid": "7881873",
+   "used": false,
+   "access": "title_only",
+   "reason": "Nickel chelating agents/tissue distribution; no relation to DHED."
+  },
+  {
+   "pmid": "30879099",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine estradiol-prodrug DHED study: defines KLF5–NF-κB anti-inflammatory transcriptional mechanism improving cognition in AD mice — added as new node and edges (p18–p20)."
+  },
+  {
+   "pmid": "42650240",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine estradiol-prodrug DHED study: retina-targeted eye drops normalize orchiectomy-induced male visual-cortex proteome without circulating E2 — added as new node and edges (p21–p22)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,406 @@
+{
+ "patch_version": "1.0",
+ "compound": "Cyclo(Gly-Leu) / cyclo(Leu-Gly)",
+ "add_nodes": [
+  {
+   "id": "pn_cfos",
+   "label": "c-fos (FOS immediate-early gene / AP-1)",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": "HGNC:3796",
+   "xrefs": {
+    "UniProt": "P01100"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Expression-level node. MIF-1/PLG attenuates striatal haloperidol-induced c-fos expression; effect for cyclo(Leu-Gly) itself is inferred by analogy, not directly measured."
+  },
+  {
+   "id": "pn_depression",
+   "label": "Major depression / anti-anhedonia (D2 PAM mechanism class)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0002050",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Class-level indication: parent MIF-1 (PLG), a D2 positive allosteric modulator, showed rapid antidepressant efficacy in humans; cyclo(Leu-Gly) itself has NO human antidepressant data. Anti-immobility effect of MIF-1 is dopamine-D2/sulpiride-reversible."
+  },
+  {
+   "id": "pn_pd",
+   "label": "Parkinson's disease / levodopa adjunct",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005180",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "cyclo-LG potentiated levodopa/carbidopa reversal of reserpine hypokinesia in rats; human/marmoset data for parent MIF are largely negative/conflicting. Clinical use for cyclo(Leu-Gly) is inferred."
+  },
+  {
+   "id": "pn_hypertension",
+   "label": "Hypertension (dopaminergic supersensitivity; SHR model)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005044",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In spontaneously hypertensive rats cyclo(Leu-Gly) lowers elevated striatal/hypothalamic D2 ([3H]spiroperidol) Bmax and blocks exaggerated apomorphine hypothermia; human therapeutic relevance unproven."
+  },
+  {
+   "id": "pn_mania",
+   "label": "Mania / bipolar disorder (lithium-like hypothesis)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0004985",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "cyclo(Leu-Gly) blocks reserpine-induced cortical beta-adrenergic upregulation like lithium; authors speculated possible antimanic utility. Purely hypothesis-generating."
+  },
+  {
+   "id": "pn_dyskinesia",
+   "label": "Stereotypy / dyskinesia risk (paradoxical single-dose striatal supersensitivity)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0100660",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Mechanistic basis: a single cyclo(Leu-Gly) dose transiently INCREASES striatal D2 agonist affinity/stereotypic sniffing (existing edge e12); implies a theoretical liability for drug-potentiated dyskinesia/stereotypy. No direct adverse-event report."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "c0",
+   "target": "supersens",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "chronic dose",
+    "value": 2,
+    "unit": "mg/kg/day (7 days)",
+    "assay": "[3H]spiroperidol Bmax; apomorphine hypothermia",
+    "species": "rat (SHR)"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "genetic (spontaneously hypertensive rat) D2 supersensitivity",
+    "route": "SC",
+    "dose_threshold": null
+   },
+   "via": "drd2",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo + ex vivo striatal/hypothalamic binding",
+    "citations": [
+     {
+      "id": "PMID:6723774",
+      "title": "Effect of Cyclo(leucyl-Glycine) on [3H]spiroperidol Binding in the Corpus Striatum and Hypothalamus of Spontaneously Hypertensive Rats",
+      "year": 1984
+     },
+     {
+      "id": "PMID:6843287",
+      "title": "Effect of Cyclo(Leu-Gly) on the Supersensitivity of Dopamine Receptors in Spontaneously Hypertensive Rats",
+      "year": 1983
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Distinct from morphine/neuroleptic supersensitivity (e10): corrects a genetically established D2 upregulation; here it DECREASES Bmax in both striatum and hypothalamus."
+  },
+  {
+   "id": "p2",
+   "source": "supersens",
+   "target": "pn_hypertension",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical extrapolation from SHR",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human (none)",
+    "system": "extrapolation from SHR model",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6 inferred; based only on SHR studies linking central D2 supersensitivity to hypertension. No human data."
+  },
+  {
+   "id": "p3",
+   "source": "c0",
+   "target": "pn_pd",
+   "type": "treats",
+   "sign": -1,
+   "quant": {
+    "metric": "potentiation",
+    "value": null,
+    "unit": null,
+    "assay": "reserpine hypokinesia reversal by levodopa/carbidopa",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adjunct to levodopa",
+    "route": "SC",
+    "dose_threshold": null
+   },
+   "via": "drd2",
+   "evidence": {
+    "grade": "E6",
+    "species": "human (none for cyclo-LG)",
+    "system": "animal positive (reserpine rat) vs negative parent-MIF human/marmoset",
+    "citations": [
+     {
+      "id": "PMID:2861549",
+      "title": "Active and Inactive L-Prolyl-L-Leucyl Glycinamide Synthetic Analogs in Rat Models of Levodopa-Treated Parkinson's Disease",
+      "year": 1985
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "cyclo-LG potentiated levodopa in reserpinized rats (E3-level animal support, PMID:2861549); clinical indication graded E6 because parent MIF-1 failed to show convincing antiparkinsonian/antidyskinetic effect in MPTP marmosets (PMID 2007 Katzenschlager) and in PD patients (PMID:39308)."
+  },
+  {
+   "id": "p4",
+   "source": "drd2",
+   "target": "pn_depression",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "D2 PAM / normalization of mesolimbic dopamine signaling",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human (parent MIF-1 only)",
+    "system": "extrapolation from D2-PAM class; parent-compound RCTs",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6 inferred for cyclo(Leu-Gly) (no human data). Mechanistic basis: parent MIF-1/PLG is a D2 PAM with positive human antidepressant trials (PMID:7989637, PMID:25588, PMID:6138756) and DA-D2/sulpiride-reversible anti-immobility (PMID:2901971); 2025 work (PMID:40832547) reaffirms MIF-1 as a D2 PAM relevant to depression/addiction/RLS."
+  },
+  {
+   "id": "p5",
+   "source": "badr",
+   "target": "pn_mania",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "lithium-like blockade of catecholamine-receptor upregulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human (none)",
+    "system": "extrapolation from reserpine beta-adrenergic model",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6 inferred; based on lithium-like blockade of reserpine-induced cortical beta-adrenergic upregulation (PMID:6146157). Speculative."
+  },
+  {
+   "id": "p6",
+   "source": "c0",
+   "target": "pn_cfos",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "haloperidol-challenged striatum",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (parent MIF-1)",
+    "system": "cross-compound inference from PLG striatal c-fos data",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6 inferred. Expression-level effect: parent MIF-1 attenuates striatal haloperidol-induced c-fos (reported in review PMID 17436002/Katzenschlager 2007 discussion); not directly shown for cyclo(Leu-Gly). Supplies the missing layer-6 node."
+  },
+  {
+   "id": "p7",
+   "source": "striatum",
+   "target": "pn_dyskinesia",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "single-dose striatal D2 supersensitivity window",
+    "route": "SC",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (mechanistic inference)",
+    "system": "inference from e12 (single-dose striatal supersensitivity)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6 inferred. Mechanistic basis: single-dose cyclo(Leu-Gly) transiently increases striatal D2 agonist affinity + stereotypic sniffing (PMID:6231532), so a dyskinesia/stereotypy liability is plausible though never reported as an adverse event."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e3",
+   "field": "evidence.citations",
+   "from": "[PMID:6229678; PMID:6141535; (PLG D2L photoaffinity 2010)]",
+   "to": "[PMID:6229678; PMID:6141535; PMID:20639138; PMID:16126839; PMID:19271750; PMID:40832547]",
+   "reason": "Add direct human-recombinant and functional PAM evidence that the parent/scaffold acts as a D2 positive allosteric modulator, reinforcing (but still only inferring) the cyclo(Leu-Gly) target. PMID:16126839 shows PLG enhances high-affinity agonist binding at D2L/D2S/D4 (not D1/D3) and requires D2-G-protein coupling; PMID:40832547 (2025) explicitly classifies MIF-1 as a D2R PAM.",
+   "citations": [
+    {
+     "id": "PMID:16126839",
+     "title": "Modulation of Agonist Binding to Human Dopamine Receptor Subtypes by L-Prolyl-L-Leucyl-Glycinamide and a Peptidomimetic Analog",
+     "year": 2005
+    },
+    {
+     "id": "PMID:40832547",
+     "title": "Proline Homologation in Melanostatin Neuropeptide: Discovery of Potent Modulators of the Dopamine D2 Receptors",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "drd2",
+   "field": "selectivity/notes",
+   "from": "D2 functional modulation; subtype selectivity unstated",
+   "to": "PAM activity of the scaffold is selective for D2L/D2S and D4, with NO effect on D1 or D3 agonist binding and no effect on D2 antagonist binding (PMID:16126839); refine selectivity accordingly.",
+   "reason": "Searches recovered explicit subtype selectivity data for the scaffold that were missing from the node.",
+   "citations": [
+    {
+     "id": "PMID:16126839",
+     "title": "Modulation of Agonist Binding to Human Dopamine Receptor Subtypes by L-Prolyl-L-Leucyl-Glycinamide and a Peptidomimetic Analog",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "supersens",
+   "field": "notes",
+   "from": "chronic morphine/haloperidol supersensitivity normalized distally",
+   "to": "Add: cyclo(Leu-Gly) acts POSTSYNAPTICALLY/distal to dopaminergic and cholinergic neurons — chronic cyclo(Leu-Gly) did NOT alter striatal DA metabolites (HVA, DOPAC) or acetylcholine, arguing against a presynaptic DA-synthesis/turnover mechanism.",
+   "reason": "New primary data (PMID:6694528) localize the mechanism to the postsynaptic D2 target and exclude presynaptic DA-synthesis effects, a gap in the first pass.",
+   "citations": [
+    {
+     "id": "PMID:6694528",
+     "title": "Effects of Cyclo (Leu-Gly) on Neurochemical Indices of Striatal Dopaminergic Supersensitivity Induced by Prolonged Haloperidol Treatment",
+     "year": 1984
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Muscarinic acetylcholine receptor (off-target)",
+   "detail": "Direct test found: cyclo(Leu-Gly) 10^-9 to 10^-3 M had NO effect on [3H]-QNB binding to rat/mouse striatal muscarinic receptors, acute or chronic (PMID:2872660). Confirmed negative off-target, not an adverse-effect or activity edge."
+  },
+  {
+   "topic": "Presynaptic dopamine synthesis / turnover / cholinergic tone",
+   "detail": "cyclo(Leu-Gly) did not change striatal HVA, DOPAC, or acetylcholine under basal or haloperidol conditions (PMID:6694528); no tyrosine-hydroxylase or DA-synthesis upregulation found. Negative."
+  },
+  {
+   "topic": "Glycine receptor (GlyR) / accumbal dopamine elevation",
+   "detail": "GlyR-mediated accumbal dopamine elevation was reported only for the LINEAR dipeptides Leu-Gly/Gly-Leu (PMID 2022 Olsson), NOT for the enzymatically stable cyclic diketopiperazine cyclo(Gly-Leu). Because cyclo(Leu-Gly) resists hydrolysis (PMID:573901, PMID:837226), this GlyR pathway is judged inapplicable — flagged as a likely name-based identity confusion with the vendor term 'Cyclo(Gly-Leu)'."
+  },
+  {
+   "topic": "NMDA-receptor glycine site",
+   "detail": "Cyclic glycine homologues (ACPC, ACBC, cycloleucine) were characterized at the NMDA glycine site (PMID:2177161), but no data exist for cyclo(Leu-Gly) itself; not added."
+  },
+  {
+   "topic": "Peripheral neurotransmitter-receptor function (NA, ACh, substance P, histamine, DA, GABA, 5-HT)",
+   "detail": "Parent MIF-1 did not modify these responses in isolated-organ assays except weak 5-HT antagonism on ileum (PMID:6170054). No cyclo(Leu-Gly)-specific data; not drawn as edges."
+  },
+  {
+   "topic": "Endogenous occurrence in mammalian brain",
+   "detail": "The endogenous memory-facilitating cyclic dipeptide identified in rat brain is cyclo-prolylglycine (PMID:8706904, Gudasheva), NOT cyclo(Leu-Gly). Confirms the first-pass warning that cyclo(Leu-Gly) is not an established endogenous species."
+  },
+  {
+   "topic": "Russian / Eastern-bloc bioregulator journals (Bull. Exp. Biol. Med., Advances in Gerontology, Neurosci. Behav. Physiol.)",
+   "detail": "Searched for cyclic-dipeptide/diketopiperazine memory and peptide-bioregulator literature; retrievable Russian-origin cyclic-dipeptide memory work centers on cyclo-prolylglycine (Gudasheva group, PMID:8706904), not cyclo(Leu-Gly). No cyclo(Leu-Gly)-specific Eastern-bloc primary studies surfaced."
+  },
+  {
+   "topic": "Human adverse effects / toxicology / pharmacovigilance / case reports / sleep / akathisia / EPS / hyperprolactinemia",
+   "detail": "No human exposure to cyclo(Leu-Gly) exists, so no trial, case-report, or pharmacovigilance adverse-event data were found. Available toxicology is for analogs only (MIF-1 analog non-toxic to SH-SY5Y up to 100 µM, PMID:40832547). No vendor/forum toxicity claims were retrievable to add even at E0."
+  },
+  {
+   "topic": "Direct opioid-receptor binding/affinity",
+   "detail": "cyclo(Leu-Gly) blocks morphine tolerance WITHOUT altering brain/plasma morphine levels (PMID:6120229), and MIF-1-family antiopiate activity is functional (PMID:17988762, PMID:2882493); no direct mu/delta/kappa binding affinity for cyclo(Leu-Gly) was found."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

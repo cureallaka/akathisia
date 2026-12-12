@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_levodopa_challenge_pole_discrimination_probe",
+  "slug": "levodopa-challenge-pole-discrimination-probe",
+  "canonical_name": "Low-dose levodopa challenge as a hypodopaminergic-versus-supersensitivity pole discriminator",
+  "aliases": [
+    "L-DOPA challenge probe",
+    "dopamine-supply direction probe",
+    "levodopa response test for akathisia routing",
+    "off-period pole probe"
+  ],
+  "one_line": "A monitored low-dose levodopa/carbidopa challenge tests which pole of the dopamine-supply axis a restlessness state occupies: improvement marks a hypodopaminergic pole, worsening a supersensitivity pole.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "dorsal_striatum",
+    "nigrostriatal_projection",
+    "snc"
+  ],
+  "targets": [
+    {
+      "symbol": "DDC",
+      "name": "Aromatic L-amino acid decarboxylase",
+      "kind": "enzyme",
+      "direction": "precursor_supplementation",
+      "confidence": 0.6,
+      "note": "Levodopa is the DDC substrate; carbidopa spares peripheral decarboxylation"
+    },
+    {
+      "symbol": "TH",
+      "name": "Tyrosine hydroxylase",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Levodopa bypasses TH, so the probe reads downstream capacity independent of TH limitation"
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Response readout is D2-mediated symptom change"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Exogenous levodopa enters dopaminergic terminals, is decarboxylated by DDC and packaged by VMAT2, acutely raising releasable dopamine independent of TH capacity.",
+    "cellular": "Terminal dopamine content and release per impulse rise for the probe window.",
+    "circuit": "In hypodopaminergic states such as parkinsonian coexistence or off-period, the increment restores balance and restlessness eases; in supersensitivity states the increment feeds upregulated receptors and restlessness worsens.",
+    "symptom": "The direction of change in urge-to-move and inner restlessness during the probe window assigns the state to the deficit pole or the excess pole, routing therapy toward supply support or supply reduction respectively.",
+    "chain": [
+      "Monitored low-dose levodopa/carbidopa raises terminal dopamine availability",
+      "Striatal dopamine delivery rises for hours",
+      "Hypodopaminergic-pole restlessness improves while supersensitivity-pole restlessness worsens",
+      "Pole assignment routes supply-direction therapy"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "30-90 minutes (probe window)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The pole model assumes a single dominant direction, but mixed states such as tardive akathisia with parkinsonian coexistence can give ambiguous or biphasic responses; the challenge can transiently worsen tardive symptoms or trigger impulse-control phenomena, and no validation study exists in akathisia."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.3,
+      "rationale": "Acute blockade akathisia is not a levodopa-deficiency state and the probe is not indicated there; unknown rather than plausibly harmful, rated neutral with low confidence."
+    },
+    "tardive": {
+      "effect": -1,
+      "confidence": 0.4,
+      "rationale": "In confirmed tardive akathisia the probe predictably feeds supersensitive receptors and transiently worsens symptoms; its value is diagnostic, but as an intervention applied to this phenotype the expected effect is negative."
+    },
+    "withdrawal": {
+      "effect": 0,
+      "confidence": 0.25,
+      "rationale": "Withdrawal unmasking is receptor-state driven; whether the probe discriminates a residual deficit pole is unknown."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Chronic akathisia frequently coexists with drug-induced parkinsonism where the poles conflict; a validated pole probe would have genuine routing value in exactly this population, though it remains untested."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Levodopa/carbidopa single low dose",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Standard levodopa-challenge dosing used in parkinsonism assessment; no akathisia-specific protocol exists",
+      "half_life": "short (levodopa roughly 1.5 h)",
+      "notes": "Diagnostic use only"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Levodopa challenges reliably separate dopaminergic deficit states from states worsened by dopamine increment in parkinsonian practice, providing the pharmacodynamic basis for a pole-discrimination probe in akathisia.",
+      "phenotypes": [
+        "chronic",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "standard levodopa challenge practice in parkinsonism",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.005Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Transient worsening of tardive akathisia or emergence of dyskinesia during the probe",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "Monitored setting; pre-defined stop criteria"
+    },
+    {
+      "risk": "Nausea, hypotension and impulse-control phenomena in susceptible patients",
+      "severity": "low"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "off-period-parkinsonian-akathisia-differentiation",
+      "type": "shares_target",
+      "note": "The probe operationalises the trough-locked deficit-pole attribution",
+      "confidence": 0.6
+    },
+    {
+      "slug": "parkinsonism-akathisia-coexistence-direction-conflict",
+      "type": "prerequisite_for",
+      "note": "The probe is the instrument for resolving the direction conflict",
+      "confidence": 0.6
+    },
+    {
+      "slug": "ampt-catecholamine-depletion-challenge-probe",
+      "type": "redundant_with",
+      "note": "Opposite-direction supply probes; concordant results strengthen pole assignment",
+      "confidence": 0.5
+    },
+    {
+      "slug": "levodopa-precursor-loading",
+      "type": "shares_target",
+      "note": "Same substrate used diagnostically as a probe versus therapeutically as a guard-railed precursor",
+      "confidence": 0.7
+    },
+    {
+      "slug": "dopamine-turnover-phenotyping-stratification",
+      "type": "compensates_for",
+      "note": "Imaging-based versus challenge-based supply-direction instruments",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "BARS change during probe window",
+    "Timed motor tasks such as finger tapping to detect the parkinsonian pole",
+    "Blood pressure and heart-rate monitoring"
+  ],
+  "testable_predictions": [
+    "Chronic akathisia patients showing levodopa-probe improvement have imaging evidence of nigrostriatal terminal deficit and respond to supply-support strategies",
+    "Probe worsening predicts positive AMPT-probe response (concordant poles)",
+    "Biphasic probe responses identify mixed-pole states that respond poorly to single-direction therapy"
+  ],
+  "open_questions": [
+    "What dose discriminates without confounding by postsynaptic desensitisation?",
+    "Is the probe valid during active D2 antagonist therapy?"
+  ],
+  "differential_notes": "Neutral in acute and withdrawal because the pole question does not arise there; negative in tardive because the challenge feeds the driver; positive in chronic because pole conflict is common and routing is the unmet need.",
+  "provenance": {
+    "created_at": "2026-08-27T17:14:43.617Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "dopamine-presynaptic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:14:43.617Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 0,
+    "confidence": 0.35,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 0,
+    "translational_readiness": 0,
+    "discovery_value": 0,
+    "breadth": 0,
+    "harm_penalty": 3,
+    "signature": "A+0 T-1 W+0 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T-1 W+0 C+1 | POS=1 NEG=1 breadth=0 raw=1x1-3=-2 breadth_score=0 conf=0.35 evid=0.05(mechanistic_inference) contra=0 => composite=0 translational=0 discovery=0"
+  },
+  "review_notes": [
+    "[run_20260828063308._pf5uz] CONTRADICTION (low): The two A2A challenge probes describe the same experiment (monitored low-dose A2A agonist challenge reading D2 state) with different framings; similarly the two 5-HT2A challenge probes (htr2a-antagonist-challenge-phenotype-probe and clean-5ht2a-inverse-agonism-challenge-probe) are near-identical, differing mainly in whether 'muscarinic-clean' is the framing device. Rating divergence between these pairs would silently propagate. -> Merge each pair, keeping the richer one (the counterweight-response-probe and the clean-inverse-agonism-probe respectively), and cross-reference the merged probe from the sibling slugs.",
+    "[run_20260829013538._dubpc] contest cleared: not re-flagged by latest review"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+ "patch_version": "1.0",
+ "compound": "ERβ-selective agonist (ESR2-selective estrogen receptor agonist)",
+ "revise": [
+  {
+   "target": "p25",
+   "field": "source",
+   "from": "n_gper",
+   "to": "n_dpn",
+   "reason": "Schema fix: validator flagged unknown source 'n_gper'. The GPER node created in turn 2 is 'pn_gper', and a 'binds' edge must originate from the compound, not the receptor. The edge documents DPN's negligible GPER affinity, so the source is the compound n_dpn.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Molecular insights into the potential effects of selective estrogen receptor β agonists in Alzheimer's and Parkinson's diseases",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p25",
+   "field": "target",
+   "from": "n_class",
+   "to": "pn_gper",
+   "reason": "Schema/direction fix: the off-target receptor being bound is GPER (node id pn_gper), not the mechanism-class node. Now a valid layer 0 → layer 2 'binds' edge (n_dpn → pn_gper).",
+   "citations": [
+    {
+     "id": null,
+     "title": "Molecular insights into the potential effects of selective estrogen receptor β agonists in Alzheimer's and Parkinson's diseases",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e12",
+   "e17",
+   "e23",
+   "e24",
+   "e25",
+   "e27",
+   "e29",
+   "e30",
+   "e35",
+   "e36",
+   "e37",
+   "e38",
+   "e39",
+   "e40",
+   "e41",
+   "e43",
+   "e44",
+   "e45",
+   "e46",
+   "e48",
+   "e49",
+   "e50",
+   "p40",
+   "p42",
+   "p44",
+   "p45",
+   "p50"
+  ],
+  "secondary": [
+   "e6",
+   "e7",
+   "e8",
+   "e13",
+   "e11",
+   "e15",
+   "e18",
+   "e19",
+   "e20",
+   "e21",
+   "e31",
+   "e32",
+   "e51",
+   "p32",
+   "p33",
+   "p53"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e28",
+    "p46",
+    "p36"
+   ],
+   "resolution": "ERK1/2 direction is tissue-conditioned, not contradictory: ERβ agonism drives ERK UP as a pro-reparative signal in oligodendrocytes (e28, remyelination) and renal tubular epithelium (p46, I/R repair) but DOWN in glioblastoma cells (p36, part of the anti-tumor program). Separated by condition.applies_when (cell type); all three retained."
+  },
+  {
+   "edges": [
+    "p53",
+    "p36"
+   ],
+   "resolution": "p38 MAPK sign is cell-context–dependent: ERβ agonism LOWERS p38 in oxidatively stressed neurons (p53, SH-SY5Y, neuroprotective) and RAISES p38/JNK in glioblastoma (p36, pro-apoptotic/therapeutic). Not a sign error — distinct effector states in healthy neurons vs tumor; both retained with their differing conditions."
+  },
+  {
+   "edges": [
+    "p53",
+    "p54",
+    "p55"
+   ],
+   "resolution": "DPN neuroprotection is paradigm-dependent: protective against H2O2 (p53) and amyloid-β (p54) but ABSENT against combined glutamate excitotoxicity + oxidative stress (p55, sign 0). Reconciled by insult-type condition; p55 kept as a qualifying negative rather than retracted, since it is a valid ex vivo result."
+  },
+  {
+   "edges": [
+    "p48",
+    "p33"
+   ],
+   "resolution": "Benign prostatic hyperplasia shows opposite directions across model and compound: DPN is uroprotective in rat testosterone-induced BPH (p48, E3) whereas LY500307 FAILED in a human BPH RCT (p33, E1). Human E1 evidence takes precedence; p48 retained but explicitly scoped as species/compound-specific preclinical data that does not override the human negative."
+  },
+  {
+   "edges": [
+    "e39"
+   ],
+   "resolution": "The anxiolysis contradiction (robust in gonadectomized animals vs absent in gonadally intact males, with a neural-ERβ-deletion paradox) was reconciled in turn 3 by adding condition.applies_when='gonadectomized / low endogenous gonadal-steroid state' to e39 and downgrading n_anxiolysis confidence to medium; no competing edge remains, so the single conditioned edge stands."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

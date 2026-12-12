@@ -1,0 +1,117 @@
+{
+  "id": "false-high-ferritin-attribution-audit#c7",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "false-high-ferritin-attribution-audit#c7",
+    "slug": "false-high-ferritin-attribution-audit",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "DOI:10.3390/jcm10092008",
+    "experiment_needed": "Stratify elevated-ferritin patients by etiology and measure TSAT, inflammatory markers, liver injury and liver iron when indicated. Require independent evidence of treatable deficiency or a validated indication for iron before testing replacement.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "BaseTen",
+      "prompt_tokens": 1530,
+      "completion_tokens": 1293,
+      "reasoning_tokens": 60,
+      "billed_usd": 0.000876,
+      "router_estimate_usd": 0.000876,
+      "content_chars": 5526,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000876,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Akathisia in the elevated-ferritin subgroup is driven by true functional iron deficiency of the brain (low TSAT, low bioavailable iron) with ferritin spuriously elevated by inflammation; iron is a cofactor for tyrosine hydroxylase and dopamine synthesis, so dopaminergic hypoactivity produces the urge-to-move and response to iron replacement.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely explains why iron replacement (when deficiency is genuine) resolves symptoms and why the phenotype resembles restless-legs physiology; covers urge, motor output, and dose/temporal response to iron.",
+        "fails_to_explain": "Why akathisia appears in patients with normal or high TSAT, and why it is drug-triggered in many cases with no iron abnormality at all.",
+        "kills": "Stratified patients with confirmed low TSAT/functional deficiency whose akathisia does not improve with iron repletion, or akathisia occurring with normal iron indices across all etiologies.",
+        "experiment_prediction": "The stratified workup (TSAT, inflammatory markers, liver iron) shows the elevated-ferritin akathisia subgroup is enriched for low TSAT / inflammatory-blocked iron availability, and replacement in that stratum is followed by symptom resolution.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Elevated ferritin is a marker, not a mechanism: systemic inflammation (from hepatic or other etiology) alters CNS cytokine signalling and disrupts basal-ganglia circuit function, producing akathisia; ferritin is an acute-phase reactant and the causal variable is the inflammatory state, not iron.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Accounts for akathisia in patients with high ferritin but normal/high TSAT, and predicts symptom tracks with inflammatory activity rather than iron indices.",
+        "fails_to_explain": "Temporal signature tied to drug exposure or dose changes, and cases where inflammation resolves but akathisia persists.",
+        "kills": "Akathisia severity that fails to co-vary with measured inflammatory markers across the stratified etiology groups, or inflammation-driven patients who remain asymptomatic.",
+        "experiment_prediction": "Within the elevated-ferritin group, akathisia severity correlates with inflammatory marker levels (CRP/cytokines) and not with TSAT or liver iron; the inflammation-dominant stratum carries the akathisia burden.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Hepatic iron overload (e.g. hereditary hemochromatosis or transfusional load) raises brain iron deposition over time, altering basal-ganglia dopaminergic tone in the opposite direction — hyperactivity — producing akathisia; ferritin elevation here reflects true iron excess, and phlebotomy/chelation would be the intervention.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains a slow, cumulative temporal signature (worsening over months, persistence after drug withdrawal) that neither deficiency nor inflammation accounts for, and gives a distinct treatment prediction (depletion, not replacement).",
+        "fails_to_explain": "Subjective urge quality and acute drug-triggered onsets; also why only a minority of iron-overloaded patients develop akathisia.",
+        "kills": "Liver MRI or biopsy showing no hepatic/parenchymal iron excess in any akathisia patient with elevated ferritin, or iron-depletion therapy failing to change symptoms in confirmed-overload patients.",
+        "experiment_prediction": "The etiologic stratification isolates a hemochromatosis/overload stratum with high TSAT and elevated liver iron quantification, and this stratum is the one showing akathisia with a slow cumulative onset.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The association between elevated ferritin and akathisia is confounded rather than mechanistic: hepatic injury or fatty-liver disease (common in the treated populations) elevates ferritin and independently changes drug metabolism and protein binding, altering effective antipsychotic exposure and hence drug-induced akathisia risk.",
+        "level": "non-neural",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Explains why ferritin-elevated patients show more akathisia without any iron- or inflammation-mediated CNS mechanism, and predicts the temporal signature tracks dose and pharmacokinetics, not iron status.",
+        "fails_to_explain": "Subjective urge phenomenology in patients with normal hepatic function and normal ferritin, and any reported benefit of iron manipulation.",
+        "kills": "Dose-normalized drug levels showing no difference between hepatic-injury and non-injury strata, or akathisia prevalence rising with ferritin even after hepatic function is matched.",
+        "experiment_prediction": "Stratified by etiology, akathisia clusters in the liver-injury/fatty-liver stratum regardless of TSAT or liver iron, and correlates with altered drug levels or hepatic impairment markers rather than iron indices.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Akathisia in the elevated-ferritin subgroup is driven by true functional iron deficiency of the brain (low TSAT, low bioavailable iron) with ferritin spuriously elevated by inflammation; iron is a cofactor for tyrosine hydroxylase and dopamine synthesis, so dopaminergic hypoactivity produces the urge-to-move and response to iron replacement.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely explains why iron replacement (when deficiency is genuine) resolves symptoms and why the phenotype resembles restless-legs physiology; covers urge, motor output, and dose/temporal response to iron.\",\n      \"fails_to_explain\": \"Why akathisia appears in patients with normal or high TSAT, and why it is drug-triggered in many cases with no iron abnormality at all.\",\n      \"kills\": \"Stratified patients with confirmed low TSAT/functional deficiency whose akathisia does not improve with iron repletion, or akathisia occurring with normal iron indices across all etiologies.\",\n      \"experiment_prediction\": \"The stratified workup (TSAT, inflammatory markers, liver iron) shows the elevated-ferritin akathisia subgroup is enriched for low TSAT / inflammatory-blocked iron availability, and replacement in that stratum is followed by symptom resolution.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Elevated ferritin is a marker, not a mechanism: systemic inflammation (from hepatic or other etiology) alters CNS cytokine signalling and disrupts basal-ganglia circuit function, producing akathisia; ferritin is an acute-phase reactant and the causal variable is the inflammatory state, not iron.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Accounts for akathisia in patients with high ferritin but normal/high TSAT, and predicts symptom tracks with inflammatory activity rather than iron indices.\",\n      \"fails_to_explain\": \"Temporal signature tied to drug exposure or dose changes, and cases where inflammation resolves but akathisia persists.\",\n      \"kills\": \"Akathisia severity that fails to co-vary with measured inflammatory markers across the stratified etiology groups, or inflammation-driven patients who remain asymptomatic.\",\n      \"experiment_prediction\": \"Within the elevated-ferritin group, akathisia severity correlates with inflammatory marker levels (CRP/cytokines) and not with TSAT or liver iron; the inflammation-dominant stratum carries the akathisia burden.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Hepatic iron overload (e.g. hereditary hemochromatosis or transfusional load) raises brain iron deposition over time, altering basal-ganglia dopaminergic tone in the opposite direction — hyperactivity — producing akathisia; ferritin elevation here reflects true iron excess, and phlebotomy/chelation would be the intervention.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains a slow, cumulative temporal signature (worsening over months, persistence after drug withdrawal) that neither deficiency nor inflammation accounts for, and gives a distinct treatment prediction (depletion, not replacement).\",\n      \"fails_to_explain\": \"Subjective urge quality and acute drug-triggered onsets; also why only a minority of iron-overloaded patients develop akathisia.\",\n      \"kills\": \"Liver MRI or biopsy showing no hepatic/parenchymal iron excess in any akathisia patient with elevated ferritin, or iron-depletion therapy failing to change symptoms in confirmed-overload patients.\",\n      \"experiment_prediction\": \"The etiologic stratification isolates a hemochromatosis/overload stratum with high TSAT and elevated liver iron quantification, and this stratum is the one showing akathisia with a slow cumulative onset.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The association between elevated ferritin and akathisia is confounded rather than mechanistic: hepatic injury or fatty-liver disease (common in the treated populations) elevates ferritin and independently changes drug metabolism and protein binding, altering effective antipsychotic exposure and hence drug-induced akathisia risk.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Explains why ferritin-elevated patients show more akathisia without any iron- or inflammation-mediated CNS mechanism, and predicts the temporal signature tracks dose and pharmacokinetics, not iron status.\",\n      \"fails_to_explain\": \"Subjective urge phenomenology in patients with normal hepatic function and normal ferritin, and any reported benefit of iron manipulation.\",\n      \"kills\": \"Dose-normalized drug levels showing no difference between hepatic-injury and non-injury strata, or akathisia prevalence rising with ferritin even after hepatic function is matched.\",\n      \"experiment_prediction\": \"Stratified by etiology, akathisia clusters in the liver-injury/fatty-liver stratum regardless of TSAT or liver iron, and correlates with altered drug levels or hepatic impairment markers rather than iron indices.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:08:30.954Z"
+}

@@ -1,0 +1,100 @@
+{
+  "_comment": "Controlled vocabularies. Injected verbatim into every generator prompt and enforced by tools/lib/validate.mjs. Adding a value here is cheap; agents inventing values is not, because it silently fragments the brain map.",
+
+  "phenotypes": ["acute", "tardive", "withdrawal", "chronic"],
+
+  "systems": [
+    "dopaminergic", "serotonergic", "noradrenergic", "adenosinergic", "glutamatergic",
+    "gabaergic", "cholinergic", "histaminergic", "opioidergic", "cannabinoid",
+    "neurosteroid", "peptidergic", "trace_amine", "purinergic", "ion_channel",
+    "mitochondrial_metabolic", "oxidative_redox", "neuroinflammatory_glial",
+    "trace_metal_iron", "circadian_sleep", "hpa_endocrine", "thyroid_metabolic",
+    "gut_microbiome", "neurotrophic_plasticity", "epigenetic", "vascular_perfusion",
+    "network_circuit", "sensorimotor_integration", "interoceptive_salience",
+    "pharmacokinetic", "nonpharmacological", "other"
+  ],
+
+  "circuit_loci": [
+    "dorsal_striatum", "ventral_striatum_nacc", "gpe", "gpi", "stn", "snr", "snc", "vta",
+    "thalamus", "motor_cortex", "premotor_sma", "prefrontal_dlpfc", "acc", "ofc", "insula",
+    "locus_coeruleus", "dorsal_raphe", "pedunculopontine", "cerebellum", "spinal_cord",
+    "hypothalamus", "amygdala", "hippocampus", "periaqueductal_gray", "basal_forebrain",
+    "corticostriatal_projection", "mesocortical_projection", "mesolimbic_projection",
+    "nigrostriatal_projection", "thalamocortical_projection", "striatopallidal_indirect",
+    "striatonigral_direct", "blood_brain_barrier", "systemic_peripheral", "enteric_nervous_system",
+    "not_localised", "other"
+  ],
+
+  "target_kinds": [
+    "receptor", "transporter", "enzyme", "ion_channel", "structural_protein",
+    "transcription_factor", "cytokine", "hormone", "metabolite", "cofactor",
+    "gene", "cell_population", "circuit", "physiological_process", "other"
+  ],
+
+  "directions": [
+    "agonist", "partial_agonist", "inverse_agonist", "antagonist",
+    "positive_allosteric_modulator", "negative_allosteric_modulator",
+    "reuptake_inhibitor", "releasing_agent", "enzyme_inhibitor", "enzyme_inducer",
+    "transporter_inhibitor", "ion_channel_blocker", "ion_channel_opener",
+    "receptor_upregulation", "receptor_downregulation", "receptor_desensitisation",
+    "precursor_supplementation", "cofactor_supplementation", "chelation", "repletion",
+    "gene_expression_upregulation", "gene_expression_downregulation",
+    "physical_stimulation", "behavioural", "dietary", "withdrawal_of_agent", "other"
+  ],
+
+  "evidence_tiers": [
+    "rct_human_akathisia", "rct_human_adjacent", "open_label_human_akathisia",
+    "case_series_human", "case_report_human", "animal_akathisia_model",
+    "animal_adjacent", "in_vitro", "mechanistic_inference"
+  ],
+
+  "evidence_tier_weights": {
+    "rct_human_akathisia": 1.0,
+    "rct_human_adjacent": 0.85,
+    "open_label_human_akathisia": 0.7,
+    "case_series_human": 0.55,
+    "case_report_human": 0.4,
+    "animal_akathisia_model": 0.35,
+    "animal_adjacent": 0.25,
+    "in_vitro": 0.15,
+    "mechanistic_inference": 0.05
+  },
+
+  "_design_classes_comment": "NOT a second scale. These are the evidence_tiers above, reused as a CEILING derived from a paper's MEDLINE PublicationType list by tools/pubtype-audit.mjs, plus 'unresolved' for the common case of a paper indexed only as 'Journal Article'. A ceiling says what the publication types cannot support; it never says the paper supports the claim made of it.",
+  "design_classes": [
+    "rct_human_akathisia", "rct_human_adjacent", "open_label_human_akathisia",
+    "case_series_human", "case_report_human", "animal_akathisia_model",
+    "animal_adjacent", "in_vitro", "mechanistic_inference", "unresolved"
+  ],
+
+  "availability": [
+    "otc_supplement", "prescription_common", "prescription_specialist",
+    "investigational_clinical_trial", "preclinical_only", "nonpharmacological",
+    "withdrawn_or_unavailable", "research_chemical_unapproved", "not_applicable"
+  ],
+
+  "intervention_kinds": [
+    "small_molecule_drug", "biologic", "supplement", "nutrient", "hormone",
+    "device_stimulation", "behavioural", "dietary", "procedural", "deprescribing", "other"
+  ],
+
+  "interaction_types": [
+    "synergy", "antagonism", "upstream_of", "downstream_of", "shares_target",
+    "redundant_with", "prerequisite_for", "compensates_for", "contraindicated_with",
+    "same_final_common_path", "opposes_in_phenotype"
+  ],
+
+  "mechanism_modes": ["restorative", "suppressive", "mixed", "unclear"],
+
+  "symptom_components": ["motor", "subjective", "both", "unclear"],
+
+  "risk_severity": ["negligible", "low", "moderate", "high", "severe"],
+
+  "statuses": ["draft", "reviewed", "contested", "superseded", "merged"],
+
+  "verification_states": ["verified", "title_mismatch", "not_found", "unchecked", "no_pmid", "backfilled", "rejected"],
+
+  "reversibility": ["fully_reversible", "partly_reversible", "poorly_reversible", "unknown"],
+
+  "bbb_penetration": ["good", "moderate", "poor", "none", "unknown", "not_applicable"]
+}

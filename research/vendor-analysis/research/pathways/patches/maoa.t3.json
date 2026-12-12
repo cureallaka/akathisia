@@ -1,0 +1,390 @@
+{
+ "patch_version": "1.0",
+ "compound": "Reversible inhibitor of MAO-A (RIMA) — moclobemide-class",
+ "add_nodes": [
+  {
+   "id": "pn_antinociception",
+   "label": "Antinociception / analgesia (antihyperalgesia)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Moclobemide produces dose-dependent antinociception across rodent models. Mechanism is model-dependent: acute thermal nociception is α2-adrenergic/noradrenergic (blocked by yohimbine, potentiated by clonidine; ED50 ~69 mg/kg i.p.), whereas reversal of neuropathic hyperalgesia is spinal 5-HT3-mediated (blocked by intrathecal ondansetron). Spinal cord MAO-A activity is itself increased in nerve-injured animals."
+  },
+  {
+   "id": "pn_neuropathic_pain",
+   "label": "Neuropathic / diabetic neuropathic pain (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Investigational, animal-level only: moclobemide reverses chronic-constriction-injury and unilateral-mononeuropathy hyperalgesia and potentiates morphine antihyperalgesia in STZ-diabetic rats. No controlled human neuropathic-pain trial identified."
+  },
+  {
+   "id": "pn_ptsd",
+   "label": "Post-traumatic stress disorder (PTSD)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005146",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "One open-label randomized comparative study (post-earthquake, n=35 on moclobemide) showed significant CAPS reductions across re-experiencing/avoidance/hyperarousal, comparable to fluoxetine and tianeptine. Uncontrolled/open design; moclobemide is not included as an established agent in PTSD network meta-analyses (which favor SSRIs/phenelzine). Complements the animal PTSD-model plasticity data (edges p17/p18)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p42",
+   "source": "n_ne",
+   "target": "pn_antinociception",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "ED50 (tail-flick)",
+    "value": "69.1",
+    "unit": "mg/kg i.p.",
+    "assay": "mouse tail-flick + selective antagonists",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": "8-fold clonidine shift",
+    "vs": "opioid/serotonergic/α1 (no effect)",
+    "note": "yohimbine-reversible, clonidine-potentiated → α2-adrenergic mechanism"
+   },
+   "condition": {
+    "applies_when": "acute nociception",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "α2-adrenoceptor",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "tail-flick antinociception",
+    "citations": [
+     {
+      "id": "PMID:9792241",
+      "title": "The Antinociceptive Effect of Moclobemide in Mice Is Mediated by Noradrenergic Pathways",
+      "year": 1998
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Noradrenergic (α2) analgesic branch; opioid/serotonergic/α1 involvement minimal in the acute thermal model."
+  },
+  {
+   "id": "p43",
+   "source": "n_5ht",
+   "target": "pn_antinociception",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "ID50 / Imax (CCI hyperalgesia)",
+    "value": "39 µmol/kg / 88%",
+    "unit": "µmol/kg s.c. / % inhibition",
+    "assay": "mouse chronic constriction injury, von Frey",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "antihyperalgesia abolished by intrathecal ondansetron → spinal 5-HT3 receptor mediated"
+   },
+   "condition": {
+    "applies_when": "neuropathic hyperalgesia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "spinal cord 5-HT3 receptor",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "chronic constriction injury neuropathic model",
+    "citations": [
+     {
+      "id": "PMID:23419243",
+      "title": "The Antinociceptive Effect of Reversible Monoamine Oxidase-A Inhibitors in a Mouse Neuropathic Pain Model",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Spinal MAO-A activity is elevated after nerve injury; its reversible inhibition raises spinal 5-HT acting at 5-HT3. Distinct serotonergic mechanism from the α2 acute-pain branch (p42)."
+  },
+  {
+   "id": "p44",
+   "source": "pn_antinociception",
+   "target": "pn_neuropathic_pain",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "animal models only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "STZ-diabetic, CCI and unilateral mononeuropathy models",
+    "citations": [
+     {
+      "id": "PMID:24911074",
+      "title": "Enhancement of Antinociceptive Effect of Morphine by Antidepressants in Diabetic Neuropathic Pain Model",
+      "year": 2014
+     },
+     {
+      "id": "PMID:11735357",
+      "title": "The Antinociceptive Effect of Moclobemide on the Vocalization Threshold to Paw Pressure in a Rat Model of Unilateral Mononeuropathy",
+      "year": 2001
+     },
+     {
+      "id": "PMID:23419243",
+      "title": "The Antinociceptive Effect of Reversible Monoamine Oxidase-A Inhibitors in a Mouse Neuropathic Pain Model",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Both acute and 21-day oral moclobemide potentiated morphine antihyperalgesia in STZ-diabetic rats (Randall-Selitto/von Frey), and moclobemide alone reversed mononeuropathic and CCI hyperalgesia. Investigational; no human neuropathic-pain RCT found."
+  },
+  {
+   "id": "p45",
+   "source": "n_mood",
+   "target": "pn_ptsd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "open-label evidence only",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label randomized comparative study (fluoxetine/moclobemide/tianeptine, post-earthquake)",
+    "citations": [
+     {
+      "id": "PMID:15964747",
+      "title": "A Comparative Study of Fluoxetine, Moclobemide, and Tianeptine in the Treatment of Posttraumatic Stress Disorder Following an Earthquake",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Significant CAPS total and subscale (re-experiencing/avoidance/hyperarousal) improvement, comparable to fluoxetine/tianeptine; open-label, no placebo arm. Not endorsed by PTSD network meta-analyses (which rank SSRIs/phenelzine)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e9",
+   "field": "evidence.citations",
+   "from": "[PMID:1546132; DOI:10.1007/s00702-018-1861-9; PMID:1546143]",
+   "to": "[PMID:1546132; DOI:10.1007/s00702-018-1861-9; PMID:1546143; PMID:21463543; PMID:26316187; Ginovart 2006 (id null)]",
+   "reason": "Add direct human [11C]-harmine PET occupancy evidence measured IN PATIENTS/volunteers, strengthening e9 from occupancy-review level to primary PET quantification: 74% MAO-A occupancy across all brain regions at steady-state clinical dosing, rising to ~84% at 900-1200 mg (hyperbolic dose-occupancy, b≈70 mg), and 64-79% regional blockade in volunteers.",
+   "citations": [
+    {
+     "id": "PMID:21463543",
+     "title": "Monoamine Oxidase A Inhibitor Occupancy During Treatment of Major Depressive Episodes With Moclobemide or St. John's Wort: An [11C]-Harmine PET Study",
+     "year": 2011
+    },
+    {
+     "id": "PMID:26316187",
+     "title": "Monoamine Oxidase-A Occupancy by Moclobemide and Phenelzine: Implications for the Development of Monoamine Oxidase Inhibitors",
+     "year": 2015
+    },
+    {
+     "id": null,
+     "title": "Positron Emission Tomography Quantification of [11C]-Harmine Binding to Monoamine Oxidase-A in the Human Brain",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "e24",
+   "field": "evidence.citations",
+   "from": "[DOI:10.1111/acps.13757; PMID:1377119]",
+   "to": "[DOI:10.1111/acps.13757; PMID:1377119; PMID:17168253; PMID:10063483]",
+   "reason": "Add two dedicated meta-analyses: moclobemide vs SSRIs (12 trials, 1207 patients) showed equivalent response (RR 1.08, 95% CI 0.92-1.26; pooled 62.1% vs 57.5%), and the moclobemide+brofaromine RIMA meta-analysis confirmed efficacy equal to TCAs and comparable to SSRIs, superior to placebo. Directly reinforces the e24 MDD-efficacy edge.",
+   "citations": [
+    {
+     "id": "PMID:17168253",
+     "title": "A Metaanalysis of Clinical Trials Comparing Moclobemide With Selective Serotonin Reuptake Inhibitors for the Treatment of Major Depressive Disorder",
+     "year": 2006
+    },
+    {
+     "id": "PMID:10063483",
+     "title": "Meta-Analysis of the Reversible Inhibitors of Monoamine Oxidase Type A Moclobemide and Brofaromine for the Treatment of Depression",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "e34",
+   "field": "notes",
+   "from": "Common AEs dizziness/nausea/insomnia; favorable sexual and anticholinergic profile.",
+   "to": "Common AEs dizziness/nausea/insomnia; favorable sexual and anticholinergic profile. Meta-analysis vs SSRIs found equal overall discontinuation but significantly LOWER rates of nausea, headache and treatment-emergent anxiety on moclobemide (with similar insomnia/somnolence), supporting a distinct, generally milder AE profile.",
+   "reason": "Add comparative tolerability data quantifying the favorable AE profile relative to SSRIs.",
+   "citations": [
+    {
+     "id": "PMID:17168253",
+     "title": "A Metaanalysis of Clinical Trials Comparing Moclobemide With Selective Serotonin Reuptake Inhibitors for the Treatment of Major Depressive Disorder",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "e16",
+   "field": "notes",
+   "from": null,
+   "to": "Peripheral nuance: while central synaptic NE and cytosolic NE rise (DHPG falls up to ~79%), 1-h urinary NE excretion — which is elevated in melancholic depression — significantly DECREASED after 14 days of moclobemide, including in non-responders, consistent with reduced peripheral sympathetic output/normalized deamination rather than a peripheral NE surge. Resting plasma catecholamines, BP and HR were unchanged in volunteer studies.",
+   "reason": "Incorporate a human mechanistic biomarker finding that refines the NE edge and distinguishes central synaptic elevation from decreased peripheral urinary NE excretion.",
+   "citations": [
+    {
+     "id": "PMID:6516893",
+     "title": "High Urinary Norepinephrine Excretion in Major Depressive Disorders: Effects of a New Type of MAO Inhibitor (Moclobemide, RO 11-1163)",
+     "year": 1984
+    },
+    {
+     "id": "PMID:2469451",
+     "title": "Inhibition of Monoamine Oxidase by Moclobemide: Effects on Monoamine Metabolism and Secretion of Anterior Pituitary Hormones and Cortisol in Healthy Volunteers",
+     "year": 1989
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "27454254",
+   "used": false,
+   "access": "title_only",
+   "reason": "False keyword hit: 'Rima' is the author's given name (Rima S Bader) in a genomic-medicine conference-abstract collection, not the RIMA drug class. Not about moclobemide or any MAO-A inhibitor."
+  },
+  {
+   "pmid": "24911074",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3): acute and 21-day oral moclobemide potentiated morphine antihyperalgesia in STZ-diabetic neuropathic pain. Supports new antinociception (p42/p43) and neuropathic-pain (p44) branch."
+  },
+  {
+   "pmid": "2248071",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Small (n=63) double-blind moclobemide-vs-clomipramine efficacy trial; redundant with e24, which is already E1 via network meta-analyses. Adds no new node, edge, sign or grade."
+  },
+  {
+   "pmid": "2248069",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Single-centre moclobemide-vs-clomipramine trial (51% vs 54% HDRS improvement); redundant confirmation of e24 MDD efficacy already at E1."
+  },
+  {
+   "pmid": "6516893",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Human mechanistic (E2, n=26): moclobemide significantly decreased 1-h urinary NE excretion after 14 days. Adds a peripheral biomarker nuance to e16 (central synaptic NE up vs peripheral urinary NE down)."
+  },
+  {
+   "pmid": "2695129",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Moclobemide-vs-imipramine-vs-placebo trial; efficacy is redundant with e24. The only distinctive finding (no HR change vs imipramine's tachycardia) is an absence-of-effect that cannot be encoded in the closed edge vocabulary."
+  },
+  {
+   "pmid": "2248075",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Small (2x20) moclobemide-vs-tranylcypromine trial; redundant efficacy. Class-vs-irreversible-MAOI comparison is already better captured by the Lotufo-Neto meta-analysis added to e24."
+  },
+  {
+   "pmid": "21463543",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Human mechanistic PET (E2): [11C]-harmine, 74% steady-state MAO-A occupancy across all regions in MDD patients. Upgrades/strengthens the e9 target edge citations."
+  },
+  {
+   "pmid": "17168253",
+   "used": true,
+   "access": "retrieved",
+   "reason": "E1 meta-analysis (12 trials, 1207 pts): moclobemide response equal to SSRIs (RR 1.08) with fewer nausea/headache/anxiety events. Strengthens e24 efficacy and e34 tolerability."
+  },
+  {
+   "pmid": "2248072",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Two small moclobemide-vs-amitriptyline studies; redundant with e24 (E1). No new mechanism, indication or adverse effect."
+  },
+  {
+   "pmid": "8294388",
+   "used": false,
+   "access": "title_only",
+   "reason": "Could not retrieve full text; title 'Combined SSRI-moclobemide treatment' does not specify whether it reports serotonin toxicity or safe augmentation. The SSRI-combination serotonin-syndrome risk is already captured at E2 in e33, so no edge is added on unverifiable, direction-ambiguous evidence."
+  },
+  {
+   "pmid": "9324719",
+   "used": false,
+   "access": "title_only",
+   "reason": "Could not retrieve; Praxis (Bern) article on migraine/tension-headache prophylaxis with moclobemide — design and grade indeterminate (likely review/uncontrolled). Insufficient to establish a headache-prophylaxis indication edge."
+  },
+  {
+   "pmid": "15964747",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Open-label randomized comparative study (E2): moclobemide (n=35) significantly reduced CAPS total and all symptom clusters in PTSD, comparable to fluoxetine/tianeptine. Supports new PTSD indication node (p45)."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Migraine / chronic tension-headache prophylaxis with moclobemide",
+   "detail": "PMID:9324719 (Praxis, 1997) retrievable only as a title; no abstract or design details obtained and no corroborating controlled study found. Edge not added — cannot grade by design."
+  },
+  {
+   "topic": "Specific 'combined SSRI-moclobemide' clinical report (PMID:8294388)",
+   "detail": "Full text not retrievable; direction (toxicity vs tolerated augmentation) indeterminate from title. The moclobemide+serotonergic-agent serotonin-syndrome risk remains represented by e33 (toxicokinetic case series + FAERS)."
+  },
+  {
+   "topic": "Contradiction check of turn-2 negatives",
+   "detail": "None of the 13 listed papers contradicts any prior searched_not_found entry (SERT/NET/DAT inactivity, sigma, direct TAAR1 binding, SIADH, cutaneous SCARs, OCD, hepatotoxicity, MAO-A expression change). PMID:9792241 confirms the analgesic effect is α2-noradrenergic via MAO-A inhibition, not via direct transporter action, so the 'no direct transporter inhibition' negative still holds. No corrections required."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

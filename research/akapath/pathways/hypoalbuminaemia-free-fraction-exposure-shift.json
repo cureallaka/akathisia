@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "hypoalbuminaemia-free-fraction-exposure-shift",
+  "canonical_name": "Hypoalbuminaemia and protein-binding shifts raising the free fraction of highly bound causative agents",
+  "aliases": [
+    "free-fraction shift",
+    "protein-binding displacement",
+    "low-albumin exposure overshoot",
+    "unbound-drug fraction drift"
+  ],
+  "one_line": "Falling serum albumin or binding displacement raises the unbound fraction of highly protein-bound antipsychotics and antidepressants, producing occupancy overshoot and emergent akathisia without any dose change.",
+  "system": "pharmacokinetic",
+  "circuit_loci": [
+    "blood_brain_barrier",
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "mesocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "ALB",
+      "kind": "other",
+      "direction": "repletion",
+      "confidence": 0.7,
+      "name": "Serum albumin",
+      "note": "Carrier protein with no single helpful-direction verb beyond restoring binding capacity; hypoalbuminaemia correction lowers free drug fraction."
+    },
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Free-drug overshoot transiently lifts D2 occupancy above the individual threshold band."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Many first-generation antipsychotics, fluphenazine-class depots and SSRIs are 90-99% plasma-protein bound (albumin plus, variably, alpha-1-acid glycoprotein); only the unbound fraction crosses the blood-brain barrier and reaches D2 and SERT targets. Falling albumin - malnutrition, hepatic synthetic failure, nephrotic loss, inflammation-driven capillary leak - or competitive displacement by other bound drugs raises that fraction, with the opposing AGP-rise of acute inflammation pulling in the opposite direction and requiring per-drug inference.",
+    "cellular": "Nothing intrinsic changes at the neuron; the change is exposure - a larger unbound ligand pool transfers across the blood-brain barrier per unit time, transiently raising receptor occupancy at unchanged prescribed dose.",
+    "circuit": "Indirect-pathway striatal MSNs and mesocorticolimbic projection neurons experience an occupancy overshoot indistinguishable from a dose increase: indirect-pathway disinhibition plus mesocortical D2/D3 blockade, the canonical acute double driver.",
+    "symptom": "Produces the acute presentation - inner restlessness and inability to stay still emerging days after a systemic insult (infection, poor intake, decompensation) rather than after a dose change, which is precisely why it gets misattributed to relapse and escalated.",
+    "chain": [
+      "Albumin falls or binding competitors accumulate (malnutrition, cirrhosis, nephrosis, acute inflammation, interacting bound drugs)",
+      "Unbound fraction of the highly bound causative agent rises (net direction verified per drug against concurrent AGP change)",
+      "Blood-brain-barrier transfer of free drug rises, lifting steady-state receptor occupancy",
+      "Indirect-pathway and mesocortical D2 blockade overshoot the individual threshold",
+      "Emergent akathisia without dose change invites escalation, compounding the overshoot"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "hours-days for the exposure shift; correction effect over days-weeks depending on the cause",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Free-fraction changes at steady state are partly self-limiting because increased distribution and clearance of unbound drug re-equilibrate total concentration; the occupancy delta may be far smaller than binding arithmetic suggests, acute inflammation raises AGP in the opposite direction, and no study has directly linked albumin level to akathisia onset."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "Re-derived under the corrected hazard-audit reading. Hypoalbuminaemia (hepatic disease, nephrotic syndrome, malnutrition, acute illness) raises the free fraction of highly bound agents, so more drug reaches the receptor per unit total level and the effect overshoots the prescription; recognising the shift and adjusting dosing to free-drug logic removes that overshoot driver. Conditional on a highly bound agent plus hypoalbuminaemia, so not +4.",
+      "caveat": "Applies where the causative agent is highly protein-bound and albumin is genuinely low or displaced."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Repeated undetected occupancy oscillations from fluctuating albumin plausibly reinforce sensitisation the way erratic adherence does; no tardive-specific evidence exists."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "During a taper, the free fraction underneath the planned decrements moves with albumin status, so recognising the shift prevents misreading taper-phase emergence in either direction. Pacing-integrity and attribution value, hence +1.",
+      "caveat": "Bidirectional pacing hazard: intercurrent illness lowering albumin raises free fraction mid-taper, while nutritional recovery restoring albumin lowers it and adds a hidden decrement; both distort the planned occupancy trajectory."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Chronic hypoalbuminaemia in frail or nutritionally depleted patients sustains a noisy exposure floor that undermines every renormalisation-oriented pathway; fixing it is permissive, not therapeutic."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Nutritional rehabilitation and hepatic-function optimisation",
+      "kind": "dietary",
+      "availability": "nonpharmacological",
+      "notes": "Addresses the albumin source where malnutrition or decompensation drives it."
+    },
+    {
+      "name": "Albumin-gated therapeutic drug monitoring reinterpretation",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Total plasma levels become hard to read against effect when binding shifts; free-level assays or deliberately cautious interpretation required."
+    },
+    {
+      "name": "Binding-displacement medication review",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Audit co-prescribed highly bound drugs (NSAIDs, warfarin, valproate, sulfonamides) for displacement potential."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Albumin and alpha-1-acid glycoprotein binding kinetics determine the unbound fraction of haloperidol-class antipsychotics, and only unbound drug partitions into brain.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.970Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Acute-illness episodes with falling albumin in antipsychotic-treated patients have been clinically associated with extrapyramidal symptom emergence at unchanged doses.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "clinical observation recalled without a confidently known citation",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.970Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "21152153",
+          "title": "Atypical presentations of atypical antipsychotics.",
+          "year": 2005,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.74, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Atypical presentations of atypical antipsychotics.",
+            "title_similarity": null,
+            "cosine": 0.7441,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misreading the emergence as primary-illness relapse triggers dose escalation that compounds the free-fraction overshoot",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Apply the restlessness-misattribution guard and measure albumin before escalating"
+    },
+    {
+      "risk": "Over-correcting exposure downward once albumin recovers, dropping occupancy below the therapeutic floor",
+      "severity": "low",
+      "mitigation": "Level-guided re-titration as albumin normalises"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "adherence-volatility-occupancy-oscillation",
+      "type": "same_final_common_path",
+      "note": "Both generate occupancy noise without dose change; different roots (binding shift versus missed doses).",
+      "confidence": 0.6
+    },
+    {
+      "slug": "brain-compartment-equilibration-lag",
+      "type": "synergy",
+      "note": "Binding shifts plus equilibration lag widen the window of misleading exposure readings.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "plasma-level-guided-taper-steering",
+      "type": "prerequisite_for",
+      "note": "TDM interpretation is invalid without knowing binding status.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "same_final_common_path",
+      "note": "Parallel exposure-shift audit family (clearance versus binding).",
+      "confidence": 0.6
+    },
+    {
+      "slug": "restlessness-misattribution-escalation-guard",
+      "type": "downstream_of",
+      "note": "The attribution guard is the behavioural step that catches this pattern.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "upstream_of",
+      "note": "Free-fraction knowledge refines the occupancy-window calculation.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "consolidated-preinitiation-risk-stratification",
+      "type": "upstream_of",
+      "note": "Baseline albumin belongs in the pre-initiation risk vector.",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "Serum albumin",
+    "CRP (inflammation-driven capillary leak and AGP counter-effect)",
+    "Liver function tests",
+    "Free (unbound) antipsychotic assay where available",
+    "Total trough level interpreted with a binding caveat"
+  ],
+  "testable_predictions": [
+    "Within-patient drops in serum albumin will temporally precede BARS-worsening episodes at constant dose",
+    "Patients with albumin below 30 g/L on highly bound antipsychotics will show higher free:total ratios and higher estimated D2 occupancy than albumin-replete controls at equal total levels",
+    "Correcting albumin toward normal will reduce free fraction and relieve emergent akathisia without dose change in a prospective case series"
+  ],
+  "open_questions": [
+    "How large is the occupancy delta from a realistic albumin drop (40 to 25 g/L) for haloperidol, perphenazine and fluphenazine once AGP counter-shifts are modelled?",
+    "Do free-drug assays predict akathisia better than total levels in hypoalbuminaemic patients?"
+  ],
+  "differential_notes": "Reading chosen: hazard-phenomenon record whose ratings quantify the value of detecting and correcting binding-driven free-fraction shifts. Mode corrected from 'restorative' to 'unclear'. Distinct from body-composition-exposure-drift (composition and transit) and from clearance-decline-exposure-creep (elimination capacity): this record is about the binding equilibrium that sets the receptor-available pool at a given total level.",
+  "provenance": {
+    "created_at": "2026-08-26T23:58:39.027Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "endocrine-metabolic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T16:28:57.227Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p11:fix-contested-5._h6wrc-5"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_hypoalbuminaemia_free_fraction_exposure_shift",
+  "scores": {
+    "breadth_score": 16.3,
+    "confidence": 0.47,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 12.8,
+    "translational_readiness": 0.6,
+    "discovery_value": 12.2,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+3 T+1 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+1 W+1 C+1 | POS=6 NEG=0 breadth=1 raw=6x1=6 breadth_score=16.3 conf=0.47 evid=0.05(mechanistic_inference) contra=0 => composite=12.8 translational=0.6 discovery=12.2"
+  },
+  "review_notes": [
+    "[run_20260827103425._h6wrc] CONTRADICTION (medium): Systematic field corruption: hazard and causative records across the PK slice (plus the core causative-lesion record itself) are tagged mechanism_mode 'restorative' while describing exposure overshoot, toxin formation or the primary blockade event. Additionally, serotonin-ht2a-receptor-antagonism carries system 'circadian_sleep' and lipophilic-beta-adrenoceptor-antagonism carries system 'pharmacokinetic' - both wrong. Any mode- or system-based filtering of this corpus will return garbage. -> Retag hazard/audit/causal records to 'unclear' (or introduce an 'exposure_phenomenon' mode); correct the two system labels; run a lint pass comparing mechanism_mode against one_line sentiment across all 1035 records.",
+    "[run_20260827185451._6m4yk] contest cleared: not re-flagged by latest review",
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 21152153 to evidence[1] (case_series_human, cosine 0.74) - pending promotion to verified; top-3 candidates: 21152153, 23297621, 15927338"
+  ]
+}

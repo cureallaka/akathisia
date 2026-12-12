@@ -1,0 +1,361 @@
+{
+ "patch_version": "1.0",
+ "compound": "Phenylpiracetam",
+ "add_nodes": [
+  {
+   "id": "pn_reward",
+   "label": "Reward / reinforcement signaling",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Mesolimbic dopamine elevation implies reinforcing/rewarding effects; inferred from DAT-inhibitor pharmacology, not directly measured for phenylpiracetam."
+  },
+  {
+   "id": "pn_tolerance",
+   "label": "Tolerance / receptor adaptation with chronic dosing",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Chronic dopaminergic/glutamatergic stimulation predicts desensitization/downregulation and diminishing effect; supported by analog data (piracetam EEG tachyphylaxis after repeated dosing, PMID 21414388) but not shown for phenylpiracetam."
+  },
+  {
+   "id": "pn_abuse",
+   "label": "Abuse / dependence potential",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Theoretical abuse liability from DAT inhibition / psychostimulant reinforcement; no robust human dependence data retrieved for phenylpiracetam."
+  },
+  {
+   "id": "pn_bp",
+   "label": "Increased blood pressure / sympathomimetic cardiovascular effect",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10005750",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Dopaminergic/psychostimulant action predicts pressor/cardiovascular effects; inferred, no phenylpiracetam-specific trial data retrieved."
+  },
+  {
+   "id": "pn_cerebro",
+   "label": "Cerebrovascular / post-traumatic cognitive recovery & asthenia",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Clinically used (regional) for cognitive disorders of cerebrovascular/traumatic origin and asthenic states; phenylpiracetam described as more potent than piracetam with wider indications (PMID 20166767). Evidence low-quality/regional."
+  },
+  {
+   "id": "pn_epilepsy",
+   "label": "Adjunctive use in myoclonic epilepsy / tardive dyskinesia (class)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class-level: piracetam-type racetams used as add-on for myoclonus epilepsy and tardive dyskinesia (PMID 20166767). If L10 node cap (8) is exceeded on merge, place this minor node in overflow."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_DA",
+   "target": "pn_reward",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "elevated mesolimbic dopamine",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred from DAT-inhibitor/psychostimulant pharmacology",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: DAT blockade raises nucleus accumbens dopamine, the common substrate of reinforcement; not directly demonstrated for phenylpiracetam."
+  },
+  {
+   "id": "p2",
+   "source": "pn_reward",
+   "target": "pn_abuse",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "repeated reinforcing exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred mechanistic link reward->abuse",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reinforcement underlies abuse liability of DAT inhibitors; phenylpiracetam-specific dependence data not retrieved."
+  },
+  {
+   "id": "p3",
+   "source": "n_DAT",
+   "target": "pn_tolerance",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic/repeated dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred; analog support (piracetam/Noopept EEG effect declines after repeated injection, AMPA-mediated)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: chronic dopaminergic stimulation drives receptor/transporter adaptation; piracetam-class EEG tachyphylaxis (PMID 21414388) supports waning effect with repeated dosing. Not shown for phenylpiracetam."
+  },
+  {
+   "id": "p4",
+   "source": "pn_tolerance",
+   "target": "n_stim",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "after chronic dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred feedback",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Adaptation feeds back to blunt the stimulant/arousal response over time; inferred."
+  },
+  {
+   "id": "p5",
+   "source": "n_cmpd",
+   "target": "pn_bp",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "stimulant exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred from psychostimulant/dopaminergic class",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pressor/cardiovascular effect predicted from dopaminergic stimulant action; no phenylpiracetam-specific vigilance data retrieved."
+  },
+  {
+   "id": "p6",
+   "source": "n_cmpd",
+   "target": "pn_cerebro",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cerebrovascular/traumatic cognitive disorders, asthenia",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "systematic clinical review",
+    "citations": [
+     {
+      "id": "PMID:20166767",
+      "title": "Piracetam and Piracetam-Like Drugs: From Basic Science to Novel Clinical Applications to CNS Disorders",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Phenylpiracetam described as more potent than piracetam and used for wider indications; underlying evidence is limited/regional and partly extrapolated from piracetam."
+  },
+  {
+   "id": "p7",
+   "source": "n_cmpd",
+   "target": "pn_epilepsy",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "add-on therapy, myoclonus epilepsy / tardive dyskinesia (class)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "systematic clinical review (class-level, piracetam)",
+    "citations": [
+     {
+      "id": "PMID:20166767",
+      "title": "Piracetam and Piracetam-Like Drugs: From Basic Science to Novel Clinical Applications to CNS Disorders",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Add-on benefit documented for racetam class (myoclonus epilepsy, tardive dyskinesia); phenylpiracetam-specific antiepileptic RCT data not retrieved."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_cmpd_nmda",
+   "field": "notes",
+   "from": "Parent piracetam increases NMDA receptor density/normalizes glutamate affinity and stimulates [3H]MK-801 binding (PMID 8234409, PMID 10338103, PMID 8521903); glutamatergic modulation NOT directly demonstrated for phenylpiracetam.",
+   "to": "Analog support now verified: subchronic piracetam raises NMDA receptor density ~20% and normalizes enhanced L-glutamate affinity in aged mouse brain (PMID 8234409); single-dose nootropic (piracetam/Noopept) EEG effects are NMDA-mediated and abolished by the NMDA antagonist CPP, with AMPA/quisqualate involvement in loss of effect on repeated dosing (PMID 21414388). Edge kept E6/inferred because these are parent/analog compounds; glutamatergic modulation is NOT directly demonstrated for phenylpiracetam. (Edge remains inferred:true with empty citations per schema XOR rule; verified analog PMIDs recorded here for traceability.)",
+   "reason": "Two cited analog studies (piracetam NMDA density; nootropic EEG NMDA/AMPA mediation) were retrieved on second pass, strengthening the mechanistic basis of the inferred glutamatergic branch while keeping it honestly graded.",
+   "citations": [
+    {
+     "id": "PMID:8234409",
+     "title": "Effects of Piracetam on N-Methyl-D-Aspartate Receptor Properties in the Aged Mouse Brain",
+     "year": 1993
+    },
+    {
+     "id": "PMID:21414388",
+     "title": "Effects of Nootropics on the EEG in Conscious Rats and Their Modification by Glutamatergic Inhibitors",
+     "year": 2011
+    }
+   ]
+  },
+  {
+   "target": "e_S_NET",
+   "field": "notes",
+   "from": "Documents that catalog 'NET inhibition' claim is not supported.",
+   "to": "Confirmed on second pass: S-phenylpiracetam is reported as a selective DAT inhibitor that does not influence norepinephrine (NE) or serotonin (5-HT) receptors/transporters (PMID 28743458). Documents that the catalog 'DAT/NET inhibition' claim is not supported.",
+   "reason": "Re-verification located explicit statement of no NE/5-HT activity, corroborating the no-NET-effect edge.",
+   "citations": [
+    {
+     "id": "PMID:28743458",
+     "title": "S-Phenylpiracetam, a Selective DAT Inhibitor, Reduces Body Weight Gain Without Influencing Locomotor Activity",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Phenylpiracetam-specific gene/protein expression, receptor/transporter density, and neurotransmitter-synthesis enzyme changes",
+   "detail": "Searched for direct cell-culture/animal/human expression studies; only parent-compound (piracetam) data found (NMDA receptor density +20%, PMID 8234409; EEG/glutamatergic mediation, PMID 21414388; striatal dopamine metabolism/hippocampal choline cited secondhand in PMID 'MB-005 zebrafish'). No phenylpiracetam-specific transcriptomic/receptor-density study retrieved."
+  },
+  {
+   "topic": "GABAergic mechanism / BDNF / neurotrophin expression",
+   "detail": "Searched GABA-A/benzodiazepine binding and BDNF for phenylpiracetam; the Malykh/Sadaie review (PMID 20166767) states GABAergic actions are NOT implicated for racetams. No phenylpiracetam BDNF or GABAR expression data found — no edge added."
+  },
+  {
+   "topic": "Hormone levels (HPA axis, cortisol, thyroid, prolactin)",
+   "detail": "Searched endocrine/stress-hormone effects; only metabolic hormone data found — S-phenylpiracetam lowered plasma leptin and glucose in obese rodents (PMID 28743458, already captured in the weight edge). No cortisol/HPA/thyroid/prolactin data for phenylpiracetam retrieved."
+  },
+  {
+   "topic": "Cerebral blood flow / glucose metabolism in humans for phenylpiracetam",
+   "detail": "Searched CBF/PET/SPECT; found only piracetam SPECT CBF data in elderly (PMID 9890490) and unrelated FDG hyperglycemia study (PMID). No phenylpiracetam-specific perfusion/metabolism imaging found."
+  },
+  {
+   "topic": "In-silico docking and off-target channel/enzyme (hERG, MAO, AChE, nicotinic) activity",
+   "detail": "Searched computational docking and off-target affinities; no phenylpiracetam docking study or additional validated off-target (MAO, AChE, nAChR, ion-channel, hERG) activity retrieved beyond DAT."
+  },
+  {
+   "topic": "Formal clinical trials (stroke, epilepsy, depression, asthenia) and pharmacovigilance/case reports for phenylpiracetam",
+   "detail": "Searched Russian/Eastern-European and English clinical literature; indications supported only at review level (PMID 20166767) and class level. No indexed phenylpiracetam RCTs, case reports, or structured pharmacovigilance (overdose, cardiac, seizure, abuse) datasets retrieved; adverse-effect edges remain class-level/inferred."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

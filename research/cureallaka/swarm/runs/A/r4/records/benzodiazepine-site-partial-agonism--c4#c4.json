@@ -1,0 +1,113 @@
+{
+  "id": "benzodiazepine-site-partial-agonism#c4#c4",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "benzodiazepine-site-partial-agonism#c4#c4",
+    "slug": "benzodiazepine-site-partial-agonism#c4",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "CONTRADICTS",
+    "evidence_id": null,
+    "experiment_needed": "Measure per-cell density/current scaling and circuit output in the same preparation. Analyze the receptor and circuit transfer functions separately rather than treating a circuit effect as a rejection of independent-channel scaling.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Inceptron",
+      "prompt_tokens": 1577,
+      "completion_tokens": 1074,
+      "reasoning_tokens": 0,
+      "billed_usd": 0.0006498375,
+      "router_estimate_usd": 0.00077355,
+      "content_chars": 5321,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.00065,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Independent-channel scaling: the partial agonist acts at benzodiazepine-site GABA-A receptors per-cell, and the observed circuit output changes are a linear readout of per-cell current reduction; no additional circuit computation is required.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for dose-related onset and dechallenge behaviour directly from receptor occupancy and current scaling, without invoking network reorganisation — something the circuit-level alternatives cannot do without extra assumptions.",
+        "fails_to_explain": "The subjective urge component, which is not derivable from a uniform per-cell current reduction; also cannot explain why circuit output would deviate from linear scaling.",
+        "kills": "Observation that per-cell current scaling is uniform across cells while circuit output changes non-linearly or in the opposite direction to the summed currents.",
+        "experiment_prediction": "Per-cell current density scales proportionally with dose and circuit output transfer function tracks the summed per-cell currents with no residual; the two transfer functions overlap.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Circuit-level reweighting: the drug changes inhibitory-excitatory balance at specific interneuron populations, so the circuit's transfer function changes independently of per-cell receptor current; the observable phenotype is a property of the recomputed network, not of scaled single-channel currents.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "Can account for a subjective urge arising from altered interoceptive-inhibitory circuit balance, and for circuit output that diverges from per-cell current scaling — neither derivable from M1.",
+        "fails_to_explain": "Why the temporal signature tracks dose and dechallenge so cleanly, which would require an implausibly fast and reversible circuit reorganisation unless homeostatic processes are added.",
+        "kills": "Observation that circuit output changes disappear when per-cell currents are held constant by patch-clamp voltage control, or that circuit changes precede any measurable per-cell current change.",
+        "experiment_prediction": "Per-cell currents show little or uniform change while the circuit transfer function shifts substantially (changed gain, phase, or connectivity-dependent output) in the same preparation.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Homeostatic compensation: the partial agonist produces a small initial per-cell perturbation that triggers slower compensatory upregulation of receptor subunit composition or network excitability, so the phenotype reflects the compensatory state rather than the drug's direct effect.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "subjective urge"
+        ],
+        "explains": "Accounts for delayed onset, persistence after dechallenge, and dose-dependent latency — features that neither a pure receptor story (M1) nor an acute circuit story (M2) can produce without extra machinery.",
+        "fails_to_explain": "Acute, immediate circuit-output changes observed at first exposure before compensation could plausibly have occurred.",
+        "kills": "Observation that the phenotype appears within minutes of first exposure and reverses immediately on dechallenge, with no residual change after washout.",
+        "experiment_prediction": "Per-cell currents show a small acute change but circuit output shows a larger, delayed change that grows over repeated exposure or persists after washout; the two transfer functions diverge over time rather than in amplitude.",
+        "incompatible_with": [
+          "M1",
+          "M2"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "Network-timing mechanism: the drug alters the relative timing (phase) of inhibitory and excitatory population events rather than their amplitude, so circuit output changes arise from oscillatory or timing-dependent computation that per-cell current measurements cannot capture.",
+        "level": "network-timing",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why motor output can be strongly affected while mean per-cell currents appear only modestly changed — a dissociation M1 and M3 treat as anomalous rather than predicted.",
+        "fails_to_explain": "The subjective urge component, which is not obviously a function of population timing; also does not by itself account for dose-related per-cell current scaling if that is observed.",
+        "kills": "Observation that circuit output changes are fully explained by amplitude changes in per-cell currents with no phase, coherence, or oscillatory-frequency shift measurable in the same preparation.",
+        "experiment_prediction": "Per-cell current amplitudes scale normally but the circuit transfer function shows a phase shift, coherence change, or oscillatory-frequency change out of proportion to the amplitude change.",
+        "incompatible_with": [
+          "M1"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Independent-channel scaling: the partial agonist acts at benzodiazepine-site GABA-A receptors per-cell, and the observed circuit output changes are a linear readout of per-cell current reduction; no additional circuit computation is required.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for dose-related onset and dechallenge behaviour directly from receptor occupancy and current scaling, without invoking network reorganisation — something the circuit-level alternatives cannot do without extra assumptions.\",\n      \"fails_to_explain\": \"The subjective urge component, which is not derivable from a uniform per-cell current reduction; also cannot explain why circuit output would deviate from linear scaling.\",\n      \"kills\": \"Observation that per-cell current scaling is uniform across cells while circuit output changes non-linearly or in the opposite direction to the summed currents.\",\n      \"experiment_prediction\": \"Per-cell current density scales proportionally with dose and circuit output transfer function tracks the summed per-cell currents with no residual; the two transfer functions overlap.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Circuit-level reweighting: the drug changes inhibitory-excitatory balance at specific interneuron populations, so the circuit's transfer function changes independently of per-cell receptor current; the observable phenotype is a property of the recomputed network, not of scaled single-channel currents.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"Can account for a subjective urge arising from altered interoceptive-inhibitory circuit balance, and for circuit output that diverges from per-cell current scaling — neither derivable from M1.\",\n      \"fails_to_explain\": \"Why the temporal signature tracks dose and dechallenge so cleanly, which would require an implausibly fast and reversible circuit reorganisation unless homeostatic processes are added.\",\n      \"kills\": \"Observation that circuit output changes disappear when per-cell currents are held constant by patch-clamp voltage control, or that circuit changes precede any measurable per-cell current change.\",\n      \"experiment_prediction\": \"Per-cell currents show little or uniform change while the circuit transfer function shifts substantially (changed gain, phase, or connectivity-dependent output) in the same preparation.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Homeostatic compensation: the partial agonist produces a small initial per-cell perturbation that triggers slower compensatory upregulation of receptor subunit composition or network excitability, so the phenotype reflects the compensatory state rather than the drug's direct effect.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"subjective urge\"],\n      \"explains\": \"Accounts for delayed onset, persistence after dechallenge, and dose-dependent latency — features that neither a pure receptor story (M1) nor an acute circuit story (M2) can produce without extra machinery.\",\n      \"fails_to_explain\": \"Acute, immediate circuit-output changes observed at first exposure before compensation could plausibly have occurred.\",\n      \"kills\": \"Observation that the phenotype appears within minutes of first exposure and reverses immediately on dechallenge, with no residual change after washout.\",\n      \"experiment_prediction\": \"Per-cell currents show a small acute change but circuit output shows a larger, delayed change that grows over repeated exposure or persists after washout; the two transfer functions diverge over time rather than in amplitude.\",\n      \"incompatible_with\": [\"M1\", \"M2\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"Network-timing mechanism: the drug alters the relative timing (phase) of inhibitory and excitatory population events rather than their amplitude, so circuit output changes arise from oscillatory or timing-dependent computation that per-cell current measurements cannot capture.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why motor output can be strongly affected while mean per-cell currents appear only modestly changed — a dissociation M1 and M3 treat as anomalous rather than predicted.\",\n      \"fails_to_explain\": \"The subjective urge component, which is not obviously a function of population timing; also does not by itself account for dose-related per-cell current scaling if that is observed.\",\n      \"kills\": \"Observation that circuit output changes are fully explained by amplitude changes in per-cell currents with no phase, coherence, or oscillatory-frequency shift measurable in the same preparation.\",\n      \"experiment_prediction\": \"Per-cell current amplitudes scale normally but the circuit transfer function shows a phase shift, coherence change, or oscillatory-frequency change out of proportion to the amplitude change.\",\n      \"incompatible_with\": [\"M1\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:03:39.499Z"
+}

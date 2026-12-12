@@ -1,0 +1,16 @@
+You are checking whether a paper's title and abstract report one specific finding. Judge only the title and abstract below. Do not use outside knowledge.
+
+FINDING TO CHECK: {{FINDING}}
+
+Answer with one JSON object and nothing else:
+{"verdict": "REPORTS" | "DOES_NOT_REPORT" | "CANNOT_DETERMINE", "basis": "RCT" | "CONTROLLED_STUDY" | "OBSERVATIONAL" | "CASE_REPORT_OR_SERIES" | "REVIEW_OR_COMMENTARY" | "ANIMAL_OR_LAB" | "OTHER", "quote": "<one sentence copied exactly from the title or abstract that bears most on the finding, or an empty string>"}
+
+Rules:
+- REPORTS only if the title or abstract presents this finding from observations in humans: the paper's own patients or participants, or pooled data the paper analyses. A single patient counts.
+- A finding mentioned only as background, a hypothesis, a recommendation or a question is DOES_NOT_REPORT.
+- If the abstract reports the opposite of the finding, or reports looking for it and not finding it, answer DOES_NOT_REPORT, unless the finding to check is itself a null result.
+- Animal or laboratory findings are DOES_NOT_REPORT with basis ANIMAL_OR_LAB.
+- CANNOT_DETERMINE when the title and abstract do not contain enough information to decide.
+
+TITLE: {{TITLE}}
+ABSTRACT: {{ABSTRACT}}

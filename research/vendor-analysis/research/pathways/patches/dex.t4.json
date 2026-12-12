@@ -1,0 +1,188 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dexmedetomidine hydrochloride",
+ "revise": [
+  {
+   "target": "p42",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "year": 2020
+    }
+   ],
+   "reason": "The generic title could not be resolved; the intended source is the American Society of Addiction Medicine's 2020 alcohol-withdrawal guideline (J Addict Med), which lists dexmedetomidine only as an adjunct to benzodiazepines. Exact id uncertain, so id left null with the verifiable title.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "evidence.grade",
+   "from": "E1",
+   "to": "E2",
+   "reason": "A clinical practice guideline is not primary RCT/meta-analysis evidence; downgraded from E1 to E2. The guideline positions dexmedetomidine as an adjunct only (no GABAergic/anticonvulsant activity), consistent with the edge's existing condition.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p28",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Dexmedetomidine alleviates ferroptosis caused by traumatic brain injury via the NRF2/HO-1/GPX4 pathway",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Dexmedetomidine alleviates ferroptosis caused by traumatic brain injury via the NRF2/HO-1/GPX4 pathway",
+     "year": 2025
+    },
+    {
+     "id": "PMID:35753730",
+     "title": "Dexmedetomidine exerts its protective effect on cerebral ischemia reperfusion injury in mice by inhibiting ferroptosis",
+     "year": 2022
+    }
+   ],
+   "reason": "Restating the turn-3 citation addition that failed to apply. Adds independent in vivo confirmation (cerebral I/R) that the Nrf2-driven anti-ferroptosis program mediates dexmedetomidine cytoprotection.",
+   "citations": [
+    {
+     "id": "PMID:35753730",
+     "title": "Dexmedetomidine exerts its protective effect on cerebral ischemia reperfusion injury in mice by inhibiting ferroptosis",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p33",
+   "field": "condition",
+   "from": null,
+   "to": {
+    "applies_when": "VTA dopamine-neuron activation projecting to mPFC/NAc (arousal-promoting counter-regulation to LC silencing)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "reason": "Disambiguates the dopamine contradiction with p34: p33 is a circuit-specific INCREASE in mesocortical/accumbal DA from VTA activation (feedback attenuating sedation depth), whereas p34 is a LOCAL decrease in accumbal DA via alpha-2A. Disjoint conditions resolve the opposite signs.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Dexmedetomidine Activation of Dopamine Neurons in the Ventral Tegmental Area Attenuates the Depth of Sedation in Mice",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_route",
+   "e_a2a_ne",
+   "e_hyp_lc",
+   "e_hyp_dh",
+   "e_lc_sed",
+   "e_dh_analg",
+   "e_ne_symp",
+   "e_sed_clin",
+   "e_sed_resp",
+   "e_symp_hypo",
+   "e_symp_brady",
+   "e_analg_op",
+   "p39",
+   "p40",
+   "p41",
+   "p37",
+   "p38",
+   "p35",
+   "p14"
+  ],
+  "secondary": [
+   "e_a2a",
+   "e_a2a_gio",
+   "e_gio_gbg",
+   "e_gio_camp",
+   "e_gbg_k",
+   "e_gbg_ca",
+   "e_k_hyp",
+   "e_ca_hyp",
+   "e_a2b",
+   "e_a2c",
+   "e_i1",
+   "e_a1",
+   "e_a2b_vsm",
+   "e_vsm_vaso",
+   "e_vaso_htn",
+   "e_a1_vsm",
+   "p48",
+   "p51",
+   "p53",
+   "p27",
+   "p28",
+   "p25",
+   "p26",
+   "p64"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p33",
+    "p34"
+   ],
+   "resolution": "Dopamine is bidirectional and region-specific, not contradictory: p34 (alpha-2A, NAc, atipamezole-reversible) DECREASES local accumbal DA, while p33 (VTA DA-neuron activation) INCREASES mesocortical/accumbal DA and feeds back to attenuate sedation depth. Separated by condition.applies_when (local alpha-2A autoreceptor vs VTA projection); both retained, p33 marked feedback:true."
+  },
+  {
+   "edges": [
+    "p13",
+    "p50"
+   ],
+   "resolution": "Glucose is bidirectional by dose/stress state, not contradictory: p13 (hyperglycemia) operates at high dose / in diabetics via beta-cell insulin-secretion inhibition; p50 (hypoglycemia) operates at lower dose where catecholamine/cortisol stress-response suppression dominates. Both already carry disjoint condition.applies_when; retained."
+  },
+  {
+   "edges": [
+    "e_dh_analg",
+    "p64"
+   ],
+   "resolution": "Analgesia magnitude reconciled by model/condition: robust antinociception is an animal spinal/supraspinal alpha-2A phenomenon (e_dh_analg, E3), whereas sole-agent human analgesia is modest (p64, E2, volunteers) and partly reflects sedation/anxiolysis. No sign conflict; the clinically robust human effect is opioid-sparing adjunct analgesia (e_analg_op, primary)."
+  },
+  {
+   "edges": [
+    "e_a2a_ne",
+    "p9"
+   ],
+   "resolution": "Net noradrenaline effect reconciled: the dominant, in vivo-confirmed action is a DECREASE in NE release via presynaptic alpha-2A autoreceptors (e_a2a_ne, E2, human PET). The off-target NET inhibition (p9, E4 cell line) would locally raise synaptic NE but is non-dominant and does not reverse the measured whole-brain reduction; p9 kept minor."
+  },
+  {
+   "edges": [
+    "e_lc_sed",
+    "p32",
+    "p33"
+   ],
+   "resolution": "Sedation vs paradoxical arousal reconciled as counter-regulation: LC silencing drives hypnosis (e_lc_sed, primary), while a parallel VTA DA branch (p32/p33) is activated and limits sedation depth / preserves rousability. Modeled as a feedback loop (p33 feedback:true), not a contradiction; p32/p33 remain minor."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,123 @@
+{
+  "banner": "HYPOTHESIS WING — census generation 1 analysis registration (T2). Pre-registered definitions and deviations for the screening-shortlist analysis; model-consistency measurement, never evidence, never treatment guidance. No score may be presented as a reason for any person to start, stop, or change a medication.",
+  "schema": "akagen-census-gen1-analysis-registration/v1",
+  "lane": "HYPOTHESIS WING — census generation 1 analysis registration (T2). Pre-registered definitions and deviations for the screening-shortlist analysis; model-consistency measurement, never evidence, never treatment guidance.",
+  "registered_by": "runs/HANDOFF-2026-10-03.md §6 (T2), executed by the 2026-10-03 GLM 5.3 Flash session for the maintainer; amendable only by a new registration version, which re-runs T3–T4 (never an in-place edit).",
+  "pinned_before": "any effect value is computed, printed or looked at (brief §0 rule 8: order is load-bearing; T2 precedes T3)",
+  "inputs": {
+    "inventory": "engine/census/gen1/inventory.json",
+    "inventory_rows": 502,
+    "ledger": "engine/ledger/asks.jsonl",
+    "runs": [
+      "engine/runs/2026-10-02_census_sweep_r1",
+      "engine/runs/2026-10-02_census_sweep_r2",
+      "engine/runs/2026-10-03_census_reask_aco1",
+      "engine/runs/2026-10-03_census_reask_aco1b",
+      "engine/runs/2026-10-03_census_reask_adra1b",
+      "engine/runs/2026-10-03_census_reask_hrh1"
+    ]
+  },
+  "inventory_sha256": "3f7475908a89905c2ae11df865ebda8282e34e936a24df43e82c0a5d6325e7ad",
+  "definitions": {
+    "D1": "**D1 Unit.** A row is a tranche `cell_id` (502 rows). Never key by gene alone.",
+    "D2": "**D2 Repeat assignment.** Run `…_sweep_r1` is repeat 1 and `…_sweep_r2` is repeat 2. A re-ask run (`engine/runs/*_census_reask_*`) belongs to the repeat of the sweep ask it replaces. That ask is the ledger entry with the same `cell_id`, a sweep ask_id, current status `failed`, and `asked_at` earlier than the re-ask's. If this does not resolve to exactly one repeat, the re-ask is UNASSIGNED: excluded and logged.",
+    "D3": "**D3 Format validity** (the pilot format gate's rules, applied per record): exactly one record; `target_id` equals the tranche gene; all 10 slugs from `models_snapshot.json` present (case-insensitive); every model × phenotype `effect` numeric in −5..+5 (a null is tolerated only if that model's `why` records an abstention; measured count 0); `conf` in 0..1; `persistence_term.relation` present; `falsifier` non-empty; the producing ask is profile `osler` with `template_version` `census_target_v3`.",
+    "D4": "**D4 Selection.** For each (row, repeat), use the format-valid record from the **earliest** `asked_at`. A re-extraction (`_recover` files) inherits its original ask's `asked_at`. Later format-valid records are listed as `superseded_valid` and never used. If no format-valid record exists, the (row, repeat) is MISSING.",
+    "D5": "**D5 Per row × phenotype × repeat.** `m` = the mean of the models' effects, zeros included (a tolerated null is left out of the denominator). `verdict` = the sign rule of v2's `verdictOf`. Signal cells are those with |effect| ≥ 1. Fewer than 2 signal cells → `abstain`; more negative than positive → `beneficial`; more positive → `harmful`; a tie → `split`. Confidence is reported as the mean `conf` of the signal cells and is never used.",
+    "D6": "**D6 Stability.** A row × phenotype is STABLE iff both repeats are present, their verdicts are equal, and the verdict is `beneficial` or `harmful`.",
+    "D7": "**D7 Row value.** `M` = (m_r1 + m_r2) / 2 when both repeats are present; otherwise it is undefined.",
+    "D8": "**D8 Null floor.** Per phenotype, `T` is the nearest-rank 95th percentile of |M| over the reservoir rows that have an M. Sort ascending and take the element at 1-based rank ceil(0.95 · n); report n. Reservoir rows are **not** filtered by stability.",
+    "D9": "**D9 Screening shortlist** (per phenotype). A rated row is listed when all three hold: it is STABLE, |M| > T (strict), and the sign of M agrees with the verdict (beneficial ↔ M < 0, harmful ↔ M > 0). Beneficial rows go on the **RELIEF** list and harmful rows on the **WORSEN** list; both are mechanism hypotheses. A row may appear under several phenotypes.",
+    "D10": "**D10 Flags** (reported only; they never change membership): `DIRECTION_PAIR`: when both directions of an open gene are on the same phenotype's shortlist, `SAME_SIGN` or `OPPOSITE_SIGN`. Same-sign RELIEF is the main prior-reading diagnostic. `FAMILY_SUPPORT`: k / n, where n is the DRAFT families with a non-abstain family verdict and k is those whose verdict equals the row's. The family verdict is the D5 sign rule over the members' signal cells, both repeats pooled. `BOARD`: the D5 `m` restricted to each board's models, averaged over the two repeats. `PERSISTENCE`: `persistence_term.relation` in r1 and r2. `CAP_EXCEEDED`: more than 3 distinct census ask_ids for the cell_id in the ledger. `DIRECTION_SOURCE`: `chosen` or `open`, plus any provenance tag `directions_v2.json` carries for that row (for example an owner-example tag), copied as-is. `CITES`: added by T5.",
+    "D11": "**D11 Sensitivity analyses** (own section; they never change the primary list). For each, report the shortlist size per phenotype and its overlap with the primary list: S1: T computed over STABLE reservoir rows only; S2: v2's `mean_signal_effect` used in place of `m`; S3: each board on its own, with board `m` and a board-specific floor computed the same way.",
+    "D12": "**D12 Headline diagnostics** (reported first): (a) per phenotype, the rated rows with |M| > T, against the reservoir's own count above T; (b) the stability rate, rated versus reservoir; (c) the count of `SAME_SIGN` pairs; (d) control calibration: the 7 step-0 cells' M from the osler repeats (D3–D7 applied to `…_census_step0`; repeat = the \"repeat N\" in each step-0 tranche ask's `why_now`), against each phenotype's T with their verdicts. Reported only. The expected outcomes stay in `pilot_v1.json` and are not restated.",
+    "display_rule": "**Display rule.** Tables are sorted **alphabetically by gene**, never by M. The registration puts any ranking out of scope."
+  },
+  "deviations": {
+    "DV1": "The sweep did not run as registered (F11 vs F12). Registered run_schedule (phase5_registration.json): serial osler, pace 75 s, abort on two consecutive failures, 'a 429 stops the run (never a retry loop)'. Actual (commit subjects): ec24ec3 concurrency-2 runner + 429 ladder; 02a89fc latency fix, meter restored at 45/h; 7d2973d r2 supervisor, ignore-aborts, auto-restart at 24x; 164ee17 r2 recovery (80 re-extractions + fresh asks); ed33fc5 final 21 re-asks. The analysis is outcome-blind over the banked records; deviations are recorded, not hidden.",
+    "DV2_cap_exceeded_rows": {
+      "count": 2,
+      "rows": [
+        {
+          "cell_id": "T:ACO1@increase",
+          "lifetime_census_asks": 4
+        },
+        {
+          "cell_id": "T:HTR2C@antagonism",
+          "lifetime_census_asks": 5
+        }
+      ],
+      "source": "engine/census/gen1/inventory.json (computed from the ledger, not hand-typed)"
+    },
+    "DV3_last_wins_replaced_by_D4": "Recovery staging kept the LAST answer per cell (brief §3, F5). D4 replaces last-wins: the earliest asked_at format-valid record is used; later format-valid records are listed as superseded_valid and never used. Inventory superseded_valid records: 1 (T:ACO1@increase|r1 from 2026-10-03_census_reask_aco1b).",
+    "DV4_missing_row_repeat": {
+      "count": 4,
+      "pairs": [
+        {
+          "cell_id": "T:ACO1@decrease",
+          "repeat": 2,
+          "run": "2026-10-02_census_sweep_r2",
+          "ask_id": "2026-10-02_census_sweep_r2_113"
+        },
+        {
+          "cell_id": "T:HAMP@decrease",
+          "repeat": 1,
+          "run": "2026-10-02_census_sweep_r1",
+          "ask_id": "2026-10-02_census_sweep_r1_269"
+        },
+        {
+          "cell_id": "T:HAMP@decrease",
+          "repeat": 2,
+          "run": "2026-10-02_census_sweep_r2",
+          "ask_id": "2026-10-02_census_sweep_r2_269"
+        },
+        {
+          "cell_id": "T:SLC6A18@decrease",
+          "repeat": 1,
+          "run": "2026-10-02_census_sweep_r1",
+          "ask_id": "2026-10-02_census_sweep_r1_378"
+        }
+      ],
+      "causes": [
+        {
+          "cell_id": "T:ACO1@decrease",
+          "repeat": 2,
+          "format_errors": [
+            [
+              "missing_slugs:striatal-mu-opioid-striosomal-signalling"
+            ]
+          ]
+        },
+        {
+          "cell_id": "T:HAMP@decrease",
+          "repeat": 1,
+          "format_errors": [
+            [
+              "missing_slugs:sensorimotor-prediction-mismatch"
+            ]
+          ]
+        },
+        {
+          "cell_id": "T:HAMP@decrease",
+          "repeat": 2,
+          "format_errors": [
+            [
+              "missing_slugs:striatal-mu-opioid-striosomal-signalling"
+            ]
+          ]
+        },
+        {
+          "cell_id": "T:SLC6A18@decrease",
+          "repeat": 1,
+          "format_errors": [
+            [
+              "claims_empty"
+            ]
+          ]
+        }
+      ],
+      "note": "Causes: T:HAMP@decrease r1 claims record carries a decorated key 'striatal-iron-d2-coupling (duplicate-mechanism neighbour)' instead of the slug sensorimotor-prediction-mismatch; T:SLC6A18@decrease r1 claims file has zero claims; T:ACO1@decrease r2 and T:HAMP@decrease r2 records miss the slug striatal-mu-opioid-striosomal-signalling. See Brief corrections in the handoff."
+    }
+  },
+  "scoring_note": "Every number in the gen1 analysis comes from deterministic scripts (score_gen1.mjs and successors) run after this registration; no agent writes, rounds or overrides a score. Consensus is model consistency, never biological validity (AGENTS.md rule 5)."
+}

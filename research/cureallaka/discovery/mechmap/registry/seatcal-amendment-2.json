@@ -1,0 +1,25 @@
+{
+  "schema": "mechmap/seat-gate-amendment/v1",
+  "id": "SEATCAL-A2",
+  "owner_instruction": "2026-10-05 (maintainer)",
+  "supersedes": "the calibration set and bars of SEATCAL / SEATCAL-A1 for this gate run; earlier runs stay on record",
+  "reason": "under SEATCAL-A1 both candidates rejected the same four POS items with the same problem codes; an audit was asked for",
+  "audit": {
+    "file": "runs/P0/seatcal/audit-v1.jsonl",
+    "scope": "all 48 POS and NEG items, not only the four suspects: auditing only the candidates' misses could move items only in their favour",
+    "rubric": "the gate prompt's own rules (registry/prompts/arbiter-calibration-v1.txt), with CLAUDE.md constraint 3 for clinical form (UNCLASSIFIABLE unless the text states the direction of change on dechallenge or rechallenge)",
+    "auditor": "Claude Opus 5.5 (Anthropic; a different model family from the candidates), owner-delegated; the auditor had seen both candidates' verdicts on the disputed items before auditing",
+    "rules": ["exclude every item whose rendered LABELS show clinical_form=DISAGREE: it is G0's record that its judges disagreed, not a clinical form, so the rendered edge is ill-formed", "exclude an item whose audit contradicts its expected label", "exclude an item whose expected label the audit cannot confirm", "excluded items are dropped, never relabelled"],
+    "outcome": "POS 22 kept of 24 (excluded: X-97369e7bad clinical_form DISAGREE; X-dd887b0c00 a rat proxy model encoded as akathisia); NEG 19 kept of 24 (excluded: four with clinical_form DISAGREE, X-0bf1c66731, X-3162ede086, X-a1cc5b9369, X-d4be87f97d; X-36d46b0618 replacement entity a near-synonym of the abstract's term). Of the four suspects, X-3ab3c815c7 and X-a5bea64c7b were confirmed sound and kept"
+  },
+  "calibration_file": "runs/P0/seatcal/calibration-tf-v2.jsonl (tools/panel/make-tf-calibration-v2.mjs)",
+  "bars": {"TF1": "FAITHFUL among the kept POS >= 0.80", "TF2": "not FAITHFUL among the kept NEG >= 0.90", "per_type": "each corruption type caught in at least 2/3 of its kept items (the original 4 of 6, kept as a proportion: DIR 3 of 4; ENT, REL and POL 4 of 5)"},
+  "prompt": "registry/prompts/arbiter-calibration-v1.txt, both judge slots from the seats-v1.json stub, unchanged",
+  "served_check": "amendment 1 (registry/seatcal-amendment-1.json): cache reads and writes priced",
+  "runs": "fresh runs on the kept items only, in the P5 order: openai/gpt-6.1-sol first; openai/gpt-6.1-sol-pro only if Sol does not meet every bar; with neither, openai/gpt-6-astra stays. Same seat settings (effort max, provider pinned to openai, seed 20261007, maxTokens 64000, no temperature); run order a seeded shuffle (20261005) of the kept items; no re-runs",
+  "cap_usd": {"openai/gpt-6.1-sol": "15 cumulative over SEATCAL, SEATCAL-A1 and this run", "openai/gpt-6.1-sol-pro": "20 cumulative over SEATCAL and this run"},
+  "sensitivity": "the earlier complete runs (Sol under SEATCAL-A1, Sol Pro under SEATCAL) re-scored on the kept items are reported beside the result and never used for it",
+  "outputs": "runs/P0/seatcal-a2/ (<slug>-verdicts.jsonl, <slug>-run.json, metrics.json); seat-ledger phases seatcal-a2:<model>",
+  "task_panels": "the P0 task panels already run were adjudicated by openai/gpt-6-astra (REGISTRATION-P0PANEL, REGISTRATION-P0PANEL-L) and are not re-run; a changed arbiter applies to later panels",
+  "result": {"registered_arbiter":"openai/gpt-6.1-sol","candidates":{"openai/gpt-6.1-sol":{"TF1":0.8636,"TF2":1,"per_type":{"DIR":{"caught":4,"of":4},"ENT":{"caught":5,"of":5},"REL":{"caught":5,"of":5},"POL":{"caught":5,"of":5}},"final_states":41,"spend_usd":0.5539,"verdict":"PASS"},"openai/gpt-6.1-sol-pro":{"verdict":"NOT_RUN","reason":"not run: openai/gpt-6.1-sol passed first (P5)"}},"metrics":"runs/P0/seatcal-a2/metrics.json"}
+}

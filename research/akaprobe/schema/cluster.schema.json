@@ -1,0 +1,67 @@
+{
+  "schema": "akaprobe-cluster/v0",
+  "title": "akaprobe relief cluster record",
+  "description": "One substance (+ form where the corpus separates them) aggregated across authors, with four-class denominators. Unit = cluster, not post, not user. HYPOTHESIS lane; counts only. Spec: DESIGN.md.",
+  "type": "object",
+  "required": ["schema", "cluster_id", "intervention_token", "source", "four_class", "power", "relief_class_preassigned", "confounds", "claims_narrative", "episode_fields", "provenance"],
+  "properties": {
+    "schema": { "const": "akaprobe-cluster/v0" },
+    "cluster_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "intervention_token": { "type": "string", "description": "normalized token from the pre-declared relief lexicon; unresolved tokens never become clusters (they route to lexicon_gaps)" },
+    "form_split_available": { "type": "boolean", "description": "true only when the corpus separates forms (e.g. flushing niacin vs non-flushing niacinamide). v0 selector: false everywhere except owner-compiled clusters." },
+    "source": { "type": "string", "enum": ["selector", "owner_commission"], "description": "owner_commission clusters are compiled by the maintainer by hand and carry narrative fields the selector cannot produce; they are always labeled as such" },
+    "four_class": {
+      "type": "object",
+      "required": ["positive", "negative", "neutral", "indeterminate", "named_users"],
+      "properties": {
+        "positive": { "type": "integer", "minimum": 0 },
+        "negative": { "type": "integer", "minimum": 0 },
+        "neutral": { "type": "integer", "minimum": 0 },
+        "indeterminate": { "type": "integer", "minimum": 0 },
+        "conflicting": { "type": "integer", "minimum": 0 },
+        "confounded_reports": { "type": "integer", "minimum": 0 },
+        "named_users": { "type": "integer", "minimum": 0 },
+        "anon_users": { "type": "integer", "minimum": 0 },
+        "anon_four_class": { "type": ["object", "null"] },
+        "platforms": { "type": ["object", "null"] }
+      }
+    },
+    "power": { "type": "string", "description": "carried verbatim from the source aggregate (POWERED_BOUNDED | UNDERPOWERED | ...); akaprobe never recomputes power" },
+    "relief_class_preassigned": { "type": "string", "enum": ["R1-transmitter-handle", "R2-state-or-nutrient", "R3-folk-or-lifestyle", "unassigned"], "description": "pre-declared relief axis; the extractor may NOT reassign at write time" },
+    "class_disputed": { "type": "boolean" },
+    "causative_overlap": {
+      "type": ["object", "null"],
+      "description": "present only when the token also appears as a causative agent in atlas case_series; pointer row, no interpretation",
+      "properties": {
+        "note": { "type": "string" },
+        "removal_direction": { "type": ["object", "null"] },
+        "positive_rechallenge_users": { "type": ["integer", "null"] },
+        "mirror_rechallenge_users": { "type": ["integer", "null"] }
+      }
+    },
+    "dose_pattern_narrated": { "type": ["string", "null"], "description": "aggregate narrated dose/form pattern as a short paraphrase (<=200 chars) or null when not extracted; never a verbatim quote" },
+    "latency_pattern_narrated": { "type": ["string", "null"], "description": "aggregate narrated latency pattern (<=200 chars) or null; nulls are data" },
+    "reproducibility_pattern_narrated": { "type": ["string", "null"], "description": "aggregate narrated reproducibility/habituation pattern (<=200 chars) or null; nulls are data" },
+    "confounds": { "type": "array", "items": { "type": "string" }, "description": "standing confound flags; may be empty but must exist" },
+    "claims_narrative": { "type": "array", "items": { "type": "string", "maxLength": 400 }, "description": "generated aggregate claim sentences (counts-derived) used verbatim by the compiler; owner_commission clusters may add hand-written aggregate narrative, still zero verbatim patient quotes" },
+    "episode_fields": {
+      "type": "object",
+      "required": ["note"],
+      "properties": {
+        "latency_narrated": { "type": ["boolean", "null"] },
+        "reproducibility_narrated": { "type": ["boolean", "null"] },
+        "habituation_narrated": { "type": ["boolean", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_files"],
+      "properties": {
+        "source_files": { "type": "array", "items": { "type": "object", "required": ["path", "sha256"], "properties": { "path": { "type": "string" }, "sha256": { "type": "string" } } } },
+        "selector_run": { "type": ["string", "null"] },
+        "commission_log": { "type": ["string", "null"], "description": "for owner_commission clusters: where the commission is logged" }
+      }
+    }
+  }
+}

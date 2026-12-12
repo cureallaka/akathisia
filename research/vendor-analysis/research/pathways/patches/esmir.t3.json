@@ -1,0 +1,502 @@
+{
+ "patch_version": "1.0",
+ "compound": "Esmirtazapine",
+ "add_nodes": [
+  {
+   "id": "pn_tx_lid",
+   "label": "Treatment of L-dopa-induced dyskinesia (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Small/uncontrolled human data suggest 5-HT2A/2C antagonism attenuates peak-dose L-dopa-induced dyskinesia in Parkinson disease; evidence limited."
+  },
+  {
+   "id": "pn_ae_delirium",
+   "label": "Delirium (adverse)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10012218",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reported in depressed patients with organic/subclinical brain disease; plausibly central antimuscarinic + antihistaminergic. Case-series level only."
+  },
+  {
+   "id": "pn_ae_dystonia",
+   "label": "Acute dystonia / Pisa syndrome (adverse)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10013100",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Acute pleurothotonus (Pisa syndrome) after a single dose; proposed serotonergic-dopaminergic imbalance. Single case report."
+  },
+  {
+   "id": "pn_hippocampal_excit",
+   "label": "Altered hippocampal excitability / seizure-threshold modulation",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Measurable change in hippocampal excitability on responsive neurostimulator recordings in one epilepsy patient; direction/clinical significance uncertain (n=1)."
+  },
+  {
+   "id": "pn_SLC6A4",
+   "label": "SLC6A4 / 5-HTTLPR promoter polymorphism (host moderator)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:P31645",
+   "xrefs": {
+    "HGNC": "HGNC:11050"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Pharmacogenetic moderator; unlike paroxetine, mirtazapine response in geriatric depression was largely independent of 5-HTTLPR genotype, consistent with negligible SERT action."
+  },
+  {
+   "id": "pn_MAOA",
+   "label": "MAOA T941G polymorphism (host moderator)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:P21397",
+   "xrefs": {
+    "HGNC": "HGNC:6833"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Pharmacogenetic moderator of short-term response to mirtazapine (and paroxetine); a host genetic variant, not a drug-induced expression change."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p46",
+   "source": "esmirtazapine",
+   "target": "pn_neuroplasticity_proc",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neurotoxic/oxidative stress",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "downregulation of pro-apoptotic / upregulation of anti-apoptotic proteins",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "SH-SY5Y human neuroblastoma cells",
+    "citations": [
+     {
+      "id": "PMID:32240535",
+      "title": "Neuroprotective effects of mirtazapine and imipramine and their effect in pro- and anti-apoptotic gene expression in human neuroblastoma cells",
+      "year": 2020
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Extends the previously mouse-only anti-apoptotic/neuroplasticity branch to human cells; direct human-cell confirmation of pro/anti-apoptotic gene modulation."
+  },
+  {
+   "id": "p47",
+   "source": "HTR2A",
+   "target": "pn_tx_lid",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "peak-dose L-dopa-induced dyskinesia in Parkinson disease",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "5-HT2A/2C antagonism",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "small open/uncontrolled clinical study",
+    "citations": [
+     {
+      "id": "PMID:12897636",
+      "title": "Mirtazapine in L-dopa-induced dyskinesias",
+      "year": 2003
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anti-dyskinetic action attributed to 5-HT2 antagonism; small uncontrolled human evidence, graded E2 accordingly."
+  },
+  {
+   "id": "p48",
+   "source": "CHRM1",
+   "target": "pn_ae_delirium",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "patients with organic/subclinical brain disease",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "central antimuscarinic + antihistaminergic (H1)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "case series (3 patients)",
+    "citations": [
+     {
+      "id": "PMID:10954066",
+      "title": "Occurrence of mirtazapine-induced delirium in organic brain disorder",
+      "year": 2000
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Case-series level; susceptibility linked to pre-existing brain pathology."
+  },
+  {
+   "id": "p49",
+   "source": "esmirtazapine",
+   "target": "pn_ae_dystonia",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute, even single dose",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "serotonergic-dopaminergic imbalance (proposed)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "single case report",
+    "citations": [
+     {
+      "id": "PMID:23783006",
+      "title": "Acute Pisa syndrome after administration of a single dose of mirtazapine",
+      "year": 2013
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Acute pleurothotonus; complements the movement-disorder findings (RLS/akathisia) already in the graph."
+  },
+  {
+   "id": "p50",
+   "source": "esmirtazapine",
+   "target": "pn_hippocampal_excit",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "n=1 epilepsy patient with responsive neurostimulator",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "responsive neurostimulator (RNS) intracranial recordings, single case",
+    "citations": [
+     {
+      "id": "PMID:27668181",
+      "title": "Individualizing therapies with responsive epilepsy neurostimulation - A mirtazapine case study of hippocampal excitability",
+      "year": 2016
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct human intracranial evidence that mirtazapine measurably alters hippocampal excitability; direction/seizure-risk implication unresolved from a single case (sign 0)."
+  },
+  {
+   "id": "p51",
+   "source": "esmirtazapine",
+   "target": "pn_analgesia",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cancer patients with pain and other distressing symptoms",
+    "route": "oral",
+    "dose_threshold": "15-30 mg"
+   },
+   "via": "serotonergic/noradrenergic (+opioid) mechanisms",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label crossover trial",
+    "citations": [
+     {
+      "id": "PMID:12007762",
+      "title": "An open-label, crossover trial of mirtazapine (15 and 30 mg) in cancer patients with pain and other distressing symptoms",
+      "year": 2002
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds human (open-label) support to the previously animal-only antinociception branch; uncontrolled, so E2."
+  },
+  {
+   "id": "p52",
+   "source": "pn_SLC6A4",
+   "target": "pn_antidepressant_pheno",
+   "type": "upstream_activates",
+   "sign": 0,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "paroxetine",
+    "note": "moderation seen with paroxetine but not mirtazapine"
+   },
+   "condition": {
+    "applies_when": "geriatric major depression",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "prospective pharmacogenetic comparison trial",
+    "citations": [
+     {
+      "id": "PMID:15520364",
+      "title": "Effects of the serotonin transporter gene promoter polymorphism on mirtazapine and paroxetine efficacy and adverse events in geriatric major depression",
+      "year": 2004
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dissociation edge (sign 0): 5-HTTLPR moderated paroxetine but not mirtazapine outcomes, mechanistically consistent with mirtazapine's negligible SERT affinity."
+  },
+  {
+   "id": "p53",
+   "source": "pn_MAOA",
+   "target": "pn_antidepressant_pheno",
+   "type": "upstream_activates",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "major depression, short-term response",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "pharmacogenetic association within a comparison trial",
+    "citations": [
+     {
+      "id": "PMID:17192957",
+      "title": "The MAOA T941G polymorphism and short-term treatment response to mirtazapine and paroxetine in major depression",
+      "year": 2007
+     }
+    ]
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Host genetic moderator of early response (sign 0, non-directional in graph); not a drug-induced MAOA change."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p8",
+   "field": "evidence.citations",
+   "from": "[Mirtazapine Versus Other Antidepressive Agents for Depression, 2011]",
+   "to": "add {id:'PMID:12702891', title:'A randomized, double-blind, 24-week study comparing the efficacy and tolerability of mirtazapine and paroxetine in depressed patients in primary care', year:2003}",
+   "reason": "Adds a specific head-to-head RCT (E1) supporting the class-level antidepressant efficacy edge for the parent drug (comparable efficacy to paroxetine over 24 weeks).",
+   "citations": [
+    {
+     "id": "PMID:12702891",
+     "title": "A randomized, double-blind, 24-week study comparing the efficacy and tolerability of mirtazapine and paroxetine in depressed patients in primary care",
+     "year": 2003
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior 'EPS-dyskinesia' negative",
+   "detail": "Prior patch stated no EPS/dystonia node was added. PMID:23783006 (acute Pisa syndrome, single dose) now supports a minor acute-dystonia adverse node (pn_ae_dystonia); PMID:12897636 supports mirtazapine as a TREATMENT for L-dopa-induced dyskinesia (pn_tx_lid). This is a dual (cause of dystonia / treatment of dyskinesia) relationship, paralleling the akathisia dual role already captured."
+  },
+  {
+   "topic": "Update to prior 'MAO/MAOA' entry",
+   "detail": "Prior patch noted MAOA polymorphism 'modulates response but is not a drug effect.' PMID:17192957 confirms the MAOA T941G pharmacogenetic association with short-term mirtazapine response; added as host-moderator node pn_MAOA. Still no evidence mirtazapine alters MAO expression/activity itself."
+  },
+  {
+   "topic": "Mirtazapine + aripiprazole combination effects",
+   "detail": "PMID:35158332 (BDNF mRNA/schizophrenia-like behavior in GSH-deficit rats) and PMID:26221370 (salivary/serum biomarkers, liver function in rats) were reviewed but rejected: effects are from the two-drug combination and cannot be cleanly attributed to mirtazapine alone."
+  },
+  {
+   "topic": "Overdose/toxicology of mirtazapine as single agent",
+   "detail": "PMID:38772189 was a combined lacosamide + mirtazapine self-poisoning; confounded co-ingestion, so no single-agent toxicology edge could be derived."
+  },
+  {
+   "topic": "Seizure threshold direction",
+   "detail": "Only a single human RNS case (PMID:27668181) documents altered hippocampal excitability; added at E2 with sign 0 because direction and clinical seizure-risk implication cannot be determined from n=1."
+  },
+  {
+   "topic": "Anti-parkinsonian / antipsychotic single-case claim",
+   "detail": "PMID:24504487 (simultaneous reduction of parkinsonism and psychosis, single case) was rejected: n=1, mechanistically contradictory (dopamine enhancement vs antipsychotic effect), insufficient to support an edge."
+  },
+  {
+   "topic": "5-HT3 antagonist add-on for SSRI nausea",
+   "detail": "PMID:21143969 concerns adding 5-HT3 antagonists to SSRIs in OCD; mirtazapine is not the studied agent, so it does not transfer to this compound's graph."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "15520364",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Prospective pharmacogenetic comparison; supports a dissociation edge (pn_SLC6A4, sign 0) — 5-HTTLPR moderated paroxetine but not mirtazapine, consistent with no SERT action. Graded E2."
+  },
+  {
+   "pmid": "12897636",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Supports mirtazapine (5-HT2A/2C antagonism) as treatment for L-dopa-induced dyskinesia (pn_tx_lid); small/uncontrolled human, E2."
+  },
+  {
+   "pmid": "32240535",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human neuroblastoma-cell neuroprotection with pro/anti-apoptotic gene modulation; extends the anti-apoptotic branch to human cells (p46), E4."
+  },
+  {
+   "pmid": "38772189",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Combined lacosamide + mirtazapine overdose; confounded co-ingestion, cannot attribute to mirtazapine alone."
+  },
+  {
+   "pmid": "35158332",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "BDNF mRNA increase from mirtazapine + aripiprazole co-treatment; combination effect not cleanly attributable to mirtazapine."
+  },
+  {
+   "pmid": "37943296",
+   "used": false,
+   "access": "title_only",
+   "reason": "Narrative review — not primary evidence per grading rules."
+  },
+  {
+   "pmid": "27668181",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Single human RNS case showing altered hippocampal excitability; added as minor phenotype (p50) at E2, sign 0 (direction uncertain)."
+  },
+  {
+   "pmid": "10954066",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case series of mirtazapine-induced delirium in organic brain disease; supports minor antimuscarinic/antihistaminergic adverse node (p48), E2."
+  },
+  {
+   "pmid": "24504487",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Single case, mechanistically contradictory (simultaneous anti-parkinsonian and antipsychotic effect); insufficient for an edge."
+  },
+  {
+   "pmid": "26221370",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Aripiprazole + mirtazapine combination biomarker/liver study in rats; confounded combination."
+  },
+  {
+   "pmid": "21143969",
+   "used": false,
+   "access": "title_only",
+   "reason": "About 5-HT3 antagonists added to SSRIs in OCD; mirtazapine is not the studied compound, does not transfer."
+  },
+  {
+   "pmid": "12007762",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Open-label crossover trial in cancer pain; adds human (E2) support to the antinociception branch (p51)."
+  },
+  {
+   "pmid": "12702891",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "24-week RCT vs paroxetine; strengthens the antidepressant efficacy edge p8 with an E1 head-to-head citation."
+  },
+  {
+   "pmid": "23783006",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Single-dose acute Pisa syndrome (dystonia) case; supports minor acute-dystonia adverse node (p49), E2, and corrects prior EPS negative."
+  },
+  {
+   "pmid": "17192957",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "MAOA T941G pharmacogenetic association with short-term mirtazapine response; added as host-moderator node pn_MAOA (p53), E2."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

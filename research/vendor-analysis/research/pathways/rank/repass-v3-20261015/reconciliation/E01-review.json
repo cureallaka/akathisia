@@ -1,0 +1,134 @@
+{
+  "status": "review-complete",
+  "review": "E01 independent engineering implementation audit",
+  "scope": "Read-only implementation audit of the pre-final staged implementation; not final build acceptance or clinical/scientific validation. Findings refer to source bytes read before any subsequent parent fixes.",
+  "filesRead": [
+    "pathways/rank/repass-v3-20261015/CONTRACT.md",
+    "pathways/rank/repass-v3-20261015/GRAPH-ADDENDUM.md",
+    "pathways/rank/repass-v3-20261015/TIMING-ADDENDUM.md",
+    "pathways/rank/repass-v3-20261015/FIRST-PASS-VALIDATION.md",
+    "pathways/rank/repass-v3-20261015/BUILDER-INTERFACE.md",
+    "pathways/tools/rank-v3-evidence.mjs",
+    "pathways/tools/rank-akathisia-v3.mjs",
+    "pathways/tools/materialize-rank-v3-family.mjs",
+    "pathways/tools/assemble-rank-v3.mjs",
+    "pathways/tools/test-rank-v3-evidence.mjs",
+    "pathways/tools/test-rank-v3-build.mjs",
+    "pathways/tools/test-rank-v3-browser.mjs",
+    "pathways/tools/serve-rank-v3-preview.mjs",
+    "akathisia-rank.html",
+    "pathways/rank/repass-v3-20261015/family-plan.json"
+  ],
+  "sourceHashes": {
+    "pathways/tools/rank-v3-evidence.mjs": "6d20c88c647ddf2464c6b33334f953d0e294730bbb4be7c1f58afbdcc25d1851",
+    "pathways/tools/rank-akathisia-v3.mjs": "b6da48c2b64dc9f0b59a25170b04994367a5358a6c7be7dc4cb9a00037b9b9a1",
+    "pathways/tools/materialize-rank-v3-family.mjs": "5f264f80b5031c3f044dab6869a18b7a986f14f6500e4377824108e9071c5c4d",
+    "pathways/tools/assemble-rank-v3.mjs": "f611c861dde43b6f3d9fe88159b5598b31d99325f94996cca3105a2cbae181bf",
+    "pathways/tools/test-rank-v3-evidence.mjs": "21f9110bab53c925aeb1108ee4d37b5202da8f3eb6657c085d4532ff9efb9e02",
+    "pathways/tools/test-rank-v3-build.mjs": "158ca4b8450b477696d44120604df4766114a59f7e6bd020b52024781a772ed6",
+    "pathways/tools/test-rank-v3-browser.mjs": "caf1be67bd33d6cbeee52a97a40e23c8dacfe267dd3bac651d3abeb442d02ede",
+    "pathways/tools/serve-rank-v3-preview.mjs": "17236e327ecf55849f1543f200654ad5829f88f4a38051da83fe99b9368c2126",
+    "akathisia-rank.html": "357364b1b1f09b4f427c87a7e459f29a7c45d4368aa6f4787af629133c3edbb6"
+  },
+  "checksRun": [
+    {"check": "Runtime", "result": "Node v24.19.0; foreground only"},
+    {"check": "node --test pathways/tools/test-rank-v3-evidence.mjs", "result": "32 passed, 0 failed"},
+    {"check": "node --check on all eight required .mjs files", "result": "All passed"},
+    {"check": "vm.Script parse of every nonempty inline HTML script", "result": "One script parsed; not a browser run"},
+    {"check": "inspectFrozenInputs() and historicalBaseline()", "result": "119 records, 2650 raw items, 238 graphs, 119 full packets, 119 lossless reading views and 446 backup files verified; inventory SHA256 55d69b58f859cf95d86061e74ff4716d5faec1ae1e6f9a4b361f324d32ef0b69; historical 775 references/691 unique items verified as different historical units"},
+    {"check": "Read-only first-pass structural validation using semanticGuard:false/enforceStateContract:false", "result": "All39 assigned reviews,119 records,2650 items validated for full coverage, frozen item/record hashes, exact quotes, citations and enums. Strict cross-field checks still flag para,dicaf,thn102, as documented; no normalization performed"},
+    {"check": "Missing-reconciliation buildV3() rejection with before/after fingerprints", "result": "Expected ENOENT for reconciled.json; all three output fingerprints unchanged; root rank data version remained2"},
+    {"check": "Isolated in-memory UI helper probes", "result": "Confirmed quote first appears inside a closed details element, selected citations are renumbered from0, and #rankPanel resets a nondefault view. Initial fixture omitted R and failed with ReferenceError; supplying R/records resolved fixture setup and rerun passed"},
+    {"check": "In-memory assembly binding counterexample", "result": "A changed canonical study label passes strict record validation and assembler hash checks when only the materialization report record hash is updated, with the family-review hash unchanged; no files mutated"}
+  ],
+  "issues": [
+    {
+      "id": "E01-01",
+      "severity": "high",
+      "file": "pathways/tools/assemble-rank-v3.mjs",
+      "line": 24,
+      "problem": "Assembly does not bind materialized record contents to the actual guarded reconstruction of the independently reviewed patches.",
+      "evidence": "Lines24-29 compare familyReviewSha256 strings and canonical record hashes stored in the separate materialization report. The report and records are both hashed only later by addFile; neither is reconstructed from review patches. A schema-valid edit to a materialized claim's study plus its report.recordDecisions[].recordSha256 passes those checks with the original family review bytes unchanged. An in-memory counterexample reproduced this. Final global119-record acceptance remains a separate guard, so this is not a demonstrated bypass of the final ledger, but the family-review provenance chain is incomplete.",
+      "fix": "Factor guarded family reconstruction into an importable pure/check-only API; require assembly to compare the entire materialized output and materialization report with that reconstruction. Add a negative fixture modifying a record plus its report hash without an authorized patch; assembly must reject. Do not fix by merely refreshing hashes."
+    },
+    {
+      "id": "E01-02",
+      "severity": "high",
+      "file": "pathways/tools/test-rank-v3-browser.mjs",
+      "line": 65,
+      "problem": "The browser quote assertion can pass on invisible text; the original UI exposes no quote preview outside closed cluster details.",
+      "evidence": "snapshot at line50 reads .top-driver.textContent. HTML driverHTML at akathisia-rank.html:168 emits tested subject and verification outside details but every quote inside <details class=\"evidence cluster\"> without open. textContent includes all collapsed descendants, so line65 does not prove the quote is rendered to the user. The pure helper probe confirmed the quote first appears after that closed details opening. Parent acknowledged this finding and plans a visible preview; that subsequent fix is not audited here.",
+      "fix": "Render an escaped representative quote preview outside collapsed details; preserve full source/cluster traces inside. Assert the preview element's rendered innerText and actual layout visibility, not ancestor textContent, across the90 views. Expand details separately and verify actual visible quote/source/grade/citation content, including lazy-loaded excluded-provenance/context lanes."
+    },
+    {
+      "id": "E01-03",
+      "severity": "medium",
+      "file": "pathways/tools/test-rank-v3-browser.mjs",
+      "line": 97,
+      "problem": "Forced browser cleanup can produce an inaccurate browserStopped flag, and cleanup failure does not invalidate passed status.",
+      "evidence": "After synchronous taskkill at line97, line98 immediately reads child.exitCode. The child exit callback is asynchronous and need not have run yet. No taskkill result is checked and no exit wait follows the forced kill. Lines100/107 can record profile-removal failure while report.status stays passed and process exits successfully.",
+      "fix": "Install an exit/close promise before closing the browser; after any forced kill check its result and await confirmed process exit. Recompute cleanup flags after waiting. Treat a surviving browser or unremoved private profile as failed/cleanup-failed with a nonzero exit, and retain useful diagnostic information. Test graceful and forced/error cleanup paths."
+    },
+    {
+      "id": "E01-04",
+      "severity": "medium",
+      "file": "pathways/tools/test-rank-v3-build.mjs",
+      "line": 111,
+      "problem": "The test named write authorization never invokes the authorization guard; stale/mutated-build rejection and multi-output rollback are also not fault-tested.",
+      "evidence": "Line111 only asserts the hash's format and equality with data.method. The only writeBuild invocation at line68 uses a removed-record fixture, so it exercises coverage rejection before staging rather than missing/wrong approval, changed accepted bytes, mutated build data/audit/beforeAfter, or failure during the three-output commit. Production writeBuild implements revalidation and rollback, but these promised acceptance properties lack direct negative regressions.",
+      "fix": "After final science acceptance, add disposable-root tests for absent/wrong approval, stale reviews/ledgers/reconciled bytes, mutated API outputs and injected staging/second-rename failures. Assert all three prior outputs survive ordinary failure and leftover recovery backups are retained when rollback itself fails. Never use root scientific outputs as test fixtures."
+    },
+    {
+      "id": "E01-05",
+      "severity": "medium",
+      "file": "pathways/tools/materialize-rank-v3-family.mjs",
+      "line": 46,
+      "problem": "Family materialization commits its two related files sequentially without an up-front pair check or rollback, allowing a partial family artifact on failure.",
+      "evidence": "writeNew at line41 checks only its current destination, stages and renames immediately. Line46 writes -records.json first, then -materialization.json. If the second target already exists or its write/rename fails, the first file remains committed. A subsequent ordinary retry refuses the first file. --check at lines42-44 compares only records, not the matching report.",
+      "fix": "Preflight both destination/temp paths, serialize/validate both before writing, stage both with exclusive creation, then commit with ordinary-I/O rollback or a single immutable bundle/commit marker. Extend --check to validate the report too. Preserve originals/versioned family artifacts; do not silently overwrite."
+    },
+    {
+      "id": "E01-06",
+      "severity": "medium",
+      "file": "pathways/tools/test-rank-v3-browser.mjs",
+      "line": 104,
+      "problem": "The stale/different served-build check compares only version and generated timestamp, not the exact accepted output or local implementation.",
+      "evidence": "fetched.generated===data.generated and fetched.version===3 can pass for distinct payloads with the same fixed --generated timestamp. The builder explicitly supports deterministic fixed timestamps. allViews then takes the served payload itself as its numerical oracle. A wrong-root/stale v3 server with that timestamp is not ruled out; the default8765 URL is correct but does not prove server-root identity.",
+      "fix": "Before launching Chrome, read/validate the approved local final output read-only and pin its exact byte hash and reconciledSha256. Compare fetched script bytes and browser payload to that expected artifact, and fetch/hash the expected local HTML as well. Record the actual8765 target and expected root; do not start or replace servers and never use DSH3080. Keep UI consistency checks distinct from source/science validation."
+    },
+    {
+      "id": "E01-07",
+      "severity": "low",
+      "file": "akathisia-rank.html",
+      "line": 103,
+      "problem": "Selected claim citations are relabeled from zero rather than retaining their original citation indices.",
+      "evidence": "claimHTML at lines133-145 builds selectedCitations from citationIndices but citationsHTML maps citationHTML over that reduced list with its new array index. A claim selecting original index5 displays Selected original citation indices:5 and a citation labeled [0]. Full original citations/metadata remain available, so data integrity is not lost, but source-visible numbering is contradictory. The pure helper output reproduced the [0] label.",
+      "fix": "Pass original indices alongside selected citation objects, or omit numeric labels in the selected list and reserve zero-based numbering for the complete original list. Add noncontiguous selections such as [2,5] and a null-ID citation fixture."
+    },
+    {
+      "id": "E01-08",
+      "severity": "low",
+      "file": "akathisia-rank.html",
+      "line": 246,
+      "problem": "The accessibility skip link is interpreted as a view hash and resets the chosen filters.",
+      "evidence": "The href at line15 is #rankPanel. hashchange invokes historyView, whose readHash begins by resetting all dimensions at line184, then fails to recognize rankPanel as a state. A pure helper probe starting withdrawal/animal/all/harm and reading #rankPanel returned acute/human/direct/benefit; syncHash then replaces the fragment. Browser scenarios do not test skip navigation or actual back/forward traversal.",
+      "fix": "Handle the skip link as focus/scroll without changing the view hash, or distinguish non-view fragments before resetting dimensions. Add keyboard skip, malformed/unknown hash and real history back/forward scenarios, including preservation of the selected view."
+    }
+  ],
+  "positiveObservations": [
+    "Core final loading validates exact119/2650/238 coverage, original reviews, packets, lossless reading views, frozen hashes and accepted exact-record canonical hashes. Ledger records bind review hashes without requiring a circular ledger self-hash.",
+    "Historical first-pass cross-field errors remain immutable and disclosed; accepted final records use the strict default contract. No automatic normalization or legacy invariance was used.",
+    "One-hop timing supports same-study/subject/kind/phenotype/domain anchors, including genuine target/background/opposite observations without scoring them; inferred anchors, chains, cycles and missing own endpoints are rejected by tested guards.",
+    "Source raw objects, full citations, grades, graph object IDs/paths and contexts remain traceable; source grade/status do not weight or gate scoring. Direct/all use the same uncapped aggregation and all members/sources survive; true maxima and zero rows are checked.",
+    "Final writeBuild requires exact reconciled-byte approval, rebuilds/recompares before staging, and implements ordinary-I/O rollback while disclosing lack of three-file crash atomicity.",
+    "Preview server defaults to the actual project root on loopback8765, not DSH3080. Browser harness uses Node24 raw CDP and a disposable Chrome/Edge profile and explicitly loops90 combinations. The UI refuses legacyv2 data rather than falling back."
+  ],
+  "limits": [
+    "No subagents, background jobs, browsers, servers, package installation or network were started. No implementation/UI/scientific/original files or root rank data were changed.",
+    "Required sources were fully read. HTML long lines were losslessly folded into permitted temporary E01-source-reading.txt and fully read; the temporary is removed after review output. Source hashes identify the pre-parent-fix audit snapshot.",
+    "The standalone build/browser test commands were not executed because they write non-E01 reports; the build test also writes disposable fixtures, and the browser test launches a browser. Read-only foreground equivalents covered staged integrity and incomplete rejection only.",
+    "No reconciled.json existed and root rank data remainedv2. No accepted119-record final ledger/build, final write transaction, actual served page, CDP cleanup or90-view real-browser acceptance was executed. Parent must rerun after all scientific acceptance and engineering fixes.",
+    "No scientific classification changes, primary-publication research, clinical validation or completion claim. Family-review scientific correctness and all source publications were outside this implementation audit.",
+    "Issues concerning unexecuted cleanup/transaction paths are source-grounded test or control-flow findings, not claims that a real browser or filesystem commit was exercised."
+  ]
+}

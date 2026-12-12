@@ -1,0 +1,231 @@
+{
+  "slug": "dose-reduction-of-causative-agent",
+  "pass": "B",
+  "tier": "cheap",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "cost": 0,
+  "edges": [
+    {
+      "evidence_index": 0,
+      "claim": "Clinical series consistently report remission of acute drug-induced akathisia following dose reduction or discontinuation of the causative agent.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim ('clinical series consistently report') → citation is 'textbook pharmacology', no PMID, no DOI, no edition/page → no primary series reachable → chain terminates at an unattributed secondary assertion.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No resolvable identifier. The claim asserts a body of clinical series; the cited source is a textbook, which is a secondary synthesis and cannot itself be the series. Textbook guidance is also the weakest form of provenance for a dose-response claim because it recapitulates consensus rather than measuring it. Ceiling T5 until a primary series is supplied."
+    },
+    {
+      "evidence_index": 1,
+      "claim": "In tardive syndromes, withdrawal of the offending neuroleptic improves a subset of patients over months while leaving others unchanged.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → citation 'Neuroleptic withdrawal cohorts in tardive dyskinesia and akathisia' → no PMID, no DOI → source_note admits 'recall of tardive natural-history literature' → no cohort identified → terminates at recollection.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "The source_note is self-describing as recall, not as a located document. A recalled cohort is not a cohort. The claim's hedged structure ('a subset... others unchanged') is consistent with the real heterogeneity in this literature, but heterogeneity cannot be grounded without the actual cohorts."
+    },
+    {
+      "evidence_index": 2,
+      "claim": "Because acute akathisia tracks occupancy, exposure reduction is mechanistically sufficient without any second drug.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object at all → no measurement anywhere in the chain.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation field present. Additionally the claim overreaches on its own terms: 'tracks occupancy' is a correlational premise and 'mechanistically sufficient' is a sufficiency claim that no occupancy correlation can license. Sufficiency requires a trial in which exposure reduction alone is compared against exposure reduction plus adjunct."
+    },
+    {
+      "evidence_index": 3,
+      "claim": "Dose reduction or discontinuation of the offending D2 antagonist resolves acute drug-induced akathisia in the majority of cases, establishing the causal exposure-response relationship on which this record rests.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'Resolution of neuroleptic-induced akathisia following dose reduction' → no PMID → source_note: 'consensus clinical literature and pharmacovigilance case series; no single PMID recalled with confidence' → no case series identified → terminates at consensus.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "This is the load-bearing claim of the pathway ('the causal exposure-response relationship on which this record rests') and it is grounded on nothing resolvable. Note the internal tension: the note cites both consensus literature and pharmacovigilance case series, which are different source classes with different ceilings; neither is identified. A quantitative 'majority of cases' figure is asserted with no denominator. Ceiling T5."
+    },
+    {
+      "evidence_index": 4,
+      "claim": "Case series document transient worsening of tardive akathisia on dose reduction, with later improvement in a subset - the empirical basis for the transient-worsening caveat.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'Worsening of tardive akathisia after antipsychotic dose reduction' → no PMID → source_note 'case literature on tardive syndrome behaviour during deprescribing' → no case identified → terminates at description of a literature.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "The caveat this entry is meant to support is clinically important and is exactly the kind of claim that must not rest on an unlocated citation. No identifier, no case count, no follow-up interval."
+    },
+    {
+      "evidence_index": 5,
+      "claim": "PET D2 occupancy studies show occupancy falls in proportion to dose, providing the quantitative link between the intervention and the receptor state that drives the phenotype.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'D2 occupancy and antipsychotic dose: PET studies' → no PMID → source_note 'PET occupancy literature (Farde and successors); PMID not recalled with confidence' → no study identified → terminates at a named investigator.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "Naming Farde does not resolve a source. This is the classic charitable-resolution trap: the underlying PET literature certainly exists and is resolvable, but the entry supplies no identifier, so the claim is ungrounded as stated. Separately, the claim's own wording is imprecise — striatal D2 occupancy is a saturating (hyperbolic) function of dose, not proportional to it; 'falls in proportion to dose' is the wrong functional form and matters for the taper logic built on top of it."
+    },
+    {
+      "evidence_index": 6,
+      "claim": "Randomised and quasi-experimental antipsychotic dose reductions improve parkinsonian and akathitic ratings in clinically stable patients compared with maintenance dosing.",
+      "source_class": "SECONDARY_REVIEW",
+      "tier_ceiling": "T2",
+      "sponsor_conflict": false,
+      "independent_sources": 1,
+      "chain_of_custody": "claim → PMID 36420692, 'Antipsychotic dose reduction compared to dose continuation for people with schizophrenia' (2022) → resolves, title similarity 1, Crossref validated → this is a systematic review of randomised trials, i.e. a synthesis of primary measurements, not itself a measurement. Chain reaches measurement only through the review's included trials, which are not individually grounded here.",
+      "verdict": "GROUNDED",
+      "confound_note": "Two corrections. (1) Source class: this is a SECONDARY_REVIEW, not the 'rct_human_adjacent' tier the entry asserts; a systematic review is not a trial and must not be tiered as one. Ceiling T2. (2) Direction: the review's primary outcomes are relapse and hospitalisation, and its headline finding is that dose reduction carries a relapse cost; parkinsonian and akathitic rating changes are not its primary conclusion and are not established by it in the direction claimed. The akathisia-specific claim should be re-grounded on the individual trials or on a review whose primary outcome is EPS. The second citation in this entry (no PMID) is ungrounded and contributes nothing. independent_sources = 1: the review is a single source; its constituent trials are not separately grounded and must not be counted as independent groups without author/funding checks."
+    },
+    {
+      "evidence_index": 7,
+      "claim": "Case series document remission of neuroleptic-induced akathisia after dose reduction or switch.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'open-label akathisia management literature' → no PMID, no title → no series identified → terminates at a literature category.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier. Note also that the claim conflates two distinct interventions (dose reduction and switch); a switch to a different agent is not a test of exposure reduction and should not be pooled into this pathway's evidence base."
+    },
+    {
+      "evidence_index": 8,
+      "claim": "Occupancy-adaptation kinetics predict that proportional steps with holds minimise rebound relative to fixed-amount cuts.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object → no measurement.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation. This is a modelling prediction presented as a finding; it is a hypothesis about taper geometry, not evidence for it. It cannot carry a tier above T5 and should be labelled as a prediction, not as support."
+    },
+    {
+      "evidence_index": 9,
+      "claim": "Clinical akathisia literature uniformly describes dose-related onset and remission on reduction for acute presentations across antipsychotics, metoclopramide and SSRIs.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'clinical literature synthesis, recalled without PMID' → no identifier → terminates at recollection.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier, and the source_note states the synthesis is recalled rather than performed. 'Uniformly' is an overclaim that no recalled synthesis can support; the SSRI and metoclopramide akathisia literatures are small and their dose-response characterisation is weaker than the antipsychotic literature, so uniformity across the three classes is precisely the part that needs a real citation."
+    },
+    {
+      "evidence_index": 10,
+      "claim": "Occupancy-pharmacokinetic reasoning predicts that symptom relief tracks exposure decay, which clinical observation of delayed remission after dose change is consistent with.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object → no measurement.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation. The claim also asserts 'clinical observation of delayed remission' as an established observation while citing nothing that observed it; the inference and the observation it is said to fit are both unsourced."
+    },
+    {
+      "evidence_index": 11,
+      "claim": "Alias record exists solely to close a dangling interaction edge pointing at the canonical deprescribing mechanism.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "No evidential chain. Structural alias record; no measurement, no source, no claim content.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "This is a graph-maintenance node, not evidence. It must not carry a tier or contribute to evidence_strength. Flagging for the Arbiter: structural aliases should be excluded from grounding passes entirely rather than assigned T5, since T5 implies a source was evaluated and failed."
+    },
+    {
+      "evidence_index": 12,
+      "claim": "Consolidation stub: dose reduction as the baseline deprescribing move is absorbed into the canonical causative-agent reduction record.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "No evidential chain. Consolidation stub pointing at the canonical pathway; no measurement.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "Structural record, not evidence. Same note as index 11: exclude from evidence_strength rather than tiering. Its presence inflates the apparent size of this pathway's evidence base without adding a single measurement."
+    },
+    {
+      "evidence_index": 13,
+      "claim": "Hyperbolic benzodiazepine tapers and gradual antipsychotic reduction show better tolerability than abrupt cessation in adjacent withdrawal populations, supporting proportional-graduation logic.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'published deprescribing and taper trial literature, PMID not recalled' → no identifier → terminates at a literature category.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier. The claim is explicitly an extrapolation across drug classes ('adjacent withdrawal populations'); even with a citation, benzodiazepine taper tolerability would not transfer to antipsychotic D2 occupancy dynamics without an argument, and the entry supplies neither the citation nor the argument."
+    },
+    {
+      "evidence_index": 14,
+      "claim": "Matching decrement pacing to receptor-renormalisation timescales follows from counter-adaptation kinetics.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object → no measurement.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation. 'Receptor-renormalisation timescales' are asserted as a known quantity; no timescale is given and no source measures one. A pacing rule derived from an unmeasured timescale is not a finding."
+    },
+    {
+      "evidence_index": 15,
+      "claim": "Cohorts using proportionally-paced tapers report fewer severe discontinuation emergences than abrupt cessation across antidepressant, benzodiazepine and antipsychotic classes.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'Hyperbolic versus abrupt discontinuation outcome cohorts' → no PMID → source_note 'published taper cohorts recalled without reliable identifiers' → no cohort identified → terminates at recollection.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier, and the source_note concedes the identifiers are not reliable. The claim is comparative and quantitative ('fewer severe discontinuation emergences') with no effect size, no denominator and no cohort. This is the entry most likely to be mistaken for a real comparative study because of its phrasing."
+    },
+    {
+      "evidence_index": 16,
+      "claim": "Unmasking severity scales monotonically with decrement size across receptor systems, implying an optimal-fraction control problem.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object → no measurement.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation. 'Across receptor systems' is a generalisation over systems that have not been compared; monotonicity is asserted, not measured, and the optimal-fraction framing inherits that unmeasured premise."
+    },
+    {
+      "evidence_index": 17,
+      "claim": "Occupancy-tracking deprescribing follows directly from the occupancy-akathisia dose-response and receptor-renormalisation kinetics.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'mechanistic inference' → no citation object → no measurement. Both premises it derives from (occupancy-akathisia dose-response, renormalisation kinetics) are themselves ungrounded in this record (see indices 5, 10, 14).",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No citation, and the derivation rests on two premises that are ungrounded elsewhere in this same pathway. A conclusion cannot be better grounded than its weakest premise; this entry should be marked as dependent on indices 5 and 14 and re-evaluated if those are ever resolved."
+    },
+    {
+      "evidence_index": 18,
+      "claim": "Dose reduction or temporary discontinuation of the offending D2 antagonist resolves acute drug-induced akathisia in routine clinical series, forming the reference-standard first response.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'standard psychopharmacology texts and adverse-drug-reaction series' → no PMID, no title → no series identified → terminates at a source category.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier. Note the source_note again mixes two classes — texts (secondary) and ADR series (primary) — without identifying either. The 'reference-standard first response' framing is a guideline claim and would need the guideline document itself, with its date, to be grounded."
+    },
+    {
+      "evidence_index": 19,
+      "claim": "PET occupancy studies place EPS emergence at high striatal D2 occupancy bands, implying that sub-threshold decrements on the steep curve segment materially change extrapyramidal risk.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note 'D2-occupancy PET literature' → no PMID → no study identified → terminates at a literature category.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "No identifier. The threshold-band finding is real and well known in the PET literature, but naming a literature is not citing it. The second half of the claim ('sub-threshold decrements materially change risk') is an extrapolation from a threshold observation to a slope claim and is not what threshold studies measure."
+    }
+  ],
+  "raw": "```json\n[\n  {\n    \"evidence_index\": 0,\n    \"claim\": \"Clinical series consistently report remission of acute drug-induced akathisia following dose reduction or discontinuation of the causative agent.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim ('clinical series consistently report') → citation is 'textbook pharmacology', no PMID, no DOI, no edition/page → no primary series reachable → chain terminates at an unattributed secondary assertion.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No resolvable identifier. The claim asserts a body of clinical series; the cited source is a textbook, which is a secondary synthesis and cannot itself be the series. Textbook guidance is also the weakest form of provenance for a dose-response claim because it recapitulates consensus rather than measuring it. Ceiling T5 until a primary series is supplied.\"\n  },\n  {\n    \"evidence_index\": 1,\n    \"claim\": \"In tardive syndromes, withdrawal of the offending neuroleptic improves a subset of patients over months while leaving others unchanged.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → citation 'Neuroleptic withdrawal cohorts in tardive dyskinesia and akathisia' → no PMID, no DOI → source_note admits 'recall of tardive natural-history literature' → no cohort identified → terminates at recollection.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"The source_note is self-describing as recall, not as a located document. A recalled cohort is not a cohort. The claim's hedged structure ('a subset... others unchanged') is consistent with the real heterogeneity in this literature, but heterogeneity cannot be grounded without the actual cohorts.\"\n  },\n  {\n    \"evidence_index\": 2,\n    \"claim\": \"Because acute akathisia tracks occupancy, exposure reduction is mechanistically sufficient without any second drug.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object at all → no measurement anywhere in the chain.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation field present. Additionally the claim overreaches on its own terms: 'tracks occupancy' is a correlational premise and 'mechanistically sufficient' is a sufficiency claim that no occupancy correlation can license. Sufficiency requires a trial in which exposure reduction alone is compared against exposure reduction plus adjunct.\"\n  },\n  {\n    \"evidence_index\": 3,\n    \"claim\": \"Dose reduction or discontinuation of the offending D2 antagonist resolves acute drug-induced akathisia in the majority of cases, establishing the causal exposure-response relationship on which this record rests.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'Resolution of neuroleptic-induced akathisia following dose reduction' → no PMID → source_note: 'consensus clinical literature and pharmacovigilance case series; no single PMID recalled with confidence' → no case series identified → terminates at consensus.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"This is the load-bearing claim of the pathway ('the causal exposure-response relationship on which this record rests') and it is grounded on nothing resolvable. Note the internal tension: the note cites both consensus literature and pharmacovigilance case series, which are different source classes with different ceilings; neither is identified. A quantitative 'majority of cases' figure is asserted with no denominator. Ceiling T5.\"\n  },\n  {\n    \"evidence_index\": 4,\n    \"claim\": \"Case series document transient worsening of tardive akathisia on dose reduction, with later improvement in a subset - the empirical basis for the transient-worsening caveat.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'Worsening of tardive akathisia after antipsychotic dose reduction' → no PMID → source_note 'case literature on tardive syndrome behaviour during deprescribing' → no case identified → terminates at description of a literature.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"The caveat this entry is meant to support is clinically important and is exactly the kind of claim that must not rest on an unlocated citation. No identifier, no case count, no follow-up interval.\"\n  },\n  {\n    \"evidence_index\": 5,\n    \"claim\": \"PET D2 occupancy studies show occupancy falls in proportion to dose, providing the quantitative link between the intervention and the receptor state that drives the phenotype.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'D2 occupancy and antipsychotic dose: PET studies' → no PMID → source_note 'PET occupancy literature (Farde and successors); PMID not recalled with confidence' → no study identified → terminates at a named investigator.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"Naming Farde does not resolve a source. This is the classic charitable-resolution trap: the underlying PET literature certainly exists and is resolvable, but the entry supplies no identifier, so the claim is ungrounded as stated. Separately, the claim's own wording is imprecise — striatal D2 occupancy is a saturating (hyperbolic) function of dose, not proportional to it; 'falls in proportion to dose' is the wrong functional form and matters for the taper logic built on top of it.\"\n  },\n  {\n    \"evidence_index\": 6,\n    \"claim\": \"Randomised and quasi-experimental antipsychotic dose reductions improve parkinsonian and akathitic ratings in clinically stable patients compared with maintenance dosing.\",\n    \"source_class\": \"SECONDARY_REVIEW\",\n    \"tier_ceiling\": \"T2\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 1,\n    \"chain_of_custody\": \"claim → PMID 36420692, 'Antipsychotic dose reduction compared to dose continuation for people with schizophrenia' (2022) → resolves, title similarity 1, Crossref validated → this is a systematic review of randomised trials, i.e. a synthesis of primary measurements, not itself a measurement. Chain reaches measurement only through the review's included trials, which are not individually grounded here.\",\n    \"verdict\": \"GROUNDED\",\n    \"confound_note\": \"Two corrections. (1) Source class: this is a SECONDARY_REVIEW, not the 'rct_human_adjacent' tier the entry asserts; a systematic review is not a trial and must not be tiered as one. Ceiling T2. (2) Direction: the review's primary outcomes are relapse and hospitalisation, and its headline finding is that dose reduction carries a relapse cost; parkinsonian and akathitic rating changes are not its primary conclusion and are not established by it in the direction claimed. The akathisia-specific claim should be re-grounded on the individual trials or on a review whose primary outcome is EPS. The second citation in this entry (no PMID) is ungrounded and contributes nothing. independent_sources = 1: the review is a single source; its constituent trials are not separately grounded and must not be counted as independent groups without author/funding checks.\"\n  },\n  {\n    \"evidence_index\": 7,\n    \"claim\": \"Case series document remission of neuroleptic-induced akathisia after dose reduction or switch.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'open-label akathisia management literature' → no PMID, no title → no series identified → terminates at a literature category.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier. Note also that the claim conflates two distinct interventions (dose reduction and switch); a switch to a different agent is not a test of exposure reduction and should not be pooled into this pathway's evidence base.\"\n  },\n  {\n    \"evidence_index\": 8,\n    \"claim\": \"Occupancy-adaptation kinetics predict that proportional steps with holds minimise rebound relative to fixed-amount cuts.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object → no measurement.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation. This is a modelling prediction presented as a finding; it is a hypothesis about taper geometry, not evidence for it. It cannot carry a tier above T5 and should be labelled as a prediction, not as support.\"\n  },\n  {\n    \"evidence_index\": 9,\n    \"claim\": \"Clinical akathisia literature uniformly describes dose-related onset and remission on reduction for acute presentations across antipsychotics, metoclopramide and SSRIs.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'clinical literature synthesis, recalled without PMID' → no identifier → terminates at recollection.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier, and the source_note states the synthesis is recalled rather than performed. 'Uniformly' is an overclaim that no recalled synthesis can support; the SSRI and metoclopramide akathisia literatures are small and their dose-response characterisation is weaker than the antipsychotic literature, so uniformity across the three classes is precisely the part that needs a real citation.\"\n  },\n  {\n    \"evidence_index\": 10,\n    \"claim\": \"Occupancy-pharmacokinetic reasoning predicts that symptom relief tracks exposure decay, which clinical observation of delayed remission after dose change is consistent with.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object → no measurement.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation. The claim also asserts 'clinical observation of delayed remission' as an established observation while citing nothing that observed it; the inference and the observation it is said to fit are both unsourced.\"\n  },\n  {\n    \"evidence_index\": 11,\n    \"claim\": \"Alias record exists solely to close a dangling interaction edge pointing at the canonical deprescribing mechanism.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"No evidential chain. Structural alias record; no measurement, no source, no claim content.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"This is a graph-maintenance node, not evidence. It must not carry a tier or contribute to evidence_strength. Flagging for the Arbiter: structural aliases should be excluded from grounding passes entirely rather than assigned T5, since T5 implies a source was evaluated and failed.\"\n  },\n  {\n    \"evidence_index\": 12,\n    \"claim\": \"Consolidation stub: dose reduction as the baseline deprescribing move is absorbed into the canonical causative-agent reduction record.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"No evidential chain. Consolidation stub pointing at the canonical pathway; no measurement.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"Structural record, not evidence. Same note as index 11: exclude from evidence_strength rather than tiering. Its presence inflates the apparent size of this pathway's evidence base without adding a single measurement.\"\n  },\n  {\n    \"evidence_index\": 13,\n    \"claim\": \"Hyperbolic benzodiazepine tapers and gradual antipsychotic reduction show better tolerability than abrupt cessation in adjacent withdrawal populations, supporting proportional-graduation logic.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'published deprescribing and taper trial literature, PMID not recalled' → no identifier → terminates at a literature category.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier. The claim is explicitly an extrapolation across drug classes ('adjacent withdrawal populations'); even with a citation, benzodiazepine taper tolerability would not transfer to antipsychotic D2 occupancy dynamics without an argument, and the entry supplies neither the citation nor the argument.\"\n  },\n  {\n    \"evidence_index\": 14,\n    \"claim\": \"Matching decrement pacing to receptor-renormalisation timescales follows from counter-adaptation kinetics.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object → no measurement.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation. 'Receptor-renormalisation timescales' are asserted as a known quantity; no timescale is given and no source measures one. A pacing rule derived from an unmeasured timescale is not a finding.\"\n  },\n  {\n    \"evidence_index\": 15,\n    \"claim\": \"Cohorts using proportionally-paced tapers report fewer severe discontinuation emergences than abrupt cessation across antidepressant, benzodiazepine and antipsychotic classes.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'Hyperbolic versus abrupt discontinuation outcome cohorts' → no PMID → source_note 'published taper cohorts recalled without reliable identifiers' → no cohort identified → terminates at recollection.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier, and the source_note concedes the identifiers are not reliable. The claim is comparative and quantitative ('fewer severe discontinuation emergences') with no effect size, no denominator and no cohort. This is the entry most likely to be mistaken for a real comparative study because of its phrasing.\"\n  },\n  {\n    \"evidence_index\": 16,\n    \"claim\": \"Unmasking severity scales monotonically with decrement size across receptor systems, implying an optimal-fraction control problem.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object → no measurement.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation. 'Across receptor systems' is a generalisation over systems that have not been compared; monotonicity is asserted, not measured, and the optimal-fraction framing inherits that unmeasured premise.\"\n  },\n  {\n    \"evidence_index\": 17,\n    \"claim\": \"Occupancy-tracking deprescribing follows directly from the occupancy-akathisia dose-response and receptor-renormalisation kinetics.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'mechanistic inference' → no citation object → no measurement. Both premises it derives from (occupancy-akathisia dose-response, renormalisation kinetics) are themselves ungrounded in this record (see indices 5, 10, 14).\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No citation, and the derivation rests on two premises that are ungrounded elsewhere in this same pathway. A conclusion cannot be better grounded than its weakest premise; this entry should be marked as dependent on indices 5 and 14 and re-evaluated if those are ever resolved.\"\n  },\n  {\n    \"evidence_index\": 18,\n    \"claim\": \"Dose reduction or temporary discontinuation of the offending D2 antagonist resolves acute drug-induced akathisia in routine clinical series, forming the reference-standard first response.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'standard psychopharmacology texts and adverse-drug-reaction series' → no PMID, no title → no series identified → terminates at a source category.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier. Note the source_note again mixes two classes — texts (secondary) and ADR series (primary) — without identifying either. The 'reference-standard first response' framing is a guideline claim and would need the guideline document itself, with its date, to be grounded.\"\n  },\n  {\n    \"evidence_index\": 19,\n    \"claim\": \"PET occupancy studies place EPS emergence at high striatal D2 occupancy bands, implying that sub-threshold decrements on the steep curve segment materially change extrapyramidal risk.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note 'D2-occupancy PET literature' → no PMID → no study identified → terminates at a literature category.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"No identifier. The threshold-band finding is real and well known in the PET literature, but naming a literature is not citing it. The second half of the claim ('sub-threshold decrements materially change risk') is an extrapolation from a threshold observation to a slope claim and is not what threshold studies measure.\"\n  }\n]\n```",
+  "timestamp": "2026-09-17T21:09:23.169Z"
+}

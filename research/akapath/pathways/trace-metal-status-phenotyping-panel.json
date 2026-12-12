@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "trace-metal-status-phenotyping-panel",
+  "canonical_name": "Multimodal trace-metal status phenotyping panel for routing iron, copper, zinc and manganese levers",
+  "aliases": [
+    "trace metal panel",
+    "ferritin TSAT copper zinc manganese routing battery",
+    "metal-status phenotyping panel"
+  ],
+  "one_line": "A structured CRP-gated ferritin/TSAT, copper-caeruloplasmin, zinc, manganese-exposure and brain-iron-imaging battery that routes patients to repletion, ceiling enforcement, copper correction or manganese reduction without misrouting.",
+  "system": "trace_metal_iron",
+  "secondary_systems": [],
+  "circuit_loci": [
+    "not_localised",
+    "systemic_peripheral"
+  ],
+  "targets": [
+    {
+      "symbol": "ferritin",
+      "kind": "metabolite",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "CRP-adjusted ferritin is the primary iron-store index; interpret with an inflammation gate."
+    },
+    {
+      "symbol": "TF",
+      "kind": "metabolite",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Transferrin saturation defines functional iron availability beyond stores."
+    },
+    {
+      "symbol": "CP",
+      "kind": "metabolite",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Caeruloplasmin with serum copper screens the copper deficiency and excess poles."
+    },
+    {
+      "symbol": "manganese",
+      "kind": "metabolite",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Whole-blood manganese plus exposure history (parenteral nutrition, welding, supplements) screens the manganism pole."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each trace metal moves the akathisia threshold through distinct molecular arms (TH Fe2+ cofactor, DBH copper cofactor, DAT and vesicular zinc modulation, manganese DAT uptake), so single-marker screening (ferritin alone) systematically misroutes: inflammation raises ferritin, zinc excess lowers copper, and serum iron does not index brain iron.",
+    "cellular": "Not applicable at cellular level; this record is a measurement-and-routing instrument whose output is a direction assignment per metal axis.",
+    "circuit": "The routing output assigns each patient to iron repletion, iron ceiling enforcement, copper correction, manganese source removal or no-metal arm, each of which acts on the striatal threshold through its own circuit arm.",
+    "symptom": "Correct routing prevents both false-negative misses (iron-deficient patients denied repletion because ferritin is inflammation-elevated) and false-positive harms (iron given to iron-sufficient or brain-iron-loaded patients), keeping the metal levers pointed in the right direction for the actual symptom burden.",
+    "chain": [
+      "Draw CRP-gated iron studies (ferritin, TSAT, soluble transferrin receptor), copper and caeruloplasmin, zinc, manganese exposure history and, where available, QSM/R2*",
+      "Classify each metal axis as deficient, sufficient or excess, with inflammation and absorption confounders resolved",
+      "Assign direction: repletion to threshold, ceiling enforcement, copper correction, manganese source removal, or no action",
+      "Re-stratify after the repletion latency window before judging the metal arm failed"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days for the panel itself; routing effect follows the assigned arm",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Panels invite over-testing and incidental findings; most akathisia patients need only CRP-adjusted ferritin, and each added analyte multiplies false-positive attribution risk."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.6,
+      "rationale": "The panel's acute value is fast exclusion of a correctable permissive factor before escalation decisions; modest because acute management is dominated by dose and agent logic rather than metal correction."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.55,
+      "rationale": "In tardive syndromes the panel decides between repletion in deficiency and ceiling enforcement or chelation awareness in loading, and misrouting in either direction is actively harmful; routing value is real but indirect."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "Withdrawal windows benefit from knowing whether a metal deficit is deepening the unmasked deficit; the panel supports taper pacing decisions rather than acting on withdrawal mechanisms itself."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Chronic akathisia workups systematically under-screen correctable metal contributors; a structured panel converts an under-tested restorative lever into a routable decision, the highest-value use case in the domain."
+    }
+  },
+  "interventions": [
+    {
+      "name": "CRP-gated iron studies plus copper, caeruloplasmin, zinc and manganese-exposure screen",
+      "kind": "other",
+      "availability": "prescription_common",
+      "notes": "Standard clinical laboratory battery; QSM/R2* brain iron imaging is the research extension."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Iron-deficiency correction improves restless-legs severity across ferritin thresholds in multiple human series, establishing ferritin/TSAT as actionable routing markers.",
+      "direction": "supports",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Ferritin thresholds and restless legs severity response to iron",
+          "source_note": "RLS iron literature recall; verify",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.241Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "9646381",
+          "title": "Iron and the restless legs syndrome.",
+          "year": 1998,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.76, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "Iron and the restless legs syndrome.",
+            "title_similarity": null,
+            "cosine": 0.7559,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Single-marker ferritin screening misroutes in inflammation, zinc-excess and brain-iron-dissociation contexts, motivating a multi-axis panel.",
+      "direction": "supports",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from ferritin acute-phase behaviour and trace-metal interactions",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.241Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-testing produces incidental hyperferritinaemia or borderline results that trigger unnecessary iron courses.",
+      "severity": "low",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Interpret with the CRP gate and the false-high-ferritin attribution audit."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "false-high-ferritin-attribution-audit",
+      "type": "prerequisite_for",
+      "note": "The inflammation gate is a mandatory panel step.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "basal-ganglia-iron-qsm-phenotyping",
+      "type": "synergy",
+      "note": "QSM resolves the serum-brain iron dissociation that serum-only panels cannot.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "copper-status-catecholamine-balance-audit",
+      "type": "shares_target",
+      "note": "Copper axis of the panel.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "manganese-burden-reduction",
+      "type": "prerequisite_for",
+      "note": "The manganese axis routes to the burden-reduction arm.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "iron-repletion-ferritin-deficiency",
+      "type": "downstream_of",
+      "note": "Panel output routes to this repletion programme when the iron axis is deficient.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "iron-excess-catecholamine-oxidation-guard-rail",
+      "type": "downstream_of",
+      "note": "Panel output enforces the ceiling when the iron axis is sufficient or loaded.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "zinc-nmda-allosteric-dampening",
+      "type": "shares_target",
+      "note": "Zinc axis of the panel.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "copper-deficiency-myeloneuropathy-mimic-audit",
+      "type": "shares_target",
+      "note": "Copper/caeruloplasmin axis routes to the mimic audit.",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "CRP-adjusted serum ferritin",
+    "transferrin saturation",
+    "soluble transferrin receptor",
+    "serum copper and caeruloplasmin",
+    "plasma zinc",
+    "whole-blood manganese",
+    "QSM/R2* basal-ganglia iron (research)"
+  ],
+  "testable_predictions": [
+    "Panel-guided routing reduces misrouting events (iron given to sufficient patients; deficiency missed under inflammation) versus ferritin-only screening.",
+    "A defined fraction of chronic akathisia workups currently classified as treatment-resistant contain an uncorrected metal-axis contributor detectable by the panel."
+  ],
+  "open_questions": [
+    "Optimal ferritin threshold band for akathisia versus the better-studied restless-legs thresholds",
+    "Whether soluble transferrin receptor adds value beyond TSAT in inflammation"
+  ],
+  "differential_notes": "Chronic is rated highest because under-screening is the chronic-phenotype failure mode; all phenotypes get small positive routing value since the panel changes decisions rather than symptoms directly.",
+  "provenance": {
+    "created_at": "2026-08-27T17:34:32.829Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "trace-metals-iron",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:34:32.829Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_trace_metal_status_phenotyping_panel",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.53,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 11,
+    "translational_readiness": 0.6,
+    "discovery_value": 10.5,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+1 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+1 C+2 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.53 evid=0.05(mechanistic_inference) contra=0 => composite=11 translational=0.6 discovery=10.5"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 9646381 to evidence[0] (case_series_human, cosine 0.76) - pending promotion to verified; top-3 candidates: 9646381, 8085504, 19230757"
+  ]
+}

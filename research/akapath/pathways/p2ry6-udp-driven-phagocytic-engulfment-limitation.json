@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "p2ry6-udp-driven-phagocytic-engulfment-limitation",
+  "canonical_name": "P2RY6 limitation of UDP-driven microglial phagocytosis of stressed neurons",
+  "aliases": [
+    "P2RY6 antagonist strategy",
+    "UDP eat-me signal blockade",
+    "MRS2578 mechanism"
+  ],
+  "one_line": "Stressed neurons leak UDP through pannexin channels; microglial P2RY6 reads it as an eat-me gradient directing engulfment of still-viable cells — blocking P2RY6 converts lethal cleanup back into surveillance during chronic stress.",
+  "system": "neuroinflammatory_glial",
+  "secondary_systems": [
+    "purinergic",
+    "ion_channel"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "corticostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "P2RY6",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.45
+    },
+    {
+      "symbol": "PANX1",
+      "kind": "ion_channel",
+      "direction": "ion_channel_blocker",
+      "confidence": 0.35,
+      "note": "upstream UDP-release channel — alternative handle on the same cascade"
+    }
+  ],
+  "mechanism": {
+    "molecular": "UDP released from damaged or stressed cells activates Gi/o-coupled P2RY6 on microglia, driving Rac-dependent chemotactic phagocytosis; antagonism (MRS2578) abolishes the engulfment response without touching homeostatic P2RY12-mediated survey behaviour.",
+    "cellular": "Microglia retain process surveillance and clearance of already-dead material while losing the capacity to internalise viable, stressed neurons presenting UDP.",
+    "circuit": "During sustained striatal stress (catecholamine oxidation, glutamate pressure) the UDP signal marks vulnerable medium-spiny and parvalbumin interneurons; removing the eat-me cue lets surviving neurons recover rather than be consumed, preserving feed-forward inhibition and output-nucleus regulation.",
+    "symptom": "Preservation of PV interneurons and MSN number protects the circuit substrate underlying both motor urgency and the subjective alarm attached to it; effects expected only long-term and in the entrenched phenotypes.",
+    "chain": [
+      "Chronic stress elevates neuronal UDP efflux via PANX1",
+      "Microglial P2RY6 engagement directs Rac-dependent engulfment of viable stressed neurons",
+      "Progressive loss of PV interneurons and MSNs deepens circuit instability",
+      "P2RY6 blockade or PANX1 restraint removes the eat-me gradient",
+      "Surviving neurons recover; inhibitory reserve and output regulation stabilise"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "weeks-months",
+    "reversibility": "partly_reversible",
+    "counter_argument": "Physiological debris clearance also runs through damage-associated nucleotide signalling; indiscriminate P2RY6 blockade could impede necessary cleanup; tool antagonists have poor selectivity and unknown brain exposure; and engulfment of viable neurons is demonstrated in ischemia and inflammation models, not in drug-induced movement disorders."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.55,
+      "rationale": "An acute episode neither generates the stress duration nor leaves the time window required for phagocytic neuron loss to matter.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Cumulative oxidative stress across years of exposure makes UDP-marking of striatal neurons plausible as a contributor to substrate accrual; untested in any tardive model.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 0,
+      "confidence": 0.55,
+      "rationale": "The withdrawal phenotype is an adaptation-unmasking event over weeks; active engulfment biology does not participate in its established drivers.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "Progressive inhibitory-interneuron attrition is a candidate reason chronic akathisia fails to remit; blocking the final execution step of that attrition is conceptually powerful but rests on distant models.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "MRS2578",
+      "kind": "small_molecule_drug",
+      "availability": "research_chemical_unapproved",
+      "bbb_penetration": "unknown",
+      "notes": "selective P2RY6 antagonist used as a pharmacological tool only"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "animal_adjacent",
+      "claim": "P2RY6-mediated microglial phagocytosis of viable neurons is demonstrated in ischemic and inflammatory brain-injury models, where blockade spares tissue.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "UDP promotes microglial phagocytosis of viable neurons via P2Y6 in brain injury models",
+          "year": 2009,
+          "source_note": "recalled rodent literature; PMID withheld",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.097Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "28539349",
+          "title": "Sleep Loss Promotes Astrocytic Phagocytosis and Microglial Activation in Mouse Cerebral Cortex.",
+          "year": 2017,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.64, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.819Z",
+            "actual_title": "Sleep Loss Promotes Astrocytic Phagocytosis and Microglial Activation in Mouse Cerebral Cortex.",
+            "title_similarity": null,
+            "cosine": 0.6362,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "rule:cosine-below-0.64",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "BELOW_COSINE_THRESHOLD"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "in_vitro",
+      "claim": "UDP evokes directed migration and phagocytosis in primary microglia through P2RY6-Rac signalling, abolished by selective antagonists.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "The P2Y6 receptor mediates microglial phagocytosis directed by UDP gradients",
+          "year": 2009,
+          "source_note": "recalled in-vitro literature; PMID withheld",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.097Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Translation premise: if chronic drug-induced striatal stress produces sustained UDP efflux, P2RY6-directed engulfment becomes a plausible slow attrition mechanism maintaining the chronic phenotype.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Impaired clearance of genuinely dead and dying cells could worsen debris burden and secondary inflammation",
+      "severity": "moderate",
+      "mitigation": "combine with efferocytosis-supporting (TAM/TREM2) measures rather than standalone use"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "complement-mediated-synaptic-pruning",
+      "type": "same_final_common_path",
+      "note": "two engulfment routes converging on synapse and neuron loss",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "trem2-dap12-microglial-survey-restoration",
+      "type": "synergy",
+      "note": "restore healthy surveillance while restraining pathological live-cell engulfment",
+      "confidence": 0.45
+    },
+    {
+      "slug": "panx1-atp-efflux-limitation",
+      "type": "upstream_of",
+      "note": "pannexin-1 release supplies the UDP gradient P2RY6 reads",
+      "confidence": 0.5
+    },
+    {
+      "slug": "p2ry12-homeostatic-surveillance-restoration",
+      "type": "synergy",
+      "note": "protect the healthy ADP-sensing arm while restraining the pathological UDP arm",
+      "confidence": 0.4
+    },
+    {
+      "slug": "striatal-pv-interneuron-restoration",
+      "type": "compensates_for",
+      "note": "stops ongoing engulfment losses while the trophic programme rebuilds connectivity",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.45
+    }
+  ],
+  "biomarkers": [
+    "CSF UDP quantitation (LC-MS)",
+    "ex vivo phagocytosis assay on patient-derived monocytes"
+  ],
+  "testable_predictions": [
+    "MRS2578 reduces microglial internalisation of viable stressed neurons in organotypic striatal slice cultures under oxidative stress",
+    "Haloperidol-sensitised rats show elevated striatal extracellular UDP, and P2RY6 blockade preserves parvalbumin cell counts while blunting sensitisation",
+    "CSF UDP correlates with chronic-akathisia duration and with surrogate PV-loss markers"
+  ],
+  "open_questions": [
+    "Which human striatal stresses produce UDP efflux at pathogenic rates?",
+    "What is the true selectivity and brain-exposure profile of available P2RY6 antagonists?"
+  ],
+  "differential_notes": "Both fast phenotypes sit at zero because engulfment biology needs chronic stress duration; tardive earns one point as a substrate-accrual route over years of exposure; chronic earns the peak because slow attrition of inhibitory interneurons is a credible answer to why the phenotype never remits.",
+  "provenance": {
+    "created_at": "2026-08-27T02:14:02.912Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p8",
+    "domain": "neuroinflammatory-glial",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T02:14:02.912Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_p2ry6_udp_driven_phagocytic_engulfment_limitation",
+  "scores": {
+    "breadth_score": 8.2,
+    "confidence": 0.3,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 5.9,
+    "translational_readiness": 0.3,
+    "discovery_value": 5.6,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+0 T+1 W+0 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+1 W+0 C+2 | POS=3 NEG=0 breadth=1 raw=3x1=3 breadth_score=8.2 conf=0.3 evid=0.05(mechanistic_inference) contra=0 => composite=5.9 translational=0.3 discovery=5.6"
+  },
+  "review_notes": [
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 28539349 to evidence[0] (animal_adjacent, cosine 0.64) - pending promotion to verified; top-3 candidates: 28539349, 42532138, 35608189"
+  ]
+}

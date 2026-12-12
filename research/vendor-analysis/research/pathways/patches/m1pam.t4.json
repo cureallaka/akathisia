@@ -1,0 +1,181 @@
+{
+ "patch_version": "1.0",
+ "compound": "Muscarinic M1 receptor positive allosteric modulator (mechanism class)",
+ "revise": [
+  {
+   "target": "e56",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "ago-PAM / intrinsic allosteric agonism (non-activity-dependent)",
+   "reason": "Make the convulsion sign (+1) disjoint from the pure-PAM edges (e57, p50) that carry sign -1 on the same n_convuls node.",
+   "citations": [
+    {
+     "id": "PMID:27275946",
+     "title": "Discovery of the Potent and Selective M1 PAM-Agonist N-[(3R,4S)-3-Hydroxytetrahydro-2H-Pyran-4-Yl]-5-Methyl-4-[4-(1,3-Thiazol-4-Yl)benzyl]pyridine-2-Carboxamide (PF-06767832): Evaluation of Efficacy and Cholinergic Side Effects",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "target": "p51",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "ago-PAM / high intrinsic agonism",
+   "reason": "Disjoint condition versus the pure-PAM convulsion edges (e57, p50, sign -1) on n_convuls.",
+   "citations": [
+    {
+     "id": "PMID:29581537",
+     "title": "M1-Positive Allosteric Modulators Lacking Agonist Activity Provide the Optimal Profile for Enhancing Cognition",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "p52",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "ago-PAM / high intrinsic agonism",
+   "reason": "Disjoint condition versus the pure-PAM convulsion edges (e57, p50, sign -1) on n_convuls.",
+   "citations": [
+    {
+     "id": "PMID:29581537",
+     "title": "M1-Positive Allosteric Modulators Lacking Agonist Activity Provide the Optimal Profile for Enhancing Cognition",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "e55",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "excessive/agonist-mode M1 drive (ago-PAM or high cholinergic tone)",
+   "reason": "Scope the seizure→convulsion path to the overactivation regime, keeping it disjoint from the pure-PAM safety edges.",
+   "citations": [
+    {
+     "id": "PMID:29581537",
+     "title": "M1-Positive Allosteric Modulators Lacking Agonist Activity Provide the Optimal Profile for Enhancing Cognition",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e6",
+   "e7",
+   "e9",
+   "e11",
+   "e12",
+   "e15",
+   "e16",
+   "e17",
+   "e19",
+   "e20",
+   "e22",
+   "e28",
+   "e30",
+   "e35",
+   "e36",
+   "e39",
+   "e41",
+   "e42",
+   "e44",
+   "e45",
+   "e46",
+   "e48",
+   "e49",
+   "e50",
+   "e52",
+   "e53",
+   "e55"
+  ],
+  "secondary": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e8",
+   "e13",
+   "e23",
+   "e24",
+   "e27",
+   "e32",
+   "e33",
+   "e34",
+   "e37",
+   "e38",
+   "e43",
+   "e47",
+   "e56",
+   "e57",
+   "p12",
+   "p14",
+   "p37",
+   "p43",
+   "p44",
+   "p46",
+   "p49",
+   "p50",
+   "p52",
+   "p53"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e55",
+    "e56",
+    "e57",
+    "p50",
+    "p51",
+    "p52"
+   ],
+   "resolution": "n_convuls received both +1 and -1 signs. Reconciled by sub-class condition rather than sign correction: ago-PAMs with intrinsic agonism/high cooperativity (PF-06767832 e56, PF-06764427 p51, MK-7622 p52) and the overactivation path (e55) INCREASE convulsion risk (+1); pure PAMs with low agonism (VU0486846 e57, VU0453595 p50) show NO convulsions at supra-efficacious doses (-1). condition.applies_when now makes the two regimes disjoint; no edge retracted."
+  },
+  {
+   "edges": [
+    "e45",
+    "e46",
+    "p49",
+    "p53"
+   ],
+   "resolution": "n_cog receives enhancement (+1) and failure (0) on the same node. Reconciled as an inverted-U disjoint by agonism: activity-dependent pure PAMs (VU0453595 p49, and the core hippocampal/PFC paths e45/e46) ENHANCE cognition (+1), whereas the ago-PAM MK-7622 (p53) FAILED novel-object recognition (0) because intrinsic agonism overactivates M1. Kept distinct via sub-class condition on p53; no sign change needed."
+  },
+  {
+   "edges": [
+    "e42",
+    "p54"
+   ],
+   "resolution": "n_pfc receives +1 (e42, beneficial) and -1 (p54, worsens). Reconciled by condition: physiologic activity-dependent potentiation of KCNQ-mediated excitability improves PFC working-memory function (ascending limb), while ago-PAM agonist-mode overactivation disrupts it (descending limb). Disjoint applies_when already present on both; both retained (e42 primary, p54 minor)."
+  },
+  {
+   "edges": [
+    "p43",
+    "p44",
+    "p45"
+   ],
+   "resolution": "pn_desens is driven +1 by orthosteric/high-tone activity (p43) and -1 by pure-PAM resistance (p44), with feedback edge p45 reducing available n_chrm1. Already disjoint by condition (full orthosteric agonist/high tone vs allosteric low-agonism); the ago-PAM β-arrestin paradox is captured in notes. No change beyond confirming disjointness."
+  },
+  {
+   "edges": [
+    "p28",
+    "p29"
+   ],
+   "resolution": "pn_anxiety carries +1 (anxiogenic) and -1 (anxiolytic) from region-specific muscarinic studies. Reconciled by anatomical condition: prefrontal/infralimbic and VTA M1 are anxiogenic (p28); dorsal-hippocampal and insular M1 are anxiolytic (p29). Already disjoint by region; both retained as minor."
+  },
+  {
+   "edges": [
+    "e33",
+    "p18"
+   ],
+   "resolution": "Two +1 routes converge on n_arc (direct ERK→Arc e33 and ERK→EGR→Arc p18). Not a contradiction — confirmed as parallel transcriptional routes; both retained (e33 secondary, p18 minor)."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

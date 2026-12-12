@@ -1,0 +1,254 @@
+{
+ "patch_version": "1.0",
+ "compound": "Sermorelin",
+ "add_nodes": [
+  {
+   "id": "pn_vpac1",
+   "label": "VIP receptor (VPAC1-preferring)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P32241",
+   "xrefs": {
+    "HGNC": "12693",
+    "GtoPdb": "VPAC1"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Bona fide low-affinity off-target. Native human GHRH(1-29)NH2 (sermorelin) belongs to the VIP/secretin/glucagon superfamily and cross-reacts with VIP-preferring (VPAC1) receptors in gut/pancreas/liver, acting as a weak/partial agonist. Corrects the turn-2 'no meaningful VPAC activity' negative."
+  },
+  {
+   "id": "pn_glioma",
+   "label": "Recurrent glioma cells (investigational)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "MONDO": "0005499"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Sermorelin flagged by bioinformatic (GO/KEGG, connectivity-map style) analysis as a candidate growth-inhibitory drug in recurrent glioma; purely computational, no wet-lab validation on sermorelin. Represents the antitumor side of the e30 mitogenic/antitumor paradox."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p24",
+   "source": "n_sermorelin",
+   "target": "pn_vpac1",
+   "type": "partial_agonist",
+   "sign": 1,
+   "quant": {
+    "metric": "Ki (inhibition of 125I-VIP binding)",
+    "value": 830,
+    "unit": "nM (human intestinal); 1100 nM (rat)",
+    "assay": "VIP radioligand binding + adenylate cyclase, rat/human intestinal & pancreatic membranes",
+    "species": "human/rat"
+   },
+   "selectivity": {
+    "fold": 700,
+    "vs": "VIP",
+    "note": "hGRF(1-29)NH2 affinity ~700-800x lower than VIP; full/partial VIP agonist in human tissue, partial agonist/antagonist in rat. Ito 2001 confirms native hGRF(1-29)NH2 has LOW affinity at human VPAC1/VPAC2 (GI side effects arose only from engineered analogs, not sermorelin)."
+   },
+   "condition": {
+    "applies_when": "high/supraphysiologic peptide concentrations; peripheral gut/pancreas/liver",
+    "route": null,
+    "dose_threshold": "micromolar"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human/rat",
+    "system": "intestinal/pancreatic epithelial membranes; recombinant VPAC-R cells",
+    "citations": [
+     {
+      "id": "PMID:3003561",
+      "title": "Study of Species Specificity in Growth Hormone-Releasing Factor (GRF) Interaction With Vasoactive Intestinal Peptide (VIP) Receptors Using GRF and Intestinal VIP Receptors From Rat and Human: Evidence That Ac-Tyr1hGRF Is a Competitive VIP Antagonist in the Rat",
+      "year": 1986
+     },
+     {
+      "id": "PMID:11445245",
+      "title": "GI Side-Effects of a Possible Therapeutic GRF Analogue in Monkeys Are Likely Due to VIP Receptor Agonist Activity",
+      "year": 2001
+     },
+     {
+      "id": "PMID:2859987",
+      "title": "Interaction of Growth Hormone-Releasing Factor (GRF) and 14 GRF Analogs With Vasoactive Intestinal Peptide (VIP) Receptors of Rat Pancreas. Discovery of (N-Ac-Tyr1,D-Phe2)-GRF(1-29)-NH2 as a VIP Antagonist",
+      "year": 1985
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Genuine but low-affinity off-target; clinically modest at therapeutic sermorelin exposure. The marked diarrhea seen with VIP-receptor-active GRF is a property of substituted analogs (e.g. GRF-6), not native sermorelin."
+  },
+  {
+   "id": "p25",
+   "source": "pn_vpac1",
+   "target": "n_camp",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "peripheral intestinal/pancreatic epithelium",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Gs - adenylate cyclase",
+   "evidence": {
+    "grade": "E4",
+    "species": "human/rat",
+    "system": "intestinal/pancreatic epithelial membranes",
+    "citations": [
+     {
+      "id": "PMID:6307754",
+      "title": "Interaction of GRF With VIP Receptors and Stimulation of Adenylate Cyclase in Rat and Human Intestinal Epithelial Membranes. Comparison With PHI and Secretin",
+      "year": 1983
+     },
+     {
+      "id": "PMID:3003561",
+      "title": "Study of Species Specificity in Growth Hormone-Releasing Factor (GRF) Interaction With Vasoactive Intestinal Peptide (VIP) Receptors Using GRF and Intestinal VIP Receptors From Rat and Human: Evidence That Ac-Tyr1hGRF Is a Competitive VIP Antagonist in the Rat",
+      "year": 1986
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Peripheral cAMP arm distinct from somatotroph GHRHR/Gs/cAMP; GRF is a partial agonist here (full agonist in human intestine, partial in rat)."
+  },
+  {
+   "id": "p26",
+   "source": "n_sermorelin",
+   "target": "pn_glioma",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "recurrent glioma; in-silico prediction",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "predicted cell-cycle blockade and enhanced immune response",
+   "evidence": {
+    "grade": "E5",
+    "species": "human",
+    "system": "bioinformatic GO/KEGG and drug-sensitivity analysis of glioma transcriptomes",
+    "citations": [
+     {
+      "id": "PMID:33842627",
+      "title": "A potentially effective drug for patients with recurrent glioma: sermorelin",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sermorelin-specific but purely computational (no wet-lab validation). Directionally opposes the in vitro SV1-mediated mitogenic branch (e5/e30); consistent with the documented in vivo GHRH-agonist antitumor/GHRHR-downregulation paradox noted on e30."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to the turn-2 'VPAC/secretin off-target is negative' entry",
+   "detail": "That negative was wrong. Native human GHRH(1-29)NH2 (sermorelin) DOES cross-react with VIP-preferring (VPAC1) receptors, as a weak/partial agonist (Ki ~830 nM human, ~1100 nM rat; ~700-800x lower than VIP; PMID:3003561, PMID:6307754, PMID:2859987) and has low affinity at cloned human VPAC1/VPAC2 (PMID:11445245). Added as p24/p25. The earlier statement is correct only in that strong, selective VIP antagonism is engineered into substituted analogs; the GI (diarrhea) side effect belongs to those analogs, not to sermorelin."
+  },
+  {
+   "topic": "Effect of sermorelin on peripheral/circulating somatostatin-like immunoreactivity",
+   "detail": "PMID:1982947 (GHRH(1-29)NH2 therapy in non-GHD children) could not be retrieved in full; its companion human study (GRF-treated children, PMID:2884108) found GRF does not alter peripheral plasma somatostatin-like immunoreactivity in normal or obese children. This does NOT contradict the central GHRH->hypothalamic SRIF ultrashort-loop edges (p3/p4), which operate on hypothalamic/portal SST release, not peripheral circulating SST; p3/p4 left unchanged and remain scoped to central release."
+  },
+  {
+   "topic": "GRF-antagonist and anti-GRF-immunization sleep/GH data",
+   "detail": "PMID:1747749 (GRF antagonist suppresses sleep + GH in rats) and PMID:2107160 (active immunization against GRF(1-29)NH2 lowers GH/IGF-1 in pigs) are loss-of-function studies of the GRF system that corroborate GRF's roles in sleep and the GH/IGF-1 axis, but neither administers sermorelin as an agonist, so under the no-transfer rule they do not add or upgrade sermorelin edges (p8 sleep, e22 IGF-1 remain as graded)."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "2859987",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Native GRF (and GRF(1-29)NH2 analogs) inhibit 125I-VIP binding and interact with VIP-preferring receptors in rat pancreas. Together with PMID:3003561 (hGRF Ki ~830 nM) and PMID:11445245 (native hGRF(1-29)NH2 low VPAC affinity), supports the new low-affinity VPAC1 partial-agonist off-target (p24/p25) and corrects the turn-2 VPAC negative. E4 in vitro."
+  },
+  {
+   "pmid": "2871952",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Human study using GRF 1-29 (sermorelin) but it characterizes how dopaminergic/adrenergic/cholinergic blockade and TRH MODULATE the GH response (via somatostatinergic tone) — upstream modifiers of the GHRH test, not a sermorelin molecular target or new downstream effect. Confirms the already-represented sermorelin->GH action; no new edge."
+  },
+  {
+   "pmid": "2172520",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Uses the substituted analog [Ac-Tyr1,D-Phe2]-GRF(1-29)-NH2 as a VIP antagonist in airway, not native sermorelin. No-transfer rule; the engineered VIP antagonism is explicitly a property of modified analogs (already noted on p24)."
+  },
+  {
+   "pmid": "1982947",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sermorelin-specific (GHRH(1-29)NH2) human study, but result not retrievable from the excerpt; companion GRF data (PMID:2884108) indicate no change in peripheral plasma somatostatin-like immunoreactivity. Peripheral SST is a different compartment from the central ultrashort-loop SRIF release captured in p3/p4, so no edge change; logged in searched_not_found."
+  },
+  {
+   "pmid": "41490200",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative orthopaedics review listing sermorelin among GH secretagogues; reviews are not primary evidence. No usable primary data."
+  },
+  {
+   "pmid": "33842627",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Sermorelin-specific bioinformatic (GO/KEGG) analysis predicting growth inhibition via cell-cycle blockade and immune enhancement in recurrent glioma. Computational only -> new minor E5 edge p26, which also formalizes the antitumor side of the e30 mitogenic/antitumor paradox."
+  },
+  {
+   "pmid": "11176962",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Somatorelin (sermorelin) used only as a GH-provocative test; no between-group difference and no new mechanism. Confirms the already-represented sermorelin->GH release; nothing to add."
+  },
+  {
+   "pmid": "7681769",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Uses Geref (sermorelin) but the study tests galanin's modulation of the GH response in Cushing's disease — a modifier of the GHRH test, not a sermorelin target or downstream effect. No new edge."
+  },
+  {
+   "pmid": "1747749",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "A GRF ANTAGONIST (loss of function) suppresses sleep and GH in rats. Corroborates the GRF->sleep role (p5/p7/p8) conceptually but is a different compound with opposite pharmacology; no-transfer rule bars upgrading sermorelin edges."
+  },
+  {
+   "pmid": "2107160",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Active immunization against GRF(1-29)NH2 in pigs (neutralization/loss of function) lowers GH and IGF-1 — confirms the already-established GH/IGF-1 axis (e21/e22) but does not administer sermorelin as an agonist; no new or upgraded edge."
+  },
+  {
+   "pmid": "1421807",
+   "used": false,
+   "access": "title_only",
+   "reason": "Peptide-chemistry/semisynthesis (alpha-amidation) manufacturing paper; no pharmacology or biological effect to support any edge."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

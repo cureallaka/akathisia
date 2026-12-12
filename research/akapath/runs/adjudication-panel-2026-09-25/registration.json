@@ -1,0 +1,49 @@
+{
+  "schema": "akapath-panel-registration/1",
+  "registered_at_note": "committed before the seat judged any item; the commit order in git log is the evidence",
+  "seat": {
+    "id": "model:claude-opus-5-seat-2026-09-25",
+    "model": "Claude Opus 5",
+    "family": "Claude (Anthropic)",
+    "brief_expected": "GLM 5.3 Flash (GLM/Zhipu family)",
+    "deviation": "The brief registers this seat as GLM 5.3 Flash. The agent executing the brief is Claude Opus 5, so the seat is Claude-family. This matters for the calibration step and is stated in calibration_caveat."
+  },
+  "calibration_caveat": "The 390 reference decisions were made by Claude panels (two blind reviewers plus an arbiter, mostly Claude Opus 5). A Claude Opus 5 seat measured against them yields WITHIN-FAMILY reproducibility, not the cross-family agreement the maintainer ruling of 2026-09-25 asks for. Kappa from this calibration must not be read as evidence that a second family agrees: it bounds how much of the first panel output the same family reproduces at a later date, which is a weaker and different claim.",
+  "panel_rule": "Owner ruling 2026-09-25 #2: at least two model families judge the same rows independently and blind to each other; disagreements go to an arbiter from a third family; an unresolved row is INSUFFICIENT, never settled by vote. This is ONE seat, and nothing it decides may be applied to the corpus.",
+  "rubric": {
+    "choices": [
+      "SUPPORTS",
+      "ON_TOPIC_NOT_SUPPORTING",
+      "OFF_TOPIC",
+      "UNSURE"
+    ],
+    "semantics_verbatim_from_kit_readme": "SUPPORTS promotes the backfilled citation to `verified` (scored from now on); ON_TOPIC_NOT_SUPPORTING / OFF_TOPIC mark it `rejected` (excluded from scores, never resurrected by a re-verify); UNSURE leaves it untouched.",
+    "source": "runs/adjudication-kit-2026-09-23/README.md lines 19-21",
+    "design_class_items": "not part of this seat: the 2026-09-23 kit also carried 7 design-class items, which this round does not revisit"
+  },
+  "blinding": "The judge sees the evidence claim, the pathway one_line, the claimed tier, the candidate PMID, its title and its abstract. It never sees the retrieval cosine, any prior choice, or any prior note: those live in the *-key.json files, which a judging seat must not read.",
+  "batches": [
+    {
+      "file": "runs/adjudication-panel-2026-09-25/calibration-390.json",
+      "items": 389,
+      "sha256": "862f2e1fe2b483f0d35cacc870f7f53c285c188b1f4884f70eecaebc97e5ab6f",
+      "note": "the 390 ids the 2026-09-23 Claude panels decided; one no longer resolves to a citation on disk. Those citations are no longer in the backfilled state because the decisions were applied in August, so the batch is rebuilt from the recorded ids rather than from the current backfilled set."
+    },
+    {
+      "file": "runs/adjudication-panel-2026-09-25/band-838.json",
+      "items": 837,
+      "sha256": "961eba4ca3a8817a2053556fab6bb3d0f48d5701e4fdf9107990a188a50b997e",
+      "note": "every akagrid-origin backfilled citation not in the decided set"
+    }
+  ],
+  "keys_not_for_the_judge": [
+    "runs/adjudication-panel-2026-09-25/calibration-390-key.json",
+    "runs/adjudication-panel-2026-09-25/band-838-key.json"
+  ],
+  "outputs": {
+    "calibration_decisions": "runs/adjudication-panel-2026-09-25/decisions-opus-seat-calibration.json",
+    "band_decisions": "runs/adjudication-panel-2026-09-25/decisions-opus-seat-band.json",
+    "kappa": "runs/adjudication-panel-2026-09-25/calibration-vs-390.json"
+  },
+  "never": "tools/apply-adjudication.mjs is run dry-run only against these files; --apply is not run this round."
+}

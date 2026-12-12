@@ -1,0 +1,597 @@
+{
+ "patch_version": "1.1",
+ "compound": "Agmatine Sulfate",
+ "add_nodes": [
+  {
+   "id": "pn_Lingo1",
+   "label": "LINGO1",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": {
+    "gene": "HGNC:21205"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Leucine-rich repeat neuronal protein genetically linked to essential tremor and a negative regulator of neuronal survival/myelination; downregulated by agmatine in a harmaline ET model."
+  },
+  {
+   "id": "pn_tremor",
+   "label": "Anti-tremor effect (essential tremor)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Agmatine reduces harmaline-induced tremor duration and intensity (not frequency) in rats; two independent rodent studies. Mechanism: ↓Lingo-1 + anti-inflammatory + likely olivocerebellar NMDA/NO modulation."
+  },
+  {
+   "id": "pn_ET",
+   "label": "Essential tremor — investigational",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical (harmaline rat model) only; no human data."
+  },
+  {
+   "id": "pn_renoprotection",
+   "label": "Renoprotection / anti-fibrotic (nephrotoxicity)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Cadmium-nephrotoxicity rat study showed ↑Nrf2, ↓inflammation/apoptosis/fibrosis, but agmatine was tested ALONGSIDE vanillic acid and silver nanoparticles — contribution of agmatine alone cannot be isolated. Consistent with existing Nrf2 branch."
+  },
+  {
+   "id": "pn_intestine",
+   "label": "Intestinal epithelium (gut barrier)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Site of agmatine's anti-pyroptotic, NF-κB-suppressing protection in sepsis-induced intestinal injury."
+  },
+  {
+   "id": "pn_ISLR",
+   "label": "ISLR (immunoglobulin superfamily containing leucine-rich repeat)",
+   "layer": 3,
+   "kind": "transducer",
+   "primary_id": null,
+   "xrefs": {
+    "gene": "ISLR"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed upstream mediator through which agmatine suppresses NF-κB and intestinal pyroptosis in sepsis (single study)."
+  },
+  {
+   "id": "pn_sepsis",
+   "label": "Sepsis / sepsis-associated organ injury — investigational",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical; I2R-RSK2-NF-κB and ISLR-NF-κB-pyroptosis mechanisms across systemic and intestinal compartments. No human data."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p44",
+   "source": "agmatine",
+   "target": "pn_Lingo1",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "harmaline essential-tremor model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "cerebellum, harmaline ET model",
+    "citations": [
+     {
+      "id": "PMID:39779480",
+      "title": "Therapeutic Potential of Agmatine in Essential Tremor Through Regulation of Lingo-1 and Inflammatory Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p45",
+   "source": "pn_Lingo1",
+   "target": "pn_tremor",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Lingo-1 upregulation promotes tremor pathology; agmatine reduces it",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ET model",
+    "citations": [
+     {
+      "id": "PMID:39779480",
+      "title": "Therapeutic Potential of Agmatine in Essential Tremor Through Regulation of Lingo-1 and Inflammatory Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Lower Lingo-1 (anti-tremor). Directionality: high Lingo-1 is pro-tremor, so its suppression improves the phenotype."
+  },
+  {
+   "id": "p46",
+   "source": "agmatine",
+   "target": "pn_tremor",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "tremor readout",
+    "value": "↓duration & intensity, frequency unchanged",
+    "unit": null,
+    "assay": "harmaline tremor scoring",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "pretreatment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Lingo-1 + anti-inflammatory pathways",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "harmaline ET model",
+    "citations": [
+     {
+      "id": "PMID:33838255",
+      "title": "Agmatine has beneficial effect on harmaline-induced essential tremor in rat",
+      "year": 2021
+     },
+     {
+      "id": "PMID:39779480",
+      "title": "Therapeutic Potential of Agmatine in Essential Tremor Through Regulation of Lingo-1 and Inflammatory Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Two independent rodent studies; harmaline model is NMDA/olivocerebellar-driven, consistent with agmatine's NMDA/NO actions."
+  },
+  {
+   "id": "p47",
+   "source": "pn_tremor",
+   "target": "pn_ET",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "harmaline ET model",
+    "citations": [
+     {
+      "id": "PMID:33838255",
+      "title": "Agmatine has beneficial effect on harmaline-induced essential tremor in rat",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p48",
+   "source": "anti_neuroinflammation",
+   "target": "pn_tremor",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ET model, ↓proinflammatory markers",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ET model",
+    "citations": [
+     {
+      "id": "PMID:39779480",
+      "title": "Therapeutic Potential of Agmatine in Essential Tremor Through Regulation of Lingo-1 and Inflammatory Pathways",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced neuroinflammation contributes to anti-tremor effect."
+  },
+  {
+   "id": "p49",
+   "source": "antioxidant_defense",
+   "target": "pn_renoprotection",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cadmium nephrotoxicity; COMBINATION with vanillic acid + AgNPs",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Nrf2/HO-1",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "cadmium-induced nephrotoxicity",
+    "citations": [
+     {
+      "id": "PMID:42214831",
+      "title": "Vanillic acid, agmatine, and silver nanoparticles enhanced Nrf2 pathway and inhibited inflammatory, apoptotic, and fibrotic signaling in cadmium-induced nephrotoxicity in rats",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "LOW confidence: co-administered blend; agmatine-only effect not isolable in the retrieved excerpt. Corroborates the existing Nrf2/antioxidant branch rather than establishing a novel mechanism."
+  },
+  {
+   "id": "p50",
+   "source": "agmatine",
+   "target": "pn_ISLR",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sepsis-induced intestinal injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "sepsis intestinal injury model",
+    "citations": [
+     {
+      "id": "PMID:41500685",
+      "title": "Agmatine alleviates sepsis-induced intestinal injury by modulating the nuclear factor-κB signaling pathway through immunoglobulin superfamily containing leucine rich repeat to suppress intestinal pyroptosis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ISLR proposed as the upstream node linking agmatine to NF-κB suppression in gut."
+  },
+  {
+   "id": "p51",
+   "source": "pn_ISLR",
+   "target": "NFkB",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sepsis intestine",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "sepsis intestinal injury",
+    "citations": [
+     {
+      "id": "PMID:41500685",
+      "title": "Agmatine alleviates sepsis-induced intestinal injury by modulating the nuclear factor-κB signaling pathway through immunoglobulin superfamily containing leucine rich repeat to suppress intestinal pyroptosis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Extends existing NF-κB suppression to the intestinal compartment (distinct from I2R-RSK2 axis, e31)."
+  },
+  {
+   "id": "p52",
+   "source": "NFkB",
+   "target": "pn_intestine",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sepsis; suppresses intestinal pyroptosis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NLRP3/caspase-1 pyroptosis",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "sepsis intestinal injury",
+    "citations": [
+     {
+      "id": "PMID:41500685",
+      "title": "Agmatine alleviates sepsis-induced intestinal injury by modulating the nuclear factor-κB signaling pathway through immunoglobulin superfamily containing leucine rich repeat to suppress intestinal pyroptosis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p53",
+   "source": "pn_intestine",
+   "target": "pn_sepsis",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "sepsis",
+    "citations": [
+     {
+      "id": "PMID:41500685",
+      "title": "Agmatine alleviates sepsis-induced intestinal injury by modulating the nuclear factor-κB signaling pathway through immunoglobulin superfamily containing leucine rich repeat to suppress intestinal pyroptosis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Complements systemic sepsis protection already captured by I2R-RSK2-NF-κB axis (e26/e31)."
+  },
+  {
+   "id": "p54",
+   "source": "pn_anticonvulsant",
+   "target": "pn_SUD",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ethanol withdrawal audiogenic seizures",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NMDA antagonism + reduced withdrawal hyperexcitability",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ethanol withdrawal audiogenic seizure model",
+    "citations": [
+     {
+      "id": "PMID:41082970",
+      "title": "Agmatine attenuates ethanol withdrawal induced audiogenic seizures in rats",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Bridges anticonvulsant (pn_anticonvulsant) and anti-addiction (pn_antiaddiction/pn_SUD) branches — ethanol-withdrawal seizure protection."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "42214831",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agmatine is a named agent in a cadmium-nephrotoxicity rat study (E3) showing Nrf2 induction and anti-inflammatory/anti-apoptotic/anti-fibrotic effects. Added as a LOW-confidence renoprotection node because it was tested as a combination (vanillic acid + AgNPs), so agmatine's independent contribution is not isolable; used only to corroborate the existing Nrf2/antioxidant branch."
+  },
+  {
+   "pmid": "39779480",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agmatine-specific rodent essential-tremor study (E3); supports new anti-tremor phenotype, Lingo-1 downregulation, and anti-inflammatory tremor mechanism."
+  },
+  {
+   "pmid": "33838255",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agmatine-specific harmaline ET rat study (E3); independently corroborates the anti-tremor phenotype (↓duration/intensity, frequency unchanged)."
+  },
+  {
+   "pmid": "41563683",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Polyhexamethylene guanidine hydrochloride, a different guanidine-containing polymer; not agmatine. Results do not transfer."
+  },
+  {
+   "pmid": "31661648",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Guanidine-chitosan hydrogel delivering curcumin; the antidepressant effect is curcumin's, not agmatine's. Not this compound."
+  },
+  {
+   "pmid": "8193602",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Guanidine hydrochloride (uremic toxin) transaminase study; a different compound. Does not transfer to agmatine."
+  },
+  {
+   "pmid": "33237283",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Bacterial guanidine riboswitches; concerns free guanidine biology, not agmatine pharmacology."
+  },
+  {
+   "pmid": "28001368",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Bacterial guanidine riboswitch validation; free guanidine, not agmatine."
+  },
+  {
+   "pmid": "8324013",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "A naphthylguanidine PCP-site NMDA photoaffinity ligand; a distinct designed compound, not agmatine. Note: agmatine's own NMDA block is already captured (e7)."
+  },
+  {
+   "pmid": "30965821",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Polyhexamethylene/polyoctamethylene guanidine biocidal polymers and membranes; not agmatine."
+  },
+  {
+   "pmid": "33236895",
+   "used": false,
+   "access": "title_only",
+   "reason": "Fourth guanidine riboswitch class in bacteria; free guanidine biology, not agmatine."
+  },
+  {
+   "pmid": "32812074",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Agmatine appears as a fungal polyamine in Fusarium nitrogen metabolism/trichothecene regulation; microbial context with no mammalian biopharmacology relevance to this graph."
+  },
+  {
+   "pmid": "41500685",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agmatine-specific sepsis intestinal-injury rat study (E3); supports new gut branch (ISLR → NF-κB suppression → reduced intestinal pyroptosis) and a sepsis indication, extending the existing NF-κB/anti-inflammatory mechanism to the intestinal compartment."
+  },
+  {
+   "pmid": "41082970",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agmatine-specific rat study (E3) showing attenuation of ethanol-withdrawal audiogenic seizures; bridges the existing anticonvulsant and anti-addiction branches."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Human tremor / essential tremor data for agmatine",
+   "detail": "The two ET papers are rodent (harmaline model) only; no human tremor trial retrieved. Anti-tremor branch remains preclinical."
+  },
+  {
+   "topic": "Isolated (monotherapy) agmatine renoprotection",
+   "detail": "The nephrotoxicity paper used agmatine in a three-agent combination; no agmatine-only nephroprotection dose-response was isolable from the excerpt."
+  },
+  {
+   "topic": "Molecular identity/validation of ISLR as an agmatine effector",
+   "detail": "ISLR-mediated NF-κB suppression rests on a single 2025 study; no confirmatory or mechanistic (knockout/knockdown) work found, so pn_ISLR is graded low-confidence/tentative."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

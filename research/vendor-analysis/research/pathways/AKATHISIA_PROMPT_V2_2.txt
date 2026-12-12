@@ -1,0 +1,23 @@
+Akathisia and extrapyramidal relevance of {{NAME}}. Mechanism research only; no dosing guidance.
+
+A compact mechanism graph of {{NAME}} from an earlier analysis follows (node ids are ours; use them to anchor mechanisms):
+{{GRAPH}}
+
+Research interest: specific mechanisms (receptors, proteins, circuits) and biomarkers relevant to akathisia, above all akathisia that persists after the causative drug is stopped, and to the other drug-induced movement disorders. Comparisons of which drug causes less akathisia are out of scope.
+
+Search the literature on akathisia, motor restlessness, tardive and withdrawal-emergent syndromes, dystonia, dyskinesia and drug-induced parkinsonism in relation to this compound, its targets and its class. Report what the sources document, in whichever direction they point; do not state a direction the sources do not state. An empty record is a valid answer.
+
+Return exactly one fenced ```json block:
+{"akathisia_version":"2.2","compound":"<name>",
+"eps_inventory":[{"condition":"as named in the source","what_is_documented":"","states":[],"grade":"","citations":[],"inferred":false}],
+"states":{
+"acute":{"evidence_status":"","findings":[{"finding":"what the source reports","context":{"population":"","scale":"","latency":"","reversibility":"","phenomenology":""},"grade":"","citations":[],"inferred":false}]},
+"tardive":{"evidence_status":"","findings":[]},
+"withdrawal":{"evidence_status":"","findings":[]},
+"chronic_persistent":{"evidence_status":"","findings":[]}},
+"mechanisms":[{"chain":"plain-language mechanism","node_ids":[],"states":[],"grade":"","citations":[],"inferred":false}],
+"biomarkers":[{"marker":"","measure":"","rationale":"","grade":"","citations":[]}],
+"human_reports":[{"type":"RCT|cohort|case_series|case_report|pharmacovigilance","finding":"","citations":[]}],
+"open_questions":[{"question":"what the evidence leaves open, including any testable repurposing hypothesis","study_that_would_answer_it":""}]}
+
+Rules. States (Sachdev): acute = onset within weeks of starting or raising the drug; tardive = late onset, worse on dose reduction and transiently better on increase; withdrawal = emerging within about two weeks of reducing or stopping the drug, including persistence for months or longer; chronic_persistent = lasting over three months whether or not the drug continues. A finding may sit under several states. evidence_status: documented = sourced findings; insufficient = some data, too sparse to read; studied_not_found = the question was asked of adequate sources — trials, registries, pharmacovigilance disproportionality, safety databases — and the answer was no; the absence itself is the finding, and every search it rests on is cited; conflicting = sources disagree (give each side as a finding); not_studied = nothing located and nothing citable about the absence — the findings array stays empty (what you searched for and did not find goes in open_questions, not in findings). A finding that documents an absence may carry "absence": true. context fields only when the source reports them; phenomenology = objective, subjective-only, or both. Citations {"id","title","year"}: exact title mandatory, id "PMID:n" or "DOI:x" or null if unsure; never invent a paper. Grades: E1 human RCT/meta-analysis, E2 human mechanistic, E3 in vivo animal, E4 in vitro, E5 computational, E6 inferred (inferred:true, chain through node ids). node_ids only from the graph above. At most six mechanisms, four biomarkers, three open questions. Then at most three plain summary lines.

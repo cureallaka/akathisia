@@ -1,0 +1,508 @@
+{
+ "patch_version": "1.0",
+ "compound": "Naltrexone hydrochloride",
+ "add_nodes": [
+  {
+   "id": "pn_sib",
+   "label": "Self-injurious behavior (SIB, psychiatric)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed reduction of SIB by blocking endogenous-opioid positive reinforcement of self-injury. Evidence here is a single case report only; distinct from, but mechanistically overlapping with, the BPD dissociation/self-injury node (pn_bpd)."
+  },
+  {
+   "id": "pn_cannabis",
+   "label": "Enhanced cannabis subjective effects (paradoxical interaction)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In heavy cannabis users, naltrexone alone reduced 'Liking', but under active cannabis it INCREASED cannabis 'High/Good/Liking/Take Again' — a dose/context-dependent paradox opposite to its reward-blunting effect."
+  },
+  {
+   "id": "pn_mud",
+   "label": "Methamphetamine use disorder (investigational, with bupropion)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "ADAPT-2 RCT: extended-release injectable naltrexone + extended-release bupropion produced a small but significant response (weighted response ~13.6% vs 2.5% placebo). Effect requires the bupropion combination."
+  },
+  {
+   "id": "pn_emt",
+   "label": "Epithelial–mesenchymal transition / pro-malignant behavior",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0001837",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Successive (continuous) naltrexone exposure induced EMT and enhanced migration/invasion/proliferation in bladder cancer cells in vitro — OPPOSITE direction to the intermittent OGF–OGFr antiproliferative branch (e37/e38)."
+  },
+  {
+   "id": "pn_bladder_ca",
+   "label": "Bladder cancer progression (context-dependent, preclinical)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In vitro only; continuous naltrexone facilitated malignant behavior of bladder cancer cells. No human/clinical signal; flagged because it opposes the antitumor OGFr narrative."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p51",
+   "source": "cmpd",
+   "target": "kor",
+   "type": "antagonist",
+   "sign": -1,
+   "quant": {
+    "metric": "blockade of salvinorin-A subjective/cardiovascular/neuroendocrine effects",
+    "value": "effectively blocked",
+    "unit": null,
+    "assay": "human challenge (κ-agonist salvinorin-A)",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "5-HT2A (ketanserin had no effect)",
+    "note": "confirms effect is κ-opioid, not serotonergic"
+   },
+   "condition": {
+    "applies_when": "in vivo human, κ-agonist challenge",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "placebo-controlled crossover challenge",
+    "citations": [
+     {
+      "id": "PMID:26874330",
+      "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Upgrades the κ-antagonism claim from class-level/high-exposure inference to direct human functional confirmation; ketanserin negative control excludes 5-HT2A mediation."
+  },
+  {
+   "id": "p52",
+   "source": "pn_impulsivity",
+   "target": "pn_sib",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "psychiatric self-injury, off-label",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "blockade of endogenous-opioid positive reinforcement of self-injury",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "single case report",
+    "citations": [
+     {
+      "id": "PMID:11240582",
+      "title": "Naltrexone as a treatment of self-injurious behavior--a case report",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "n=1 case report — graded E2 (uncontrolled human) but very low salience; overlaps mechanistically with pn_bpd self-injury."
+  },
+  {
+   "id": "p53",
+   "source": "cmpd",
+   "target": "pn_cannabis",
+   "type": "worsens",
+   "sign": 1,
+   "quant": {
+    "metric": "cannabis subjective ratings under active-cannabis condition",
+    "value": "increased High/Good/Liking/Take Again",
+    "unit": null,
+    "assay": "human laboratory self-administration",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "naltrexone co-administered with active cannabis (heavy users)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "within-subject laboratory trial",
+    "citations": [
+     {
+      "id": "PMID:20490465",
+      "title": "Opioid antagonism enhances marijuana's effects in heavy marijuana smokers",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical interaction: condition-disjoint from the reward-blunting p35 edge (naltrexone ALONE reduced 'Liking' in the same study)."
+  },
+  {
+   "id": "p54",
+   "source": "cmpd",
+   "target": "pn_mud",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "weighted response (neg. urine methamphetamine)",
+    "value": "13.6 vs 2.5",
+    "unit": "% (combination vs placebo)",
+    "assay": "ADAPT-2 RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "extended-release injectable naltrexone + extended-release bupropion",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "multisite randomized placebo-controlled trial",
+    "citations": [
+     {
+      "id": "PMID:33497547",
+      "title": "Bupropion and Naltrexone in Methamphetamine Use Disorder",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": true,
+   "notes": "Effect is small but statistically significant and requires the naltrexone/bupropion combination; naltrexone alone untested for this indication."
+  },
+  {
+   "id": "p55",
+   "source": "cmpd",
+   "target": "pn_emt",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "EMT induction / migration-invasion-proliferation",
+    "value": "facilitated",
+    "unit": null,
+    "assay": "bladder cancer cell lines",
+    "species": "human cell"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "successive/continuous exposure, in vitro",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "continuous OGF–OGFr axis blockade (opposite to intermittent antiproliferative effect)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "bladder cancer cell culture",
+    "citations": [
+     {
+      "id": "PMID:33410473",
+      "title": "Successive treatment with naltrexone induces epithelial-mesenchymal transition and facilitates the malignant biological behaviors of bladder cancer cells",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific cell-culture support for the previously-noted continuous-blockade pro-proliferative effect (reconciled against e37/e38 OGFr antiproliferative branch by dosing schedule)."
+  },
+  {
+   "id": "p56",
+   "source": "pn_emt",
+   "target": "pn_bladder_ca",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell",
+    "system": "bladder cancer cell culture",
+    "citations": [
+     {
+      "id": "PMID:33410473",
+      "title": "Successive treatment with naltrexone induces epithelial-mesenchymal transition and facilitates the malignant biological behaviors of bladder cancer cells",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical; no confirmed human oncologic signal."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p45",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:8570775",
+     "title": "Low-dose naltrexone effects on plasma chemistries and clinical symptoms in autism: a double-blind, placebo-controlled study",
+     "year": 1995
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:8570775",
+     "title": "Low-dose naltrexone effects on plasma chemistries and clinical symptoms in autism: a double-blind, placebo-controlled study",
+     "year": 1995
+    },
+    {
+     "id": "PMID:9394942",
+     "title": "Naltrexone in young autistic children: replication study and learning measures",
+     "year": 1997
+    }
+   ],
+   "reason": "Add a second controlled pediatric trial supporting the autism edge; both show only modest behavioral benefit.",
+   "citations": [
+    {
+     "id": "PMID:9394942",
+     "title": "Naltrexone in young autistic children: replication study and learning measures",
+     "year": 1997
+    }
+   ]
+  },
+  {
+   "target": "p45",
+   "field": "notes",
+   "from": "Only modest benefit, marginally over placebo, related to plasma chemical profile; graded E2 due to small size.",
+   "to": "Only modest behavioral benefit (improvement in ~11/24 children in the 1997 replication; marginal over placebo in the 1995 study), and learning measures did NOT improve. Graded E2 due to small size.",
+   "reason": "Incorporate the 1997 replication finding that behavior improved modestly but learning did not.",
+   "citations": [
+    {
+     "id": "PMID:9394942",
+     "title": "Naltrexone in young autistic children: replication study and learning measures",
+     "year": 1997
+    }
+   ]
+  },
+  {
+   "target": "p35",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Anhedonia to music and mu-opioids: Evidence from the administration of naltrexone",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "Pharmacological investigations of effort-based decision-making in humans: Naltrexone and nicotine",
+     "year": 2022
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Anhedonia to music and mu-opioids: Evidence from the administration of naltrexone",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "Pharmacological investigations of effort-based decision-making in humans: Naltrexone and nicotine",
+     "year": 2022
+    },
+    {
+     "id": "PMID:20490465",
+     "title": "Opioid antagonism enhances marijuana's effects in heavy marijuana smokers",
+     "year": 2010
+    }
+   ],
+   "reason": "Naltrexone alone reduced 'Liking'/'Take Again'/'Stimulated' in heavy cannabis users — additional human support for μ-mediated reduction of hedonic 'liking'.",
+   "citations": [
+    {
+     "id": "PMID:20490465",
+     "title": "Opioid antagonism enhances marijuana's effects in heavy marijuana smokers",
+     "year": 2010
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Hepatotoxicity of naltrexone",
+   "detail": "PMID:7983232 reports LACK of hepatotoxicity at therapeutic dose over 12 weeks — a reassuring negative. Not added as a positive edge; it would, however, qualify any dose-related transaminase-elevation adverse edge to high-dose exposure only. Recorded so the negative is distinguishable from not-looking."
+  },
+  {
+   "topic": "Cholestatic/uremic pruritus as an opioid-antagonist indication",
+   "detail": "PMID:38809527 (Chronic Pruritus, JAMA) is a review, not primary evidence; opioid antagonists are discussed for pruritus but no naltrexone-specific primary trial was in this set, so no pruritus node was added."
+  },
+  {
+   "topic": "Complex regional pain syndrome / LDN",
+   "detail": "PMID:34165690 is a narrative review (title only); no primary naltrexone data extractable. Not used."
+  },
+  {
+   "topic": "Pathological hoarding",
+   "detail": "PMID:26213378 is a meta-analysis of hoarding pharmacotherapy generally (predominantly serotonergic agents); not naltrexone-specific, so results do not transfer to this compound."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:26874330",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human placebo-controlled challenge: naltrexone (not ketanserin) blocked the κ-agonist salvinorin-A's subjective/cardiovascular/neuroendocrine effects. Direct in-human confirmation of κ-opioid antagonism; added as edge p51 (E2), upgrading a class-level claim."
+  },
+  {
+   "pmid": "PMID:35076607",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of the naltrexone implant — not primary evidence. Anhedonia/negative-symptom concern already captured (p35/pn_anhedonia)."
+  },
+  {
+   "pmid": "PMID:3517082",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "About clonidine; naltrexone mentioned only as the transition target after detox. Different compound — does not transfer."
+  },
+  {
+   "pmid": "PMID:11240582",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Single case report of naltrexone reducing self-injurious behavior. Added minor edge p52 to new pn_sib node, graded E2 (uncontrolled human) with very low salience."
+  },
+  {
+   "pmid": "PMID:9394942",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Controlled pediatric trial: modest behavioral improvement, no learning gain, in autistic children. Added as citation to the autism edge p45 and incorporated into its notes (E2)."
+  },
+  {
+   "pmid": "PMID:20490465",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human laboratory trial: naltrexone alone reduced 'Liking' (supports p35) but enhanced cannabis's subjective effects under active-cannabis conditions. Added citation to p35 and new paradoxical-interaction edge p53 (E2)."
+  },
+  {
+   "pmid": "PMID:20232494",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of alcoholism pharmacotherapies — not primary evidence."
+  },
+  {
+   "pmid": "PMID:38015216",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "JAMA obesity-management review — not primary evidence; the naltrexone/bupropion obesity branch is already supported by primary trials."
+  },
+  {
+   "pmid": "PMID:33497547",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "ADAPT-2 RCT: naltrexone + bupropion produced a small significant response in methamphetamine use disorder. Added new indication node pn_mud and edge p54 (E1, blend-emergent)."
+  },
+  {
+   "pmid": "PMID:7983232",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Reports LACK of hepatotoxicity at therapeutic dose — an absence-of-effect finding. Recorded in searched_not_found; would qualify any high-dose hepatotoxicity edge to high exposure rather than create a new positive edge."
+  },
+  {
+   "pmid": "PMID:34165690",
+   "used": false,
+   "access": "title_only",
+   "reason": "CRPS review — not primary evidence; no extractable naltrexone-specific result."
+  },
+  {
+   "pmid": "PMID:38809527",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Chronic pruritus review — not primary evidence. Pruritus noted in searched_not_found as a plausible opioid-antagonist use lacking primary data here."
+  },
+  {
+   "pmid": "PMID:26213378",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Meta-analysis of hoarding pharmacotherapy generally (not naltrexone-specific); results do not transfer to this compound."
+  },
+  {
+   "pmid": "PMID:38740499",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study protocol only (post-COVID fatigue), no outcomes reported — no primary evidence, consistent with handling of the fibromyalgia protocol."
+  },
+  {
+   "pmid": "PMID:33410473",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro bladder cancer study: successive (continuous) naltrexone induced EMT and malignant behaviors. Added pn_emt/pn_bladder_ca and edges p55/p56 (E4), reconciling with the continuous-vs-intermittent OGFr note."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

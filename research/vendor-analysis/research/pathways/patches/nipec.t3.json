@@ -1,0 +1,367 @@
+{
+ "patch_version": "1.0",
+ "compound": "Nipecotic acid (piperidine-3-carboxylic acid) + n-butyl ester prodrug",
+ "add_nodes": [
+  {
+   "id": "pn_reward",
+   "label": "Mesolimbic reward / reward-motivated behavior (ethanol & drug seeking)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Class (tiagabine) data: subcutaneous tiagabine reduced both appetitive (lever responding) and consummatory (fountain contacts) behavior for 12% ethanol reward in food-restricted C57BL/6 mice under acute and chronic regimens. Addresses the reward/motivation gap flagged in the prior audit; mechanistically consistent with GABAergic suppression of striatal/mesolimbic dopamine release (pn_da_release)."
+  },
+  {
+   "id": "pn_aud",
+   "label": "Alcohol use disorder / reduction of ethanol reward (investigational, animal)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "OVERFLOW (exceeds L10 display cap of 8). Mechanistic/animal rationale only (tiagabine ethanol-reward reduction in mice); no human AUD trial retrieved for the class or compound."
+  },
+  {
+   "id": "pn_b0at2",
+   "label": "Neutral amino-acid transporter B0AT2 (SLC6A15)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q9H2J7",
+   "xrefs": {
+    "HGNC": "SLC6A15"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Off-target of the DERIVATIVE tiagabine (not shown for nipecotic acid): structure-guided screen identified tiagabine as a B0AT2 inhibitor. Flagged as tiagabine-specific — a molecular property of the ring-substituted derivative that may NOT transfer to the parent nipecotic acid; included for class completeness."
+  },
+  {
+   "id": "pn_sep_human",
+   "label": "Enhanced human cortical GABAergic inhibition (somatosensory-evoked-potential biomarker)",
+   "layer": 8,
+   "kind": "circuit",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Human mechanistic biomarker: single oral dose of tiagabine in 6 healthy volunteers increased parietal P24, frontal N24 and central P22 SEP component amplitudes, reflecting augmented GABAergic shaping of cortical somatosensory responses. First human-level evidence node for the class's cortical inhibitory action."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p21",
+   "source": "n9_inhtone",
+   "target": "pn_reward",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine) systemic dosing, acute and chronic",
+    "route": "SC",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "operant ethanol self-administration (C57BL/6)",
+    "citations": [
+     {
+      "id": "PMID:15765538",
+      "title": "Tiagabine reduces ethanol reward in C57BL/6 mice under acute and chronic administration regimens",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Enhanced GABAergic tone reduces reward-motivated ethanol seeking and intake; fills reward/motivation gap."
+  },
+  {
+   "id": "p22",
+   "source": "pn_reward",
+   "target": "pn_aud",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "operant ethanol self-administration",
+    "citations": [
+     {
+      "id": "PMID:15765538",
+      "title": "Tiagabine reduces ethanol reward in C57BL/6 mice under acute and chronic administration regimens",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Animal-only investigational signal for reducing ethanol reward; no human data."
+  },
+  {
+   "id": "p23",
+   "source": "n0_tiag",
+   "target": "pn_b0at2",
+   "type": "transporter_inhibition",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "tiagabine (derivative) only; not demonstrated for nipecotic acid",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "structure-guided in vitro inhibitor discovery (B0AT2/SLC6A15)",
+    "citations": [
+     {
+      "id": "PMID:39729024",
+      "title": "Insight into the Structure of the Neutral Amino Acid Transporter B0AT2 Enabled the Discovery of Tiagabine as an Inhibitor",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tiagabine-specific SLC6 off-target; extends the non-GABA SLC6 off-target theme but is a property of the derivative, not confirmed for the parent."
+  },
+  {
+   "id": "p24",
+   "source": "n4_exgaba",
+   "target": "pn_sep_human",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "SEP component amplitude (P24/N24/P22)",
+    "value": null,
+    "unit": "significant increase after single oral tiagabine",
+    "assay": "somatosensory evoked potentials",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine) single-dose human",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "uncontrolled before/after SEP study, 6 healthy volunteers",
+    "citations": [
+     {
+      "id": "PMID:11976045",
+      "title": "Contribution of GABAergic cortical circuitry in shaping somatosensory evoked scalp responses: specific changes after single-dose administration of tiagabine",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human mechanistic confirmation that GAT1 blockade augments cortical GABAergic inhibition; small uncontrolled study, graded E2."
+  },
+  {
+   "id": "p25",
+   "source": "pn_da_release",
+   "target": "pn_reward",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "mechanistic synthesis (GABA-mediated striatal DA suppression + behavioral ethanol-reward reduction)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inferred bridge: GABA-mediated suppression of striatal/mesolimbic dopamine release (pn_da_release, direct NPA data) is the plausible substrate for reduced reward-motivated behavior; no single study tests the causal link directly, hence E6/inferred."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p17",
+   "field": "evidence.citations",
+   "from": "human/rodent citations without dedicated tiagabine SWD animal study",
+   "to": "add direct tiagabine rat spike-wave study",
+   "reason": "Primary animal evidence directly supports the paradoxical absence/spike-wave aggravation edge: tiagabine dose-dependently increased both the number and mean duration of spike-wave discharges in rats, with EEG/behavioral correlates.",
+   "citations": [
+    {
+     "id": "PMID:7588592",
+     "title": "Effects of the GABA-uptake inhibitor tiagabine on electroencephalogram, spike-wave discharges and behaviour of rats",
+     "year": 1995
+    }
+   ]
+  },
+  {
+   "target": "e12",
+   "field": "evidence.citations",
+   "from": "SLC-ome review only (secondary source)",
+   "to": "add direct nipecotic-acid functional primary evidence",
+   "reason": "Replaces reliance on a review with primary parent-compound data: nipecotic acid, as an uptake blocker, prevents fading of the GABA effect — direct ex vivo functional demonstration that uptake blockade prolongs/augments GABAergic action.",
+   "citations": [
+    {
+     "id": "PMID:3008910",
+     "title": "Nipecotic acid, an uptake blocker, prevents fading of the gamma-aminobutyric acid effect",
+     "year": 1986
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "15951655",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review/commentary stating tiagabine's role in chronic pain 'has yet to be investigated' — not primary evidence and reports no result; excluded."
+  },
+  {
+   "pmid": "21840821",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "About lurasidone and its metabolite; unrelated compound. The 'parent compound' phrasing is a mechanical term match only."
+  },
+  {
+   "pmid": "41076010",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Tiagabine studied only in COMBINATION with brivaracetam in the kainic-acid model; antiepileptogenic/neuroinflammatory effects cannot be cleanly attributed to the class member alone."
+  },
+  {
+   "pmid": "15765538",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study of class member tiagabine showing reduced ethanol reward (appetitive + consummatory); supports new reward phenotype (pn_reward), AUD indication (pn_aud) and edges p21/p22."
+  },
+  {
+   "pmid": "11976045",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small uncontrolled human (6 volunteers) mechanistic study of class member tiagabine showing increased SEP amplitudes; graded E2, supports human cortical GABAergic-inhibition node pn_sep_human and edge p24."
+  },
+  {
+   "pmid": "8764759",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of tramadol/opioid pharmacology; unrelated compound. 'Parent compound' is an incidental term match."
+  },
+  {
+   "pmid": "984803",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Amphotericin B methyl ester toxicology; unrelated compound. Mechanical match on 'ester'/'parent compound' only."
+  },
+  {
+   "pmid": "7588592",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study of class member tiagabine showing dose-dependent increase in spike-wave discharge number and duration; corroborates paradoxical absence-aggravation edge p17 with direct primary data."
+  },
+  {
+   "pmid": "30067941",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "3-TFMPP (piperazine) derivatives and dopaminergic neurotoxicity; unrelated compounds. 'Parent compound' term match only."
+  },
+  {
+   "pmid": "39729024",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro (E4) identification of class member tiagabine as a B0AT2 (SLC6A15) inhibitor; added as a tiagabine-specific off-target (pn_b0at2, edge p23), flagged as possibly non-transferable to the parent."
+  },
+  {
+   "pmid": "31843812",
+   "used": false,
+   "access": "title_only",
+   "reason": "Isobolographic combination study focused on neurosteroids (brexanolone/ganaxolone) with tiagabine as comparator; tiagabine's standalone antiseizure activity is already represented and the combination confounds attribution."
+  },
+  {
+   "pmid": "3008910",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nipecotic-acid primary evidence (E4, ex vivo): uptake blockade prevents fading of the GABA effect; added as a primary-source citation to the reuptake→extracellular-GABA edge e12."
+  },
+  {
+   "pmid": "8642555",
+   "used": false,
+   "access": "title_only",
+   "reason": "Aminoalkylindole cannabinoid-receptor affinity ligands; unrelated compounds and target."
+  },
+  {
+   "pmid": "15081025",
+   "used": false,
+   "access": "title_only",
+   "reason": "SpAMDA 5-HT2A receptor affinity (antipsychotic chemistry); unrelated compound and target."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior audit entry on reward/anhedonia/amotivation",
+   "detail": "The previous patch stated no behavioral study confirms a reward/motivation effect. This is now partially corrected: tiagabine (class member) reduces ethanol reward-motivated behavior in mice (PMID:15765538, E3). Still NOT found: any study of anhedonia, amotivation, compulsivity, or motor side effects (akathisia/EPS/dyskinesia) for nipecotic acid or the class — those remain E6 inferences."
+  },
+  {
+   "topic": "CORRECTION/extension to prior entry on amino-acid-transporter off-targets",
+   "detail": "Tiagabine inhibits B0AT2/SLC6A15 (PMID:39729024, E4), extending the non-GABA SLC6 off-target set (previously TauT/proline/β-alanine). Flagged as a tiagabine-specific property not shown for the parent nipecotic acid."
+  },
+  {
+   "topic": "Direct human trial of nipecotic acid or n-butyl nipecotate for any indication",
+   "detail": "None of the supplied papers (and none retrieved) report a human study of the parent compound or its butyl ester; all human-level evidence maps to the derivative tiagabine. Human efficacy/safety of the actual compound remains unestablished."
+  },
+  {
+   "topic": "Nipecotic-acid effect on chronic-pain endpoints",
+   "detail": "The only pain-relevant paper (PMID:15951655) is a review that explicitly notes tiagabine's chronic-pain utility was uninvestigated; no primary analgesia data for the compound or class were added from this paper (prior graph retains animal-only pn_analgesia edge e22)."
+  },
+  {
+   "topic": "Serotonergic/cannabinoid/opioid receptor activity of nipecotic acid",
+   "detail": "Papers touching 5-HT2A (PMID:15081025), cannabinoid (PMID:8642555) and opioid (PMID:8764759) pharmacology all concern unrelated compounds; no evidence of nipecotic-acid activity at these receptors was found."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

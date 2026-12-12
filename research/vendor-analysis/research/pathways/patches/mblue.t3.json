@@ -1,0 +1,387 @@
+{
+ "patch_version": "1.0",
+ "compound": "Methylene blue (methylthioninium chloride), solution",
+ "add_nodes": [
+  {
+   "id": "pn_pod",
+   "label": "Postoperative delirium (reduction)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MedDRA:10012218",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Intraoperative IV MB reduced POD incidence in pancreatic/major abdominal surgery; trial pre-specified inflammatory biomarkers as candidate mediators (consistent with MB NF-κB/anti-inflammatory branch)."
+  },
+  {
+   "id": "pn_sperm",
+   "label": "Reduced sperm motility (ex vivo)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Human sperm exposed to MB in vitro; direction (decrease) inferred from title-only access and typical redox-dye effect — not confirmed from full text. Reproductive/andrology relevance."
+  },
+  {
+   "id": "pn_na_photodamage",
+   "label": "Nucleic-acid photo-oxidation / DNA intercalation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": [
+    "GO:0006281"
+   ],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "MB intercalates DNA (base-pair-dependent triplet photophysics) and on photoactivation generates singlet oxygen damaging viral/microbial nucleic acid; mechanistic basis for photodynamic/virucidal uses."
+  },
+  {
+   "id": "pn_blood_pathogen",
+   "label": "Photodynamic pathogen reduction of plasma/blood products",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "MB + visible light inactivates enveloped viruses (e.g., HIV-1) via nucleic-acid/envelope photodamage; basis of MB-light plasma pathogen-reduction systems."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p55",
+   "source": "mb",
+   "target": "pn_pod",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "POD incidence",
+    "value": null,
+    "unit": "reduced vs placebo (RCT)",
+    "assay": "randomized controlled trial, pancreatic surgery",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "major abdominal/pancreatic surgery",
+    "route": "intravenous",
+    "dose_threshold": "intraoperative infusion"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized controlled trial",
+    "citations": [
+     {
+      "id": "PMID:41176956",
+      "title": "Intraoperative methylene blue infusion reduces postoperative delirium in patients undergoing pancreatic surgery: A randomized controlled clinical trial",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "New investigational clinical use; proposed inflammatory-biomarker mediation aligns with MB anti-inflammatory (NF-κB/inflammasome) branch."
+  },
+  {
+   "id": "p56",
+   "source": "mb",
+   "target": "pn_sperm",
+   "type": "causes",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "direct exposure to semen/sperm",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "ex vivo spermatozoa",
+    "citations": [
+     {
+      "id": "PMID:9886615",
+      "title": "Effect of methylene blue, indigo carmine, and Renografin on human sperm motility",
+      "year": 1999
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Title-only access: a motility effect is documented but the sign is inferred (typical direction) and should be confirmed against full text before relying on it."
+  },
+  {
+   "id": "p57",
+   "source": "mb",
+   "target": "pn_na_photodamage",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "photoactivation (visible light); intercalation is light-independent",
+    "route": "local/ex vivo",
+    "dose_threshold": null
+   },
+   "via": "DNA intercalation + type II singlet-oxygen generation",
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "virology / DNA biophysics",
+    "citations": [
+     {
+      "id": "PMID:11074469",
+      "title": "Elucidation of the HIV-1 virucidal mechanism of methylene blue photosensitization and the effect on primary isolates",
+      "year": 2000
+     },
+     {
+      "id": "PMID:3955193",
+      "title": "Dependence of oxygen quenching of intercalated methylene blue triplet lifetime on DNA base-pair composition",
+      "year": 1986
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Base-pair-dependent intercalation (3955193) plus HIV-1 photosensitized inactivation of primary isolates (11074469) underpin the photodynamic/virucidal mechanism; also relevant to the in vitro genotoxicity caveat for chromoendoscopy."
+  },
+  {
+   "id": "p58",
+   "source": "pn_na_photodamage",
+   "target": "pn_blood_pathogen",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "plasma/blood-product phototreatment",
+    "route": "ex vivo",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "virology (HIV-1 primary isolates)",
+    "citations": [
+     {
+      "id": "PMID:11074469",
+      "title": "Elucidation of the HIV-1 virucidal mechanism of methylene blue photosensitization and the effect on primary isolates",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic link to pathogen-reduction use of MB-light plasma treatment."
+  },
+  {
+   "id": "p59",
+   "source": "pn_na_photodamage",
+   "target": "ov_antiviral",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "photoactivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "virology",
+    "citations": [
+     {
+      "id": "PMID:11074469",
+      "title": "Elucidation of the HIV-1 virucidal mechanism of methylene blue photosensitization and the effect on primary isolates",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Connects nucleic-acid photodamage process to the existing antiviral overflow node."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e41",
+   "field": "evidence.citations",
+   "from": "[Surviving Sepsis Campaign 2026 guideline]",
+   "to": "[Surviving Sepsis Campaign 2026 guideline; PMID:40110143 'Effects of Early Use of Methylene Blue and Vasopressin on Noradrenaline Dose in Septic Shock: A Randomized Controlled Trial' (2025); PMID:39780053 'Comparative study between high and low dose methylene blue infusion in septic cancer patients: a randomized, blinded, controlled study' (2025)]",
+   "reason": "Two additional randomized trials directly support the vasopressor-sparing (noradrenaline-sparing) effect of adjunctive MB in septic shock, reinforcing the existing E1 treats edge; the high- vs low-dose RCT also supports the modeled dose-dependence.",
+   "citations": [
+    {
+     "id": "PMID:40110143",
+     "title": "Effects of Early Use of Methylene Blue and Vasopressin on Noradrenaline Dose in Septic Shock: A Randomized Controlled Trial",
+     "year": 2025
+    },
+    {
+     "id": "PMID:39780053",
+     "title": "Comparative study between high and low dose methylene blue infusion in septic cancer patients: a randomized, blinded, controlled study",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p16",
+   "field": "evidence.citations",
+   "from": "[Extinction Memory Improvement by the Metabolic Enhancer Methylene Blue (2004)]",
+   "to": "[Extinction Memory Improvement by the Metabolic Enhancer Methylene Blue (2004); PMID:17428524 'The brain metabolic enhancer methylene blue improves discrimination learning in rats' (2007)]",
+   "reason": "Additional independent animal (E3) evidence that low-dose post-training MB enhances a distinct learning task (discrimination learning), strengthening the cytochrome-oxidase → memory-enhancement edge.",
+   "citations": [
+    {
+     "id": "PMID:17428524",
+     "title": "The brain metabolic enhancer methylene blue improves discrimination learning in rats",
+     "year": 2007
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:35739710",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Environmental chemistry (MB as a model dye adsorbed by porous Starbons for water purification); no biological target, pathway, or clinical effect of MB. Does not transfer to the mechanism graph."
+  },
+  {
+   "pmid": "PMID:41176956",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized controlled trial of intraoperative IV MB reducing postoperative delirium in pancreatic surgery; supports a new E1 clinical-effect node (pn_pod) with inflammatory-mediation hypothesis consistent with MB anti-inflammatory branch."
+  },
+  {
+   "pmid": "PMID:40110143",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "RCT of early MB (+vasopressin) reducing noradrenaline requirement in septic shock; added as supporting citation to the existing vasopressor-sparing septic-shock edge (e41)."
+  },
+  {
+   "pmid": "PMID:36089098",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Mouse L-arginine-NO-cGMP sensitization study, but the excerpt explicitly states MB results were 'inconclusive'; no reliable effect to encode. Noted in searched_not_found update on reward/sensitization."
+  },
+  {
+   "pmid": "PMID:39780053",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized, blinded, controlled high- vs low-dose MB study in septic cancer patients; added as supporting citation to the septic-shock edge and its dose-dependence."
+  },
+  {
+   "pmid": "PMID:17428524",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study showing low-dose post-training MB improves discrimination learning; strengthens the existing cytochrome-oxidase → memory-enhancement edge (p16)."
+  },
+  {
+   "pmid": "PMID:41547000",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Biophysical time-resolved fluorescence imaging of MB polarity in cells; a spectroscopy/methods paper with no pharmacological target or effect. Nothing to encode."
+  },
+  {
+   "pmid": "PMID:41252818",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Veterinary pharmacokinetics/meat-and-milk residue and withdrawal-interval study in cattle; food-residue data, not a mechanism, target, or human/translational effect."
+  },
+  {
+   "pmid": "PMID:39278580",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Environmental adsorption of MB dye by graphene/alginate granules for water treatment; no biological relevance."
+  },
+  {
+   "pmid": "PMID:37422533",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Phytoremediation of MB dye by plant rhizomes/leaves; environmental, no biological mechanism."
+  },
+  {
+   "pmid": "PMID:9886615",
+   "used": true,
+   "access": "title_only",
+   "reason": "Ex vivo human study of MB on sperm motility; supports a minor reproductive adverse/off-target node (pn_sperm), with sign flagged as inferred because only the title was available."
+  },
+  {
+   "pmid": "PMID:11074469",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro (E4) mechanism of MB photosensitized virucidal action against HIV-1 primary isolates; supports the nucleic-acid photodamage process and photodynamic/pathogen-reduction and antiviral branches."
+  },
+  {
+   "pmid": "PMID:3955193",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Biophysical (E4) demonstration of base-pair-dependent DNA intercalation of MB (triplet photophysics); supports the DNA-intercalation component of the nucleic-acid photodamage node."
+  },
+  {
+   "pmid": "PMID:40978671",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "This is a withdrawal/retraction notice; the underlying article is retracted and cannot be used as evidence per handling of retracted sources."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Reward / motivation / sensitization (correction to prior patch)",
+   "detail": "Prior patch reported no direct MB reward studies. PMID:36089098 does test MB (5-10 mg/kg) in an L-arginine-NO-cGMP mephedrone locomotor-sensitization model, but the authors call the MB results inconclusive; so a study exists yet yields no encodable effect. Anhedonia-specific and operant-reward endpoints still not found."
+  },
+  {
+   "topic": "Postoperative delirium biomarker mediation",
+   "detail": "The POD RCT (PMID:41176956) pre-specified inflammatory biomarkers as mediators, but the excerpt does not report which biomarkers changed or effect sizes; the mechanistic mediator edge is left unencoded pending full-text results rather than asserted."
+  },
+  {
+   "topic": "Human reproductive toxicity / fertility outcomes",
+   "detail": "Beyond the single ex vivo sperm-motility paper (PMID:9886615, title-only), no human fertility-outcome or in vivo gonadal-toxicity studies for MB were identified."
+  },
+  {
+   "topic": "hERG / Kv11.1 cardiac channel block (still negative)",
+   "detail": "None of the supplied papers provide a quantified hERG IC50; the arrhythmia signal remains dose-related but not mechanistically tied to hERG."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

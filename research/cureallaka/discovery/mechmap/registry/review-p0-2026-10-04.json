@@ -1,0 +1,126 @@
+{
+  "schema": "mechmap/p0-review/v1",
+  "authority": "owner-delegated review (maintainer decision). Performed by Claude Opus 5.5: a model, not a human; the same model family as seat J2 (anthropic/claude-opus-5.5) and as the session that drafted the bridge definitions",
+  "effect": "decisions sit on top of the panel and code outputs, which are left unchanged (CLAUDE.md constraint 12: no verdict is edited); a P1 run applies them by reading this file",
+  "sources_read": [
+    "runs/P0/bridge-review/verdicts.jsonl",
+    "runs/P0/bridge-sources/verdicts.jsonl",
+    "registry/bridge-v1.json",
+    "runs/P0/incidence/verdicts.jsonl",
+    "registry/newdrugs-v1.jsonl",
+    "registry/controls-v1.json",
+    "registry/c-facts-v1.jsonl",
+    "runs/P0/metrics.json"
+  ],
+  "decision_codes": {
+    "KEEP_UNUSABLE": "the row stays in the table and stays unusable; nothing deleted; re-reviewable",
+    "EXCLUDE_FROM_SCORING": "reported, never scored (P10 MIXED rule confirmed)",
+    "VETO": "kept on record, not used as a control in any run",
+    "KEEP": "used as registered",
+    "NONE_NOW": "no change to the registered rule"
+  },
+  "bridge_unusable_rows": [
+    {
+      "c_term": "c:subjective-restlessness",
+      "mapping": "M2",
+      "construct": "construct:anxiety-like-arousal",
+      "panel_review": "INSUFFICIENT",
+      "decision": "KEEP_UNUSABLE",
+      "reasons": [
+        "LOAD_BEARING_SPLIT_J1_DIFFERENT_PHENOMENON",
+        "ANXIETY_IS_THE_CLASSIC_MIMIC_OF_THE_FEATURE",
+        "REVIEWER_SAME_FAMILY_AS_J2_WHICH_SAID_DEFENSIBLE"
+      ]
+    },
+    {
+      "c_term": "c:relief-by-movement",
+      "mapping": "M2",
+      "construct": "construct:prediction-mismatch-reduction",
+      "panel_review": "INSUFFICIENT",
+      "decision": "KEEP_UNUSABLE",
+      "reasons": [
+        "NO_B_SIDE_SOURCE_CLEARED",
+        "TOO_NARROW_FEATURE_INCLUDES_PASSIVE_MOVEMENT_RELIEF"
+      ],
+      "replace": "done 2026-10-05: M4 construct:rhythmic-motion-calming"
+    },
+    {
+      "c_term": "c:relief-by-movement",
+      "mapping": "M3",
+      "construct": "construct:movement-negative-reinforcement",
+      "panel_review": "INSUFFICIENT",
+      "decision": "KEEP_UNUSABLE",
+      "reasons": [
+        "DIFFERENT_PHENOMENON_MAINTENANCE_OF_MOVEMENT_NOT_RELIEF",
+        "LOAD_BEARING_SPLIT_J2_DIFFERENT_PHENOMENON"
+      ]
+    }
+  ],
+  "bridge_consequence": "every C-term keeps its M1; swap-in stability runs: subjective-restlessness M3; objective-restless-movement M2 and M3; relief-by-movement M4 (construct:rhythmic-motion-calming, added 2026-10-05 as the replacement for M2 and M3, sources and mapping review recorded by tools/panel/bridge-r1.mjs from runs/P0/bridge-sources-r1 and runs/P0/bridge-review-r1)",
+  "new_drug_mixed_verdicts": {
+    "decision": "EXCLUDE_FROM_SCORING",
+    "applies_to": "every new drug whose verdict_after_label in registry/newdrugs-label-v1.jsonl is MIXED (the label route of registry/newdrugs-label-a1.json, run 2026-10-05, resolved one MIXED drug)",
+    "reasons": [
+      "NO_ABSTRACT_LEVEL_PLACEBO_COMPARISON",
+      "CLEARED_PAPERS_ARE_NOT_REPORTED_OR_INDETERMINATE"
+    ],
+    "not_done": "no reviewer-assigned verdicts: a model reviewer that knows these drugs must not set held-out answers",
+    "next": "done 2026-10-05: label route (box H1); the remaining MIXED drugs have no US label or a label without an akathisia-versus-placebo comparison"
+  },
+  "cause_side_controls": [
+    {
+      "chembl": "CHEMBL71",
+      "label": "chlorpromazine",
+      "decision": "VETO",
+      "reasons": [
+        "FIRST_GENERATION_PHENOTHIAZINE_D2_ANTAGONIST",
+        "C_SET_SEED_CAUSE_CLASS_DOPAMINERGIC_ANTAGONIST_CF-f802c3de61",
+        "THIN_PLACEBO_COMPARISON_EVIDENCE"
+      ]
+    },
+    {
+      "chembl": "CHEMBL12713",
+      "label": "sertindole",
+      "decision": "KEEP",
+      "reasons": [
+        "SECOND_GENERATION_LOW_EPS_PROFILE",
+        "NO_CONFLICT_IN_C_SET"
+      ]
+    },
+    {
+      "chembl": "CHEMBL14376",
+      "label": "iloperidone",
+      "decision": "KEEP",
+      "reasons": [
+        "SECOND_GENERATION_LOW_EPS_PROFILE",
+        "NO_CONFLICT_IN_C_SET"
+      ]
+    },
+    {
+      "chembl": "CHEMBL21536",
+      "label": "xanomeline",
+      "decision": "KEEP",
+      "reasons": [
+        "NO_D2_ANTAGONISM",
+        "NO_CONFLICT_IN_C_SET"
+      ]
+    }
+  ],
+  "cause_side_controls_after_review": [
+    "CHEMBL12713",
+    "CHEMBL14376",
+    "CHEMBL21536"
+  ],
+  "j2_substitute_seat": {
+    "decision": "NONE_NOW",
+    "reasons": [
+      "NO_J2_CONTENT_FILTER_ABSTENTION_IN_ANY_P0_TASK_PANEL"
+    ],
+    "revisit_trigger": "J2 abstains on more than 5% of a task's items: register a substitute-seat amendment before that task's next run"
+  },
+  "not_reviews": {
+    "box_H1": "accepting openFDA's terms of service is not a review; box H1 stays unticked until the maintainer ticks it",
+    "seat_gate": "owner decided directly: amendment 1 (registry/seatcal-amendment-1.json)",
+    "licences": "owner decided directly: INDRA DB and Complex Portal approved (registry/licences-v1.json)"
+  }
+}

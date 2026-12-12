@@ -1,0 +1,16 @@
+# Preserved first-pass semantic errors are not accepted final ratings
+
+Written during validation of recovered GPT-latest review files, 2026-10-15, before reconciliation/build.
+
+The first completed B02 review passed its initial materializer (coverage, frozen hashes and exact quotes), but the parent independently ran the stricter core validator and found nine cross-field state-contract violations: unassessed akathisia claims carried states:["unspecified"] instead of states:[] (three para, one dicaf, five thn102 claims). Full source contexts were inspected in triage/first-pass-contract-issues.md. The missing-assessment classifications were scientifically retained; this is a representation/schema correction, NOT evidence that these gaps were observed outcomes. Because kind:unassessed is ineligible independently of timing, correcting these arrays does not manufacture or remove numerical support. The reviewer's claimed additional state audit missed this contract detail. Original B02 bytes remain preserved, not silently rewritten or discarded.
+
+This distinguishes two validation layers:
+
+1. **Historical first-pass artifacts:** exact assigned records and raw-item coverage; frozen source/graph hashes; explicit per-item decisions; exact quotes; citation indices; valid enum values and basic state-array type/uniqueness/subset; all source traceability remain mandatory. A well-formed but scientifically inconsistent phenotype/domain/kind/state combination is retained as a recorded reviewer error, not an accepted rating. Original reviews are never scored directly.
+2. **Final reconciled records:** the FULL strict cross-field state contract AND source-supported timing guard apply. All errors require explicit reconciliation decisions and changed final record hashes before acceptance. There is no automatic state normalization, classification, fingerprint refresh, or numerical acceptance of the original mistake. The accepted semantic ledger binds the complete corrected records.
+
+The builder's narrowly scoped historical loading option `enforceStateContract:false` permits preservation of the initial semantic annotation only. Default validation, resolution, aggregation/build of final records remains strict. Quote/citation/hash/coverage/enum failures do not become acceptable. The independently generated triage/first-pass-contract-issues.json and .md enumerate every detected cross-field issue with full source context for actual manual reconciliation; they are not an automatic approval list.
+
+The materializer was strengthened after this discovery to run structural/state-contract validation before atomically saving future reviews. Scientific timing/provenance disagreements are still handled explicitly in reconciliation rather than by hiding evidence to satisfy tests. A final accepted reconciliation must separately hash-reference this explanation whenever an original first-pass state-contract issue exists, and the final report must disclose the review/validation discrepancy.
+
+Original ratings-v2, banked records, graphs, source text, citations, grades, prereview manifest and contract hashes are unchanged. This is a transparent handling of fresh reviewer mistakes, not a way to bless unreviewed inputs or keep historical scores invariant.

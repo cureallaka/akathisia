@@ -1,0 +1,122 @@
+{
+  "schema": "akaprobe-adjudication/v0",
+  "title": "akaprobe harvested adjudication record",
+  "description": "The falsifier set harvested from one OE back-and-forth thread. Candidates, corrections, removals, discriminators, citations as-cited. HYPOTHESIS lane; promotion into any register or graph is a human call. Spec: DESIGN.md.",
+  "type": "object",
+  "required": ["schema", "adjudication_id", "cluster_id", "probe_id", "thread", "candidates", "corrections", "removals", "discriminators", "citations", "verdict", "gates", "provenance"],
+  "properties": {
+    "schema": { "const": "akaprobe-adjudication/v0" },
+    "adjudication_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "cluster_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "probe_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "thread": {
+      "type": "object",
+      "required": ["slug", "first_article_id", "turns"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^akaprobe-[a-z0-9-]+$" },
+        "first_article_id": { "type": "string" },
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["turn", "article_id", "model", "role"],
+            "properties": {
+              "turn": { "type": "integer", "minimum": 1 },
+              "article_id": { "type": "string" },
+              "model": { "type": "string" },
+              "role": { "type": "string", "enum": ["agent", "counterpart"] }
+            }
+          }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "rank_note": { "type": ["string", "null"], "description": "the model's own rank language, quoted; never recomputed by akaprobe" },
+          "direction": { "type": ["string", "null"] },
+          "demonstrated_links": { "type": "array", "items": { "type": "string" } },
+          "assumed_links": { "type": "array", "items": { "type": "string" } },
+          "final_standing": { "type": "string", "enum": ["candidate", "removed", "downgraded", "unclear"] }
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "description": "verbatim model sentences that withdraw, downgrade, or reverse an earlier position. THE PRODUCT of the pipeline; an empty array is recorded as data (the challenge turn produced no correction).",
+      "items": {
+        "type": "object",
+        "required": ["turn", "article_id", "text"],
+        "properties": {
+          "turn": { "type": "integer", "minimum": 1 },
+          "article_id": { "type": "string" },
+          "text": { "type": "string" },
+          "summary": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "removals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "reason"],
+        "properties": {
+          "name": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "discriminators": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "observables the model says would discriminate the candidates from habituation/placebo/sedation/distraction/natural remission; the loop-closure candidates for corpus intake"
+    },
+    "citations": {
+      "type": "array",
+      "description": "Full reference entries when the archived rendering carries them; EMPTY (with citations_note) when the rendering carries inline [N] markers only - the v1 source for full entries is the public /ask/<id> page or the oe_article_get payload.",
+      "items": {
+        "type": "object",
+        "required": ["n", "raw_entry", "validation"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "raw_entry": { "type": "string", "description": "the reference entry exactly as the model gave it" },
+          "doi": { "type": ["string", "null"] },
+          "pmid": { "type": ["string", "null"] },
+          "validation": { "type": "string", "description": "PENDING in v0; crossref validation is the akapath-machinery v1 path" }
+        }
+      }
+    },
+    "citations_note": { "type": ["string", "null"], "description": "set when citations is empty, recording why (rendering limitation), so an empty array is never mistaken for an absence of citations in the thread" },
+    "verdict": {
+      "type": "object",
+      "required": ["mechanism_established", "grade"],
+      "properties": {
+        "mechanism_established": { "const": false, "description": "const false in v0: an OE chat never establishes a mechanism; the field exists so the schema cannot drift into implying otherwise" },
+        "grade": { "type": "string", "enum": ["research-candidate", "unconvincing", "insufficient"], "description": "the harvester's conservative label from the model's own closing language; the model's wording is quoted in rank_note fields" }
+      }
+    },
+    "replication_note": { "type": ["string", "null"], "description": "for cluster #0: comparison against the maintainer's reference chat; instability across replication is recorded here, not smoothed away" },
+    "gates": {
+      "type": "object",
+      "required": ["provenance", "role", "promotion"],
+      "properties": {
+        "provenance": { "const": "pass" },
+        "role": { "const": "pass - corpus claims attributed as community reports; OE claims attributed as the model's adjudication; neither presented as established effect or verified finding" },
+        "promotion": { "const": "blocked - human-only" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["harvest_run", "harvester_version", "thread_path"],
+      "properties": {
+        "harvest_run": { "type": "string" },
+        "harvester_version": { "type": "string" },
+        "thread_path": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "multi-arm-worst-case-union-rating-rule",
+  "canonical_name": "Worst-case arm-union rating rule for multi-arm pharmacodynamic exposures",
+  "aliases": [
+    "arm-union rating rule",
+    "worst-case arm union",
+    "multi-arm attribution arithmetic",
+    "attribution-unresolved flag rule",
+    "merged-exposure rating discipline"
+  ],
+  "one_line": "Ratings for merged multi-arm exposures are derived per phenotype from the union of their pharmacologically separable arms: aligned arms are capped under an attribution-unresolved flag, divergent arms take the most conservative arm, and no single shared arm's mechanism-level rating may be read as the exposure's rating.",
+  "system": "other",
+  "secondary_systems": [
+    "serotonergic",
+    "cholinergic",
+    "dopaminergic",
+    "histaminergic"
+  ],
+  "circuit_loci": [
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "Multi-arm pharmacodynamic arm set (HTR2A, HTR2C, HTR3A, HRH1, CHRM-class arms)",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 0.9,
+      "note": "The rated unit is the pharmacologically separable arm, not the molecule; the exposure rating is a set operation over arm vectors."
+    },
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Occupancy/sensitivity state is the phenotype-splitting variable that determines whether shared arms align or diverge."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each co-formulated or co-administered pharmacodynamic action (receptor antagonism, transporter effect, enzyme effect) is treated as a separable arm with its own per-phenotype effect vector derived from its mechanism-level record; the exposure's rating is computed over the arm vector set, never inherited from any single arm.",
+    "cellular": "No cellular claim of its own; the rule governs how arm-level cellular claims are aggregated into exposure-level statements.",
+    "circuit": "Where arms converge on the same circuit node (5-HT2A and antimuscarinic arms both easing acute indirect-pathway overdrive in the D2-blockaded striatum), their acute effects align and the union is positive but capped; where arms diverge across phenotypes (5-HT2A dopamine-disinhibition versus antimuscarinic plasticity obstruction in the tardive striatum), the divergent arm sets the exposure's floor for that phenotype.",
+    "symptom": "The rule scopes symptom-level claims: an exposure whose only tardive-relevant arm is hazardous cannot borrow tardive credit from a shared clean arm, so its symptom claims are confined to phenotypes where the arm union is positive, and inner-versus-outer component claims must name the arm that carries them.",
+    "chain": [
+      "Decompose the exposure into pharmacologically separable arms with identified receptor/enzyme targets",
+      "Rate each arm per phenotype from its own mechanism-level record",
+      "Where arms align in sign for a phenotype, cap the union rather than sum, and flag attribution-unresolved if the delivered dose band cannot separate the arms",
+      "Where arms diverge for a phenotype, set the exposure rating to the most conservative arm (worst-case union)",
+      "Record which reading was used so mechanism-level and exposure-level records remain non-contradictory by construction"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "unclear",
+    "onset_estimate": "not applicable (rating-layer rule, not an intervention)",
+    "reversibility": "unknown",
+    "counter_argument": "The rule is conservative by construction and may under-credit exposures whose arms are genuinely synergistic (5-HT2A plus antimuscarinic arms in acute drug-induced parkinsonism with coexisting akathisia); it also propagates rather than resolves upstream uncertainty, since arm-level ratings are themselves uncertain, and worst-case floors can be punitive when the hazardous arm is low-potency at the doses actually used."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "Applying the rule modestly improves acute routing by preventing over-crediting of exposures whose acute benefit rides on inseparable arms; its acute value is epistemic rather than symptomatic, hence marginal.",
+      "caveat": "The rule can under-credit genuinely synergistic acute arm combinations (e.g., antimuscarinic plus 5-HT2A arms where parkinsonism coexists)."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The rule's core value is tardive: it is the mechanism that forces the anticholinergic asymmetry (helps acute, worsens tardive) into every multi-arm rating, preventing tardive-contraindicated exposures from borrowing clean-arm tardive credit. The cyproheptadine T-2 versus mirtazapine T+1 versus clean-5-HT2A T+2 divergence becomes a single consistent system under this rule.",
+      "caveat": "Value is realised only if arm-level ratings themselves are honestly derived; garbage-in propagates."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "In withdrawal windows the rule forces explicit treatment of rebound arms (muscarinic supersensitivity, H1 upregulation, 5-HT2A upregulation) that single-arm ratings omit, converting unmanaged bridge-use hazards into planned exit windows.",
+      "caveat": "Rebound-arm kinetics are poorly quantified, so the union's withdrawal outputs carry wide uncertainty."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Chronic akathisia is the phenotype where multi-arm exposures are most often layered and least often attributed; the rule prevents chronic programmes from stacking arms whose chronic costs (metabolic, antimuscarinic, sedative-tolerance) cancel their nominal benefit.",
+      "caveat": "Chronic arm-level ratings are the least evidence-backed in the corpus, so chronic unions are the rule's weakest outputs."
+    }
+  },
+  "interventions": [],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The rubric's anticholinergic asymmetry row (helps acute, classically worsens tardive) is the canonical demonstration that a merged exposure cannot carry a single-arm rating: any exposure combining a 5-HT2A arm with a muscarinic arm must split its ratings by phenotype under union arithmetic.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "corpus rubric asymmetry table; textbook pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.604Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Exposures sharing one receptor arm but differing in accessory arms (cyproheptadine versus mirtazapine at the 5-HT2A arm) are predicted to diverge in tardive-context safety in proportion to the accessory arm, which single-arm ratings cannot represent.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from arm pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.604Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-conservative union floors may discard genuinely useful multi-arm exposures where arm synergy is real, particularly acute drug-induced parkinsonism with coexisting akathisia.",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Allow an explicit synergy override only with raised evidence tier and documented arm-interaction data."
+    },
+    {
+      "risk": "The attribution-unresolved flag could be read as a licence to keep using contaminated exposures acutely without tardive accounting.",
+      "severity": "low",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "Pair the flag with mandatory contamination stratification before any tardive-context consideration."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "cyproheptadine-multi-arm-attribution",
+      "type": "downstream_of",
+      "note": "Exemplar application: tardive -2 union floor from the antimuscarinic arm despite the shared 5-HT2A arm.",
+      "confidence": 0.9
+    },
+    {
+      "slug": "mirtazapine-multi-arm-attribution",
+      "type": "downstream_of",
+      "note": "Muscarinic-free exemplar: tardive +1 union dragged to +1 (from the clean arm's +2) by the 5-HT2C supply arm.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "serotonin-ht2a-receptor-antagonism",
+      "type": "downstream_of",
+      "note": "Mechanism-level record scoped to the isolated clean arm; its ratings are inputs to unions, not exposure endorsements.",
+      "confidence": 0.9
+    },
+    {
+      "slug": "muscarinic-anticholinergism",
+      "type": "downstream_of",
+      "note": "Supplies the antimuscarinic arm vector whose tardive value (-3) floors contaminated exposures.",
+      "confidence": 0.9
+    },
+    {
+      "slug": "trazodone-multi-arm-attribution",
+      "type": "downstream_of",
+      "note": "Band-separable exemplar: the hypnotic dose band partially separates arms, weakening the attribution-unresolved cap.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "htr2a-antagonist-muscarinic-contamination-stratification",
+      "type": "prerequisite_for",
+      "note": "Arm-contamination data are a prerequisite input to union arithmetic.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "catecholamine-supply-enlargement-supersensitivity-guard-rail",
+      "type": "same_final_common_path",
+      "note": "Both encode worst-case direction discipline in supersensitivity states.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "htr2a-antagonist-challenge-phenotype-probe",
+      "type": "downstream_of",
+      "note": "Probe-resolved arm weights are the empirical input that removes the attribution-unresolved flag.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "serum anticholinergic activity (composite antimuscarinic bioassay) as the arm-contamination readout",
+    "receptor-occupancy estimates (PET where available, exposure-history models otherwise) to separate arm contributions"
+  ],
+  "testable_predictions": [
+    "Pharmacovigilance disproportionality: populations exposed to muscarinic-bearing versus muscarinic-free 5-HT2A-active agents, matched for serotonergic indication, should diverge in tardive-syndrome reports tracking antimuscarinic load rather than 5-HT2A affinity.",
+    "Within-agent dose-band tests: exposures whose arms scale together (cyproheptadine) should show tardive hazard rising with antiserotonergic dosing, while band-separable exposures (trazodone hypnotic band) should not.",
+    "Retrospective re-rating of multi-arm records under the union rule should reduce inter-rater rating disagreement and eliminate mechanism-versus-exposure rating contradictions."
+  ],
+  "open_questions": [
+    "How should arms with unknown (not neutral) phenotype ratings be treated inside the union — conservative floor or explicit unknown-propagation?",
+    "Should aligned-arm unions be additive or capped when the delivered dose band cannot separate the arms?",
+    "Does a synergy override need a higher evidence tier than either arm alone?"
+  ],
+  "differential_notes": "The rule's own ratings differ by phenotype because its value differs: acute +1 (prevents over-crediting, but risks under-crediting real synergy), tardive +2 (its core function — enforcing the anticholinergic asymmetry into every union), withdrawal +2 (forces rebound arms into the computation), chronic +2 (prevents stacking arms whose chronic costs cancel nominal benefit). The ratings describe the rule as applied, not an intervention effect.",
+  "provenance": {
+    "created_at": "2026-08-27T22:11:41.774Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "fix-contested-1._6m4yk-0",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:11:41.774Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_multi_arm_worst_case_union_rating_rule",
+  "scores": {
+    "breadth_score": 25.9,
+    "confidence": 0.49,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 20.5,
+    "translational_readiness": 1,
+    "discovery_value": 19.5,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+1 T+2 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+2 W+2 C+2 | POS=7 NEG=0 breadth=3 raw=7x1.36=9.52 breadth_score=25.9 conf=0.49 evid=0.05(mechanistic_inference) contra=0 => composite=20.5 translational=1 discovery=19.5"
+  },
+  "review_notes": [
+    "[falsify-2026-09-25] INSUFFICIENT: 3 queries, 12 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

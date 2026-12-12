@@ -1,0 +1,25 @@
+{
+ "schema": "mechmap/r3-readouts/v2",
+ "spec": "SPEC.md §6.3 and §17 (v1.6); registry/review-p3a-2026-10-06.json P3A-D5; constructs and definitions from bridge-v1.json as in v1",
+ "status": "DRAFT (P3b): the extension is reviewed by the panel after registration P3B-R3",
+ "keeps": "every v1 phrase, its construct and its review verdict (runs/P3A/readouts-cleared.json); v1's seven constructs, its excluded_on_purpose list and its sign rule",
+ "matching": {
+  "rule": "a behaviour measure, after r3-resolution-v2's abbreviation rule, is normalised and must equal a normalised table phrase exactly; there is no partial, contained or fuzzy match",
+  "normalise": ["lower case", "hyphens and underscores to spaces; whitespace collapsed", "behaviour to behavior, travelled to traveled", "a trailing plural s on the last word removed", "a trailing parenthetical abbreviation removed"],
+  "why_no_partial_match": "'inhibition of locomotor activity' contains a table phrase but means the opposite"
+ },
+ "extension": {
+  "candidates": "the distinct normalised object-side behaviour measures of P3a statements whose only failing check under r3-resolution-v2 is UNMAPPED_READOUT with cause NO_PHRASE, that equal no v1 phrase and no excluded_on_purpose phrase, and that the firewall does not flag (a flagged phrase is dropped, counted FIREWALL)",
+  "record": "runs/P3B/readout-candidates.json: each phrase with its statement and PMID counts, no quotes; registered in P3B-R3",
+  "items": "one item per (candidate phrase, construct) for each of the seven constructs; MEASURE = the normalised phrase; CONSTRUCT_NAME and CONSTRUCT_DEFINITION as P3a's readout review set them",
+  "prompt": "prompts/readout-review-v2.txt",
+  "order": "J1 judges every item; J2 judges only the items J1 answered SAME_DIRECTION or OPPOSITE_DIRECTION; seat S (seats-v2.json) judges an item only when J2's answer is a content-filter abstention. This order cannot change which pairs enter, since entry needs J1's direction verdict",
+  "enters_when": "J1 and J2 (or S in J2's place) return the same direction verdict; no arbiter",
+  "sign": "SAME_DIRECTION: an increase in the measure gives CONTRIBUTES_TO (+1) and a decrease INHIBITS (-1), as v1. OPPOSITE_DIRECTION: an increase gives INHIBITS (-1) and a decrease CONTRIBUTES_TO (+1)",
+  "ambiguous": "a phrase that enters for two or more constructs is AMBIGUOUS and unused (gap register), as v1's 'in two lists' rule",
+  "cap_items": 4000,
+  "cap_usd": 3
+ },
+ "as_subject": "a behaviour measure as a statement's subject (for example voluntary running) stays UNMAPPED_READOUT (AS_SUBJECT), deferred (P3A-D4)",
+ "output": "runs/P3B/readout-review/verdicts.jsonl and runs/P3B/readouts-v2-cleared.json (the v1 phrases plus the entered pairs with their signs)"
+}

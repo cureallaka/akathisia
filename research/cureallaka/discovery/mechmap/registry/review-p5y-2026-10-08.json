@@ -1,0 +1,52 @@
+{
+ "schema": "mechmap/p5y-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P5y brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P5y outputs, which are unchanged and stay reproducible by engine/v2/run.py --check; changed rules are engine-x-v3.json, run by a new package under a new registration",
+ "sources_read": [
+  "runs/P5Y/REPORT.md, metrics.json, paths-partial.jsonl, paths-shortcut.jsonl, judging/verdicts.jsonl",
+  "MM/work/items/p5y-judging.jsonl (gitignored; the rendered items)",
+  "tools/items_v4.py (the va-v4 rendering)"
+ ],
+ "measured": {
+  "paths_on_r3b": "no FULL path; PARTIAL 125 and SHORTCUT 27 across questions; every PARTIAL path ends at locomotor hyperactivity",
+  "what_the_partial_paths_are": "all 125 run drug -BINDS-> receptor (sign 0) -> receptor family -FORMS_COMPLEX-> NMDA receptor family -FORMS_COMPLEX-> DRD1 -CONTRIBUTES_TO-> locomotor hyperactivity: physical-association chains with net sign 0, which step from D2 to its sibling D1 through a complex",
+  "queue": "pass 1 found 206,476 PARTIAL candidate paths, the search hit its path cap for some starts, and 184 of the 300 queued statements were FORMS_COMPLEX",
+  "judging_by_text_slot": "R2 items judged against the reader's evidence sentence: CLEARED 53, REJECTED 113. R2 items that fell back to the title and abstract (the sentence named an entity by no registered name, va-v4 text_slot kind 3): CLEARED 29, REJECTED 96. NOT_IN_TEXT was the commonest problem code under the fallback (J1 82, J2 69)",
+  "spend": "$3.16 of the $5 box"
+ },
+ "decisions": [
+  {
+   "id": "P5Y-D1",
+   "question": "the unsigned PARTIAL chains",
+   "decision": "STOP_TRAVERSING_ASSOCIATION_STEPS (engine-x-v3.json)",
+   "rule": "FORMS_COMPLEX and EXPRESSED_IN statements are never path steps; they are listed as context beside the nodes they join. BINDS is a step only from a start drug to the target its start basis names, and then takes that action's sign. NECESSARY_FOR and PROJECTS_TO stay steps with sign UNKNOWN. Paths with net sign 0 or UNKNOWN are reported in their own table",
+   "reason": "a complex or an expression site is association, not influence; chaining them produced 125 paths that say nothing about direction and reached D1 from D2 by a detour the family rule forbids"
+  },
+  {
+   "id": "P5Y-D2",
+   "question": "seat S on paths",
+   "decision": "KEEP",
+   "reason": "12 SHORTCUT paths rest on statements cleared with S. P3c's audit found S agreeing with J2 on 57 of 60 items (kappa 0.90), never clearing an item J2 had not supported"
+  },
+  {
+   "id": "P5Y-D3",
+   "question": "R2 rendering",
+   "decision": "JUDGE_R2_AGAINST_ITS_OWN_EVIDENCE_SENTENCE (engine-x-v3.json on_demand_rendering)",
+   "rule": "an R2 item's TEXT is always the reader's evidence sentence stored with the statement, never the title and abstract; each entity shows its standard name, with the text's form in quotes when a registered name occurs; a statement with no stored sentence is not judged (NO_EVIDENCE_SENTENCE). R1-SIGNOR keeps the va-v4 rule",
+   "reason": "the abstract fallback was built for SIGNOR's curated sentences; reader evidence mostly comes from full text, so the abstract rarely states it and judges answered NOT_IN_TEXT",
+   "rejudging": "an R2 statement judged under the fallback is judged again under this rendering only if it is queued again; its earlier verdict stays on record"
+  },
+  {
+   "id": "P5Y-D4",
+   "question": "running the engine on store r3c",
+   "decision": "RUN_ENGINE_V3_ON_STORE_R3D",
+   "reason": "store r3d is r3c with P3c's place and readout fixes (review-p3c-2026-10-08.json), which recover the persistence statements; P5z waits for it"
+  },
+  {
+   "id": "P5Y-D5",
+   "question": "push",
+   "decision": "PUSHED",
+   "how": "repository private (unauthenticated API 404) and the outgoing commits' secret scan clean"
+  }
+ ]
+}

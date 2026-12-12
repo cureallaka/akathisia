@@ -1,0 +1,371 @@
+{
+ "patch_version": "1.0",
+ "compound": "Neohesperidin",
+ "add_nodes": [
+  {
+   "id": "pn_pdi",
+   "label": "Protein disulfide isomerase (PDI/P4HB)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P07237",
+   "xrefs": [
+    "HGNC:8548"
+   ],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Neohesperidin blocks and reverses S-nitrosylation of PDI at Cys343, restoring its oxidative-folding/chaperone activity and relieving IRE1α/PERK-driven ER stress and the lethal UPR. Reproduced across three independent parent-neohesperidin studies: high-glucose SH-SY5Y (34474117), GSH-depleted SH-SY5Y where NH but not NAC worked (36708988), and Aβ-treated primary hippocampal neurons (29961232). New molecular node giving the pre-existing neuroprotection phenotype a specific anti-nitrosative/ER-stress mechanism."
+  },
+  {
+   "id": "pn_retinoprotection",
+   "label": "Retinal photoprotection",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Parent neohesperidin (NHP) reported to protect the retina against LED/blue-light (color-temperature-dependent) photic damage. Single study, design not retrievable (judged from title/excerpt); graded conservatively as in-vitro/ex-vivo floor. Preclinical only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p28",
+   "source": "neohesperidin",
+   "target": "pn_sedation",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "hesperidin",
+    "note": "neohesperidin is a WEAKER (minor) CNS depressant/sedative than hesperidin"
+   },
+   "condition": {
+    "applies_when": "systemic (i.p.) administration in mice",
+    "route": "IP",
+    "dose_threshold": null
+   },
+   "via": "sugar-moiety-dependent CNS depression; mechanism NOT via direct GABA-A action",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "hole-board, thiopental-induced sleeping time, locomotor activity",
+    "citations": [
+     {
+      "id": "PMID:16698011",
+      "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+      "year": 2006
+     },
+     {
+      "id": "PMID:19159642",
+      "title": "Hesperidin, a Flavonoid Glycoside With Sedative Effect, Decreases Brain pERK1/2 Levels in Mice",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Converts the pass-2 HYPOTHESIZED sedation branch into a compound-specific E3 finding: 2S-neohesperidin genuinely depresses mouse CNS, but the effect is minor relative to hesperidin and the aglycones were inactive (sugar moiety required). Replaces the retracted GABA-A route."
+  },
+  {
+   "id": "p29",
+   "source": "neohesperidin",
+   "target": "pn_pdi",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "nitrosative/oxidative stress (hyperglycemia, GSH depletion, Aβ)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "prevention/reversal of PDI Cys343 S-nitrosylation (antioxidant/anti-nitrosative action)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "SH-SY5Y neuroblastoma + primary rat hippocampal neurons",
+    "citations": [
+     {
+      "id": "PMID:34474117",
+      "title": "Glucose-Induced Oxidative Stress Leads to in S-Nitrosylation of Protein Disulfide Isomerase in Neuroblastoma Cells",
+      "year": 2021
+     },
+     {
+      "id": "PMID:29961232",
+      "title": "Neohesperidin Prevents Aβ-Induced Apoptosis in Primary Cultured Hippocampal Neurons by Blocking the S-Nitrosylation of Protein-Disulphide Isomerase",
+      "year": 2018
+     },
+     {
+      "id": "PMID:36708988",
+      "title": "Glutathione Depletion Results in S-Nitrosylation of Protein Disulfide Isomerase in Neuroblastoma Cells",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restores PDI folding/chaperone function by keeping C343 de-nitrosylated; NH outperformed N-acetylcysteine in the GSH-depletion model."
+  },
+  {
+   "id": "p30",
+   "source": "pn_pdi",
+   "target": "apoptosis",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neuronal ER stress",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced IRE1α/PERK UPR signaling",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "SH-SY5Y + primary hippocampal neurons",
+    "citations": [
+     {
+      "id": "PMID:29961232",
+      "title": "Neohesperidin Prevents Aβ-Induced Apoptosis in Primary Cultured Hippocampal Neurons by Blocking the S-Nitrosylation of Protein-Disulphide Isomerase",
+      "year": 2018
+     },
+     {
+      "id": "PMID:34474117",
+      "title": "Glucose-Induced Oxidative Stress Leads to in S-Nitrosylation of Protein Disulfide Isomerase in Neuroblastoma Cells",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Functional PDI attenuates ER-stress/UPR-driven neuronal apoptosis; feeds the existing apoptosis hub on its anti-apoptotic (neuroprotective) arm. If the apoptosis node id differs in the base graph, route to the neuroprotection phenotype node instead."
+  },
+  {
+   "id": "p31",
+   "source": "neohesperidin",
+   "target": "pn_retinoprotection",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "LED/blue-light-induced retinal damage",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "presumed antioxidant/anti-apoptotic retinal action (not retrievable)",
+   "evidence": {
+    "grade": "E4",
+    "species": null,
+    "system": "LED retinal-damage model (design not confirmed)",
+    "citations": [
+     {
+      "id": "PMID:40073747",
+      "title": "Spectral and color temperature dependence of LED exposure on retinal damage and the protective effects of neohesperidin",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Excerpt-only; graded at the in-vitro floor because animal vs cell design could not be confirmed. New ocular indication."
+  }
+ ],
+ "revise": [
+  {
+   "target": "pn_sedation",
+   "field": "identity_status",
+   "from": "unverified",
+   "to": "tentative",
+   "reason": "No longer purely scaffold-extrapolated: 2S-neohesperidin was directly tested in mice and shown to produce CNS depression (hole-board, thiopental sleeping time, locomotor activity).",
+   "citations": [
+    {
+     "id": "PMID:16698011",
+     "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+     "year": 2006
+    },
+    {
+     "id": "PMID:19159642",
+     "title": "Hesperidin, a Flavonoid Glycoside With Sedative Effect, Decreases Brain pERK1/2 Levels in Mice",
+     "year": 2009
+    }
+   ]
+  },
+  {
+   "target": "pn_sedation",
+   "field": "notes",
+   "from": "HYPOTHESIZED neuropsychiatric phenotype extrapolated from hesperidin. Flavanone BZD-site ligands show DOSE-DEPENDENT reversal — anxiolytic at low dose, sedative/sleep-promoting at high dose — a paradoxical effect flagged per audit item 2.",
+   "to": "Now compound-specific: 2S-neohesperidin produces a MINOR CNS-depressant/sedative effect after i.p. dosing in mice (weaker than hesperidin), with aglycones inactive (sugar moiety required). Direct testing indicates the effect is UNLIKELY to be mediated by GABA-A receptors; a dose-dependent anxiolytic→sedative switch remains plausible by analogy to hesperidin but is unconfirmed for NH. Consistent with the negligible effect of neohesperidin on brain pERK1/2 (contrast hesperidin).",
+   "reason": "Direct in-vivo data refine the phenotype (minor effect) and overturn the hypothesized GABA-A mechanism.",
+   "citations": [
+    {
+     "id": "PMID:16698011",
+     "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+     "year": 2006
+    },
+    {
+     "id": "PMID:19159642",
+     "title": "Hesperidin, a Flavonoid Glycoside With Sedative Effect, Decreases Brain pERK1/2 Levels in Mice",
+     "year": 2009
+    }
+   ]
+  },
+  {
+   "target": "pn_gabaa",
+   "field": "notes",
+   "from": "HYPOTHESIZED from scaffold: the close positional isomer hesperidin (hesperetin-7-rutinoside) is a benzodiazepine-site ligand producing anxiolytic/sedative effects; no direct NH binding study exists.",
+   "to": "REFUTED as the mechanism of neohesperidin CNS depression: direct in-vivo testing of 2S-neohesperidin (and related flavonoid glycosides) found their depressant action is unlikely to involve direct GABA-A receptor action (Fernández 2006). Node and its edges (p22, p24) retracted; retained here only to document the refuted hypothesis.",
+   "reason": "Compound-specific in-vivo evidence contradicts the GABA-A/benzodiazepine-site hypothesis for neohesperidin.",
+   "citations": [
+    {
+     "id": "PMID:16698011",
+     "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+     "year": 2006
+    }
+   ]
+  }
+ ],
+ "retract": [
+  {
+   "target": "p22",
+   "reason": "Hypothesized neohesperidin→GABA-A benzodiazepine-site PAM edge is contradicted by direct in-vivo testing showing NH's CNS depression is unlikely to involve direct GABA-A action. Replaced by the mechanism-agnostic compound-specific edge p28.",
+   "citations": [
+    {
+     "id": "PMID:16698011",
+     "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "p24",
+   "reason": "Downstream GABA-A→sedation edge is no longer supported once the GABA-A route (p22) is retracted; the sedative phenotype is now carried by the direct edge p28.",
+   "citations": [
+    {
+     "id": "PMID:16698011",
+     "title": "Central Nervous System Depressant Action of Flavonoid Glycosides",
+     "year": 2006
+    }
+   ]
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to pass-2 'no direct CNS-receptor / behavioral data for neohesperidin itself'",
+   "detail": "That negative is now partly overturned: PMID:16698011 directly tested 2S-neohesperidin in mice and demonstrated a (minor) CNS-depressant behavioral phenotype — but the SAME study shows it is NOT via direct GABA-A action, so the GABA-A binding hypothesis (p22/p24) is retracted rather than confirmed. The opioid-mediated hypothesis (p23/p25) remains untested and stays E6/inferred."
+  },
+  {
+   "topic": "Neohesperidin effect on brain ERK1/2 phosphorylation",
+   "detail": "PMID:19159642 directly tested neohesperidin and found it does NOT markedly change pERK1/2 in cortex or cerebellum (unlike hesperidin, which lowers pERK1/2 in a sedative dose). Negative for a brain-ERK mechanism of NH; distinct from the colorectal-tumor ERK suppression (p13), which is tissue-specific."
+  },
+  {
+   "topic": "Dedicated human clinical trial of parent neohesperidin for any CNS/retinal/neurodegenerative indication",
+   "detail": "None found. All new evidence this round is rodent (E3, CNS depression) or cell/primary-neuron (E4, PDI S-nitrosylation) or a single non-retrievable retinal study (E4). No human mechanistic or interventional data for the parent flavanone surfaced."
+  },
+  {
+   "topic": "Neohesperidin as a sweet/bitter taste-transduction ligand (adenylyl cyclase / melatonin / α2-adrenergic / T2R bitter receptors)",
+   "detail": "The taste/sensory papers returned (PMID:11124214, 12839835, 32885431) concern the derivative NHDC or whole beverages as tastants, not the parent flavanone's receptor pharmacology; no assignable neohesperidin taste-receptor edge."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:187609",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical HPLC determination of NHDC (derivative) and its impurities in food; no pharmacology and wrong compound."
+  },
+  {
+   "pmid": "PMID:16698011",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Directly tested 2S-neohesperidin in mice: it produces CNS depression (hole-board, thiopental sleeping time, locomotor activity), aglycones inactive, and the action is unlikely to be GABA-A-mediated. Supports new compound-specific edge p28 (E3) and forces retraction of the hypothesized GABA-A branch (p22/p24)."
+  },
+  {
+   "pmid": "PMID:11124214",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Human taste-genetics (PROP) study using NHDC (derivative) as a bitter/sweet stimulus; sensory psychophysics, not parent-compound mechanism."
+  },
+  {
+   "pmid": "PMID:40073747",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct parent neohesperidin (NHP) protection against LED/color-temperature retinal photic damage. Supports new retinal-photoprotection node and edge p31; graded E4 because study design could not be retrieved/confirmed."
+  },
+  {
+   "pmid": "PMID:24530446",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Hepatoprotection against CCl4 is for NHDC (dihydrochalcone derivative), a distinct compound; not transferable to the parent flavanone."
+  },
+  {
+   "pmid": "PMID:36608504",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Septic acute kidney injury study on NHDC ('neohesperidin dihydrochalbazone/dihydrochalcone'); derivative, not the parent flavanone."
+  },
+  {
+   "pmid": "PMID:34474117",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Parent neohesperidin, applied to high-glucose SH-SY5Y cells, reversed PDI C343 S-nitrosylation and improved proliferation. Supports new PDI node and edges p29/p30 (E4), corroborated by PMID:29961232 and PMID:36708988."
+  },
+  {
+   "pmid": "PMID:40803611",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Aurantii Fructus antidepressant/caspase-4 neurogenesis study; neohesperidin only UPLC-quantified as a stability marker of the whole extract, not tested in isolation. Not transferable per single-compound rule (same situation as PMID:41412230)."
+  },
+  {
+   "pmid": "PMID:32885431",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sensory/consumer study on functional beverages where neohesperidin is used as a sweetener; no mechanistic pharmacology."
+  },
+  {
+   "pmid": "PMID:39889683",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "AI/spectrum-effect network-pharmacology screen of a multi-herb oral liquid (Xuefu Zhuyu); any flavonoid signal attaches to the formula, not isolated neohesperidin, and the method is computational (E5). Not assignable."
+  },
+  {
+   "pmid": "PMID:12839835",
+   "used": false,
+   "access": "title_only",
+   "reason": "Taste-transduction study in Xenopus melanophores using sweet/bitter tastants (NHDC-type) acting via melatonin/α2-adrenergic receptors; concerns the tastant/derivative, not parent-neohesperidin receptor pharmacology."
+  },
+  {
+   "pmid": "PMID:41655800",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "IBS study of the formula Xin-Jia-Tong-Xie-Yao-Fang via microbial butyrate/PI3K-Akt; neohesperidin not identified or tested as an isolated constituent. Irrelevant to the single compound."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

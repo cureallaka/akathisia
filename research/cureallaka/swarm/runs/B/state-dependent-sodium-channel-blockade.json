@@ -1,0 +1,55 @@
+{
+  "slug": "state-dependent-sodium-channel-blockade",
+  "pass": "B",
+  "tier": "cheap",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "cost": 0,
+  "edges": [
+    {
+      "evidence_index": 0,
+      "claim": "Carbamazepine was reported to resolve or markedly improve neuroleptic-induced akathisia in small case series and reports published in the 1980s and 1990s.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'recalled case literature, 1980s-1990s' → no PMID, no title, no year, no journal → no resolvable document → no measurement reached. Chain terminates at the author's recollection.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "Citation is explicitly self-flagged as recalled with no PMID confidently remembered (verification.state = no_pmid, actual_title = null). A recollection of a literature is not a source. No identifier resolves, so no source_class above NONE can be assigned and no tier above the floor is available. If the case literature exists it must be re-entered with resolving PMIDs before it can carry any weight; note also that case reports/series would cap at T4 even when resolved, so this edge cannot support a case_series_human tier as written."
+    },
+    {
+      "evidence_index": 1,
+      "claim": "Frequency-dependent sodium blockade selectively suppresses the high-frequency discharge that defines overdriven basal-ganglia output while sparing physiological firing.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → source_note: 'mechanistic inference' → no citation object, no PMID, no DOI, no author, no measurement. Chain terminates at the assertion itself.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "This is the load-bearing mechanistic claim of the pathway and it carries no source whatsoever — the citation field contains only the phrase 'mechanistic inference'. This is the classic shape of a mechanism that is plausible, widely repeated, and never traced to an experiment. It must be grounded in primary electrophysiology (use-dependence / frequency-dependence of Nav blockade, and the firing rates of GPi/STN output in the relevant state) or downgraded to an explicitly labelled hypothesis. Note the claim also conflates two distinct quantities — use-dependent block of a channel and selective silencing of a circuit — which are not the same measurement."
+    },
+    {
+      "evidence_index": 2,
+      "claim": "Persistent sodium current (INaP) sustains depolarised pacemaking and burst propensity in STN neurons; INaP suppression reduces burst firing in dopamine-depleted preparations",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → 'recall of STN INaP literature; not verified' → no PMID, no title, no year → no resolvable document → no measurement reached. Chain terminates at recall.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "verification.state = no_pmid, actual_title = null. The underlying literature (STN INaP pacemaking; burst reduction in 6-OHDA preparations) is real and would be PRIMARY_PEER_REVIEWED if cited properly, but this entry cites nothing. Do not upgrade on the strength of the claim's plausibility — that is tier-by-prestige in reverse. Re-enter with resolving PMIDs; note that the second clause is an animal/dopamine-depleted preparation and would cap below human evidence regardless."
+    },
+    {
+      "evidence_index": 3,
+      "claim": "Carbamazepine added during benzodiazepine discontinuation reduced withdrawal severity and improved successful discontinuation versus placebo in long-term benzodiazepine users.",
+      "source_class": "SECONDARY_REVIEW",
+      "tier_ceiling": "T2",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "claim → [stated primary] 1991 placebo-controlled trial, 'PMID withheld pending verification' → UNRESOLVED, no identifier → measurement unreachable. Parallel path: claim → PMID 40526204, 'Joint Clinical Practice Guideline on Benzodiazepine Tapering' (2025) → a guideline synthesising others' trials → does not itself measure withdrawal severity. Chain stops at a synthesis whose underlying trial cannot be inspected.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "The citation that would actually ground this claim — the 1991 placebo-controlled trial — has no PMID and does not resolve; 'PMID withheld pending verification' is not a resolvable identifier. The one identifier that does resolve (PMID 40526204) is a 2025 clinical practice guideline, i.e. a secondary synthesis, and it is flagged in its own source_note as retrieved via OpenEvidence and 'NOT counted toward evidence_strength until promoted'. A guideline cannot ground an RCT-level claim about a specific trial's effect size; it can only point to it. Two further notes: (a) the claim is stated at rct_human_adjacent tier but the resolvable source caps at SECONDARY_REVIEW/T2, so the entry's own tier label is unsupported; (b) recapitulation — source_published 1991 vs retrieved 2026-08-29, a 35-year gap, and the guideline is a 2025 document, so nothing here is a novel finding. Re-enter with the trial's actual PMID and confirm the effect direction and magnitude from the trial's results section, not from the guideline's summary."
+    }
+  ],
+  "raw": "[\n  {\n    \"evidence_index\": 0,\n    \"claim\": \"Carbamazepine was reported to resolve or markedly improve neuroleptic-induced akathisia in small case series and reports published in the 1980s and 1990s.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'recalled case literature, 1980s-1990s' → no PMID, no title, no year, no journal → no resolvable document → no measurement reached. Chain terminates at the author's recollection.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"Citation is explicitly self-flagged as recalled with no PMID confidently remembered (verification.state = no_pmid, actual_title = null). A recollection of a literature is not a source. No identifier resolves, so no source_class above NONE can be assigned and no tier above the floor is available. If the case literature exists it must be re-entered with resolving PMIDs before it can carry any weight; note also that case reports/series would cap at T4 even when resolved, so this edge cannot support a case_series_human tier as written.\"\n  },\n  {\n    \"evidence_index\": 1,\n    \"claim\": \"Frequency-dependent sodium blockade selectively suppresses the high-frequency discharge that defines overdriven basal-ganglia output while sparing physiological firing.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → source_note: 'mechanistic inference' → no citation object, no PMID, no DOI, no author, no measurement. Chain terminates at the assertion itself.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"This is the load-bearing mechanistic claim of the pathway and it carries no source whatsoever — the citation field contains only the phrase 'mechanistic inference'. This is the classic shape of a mechanism that is plausible, widely repeated, and never traced to an experiment. It must be grounded in primary electrophysiology (use-dependence / frequency-dependence of Nav blockade, and the firing rates of GPi/STN output in the relevant state) or downgraded to an explicitly labelled hypothesis. Note the claim also conflates two distinct quantities — use-dependent block of a channel and selective silencing of a circuit — which are not the same measurement.\"\n  },\n  {\n    \"evidence_index\": 2,\n    \"claim\": \"Persistent sodium current (INaP) sustains depolarised pacemaking and burst propensity in STN neurons; INaP suppression reduces burst firing in dopamine-depleted preparations\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → 'recall of STN INaP literature; not verified' → no PMID, no title, no year → no resolvable document → no measurement reached. Chain terminates at recall.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"verification.state = no_pmid, actual_title = null. The underlying literature (STN INaP pacemaking; burst reduction in 6-OHDA preparations) is real and would be PRIMARY_PEER_REVIEWED if cited properly, but this entry cites nothing. Do not upgrade on the strength of the claim's plausibility — that is tier-by-prestige in reverse. Re-enter with resolving PMIDs; note that the second clause is an animal/dopamine-depleted preparation and would cap below human evidence regardless.\"\n  },\n  {\n    \"evidence_index\": 3,\n    \"claim\": \"Carbamazepine added during benzodiazepine discontinuation reduced withdrawal severity and improved successful discontinuation versus placebo in long-term benzodiazepine users.\",\n    \"source_class\": \"SECONDARY_REVIEW\",\n    \"tier_ceiling\": \"T2\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"claim → [stated primary] 1991 placebo-controlled trial, 'PMID withheld pending verification' → UNRESOLVED, no identifier → measurement unreachable. Parallel path: claim → PMID 40526204, 'Joint Clinical Practice Guideline on Benzodiazepine Tapering' (2025) → a guideline synthesising others' trials → does not itself measure withdrawal severity. Chain stops at a synthesis whose underlying trial cannot be inspected.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"The citation that would actually ground this claim — the 1991 placebo-controlled trial — has no PMID and does not resolve; 'PMID withheld pending verification' is not a resolvable identifier. The one identifier that does resolve (PMID 40526204) is a 2025 clinical practice guideline, i.e. a secondary synthesis, and it is flagged in its own source_note as retrieved via OpenEvidence and 'NOT counted toward evidence_strength until promoted'. A guideline cannot ground an RCT-level claim about a specific trial's effect size; it can only point to it. Two further notes: (a) the claim is stated at rct_human_adjacent tier but the resolvable source caps at SECONDARY_REVIEW/T2, so the entry's own tier label is unsupported; (b) recapitulation — source_published 1991 vs retrieved 2026-08-29, a 35-year gap, and the guideline is a 2025 document, so nothing here is a novel finding. Re-enter with the trial's actual PMID and confirm the effect direction and magnitude from the trial's results section, not from the guideline's summary.\"\n  }\n]",
+  "timestamp": "2026-09-17T21:17:48.704Z"
+}

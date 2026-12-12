@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "dopaminergic-polypharmacy-burden-audit",
+  "canonical_name": "Aggregate dopaminergic (summed D2-occupancy) polypharmacy burden audit",
+  "aliases": [
+    "D2 occupancy stacking audit",
+    "combined dopamine blockade audit",
+    "total D2 burden reconciliation",
+    "additive antipsychotic occupancy review"
+  ],
+  "one_line": "Audit of summed D2-occupancy contribution across every co-prescribed agent - stacked antipsychotics, LAI tails, oral top-ups, quetiapine-as-hypnotic and D2-blocking antiemetics - because akathisia tracks total postsynaptic occupancy, not the dose of any single named culprit.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "mesocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.9,
+      "note": "aggregate fractional postsynaptic occupancy is the audited quantity; 'other' because the helpful direction is reducing summed occupancy, not modulating the receptor"
+    },
+    {
+      "symbol": "CYP2D6",
+      "name": "cytochrome P450 2D6",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "genotype and inhibitors shape each contributor's exposure term in the sum"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each D2-active ligand contributes fractional receptor occupancy roughly proportional to free plasma concentration relative to its potency-adjusted occupancy curve; occupancies sum toward saturation regardless of which molecule sits on the receptor, so a full antagonist plus a sedating 'hypnotic' D2 ligand plus a decaying depot can cross the akathisia threshold even when every agent individually sits below it.",
+    "cellular": "Striatal indirect-pathway MSNs and ventral striatal neurons integrate the summed blockade; the presynaptic compensatory response calibrated to one agent cannot offset the unannounced contributions of the others.",
+    "circuit": "Summed dorsal-striatal blockade disinhibits the indirect pathway (GPe inhibited, STN and SNr/GPi output raised) while summed mesocorticolimbic blockade generates the dysphoric subjective component; neither loop knows the blockade arrived via three prescriptions rather than one.",
+    "symptom": "Both components scale with the aggregate: motor restlessness from dorsal overdrive, inner intolerability from mesocortical damping - typically worsening after each quiet addition (a hypnotic, a top-up, an LAI) that no one counted as a dopaminergic act.",
+    "chain": [
+      "Enumerate every current prescription with measurable D2 affinity, including as-needed hypnotics, PRN orals and depot remnants.",
+      "Convert each agent to an estimated fractional D2 occupancy from level or dose-equivalent anchors.",
+      "Sum to an aggregate occupancy estimate and compare against the band empirically associated with emerging akathisia.",
+      "Attribute the excess to the most titratable or least essential contributor.",
+      "Remove or substitute that contributor and re-estimate, watching BARS trajectory over the following weeks."
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days to weeks, as contributors are identified and removed",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Occupancy arithmetic is an estimate: partial agonists complicate additivity (they oppose rather than sum under high dopamine), CNS penetration varies by agent and patient, and without PET the sum is crude - but a crude visible sum beats an invisible one, and the alternative is attributing everything to the most recently blamed single drug."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 4,
+      "confidence": 0.75,
+      "rationale": "Acute akathisia is occupancy-driven by definition; locating and subtracting a hidden additive D2-active contributor directly lowers the postsynaptic blockade generating indirect-pathway overdrive."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "Lowering aggregate occupancy reduces the drive that maintains supersensitivity, but entrenched receptor and synaptic remodelling caps symptomatic benefit; the lasting value is halting further entrenchment."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The audit separates true withdrawal from pseudo-non-remission caused by unnoticed continuing contributors (oral top-ups, hypnotic quetiapine, depot tails) - a prerequisite step before any withdrawal-specific management.",
+      "caveat": "value here is attributional rather than therapeutic"
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "In long-standing pictures, residual occult contributors occasionally maintain the state and their removal is occasionally decisive, but the evidence base is thin, hence a conservative score."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured D2-activity medication reconciliation across all prescribers",
+      "kind": "procedural",
+      "availability": "nonpharmacological",
+      "notes": "Descriptive workflow, not advice: enumerate, estimate, sum, attribute, subtract - mirroring the serotonergic burden-audit pattern already in the corpus."
+    },
+    {
+      "name": "Therapeutic drug monitoring panel of all D2-active agents",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "route": "venous sampling",
+      "notes": "Anchors the occupancy estimate to measured exposure where assays exist."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Combination antipsychotic regimens are consistently associated with higher extrapyramidal adverse-effect burden than monotherapy in observational cohorts.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Antipsychotic polypharmacy and adverse outcomes (observational cohort literature)",
+          "year": 2012,
+          "source_note": "cohort literature recall",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.857Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "16423165",
+          "title": "Increased risk of extrapyramidal side-effect treatment associated with atypical antipsychotic polytherapy.",
+          "year": 2006,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.77, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-19T13:31:09.817Z",
+            "actual_title": "Increased risk of extrapyramidal side-effect treatment associated with atypical antipsychotic polytherapy.",
+            "title_similarity": null,
+            "cosine": 0.7695,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "SUPPORTS"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "D2-blocking antiemetics such as metoclopramide produce akathisia and dystonia at prokinetic doses in controlled GI trials and regulatory reviews.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "EPS incidence with metoclopramide therapy",
+          "source_note": "FDA boxed-warning basis (recall)",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.857Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "38462678",
+          "title": "Prokinetics-safety and efficacy: The European Society of Neurogastroenterology and Motility/The American Neurogastroenterology and Motility Society expert review.",
+          "year": 2024,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that D2-blocking antiemetics such as metoclopramide produce akathisia and dystonia at prokinetic doses in controlled GI trials and regulatory reviews?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T11:37:10.306Z",
+            "actual_title": "Prokinetics-safety and efficacy: The European Society of Neurogastroenterology and Motility/The American Neurogastroenterology and Motility Society expert review.",
+            "title_similarity": 1
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Fractional D2 receptor occupancy from co-administered ligands sums toward saturation irrespective of which molecule occupies the receptor.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": []
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Cross-sectional monotherapy-versus-polypharmacy comparison (n=114; BARS, AIMS, SAS, LUNSERS) found no overall difference in subjective or objective adverse-effect burden, against the expectation that summed D2 blockade raises measurable akathisia/EPS burden; only subjective restlessness was more frequent with polypharmacy, and the polypharmacy group was confounded by higher antipsychotic doses, longer illness and poorer adherence.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "refutes",
+      "citations": [
+        {
+          "pmid": "42725345",
+          "title": "Adverse effect MonoPoly: Antipsychotic monopharmacy vs antipsychotic polypharmacy in the treatment of schizophrenia.",
+          "year": 2026,
+          "source_note": "[falsify-2026-09-23] Pass C, skeptic contract v1 (bears_on: core) - quote: \"No significant differences were observed between the APM and APP groups on the overall subjective or objective measures of adverse effects.\"",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-24T00:16:50.336Z",
+            "actual_title": "Adverse effect MonoPoly: Antipsychotic monopharmacy vs antipsychotic polypharmacy in the treatment of schizophrenia.",
+            "title_similarity": 1
+          },
+          "publication_types": [
+            "Journal Article"
+          ],
+          "design_class": "unresolved"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-attribution: acting on occupancy arithmetic alone could strip an effective antipsychotic and precipitate relapse",
+      "severity": "high",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "audit output is hypothesis, not order; any subtraction belongs to the prescriber holding the psychiatric context",
+      "note": "the audit ranks suspects, it does not convict them"
+    },
+    {
+      "risk": "Rapid removal of several contributors at once creates an unintended combined-withdrawal state",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "subtract one contributor at a time on a timescale matched to its kinetics"
+    }
+  ],
+  "contraindications": [
+    "Treating the audit result as grounds for abrupt simultaneous discontinuation of multiple agents"
+  ],
+  "interactions": [
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "upstream_of",
+      "note": "induction and de-induction shift each contributor's exposure term and therefore the sum",
+      "confidence": 0.8
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "upstream_of",
+      "note": "DDI-driven exposure shifts are one input the audit must ingest",
+      "confidence": 0.8
+    },
+    {
+      "slug": "depot-to-oral-conversion-for-titrability",
+      "type": "compensates_for",
+      "note": "regaining titratability makes the audit actionable on the depot member of the sum",
+      "confidence": 0.75
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "same_final_common_path",
+      "note": "both manage total occupancy against a threshold band; audit extends the idea across agents",
+      "confidence": 0.8
+    },
+    {
+      "slug": "formulation-switch-bioequivalence-shift",
+      "type": "upstream_of",
+      "note": "brand/formulation drift silently rewrites one term of the sum",
+      "confidence": 0.7
+    },
+    {
+      "slug": "serotonergic-combination-burden-audit",
+      "type": "redundant_with",
+      "note": "deliberate structural mirror of the proven serotonergic audit pattern, applied to the dopaminergic axis",
+      "confidence": 0.85
+    },
+    {
+      "slug": "d2-blockade-indirect-pathway-overdrive",
+      "type": "downstream_of",
+      "note": "the audit addresses summed instances of this causative event",
+      "confidence": 0.8
+    },
+    {
+      "slug": "inter-dose-trough-amplitude-smoothing",
+      "type": "synergy",
+      "note": "flattening each agent's sawtooth narrows the uncertainty band of the sum",
+      "confidence": 0.65
+    },
+    {
+      "slug": "depot-release-tail-occupancy-persistence",
+      "type": "upstream_of",
+      "note": "LAI tails are the least visible and longest-lived term in the aggregate",
+      "confidence": 0.8
+    },
+    {
+      "slug": "occult-d2-antagonist-coprescription-audit",
+      "type": "synergy",
+      "note": "specialised sub-audit for D2-active agents prescribed outside psychiatry",
+      "confidence": 0.85
+    }
+  ],
+  "biomarkers": [
+    "estimated aggregate D2 occupancy from measured levels",
+    "prolactin as a cumulative-D2-blockade surrogate",
+    "serial BARS",
+    "prescription-list complexity"
+  ],
+  "testable_predictions": [
+    "In akathisia attributed to a single antipsychotic at modest dose, a substantial fraction of patients will have at least one additional unrecognised D2-active agent whose removal precedes improvement.",
+    "Estimated aggregate occupancy will correlate with BARS severity better than any single agent's dose.",
+    "Substituting D2-blocking antiemetics with 5-HT3-class alternatives will reduce akathisia ratings without any change to psychotropic prescriptions."
+  ],
+  "open_questions": [
+    "How partial agonists sum quantitatively with full antagonists at intermediate dopamine tones",
+    "Whether prolactin normalisation tracks aggregate rather than single-agent occupancy reductions",
+    "Prospective validation of additive-occupancy estimates against PET-measured occupancy"
+  ],
+  "differential_notes": "Acute benefits most because the phenotype is occupancy-defined; tardive gains less because the substrate is already built; withdrawal value is diagnostic (pseudo-non-remission); chronic value is occasional liberation from a residual maintenance driver.",
+  "provenance": {
+    "created_at": "2026-08-26T21:41:26.270Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p4",
+    "domain": "gap-review-gaps",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T21:41:26.270Z",
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "cite-oe",
+      "falsify-2026-09-23"
+    ]
+  },
+  "status": "contested",
+  "id": "pw_dopaminergic_polypharmacy_burden_audit",
+  "scores": {
+    "breadth_score": 58.2,
+    "confidence": 0.63,
+    "evidence_strength": 0.55,
+    "best_evidence_tier": "case_series_human",
+    "contradiction_strength": 0.55,
+    "best_contradiction_tier": "case_series_human",
+    "composite": 49.5,
+    "translational_readiness": 0,
+    "discovery_value": 10,
+    "breadth": 4,
+    "harm_penalty": 0,
+    "signature": "A+4 T+2 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+4 T+2 W+2 C+2 | POS=10 NEG=0 breadth=4 raw=10x1.54+6=21.4 breadth_score=58.2 conf=0.63 evid=0.55(case_series_human) contra=0.55(case_series_human) => composite=49.5 translational=0 discovery=10"
+  },
+  "review_notes": [
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (2 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-oe] attached PMID 38462678 to evidence[1] (rct_human_adjacent, sim 1) from OE ask <id> - pending promotion to verified",
+    "[akagrid backfill] attached PMID 16423165 to evidence[0] (case_series_human, cosine 0.77) - pending promotion to verified; top-3 candidates: 16423165, 22563628, 9578333",
+    "[falsify-2026-09-23] WEAKENED: 1 contradicting finding(s) appended as direction=refutes evidence; 6 queries, 14 abstracts screened; see runs/falsify-2026-09-23/verdicts.json"
+  ]
+}

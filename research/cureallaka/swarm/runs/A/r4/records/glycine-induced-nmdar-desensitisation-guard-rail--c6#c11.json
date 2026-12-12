@@ -1,0 +1,113 @@
+{
+  "id": "glycine-induced-nmdar-desensitisation-guard-rail#c6#c11",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "glycine-induced-nmdar-desensitisation-guard-rail#c6#c11",
+    "slug": "glycine-induced-nmdar-desensitisation-guard-rail#c6",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "10.1038/338425a0",
+    "experiment_needed": "Prespecify the response direction, measure glycine close to the recorded receptors, and calibrate a preparation-specific ligand-exchange model. Obtain full agonist concentration-response curves under controlled co-agonist conditions rather than interpreting a single antagonist response as an EC50 measurement.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "DigitalOcean",
+      "prompt_tokens": 1597,
+      "completion_tokens": 1166,
+      "reasoning_tokens": 30,
+      "billed_usd": 0.00071973125,
+      "router_estimate_usd": 0.0008225499999999999,
+      "content_chars": 5371,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.00072,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Glycine at high local concentrations shifts a fraction of synaptic NMDA receptors into a non-desensitising but low-open-probability state (partial agonism of the co-agonist site), so apparent potency changes reflect receptor-level gating, not loss of receptors.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for acute, concentration-dependent changes in evoked current that reverse quickly on washout, and for why a single antagonist response can look like a shifted EC50 without any change in receptor number.",
+        "fails_to_explain": "Subjective urge components that develop over hours to days, and any delayed phenotype persisting after glycine has cleared from the extracellular space.",
+        "kills": "Concentration-response curves that are rigorously rightward-shifted with an unchanged maximum under saturating, controlled co-agonist conditions — a competitive-antagonist signature, not partial agonism.",
+        "experiment_prediction": "Full agonist curves under calibrated ligand exchange show a lowered maximum or a bell-shaped component at high glycine, with the single-antagonist response reproducible from the fitted curve parameters.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Glycine acts as a true competitive/masked antagonist at the co-agonist site under these preparation conditions (for example by competing with a locally present endogenous co-agonist such as D-serine), so the apparent desensitisation is actually reduced occupation by the agonist pair, not a receptor-state change at all.",
+        "level": "receptor-level",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Explains why antagonist-pulse responses shrink without any time-dependent decay: the effect is instantaneous and purely occupancy-based, matching a dose relation with no desensitisation kinetics.",
+        "fails_to_explain": "Any slower-onset or washout-hysteresis behaviour, and it offers nothing about subjective urge or the delayed temporal signature of the phenotype.",
+        "kills": "Curves showing genuine time-dependent decay of current during maintained agonist exposure at constant occupancy, or a maximum that recovers with glycine washout faster than receptor-state kinetics allow.",
+        "experiment_prediction": "Concentration-response curves in controlled co-agonist conditions show a parallel rightward shift with preserved maximum; adding excess D-serine reverses the suppression quantitatively.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Recorded 'desensitisation' is a compensatory/homeostatic response of the preparation: sustained glycine exposure triggers rapid down-regulation of NMDA receptor surface expression or local inhibitory feedback, so measured current decays while receptor-level gating is intact per channel.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "subjective urge"
+        ],
+        "explains": "Explains delayed and persistent effects that outlast agonist washout, and links a sustained-change signature to phenomena lasting hours — the component the occupancy and gating stories cannot cover.",
+        "fails_to_explain": "Instantaneous, fully reversible suppressions within seconds of glycine application; it produces no account of acute concentration-dependent effects in the first seconds.",
+        "kills": "A response that re-develops normal amplitude within seconds of washout even after prolonged high-glycine exposure — too fast for trafficking or feedback-mediated down-regulation.",
+        "experiment_prediction": "Full agonist curves measured shortly after exposure are normal, but curves measured minutes later show reduced maximum without leftward shifts, and the reduction grows with prior exposure duration.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The measured signal is distorted by the preparation, not the receptor: glycine changes local pH, osmolarity, or ionic strength near the recorded receptors, and the 'desensitisation' is a microenvironment artifact that ligand-exchange calibration mistakes for a biological parameter.",
+        "level": "non-neural",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Explains why the apparent effect is steeply concentration-dependent, preparation-specific, and why different labs obtain incommensurable single-point 'EC50' values from antagonist responses.",
+        "fails_to_explain": "Any in-vivo counterpart of the phenotype; it is silent on subjective urge entirely and provides no bridge between slice-level artifact and the clinical temporal signature.",
+        "kills": "Replication of the same apparent desensitisation under buffer-matched, osmolarity-matched controls where glycine is replaced by an inert analog at matching osmolar load.",
+        "experiment_prediction": "Calibrated curves show the apparent effect scaling with solution change rather than glycine concentration per se; curves recorded with matched ionic controls reproduce the same shift with no glycine present.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Glycine at high local concentrations shifts a fraction of synaptic NMDA receptors into a non-desensitising but low-open-probability state (partial agonism of the co-agonist site), so apparent potency changes reflect receptor-level gating, not loss of receptors.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for acute, concentration-dependent changes in evoked current that reverse quickly on washout, and for why a single antagonist response can look like a shifted EC50 without any change in receptor number.\",\n      \"fails_to_explain\": \"Subjective urge components that develop over hours to days, and any delayed phenotype persisting after glycine has cleared from the extracellular space.\",\n      \"kills\": \"Concentration-response curves that are rigorously rightward-shifted with an unchanged maximum under saturating, controlled co-agonist conditions — a competitive-antagonist signature, not partial agonism.\",\n      \"experiment_prediction\": \"Full agonist curves under calibrated ligand exchange show a lowered maximum or a bell-shaped component at high glycine, with the single-antagonist response reproducible from the fitted curve parameters.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Glycine acts as a true competitive/masked antagonist at the co-agonist site under these preparation conditions (for example by competing with a locally present endogenous co-agonist such as D-serine), so the apparent desensitisation is actually reduced occupation by the agonist pair, not a receptor-state change at all.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Explains why antagonist-pulse responses shrink without any time-dependent decay: the effect is instantaneous and purely occupancy-based, matching a dose relation with no desensitisation kinetics.\",\n      \"fails_to_explain\": \"Any slower-onset or washout-hysteresis behaviour, and it offers nothing about subjective urge or the delayed temporal signature of the phenotype.\",\n      \"kills\": \"Curves showing genuine time-dependent decay of current during maintained agonist exposure at constant occupancy, or a maximum that recovers with glycine washout faster than receptor-state kinetics allow.\",\n      \"experiment_prediction\": \"Concentration-response curves in controlled co-agonist conditions show a parallel rightward shift with preserved maximum; adding excess D-serine reverses the suppression quantitatively.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Recorded 'desensitisation' is a compensatory/homeostatic response of the preparation: sustained glycine exposure triggers rapid down-regulation of NMDA receptor surface expression or local inhibitory feedback, so measured current decays while receptor-level gating is intact per channel.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"subjective urge\"],\n      \"explains\": \"Explains delayed and persistent effects that outlast agonist washout, and links a sustained-change signature to phenomena lasting hours — the component the occupancy and gating stories cannot cover.\",\n      \"fails_to_explain\": \"Instantaneous, fully reversible suppressions within seconds of glycine application; it produces no account of acute concentration-dependent effects in the first seconds.\",\n      \"kills\": \"A response that re-develops normal amplitude within seconds of washout even after prolonged high-glycine exposure — too fast for trafficking or feedback-mediated down-regulation.\",\n      \"experiment_prediction\": \"Full agonist curves measured shortly after exposure are normal, but curves measured minutes later show reduced maximum without leftward shifts, and the reduction grows with prior exposure duration.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The measured signal is distorted by the preparation, not the receptor: glycine changes local pH, osmolarity, or ionic strength near the recorded receptors, and the 'desensitisation' is a microenvironment artifact that ligand-exchange calibration mistakes for a biological parameter.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Explains why the apparent effect is steeply concentration-dependent, preparation-specific, and why different labs obtain incommensurable single-point 'EC50' values from antagonist responses.\",\n      \"fails_to_explain\": \"Any in-vivo counterpart of the phenotype; it is silent on subjective urge entirely and provides no bridge between slice-level artifact and the clinical temporal signature.\",\n      \"kills\": \"Replication of the same apparent desensitisation under buffer-matched, osmolarity-matched controls where glycine is replaced by an inert analog at matching osmolar load.\",\n      \"experiment_prediction\": \"Calibrated curves show the apparent effect scaling with solution change rather than glycine concentration per se; curves recorded with matched ionic controls reproduce the same shift with no glycine present.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:04:08.219Z"
+}

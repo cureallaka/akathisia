@@ -1,0 +1,138 @@
+{
+ "patch_version": "1.0",
+ "compound": "Noopept",
+ "revise": [
+  {
+   "target": "p18",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "immunodeficiency / immunosuppressed models (immunocorrector, e.g. cyclophosphamide); distinct from acute-inflammation suppression captured by p15/p16",
+   "reason": "Disambiguate the dual immune profile so the immunostimulant edge (p18) and the anti-inflammatory edges (p15/p16) occupy disjoint contexts rather than appearing to contradict each other.",
+   "citations": [
+    {
+     "id": "PMID:18256750",
+     "title": "Immunopharmacological Properties of Noopept",
+     "year": 2007
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [
+  {
+   "id": "pn_il1b",
+   "label": "IL-1β (level) — decreased",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": null,
+   "xrefs": {
+    "HGNC": "5992",
+    "gene": "IL1B"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Target node added to resolve dangling edge p17; cPG lowers IL-1β (with IL-4 ↑) in Aβ-exposed glial culture. Metabolite-mediated, minor branch."
+  },
+  {
+   "id": "pn_ind_ad",
+   "label": "Alzheimer's disease / MCI (investigational indication)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0004975",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Target node added to resolve dangling edge p24; investigational AD/MCI indication supported by rodent Aβ/basal-nucleus models only — no human AD trial located."
+  }
+ ],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e2",
+   "e12",
+   "e13",
+   "e27",
+   "e39",
+   "e44",
+   "e45"
+  ],
+  "secondary": [
+   "p1",
+   "p2",
+   "p4",
+   "e3",
+   "e5",
+   "e9",
+   "e16",
+   "e18",
+   "e25",
+   "e26",
+   "e28",
+   "e35",
+   "e38",
+   "e40",
+   "e41",
+   "e42",
+   "e14",
+   "p5",
+   "p9",
+   "p11",
+   "p25",
+   "p15",
+   "p16",
+   "p18",
+   "p19",
+   "p28",
+   "p29",
+   "p34",
+   "p36",
+   "p24",
+   "p23",
+   "e46",
+   "p38",
+   "p41",
+   "p43"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e4",
+    "e5",
+    "p19"
+   ],
+   "resolution": "Time-course reconciliation (not a true conflict once separated): acute/single-dose Noopept produces NMDA-dependent EEG activation (e4, applies_when 'acute/single dose'), whereas repeated dosing engages non-NMDA/AMPA receptors (e5, applies_when 'chronic') and leads to loss of the activating EEG effect by ~9th injection (p19, applies_when 'repeated dosing'). The three edges already carry disjoint condition.applies_when; retained as distinct acute-activation vs chronic-desensitization branches."
+  },
+  {
+   "edges": [
+    "p15",
+    "p16",
+    "p18"
+   ],
+   "resolution": "Context-dependent immunomodulation: Noopept SUPPRESSES acute inflammation (p15 carrageenan/adjuvant-arthritis, p16 anti-inflammatory phenotype) yet ENHANCES phagocytosis and humoral/cellular immunity in immunodeficiency (p18). Resolved by restricting p18 to immunodeficient/immunosuppressed models (revise above); both arms are E3 and represent a bidirectional immunocorrector profile rather than a sign contradiction."
+  },
+  {
+   "edges": [
+    "p13",
+    "p14",
+    "e27",
+    "p34"
+   ],
+   "resolution": "No sign conflict: p14 (pn_nadphox → s_ros, +1) encodes the enzyme's intrinsic ROS-generating action, while Noopept INHIBITS that enzyme (p13, −1), yielding net ROS reduction consistent with the direct antioxidant edges e27 (rat, E3) and p34 (human neurons, E4). Edges left intact as a coherent source-and-suppression chain."
+  },
+  {
+   "edges": [
+    "p9",
+    "p10",
+    "p27"
+   ],
+   "resolution": "Consistent kinase→substrate logic: GSK-3β (p10) and SAPK/JNK-p38 (p27) each phosphorylate tau (+1), and Noopept reduces both kinases plus tau directly (p9, −1); the opposing signs reflect correct enzyme-substrate directionality, not a contradiction. No change."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

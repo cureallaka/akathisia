@@ -1,0 +1,79 @@
+{
+  "schema": "akawors-episode/v0",
+  "title": "akawors re-trigger episode record",
+  "description": "One narrated akathisia episode. Unit = episode, not post, not patient. Spec: data/akawors/retrigger-pass-spec-v0.md. DRAFT SCHEMA - extraction pass not yet approved or run.",
+  "type": "object",
+  "required": ["schema", "episode_id", "platform", "author_ref", "episode_index_within_author", "onset", "prior_state", "extraction", "provenance"],
+  "properties": {
+    "schema": { "const": "akawors-episode/v0" },
+    "episode_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "description": "opaque ref; resolves via cureallaka's id system only" },
+    "platform": { "type": "string", "enum": ["fb", "reddit"] },
+    "author_ref": { "type": "string", "description": "opaque, platform-scoped; cross-platform author merge is NOT attempted" },
+    "episode_index_within_author": { "type": "integer", "minimum": 1 },
+    "onset": {
+      "type": "object",
+      "required": ["mode", "trigger_agent", "trigger_agent_role", "attribution_confidence", "co_medication_at_onset"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["M1", "M2", "M3", "unclassifiable"], "description": "M1 exposure-emergent, M2 discontinuation-emergent, M3 late onset on stable dose (attribution-analysis section 2)" },
+        "trigger_agent": { "type": "string", "description": "normalized agent token from the pre-declared lexicon; unresolved tokens route to lexicon_gaps, never ad-hoc categories" },
+        "agent_class_preassigned": { "type": "string", "enum": ["T-transmitter-handle", "S-state-displacement", "folk-trigger", "unassigned"], "description": "the pre-declared class; the extractor may NOT reassign at write time; disputed assignments carry class_disputed" },
+        "class_disputed": { "type": "boolean", "description": "true when graders disagree on T/S assignment (the t5 forced-direction flaw, fixed at schema level)" },
+        "trigger_agent_role": { "const": "reported_suspicion", "description": "ALWAYS this value; role is the author's own attribution, never validated causation; any upgrade is a spec violation the gate rejects" },
+        "attribution_confidence": { "type": "string", "enum": ["explicit", "inferred", "unclear"] },
+        "co_medication_at_onset": { "type": "array", "items": { "type": "string" }, "description": "mandatory field; empty array is data, not omission" },
+        "dose_trajectory_shape": { "type": "string", "enum": ["na", "constant", "titration-up", "taper-down", "reinstatement", "bolus"] },
+        "dose_rate_narrated": { "type": "string", "enum": ["na", "slow", "fast"], "description": "HB-04: dose-RATE over dose level" }
+      }
+    },
+    "prior_state": {
+      "type": "object",
+      "required": ["healed_context"],
+      "properties": {
+        "healed_context": { "type": "string", "enum": ["healed", "partial", "active", "unspecified"] },
+        "resolution_latency_narrated": { "type": "string" },
+        "episode_free_interval_narrated": { "type": "string", "description": "free text as narrated (months/years); the kratom class's >=12/37 citing 5-10-year intervals lives here" },
+        "prior_episode_trigger_same_agent": { "type": ["boolean", "null"] }
+      }
+    },
+    "retrigger": {
+      "type": "object",
+      "properties": {
+        "is_retrigger_event": { "type": "boolean" },
+        "agent": { "type": "string" },
+        "agent_class_preassigned": { "type": "string", "enum": ["T-transmitter-handle", "S-state-displacement", "folk-trigger", "unassigned"] },
+        "class_disputed": { "type": "boolean" },
+        "latency_to_reignite_narrated": { "type": "string" },
+        "severity_vs_prior": { "type": "string", "enum": ["worse", "same", "milder", "unspecified"], "description": "the 'brought it back with a vengeance / worse than the first time' datum class" },
+        "dechallenge_direction": { "type": "string", "enum": ["improved", "worsened", "no_change", "not_stated"] },
+        "rechallenge_attempted": { "type": ["boolean", "null"] },
+        "rechallenge_outcome": { "type": "string", "enum": ["na", "reproduced", "worsened", "tolerated", "not_stated"] }
+      }
+    },
+    "phenomenology": {
+      "type": "object",
+      "properties": {
+        "channels_present": { "type": "array", "items": { "type": "string", "enum": ["motor", "subjective", "terror", "entrapment", "loop", "veh_urge"] }, "description": "inherited from the audited phenomenology lexicons; never re-lexiconed ad hoc" },
+        "si_marker_present": { "type": ["boolean", "null"] }
+      }
+    },
+    "folk_trigger": { "type": "boolean", "description": "true for class-S folk triggers (diet/sugar/weight/alcohol-as-lifestyle); never pools with pharmacological agents in any count (A9 inversion hazard)" },
+    "extraction": {
+      "type": "object",
+      "required": ["doc_ids", "extractor_model", "extraction_revision"],
+      "properties": {
+        "doc_ids": { "type": "array", "items": { "type": "string" }, "description": "opaque refs" },
+        "excerpt_refs": { "type": "array", "items": { "type": "string" }, "description": "12-word-cut excerpts only; privacy gate applies" },
+        "extractor_model": { "type": "string" },
+        "extraction_revision": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["corpus", "extraction_run"],
+      "properties": {
+        "corpus": { "type": "string", "enum": ["thought-experiments", "cureallaka"] },
+        "extraction_run": { "type": "string" }
+      }
+    }
+  }
+}

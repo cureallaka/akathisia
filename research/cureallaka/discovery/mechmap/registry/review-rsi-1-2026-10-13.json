@@ -1,0 +1,25 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-1 (HANDOFF-2026-10-13.md; commits fc0bfc3, 303c3c9, b1190ed, e81e6c6, 5fd2a0a)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {"fact": "store rebuild", "command": "py -B discovery/mechmap/tools/rsi1_store.py --check", "output": "rsi1_store --check: identical"},
+  {"fact": "diagnosis", "command": "py -B discovery/mechmap/tools/rsi1_diagnose.py report --check", "output": "rsi1_diagnose --check: identical"},
+  {"fact": "report", "command": "py -B discovery/mechmap/tools/rsi1_report.py --check", "output": "rsi1_report --check: OK"},
+  {"fact": "self-test", "command": "py -B discovery/mechmap/tools/rsi1_selftest.py", "output": "rsi1_selftest: PASS"},
+  {"fact": "candidate count", "command": "count of lines containing RSI1_CANDIDATE in store/rsi1/statements-b.jsonl", "output": "67, equal to manifest new_candidates 67"}
+ ],
+ "metrics": {
+  "M1": "admitted 2055 → 2122 (P3A 956→976, P3C 726→755, P3E 304→310, P5N 69→81)",
+  "M2": "newly admitted corroborated by an R1 record: 1 exact + 5 family-level of 67; baseline 3 of 1986. Both are low because R1 records rarely restate R3 findings, so M2 is a weak proxy",
+  "M3": "0 regressions over the 1986 r3e and 69 r3f admitted statements",
+  "M4": "$0, 0 model calls, 41 live ChEMBL requests; loop usage […] (peak context 351k against the 200k break rule)"
+ },
+ "decisions": [
+  {"id": "RSI1-D1", "decision": "ADOPT resolution v4 (tools/rsi1_resolve.py) as the R3 resolver for future store builds", "reason": "the rsi-v1 adoption rule holds: M1 rises in every run, M2 for the new statements is not below the baseline share, M3 is 0. The 67 statements stay RSI1_CANDIDATE and inert until the unchanged gate judges them"},
+  {"id": "RSI1-D2", "decision": "JUDGE the 67 candidates under an owner box (estimated $0.85 at the P5N r3f rate of $0.012652 per item)", "status": "REQUESTED from the owner"},
+  {"id": "RSI1-D3", "decision": "NEXT CYCLE RSI-2: the readout table", "reason": "the largest loss no resolver can reach: 1424 rows (883 distinct phrases) have no readout-table row and 251 more are readouts in subject position. Readout mapping is panel-reviewed; past reviews cost $1.66 for 623 items (P3E) and $4.92 for 2248 (P3C), so RSI-2 needs an owner box of about $3–6", "status": "REQUESTED from the maintainer together with RSI1-D2"},
+  {"id": "RSI1-D4", "decision": "FOLD INTO RSI-2's T0 ($0): fix the dry-run under-count of ChEMBL search forms, clear SR142948A's cached cap marker, and retry store r3f's 30 capped lookups within a recounted cap. REJECT for now a ChEMBL lookup route for small molecules", "reason": "it would give metabolites such as DOPAC and HVA drug-level ids; the right route, if any, is ChEBI, and that is a registry change for a later cycle"},
+  {"id": "RSI1-D5", "decision": "NOTE for method review #5: S2 overran its need and passed the 200k break rule without a CHECKPOINT"}
+ ]
+}

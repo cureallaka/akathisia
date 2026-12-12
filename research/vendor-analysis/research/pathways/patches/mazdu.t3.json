@@ -1,0 +1,555 @@
+{
+ "patch_version": "1.0",
+ "compound": "Mazdutide",
+ "add_nodes": [
+  {
+   "id": "pn_fatmass",
+   "label": "↓ Fat mass / visceral adipose tissue (DXA)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "GLORY-1 DXA substudy: total fat mass change up to −24.7% with selective visceral-fat loss; the principal body-composition driver of weight loss (contrast with lean-mass loss node pn_muscle_loss)."
+  },
+  {
+   "id": "pn_fasting_insulin",
+   "label": "↓ Fasting insulin / C-peptide (improved insulin sensitivity)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "High-dose Phase 1 (non-diabetic): fasting insulin −24% to −44.9% and C-peptide reduced vs placebo (+50.7% insulin). Reflects reduced insulin resistance from fat loss, NOT reduced glucose-dependent insulinotropy; distinct from post-prandial β-cell stimulation (insulin_secr)."
+  },
+  {
+   "id": "pn_proinsulin",
+   "label": "Improved β-cell proinsulin processing (↓ proinsulin, stable PI:C-peptide)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "High-dose Phase 1: proinsulin significantly reduced; intact proinsulin:C-peptide ratio unchanged with mazdutide vs +51.7% with placebo — marker of preserved/improved β-cell function."
+  },
+  {
+   "id": "pn_crp",
+   "label": "↓ High-sensitivity C-reactive protein (anti-inflammatory)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "GLORY-2 (9 mg): greater hs-CRP reduction vs placebo at week 60; largely weight/hepatic-inflammation-mediated. Supports the cardiometabolic-benefit rationale behind the hypothesized heart-failure node."
+  },
+  {
+   "id": "pn_lpa",
+   "label": "Slight ↑ Lipoprotein(a)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "GLORY-2: Lp(a) slightly elevated in BOTH treatment and placebo groups, so drug attribution is uncertain; a paradoxical lipid signal contrasting the consistent LDL/TG lowering. Flagged for monitoring, not established as causal."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p38",
+   "source": "food_intake",
+   "target": "pn_fatmass",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "total fat mass change",
+    "value": -24.7,
+    "unit": "% (DXA, GLORY-1)",
+    "assay": "RCT DXA",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "lean mass",
+    "note": "preferential visceral/total fat loss relative to lean mass"
+   },
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT DXA substudy",
+    "citations": [
+     {
+      "id": "PMID:40929641",
+      "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced energy intake (plus GCGR lipid oxidation) drives fat-mass loss."
+  },
+  {
+   "id": "p39",
+   "source": "pn_fatmass",
+   "target": "weight_loss",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT DXA",
+    "citations": [
+     {
+      "id": "PMID:40929641",
+      "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Fat-mass loss is the majority component of total weight reduction."
+  },
+  {
+   "id": "p40",
+   "source": "pn_fatmass",
+   "target": "pn_fasting_insulin",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "fasting insulin change",
+    "value": -44.9,
+    "unit": "% (Cohort 2, Day 134)",
+    "assay": "RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "non-diabetic; fasting state",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "Phase 1 PK/PD biomarker",
+    "citations": [
+     {
+      "id": "PMID:40832785",
+      "title": "Mazdutide reduces body weight in adults with overweight or obesity: A high-dose Phase 1 trial",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Fat loss improves insulin sensitivity, lowering fasting insulin/C-peptide (sign 1: fat loss -> lower fasting insulin)."
+  },
+  {
+   "id": "p41",
+   "source": "beta_cell",
+   "target": "pn_proinsulin",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "non-diabetic",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "Phase 1 biomarker",
+    "citations": [
+     {
+      "id": "PMID:40832785",
+      "title": "Mazdutide reduces body weight in adults with overweight or obesity: A high-dose Phase 1 trial",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced proinsulin and preserved proinsulin:C-peptide ratio indicate improved β-cell proinsulin processing."
+  },
+  {
+   "id": "p42",
+   "source": "hepatocyte",
+   "target": "pn_crp",
+   "type": "causes",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced hepatic/adipose inflammation",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT",
+    "citations": [
+     {
+      "id": null,
+      "title": "Treatment With 9-mg Mazdutide for Weight Reduction in Chinese Adults With Obesity: The GLORY-2 Randomized Clinical Trial",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "hs-CRP reduction; sign −1 = lowers CRP."
+  },
+  {
+   "id": "p43",
+   "source": "pn_crp",
+   "target": "pn_hf",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "hypothesized cardiometabolic benefit",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Lower systemic inflammation plausibly contributes to the (still untested) cardiovascular benefit; E6 per rules, no CVOT."
+  },
+  {
+   "id": "p44",
+   "source": "mazdutide",
+   "target": "pn_lpa",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "attribution uncertain (rose in placebo too)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT",
+    "citations": [
+     {
+      "id": null,
+      "title": "Treatment With 9-mg Mazdutide for Weight Reduction in Chinese Adults With Obesity: The GLORY-2 Randomized Clinical Trial",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Slight Lp(a) rise seen in both treatment and placebo arms; causal link to mazdutide not established."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e42",
+   "field": "evidence.citations[0].id",
+   "from": null,
+   "to": "PMID:40929641",
+   "reason": "GLORY-1 primary publication identifier now confirmed; attach PMID to the principal weight-loss edge.",
+   "citations": [
+    {
+     "id": "PMID:40929641",
+     "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e36",
+   "field": "evidence.citations[0].id",
+   "from": null,
+   "to": "PMID:40929641",
+   "reason": "Attach confirmed GLORY-1 PMID to the hepatic-fat-reduction edge.",
+   "citations": [
+    {
+     "id": "PMID:40929641",
+     "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e48",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:40929641",
+     "title": "Once-Weekly Mazdutide in Chinese Adults with Obesity or Overweight",
+     "year": 2025
+    },
+    {
+     "id": "PMID:42628555",
+     "title": "Efficacy and Safety of Mazdutide in Adults With Obesity or Overweight: A US-based, Multicentre, Phase 2, Randomised, Placebo-Controlled Clinical Trial",
+     "year": 2026
+    }
+   ],
+   "reason": "Add US phase 2 confirming GI adverse effects as the dominant, dose-dependent toxicity with treatment-discontinuation up to 20% at 16 mg in a non-Chinese population; attach GLORY-1 PMID.",
+   "citations": [
+    {
+     "id": "PMID:42628555",
+     "title": "Efficacy and Safety of Mazdutide in Adults With Obesity or Overweight: A US-based, Multicentre, Phase 2, Randomised, Placebo-Controlled Clinical Trial",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e44",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Mazdutide versus placebo in Chinese adults with type 2 diabetes",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Mazdutide versus placebo in Chinese adults with type 2 diabetes",
+     "year": 2026
+    },
+    {
+     "id": "PMID:39292847",
+     "title": "Mazdutide Versus Dulaglutide for Weight Loss and Diabetes Management: Meta-Analysis of Randomized Clinical Trials",
+     "year": 2024
+    }
+   ],
+   "reason": "Add meta-analysis supporting mazdutide HbA1c lowering and superiority to dulaglutide.",
+   "citations": [
+    {
+     "id": "PMID:39292847",
+     "title": "Mazdutide Versus Dulaglutide for Weight Loss and Diabetes Management: Meta-Analysis of Randomized Clinical Trials",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e38",
+   "field": "mechanism_confidence_note",
+   "from": "Mazdutide increased EE preclinically; human EE not directly measured.",
+   "to": "Mazdutide increased EE preclinically; human EE still not directly measured, but high-dose Phase 1 (PMID:40832785) adds human fasting-biomarker support (improved glycemic/lipid/ketone biomarkers consistent with increased oxidation).",
+   "reason": "Human mechanistic biomarker data now partially corroborate the energy-expenditure/lipid-oxidation branch.",
+   "citations": [
+    {
+     "id": "PMID:40832785",
+     "title": "Mazdutide reduces body weight in adults with overweight or obesity: A high-dose Phase 1 trial",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Quantitative ketogenesis / β-hydroxybutyrate direction",
+   "detail": "The high-dose Phase 1 (PMID:40832785) prospectively measured fasting β-hydroxybutyrate and glucagon, which would directly test the GCGR→hepatic-FAO/ketogenesis arm, but the retrievable abstract/results excerpts report only 'improved fasting metabolic biomarker profiles' without the BHB value or direction. No ketone-body edge was added pending the numeric result."
+  },
+  {
+   "topic": "Non-Chinese (US) efficacy/safety data — correction to prior warning",
+   "detail": "The turn-1 warning that 'nearly all clinical efficacy/safety data are from predominantly Chinese populations' is now partially outdated: the US-based phase 2 (PMID:42628555, 24 US centres, up to 16 mg, −18.1% at 32 wk) provides non-Chinese efficacy/safety data. Long-term cardiovascular-outcome (CVOT) data remain absent."
+  },
+  {
+   "topic": "DREAMS-3 head-to-head vs semaglutide outcome data",
+   "detail": "PMID:41260459 is a rationale/design/baseline paper only (no efficacy results), so no mazdutide-vs-semaglutide comparative edge could be drawn; awaiting trial read-out."
+  },
+  {
+   "topic": "Contradiction of prior negatives (GIPR, Eastern-bloc bioregulator literature, docking, monoamine enzymes, EPS, sleep, desensitization)",
+   "detail": "None of the 17 listed papers addresses or contradicts the turn-2 confirmed negatives; all are clinical weight/metabolic trials, meta-analyses, reviews, letters, or an infodemic study. Those searched_not_found entries stand unchanged."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "38092790",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Phase 2 Chinese obesity RCT (~11.3% weight loss, 24 wk, cardiometabolic improvements). Legitimate primary evidence but fully corroborates existing E1 weight-loss/cardiometabolic edges; adds no new node, target, or mechanism."
+  },
+  {
+   "pmid": "34430840",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "First obesity phase 1b MAD (≤6 mg, 12-wk weight loss up to 6.4%). Corroborates existing weight/appetite edges; superseded by higher-dose trials already in graph; no new mechanism."
+  },
+  {
+   "pmid": "42628555",
+   "used": true,
+   "access": "retrieved",
+   "reason": "US phase 2 (up to 16 mg, −18.1% at 32 wk, GI-driven discontinuation 20% at 16 mg). Used to strengthen the GI adverse-effect edge (e48) as dose-dependent and to extend efficacy/safety to a non-Chinese population (corrects prior generalizability warning)."
+  },
+  {
+   "pmid": "41875890",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Phase 2 mazdutide 9 mg in Chinese BMI≥30 non-diabetics; cardiometabolic + weight benefit duplicative of GLORY-2 (9 mg) edges already present; no new mechanism."
+  },
+  {
+   "pmid": "41260459",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "DREAMS-3 design/rationale/baseline paper only; no outcome data, so cannot support any edge."
+  },
+  {
+   "pmid": "40832785",
+   "used": true,
+   "access": "retrieved",
+   "reason": "High-dose phase 1 with fasting-biomarker panel. Supports new nodes: ↓ fasting insulin/C-peptide (improved insulin sensitivity), improved β-cell proinsulin processing; and corroborates the energy-expenditure/oxidation branch (revise e38)."
+  },
+  {
+   "pmid": "42811393",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Class-specific SR/MA pooling mazdutide with survodutide, cotadutide, efinopegdutide; pooled estimate is not mazdutide-specific. Mazdutide 'largest effects' is directional corroboration only; mazdutide weight loss already E1-supported."
+  },
+  {
+   "pmid": "39292847",
+   "used": true,
+   "access": "title_only",
+   "reason": "Meta-analysis of mazdutide vs dulaglutide (weight + diabetes). Used as supporting E1 citation for the HbA1c/glycemic edge (revise e44) reinforcing superiority over a selective GLP-1R agonist."
+  },
+  {
+   "pmid": "41804840",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Meta-analysis in non-diabetic adults (weight, waist, BP reduction). Corroborates existing E1 weight and BP/lipid edges; no new mechanism or node."
+  },
+  {
+   "pmid": "40929642",
+   "used": false,
+   "access": "title_only",
+   "reason": "NEJM correspondence 'Reply'; a letter, not primary evidence."
+  },
+  {
+   "pmid": "42251596",
+   "used": false,
+   "access": "title_only",
+   "reason": "JAMA 'Research Summary' of the GLORY-2 trial; secondary summary of a trial already cited in the graph."
+  },
+  {
+   "pmid": "41710707",
+   "used": false,
+   "access": "title_only",
+   "reason": "Narrative comprehensive evaluation/review of long-acting GLP-1RAs; reviews are not primary evidence."
+  },
+  {
+   "pmid": "40929641",
+   "used": true,
+   "access": "retrieved",
+   "reason": "GLORY-1 NEJM primary publication. Used to attach the confirmed PMID to GLORY-1-based edges (e42, e36, e48) and to support the new fat-mass/visceral-adiposity node via the DXA substudy."
+  },
+  {
+   "pmid": "42251768",
+   "used": false,
+   "access": "title_only",
+   "reason": "JAMA editorial on mazdutide and orforglipron; opinion/commentary, not primary evidence."
+  },
+  {
+   "pmid": "41028652",
+   "used": false,
+   "access": "title_only",
+   "reason": "'Mazdutide: First Approval' (Drugs) regulatory review; confirms NMPA approval already represented, but a review—not primary mechanistic evidence."
+  },
+  {
+   "pmid": "42756349",
+   "used": false,
+   "access": "title_only",
+   "reason": "Cross-sectional analysis of GLP-1RA health information on TikTok/Bilibili; irrelevant to compound pharmacology."
+  },
+  {
+   "pmid": "41787737",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Network meta-analysis of glucagon-receptor agonists on metabolic outcomes; class-level indirect comparison, no mazdutide-specific mechanism beyond edges already supported."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

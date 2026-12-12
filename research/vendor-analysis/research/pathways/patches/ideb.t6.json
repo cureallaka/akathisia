@@ -1,0 +1,765 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_nash",
+   "label": "Non-alcoholic steatohepatitis (NASH) / liver fibrosis (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005239",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Idebenone ameliorated liver injury and fibrosis in dietary NASH mice; mechanism attributed to Shc (SHC1) inhibition. Preclinical only."
+  },
+  {
+   "id": "pn_rsk2",
+   "label": "RSK2 (RPS6KA3, ribosomal S6 kinase 2)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:P51812",
+   "xrefs": {
+    "HGNC": "10432"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Downstream of miR-216a in idebenone's vascular-dementia mechanism; RSK2 promotes NF-kB activation. Effect inferred from a single rat microarray study."
+  },
+  {
+   "id": "pn_mir216a",
+   "label": "miR-216a",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "microRNA upregulated by idebenone in VD-rat hippocampus; proposed to suppress RSK2/NF-kB axis. Single study."
+  },
+  {
+   "id": "pn_eeg",
+   "label": "Cortical EEG activation (alpha/beta shift)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In cerebrovascular patients idebenone increased alpha-band frequency and beta-wave appearance - a human pharmacodynamic arousal/activation signal."
+  },
+  {
+   "id": "pn_irbd",
+   "label": "Isolated REM-sleep behavior disorder -> synucleinopathy conversion (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Target of the EITRS randomized trial (design/rationale only, no efficacy results); rationale is mitophagy regulation. No outcome data yet."
+  },
+  {
+   "id": "pn_apop_hd",
+   "label": "Pro-apoptotic cytotoxicity (high concentration, dopaminergic neurons)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006915",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "At >=25 uM idebenone is cytotoxic and pro-apoptotic in SH-SY5Y dopaminergic cells - the inverse of its low-concentration neuroprotection; basis of a concentration-dependent therapeutic window."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p44",
+   "source": "n_ide",
+   "target": "pn_nash",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dietary NASH model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "SHC1 (Shc) inhibition",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "dietary NASH in vivo",
+    "citations": [
+     {
+      "id": "PMID:34369032",
+      "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Peer-reviewed paper describing idebenone as the first small-molecule Shc inhibitor; corroborates and upgrades the SHC1 target previously known only from a preprint."
+  },
+  {
+   "id": "p45",
+   "source": "n_ide",
+   "target": "pn_mir216a",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "vascular dementia rat hippocampus",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "VD-rat hippocampus microarray",
+    "citations": [
+     {
+      "id": "PMID:33628024",
+      "title": "Therapeutic Effect of Idebenone on Rats with Vascular Dementia via the MicroRNA-216a/RSK2/NF-kB Axis",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Single mechanistic study; miR-216a/RSK2/NF-kB axis."
+  },
+  {
+   "id": "p46",
+   "source": "pn_mir216a",
+   "target": "pn_rsk2",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "VD-rat hippocampus",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "VD-rat hippocampus",
+    "citations": [
+     {
+      "id": "PMID:33628024",
+      "title": "Therapeutic Effect of Idebenone on Rats with Vascular Dementia via the MicroRNA-216a/RSK2/NF-kB Axis",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p47",
+   "source": "pn_rsk2",
+   "target": "pn_nfkb",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "VD-rat hippocampus",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "VD-rat hippocampus",
+    "citations": [
+     {
+      "id": "PMID:33628024",
+      "title": "Therapeutic Effect of Idebenone on Rats with Vascular Dementia via the MicroRNA-216a/RSK2/NF-kB Axis",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Provides a second (miR-216a/RSK2) route into the existing NF-kB node; net effect is idebenone-driven NF-kB suppression."
+  },
+  {
+   "id": "p48",
+   "source": "n_ide",
+   "target": "pn_memory",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "vascular dementia (chronic cerebral hypoperfusion) rat model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "anti-neuroinflammatory/anti-oxidative/anti-apoptotic (miR-216a/RSK2/NF-kB)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "VD-rat learning/spatial memory",
+    "citations": [
+     {
+      "id": "PMID:33628024",
+      "title": "Therapeutic Effect of Idebenone on Rats with Vascular Dementia via the MicroRNA-216a/RSK2/NF-kB Axis",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Animal mechanistic support for the human vascular-dementia indication (pn_vad); disjoint condition from the lesion-model memory edge p15."
+  },
+  {
+   "id": "p49",
+   "source": "n_ide",
+   "target": "pn_eeg",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "patients with cerebrovascular disorders",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "quantitative EEG",
+    "citations": [
+     {
+      "id": "PMID:2764647",
+      "title": "Effects of idebenone on electroencephalograms of patients with cerebrovascular disorders",
+      "year": 1989
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Increased alpha frequency and beta appearance; small human pharmaco-EEG study."
+  },
+  {
+   "id": "p50",
+   "source": "n_ide",
+   "target": "pn_memory",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sevoflurane-induced cognitive impairment in OSAS mice",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "mitigation of mitochondrial dysfunction (tau-independent)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "sevoflurane/OSAS cognitive model",
+    "citations": [
+     {
+      "id": "PMID:39536964",
+      "title": "Sevoflurane aggravates cognitive impairment in OSAS mice through tau phosphorylation and mitochondrial dysfunction",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Idebenone rescued mitochondrial dysfunction and cognition but did NOT affect tau phosphorylation - locating its action downstream/parallel to tau."
+  },
+  {
+   "id": "p51",
+   "source": "n_ide",
+   "target": "pn_irbd",
+   "type": "treats",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "isolated REM-sleep behavior disorder (prodromal synucleinopathy)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "registered RCT design/rationale (EITRS), no outcome data",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "EITRS trial (Front Neurol 2022, PMID:36172027) is a design/rationale paper only; investigational indication with no efficacy results, so graded E6/inferred with the trial named here rather than cited as outcome evidence."
+  },
+  {
+   "id": "p52",
+   "source": "n_ide",
+   "target": "pn_apop_hd",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "cytotoxic/apoptotic threshold",
+    "value": ">=25",
+    "unit": "uM",
+    "assay": "trypan blue + MTT, SH-SY5Y",
+    "species": "human (cell line)"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "supratherapeutic concentration (>=25 uM) in vitro",
+    "route": null,
+    "dose_threshold": ">=25 uM"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "SH-SY5Y dopaminergic neuroblastoma",
+    "citations": [
+     {
+      "id": "PMID:21547417",
+      "title": "Idebenone induces apoptotic cell death in the human dopaminergic neuroblastoma SHSY-5Y cells",
+      "year": 2011
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Concentration-dependent reversal of polarity: neuroprotective/anti-apoptotic at low (therapeutic) concentrations but pro-apoptotic at >=25 uM; reconciled with the anti-apoptotic edges by disjoint concentration conditions."
+  }
+ ],
+ "revise": [
+  {
+   "target": "pn_shc1",
+   "field": "identity_status",
+   "from": "tentative",
+   "to": "verified",
+   "reason": "SHC1 as an idebenone target is now supported by a peer-reviewed paper explicitly describing idebenone as the first small-molecule Shc inhibitor, not only the bioRxiv preprint.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "pn_shc1",
+   "field": "mechanism_confidence",
+   "from": "low",
+   "to": "medium",
+   "reason": "Peer-reviewed corroboration raises confidence in the SHC1 interaction.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "type",
+   "from": "binds",
+   "to": "upstream_inhibits",
+   "reason": "Peer-reviewed data characterize idebenone as a Shc INHIBITOR, not merely a binder; upstream_inhibits captures the functional direction (SHC1 is an adaptor, not an enzyme or channel).",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "sign",
+   "from": 0,
+   "to": -1,
+   "reason": "Inhibition is a negative-sign action on the target.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E3",
+   "reason": "Upgraded from a cell-culture preprint claim to in vivo (mouse NASH) peer-reviewed evidence of functional Shc inhibition.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:40654680",
+     "title": "Idebenone Enhances the Early Microglial Response to Traumatic Brain Injury and Mitigates Acute Gene Expression Changes to Ephrin-A and Dopamine Signaling Pathways",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    },
+    {
+     "id": "PMID:40654680",
+     "title": "Idebenone Enhances the Early Microglial Response to Traumatic Brain Injury and Mitigates Acute Gene Expression Changes to Ephrin-A and Dopamine Signaling Pathways",
+     "year": 2025
+    }
+   ],
+   "reason": "Add the peer-reviewed NASH/Shc-inhibitor source alongside the preprint.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "tier",
+   "from": "minor",
+   "to": "secondary",
+   "reason": "With peer-reviewed confirmation, the SHC1-inhibition off-target is an important supporting branch (links to the new NASH indication), warranting the secondary core.",
+   "citations": [
+    {
+     "id": "PMID:34369032",
+     "title": "Shc inhibitor idebenone ameliorates liver injury and fibrosis in dietary NASH in mice",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Idebenone Improves Learning and Memory Impairment Induced by Cholinergic or Serotonergic Dysfunction in Rats",
+     "year": 1989
+    },
+    {
+     "id": null,
+     "title": "Idebenone Attenuates Neuronal Degeneration Induced by Intrastriatal Injection of Excitotoxins",
+     "year": 1990
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Idebenone Improves Learning and Memory Impairment Induced by Cholinergic or Serotonergic Dysfunction in Rats",
+     "year": 1989
+    },
+    {
+     "id": null,
+     "title": "Idebenone Attenuates Neuronal Degeneration Induced by Intrastriatal Injection of Excitotoxins",
+     "year": 1990
+    },
+    {
+     "id": "PMID:3832686",
+     "title": "Effect of idebenone on scopolamine-induced impairment of short-term memory in rats",
+     "year": 1985
+    }
+   ],
+   "reason": "PMID:3832686 shows idebenone (3-30 mg/kg, peak at 10 mg/kg) DID improve scopolamine-induced short-term memory impairment - a positive scopolamine result that, together with the earlier negative passive-avoidance finding (PMID:10494996), confirms the effect is task-dependent rather than absent.",
+   "citations": [
+    {
+     "id": "PMID:3832686",
+     "title": "Effect of idebenone on scopolamine-induced impairment of short-term memory in rats",
+     "year": 1985
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "notes",
+   "from": "Effect only in impaired animals; protects against kainate/quisqualate but not quinolinate (NMDA) lesions. CONFLICTING EVIDENCE: in a passive-avoidance comparison (Yamazaki 1999, NS-105 study) idebenone did NOT reverse scopolamine-induced memory disruption, whereas aniracetam did — indicating the pro-cognitive effect is model- and task-dependent and weaker than for classic nootropics.",
+   "to": "Effect only in impaired animals; protects against kainate/quisqualate but not quinolinate (NMDA) lesions. TASK-DEPENDENT scopolamine effect: idebenone improved scopolamine-induced SHORT-TERM memory decrement (3-30 mg/kg, peak 10 mg/kg; PMID:3832686) but did NOT reverse scopolamine-induced PASSIVE-AVOIDANCE disruption (PMID:10494996) - so the anticholinergic-reversal effect is paradigm-specific, not absent.",
+   "reason": "Reconcile the two opposing scopolamine results by task rather than treating the effect as simply conflicting/weak.",
+   "citations": [
+    {
+     "id": "PMID:3832686",
+     "title": "Effect of idebenone on scopolamine-induced impairment of short-term memory in rats",
+     "year": 1985
+    },
+    {
+     "id": "PMID:10494996",
+     "title": "Involvement of cholinergic and GABAergic systems in the reversal of memory disruption by NS-105, a cognition enhancer",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "p26",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Idebenone Treatment Fails to Slow Cognitive Decline in Alzheimer's Disease",
+     "year": 2003
+    },
+    {
+     "id": null,
+     "title": "A Controlled Study of 2 Doses of Idebenone in the Treatment of Alzheimer's Disease",
+     "year": 1997
+    },
+    {
+     "id": "PMID:9850939",
+     "title": "Sustained efficacy and safety of idebenone in the treatment of Alzheimer's disease: update on a 2-year double-blind multicentre study",
+     "year": 1998
+    },
+    {
+     "id": "PMID:11819153",
+     "title": "Safety and efficacy of idebenone versus tacrine in patients with Alzheimer's disease: results of a randomized, double-blind, parallel-group multicenter study",
+     "year": 2002
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Idebenone Treatment Fails to Slow Cognitive Decline in Alzheimer's Disease",
+     "year": 2003
+    },
+    {
+     "id": null,
+     "title": "A Controlled Study of 2 Doses of Idebenone in the Treatment of Alzheimer's Disease",
+     "year": 1997
+    },
+    {
+     "id": "PMID:9850939",
+     "title": "Sustained efficacy and safety of idebenone in the treatment of Alzheimer's disease: update on a 2-year double-blind multicentre study",
+     "year": 1998
+    },
+    {
+     "id": "PMID:11819153",
+     "title": "Safety and efficacy of idebenone versus tacrine in patients with Alzheimer's disease: results of a randomized, double-blind, parallel-group multicenter study",
+     "year": 2002
+    },
+    {
+     "id": "PMID:7988944",
+     "title": "Idebenone, a new drug in the treatment of cognitive impairment in patients with dementia of the Alzheimer type",
+     "year": 1994
+    }
+   ],
+   "reason": "PMID:7988944 is another randomized double-blind placebo-controlled AD trial; added to the AD evidence set. Sign stays 0 (short-term/early-phase positive, definitive 1-yr US trial negative).",
+   "citations": [
+    {
+     "id": "PMID:7988944",
+     "title": "Idebenone, a new drug in the treatment of cognitive impairment in patients with dementia of the Alzheimer type",
+     "year": 1994
+    }
+   ]
+  },
+  {
+   "target": "p27",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Randomized, Double-Blind, Placebo Controlled, Multicentre Study of Idebenone in Patients Suffering From Multi-Infarct Dementia",
+     "year": 1992
+    },
+    {
+     "id": null,
+     "title": "Idebenone in the Treatment of Multi-Infarct Dementia: A Randomised, Double-Blind, Placebo Controlled Multicentre Trial",
+     "year": 1992
+    },
+    {
+     "id": "PMID:31931927",
+     "title": "Effects of Butyphthalide Combined with Idebenone on Inflammatory Cytokines and Vascular Endothelial Functions of Patients with Vascular Dementia",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Randomized, Double-Blind, Placebo Controlled, Multicentre Study of Idebenone in Patients Suffering From Multi-Infarct Dementia",
+     "year": 1992
+    },
+    {
+     "id": null,
+     "title": "Idebenone in the Treatment of Multi-Infarct Dementia: A Randomised, Double-Blind, Placebo Controlled Multicentre Trial",
+     "year": 1992
+    },
+    {
+     "id": "PMID:31931927",
+     "title": "Effects of Butyphthalide Combined with Idebenone on Inflammatory Cytokines and Vascular Endothelial Functions of Patients with Vascular Dementia",
+     "year": 2020
+    },
+    {
+     "id": "PMID:15374362",
+     "title": "Evaluation of the clinical efficacy of idebenone in patients affected by chronic cerebrovascular disorders",
+     "year": 1992
+    }
+   ],
+   "reason": "PMID:15374362 is a small (n=33) uncontrolled clinical study (E2 at most) supporting cognitive/behavioral improvement in chronic cerebrovascular disorders; added as weak supporting evidence to the cerebrovascular cognitive-impairment edge.",
+   "citations": [
+    {
+     "id": "PMID:15374362",
+     "title": "Evaluation of the clinical efficacy of idebenone in patients affected by chronic cerebrovascular disorders",
+     "year": 1992
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Effect of idebenone on tau phosphorylation",
+   "detail": "PMID:39536964 directly tested this: idebenone mitigated sevoflurane-induced mitochondrial dysfunction and cognitive impairment in OSAS mice but did NOT affect tau phosphorylation. A confirmed negative - no tau-lowering edge added; idebenone's cognitive benefit here is tau-independent (captured in p50 notes)."
+  },
+  {
+   "topic": "Idebenone-specific GABAergic mechanism",
+   "detail": "PMID:10494996 (prior round) and the present set contain no idebenone-specific GABAergic data; the GABAergic findings belong to NS-105. Remains a gap."
+  },
+  {
+   "topic": "iRBD / synucleinopathy efficacy outcome",
+   "detail": "PMID:36172027 is only a trial design/rationale paper (EITRS); no efficacy results exist yet, so the investigational indication (p51) is graded E6/inferred rather than as trial evidence."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:7988944",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized double-blind placebo-controlled AD trial (E1); added as a citation to the AD efficacy edge p26. Does not change the equivocal (sign 0) verdict but strengthens the short-term/early-phase positive body of evidence."
+  },
+  {
+   "pmid": "PMID:3832686",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study (E3) showing idebenone improved scopolamine-induced SHORT-TERM memory impairment (peak 10 mg/kg). A positive scopolamine result that reconciles with the earlier negative passive-avoidance finding as task-dependence; added to p15 and its notes."
+  },
+  {
+   "pmid": "PMID:15374362",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small (n=33) uncontrolled human study, graded E2 at most; added as weak supporting evidence to the cerebrovascular/vascular-cognitive edge p27."
+  },
+  {
+   "pmid": "PMID:34369032",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Peer-reviewed animal study (E3) identifying idebenone as the first small-molecule Shc inhibitor and showing it ameliorates dietary NASH. Upgraded SHC1 target (pn_shc1 verified, p42 to upstream_inhibits/sign -1/E3/secondary) and added the NASH indication (p44)."
+  },
+  {
+   "pmid": "PMID:2764647",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human pharmaco-EEG study (E2): idebenone increased alpha frequency and beta appearance in cerebrovascular patients. Added as a new minor cortical-activation phenotype (pn_eeg, p49)."
+  },
+  {
+   "pmid": "PMID:33628024",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study (E3) in VD rats: idebenone improved learning/memory and acted via a miR-216a/RSK2/NF-kB axis with reduced neuroinflammation, oxidative stress and apoptosis. Added the miR-216a/RSK2 branch (p45-p47) into the existing NF-kB node and an animal memory edge (p48)."
+  },
+  {
+   "pmid": "PMID:39536964",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study (E3): idebenone rescued sevoflurane-induced mitochondrial dysfunction and cognitive impairment in OSAS mice but did NOT affect tau phosphorylation. Added a minor memory edge (p50) and recorded the tau negative in searched_not_found."
+  },
+  {
+   "pmid": "PMID:36172027",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Design/rationale paper for the EITRS RCT in iRBD - no efficacy results. Added as an investigational indication (pn_irbd, p51) graded E6/inferred; not usable as outcome evidence."
+  },
+  {
+   "pmid": "PMID:37275427",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Irrelevant: systematic review on psychiatric disorders and non-scarring alopecia. Matched the term 'catena' (Latin for chain), not the drug Catena/idebenone. Not about this compound."
+  },
+  {
+   "pmid": "PMID:21547417",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro study (E4): idebenone is cytotoxic/pro-apoptotic in SH-SY5Y dopaminergic cells at >=25 uM. Added a concentration-dependent pro-apoptotic edge (p52) with a disjoint high-concentration condition, reconciling it with idebenone's low-concentration neuroprotection."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

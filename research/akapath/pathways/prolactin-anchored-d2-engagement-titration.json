@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "prolactin-anchored-d2-engagement-titration",
+  "canonical_name": "Serum prolactin dynamics as a peripheral D2-engagement readout for titrating presynaptic-preferring regimens",
+  "aliases": [
+    "prolactin D2 engagement biomarker",
+    "lactotroph D2 readout",
+    "prolactin-anchored titration",
+    "peripheral D2 occupancy proxy"
+  ],
+  "one_line": "Pituitary lactotroph D2 signalling is the only clinically routine peripheral readout of central D2 ligand activity: prolactin suppression confirms agonist engagement and prolactin rise confirms antagonist occupancy, giving occupancy-gated direction rules a bedside feedback signal with known compartment caveats.",
+  "system": "dopaminergic",
+  "secondary_systems": [
+    "hpa_endocrine"
+  ],
+  "circuit_loci": [
+    "hypothalamus",
+    "systemic_peripheral",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "PRL",
+      "name": "Prolactin (serum)",
+      "kind": "hormone",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Readout, not target: serum prolactin tracks net D2 ligand activity at lactotroph receptors."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine D2 receptor (lactotroph)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "The peripheral D2 population whose ligand occupancy the readout indexes."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Lactotroph D2 receptors tonically inhibit prolactin secretion; D2 antagonist occupancy disinhibits (prolactin rises with occupancy) and D2 agonist engagement suppresses (prolactin falls), so serum prolactin tracks net D2 ligand activity at a peripheral D2 population.",
+    "cellular": "Pituitary lactotrophs lack the striatal adaptations that complicate central reading (no equivalent supersensitivity remodelling of the same kind), making them a cleaner ligand-activity sensor at the cost of compartment specificity.",
+    "circuit": "Prolactin is an indirect, pituitary-local readout: it says nothing directly about striatal occupancy, but it bounds the systemic D2 ligand activity that also reaches presynaptic autoreceptors, and its dynamics (rise on antagonist load, fall on agonist engagement) anchor titration.",
+    "symptom": "Titration feedback: in a presynaptic-preferring regimen, prolactin suppression signals that systemic D2 engagement has crossed beyond the presynaptic-preferring window, prompting dose hold; prolactin elevation during antagonist taper signals residual occupancy, prompting patience with the lag before symptom change.",
+    "chain": [
+      "Measure baseline prolactin under current exposure",
+      "During low-dose autoreceptor-preferring titration, serial prolactin tracks net D2 engagement",
+      "Prolactin suppression below baseline signals engagement beyond the presynaptic-preferring window (dose hold or reduction)",
+      "Prolactin elevation during antagonist taper signals persistent occupancy (expect lag before symptom change)",
+      "Interpret within caveats: stress, sex, pregnancy, renal disease and partial agonists distort the mapping"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "unclear",
+    "onset_estimate": "hours to days per assay cycle",
+    "reversibility": "unknown",
+    "counter_argument": "Prolactin reflects pituitary D2, not striatal D2 or D2S autoreceptors; the correlation between prolactin and central occupancy is loose, sex- and stress-dependent, and flat for some partial agonists, so using it as a precision titration signal over-reads a crude peripheral proxy."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "In acute akathisia prolactin elevation confirms high antagonist occupancy, supporting the dose-reduction direction and quantifying the occupancy the acute levers act on; the readout is confirmatory, not therapeutic, hence marginal."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "In tardive states prolactin often normalises despite persistent exposure because the lactotroph arm adapts, so a normal prolactin does not exclude high central occupancy - the readout is weakest exactly where the direction rules matter most, capping its contribution."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "During antagonist taper, falling prolactin tracks occupancy decay and helps set expectations for the lag between exposure loss and symptom change, which is useful for taper pacing but does not itself ameliorate."
+    },
+    "chronic": {
+      "effect": 0,
+      "confidence": 0.35,
+      "rationale": "In chronic states the pituitary readout has largely decoupled from the striatal and salience drivers; routine prolactin adds little to routing or titration and is near-neutral."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Serial serum prolactin assay",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "bbb_penetration": "not_applicable",
+      "typical_dose_note": "Morning, non-stressed sampling; interpret against sex-specific reference ranges; descriptive only.",
+      "notes": "Cheapest routine D2-engagement proxy; confounded by stress, sleep, pregnancy, renal disease and prolactin-secreting pathology."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "D2 antagonist occupancy and serum prolactin elevation correlate in antipsychotic-treated patients, and prolactin is used as a peripheral D2-engagement marker in clinical pharmacology.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Relationship between dopamine D2 occupancy and prolactin response",
+          "source_note": "Occupancy-prolactin PET correlation literature (Farde, Kapur groups); PMID not recalled with confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.138Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "12183672",
+          "title": "The differential effects of atypical antipsychotics on prolactin elevation are explained by their differential blood-brain disposition: a pharmacological analysis in rats.",
+          "year": 2002,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.80, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.820Z",
+            "actual_title": "The differential effects of atypical antipsychotics on prolactin elevation are explained by their differential blood-brain disposition: a pharmacological analysis in rats.",
+            "title_similarity": null,
+            "cosine": 0.7969,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "ON_TOPIC_NOT_SUPPORTING"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Lactotroph D2 signalling provides a peripheral, routinely assayable proxy for systemic D2 ligand activity that can anchor titration of presynaptic-preferring regimens despite compartment non-specificity.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.138Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-reading a crude peripheral proxy as a precision central-occupancy signal, misdirecting titration",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "mitigation": "Use only as a trend signal alongside clinical state; never as a sole occupancy measure"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "d2-occupancy-gated-autoreceptor-agonism-direction-rule",
+      "type": "compensates_for",
+      "note": "Supplies the only routine peripheral feedback signal for titrating the rule's engagement window.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "compensates_for",
+      "note": "Dynamic challenge and static prolactin are two endocrine routes to D2-state assignment.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "compensates_for",
+      "note": "A bedside proxy for the occupancy the PET-based dosing logic measures directly.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "hyperprolactinaemia-normalisation",
+      "type": "shares_target",
+      "note": "That record treats the prolactin elevation itself; this record reads prolactin as a signal.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "hyperprolactinaemic-gnrh-suppression-hypogonadism",
+      "type": "downstream_of",
+      "note": "Sustained prolactin elevation from antagonist occupancy feeds the hypogonadal amplifier recorded there.",
+      "confidence": 0.45
+    },
+    {
+      "slug": "d2-partial-agonism-low-efficacy",
+      "type": "antagonism",
+      "note": "Partial agonists flatten the prolactin dose-response, degrading the readout in that ligand class.",
+      "confidence": 0.35
+    }
+  ],
+  "biomarkers": [
+    "Serum prolactin (morning, sex-referenced)",
+    "Prolactin trajectory during taper or titration",
+    "Companion GH response to apomorphine challenge"
+  ],
+  "testable_predictions": [
+    "Prolactin suppression during low-dose autoreceptor-preferring titration correlates with emergence of anhedonia (a ventral-engagement marker)",
+    "Prolactin normalisation during antagonist taper precedes symptom change by a measurable and reproducible lag",
+    "Partial agonists produce flat prolactin dose-response curves, limiting titration use in that class"
+  ],
+  "open_questions": [
+    "How tightly does lactotroph D2 occupancy track striatal D2 occupancy within individuals over time?",
+    "Is there a prolactin-suppression threshold that reliably marks the edge of the presynaptic-preferring window?",
+    "Can prolactin dynamics substitute for challenge testing in patients where apomorphine is contraindicated?"
+  ],
+  "differential_notes": "Acute +1 and withdrawal +1 because the readout tracks the occupancy dynamics those phenotypes turn on; tardive +1 despite the lactotroph adaptation weakening it, because partial signal beats none; chronic 0 because the pituitary arm has decoupled from the drivers that matter there.",
+  "provenance": {
+    "created_at": "2026-08-29T01:02:09.725Z",
+    "model": "glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p17",
+    "domain": "fix-contested-8._pf5uz-5",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-29T01:02:09.725Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_prolactin_anchored_d2_engagement_titration",
+  "scores": {
+    "breadth_score": 8.2,
+    "confidence": 0.45,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 6.4,
+    "translational_readiness": 0.3,
+    "discovery_value": 6,
+    "breadth": 0,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+1 C+0",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+1 C+0 | POS=3 NEG=0 breadth=0 raw=3x1=3 breadth_score=8.2 conf=0.45 evid=0.05(mechanistic_inference) contra=0 => composite=6.4 translational=0.3 discovery=6"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 12183672 to evidence[0] (case_series_human, cosine 0.80) - pending promotion to verified; top-3 candidates: 12183672, 10739409, 11156818"
+  ]
+}

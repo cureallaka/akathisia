@@ -1,0 +1,29 @@
+{
+ "schema": "mechmap/engine-x/v3",
+ "spec": "SPEC.md §7 and §17 (v1.8); registry/review-p5y-2026-10-08.json; registry/review-p3c-2026-10-08.json",
+ "status": "DRAFT (P5z): registered in P5Z before any on-demand judging call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "everything in engine-x-v2.json (and through it v1 and templates-v3) that this file does not change",
+ "inputs": {
+  "store": "store v3 plus the R3 store named by the brief: store/r3d for P5Z",
+  "multi_readout": "statements carrying MULTI_READOUT (r3-readouts-v4.json) are used, and every path through one is flagged"
+ },
+ "changes": {
+  "association_steps": "FORMS_COMPLEX and EXPRESSED_IN statements are never path steps. Each path lists, as context, the cleared or traversable FORMS_COMPLEX and EXPRESSED_IN statements joining two of its nodes",
+  "binds": "a BINDS statement is a step only from a start drug to a target its start basis names (CHEMBL_MECHANISM or GTOPDB_ACTION), and then takes that action's vocab-v3 sign (ANTAGONIZES and INVERSE_AGONIZES -1, AGONIZES +1, PARTIAL_AGONIZES STATE_DEPENDENT); every other BINDS statement is context only",
+  "unsigned_steps": "NECESSARY_FOR and PROJECTS_TO remain steps with sign UNKNOWN",
+  "sign_tables": "each class table is split into SIGNED paths (net sign +1 or -1) and UNSIGNED paths (0, UNKNOWN or unresolved STATE_DEPENDENT)",
+  "late_withdrawal": "Q2 LATE_WITHDRAWAL also starts from the Q1 drugs, using LATE_WITHDRAWAL and GENERIC statements with the drug's direct actions absent (as engine-x-v2's EARLY_WITHDRAWAL), besides the starts from lasting adaptations"
+ },
+ "on_demand_rendering": {
+  "R2": "TEXT is always the reader's evidence sentence stored with the statement (evidence.quote), never the title and abstract. Each entity shows its standard name, followed by the text's own form in quotes when one of its registered names occurs in the sentence (the va-v4 guard applies). A statement with no stored sentence is not judged (NO_EVIDENCE_SENTENCE)",
+  "R1-SIGNOR": "va-v4's rendering, unchanged",
+  "rejudging": "an R2 statement judged in P5Y under the title-and-abstract fallback is judged again only if pass 1 queues it again; its P5Y verdict stays on record and the P5Z verdict decides"
+ },
+ "outputs_added": [
+  "per path: SIGNED or UNSIGNED; association context; MULTI_READOUT flag",
+  "per question, state and class: SIGNED and UNSIGNED counts; paths through a MULTI_READOUT statement",
+  "the gap register's late-withdrawal rows split by start kind (lasting adaptation, LATE_WITHDRAWAL statement)"
+ ],
+ "cap_usd": 5
+}

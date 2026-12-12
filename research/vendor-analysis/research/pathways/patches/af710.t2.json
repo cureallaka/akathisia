@@ -1,0 +1,712 @@
+{
+ "patch_version": "1.0",
+ "compound": "(RAC)-AF710B",
+ "add_nodes": [
+  {
+   "id": "pn_pkc",
+   "label": "Protein kinase C (PKCα/ε)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:P17252",
+   "xrefs": {
+    "note": "PKCα; ε isoform also implicated"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Canonical Gq/DAG effector of M1; M1 agonism (AF102B) shown to activate PKCα in vivo (Welt 2015). Central missing arm linking M1 to α-secretase/ADAM17 and to ERK."
+  },
+  {
+   "id": "pn_adam17",
+   "label": "ADAM17 / α-secretase (TACE)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P78536",
+   "xrefs": {
+    "HGNC": "195"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Upregulated by PKC downstream of M1; mediates non-amyloidogenic α-cleavage of APP. Demonstrated for M1 agonist AF102B; extrapolated to AF710B (class)."
+  },
+  {
+   "id": "pn_nonamyloid",
+   "label": "Non-amyloidogenic APP processing (sAPPα shedding)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0042987",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "α-secretase cleavage within the Aβ domain increases neurotrophic sAPPα and precludes Aβ generation; complements the BACE1-lowering branch already in the graph."
+  },
+  {
+   "id": "pn_dat",
+   "label": "Dopamine transporter (DAT, SLC6A3)",
+   "layer": 3,
+   "kind": "transducer",
+   "primary_id": "UniProt:Q01959",
+   "xrefs": {
+    "HGNC": "11049"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Sigma-1 interacting protein at/near plasma membrane; sigma-1 activation modulates DAT-mediated dopamine efflux (class evidence with PRE-084)."
+  },
+  {
+   "id": "pn_da",
+   "label": "Dopamine (mesolimbic/accumbal)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18243",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Extracellular dopamine in nucleus accumbens; modulated in opposite directions by σ1 (reduces psychostimulant-evoked efflux) vs σ2 (can increase). Not studied for AF710B."
+  },
+  {
+   "id": "pn_reward",
+   "label": "Modulation of psychostimulant reward / behavioral sensitization",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "σ1 agonism reduces METH-induced reward, motivation and sensitization (class, PRE-084/SOMCL-668). Paradoxically, σ2/nonselective σ agonists can be reinforcing. Not demonstrated for AF710B."
+  },
+  {
+   "id": "pn_antidep",
+   "label": "Antidepressant / anxiolytic-like effect",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class-level σ1 agonist phenotype (antidepressant, anxiolytic, pro-cognitive) via BDNF/neuroinflammation/Ca2+ modulation; clinically exemplified by dextromethorphan-bupropion (AXS-05). Not tested for AF710B."
+  },
+  {
+   "id": "pn_cholinergic_ae",
+   "label": "Peripheral cholinergic adverse effects (salivation, sweating, GI nausea/diarrhea/emesis)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10008118",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Class dose-limiting toxicity of M1 activation; occurs even with M1-selective agonists (Alt 2016) and dominated xanomeline/talsaclidine trials. AF710B was reportedly well tolerated at low dose (press release)."
+  },
+  {
+   "id": "pn_seizure",
+   "label": "Seizure / proconvulsant risk",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10039906",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "M1 is the muscarinic subtype mediating pilocarpine-induced seizures (M1 KO abolishes them). Theoretical class risk; not reported for AF710B at efficacious doses."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_gq",
+   "target": "pn_pkc",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "PLCβ/DAG",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "APP-Tg mouse hippocampus (microdialysis)",
+    "citations": [
+     {
+      "id": null,
+      "title": "Acute Effects of Muscarinic M1 Receptor Modulation on AβPP Metabolism and Amyloid-β Levels in vivo: A Microdialysis Study",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "M1 agonist AF102B activated PKCα in vivo; shown for the M1 class, extrapolated to AF710B."
+  },
+  {
+   "id": "p2",
+   "source": "pn_pkc",
+   "target": "pn_adam17",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "APP-Tg mouse; review of M1 signaling",
+    "citations": [
+     {
+      "id": null,
+      "title": "Acute Effects of Muscarinic M1 Receptor Modulation on AβPP Metabolism and Amyloid-β Levels in vivo: A Microdialysis Study",
+      "year": 2015
+     },
+     {
+      "id": null,
+      "title": "The Amyloid-β Pathway in Alzheimer's Disease",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PKC promotes a shift to α-secretase activity by upregulating ADAM17 (TACE)."
+  },
+  {
+   "id": "p3",
+   "source": "pn_adam17",
+   "target": "pn_nonamyloid",
+   "type": "cleaves",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "APP-Tg mouse hippocampus",
+    "citations": [
+     {
+      "id": null,
+      "title": "Acute Effects of Muscarinic M1 Receptor Modulation on AβPP Metabolism and Amyloid-β Levels in vivo: A Microdialysis Study",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ADAM17 α-cleavage raises sAPPα and lowers sAPPβ."
+  },
+  {
+   "id": "p4",
+   "source": "pn_nonamyloid",
+   "target": "n_plaque",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "APP-Tg mouse (ISF Aβ by microdialysis)",
+    "citations": [
+     {
+      "id": null,
+      "title": "Acute Effects of Muscarinic M1 Receptor Modulation on AβPP Metabolism and Amyloid-β Levels in vivo: A Microdialysis Study",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Diverting APP away from amyloidogenic processing rapidly reduces interstitial Aβ; complements BACE1 lowering as a second Aβ-reducing route for M1 agonists."
+  },
+  {
+   "id": "p6",
+   "source": "n_s1r",
+   "target": "pn_dat",
+   "type": "binds",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "psychostimulant exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "dopamine neurons; midbrain slices; in vivo",
+    "citations": [
+     {
+      "id": null,
+      "title": "The sigma-1 receptor modulates methamphetamine dysregulation of dopamine neurotransmission",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "σ1 associates with DAT at/near plasma membrane; interaction potentiated by agonist + METH. Class evidence (PRE-084), not AF710B."
+  },
+  {
+   "id": "p7",
+   "source": "pn_dat",
+   "target": "pn_da",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "methamphetamine/psychostimulant-stimulated efflux",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "σ1 reduction of intracellular Ca2+",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "amperometry in vitro/in vivo",
+    "citations": [
+     {
+      "id": null,
+      "title": "The sigma-1 receptor modulates methamphetamine dysregulation of dopamine neurotransmission",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "σ1 activation reduces METH-stimulated DAT-mediated dopamine efflux without changing basal dopamine or surface DAT."
+  },
+  {
+   "id": "p9",
+   "source": "pn_da",
+   "target": "pn_reward",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "canonical mesolimbic reward",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Accumbal dopamine drives reward/reinforcement; σ1-mediated reduction of psychostimulant-evoked dopamine therefore attenuates reward (net inhibitory branch). Canonical, inferred."
+  },
+  {
+   "id": "p10",
+   "source": "n_s2r",
+   "target": "pn_da",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high concentration; σ2/nonselective σ agonism",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "nucleus accumbens shell microdialysis",
+    "citations": [
+     {
+      "id": "PMID:20950794",
+      "title": "Sigma Receptor Agonists: Receptor Binding and Effects on Mesolimbic Dopamine Neurotransmission Assessed by Microdialysis",
+      "year": 2011
+     },
+     {
+      "id": "PMID:26650253",
+      "title": "A Role for Sigma Receptors in Stimulant Self-Administration and Addiction",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical/opposite branch: DTG-type (σ2-mediated) agonism raises accumbal dopamine and σ agonists can be self-administered. AF710B σ2 affinity ~10 µM makes this unlikely at efficacious doses; included for completeness."
+  },
+  {
+   "id": "p11",
+   "source": "n_s1r",
+   "target": "pn_antidep",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "BDNF/neuroinflammation/Ca2+/glutamate modulation",
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent + human class",
+    "system": "FST/TST/CUMS; clinical (AXS-05 class)",
+    "citations": [
+     {
+      "id": "PMID:34736882",
+      "title": "Revisiting the Sigma-1 Receptor as a Biological Target to Treat Affective and Cognitive Disorders",
+      "year": 2022
+     },
+     {
+      "id": "PMID:35810915",
+      "title": "Sigma-1 Receptor: A Potential Target for the Development of Antidepressants",
+      "year": 2022
+     },
+     {
+      "id": "PMID:41945312",
+      "title": "Sigma Receptor Ligands in Selected Affective Disorders, Psychoses, and Addictions - A Narrative Review",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class effect of σ1 agonists; a plausible neuropsychiatric consequence/repurposing avenue for AF710B not directly studied. σ1 antagonism/deletion produces depression-like phenotypes."
+  },
+  {
+   "id": "p14",
+   "source": "n_m1",
+   "target": "pn_cholinergic_ae",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "higher receptor occupancy/dose",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "peripheral M1 (salivary glands, enteric ganglia)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/dog/monkey + human class",
+    "system": "in vivo tolerability; xanomeline/talsaclidine trials",
+    "citations": [
+     {
+      "id": "PMID:26582730",
+      "title": "Evidence for Classical Cholinergic Toxicity Associated With Selective Activation of M1 Muscarinic Receptors",
+      "year": 2016
+     },
+     {
+      "id": null,
+      "title": "Cross-diagnostic determinants of cognitive functioning: the muscarinic cholinergic receptor as a model system",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Even highly M1-selective agonists/PAMs elicit salivation, diarrhea, emesis, sweating; dose-limiting for the class. AF710B reportedly avoided serious AEs at low dose (press-release Phase 1)."
+  },
+  {
+   "id": "p15",
+   "source": "n_m1",
+   "target": "pn_seizure",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high dose / overstimulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "limbic M1 on excitatory and PV-interneuron networks",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "M1-M5 knockout; pilocarpine model",
+    "citations": [
+     {
+      "id": "PMID:12713643",
+      "title": "Role of Specific Muscarinic Receptor Subtypes in Cholinergic Parasympathomimetic Responses, in Vivo Phosphoinositide Hydrolysis, and Pilocarpine-Induced Seizure Activity",
+      "year": 2003
+     },
+     {
+      "id": null,
+      "title": "Muscarinic excitation of parvalbumin-positive interneurons contributes to the severity of pilocarpine-induced seizures",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "M1 is the sole subtype required for pilocarpine seizures. Theoretical class ceiling; not observed for AF710B."
+  },
+  {
+   "id": "p16",
+   "source": "n_gsk3b",
+   "target": "n_mito",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GSK3β→Drp1 phosphorylation / VDAC mitochondrial translocation",
+   "evidence": {
+    "grade": "E4",
+    "species": "neuron/mouse",
+    "system": "AD models; mechanistic review",
+    "citations": [
+     {
+      "id": null,
+      "title": "GSK3: A potential target and pending issues for treatment of Alzheimer's disease",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Higher GSK3β activity fragments mitochondria and impairs bioenergetics; AF710B lowers GSK3β, giving a second (M1-side) route to the mitochondrial-protection node already fed by σ1."
+  },
+  {
+   "id": "p18",
+   "source": "n_m1",
+   "target": "n_dmt",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "allosteric (non-orthosteric) agonism",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "resistance to agonist-induced internalization/down-regulation",
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro (CHO-M1)",
+    "system": "receptor trafficking assays",
+    "citations": [
+     {
+      "id": "PMID:19767446",
+      "title": "Contrasting Effects of Allosteric and Orthosteric Agonists on M1 Muscarinic Acetylcholine Receptor Internalization and Down-Regulation",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Allosteric M1 agonists (AC-42 class) resist internalization/down-regulation, unlike orthosteric full agonists which cause tolerance/receptor loss (oxotremorine, carbachol). Provides a mechanistic rationale for AF710B's durable, wash-out-resistant effect. Mechanistically plausible but not directly demonstrated for AF710B."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e42",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E0",
+   "reason": "The Phase 1 safety/PK/ECG claims (5–200 mg/day, no serious AEs, dose-proportional PK to 160 mg, no clinically significant ECG change) derive from an Anavex Life Sciences company press release summarized in a review, not a peer-reviewed or registry trial report. Per audit rules such vendor/press-release claims cannot be graded above E0.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Targeting Sigma Receptors for the Treatment of Neurodegenerative and Neurodevelopmental Disorders",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "e18",
+   "field": "notes",
+   "from": "AF710B rescued conversion of BDNF precursor to mature active form.",
+   "to": "AF710B rescued conversion of proBDNF to mature BDNF (Orciani 2023); this is a compound-level effect not experimentally dissected to σ1 vs M1. Attribution to σ1 is an assumption—M1/ERK-CREB or reduced Aβ could equally drive it.",
+   "reason": "Re-verification: the primary study attributes BDNF-maturation rescue to AF710B as a whole, not specifically to σ1; edge source (n_s1r) is a reasonable but unproven mechanistic assignment.",
+   "citations": [
+    {
+     "id": "PMID:37864952",
+     "title": "Early Treatment With an M1 and Sigma-1 Receptor Agonist Prevents Cognitive Decline in a Transgenic Rat Model Displaying Alzheimer-Like Amyloid Pathology",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "n_mor",
+   "field": "location",
+   "from": "nodes",
+   "to": "overflow.nodes",
+   "reason": "To respect the 40-node cap after additions, this terminal minor off-target (μ-opioid, Ki ~10 µM, no downstream edges, unlikely engaged at efficacious dose) should be demoted to overflow.",
+   "citations": []
+  },
+  {
+   "target": "n_5ht",
+   "field": "location",
+   "from": "nodes",
+   "to": "overflow.nodes",
+   "reason": "To respect the 40-node cap after additions, this terminal minor off-target (serotonin receptor, subtype unspecified, Ki ~10 µM, no downstream edges) should be demoted to overflow.",
+   "citations": []
+  },
+  {
+   "target": "e2",
+   "field": "evidence.notes",
+   "from": null,
+   "to": "M1 Ki ~0.05 nM is quoted from a secondary review (Malar 2023) as 'approximately'; the original assay conditions and primary binding citation were not independently retrieved. AF710B is an allosteric agonist/potentiator, so a simple orthosteric Ki understates its context-dependent (carbachol-potentiating) pharmacology.",
+   "reason": "Re-verification: quantitative affinity is from a review, and the allosteric mechanism means the reported Ki should be read with caution.",
+   "citations": [
+    {
+     "id": "PMID:26606130",
+     "title": "AF710B, a Novel M1/Σ1 Agonist With Therapeutic Efficacy in Animal Models of Alzheimer's Disease",
+     "year": 2015
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Eastern-European literature on AF710B",
+   "detail": "Searched for AF710B / ANAVEX3-71 expression, hormone and neurotransmitter-enzyme effects including in the peptide-bioregulator/Eastern-bloc literature (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology). No Russian-language or Eastern-European studies found — AF710B is an Israeli (Fisher/Anavex) synthetic small molecule, not a peptide bioregulator, so this literature does not cover it."
+  },
+  {
+   "topic": "Comprehensive off-target receptorome / hERG",
+   "detail": "Searched for a broad binding-panel or safety-pharmacology screen. Only μ-opioid and serotonin (~10 µM each) and σ2 (~10 µM) are reported (Malar 2023). No hERG, adrenergic, histaminergic, dopaminergic-receptor, or ion-channel data for AF710B were located."
+  },
+  {
+   "topic": "AF710B-specific α-secretase / sAPPα measurement",
+   "detail": "Searched for direct AF710B effects on ADAM17/ADAM10, sAPPα, or PKC. Not found for AF710B itself; the PKC→ADAM17→sAPPα branch (edges p1–p4) is supported only at the M1-class level (AF102B/AF267B, Welt 2015) and is a documented property of the parent scaffold."
+  },
+  {
+   "topic": "AF710B metabolites / CYP metabolism / active species",
+   "detail": "Searched for biotransformation, human metabolites, or active-metabolite pharmacology. None found; layer 1 remains empty and the parent is treated as the active species."
+  },
+  {
+   "topic": "Stereochemistry of '(RAC)-AF710B'",
+   "detail": "Searched for racemic vs enantiomer-specific pharmacology. Primary papers study 'AF710B/ANAVEX3-71' without consistently specifying stereochemistry; no enantioselective potency/affinity data were found, so the '(RAC)-' designation could not be verified."
+  },
+  {
+   "topic": "Hormonal and endocrine effects",
+   "detail": "Searched for cortisol, ACTH, prolactin, growth-hormone or catecholamine effects. Nothing for AF710B. Only class data: the M1 full agonist talsaclidine raised plasma epinephrine via adrenal/sympathetic activation (Walland 1997); not added as an edge because AF710B is a low-efficacy allosteric M1 agonist and no compound-specific data exist."
+  },
+  {
+   "topic": "Sleep/EEG, motor side effects (EPS, akathisia, dyskinesia, tremor)",
+   "detail": "Searched for AF710B effects on sleep architecture and extrapyramidal/motor phenotypes. None found. Note that cholinergic tremor is chiefly M2-mediated (abolished in M2-KO), so a selective M1 allosteric agonist would be expected to carry low tremor/EPS liability, but no direct AF710B data exist."
+  },
+  {
+   "topic": "Compulsivity / anhedonia specific outcomes",
+   "detail": "Searched for OCD-like, compulsivity, or anhedonia endpoints. No AF710B data; σ1 agonism is broadly linked to anti-anhedonic/antidepressant effects at the class level (captured in pn_antidep) but anhedonia-specific efficacy is explicitly unresolved even for the class (Xiao 2025)."
+  },
+  {
+   "topic": "Neurotransmitter-synthesis/degradation enzymes (ChAT, AChE, TH, MAO)",
+   "detail": "Searched for AF710B effects on ChAT/AChE and monoamine-synthesizing enzymes. Not found for AF710B; a related M1 agonist (TZ4M) increased ChAT and lowered AChE, but this is class/analogue evidence only and was not added as an AF710B edge."
+  },
+  {
+   "topic": "AF710B clinical/investigational uses beyond AD",
+   "detail": "Searched for Phase 2+ trials, psychiatric augmentation, or other indications. Only a completed Phase 1 (NCT04442945, healthy volunteers, press-release-reported) exists; no registered ongoing trials and no non-AD indications for AF710B were found. Depression/addiction remain class-level hypotheses (σ1)."
+  },
+  {
+   "topic": "Pharmacovigilance / case reports / toxicology of AF710B",
+   "detail": "Searched trial, case-report, vendor and forum-type sources for adverse events specific to AF710B. None found beyond the press-release tolerability statement; no toxicology or human AE case data are available, so adverse-effect edges (p14, p15) rest on M1-class evidence."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

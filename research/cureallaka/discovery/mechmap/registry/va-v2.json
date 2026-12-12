@@ -1,0 +1,69 @@
+{
+  "schema": "mechmap/va/v2",
+  "spec": "SPEC.md §8 V-A; registry/review-p2-2026-10-05.json P2-D1 and P2-D2",
+  "status": "DRAFT (P2b)",
+  "supersedes": "va-v1.json",
+  "prompt": "prompts/statement-check-v2.txt",
+  "arbiter_addendum": "prompts/arbiter-addendum-v1.txt",
+  "seats": "seats-v1.json as registered (J1 z-ai/glm-5.3-flash, J2 anthropic/claude-opus-5.5, arbiter openai/gpt-6.1-sol)",
+  "load_bearing": false,
+  "fresh_items_only": "no statement judged by any P2 panel, and no statement sharing a PMID with one, enters a P2b frame or the calibration set",
+  "text_slot": {
+    "SIGNOR": "every part of the SENTENCE field, joined with ' | '; when no part names both entities (SIGNOR name, gene symbol or UniProt synonym, case-insensitive), the PubMed title and abstract instead",
+    "R2": "the evidence sentence",
+    "site": "a site is shown as its residue type and position with the words 'human numbering'"
+  },
+  "calibration": {
+    "seed": 20261019,
+    "frame": "SIGNOR's full human dataset (one request): rows from papers with at most 3 rows in it, side B after routing, whose text slot is the sentence (not the abstract fallback), whose sentence names both entities and, for a site row, names a residue of that type for that protein",
+    "pos": 24,
+    "neg_per_type": 6,
+    "types": [
+      "DIR",
+      "ENT",
+      "SIGN",
+      "SITE"
+    ],
+    "corruptions": "as va-v1.json",
+    "pos_rule": "one row per PMID",
+    "neg_rule": "further rows, distinct PMIDs, never a POS PMID",
+    "minimum_distinct_pmids": 48,
+    "on_shortfall": "UNDERPOWERED, reported; never filled from another source",
+    "bars": {
+      "TF1_pos_cleared_min": 0.8,
+      "TF2_neg_not_cleared_min": 0.9,
+      "per_type_min_fraction": 0.6667
+    }
+  },
+  "frames": [
+    {
+      "id": "R1-SIGNOR",
+      "route": "R1",
+      "population": "admitted SIGNOR statements of the P2 store",
+      "n": 100
+    },
+    {
+      "id": "R2-V1",
+      "route": "R2",
+      "population": "R2 statements at V1 admitted under r2-admission-v1.json",
+      "n": 150
+    },
+    {
+      "id": "R2-V2",
+      "route": "R2",
+      "population": "R2 statements at V2 admitted under r2-admission-v1.json",
+      "n": 50
+    }
+  ],
+  "draw": {
+    "seed": 20261021,
+    "method": "seeded shuffle of the frame sorted by stmt_id, then take in order, at most 2 statements per PMID, until n (the whole frame when smaller)"
+  },
+  "panel_shuffle_seed": 20261020,
+  "precision": "CLEARED / (CLEARED + REJECTED); INSUFFICIENT (including abstract-fallback items the panel cannot decide) and abstentions reported beside it",
+  "interval": "Wilson 95%",
+  "floors": "thresholds-v1.json precision_floors, unchanged (R1 0.90, R2 0.70)",
+  "sensitivity": "the P2 V-A verdicts re-scored for the P2 items that r2-admission-v1.json would admit; reported, never used for a floor",
+  "chembl_check": "deterministic, no panel: every ChEMBL statement keeps its source record's action type, target and reference",
+  "cap_usd": 10
+}

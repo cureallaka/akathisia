@@ -1,0 +1,7850 @@
+{
+ "absent_from_shape4": [],
+ "base": "store/rsi2",
+ "block_key": "rsi11",
+ "both_blocks": {
+  "lines": 32,
+  "rows": 32,
+  "rows_are_rsi10_pair_rows": true,
+  "rsi10_label": "RSI10_CANDIDATE",
+  "rsi10_rules_versions": [
+   "rsi10-rules/v1.3"
+  ],
+  "rule": "D-220",
+  "stmt_ids": [
+   "S-0297c31d5143346d",
+   "S-06a43da8c06d3229",
+   "S-12853a4207877292",
+   "S-1ade1682f0449dd9",
+   "S-1c41af1501418870",
+   "S-2102d7d565838d9a",
+   "S-370e1874434a3f2b",
+   "S-41228cce1929e6fc",
+   "S-4681aaef1a9e3edc",
+   "S-4be4d07b4f6b78c8",
+   "S-5bb7d09fede77870",
+   "S-625be8117a42b87a",
+   "S-62a0df4e588185fc",
+   "S-657e621c8bb42774",
+   "S-65d6cf1fd4926e51",
+   "S-6dff607d356a8769",
+   "S-70f4b3ff45f0a11c",
+   "S-7451c369bbd24780",
+   "S-7b65b675274f1ddc",
+   "S-7edc273eeb1ad6bb",
+   "S-8ec06a3f06147340",
+   "S-91a1058ceac84dad",
+   "S-92cad7c08f578d2e",
+   "S-9e0d2869c68734d1",
+   "S-b3bb1db3613bd41b",
+   "S-bc94477d3809afb5",
+   "S-d2443ad42669faa2",
+   "S-d9b216274eb6ac82",
+   "S-e4a095617faca3de",
+   "S-f26acb221b18d060",
+   "S-f66e919a16e13380",
+   "S-fb76c1317f279c4b"
+  ]
+ },
+ "brief": "discovery/mechmap/HANDOFF-2026-10-25.md",
+ "checks": {
+  "builders_other_validate_v3": [],
+  "closed_modules_loaded": [],
+  "dangling_entity_ids": 0,
+  "on_rsi10_pairs": [
+   "P3A:11343690:0",
+   "P3A:12831870:1",
+   "P3A:15363981:8",
+   "P3A:18644362:0",
+   "P3A:18670763:3",
+   "P3A:18973551:2",
+   "P3A:19274453:0",
+   "P3A:19801272:4",
+   "P3A:1981170:0",
+   "P3A:21624384:1",
+   "P3A:23314440:0",
+   "P3A:26856855:3",
+   "P3A:28531297:0",
+   "P3A:29134560:0",
+   "P3A:8955921:12",
+   "P3A:9408198:1",
+   "P3C:10509756:5",
+   "P3C:11268215:0",
+   "P3C:16154634:0",
+   "P3C:24103641:4",
+   "P3C:25134500:2",
+   "P3C:26639853:0",
+   "P3C:7476901:7",
+   "P3E:33198169:0",
+   "P5N:16818375:11",
+   "P5N:16818375:13",
+   "P5N:16818375:14",
+   "P5N:16818375:19",
+   "P5N:16818375:2",
+   "P5N:16818375:5",
+   "P5N:16818375:6",
+   "P5N:16818375:7"
+  ],
+  "protected_digest_unchanged": true,
+  "rowix_own_key": true,
+  "rsi10_table_pairs": 242,
+  "validate_check_restored": true,
+  "validate_v3_check_unchanged": true
+ },
+ "choices": [
+  "A logged line whose stmt_id is in rsi2 run1 chain10's shape4 is listed CHAIN10, one whose stmt_id is a store/rsi2 line's is listed BASE; neither is added. rsi2_store's QUOTE (D-164) and MULTI_CONFLICT (D-186) tests are not applied: they belong to RSI-2's table rows, not to the M05 rows.",
+  "A new line must carry quant null (the key present), extraction.route R3, a vocab-v3 quant relation, no rsi2 or rsi11 block and panel.state NOT_JUDGED; an rsi10 block only with label RSI10_CANDIDATE and the rules_version of store/rsi2's RSI10_CANDIDATE lines (exactly one, read at build time), kept beside the rsi11 block and counted under both_blocks (D-220); anything else is a stop.",
+  "A scope row on RSI-10's pair list is not a stop by itself (D-220): the rows on the pair list must be exactly the rows whose new lines keep an rsi10 block, else a stop.",
+  "A new line whose stmt_id or derivation.content_id equals a store/rsi2 line's stmt_id or content_id is added and named under content_shared (as rsi2_store).",
+  "The wrapper's drops are summarised by distinct stmt_id and recorded, not a stop: those that are new lines (expected 393, one per row; D-220) and, under extra, those that are not (stmt_id, relation, the row when the log has it, else null); a row still VALIDATION_M05 after the build is a stop (the wrapper did not reach it).",
+  "A row's outcome: ADMITTED (>= 1 added line), LISTED (lines, every one listed), HELD (no shape4 line; its quarantine lines by reason, ruling 3); anything else is a stop. In the compose an ADMITTED row whose every added line F2_HOLD holds becomes HELD with reason F2_HOLD; a row with some held lines stays ADMITTED and lists them under f2_held.",
+  "F2_HOLD tests an end when its entity kind (the build's shape4 entities) or its extraction kind (rsi2 run1's quarantine row of the line's rsi11.row) is DRUG or SMALL_MOLECULE, and every distinct mention of that role in the build's mentions.jsonl for the line's stmt_id; one held mention holds the line.",
+  "F2_HOLD (b): primary when r3_resolve's name key of the mention equals that of the id's label in the build's shape4 entities (a None or missing label keys as the empty string).",
+  "F2_HOLD (c): the long forms are Schwartz-Hearst's findBestLongForm over the at most min(|A| + 5, 2|A|) whitespace words before each exact \"(<ABBR>)\" in the line's own quote (the build's work statements.jsonl, matched by quote_sha256); S-H's later acceptance tests are not applied. Content words are the alnum runs of the long form's name key with >= 3 letters; contained = every content word is a word of the label's key (membership, not substring); a long form with no content word is not contained. A line is held unless primary, or every definition found yields a contained long form (a definition with no long form, or no definition, holds it).",
+  "Entity lines: rsi10_store.entity_lines against store/rsi2 (STORE_RSI9 for that call only); compose keeps those an admitted line uses (ids_used) and refuses an id an admitted line uses that neither store/rsi2 nor a kept line defines.",
+  "A non-var entity line that is not the new shape4's line for its id is a stop (rsi2_store.entity_block), except D-222's group_lines (RSI-10's pair-list line, the shape4's null placeholder, only both-block lines using the id), as the base's one GROUP line; build.json lists them, and the manifest lists the build's with counts.group_lines (candidates, and new_entity_lines: those an admitted line uses).",
+  "compose refuses unless run1 and run2 are OK with the same files and sha256, the inputs and tools unchanged and store/rsi2 equal to its manifest.",
+  "SUBUNIT_HOLD (D-228): an end is tested when its entity kind (the build's shape4 entities) is one of SUBUNIT_KINDS or its extraction kind (rsi2 run1's quarantine row of the line's rsi11.row) one of SUBUNIT_XKINDS; every distinct mention of that role in the build's mentions.jsonl whose name key SUBUNIT_RE matches is listed and holds the line. A line both holds hold is listed under each (f2_held, subunit_held); a row whose every added line is held becomes HELD, its held lines counted by reason (held_before_f2 keeps the build's held); a row with some held lines stays ADMITTED.",
+  "compose --replace (D-228): store/rsi11 must hold exactly its three files, statements-b.jsonl and entities.jsonl hashing (LF) to the sha256 its manifest records, and the manifest's LF bytes must equal HEAD's (git show HEAD:<its path from the repo root>, local git; a store outside the repo has none); else a refusal. The new files are composed in memory first and the check repeated; only then are the three files and the folder removed and the new files written (new only).",
+  "TARGET_SHAPE_HOLD (D-232): the kinds are read from the entities the compose uses, store/rsi2's entity lines first, then run1's new entity lines for the ids store/rsi2 lacks (all of them, before any hold), not from the build's shape4 entities, whose cx: GROUP lines are D-222's null placeholders; an object's entity is its id, or for a var: id the text between var: and the first |; an entity with no line has no kind and TS-1 holds the line. A line TS-1 and TS-2 both hold lists both sub-rules and counts once; a line also held by F2_HOLD or SUBUNIT_HOLD is listed under each (target_shape_held), and a row whose every added line is held becomes HELD with its held lines counted by reason, as SUBUNIT_HOLD.",
+  "metrics --replace (D-232): runs/RSI-11/metrics.json and REPORT.md must each exist and their LF bytes equal HEAD's (git show HEAD:<path from the repo root>, local git; a file outside the repo has none), else a refusal; the new files are computed in memory first and the check repeated; only then are the two removed and written anew (new only). Plain metrics still refuses an existing file."
+ ],
+ "content_shared": [],
+ "counts": {
+  "baseline": {
+   "drug_entities": 165,
+   "entities": 831,
+   "statements": 2185
+  },
+  "both_blocks": {
+   "candidates": 32,
+   "f2_held_lines": 2,
+   "new_statements": 29,
+   "subunit_held_lines": 0,
+   "target_shape_held_lines": 1
+  },
+  "candidates": 393,
+  "f2_held_lines": 17,
+  "group_lines": {
+   "candidates": 3,
+   "new_entity_lines": 3
+  },
+  "held_lines": 51,
+  "listed": {},
+  "new_entity_lines": 29,
+  "new_statements": 342,
+  "rows_admitted": 342,
+  "rows_by_outcome": {
+   "ADMITTED": 342,
+   "HELD": 51
+  },
+  "rows_held": {
+   "by_reason": {
+    "F2_HOLD": 8,
+    "F2_HOLD+TARGET_SHAPE_HOLD": 9,
+    "SUBUNIT_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 33
+   },
+   "n": 51
+  },
+  "rows_in_scope": 393,
+  "rsi11": {
+   "drug_entities": 178,
+   "entities": 860,
+   "statements": 2527
+  },
+  "subunit_held_lines": 1,
+  "target_shape_held_lines": 42
+ },
+ "design": "the brief's §1 (D-213 rulings 1-8, D-214), D-220, D-222, D-228, D-232 and R11-S's design note work/rsi11/t2-design.md (gitignored)",
+ "drops": {
+  "by_relation": {
+   "AGONIZES": 132,
+   "ANTAGONIZES": 200,
+   "BINDS": 22,
+   "INHIBITS_TRANSPORT": 14,
+   "MODULATES_NEGATIVELY": 16,
+   "MODULATES_POSITIVELY": 12,
+   "PARTIAL_AGONIZES": 9
+  },
+  "calls": 549,
+  "expected_new_lines": 393,
+  "extra": [
+   {
+    "relation": "INHIBITS_TRANSPORT",
+    "row": null,
+    "stmt_id": "S-0288612d797df604"
+   },
+   {
+    "relation": "AGONIZES",
+    "row": null,
+    "stmt_id": "S-113522b0e5b44c96"
+   },
+   {
+    "relation": "MODULATES_NEGATIVELY",
+    "row": null,
+    "stmt_id": "S-1a8c4506179b2ba1"
+   },
+   {
+    "relation": "AGONIZES",
+    "row": null,
+    "stmt_id": "S-2586f8a84d057e33"
+   },
+   {
+    "relation": "BINDS",
+    "row": null,
+    "stmt_id": "S-2a928fae3d488c8d"
+   },
+   {
+    "relation": "AGONIZES",
+    "row": null,
+    "stmt_id": "S-5a12ddd8e2e1ed63"
+   },
+   {
+    "relation": "BINDS",
+    "row": null,
+    "stmt_id": "S-794bf98f5ac873a1"
+   },
+   {
+    "relation": "BINDS",
+    "row": null,
+    "stmt_id": "S-93f759035a3320c4"
+   },
+   {
+    "relation": "AGONIZES",
+    "row": null,
+    "stmt_id": "S-a1343f74b6c02a8b"
+   },
+   {
+    "relation": "BINDS",
+    "row": null,
+    "stmt_id": "S-c0bafe24605a2dbb"
+   },
+   {
+    "relation": "MODULATES_NEGATIVELY",
+    "row": null,
+    "stmt_id": "S-d4e5e6ed9cb47cb6"
+   },
+   {
+    "relation": "BINDS",
+    "row": null,
+    "stmt_id": "S-f366317aa50487eb"
+   }
+  ],
+  "new_lines": 393,
+  "new_lines_not_dropped": [],
+  "other_codes": {},
+  "stmt_id_missing": 0,
+  "stmt_ids": 405,
+  "with_other_codes": 0
+ },
+ "f2_hold": {
+  "abbreviation_ends": 20,
+  "ends": [
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL1201201",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "METHAMPHETAMINE",
+    "long_forms": 0,
+    "mention": "METH",
+    "primary": false,
+    "row": "P3C:40991929:0",
+    "stmt_id": "S-0d1824ff01a7dcee"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL240773",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "QUINPIROLE",
+    "long_forms": 0,
+    "mention": "QP",
+    "primary": false,
+    "row": "P3A:30845202:0",
+    "stmt_id": "S-295741588f6f2741"
+   },
+   {
+    "contained": 0,
+    "definitions": 1,
+    "end": "SUBJECT",
+    "held": false,
+    "id": "chembl:CHEMBL285932",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "am251",
+    "long_forms": 0,
+    "mention": "AM251",
+    "primary": true,
+    "row": "P3C:32532888:2",
+    "stmt_id": "S-3297b264492898e3"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL68738",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "N6-CYCLOPENTYLADENOSINE",
+    "long_forms": 0,
+    "mention": "CCPA",
+    "primary": false,
+    "row": "P5N:16818375:19",
+    "stmt_id": "S-370e1874434a3f2b"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "OBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL263881",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "LYSERGIDE",
+    "long_forms": 0,
+    "mention": "LSD",
+    "primary": false,
+    "row": "P3C:7514873:11",
+    "stmt_id": "S-3b4a9b0b55673b18"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL562318",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "MARDEPODECT",
+    "long_forms": 0,
+    "mention": "MP-10",
+    "primary": false,
+    "row": "P3C:19236563:6",
+    "stmt_id": "S-46eec76b81a59f84"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL562318",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "MARDEPODECT",
+    "long_forms": 0,
+    "mention": "MP-10",
+    "primary": false,
+    "row": "P3C:26256420:0",
+    "stmt_id": "S-49529bf59420435b"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chebi:18243",
+    "kinds": {
+     "entity": "SMALL_MOLECULE",
+     "extraction": "SMALL_MOLECULE"
+    },
+    "label": "dopamine",
+    "long_forms": 0,
+    "mention": "DA",
+    "primary": false,
+    "row": "P3C:19298327:2",
+    "stmt_id": "S-4aeee1da995e9534"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL284237",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "DIZOCILPINE",
+    "long_forms": 0,
+    "mention": "MK801",
+    "primary": false,
+    "row": "P5N:12064480:10",
+    "stmt_id": "S-5363627322dd3154"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "OBJECT",
+    "held": true,
+    "id": "chebi:18243",
+    "kinds": {
+     "entity": "SMALL_MOLECULE",
+     "extraction": "SMALL_MOLECULE"
+    },
+    "label": "dopamine",
+    "long_forms": 0,
+    "mention": "DA",
+    "primary": false,
+    "row": "P3A:11516413:2",
+    "stmt_id": "S-5d6a37e0fc956909"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL68738",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "N6-CYCLOPENTYLADENOSINE",
+    "long_forms": 0,
+    "mention": "CCPA",
+    "primary": false,
+    "row": "P5N:16818375:11",
+    "stmt_id": "S-657e621c8bb42774"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": false,
+    "id": "chembl:CHEMBL464859",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "neca",
+    "long_forms": 0,
+    "mention": "NECA",
+    "primary": true,
+    "row": "P5N:16818375:5",
+    "stmt_id": "S-7451c369bbd24780"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL562318",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "MARDEPODECT",
+    "long_forms": 0,
+    "mention": "MP-10",
+    "primary": false,
+    "row": "P3C:19236563:7",
+    "stmt_id": "S-7d9c37b234f3b88b"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL137",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "METRONIDAZOLE",
+    "long_forms": 0,
+    "mention": "ACEA",
+    "primary": false,
+    "row": "P3A:27506997:0",
+    "stmt_id": "S-a471e370e70157e6"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "OBJECT",
+    "held": true,
+    "id": "chebi:16865",
+    "kinds": {
+     "entity": "SMALL_MOLECULE",
+     "extraction": "SMALL_MOLECULE"
+    },
+    "label": "gamma-aminobutyric acid",
+    "long_forms": 0,
+    "mention": "GABA",
+    "primary": false,
+    "row": "P3E:16713116:7",
+    "stmt_id": "S-a6cb50c687182c60"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL222418",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "6 cyano 7 nitroquinoxaline 2,3 dione",
+    "long_forms": 0,
+    "mention": "CNQX",
+    "primary": false,
+    "row": "P5N:14529709:2",
+    "stmt_id": "S-a9f983e921507c65"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "OBJECT",
+    "held": true,
+    "id": "var:chebi:16865|CL:4023029|activity",
+    "kinds": {
+     "entity": "VARIABLE",
+     "extraction": "SMALL_MOLECULE"
+    },
+    "label": "gamma-aminobutyric acid activity in indirect pathway medium spiny neuron",
+    "long_forms": 0,
+    "mention": "GABA",
+    "primary": false,
+    "row": "P3A:27196975:1",
+    "stmt_id": "S-b04aeb6b6421867b"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL222418",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "6 cyano 7 nitroquinoxaline 2,3 dione",
+    "long_forms": 0,
+    "mention": "CNQX",
+    "primary": false,
+    "row": "P5N:12064480:11",
+    "stmt_id": "S-c0755e47c1663692"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": true,
+    "id": "chembl:CHEMBL507974",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "TETRODOTOXIN",
+    "long_forms": 0,
+    "mention": "TTX",
+    "primary": false,
+    "row": "P5N:12064480:7",
+    "stmt_id": "S-c4f574dd01b2beca"
+   },
+   {
+    "contained": 0,
+    "definitions": 0,
+    "end": "SUBJECT",
+    "held": false,
+    "id": "chembl:CHEMBL464859",
+    "kinds": {
+     "entity": "DRUG",
+     "extraction": "DRUG"
+    },
+    "label": "neca",
+    "long_forms": 0,
+    "mention": "NECA",
+    "primary": true,
+    "row": "P5N:16818375:13",
+    "stmt_id": "S-fb76c1317f279c4b"
+   }
+  ],
+  "lines_held": [
+   "S-0d1824ff01a7dcee",
+   "S-295741588f6f2741",
+   "S-370e1874434a3f2b",
+   "S-3b4a9b0b55673b18",
+   "S-46eec76b81a59f84",
+   "S-49529bf59420435b",
+   "S-4aeee1da995e9534",
+   "S-5363627322dd3154",
+   "S-5d6a37e0fc956909",
+   "S-657e621c8bb42774",
+   "S-7d9c37b234f3b88b",
+   "S-a471e370e70157e6",
+   "S-a6cb50c687182c60",
+   "S-a9f983e921507c65",
+   "S-b04aeb6b6421867b",
+   "S-c0755e47c1663692",
+   "S-c4f574dd01b2beca"
+  ],
+  "rows_held": [
+   "P3A:11516413:2",
+   "P3A:27196975:1",
+   "P3A:27506997:0",
+   "P3A:30845202:0",
+   "P3C:19236563:6",
+   "P3C:19236563:7",
+   "P3C:19298327:2",
+   "P3C:26256420:0",
+   "P3C:40991929:0",
+   "P3C:7514873:11",
+   "P3E:16713116:7",
+   "P5N:12064480:10",
+   "P5N:12064480:11",
+   "P5N:12064480:7",
+   "P5N:14529709:2",
+   "P5N:16818375:11",
+   "P5N:16818375:19"
+  ],
+  "rule": "ruling 4 (a)-(c) with D-214's (c); CHOICES 6-8"
+ },
+ "files": [
+  {
+   "bytes": 118570,
+   "file": "entities.jsonl",
+   "lines": 860,
+   "sha256": "674e2145761196157e6fb7f883ca73cbe4af04c6668e653f97c1c52566418212"
+  },
+  {
+   "bytes": 3035840,
+   "file": "statements-b.jsonl",
+   "lines": 2527,
+   "sha256": "eed5f10ca08c5fc2f7f94f53504216d3d8c46412a53c79fb9cf8596307d8836f"
+  }
+ ],
+ "group_lines": [
+  {
+   "id": "cx:GROUP:uniprot:P08908+uniprot:P28222",
+   "kind": "GROUP",
+   "label": "GROUP{HTR1A, HTR1B}"
+  },
+  {
+   "id": "cx:GROUP:uniprot:P14416+uniprot:P21728",
+   "kind": "GROUP",
+   "label": "GROUP{DRD2, DRD1}"
+  },
+  {
+   "id": "cx:GROUP:uniprot:P29274+uniprot:P30542",
+   "kind": "GROUP",
+   "label": "GROUP{ADORA2A, ADORA1}"
+  }
+ ],
+ "identity": {
+  "entities": {
+   "extra": [
+    "chembl:CHEMBL10316",
+    "chembl:CHEMBL110239",
+    "chembl:CHEMBL113142",
+    "chembl:CHEMBL1200604",
+    "chembl:CHEMBL14690",
+    "chembl:CHEMBL15245",
+    "chembl:CHEMBL16687",
+    "chembl:CHEMBL253978",
+    "chembl:CHEMBL257626",
+    "chembl:CHEMBL263881",
+    "chembl:CHEMBL277498",
+    "chembl:CHEMBL419792",
+    "chembl:CHEMBL43064",
+    "chembl:CHEMBL74355",
+    "chembl:CHEMBL894",
+    "cx:GROUP:uniprot:P08908+uniprot:P28222",
+    "cx:GROUP:uniprot:P14416+uniprot:P21728",
+    "cx:GROUP:uniprot:P29274+uniprot:P30542",
+    "fam:CHEMBL:CHEMBL2331075",
+    "fam:FPLX:ADRA2",
+    "fam:FPLX:Actin",
+    "fam:FPLX:CHRM",
+    "fam:FPLX:GABR",
+    "fam:FPLX:Opioid_receptor",
+    "uniprot:P08173",
+    "uniprot:P21917",
+    "uniprot:P23975",
+    "uniprot:P30989",
+    "uniprot:P60900",
+    "var:chebi:16865|CL:4023029|activity",
+    "var:fam:FPLX:GRIA|UBERON:0002435|activity",
+    "var:fam:FPLX:GRM|UBERON:0001906|activity",
+    "var:fam:FPLX:PKA|UBERON:0002435|activity",
+    "var:uniprot:P14416|UBERON:0000955|occupancy",
+    "var:uniprot:P14416|UBERON:0002476|activity"
+   ],
+   "extra_not_only_new": [],
+   "lines": [
+    834,
+    869
+   ],
+   "missing_or_changed": [],
+   "ok": true
+  },
+  "quarantine_r3e": {
+   "first_diff": null,
+   "kept": [
+    5118,
+    5118
+   ],
+   "lines": [
+    5490,
+    5118
+   ],
+   "ok": true
+  },
+  "quarantine_r3f": {
+   "first_diff": null,
+   "kept": [
+    272,
+    272
+   ],
+   "lines": [
+    293,
+    272
+   ],
+   "ok": true
+  },
+  "statements": {
+   "first_diff": null,
+   "lines": [
+    2322,
+    2715
+   ],
+   "logged_new": 393,
+   "ok": true
+  }
+ },
+ "inert": "RSI-11: inert; no engine loads store/rsi11 (ruling 8: before one does, quant_status must survive rsi10_store's STRIP of block keys and quant-less R3 lines must be date-gated). New paths only (brief P1): the base lines are store/rsi2's byte for byte; every new line carries rsi11.label RSI11_CANDIDATE, quant_status QUANTLESS, the rule and its row qkey; quant stays null.",
+ "inputs_sha256": {
+  "registry/drug-universe-v1.json": "c26d82f9d5706e11596032eb2c474d58df4b091154d0657c4a563f58d3d8da56",
+  "registry/m05-r3-quantless-v1.json": "5c330ef93b5d5bfd5e13d927da7790598f27ccbf4fc6277f6a5d330bafbc9036",
+  "registry/vocab-v3.json": "d88329197ddacb7b22bce479b0ff7dc0c73c705fa6ad71cc710e5d226e0948ca",
+  "runs/RSI-2/readouts-rsi2-cleared.json": "4132affb2242bec06d1265275cd13a391fafb2738ee55c29b9d156f937431825",
+  "store/a3/manifest.json": "1ce5ceb68de78eb455fca9ae7adfdee82e961580136f7a581c3db31830d638bd",
+  "store/a3/rsi10/entities.jsonl": "7aebc5535963f73ed91dfeb1d988084966e547202a5cf066edc044daeedee6f7",
+  "store/a3/rsi10/manifest.json": "4f59c2b5aaa7ee1a90074d6f8694b4021a757f8c3f89315066c5b3fef3da1a86",
+  "store/a3/rsi10/statements-b.jsonl": "1a23274d6d4ab09ddfa311dbc283bcca2bc0e4b0d9974217a85eef8299ee1354",
+  "store/rsi2/entities.jsonl": "d8482df95be7b81fe6a6ef1cbf6b8c482ddce1129e08f482050b99e8f5ee0d47",
+  "store/rsi2/manifest.json": "604a6318ec75048df51eefc361ef7f75a9560b36edaf812ed69b9d384b229ffe",
+  "store/rsi2/statements-b.jsonl": "1f2b5bca7903cb9fb47bf7ba42934cbbdd892e0d4bcca15a350baecfce918abd",
+  "work/a3/a3-1/run1/chain10/build-rsi4-shape/entities.jsonl": "f13663ee6e0dfdb3b8f1f5d7e26035d4510dfabcef271877f17713da2c27ac89",
+  "work/a3/a3-1/run1/chain10/build-rsi4-shape/quarantine-counts.json": "0ae3b95bdbfc1e0ca038530eae8f9e5332aa583ef4db86e0a71c5ba059f6c400",
+  "work/a3/a3-1/run1/chain10/build-rsi4-shape/statements-b.jsonl": "dc3287070b9dd3a06f94bbe8b02082271ee75e2c80e4f1871690cc5c7cebd8db",
+  "work/a3/a3-1/run1/chain10/build/r3e/work/quarantine.jsonl": "0d5e24ddbf5356e2a7a33455ea63b92650389d3a832459fcf5401a3ecfa2dc68",
+  "work/a3/a3-1/run1/chain10/build/r3f/work/quarantine.jsonl": "e1d65c34700860de323766a9c934defdf4315ac6f0cf452d517ef5cdb8e35b8c",
+  "work/rsi2/run1/chain10/build-rsi4-shape/entities.jsonl": "1b8a6e5c98c5a61bf6c097ea036b4d5feed9bc5381a45da40c77fc4cd7812101",
+  "work/rsi2/run1/chain10/build-rsi4-shape/quarantine-counts.json": "b14544e956753cc945fe28f2f002b413471c117add95799bc852af2af475d328",
+  "work/rsi2/run1/chain10/build-rsi4-shape/statements-b.jsonl": "ba422a5d02481106f158f123ad826997390ec3d3a55c5022d874cd8f4a17896c",
+  "work/rsi2/run1/chain10/build/r3e/work/quarantine.jsonl": "2b833bd24e96eed0fec8c344ceea9caf04f038d7d05f8d065312c28b3d3e95e5",
+  "work/rsi2/run1/chain10/build/r3f/work/quarantine.jsonl": "10f4036f8a5e68e86f681f50f81bdf4bd1d58b827fa6de630067200713aad664",
+  "work/rsi4/build/r3e/work/quarantine.jsonl": "3a5cfc795c4a37770e52c7508649fa8e87af39f7750b772eca811ecb8d466512",
+  "work/rsi4/build/r3f/work/quarantine.jsonl": "7681f2faf56628b2d5c49a660f289f05d46656059e51d15d9d67ce53dd188cba"
+ },
+ "label": "RSI11_CANDIDATE",
+ "listed": [],
+ "p4": {
+  "files": 46,
+  "rule": "run1 == run2 for every file (sha256 of the raw bytes)",
+  "sha256": {
+   "chain10/build-rsi3-shape/runs/metrics.json": "b823dcca55013dca07c6eb70dc1d76971eb08ad2466d9da8e9d9ab49e596f451",
+   "chain10/build-rsi3-shape/runs/new-pairs.json": "8ca0ca485add84ee93354fbcb8f50c83814c388cccfdc097dafb0f7ee2101277",
+   "chain10/build-rsi3-shape/store/entities.jsonl": "c1e21cdd6cb68a9e2677161045aea37eb33d14486482a2f94c959d21538710b1",
+   "chain10/build-rsi3-shape/store/manifest.json": "c675dd644fccec93f0a16b21266c7efab500d867f5e688804dae6039602ecfd0",
+   "chain10/build-rsi3-shape/store/quarantine-counts.json": "fd04d743916352c606cc998ba1410af23124495a4394fdc5640ad7b50b72f1f1",
+   "chain10/build-rsi3-shape/store/statements-b.jsonl": "e9e04e3bb662705db29dfcabc4c7b3f1214985f104cec5b842ebba46de9b5b34",
+   "chain10/build-rsi4-shape/entities.jsonl": "c1e21cdd6cb68a9e2677161045aea37eb33d14486482a2f94c959d21538710b1",
+   "chain10/build-rsi4-shape/manifest.json": "3b4a2d4dd0a93b854f354192d1386af93486adf8bd750a881acd0b010ec669f1",
+   "chain10/build-rsi4-shape/quarantine-counts.json": "8e89d36010260710277600592d6ed62a7e1a1699d90bdf171d09ee5adc9c4091",
+   "chain10/build-rsi4-shape/statements-b.jsonl": "eb8f14acaf9617da5ff3dbd90e0f74eac8bb90c18ec45aa8de88fbee547d3ac0",
+   "chain10/build/r3e/lookup-stops.json": "633c4365f4b1cbce4fa726cf44f0f92c46311beb75a3855b804ce21fbb3e9112",
+   "chain10/build/r3e/rule-hits.jsonl": "ccd4011a2183c763050f34277bd9af753fd07255405989a111cfc598066f239f",
+   "chain10/build/r3e/store/carry-over.json": "fd1c12a2b269c31f76fc837468db216e476197e44ba4f1124819990e044968dc",
+   "chain10/build/r3e/store/entities.jsonl": "5b069c37cba7fa9e73ae54c3a8e92aa68a12477a900b83eaf40a64f2c52693b7",
+   "chain10/build/r3e/store/manifest.json": "d1965254ca7d628a0fce60695dede9305ec74ebfc90df4db9072805b0eb81041",
+   "chain10/build/r3e/store/quarantine-counts.json": "5b131289145cdeca6ced7719bdc9cc83b037bdcfcf7732e87bc8e6fd300bef9e",
+   "chain10/build/r3e/store/statements-b.jsonl": "da5a7b1b7887ba6a9f3d5ef108808f4bb6cd61e4bf1b8eada31cdec3720f89e7",
+   "chain10/build/r3e/work/mentions.jsonl": "aaabcd7f00a72a88f5ffb9648e7b4ecff3201e6b534a90c6bd6c329a308451ed",
+   "chain10/build/r3e/work/quarantine.jsonl": "acb8ed26fafef6619cf0f9a5c3194ec3aafd2d81a10692fbef071bd18231b0b9",
+   "chain10/build/r3e/work/statements.jsonl": "96ad6a393774628926c8fde879bd2d9bff7f79115d430c53a8b878eb4a87d3cf",
+   "chain10/build/r3f/lookup-stops.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "chain10/build/r3f/rule-hits.jsonl": "4eb7b16c6d6ca4b60b7110e6b0de1f9d26b4dcbfe7d62f2558978b29be2be49b",
+   "chain10/build/r3f/store/carry-over.json": "7f2e699a4351271e8e9913dc9cac3db07ffe3e444c60f305c3458b77dea90e1d",
+   "chain10/build/r3f/store/entities.jsonl": "c1e21cdd6cb68a9e2677161045aea37eb33d14486482a2f94c959d21538710b1",
+   "chain10/build/r3f/store/manifest.json": "13de7a7970d78b536ea3805919a24bd8cef6694e9721a6696dd408137cbccc8f",
+   "chain10/build/r3f/store/quarantine-counts.json": "22a7a11acf829ce8474a7cd1b0c886300bb864301d5451c4222706786b2462bf",
+   "chain10/build/r3f/store/statements-b.jsonl": "a9cbe2b71f293969979b609578f3434108650d822ed2275fd51eaf5c62cc5675",
+   "chain10/build/r3f/work/mentions.jsonl": "0c010ccff99e5beb36ccb29137829181db4377a9cd83f5da16ac2fa04acecde5",
+   "chain10/build/r3f/work/quarantine.jsonl": "4490699c62c878292760b2f941428f6565c5b56226123c5dc5d32e3f02641e76",
+   "chain10/build/r3f/work/statements.jsonl": "35e9c15edb2ded5b96f7cf51ce25b7978b4950c26d6a74edcaae1e32ffe19f61",
+   "chain10/build/raw-runs/metrics.json": "7374bb673b08d6690cead0a3ca35b5cf2f675653832752279f97e5b4d05e22be",
+   "chain10/build/raw-runs/rules.json": "035383c70637ee2e933b3fc906b36ec9568efeeba7819a6a18ebff17aef2b663",
+   "chain10/build/raw-store/entities.jsonl": "c1e21cdd6cb68a9e2677161045aea37eb33d14486482a2f94c959d21538710b1",
+   "chain10/build/raw-store/manifest.json": "292d5603bd568ec4f4521c849c5f63bc0de133756149103215474c71821ca1cb",
+   "chain10/build/raw-store/quarantine-counts.json": "8fabd90d686ce02e423a9067470d585bfde8a6f5d30a8c049361a527dbf7f7df",
+   "chain10/build/raw-store/statements-b.jsonl": "1196f21355e89c017f94f4ee40f3a39ec293c592ac5a3b85a220ad124767f507",
+   "chain10/build/v5-hits.jsonl": "a2b38c60a0afd2a57e3fa01f8bf0e4b27cd6a001af19ca9ec4b8f0ae62d3032c",
+   "chain10/caps/lookup-cap-r3e.json": "022934b9a6ecc0494ef41f4e2c1ee7a52248f559884b543c31d91ef274bf2cf0",
+   "chain10/caps/lookup-cap-r3f.json": "74e0529c2a2f4b1d7cc9bf91c4a265faef8c4f62ade1ba8a1881817fa636d3b4",
+   "chain10/names/r3e/guard-names.json": "d76ac96c1acc6567c25a30bf68ef2264d337da0db4333822962aee8ff6bea502",
+   "chain10/names/r3e/uniprot-names.json": "dd967ccf2f22741e062457bae655f30750bddb619f66045f562afe702707fdac",
+   "chain10/names/r3f/guard-names.json": "ed2ba5623b6dc39f269c383c41f003eb25cf67fd9992e5188b052a5439fc5991",
+   "chain10/names/r3f/uniprot-names.json": "dd967ccf2f22741e062457bae655f30750bddb619f66045f562afe702707fdac",
+   "rsi11/build.json": "5eddb855ebd6d842aacc4d9f7383a30529aaa90c6e0913bc389da726e3e106fa",
+   "rsi11/new-entities.jsonl": "36bd4e572743cf53f7221a233ed6bf61dc4915faccf79d92d0b7225dfe41bedd",
+   "rsi11/new-statements.jsonl": "70a023142894480b893684fa1a4fb5dab5a733f632cb3513629edf0c85bebcaa"
+  }
+ },
+ "p4_closed": "[…] at module level, a3_store.install_guards, patch_chain through this file's chain_modules)",
+ "pins": {
+  "rsi11": {
+   "by_part": {
+    "r3e": 372,
+    "r3f": 21
+   },
+   "by_relation": {
+    "AGONIZES": 128,
+    "ANTAGONIZES": 200,
+    "BINDS": 17,
+    "INHIBITS_TRANSPORT": 13,
+    "MODULATES_NEGATIVELY": 14,
+    "MODULATES_POSITIVELY": 12,
+    "PARTIAL_AGONIZES": 9
+   },
+   "by_run": {
+    "P3A": 249,
+    "P3C": 101,
+    "P3E": 22,
+    "P5N": 21
+   },
+   "qkeys": 393,
+   "rows": 393
+  },
+  "rsi2": {
+   "base": {
+    "drug_entities": 163,
+    "entities": 824,
+    "statements": 2140
+   },
+   "by_part": {
+    "r3e": 263,
+    "r3f": 4
+   },
+   "by_run": {
+    "P3A": 131,
+    "P3C": 85,
+    "P3E": 47,
+    "P5N": 4
+   },
+   "directions": {
+    "OPPOSITE_DIRECTION": 51,
+    "SAME_DIRECTION": 209
+   },
+   "max_statements": 359,
+   "multi_conflict_rows": [
+    "P3E:39257740:1",
+    "P3E:40695735:1"
+   ],
+   "multi_copies": 124,
+   "multi_entries": 56,
+   "multi_rows": 78,
+   "pairs": 260,
+   "ref_shape4_lines": 2273,
+   "rows": 267,
+   "rsi10_lines": {
+    "first": 2094,
+    "last": 2140,
+    "n": 47
+   },
+   "rsi9_quote_rows": 13,
+   "single_rows": 189,
+   "table_rows": 136
+  }
+ },
+ "pool": {
+  "drugs": 242,
+  "file": "registry/drug-universe-v1.json",
+  "sha256": "c26d82f9d5706e11596032eb2c474d58df4b091154d0657c4a563f58d3d8da56"
+ },
+ "quant_status": "QUANTLESS",
+ "quarantine": {
+  "after": "work/rsi11/run<k>/chain10",
+  "before": "work/rsi2/run1/chain10 (rsi2 run1)",
+  "parts": {
+   "r3e": {
+    "by_reason": {
+     "AMBIGUOUS_OBJECT": [
+      37,
+      37,
+      0
+     ],
+     "AMBIGUOUS_OBJECT_PLACE": [
+      1,
+      1,
+      0
+     ],
+     "AMBIGUOUS_SUBJECT": [
+      63,
+      63,
+      0
+     ],
+     "AMBIGUOUS_SUBJECT_PLACE": [
+      1,
+      1,
+      0
+     ],
+     "C1_VARIABLE_NEEDS_PLACE": [
+      31,
+      31,
+      0
+     ],
+     "G2_NOT_ONE_ID": [
+      2,
+      2,
+      0
+     ],
+     "NO_SITE": [
+      25,
+      25,
+      0
+     ],
+     "SITE_UNPARSED": [
+      3,
+      3,
+      0
+     ],
+     "STATE_WITHOUT_REGIMEN": [
+      25,
+      25,
+      0
+     ],
+     "SUBTYPE_DROPPED": [
+      27,
+      27,
+      0
+     ],
+     "UNMAPPED_READOUT": [
+      1381,
+      1381,
+      0
+     ],
+     "UNRESOLVED_OBJECT": [
+      981,
+      981,
+      0
+     ],
+     "UNRESOLVED_OBJECT_PLACE": [
+      165,
+      165,
+      0
+     ],
+     "UNRESOLVED_SUBJECT": [
+      2034,
+      2034,
+      0
+     ],
+     "UNRESOLVED_SUBJECT_PLACE": [
+      99,
+      99,
+      0
+     ],
+     "VALIDATION_M04": [
+      1,
+      1,
+      0
+     ],
+     "VALIDATION_M05": [
+      372,
+      0,
+      -372
+     ],
+     "VARIABLE_WITHOUT_PLACE": [
+      242,
+      242,
+      0
+     ]
+    },
+    "total": [
+     5490,
+     5118,
+     -372
+    ],
+    "unmapped_by_cause": {
+     "AS_SUBJECT": [
+      251,
+      251,
+      0
+     ],
+     "NO_PHRASE": [
+      1129,
+      1129,
+      0
+     ],
+     "RELATION": [
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "r3f": {
+    "by_reason": {
+     "AMBIGUOUS_OBJECT": [
+      9,
+      9,
+      0
+     ],
+     "AMBIGUOUS_SUBJECT": [
+      35,
+      35,
+      0
+     ],
+     "C1_VARIABLE_NEEDS_PLACE": [
+      1,
+      1,
+      0
+     ],
+     "NO_SITE": [
+      5,
+      5,
+      0
+     ],
+     "SITE_UNPARSED": [
+      3,
+      3,
+      0
+     ],
+     "SUBTYPE_DROPPED": [
+      2,
+      2,
+      0
+     ],
+     "UNMAPPED_READOUT": [
+      28,
+      28,
+      0
+     ],
+     "UNRESOLVED_OBJECT": [
+      47,
+      47,
+      0
+     ],
+     "UNRESOLVED_OBJECT_PLACE": [
+      5,
+      5,
+      0
+     ],
+     "UNRESOLVED_SUBJECT": [
+      114,
+      114,
+      0
+     ],
+     "UNRESOLVED_SUBJECT_PLACE": [
+      3,
+      3,
+      0
+     ],
+     "VALIDATION_M05": [
+      21,
+      0,
+      -21
+     ],
+     "VARIABLE_WITHOUT_PLACE": [
+      20,
+      20,
+      0
+     ]
+    },
+    "total": [
+     293,
+     272,
+     -21
+    ],
+    "unmapped_by_cause": {
+     "NO_PHRASE": [
+      28,
+      28,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "rows": {
+  "P3A:10199616:6": {
+   "absent": [],
+   "added": [
+    "S-835d64b693b6d609"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10199616:7": {
+   "absent": [],
+   "added": [
+    "S-f774875a422acbc0"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10363818:12": {
+   "absent": [],
+   "added": [
+    "S-1b86e167cc359f54"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10363818:5": {
+   "absent": [],
+   "added": [
+    "S-8328656287f41291"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10379527:10": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-757972af61079360"
+   ]
+  },
+  "P3A:10379527:9": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-9168e81e12423eec"
+   ]
+  },
+  "P3A:10415370:0": {
+   "absent": [],
+   "added": [
+    "S-b5494df466357749"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10595430:0": {
+   "absent": [],
+   "added": [
+    "S-64fcfd36a996eb6b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10657555:2": {
+   "absent": [],
+   "added": [
+    "S-5b77142dd322ffb5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10704492:5": {
+   "absent": [],
+   "added": [
+    "S-e3d39839cae33199"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10704492:6": {
+   "absent": [],
+   "added": [
+    "S-1bd4b18942180739"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10704492:7": {
+   "absent": [],
+   "added": [
+    "S-d37eff93011ec619"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10854268:0": {
+   "absent": [],
+   "added": [
+    "S-309c75f65390f4bd"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10854268:1": {
+   "absent": [],
+   "added": [
+    "S-82b96034b8763a2c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10884336:1": {
+   "absent": [],
+   "added": [
+    "S-fc3c8ccab49a12a5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:10884336:2": {
+   "absent": [],
+   "added": [
+    "S-6365c76cf7a0b5b1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11044595:3": {
+   "absent": [],
+   "added": [
+    "S-ef44326d4332d6d7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11082456:0": {
+   "absent": [],
+   "added": [
+    "S-185335d4739241c3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11082456:3": {
+   "absent": [],
+   "added": [
+    "S-34f4618fd0f90075"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11207379:1": {
+   "absent": [],
+   "added": [
+    "S-c9fc13bcfa22e76f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11207379:2": {
+   "absent": [],
+   "added": [
+    "S-0522f622722c2cff"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11222671:3": {
+   "absent": [],
+   "added": [
+    "S-76759e29e102b011"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11314770:0": {
+   "absent": [],
+   "added": [
+    "S-d95cdb1bed7c9819"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11314770:1": {
+   "absent": [],
+   "added": [
+    "S-3dab96f129d94cba"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11343690:0": {
+   "absent": [],
+   "added": [
+    "S-7b65b675274f1ddc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11445186:6": {
+   "absent": [],
+   "added": [
+    "S-d49d6456d5c40a9a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11445186:7": {
+   "absent": [],
+   "added": [
+    "S-237c471649ef47a6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11458990:0": {
+   "absent": [],
+   "added": [
+    "S-23708d84ebbda8bb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11516413:0": {
+   "absent": [],
+   "added": [
+    "S-0fa43324da480e6a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11516413:1": {
+   "absent": [],
+   "added": [
+    "S-3a3fb12c0e92541d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:11516413:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-5d6a37e0fc956909"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-5d6a37e0fc956909"
+   ]
+  },
+  "P3A:11726797:0": {
+   "absent": [],
+   "added": [
+    "S-5f78d7b1c6a50e48"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12151508:6": {
+   "absent": [],
+   "added": [
+    "S-9ea62d1fd9b70d39"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12831870:0": {
+   "absent": [],
+   "added": [
+    "S-b158986fd5027165"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12831870:1": {
+   "absent": [],
+   "added": [
+    "S-65d6cf1fd4926e51"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12866725:0": {
+   "absent": [],
+   "added": [
+    "S-578787a2252629bf"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12866725:1": {
+   "absent": [],
+   "added": [
+    "S-0279af99d47b3032"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:12879207:4": {
+   "absent": [],
+   "added": [
+    "S-de304e8d6b81d726"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1347172:1": {
+   "absent": [],
+   "added": [
+    "S-f22aaa480642226d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1347172:2": {
+   "absent": [],
+   "added": [
+    "S-106b15a9a0090831"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1347172:4": {
+   "absent": [],
+   "added": [
+    "S-59b172e6857dd1ef"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1347172:5": {
+   "absent": [],
+   "added": [
+    "S-6e3698d1e10846a0"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1347177:1": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-1a6ee98ce89f9440"
+   ]
+  },
+  "P3A:1359451:10": {
+   "absent": [],
+   "added": [
+    "S-bb5ac1413bb2de7c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1359451:4": {
+   "absent": [],
+   "added": [
+    "S-e671dbbdb018d833"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1359451:6": {
+   "absent": [],
+   "added": [
+    "S-9f249530f70cb566"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:14694354:0": {
+   "absent": [],
+   "added": [
+    "S-6680765ef661901b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:14694354:3": {
+   "absent": [],
+   "added": [
+    "S-43a02ad4ad760f99"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:14749442:4": {
+   "absent": [],
+   "added": [
+    "S-d6744e512ba83984"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15196505:0": {
+   "absent": [],
+   "added": [
+    "S-5ab6a007339ace76"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15196505:1": {
+   "absent": [],
+   "added": [
+    "S-3fd5b5f16299390e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15196505:10": {
+   "absent": [],
+   "added": [
+    "S-e57acc86099aa9a6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15196505:11": {
+   "absent": [],
+   "added": [
+    "S-94409988f66c17d9"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1534844:2": {
+   "absent": [],
+   "added": [
+    "S-e6f60b1ce1f75f28"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1534844:3": {
+   "absent": [],
+   "added": [
+    "S-94a9c0da6e6486a1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15363981:2": {
+   "absent": [],
+   "added": [
+    "S-6ef0637126b173f3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15363981:7": {
+   "absent": [],
+   "added": [
+    "S-7f59478dbc878254"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15363981:8": {
+   "absent": [],
+   "added": [
+    "S-9e0d2869c68734d1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15519367:1": {
+   "absent": [],
+   "added": [
+    "S-70c3530f29250585"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15519367:2": {
+   "absent": [],
+   "added": [
+    "S-126824108366358e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15619114:0": {
+   "absent": [],
+   "added": [
+    "S-024381a799a7c71b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15845857:2": {
+   "absent": [],
+   "added": [
+    "S-611c085317b2ed71"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:15845857:3": {
+   "absent": [],
+   "added": [
+    "S-35b0bdba608b7652"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16005475:0": {
+   "absent": [],
+   "added": [
+    "S-903b941dabde050d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16005475:2": {
+   "absent": [],
+   "added": [
+    "S-739de96fb8174741"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16153612:2": {
+   "absent": [],
+   "added": [
+    "S-8d496e4de34a2d96"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16413126:0": {
+   "absent": [],
+   "added": [
+    "S-03c4a2d57efed234"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16413126:1": {
+   "absent": [],
+   "added": [
+    "S-08892f65f080531f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16413126:2": {
+   "absent": [],
+   "added": [
+    "S-545c2793778d52b4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16452987:1": {
+   "absent": [],
+   "added": [
+    "S-2c3ace59b57a852b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16530737:3": {
+   "absent": [],
+   "added": [
+    "S-f6c565823fbd845a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16530737:4": {
+   "absent": [],
+   "added": [
+    "S-80c77036395af1ec"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16553623:1": {
+   "absent": [],
+   "added": [
+    "S-282a45e54e4ad0df"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16553623:13": {
+   "absent": [],
+   "added": [
+    "S-2273e34c0d4692ec"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16553623:17": {
+   "absent": [],
+   "added": [
+    "S-b8a2a8b0cd32cbe3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1676742:0": {
+   "absent": [],
+   "added": [
+    "S-17ae4cbfe3caef1b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1676742:1": {
+   "absent": [],
+   "added": [
+    "S-35e1efb0cc84f8a4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1678501:0": {
+   "absent": [],
+   "added": [
+    "S-6cab5a8fb558cd6b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1678501:4": {
+   "absent": [],
+   "added": [
+    "S-2e8274da77086006"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16793068:0": {
+   "absent": [],
+   "added": [
+    "S-47591170f5d387b8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1685936:0": {
+   "absent": [],
+   "added": [
+    "S-8bbfa0b96396d6dc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1685936:1": {
+   "absent": [],
+   "added": [
+    "S-26151d896e10a608"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1685936:7": {
+   "absent": [],
+   "added": [
+    "S-8a8c6bc88463f710"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1685936:8": {
+   "absent": [],
+   "added": [
+    "S-1ad64efe30f388e9"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16900106:0": {
+   "absent": [],
+   "added": [
+    "S-1f0a8752e43c4b7d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:16900106:1": {
+   "absent": [],
+   "added": [
+    "S-6f2f2ebed916ff32"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18097763:0": {
+   "absent": [],
+   "added": [
+    "S-1638723c1f7c5700"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18256592:0": {
+   "absent": [],
+   "added": [
+    "S-55f62c1b04b3f227"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18262573:0": {
+   "absent": [],
+   "added": [
+    "S-60060a3f2f1b396c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1828707:0": {
+   "absent": [],
+   "added": [
+    "S-cb8a29d035f50dc4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18354386:0": {
+   "absent": [],
+   "added": [
+    "S-97de8b9c751a6fae"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1838201:2": {
+   "absent": [],
+   "added": [
+    "S-5b2907f26bd2ac5d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1838201:3": {
+   "absent": [],
+   "added": [
+    "S-c4b1c3048e1b5c08"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:0": {
+   "absent": [],
+   "added": [
+    "S-4640bc668db23f91"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:1": {
+   "absent": [],
+   "added": [
+    "S-426164548888e537"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:12": {
+   "absent": [],
+   "added": [
+    "S-ff0ce27cc3058d04"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:2": {
+   "absent": [],
+   "added": [
+    "S-11d12a840ebc2306"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:7": {
+   "absent": [],
+   "added": [
+    "S-3ba4747ca40f9996"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18515444:9": {
+   "absent": [],
+   "added": [
+    "S-e814615f21b4f7d0"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18644362:0": {
+   "absent": [],
+   "added": [
+    "S-f66e919a16e13380"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18670763:0": {
+   "absent": [],
+   "added": [
+    "S-ec869dfebf10b7f2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18670763:1": {
+   "absent": [],
+   "added": [
+    "S-5740ffc28a858784"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18670763:2": {
+   "absent": [],
+   "added": [
+    "S-45f9f1802f13a0f6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18670763:3": {
+   "absent": [],
+   "added": [
+    "S-5bb7d09fede77870"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18727935:1": {
+   "absent": [],
+   "added": [
+    "S-0c504954bb3fc9d7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18792990:0": {
+   "absent": [],
+   "added": [
+    "S-0f8f8a63925a245e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18792990:1": {
+   "absent": [],
+   "added": [
+    "S-f52d683f3d3c0f75"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18973551:0": {
+   "absent": [],
+   "added": [
+    "S-099f6457bd1ce584"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:18973551:2": {
+   "absent": [],
+   "added": [
+    "S-4be4d07b4f6b78c8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:19274453:0": {
+   "absent": [],
+   "added": [
+    "S-92cad7c08f578d2e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:19274453:5": {
+   "absent": [],
+   "added": [
+    "S-cf3719d589feba1d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:19463706:0": {
+   "absent": [],
+   "added": [
+    "S-571497868cc86d4b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:19619535:0": {
+   "absent": [],
+   "added": [
+    "S-8ea0a77ad4e90df5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:19801272:4": {
+   "absent": [],
+   "added": [
+    "S-1c41af1501418870"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1981170:0": {
+   "absent": [],
+   "added": [
+    "S-d9b216274eb6ac82"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1981170:1": {
+   "absent": [],
+   "added": [
+    "S-ebab4845cdd56faf"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:1981170:2": {
+   "absent": [],
+   "added": [
+    "S-8d5261fd905b9feb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:20164301:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-9be44947dddfb0f0"
+   ]
+  },
+  "P3A:20451589:2": {
+   "absent": [],
+   "added": [
+    "S-4e04783ca596b103"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:20451589:4": {
+   "absent": [],
+   "added": [
+    "S-791f0f0c53618fc0"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:20460137:0": {
+   "absent": [],
+   "added": [
+    "S-ac75a2adb32beff8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:20460137:1": {
+   "absent": [],
+   "added": [
+    "S-f7cbd5336d3a5fa5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:21128941:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-b70c95660ed5f0ce"
+   ]
+  },
+  "P3A:21128941:3": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-bafe4aacb3973db6"
+   ]
+  },
+  "P3A:21128941:4": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-cb129bb462807477"
+   ]
+  },
+  "P3A:21128941:5": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-e41c72e0e7bb330d"
+   ]
+  },
+  "P3A:21128941:6": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-7719ea94d04c5dd9"
+   ]
+  },
+  "P3A:21128941:8": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-f35c20b5d836fbe5"
+   ]
+  },
+  "P3A:21248720:1": {
+   "absent": [],
+   "added": [
+    "S-8c6cfc44241195d2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:2151400:0": {
+   "absent": [],
+   "added": [
+    "S-7057a1ee579206be"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:2151400:1": {
+   "absent": [],
+   "added": [
+    "S-b76c37e03c631b3b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:21624384:1": {
+   "absent": [],
+   "added": [
+    "S-12853a4207877292"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:21964253:0": {
+   "absent": [],
+   "added": [
+    "S-ca9b4aecb7dc5cd7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:21964435:0": {
+   "absent": [],
+   "added": [
+    "S-37949079e4dfa4a9"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:21964435:1": {
+   "absent": [],
+   "added": [
+    "S-7ce0e1745ae8d4ac"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:23314440:0": {
+   "absent": [],
+   "added": [
+    "S-8ec06a3f06147340"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:23716620:3": {
+   "absent": [],
+   "added": [
+    "S-e6096a93940fb665"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24155292:5": {
+   "absent": [],
+   "added": [
+    "S-6e25ad3bd3cb7ea3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24418703:3": {
+   "absent": [],
+   "added": [
+    "S-a67c2a6fa176bcd0"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24717351:4": {
+   "absent": [],
+   "added": [
+    "S-16f7a9251841f194"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24717351:5": {
+   "absent": [],
+   "added": [
+    "S-abef6554ef6c8318"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:2484825:0": {
+   "absent": [],
+   "added": [
+    "S-5566aa1cc3e24460"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24884070:13": {
+   "absent": [],
+   "added": [
+    "S-e078dd9227055213"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:24884070:3": {
+   "absent": [],
+   "added": [
+    "S-c62bc426b1b178a5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25027583:0": {
+   "absent": [],
+   "added": [
+    "S-2aa0b1b5c77e91d4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25027583:1": {
+   "absent": [],
+   "added": [
+    "S-be93fd3dbbef3f13"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25027583:2": {
+   "absent": [],
+   "added": [
+    "S-56208030802ebe39"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25328052:0": {
+   "absent": [],
+   "added": [
+    "S-cb8cffc8abf9bfd6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25449908:5": {
+   "absent": [],
+   "added": [
+    "S-b71054c86bb37c8c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25449908:6": {
+   "absent": [],
+   "added": [
+    "S-24ac8fa274ff3488"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25545401:2": {
+   "absent": [],
+   "added": [
+    "S-dfa7001d02b58765"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25871974:0": {
+   "absent": [],
+   "added": [
+    "S-1d717b13302747cf"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:25871974:1": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-7d6ff987b80d23bd"
+   ]
+  },
+  "P3A:25972577:6": {
+   "absent": [],
+   "added": [
+    "S-84be81be2a6a12cf"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:26112331:2": {
+   "absent": [],
+   "added": [
+    "S-65c5824a92dd7997"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:26856855:1": {
+   "absent": [],
+   "added": [
+    "S-2c44f9c2a457c007"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:26856855:2": {
+   "absent": [],
+   "added": [
+    "S-86a235dcb898c69a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:26856855:3": {
+   "absent": [],
+   "added": [
+    "S-b3bb1db3613bd41b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:27196975:1": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-b04aeb6b6421867b"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-b04aeb6b6421867b"
+   ]
+  },
+  "P3A:27506997:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-a471e370e70157e6"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:27506997:2": {
+   "absent": [],
+   "added": [
+    "S-24c0b5e4d1a4787f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:27511015:3": {
+   "absent": [],
+   "added": [
+    "S-1e93cb71d7b090f6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:28124114:6": {
+   "absent": [],
+   "added": [
+    "S-490eabbff06cf8fa"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:28213070:2": {
+   "absent": [],
+   "added": [
+    "S-beaeeac54bae4c73"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:28531297:0": {
+   "absent": [],
+   "added": [
+    "S-f26acb221b18d060"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:28531297:13": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-6545f2cbffa025a0"
+   ]
+  },
+  "P3A:28531297:2": {
+   "absent": [],
+   "added": [
+    "S-5f3d6d59a15ac78b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:29053217:2": {
+   "absent": [],
+   "added": [
+    "S-8d589ccf82db7f3f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:29134560:0": {
+   "absent": [],
+   "added": [
+    "S-06a43da8c06d3229"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:29292565:8": {
+   "absent": [],
+   "added": [
+    "S-86624afa0cebdd7b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:29292565:9": {
+   "absent": [],
+   "added": [
+    "S-e86d356d771d5cad"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:29427922:7": {
+   "absent": [],
+   "added": [
+    "S-19efd6d09770cbc4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:30845202:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-295741588f6f2741"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:31372696:1": {
+   "absent": [],
+   "added": [
+    "S-2eeb9a3cafd6022f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:31372696:2": {
+   "absent": [],
+   "added": [
+    "S-31e2265e1c52d133"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:31372696:3": {
+   "absent": [],
+   "added": [
+    "S-fb45cff1a5cb1a5b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:31435690:1": {
+   "absent": [],
+   "added": [
+    "S-b9dda18b5a751cff"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32178439:0": {
+   "absent": [],
+   "added": [
+    "S-1c83353ddbad32c7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32194191:1": {
+   "absent": [],
+   "added": [
+    "S-aa795aa04a5884ef"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32194191:2": {
+   "absent": [],
+   "added": [
+    "S-4e8fe693c8e0d378"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32335101:0": {
+   "absent": [],
+   "added": [
+    "S-ae092d384911d83b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32335101:1": {
+   "absent": [],
+   "added": [
+    "S-7f2e44c4fdd0a167"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:32399024:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-2209010f69c0e770"
+   ]
+  },
+  "P3A:32772144:4": {
+   "absent": [],
+   "added": [
+    "S-47263e8d0dad63fe"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:33372063:4": {
+   "absent": [],
+   "added": [
+    "S-67bf54f6db38ce41"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:33372347:5": {
+   "absent": [],
+   "added": [
+    "S-176d6cf9e9ec5527"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:33372347:6": {
+   "absent": [],
+   "added": [
+    "S-91e9f32d97e32d3e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:34116108:3": {
+   "absent": [],
+   "added": [
+    "S-8518acefe44be3c3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:34419513:2": {
+   "absent": [],
+   "added": [
+    "S-c91eada77acdfc1d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:34419513:4": {
+   "absent": [],
+   "added": [
+    "S-3fc1740fe49305c2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:34762352:6": {
+   "absent": [],
+   "added": [
+    "S-af2cf1280559c198"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:34762352:9": {
+   "absent": [],
+   "added": [
+    "S-22874a81058e503a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:39201535:1": {
+   "absent": [],
+   "added": [
+    "S-a26e58b194be76e6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:6799148:6": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-917914da2d034edd"
+   ]
+  },
+  "P3A:6799148:8": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-8b6b5adbf5bbd9a5"
+   ]
+  },
+  "P3A:7740053:1": {
+   "absent": [],
+   "added": [
+    "S-46ba1659231ab50b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7740053:2": {
+   "absent": [],
+   "added": [
+    "S-8a1a5edb23daaa09"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7740053:3": {
+   "absent": [],
+   "added": [
+    "S-9b690260efd59105"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7743187:0": {
+   "absent": [],
+   "added": [
+    "S-b69f4e48eb24715d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7743187:1": {
+   "absent": [],
+   "added": [
+    "S-4cecb172103fb210"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7743187:8": {
+   "absent": [],
+   "added": [
+    "S-b09ed0b84cf44293"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908600:0": {
+   "absent": [],
+   "added": [
+    "S-a0e4c77ecec37a0d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908600:2": {
+   "absent": [],
+   "added": [
+    "S-57e07d4a716d132e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908600:3": {
+   "absent": [],
+   "added": [
+    "S-fb676999177bac3f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908600:6": {
+   "absent": [],
+   "added": [
+    "S-cba4484df2c5d13d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908640:0": {
+   "absent": [],
+   "added": [
+    "S-f27f84681fe1618d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908640:1": {
+   "absent": [],
+   "added": [
+    "S-29108e712b0336ed"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908640:13": {
+   "absent": [],
+   "added": [
+    "S-ceb53c2139da12a8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908640:4": {
+   "absent": [],
+   "added": [
+    "S-f52dce44ca287b4c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7908640:5": {
+   "absent": [],
+   "added": [
+    "S-460ef76055e134f1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7914540:2": {
+   "absent": [],
+   "added": [
+    "S-f9667ecd8d6b09b1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7914540:3": {
+   "absent": [],
+   "added": [
+    "S-ae9332956e4acd0f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7914540:5": {
+   "absent": [],
+   "added": [
+    "S-1f5428a009163027"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7917035:0": {
+   "absent": [],
+   "added": [
+    "S-879ed31a3dc9fa2d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7917035:1": {
+   "absent": [],
+   "added": [
+    "S-60919fbce018d493"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7970232:1": {
+   "absent": [],
+   "added": [
+    "S-0f7c3400ce7c8b4d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:7970232:2": {
+   "absent": [],
+   "added": [
+    "S-1f1107dbc04530f5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8263772:10": {
+   "absent": [],
+   "added": [
+    "S-7b377e34b2672e72"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8263772:11": {
+   "absent": [],
+   "added": [
+    "S-5a8227cc6c2fb02f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8263772:14": {
+   "absent": [],
+   "added": [
+    "S-904df4c6be36aec8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8474620:4": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "SUBUNIT_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [
+    "S-1ede498d7dbf9046"
+   ],
+   "target_shape_held": []
+  },
+  "P3A:8490738:1": {
+   "absent": [],
+   "added": [
+    "S-1db350e39af75293"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8490738:10": {
+   "absent": [],
+   "added": [
+    "S-3fc0a10bbec5fbf3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8516358:0": {
+   "absent": [],
+   "added": [
+    "S-7460db13737343fe"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8516358:2": {
+   "absent": [],
+   "added": [
+    "S-976d4d0eb70c8e5f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8542328:0": {
+   "absent": [],
+   "added": [
+    "S-db44ab919d697ddb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8542328:2": {
+   "absent": [],
+   "added": [
+    "S-9fceb862c4f27f10"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8542328:3": {
+   "absent": [],
+   "added": [
+    "S-e63e933c980eebfc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8542328:5": {
+   "absent": [],
+   "added": [
+    "S-e27f4a7abeacef29"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8749820:0": {
+   "absent": [],
+   "added": [
+    "S-3da5c223c3d1f3c8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8851163:2": {
+   "absent": [],
+   "added": [
+    "S-22b24add403a2814"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8930390:1": {
+   "absent": [],
+   "added": [
+    "S-4fe80a0b4daf5172"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8930390:2": {
+   "absent": [],
+   "added": [
+    "S-079e2c83d78f6796"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8930390:3": {
+   "absent": [],
+   "added": [
+    "S-8a8597d2194b9b53"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8930390:4": {
+   "absent": [],
+   "added": [
+    "S-49afa78e1d711100"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8938742:1": {
+   "absent": [],
+   "added": [
+    "S-25b90351afe5f6bf"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:8955921:12": {
+   "absent": [],
+   "added": [
+    "S-1ade1682f0449dd9"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9027868:6": {
+   "absent": [],
+   "added": [
+    "S-b9a332524c0c4011"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9042586:7": {
+   "absent": [],
+   "added": [
+    "S-2aec10da07857ec4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9096399:12": {
+   "absent": [],
+   "added": [
+    "S-d7f9c329cc7718ba"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9096399:8": {
+   "absent": [],
+   "added": [
+    "S-ce33e0b43bde0038"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9178866:0": {
+   "absent": [],
+   "added": [
+    "S-bca51ff3b18192b6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9406865:4": {
+   "absent": [],
+   "added": [
+    "S-170d5621ff7a43d6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9406865:7": {
+   "absent": [],
+   "added": [
+    "S-8905572e5ceb2a4e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9408198:1": {
+   "absent": [],
+   "added": [
+    "S-7edc273eeb1ad6bb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9408198:2": {
+   "absent": [],
+   "added": [
+    "S-f37a94bcfbb84edd"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9692750:6": {
+   "absent": [],
+   "added": [
+    "S-473e86b1bb8de581"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9698202:0": {
+   "absent": [],
+   "added": [
+    "S-83fc8dc9b9a3c6f8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3A:9698202:1": {
+   "absent": [],
+   "added": [
+    "S-db1d4962604713a8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:10188630:0": {
+   "absent": [],
+   "added": [
+    "S-2aae573988119178"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:10509756:5": {
+   "absent": [],
+   "added": [
+    "S-6dff607d356a8769"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:10817531:0": {
+   "absent": [],
+   "added": [
+    "S-21161b4e462a5233"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:10934242:3": {
+   "absent": [],
+   "added": [
+    "S-755d1adefe2e07f7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:11070181:0": {
+   "absent": [],
+   "added": [
+    "S-2d94450b8cf2ab3c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:11268215:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-0297c31d5143346d"
+   ]
+  },
+  "P3C:11668591:1": {
+   "absent": [],
+   "added": [
+    "S-a0788c7c62034246"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:11668591:2": {
+   "absent": [],
+   "added": [
+    "S-d0e870951878627a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:11906523:5": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-d23d9db5f25fbfaf"
+   ]
+  },
+  "P3C:12125044:0": {
+   "absent": [],
+   "added": [
+    "S-103c67547e4f426b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:12390532:2": {
+   "absent": [],
+   "added": [
+    "S-d4569b5ab836b2c7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:14642644:0": {
+   "absent": [],
+   "added": [
+    "S-dc9695064bdbd3e4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:1476593:0": {
+   "absent": [],
+   "added": [
+    "S-02b1cf788297d26f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:1476593:1": {
+   "absent": [],
+   "added": [
+    "S-d0ac9300d853012d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:1476593:2": {
+   "absent": [],
+   "added": [
+    "S-9c4f4fce30dd521f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:15158167:14": {
+   "absent": [],
+   "added": [
+    "S-c63a4f01abc508e5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:1533666:0": {
+   "absent": [],
+   "added": [
+    "S-49ac4a20db50a9f1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:15778266:0": {
+   "absent": [],
+   "added": [
+    "S-9064c8cb4c357fb1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:16154634:0": {
+   "absent": [],
+   "added": [
+    "S-625be8117a42b87a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:16300646:1": {
+   "absent": [],
+   "added": [
+    "S-54797433fa2d483e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:16758237:2": {
+   "absent": [],
+   "added": [
+    "S-ff860ab12c0ef7b7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:16758237:8": {
+   "absent": [],
+   "added": [
+    "S-b58ba13a059c45a7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:17292868:3": {
+   "absent": [],
+   "added": [
+    "S-39f39c5c4d7b2d13"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:17451685:0": {
+   "absent": [],
+   "added": [
+    "S-4b0b47fce27ca41c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:17451685:3": {
+   "absent": [],
+   "added": [
+    "S-3fc7ea47c02303eb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:17477919:2": {
+   "absent": [],
+   "added": [
+    "S-fc068ec75dbbc77f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:19236563:10": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-32d23fe5970ea94a"
+   ]
+  },
+  "P3C:19236563:6": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-46eec76b81a59f84"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-46eec76b81a59f84"
+   ]
+  },
+  "P3C:19236563:7": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-7d9c37b234f3b88b"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-7d9c37b234f3b88b"
+   ]
+  },
+  "P3C:19236563:8": {
+   "absent": [],
+   "added": [
+    "S-875e52ef7ec7794b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:19236563:9": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-ae7f873ca6c0ebeb"
+   ]
+  },
+  "P3C:19298327:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-4aeee1da995e9534"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:19298327:4": {
+   "absent": [],
+   "added": [
+    "S-5c3b2e7d0552f923"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:1969667:0": {
+   "absent": [],
+   "added": [
+    "S-5a9e141a5ce48a86"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:20665696:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-392bffaf3c385bec"
+   ]
+  },
+  "P3C:22419037:8": {
+   "absent": [],
+   "added": [
+    "S-8415af9e117ee3e5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:22492051:1": {
+   "absent": [],
+   "added": [
+    "S-0a719f02510e43e2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:22492051:4": {
+   "absent": [],
+   "added": [
+    "S-468d636f518745b2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:23551948:7": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-d627c6b9eb108bb8"
+   ]
+  },
+  "P3C:24103641:4": {
+   "absent": [],
+   "added": [
+    "S-2102d7d565838d9a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:25134500:0": {
+   "absent": [],
+   "added": [
+    "S-fc58e9185926a0d9"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:25134500:2": {
+   "absent": [],
+   "added": [
+    "S-e4a095617faca3de"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:25581387:3": {
+   "absent": [],
+   "added": [
+    "S-013febaae082f990"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:2568156:0": {
+   "absent": [],
+   "added": [
+    "S-7b637df8e6cf59e3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26044638:2": {
+   "absent": [],
+   "added": [
+    "S-6253327643b570d5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26256420:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-49529bf59420435b"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26256420:3": {
+   "absent": [],
+   "added": [
+    "S-d765a8e526db318e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26256420:5": {
+   "absent": [],
+   "added": [
+    "S-bb2f8b0aecc34c1b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26508706:1": {
+   "absent": [],
+   "added": [
+    "S-23813bc139a144b1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:26639853:0": {
+   "absent": [],
+   "added": [
+    "S-91a1058ceac84dad"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:27377051:11": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-934d5e677e3cdcc0"
+   ]
+  },
+  "P3C:27377051:17": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-62539ee6e33b30dd"
+   ]
+  },
+  "P3C:27377051:18": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-f323265f50aa0318"
+   ]
+  },
+  "P3C:27377051:23": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-36e690990dfbd676"
+   ]
+  },
+  "P3C:27377051:24": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_POSITIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-6f227005aaa6c763"
+   ]
+  },
+  "P3C:2898269:4": {
+   "absent": [],
+   "added": [
+    "S-6a26a1aa90f11c57"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:2908069:16": {
+   "absent": [],
+   "added": [
+    "S-00129f9bed631c2f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:29292080:4": {
+   "absent": [],
+   "added": [
+    "S-04f784ac751aa3e7"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:30267014:0": {
+   "absent": [],
+   "added": [
+    "S-4b4ce1550fc6b42b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:30565027:0": {
+   "absent": [],
+   "added": [
+    "S-b40ec0b581f7cb0e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:31689714:2": {
+   "absent": [],
+   "added": [
+    "S-fd13da2089e8faee"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:32532888:1": {
+   "absent": [],
+   "added": [
+    "S-a735ec6e7db2f2e3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:32532888:2": {
+   "absent": [],
+   "added": [
+    "S-3297b264492898e3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:33616808:0": {
+   "absent": [],
+   "added": [
+    "S-925be2535ce4eb3d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:33616808:2": {
+   "absent": [],
+   "added": [
+    "S-114f4a478281a928"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:34129911:4": {
+   "absent": [],
+   "added": [
+    "S-7bd91e00fc0757f5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:34364897:0": {
+   "absent": [],
+   "added": [
+    "S-e8fc676416495f5f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:34364897:1": {
+   "absent": [],
+   "added": [
+    "S-445e9c9566ebf13c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "PARTIAL_AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:34364897:4": {
+   "absent": [],
+   "added": [
+    "S-d21ced5074b2ed62"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:34364897:5": {
+   "absent": [],
+   "added": [
+    "S-3ccacc8fa8e6a7ea"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:35799410:2": {
+   "absent": [],
+   "added": [
+    "S-188e0303e6295ae1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:37606043:9": {
+   "absent": [],
+   "added": [
+    "S-88b45e4fe0e1d013"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:40991929:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-0d1824ff01a7dcee"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:6105829:2": {
+   "absent": [],
+   "added": [
+    "S-6443ba0887d7cc3f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:6105829:3": {
+   "absent": [],
+   "added": [
+    "S-861c35e91594157e"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:6111026:3": {
+   "absent": [],
+   "added": [
+    "S-95a5b758b0098fd8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:6314387:2": {
+   "absent": [],
+   "added": [
+    "S-2ca437654b794705"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:7476901:7": {
+   "absent": [],
+   "added": [
+    "S-62a0df4e588185fc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:7514873:0": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-17201a539d1d032f"
+   ]
+  },
+  "P3C:7514873:1": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-211e84f76925bf04"
+   ]
+  },
+  "P3C:7514873:11": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-3b4a9b0b55673b18"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-3b4a9b0b55673b18"
+   ]
+  },
+  "P3C:7514873:3": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-8fce75785c39de36"
+   ]
+  },
+  "P3C:7714010:1": {
+   "absent": [],
+   "added": [
+    "S-3a0194f0c1231d76"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:7748317:6": {
+   "absent": [],
+   "added": [
+    "S-44d707a6e6c19c97"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:8750744:10": {
+   "absent": [],
+   "added": [
+    "S-f15e85f1a7c1c3bc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:8750744:5": {
+   "absent": [],
+   "added": [
+    "S-837c9c18ba32de91"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:8878072:3": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-fbb98c0e1e0bb82f"
+   ]
+  },
+  "P3C:8904651:0": {
+   "absent": [],
+   "added": [
+    "S-1c7da4e455038b0d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:3": {
+   "absent": [],
+   "added": [
+    "S-2e2bd7037a5ec1f5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:4": {
+   "absent": [],
+   "added": [
+    "S-5b9dd9b1dcd37f1a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:5": {
+   "absent": [],
+   "added": [
+    "S-ce786209fc040d47"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:6": {
+   "absent": [],
+   "added": [
+    "S-61c7e7bc2e838607"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:7": {
+   "absent": [],
+   "added": [
+    "S-4ee6d6a77ad3c82b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9134209:8": {
+   "absent": [],
+   "added": [
+    "S-a43ea40b9ce9ecc8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9165568:1": {
+   "absent": [],
+   "added": [
+    "S-482577548184d087"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9337776:0": {
+   "absent": [],
+   "added": [
+    "S-18aa35e5b9a9e37c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9337776:1": {
+   "absent": [],
+   "added": [
+    "S-d8aa47f2a68f8490"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9337776:3": {
+   "absent": [],
+   "added": [
+    "S-35d7d24b9e75af0c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9408916:0": {
+   "absent": [],
+   "added": [
+    "S-39640b5ebb9efff6"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9408916:1": {
+   "absent": [],
+   "added": [
+    "S-8dfdd115ae491dcd"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3C:9776131:6": {
+   "absent": [],
+   "added": [
+    "S-0c55a9cfdde557a4"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:16107655:1": {
+   "absent": [],
+   "added": [
+    "S-a0eb6e4ebe153832"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:16713116:3": {
+   "absent": [],
+   "added": [
+    "S-d24716de27b67d41"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:16713116:7": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-a6cb50c687182c60"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3e",
+   "relation": "INHIBITS_TRANSPORT",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-a6cb50c687182c60"
+   ]
+  },
+  "P3E:1677608:0": {
+   "absent": [],
+   "added": [
+    "S-baeae8dfe1411c69"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:1677608:1": {
+   "absent": [],
+   "added": [
+    "S-f9ff044e7bb2e051"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:21195747:1": {
+   "absent": [],
+   "added": [
+    "S-ad0ace34067f0f24"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:22668781:2": {
+   "absent": [],
+   "added": [
+    "S-4027d037a580a9fd"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:24271033:4": {
+   "absent": [],
+   "added": [
+    "S-97909c7ca11b7818"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:24271033:8": {
+   "absent": [],
+   "added": [
+    "S-a0a2766cb0d4a9f5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:2568154:1": {
+   "absent": [],
+   "added": [
+    "S-8e8bd33792321f7a"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:2568154:2": {
+   "absent": [],
+   "added": [
+    "S-64566f75770a08b1"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:27581457:3": {
+   "absent": [],
+   "added": [
+    "S-e7820b4302969092"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:27581457:7": {
+   "absent": [],
+   "added": [
+    "S-d17c010a2142559d"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:27581457:8": {
+   "absent": [],
+   "added": [
+    "S-f9408cc50d6add53"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:30930129:0": {
+   "absent": [],
+   "added": [
+    "S-c2c259507048be6b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:33198169:0": {
+   "absent": [],
+   "added": [
+    "S-bc94477d3809afb5"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:33198169:3": {
+   "absent": [],
+   "added": [
+    "S-37667ea45ee34eab"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:33198169:6": {
+   "absent": [],
+   "added": [
+    "S-426205b43baaa208"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:38401650:1": {
+   "absent": [],
+   "added": [
+    "S-c092054a5f8166f8"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:41932937:0": {
+   "absent": [],
+   "added": [
+    "S-668a312577524cbb"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:41932937:1": {
+   "absent": [],
+   "added": [
+    "S-b00b3bc056f26a13"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P3E:9359599:8": {
+   "absent": [],
+   "added": [
+    "S-b2214f35c4082d12"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3e",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:12064480:10": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-5363627322dd3154"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-5363627322dd3154"
+   ]
+  },
+  "P5N:12064480:11": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-c0755e47c1663692"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-c0755e47c1663692"
+   ]
+  },
+  "P5N:12064480:4": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-233b9776bf36fade"
+   ]
+  },
+  "P5N:12064480:5": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-e2e93cfd5b1c5f34"
+   ]
+  },
+  "P5N:12064480:7": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-c4f574dd01b2beca"
+   ],
+   "held": {
+    "F2_HOLD": 1,
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-c4f574dd01b2beca"
+   ]
+  },
+  "P5N:12064480:9": {
+   "absent": [],
+   "added": [],
+   "f2_held": [],
+   "held": {
+    "TARGET_SHAPE_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "MODULATES_NEGATIVELY",
+   "subunit_held": [],
+   "target_shape_held": [
+    "S-a5592469b9a8da91"
+   ]
+  },
+  "P5N:14529709:2": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-a9f983e921507c65"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:14529709:9": {
+   "absent": [],
+   "added": [
+    "S-be4478eedb57d25f"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:11": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-657e621c8bb42774"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:13": {
+   "absent": [],
+   "added": [
+    "S-fb76c1317f279c4b"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:14": {
+   "absent": [],
+   "added": [
+    "S-41228cce1929e6fc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:19": {
+   "absent": [],
+   "added": [],
+   "f2_held": [
+    "S-370e1874434a3f2b"
+   ],
+   "held": {
+    "F2_HOLD": 1
+   },
+   "held_before_f2": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "HELD",
+   "part": "r3f",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:2": {
+   "absent": [],
+   "added": [
+    "S-d2443ad42669faa2"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:5": {
+   "absent": [],
+   "added": [
+    "S-7451c369bbd24780"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:6": {
+   "absent": [],
+   "added": [
+    "S-70f4b3ff45f0a11c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:16818375:7": {
+   "absent": [],
+   "added": [
+    "S-4681aaef1a9e3edc"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "BINDS",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:19158668:0": {
+   "absent": [],
+   "added": [
+    "S-a38b1b8b671d9ba3"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:30336179:12": {
+   "absent": [],
+   "added": [
+    "S-393af9038e64605c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:30336179:13": {
+   "absent": [],
+   "added": [
+    "S-ee49db6df6392429"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "ANTAGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:30336179:8": {
+   "absent": [],
+   "added": [
+    "S-2cf95cbbe13cd64c"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  },
+  "P5N:30336179:9": {
+   "absent": [],
+   "added": [
+    "S-9508adab62a94895"
+   ],
+   "f2_held": [],
+   "held": {},
+   "listed": {},
+   "logged": 1,
+   "outcome": "ADMITTED",
+   "part": "r3f",
+   "relation": "AGONIZES",
+   "subunit_held": [],
+   "target_shape_held": []
+  }
+ },
+ "rule": {
+  "file": "registry/m05-r3-quantless-v1.json",
+  "rule": "m05-r3-quantless-v1",
+  "sha256": "5c330ef93b5d5bfd5e13d927da7790598f27ccbf4fc6277f6a5d330bafbc9036"
+ },
+ "ruling": {
+  "D-212": "[…].",
+  "D-213": "ruling 1: RSI-2's route C by import of rsi2_store, validate.check swapped around build_chain only, M05 only dropped (route R3, a vocab-v3 quant relation, quant None); ruling 2: quant stays null, block key rsi11 {label RSI11_CANDIDATE, quant_status QUANTLESS, rule, row}; ruling 3: a row newly held by another code stays quarantined; ruling 4: F2_HOLD in the compose, new lines only; ruling 7: the projection check; ruling 8: the engine preconditions are recorded, not acted on",
+  "D-214": "F2_HOLD (c) is containment: a line is held unless every content word of the long form is in the key of the id's label; no definition found holds it",
+  "D-217": "T2 in two sessions: T2a this tool (offline), T2b its selftest",
+  "D-220": "a new line whose only block is rsi10, labelled RSI10_CANDIDATE with the rules_version store/rsi2's RSI10_CANDIDATE lines carry (read at build time), is admitted with its rsi10 block kept and the rsi11 block added; any other block, label or rules version stops; drops.extra lists the dropped stmt_ids that are not new lines (never a stop); 393 new lines expected (one per row), not 389",
+  "D-222": "a new entity line may differ from the new shape4's line for its id only when it is RSI-10's pair-list line for the id as rsi10_store.entity_lines gives it, the shape4's line is exactly the placeholder {id, kind null, label null}, and only both-block lines (D-220) use the id; every other mismatch stops; build.json and the manifest list them (group_lines: id, kind, label)",
+  "D-228": "(1) SUBUNIT_HOLD, new lines only, in the compose beside F2_HOLD: a line is held when an end whose entity kind is PROTEIN, PROTEIN_FAMILY_OR_COMPLEX or PROTEIN_STATE (or whose extraction kind is PROTEIN or PROTEIN_FAMILY_OR_COMPLEX) has a mention whose name key is a bare Greek-letter subunit designation (SUBUNIT_RE); its qkey keeps reason SUBUNIT_HOLD, as F2_HOLD; base lines are never touched. (2) compose --replace removes the three committed store/rsi11 files only when statements and entities hash (LF) to the sha256 the existing manifest records and the manifest equals HEAD's; otherwise it refuses; then it composes as compose",
+  "D-232": "(1) TARGET_SHAPE_HOLD, new lines only, in the compose beside F2_HOLD and SUBUNIT_HOLD (base lines never touched): TS-1 holds a new line whose object's entity (a var: id read as the entity before its first |) is not of kind PROTEIN, FAMILY, GROUP or COMPLEX in the entities the compose uses; TS-2 also holds a MODULATES_POSITIVELY or MODULATES_NEGATIVELY line whose object is a var: id; the held reason is TARGET_SHAPE_HOLD with the sub-rule per line, counted like the other holds (SPEC App. B lines 1112-1122). (2) metrics --replace rewrites runs/RSI-11/metrics.json and REPORT.md only when each equals git show HEAD:<path>; otherwise it refuses; plain metrics still refuses existing files"
+ },
+ "schema": "mechmap/rsi11-store/v1",
+ "subunit_hold": {
+  "ends": [
+   {
+    "end": "OBJECT",
+    "id": "uniprot:P60900",
+    "kinds": {
+     "entity": "PROTEIN",
+     "extraction": "PROTEIN_FAMILY_OR_COMPLEX"
+    },
+    "label": "PSMA6",
+    "mention": "alpha 1",
+    "row": "P3A:8474620:4",
+    "stmt_id": "S-1ede498d7dbf9046"
+   }
+  ],
+  "lines_held": [
+   "S-1ede498d7dbf9046"
+  ],
+  "pattern": "^(alpha|beta|gamma|delta|kappa|mu)[ -]?\\(?[0-9]*[a-z]?\\)?$",
+  "rows_held": [
+   "P3A:8474620:4"
+  ],
+  "rule": "D-228 (1); SUBUNIT_RE on the name key; CHOICES 12"
+ },
+ "target_shape_hold": {
+  "by_sub_rule": {
+   "TS-1": 25,
+   "TS-1+TS-2": 6,
+   "TS-2": 11
+  },
+  "lines": [
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3C:11268215:0",
+    "stmt_id": "S-0297c31d5143346d",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL405",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL405",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3C:7514873:0",
+    "stmt_id": "S-17201a539d1d032f",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL612",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL612",
+    "object_kind": "DRUG",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3A:1347177:1",
+    "stmt_id": "S-1a6ee98ce89f9440",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL53",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL53",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3C:7514873:1",
+    "stmt_id": "S-211e84f76925bf04",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "var:chebi:18243|UBERON:0002435|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3A:32399024:0",
+    "stmt_id": "S-2209010f69c0e770",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:4",
+    "stmt_id": "S-233b9776bf36fade",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "CL:0000700",
+    "entity_kind": "CELL_POPULATION",
+    "id": "var:CL:0000700|UBERON:0002691|firing_rate",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3C:19236563:10",
+    "stmt_id": "S-32d23fe5970ea94a",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIA",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIA|UBERON:0001882|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:27377051:23",
+    "stmt_id": "S-36e690990dfbd676",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:P14416",
+    "entity_kind": "PROTEIN",
+    "id": "var:uniprot:P14416|CL:1001474|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3C:20665696:2",
+    "stmt_id": "S-392bffaf3c385bec",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL263881",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL263881",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3C:7514873:11",
+    "stmt_id": "S-3b4a9b0b55673b18",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "CL:0000700",
+    "entity_kind": "CELL_POPULATION",
+    "id": "var:CL:0000700|UBERON:0002691|firing_rate",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:19236563:6",
+    "stmt_id": "S-46eec76b81a59f84",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:10",
+    "stmt_id": "S-5363627322dd3154",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:11516413:2",
+    "stmt_id": "S-5d6a37e0fc956909",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIA",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIA|UBERON:0001882|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:27377051:17",
+    "stmt_id": "S-62539ee6e33b30dd",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:P14416",
+    "entity_kind": "PROTEIN",
+    "id": "var:uniprot:P14416|CL:1001474|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3A:28531297:13",
+    "stmt_id": "S-6545f2cbffa025a0",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIN",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIN|UBERON:0001882|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:27377051:24",
+    "stmt_id": "S-6f227005aaa6c763",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL53",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL53",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3A:10379527:10",
+    "stmt_id": "S-757972af61079360",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:6",
+    "stmt_id": "S-7719ea94d04c5dd9",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3A:25871974:1",
+    "stmt_id": "S-7d6ff987b80d23bd",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "CL:0000700",
+    "entity_kind": "CELL_POPULATION",
+    "id": "var:CL:0000700|UBERON:0002691|firing_rate",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:19236563:7",
+    "stmt_id": "S-7d9c37b234f3b88b",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL53",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL53",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3A:6799148:8",
+    "stmt_id": "S-8b6b5adbf5bbd9a5",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "ANTAGONIZES",
+    "row": "P3C:7514873:3",
+    "stmt_id": "S-8fce75785c39de36",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL53",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL53",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3A:10379527:9",
+    "stmt_id": "S-9168e81e12423eec",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chembl:CHEMBL53",
+    "entity_kind": "DRUG",
+    "id": "chembl:CHEMBL53",
+    "object_kind": "DRUG",
+    "relation": "ANTAGONIZES",
+    "row": "P3A:6799148:6",
+    "stmt_id": "S-917914da2d034edd",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIA",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIA|UBERON:0001882|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:27377051:11",
+    "stmt_id": "S-934d5e677e3cdcc0",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:P14416",
+    "entity_kind": "PROTEIN",
+    "id": "var:uniprot:P14416|UBERON:0002691|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3A:20164301:2",
+    "stmt_id": "S-9be44947dddfb0f0",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:9",
+    "stmt_id": "S-a5592469b9a8da91",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:16865",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:16865",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3E:16713116:7",
+    "stmt_id": "S-a6cb50c687182c60",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "CL:0000700",
+    "entity_kind": "CELL_POPULATION",
+    "id": "var:CL:0000700|UBERON:0002691|firing_rate",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3C:19236563:9",
+    "stmt_id": "S-ae7f873ca6c0ebeb",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chebi:16865",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "var:chebi:16865|CL:4023029|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3A:27196975:1",
+    "stmt_id": "S-b04aeb6b6421867b",
+    "sub_rules": [
+     "TS-1",
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:2",
+    "stmt_id": "S-b70c95660ed5f0ce",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:3",
+    "stmt_id": "S-bafe4aacb3973db6",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:11",
+    "stmt_id": "S-c0755e47c1663692",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:7",
+    "stmt_id": "S-c4f574dd01b2beca",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:4",
+    "stmt_id": "S-cb129bb462807477",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "uniprot:P14416",
+    "entity_kind": "PROTEIN",
+    "id": "var:uniprot:P14416|UBERON:0002476|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:11906523:5",
+    "stmt_id": "S-d23d9db5f25fbfaf",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:PKA",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:PKA|UBERON:0002435|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:23551948:7",
+    "stmt_id": "S-d627c6b9eb108bb8",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "uniprot:Q9UD71@T34:p",
+    "entity_kind": "PROTEIN_STATE",
+    "id": "uniprot:Q9UD71@T34:p",
+    "object_kind": "PROTEIN_STATE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P5N:12064480:5",
+    "stmt_id": "S-e2e93cfd5b1c5f34",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:5",
+    "stmt_id": "S-e41c72e0e7bb330d",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIN",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIN|UBERON:0001882|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_POSITIVELY",
+    "row": "P3C:27377051:18",
+    "stmt_id": "S-f323265f50aa0318",
+    "sub_rules": [
+     "TS-2"
+    ]
+   },
+   {
+    "entity": "chebi:18243",
+    "entity_kind": "SMALL_MOLECULE",
+    "id": "chebi:18243",
+    "object_kind": "SMALL_MOLECULE",
+    "relation": "INHIBITS_TRANSPORT",
+    "row": "P3A:21128941:8",
+    "stmt_id": "S-f35c20b5d836fbe5",
+    "sub_rules": [
+     "TS-1"
+    ]
+   },
+   {
+    "entity": "fam:FPLX:GRIA",
+    "entity_kind": "FAMILY",
+    "id": "var:fam:FPLX:GRIA|UBERON:0002435|activity",
+    "object_kind": "VARIABLE",
+    "relation": "MODULATES_NEGATIVELY",
+    "row": "P3C:8878072:3",
+    "stmt_id": "S-fbb98c0e1e0bb82f",
+    "sub_rules": [
+     "TS-2"
+    ]
+   }
+  ],
+  "lines_held": [
+   "S-0297c31d5143346d",
+   "S-17201a539d1d032f",
+   "S-1a6ee98ce89f9440",
+   "S-211e84f76925bf04",
+   "S-2209010f69c0e770",
+   "S-233b9776bf36fade",
+   "S-32d23fe5970ea94a",
+   "S-36e690990dfbd676",
+   "S-392bffaf3c385bec",
+   "S-3b4a9b0b55673b18",
+   "S-46eec76b81a59f84",
+   "S-5363627322dd3154",
+   "S-5d6a37e0fc956909",
+   "S-62539ee6e33b30dd",
+   "S-6545f2cbffa025a0",
+   "S-6f227005aaa6c763",
+   "S-757972af61079360",
+   "S-7719ea94d04c5dd9",
+   "S-7d6ff987b80d23bd",
+   "S-7d9c37b234f3b88b",
+   "S-8b6b5adbf5bbd9a5",
+   "S-8fce75785c39de36",
+   "S-9168e81e12423eec",
+   "S-917914da2d034edd",
+   "S-934d5e677e3cdcc0",
+   "S-9be44947dddfb0f0",
+   "S-a5592469b9a8da91",
+   "S-a6cb50c687182c60",
+   "S-ae7f873ca6c0ebeb",
+   "S-b04aeb6b6421867b",
+   "S-b70c95660ed5f0ce",
+   "S-bafe4aacb3973db6",
+   "S-c0755e47c1663692",
+   "S-c4f574dd01b2beca",
+   "S-cb129bb462807477",
+   "S-d23d9db5f25fbfaf",
+   "S-d627c6b9eb108bb8",
+   "S-e2e93cfd5b1c5f34",
+   "S-e41c72e0e7bb330d",
+   "S-f323265f50aa0318",
+   "S-f35c20b5d836fbe5",
+   "S-fbb98c0e1e0bb82f"
+  ],
+  "rows_held": [
+   "P3A:10379527:10",
+   "P3A:10379527:9",
+   "P3A:11516413:2",
+   "P3A:1347177:1",
+   "P3A:20164301:2",
+   "P3A:21128941:2",
+   "P3A:21128941:3",
+   "P3A:21128941:4",
+   "P3A:21128941:5",
+   "P3A:21128941:6",
+   "P3A:21128941:8",
+   "P3A:25871974:1",
+   "P3A:27196975:1",
+   "P3A:28531297:13",
+   "P3A:32399024:0",
+   "P3A:6799148:6",
+   "P3A:6799148:8",
+   "P3C:11268215:0",
+   "P3C:11906523:5",
+   "P3C:19236563:10",
+   "P3C:19236563:6",
+   "P3C:19236563:7",
+   "P3C:19236563:9",
+   "P3C:20665696:2",
+   "P3C:23551948:7",
+   "P3C:27377051:11",
+   "P3C:27377051:17",
+   "P3C:27377051:18",
+   "P3C:27377051:23",
+   "P3C:27377051:24",
+   "P3C:7514873:0",
+   "P3C:7514873:1",
+   "P3C:7514873:11",
+   "P3C:7514873:3",
+   "P3C:8878072:3",
+   "P3E:16713116:7",
+   "P5N:12064480:10",
+   "P5N:12064480:11",
+   "P5N:12064480:4",
+   "P5N:12064480:5",
+   "P5N:12064480:7",
+   "P5N:12064480:9"
+  ],
+  "rule": "D-232 (1); SPEC App. B lines 1112-1122; CHOICES 14",
+  "target_kinds": [
+   "PROTEIN",
+   "FAMILY",
+   "GROUP",
+   "COMPLEX"
+  ],
+  "ts2_relations": [
+   "MODULATES_NEGATIVELY",
+   "MODULATES_POSITIVELY"
+  ]
+ },
+ "tools_sha256": {
+  "build": {
+   "a3_pool.py": "0f72b0c1d17d3ac6c3a875ef5210e883f5defb6c97996e1bf56bc89468babfc0",
+   "a3_store.py": "e8085b967febf77ef74441be46db96b4f8d7e97ec39933cacbad0b704baa47cd",
+   "rsi11_store.py": "18740f77376b91d6711dc222f483ce4dce99f3c87c0f549df1273d15a71c28e3",
+   "rsi2_store.py": "1ae7c5522a3899fd007e88aefd9d22b78dbda08192f1f091d10e27b126348b89"
+  },
+  "chain": {
+   "rsi10_rules.py": "2c522ada800b7d1d4f64eeb70f7de44189b8c0a5bd288e1206d695f899ebd40b",
+   "rsi10_store.py": "79c6975552ea492c8cec84599c279b71959c3602ea519408feed4d6dabba4ff3",
+   "rsi6_rules.py": "7098d9ad063e1bb18cb4f5f4f6c9f614408e6c6d3e8ca1353894a1fc32388922",
+   "rsi6_store.py": "6e1911f2905453320d35c247fe4cc6a6f60bc4349e014559b0c376103d75aa37"
+  },
+  "rsi11": {
+   "a3_m3.py": "abcb8b605878229ac4bc9adb959af2f6f34458fc93e60faa48c9d66cd4907576",
+   "r3_resolve.py": "89c123570ded7e700f1d051e4779c30c6c65cdd0a21faa3a198d0f8120f0dc48",
+   "rsi2_table.py": "ad555177f2e5d1f8dcf6f577c267230c10472e7341ec8b699fc304b2eaa05fba",
+   "validate.py": "c17b4883178dea0a626e650c11cf5649a0e7f8706049f0559bb38bf39256d4d4",
+   "validate_v3.py": "c0bf2b42579bccb5cee468e5825aa7151657f57b32534a8afcd1cfaf1472daf0"
+  }
+ },
+ "variant": "a3-1",
+ "version": "rsi11-store/v1"
+}

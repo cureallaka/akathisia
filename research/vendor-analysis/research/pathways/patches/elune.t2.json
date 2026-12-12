@@ -1,0 +1,625 @@
+{
+ "patch_version": "1.0",
+ "compound": "Elunetirom",
+ "add_nodes": [
+  {
+   "id": "pn_nt_enzymes",
+   "label": "Monoamine synthesis/turnover enzymes: tyrosine hydroxylase & tryptophan hydroxylase (up)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "T3 raises striatal tyrosine hydroxylase, dopamine, tryptophan and tryptophan hydroxylase and catecholamine turnover; adult brain response is smaller/mixed vs developing brain (Rastogi 1976). Class-level TH effect, extrapolated to elunetirom via unverified TRβ agonism."
+  },
+  {
+   "id": "pn_DIO1",
+   "label": "Hepatic deiodinase DIO1 (D1) (up) → altered peripheral T4→T3",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:2883",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "TR activation induces hepatic type 1 deiodinase; observed with eprotirome and consistent with resmetirom free-T4 fall. Peripheral effect, relevant only with hepatic exposure."
+  },
+  {
+   "id": "pn_monoamine_nt",
+   "label": "Increased serotonergic & catecholaminergic neurotransmission (5-HT1A autoreceptor desensitization, 5-HT2 sensitization, ↑cortical 5-HT/DA)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "T3 desensitizes raphe 5-HT1A autoreceptors, disinhibits cortical/hippocampal 5-HT release, sensitizes 5-HT2, and modulates dopaminergic/noradrenergic transmission — a leading proposed antidepressant-augmentation mechanism (Bauer 2002; Singh 2025). Class-level TH biology."
+  },
+  {
+   "id": "pn_anhedonia",
+   "label": "Reduced anhedonia / increased reward-motivation & exploratory drive",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0009053",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "T3 remodels cortex driving exploratory/decision-making behavior resembling anti-anhedonic effect (Hochbaum Cell 2024; McIntyre 2026). Same axis that, when excessive, overlaps mania/risk-taking (double-edged for BD)."
+  },
+  {
+   "id": "pn_ft4_decrease",
+   "label": "Serum free T4 decrease (peripheral thyroid axis PD marker)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "high",
+   "notes": "Resmetirom lowered free T4 by ~13-17% at 12 months with minimal T3/TSH change; eprotirome lowered free T4 via D1 induction/TBG fall. Expected on-target peripheral effect."
+  },
+  {
+   "id": "pn_manic_switch",
+   "label": "Treatment-emergent mania / hypomanic switch",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10026749",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "Critical risk for any mood-elevating agent used in BD: supraphysiologic levothyroxine augmentation produced switch to mania (Stamm et al., in George 2022 review); thyrotoxicosis itself precipitates mania. Not yet reported for elunetirom specifically."
+  },
+  {
+   "id": "pn_hepatotox",
+   "label": "Hepatotoxicity / drug-induced autoimmune-like hepatitis, transaminase elevation",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0001410",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "Class signal: resmetirom label reports a case with ALT 58x, AST 66x, bili 15x ULN (DI-ALH); eprotirome trials discontinued in part for transaminase rises. Class-level, unproven for elunetirom."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_TREtx",
+   "target": "pn_nt_enzymes",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "brain, developing > adult",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo brain, biosynthetic enzyme assays",
+    "citations": [
+     {
+      "id": "PMID:978462",
+      "title": "Influence of Neonatal and Adult Hyperthyroidism on Behavior and Biosynthetic Capacity for Norepinephrine, Dopamine and 5-Hydroxytryptamine in Rat Brain",
+      "year": 1976
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adult effect smaller/mixed than neonatal."
+  },
+  {
+   "id": "p2",
+   "source": "pn_nt_enzymes",
+   "target": "pn_monoamine_nt",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "brain",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:978462",
+      "title": "Influence of Neonatal and Adult Hyperthyroidism on Behavior and Biosynthetic Capacity for Norepinephrine, Dopamine and 5-Hydroxytryptamine in Rat Brain",
+      "year": 1976
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p3",
+   "source": "n_TREtx",
+   "target": "pn_monoamine_nt",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cortex/raphe, 5-HT system",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human/animal",
+    "system": "neuroendocrine challenge + animal 5-HT turnover",
+    "citations": [
+     {
+      "id": "PMID:11840307",
+      "title": "Thyroid Hormones, Serotonin and Mood: Of Synergy and Significance in the Adult Brain",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "5-HT1A autoreceptor desensitization, 5-HT2 sensitization."
+  },
+  {
+   "id": "p4",
+   "source": "pn_monoamine_nt",
+   "target": "n_mood",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "mood regulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human/animal",
+    "system": "mechanistic",
+    "citations": [
+     {
+      "id": "PMID:11840307",
+      "title": "Thyroid Hormones, Serotonin and Mood: Of Synergy and Significance in the Adult Brain",
+      "year": 2002
+     },
+     {
+      "id": null,
+      "title": "The Association Between Thyrotropin and Clinically Relevant Depression: A Retrospective Cross-Sectional Study",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p5",
+   "source": "n_neuroplast",
+   "target": "pn_anhedonia",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cortical/limbic remodeling",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo behavior + transcriptomics",
+    "citations": [
+     {
+      "id": null,
+      "title": "Thyroid hormone remodels cortex to coordinate body-wide metabolism and exploration",
+      "year": 2024
+     },
+     {
+      "id": null,
+      "title": "Does Thyroid Hormone Boost Energy and Plasticity in the Brain as a Mechanism of Action in Antidepressant Augmentation Therapy?",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.6,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anti-anhedonic / pro-exploratory phenotype."
+  },
+  {
+   "id": "p6",
+   "source": "pn_anhedonia",
+   "target": "n_antidep",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "reward/motivation domain of depression",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/human",
+    "system": "translational hypothesis",
+    "citations": [
+     {
+      "id": null,
+      "title": "Does Thyroid Hormone Boost Energy and Plasticity in the Brain as a Mechanism of Action in Antidepressant Augmentation Therapy?",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p7",
+   "source": "n_mood",
+   "target": "pn_manic_switch",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excess mood elevation / bipolar substrate",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "systematic review of levothyroxine augmentation RCTs/open trials",
+    "citations": [
+     {
+      "id": null,
+      "title": "Efficacy and safety of supraphysiologic doses of levothyroxine for patients with bipolar depression in adults: A systematic review",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.6,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Switch to mania caused treatment discontinuation in Stamm et al.; class/mechanistic risk, not yet observed for elunetirom."
+  },
+  {
+   "id": "p8",
+   "source": "n_TREtx",
+   "target": "pn_DIO1",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "hepatic exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "clinical (eprotirome)",
+    "citations": [
+     {
+      "id": null,
+      "title": "Reductions in serum levels of LDL cholesterol, apolipoprotein B, triglycerides and lipoprotein(a) in hypercholesterolaemic patients treated with the liver-selective thyroid hormone receptor agonist eprotirome",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p9",
+   "source": "pn_DIO1",
+   "target": "pn_ft4_decrease",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "free T4 change",
+    "value": -17,
+    "unit": "%",
+    "assay": "resmetirom 100 mg, 12 mo (class exemplar)",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "phase 3 label data (resmetirom); eprotirome",
+    "citations": [
+     {
+      "id": "LABEL:resmetirom",
+      "title": "REZDIFFRA (resmetirom) US Prescribing Information",
+      "year": 2024
+     },
+     {
+      "id": null,
+      "title": "Reductions in serum levels of LDL cholesterol, apolipoprotein B, triglycerides and lipoprotein(a) in hypercholesterolaemic patients treated with the liver-selective thyroid hormone receptor agonist eprotirome",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "T3 and TSH minimally changed; no clinical hypothyroid findings."
+  },
+  {
+   "id": "p10",
+   "source": "n_class",
+   "target": "pn_hepatotox",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class effect; higher with baseline statin/hepatic disease",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "phase 3 trials + label (resmetirom); phase 3 (eprotirome AKKA)",
+    "citations": [
+     {
+      "id": "LABEL:resmetirom",
+      "title": "REZDIFFRA (resmetirom) US Prescribing Information",
+      "year": 2024
+     },
+     {
+      "id": null,
+      "title": "Eprotirome in Patients With Familial Hypercholesterolaemia (The AKKA Trial): A Randomised, Double-Blind, Placebo-Controlled Phase 3 Study",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Includes DI-ALH; relevance to a CNS-targeted low-peripheral-exposure agent uncertain."
+  },
+  {
+   "id": "p11",
+   "source": "n_thyrotox",
+   "target": "pn_ft4_decrease",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "distinguishing peripheral PD from thyrotoxicosis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "inferred relationship note",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.1,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Placeholder linkage: FT4 fall is a central/peripheral PD marker, NOT itself thyrotoxicosis; retain distinct from n_thyrotox. Sign 0, inferred, to flag conceptual relation only."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_class_gi",
+   "field": "evidence.grade",
+   "from": "E6",
+   "to": "E1",
+   "reason": "GI diarrhea/nausea is now supported by resmetirom phase 3 trials/label and AASLD guidance (diarrhea 24-34%, nausea 12-22%), not merely inferred.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Resmetirom Therapy for Metabolic Dysfunction-Associated Steatotic Liver Disease: October 2024 Updates to AASLD Practice Guidance",
+     "year": 2025
+    },
+    {
+     "id": "LABEL:resmetirom",
+     "title": "REZDIFFRA (resmetirom) US Prescribing Information",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e_class_gi",
+   "field": "evidence.inferred",
+   "from": true,
+   "to": false,
+   "reason": "Now backed by cited phase 3/label data.",
+   "citations": []
+  },
+  {
+   "target": "e_class_gi",
+   "field": "evidence.citations",
+   "from": [],
+   "to": [
+    {
+     "id": null,
+     "title": "Resmetirom Therapy for Metabolic Dysfunction-Associated Steatotic Liver Disease: October 2024 Updates to AASLD Practice Guidance",
+     "year": 2025
+    },
+    {
+     "id": "LABEL:resmetirom",
+     "title": "REZDIFFRA (resmetirom) US Prescribing Information",
+     "year": 2024
+    }
+   ],
+   "reason": "Provide required citations for the upgraded grade.",
+   "citations": []
+  },
+  {
+   "target": "e_class_bone",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Thyroid Hormone Analogues: An Update",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Thyroid Hormone Analogues: An Update",
+     "year": 2020
+    },
+    {
+     "id": null,
+     "title": "Eprotirome in Patients With Familial Hypercholesterolaemia (The AKKA Trial): A Randomised, Double-Blind, Placebo-Controlled Phase 3 Study",
+     "year": 2014
+    },
+    {
+     "id": null,
+     "title": "Reductions in serum levels of LDL cholesterol, apolipoprotein B, triglycerides and lipoprotein(a) in hypercholesterolaemic patients treated with the liver-selective thyroid hormone receptor agonist eprotirome",
+     "year": 2015
+    }
+   ],
+   "reason": "Add primary sources documenting the eprotirome canine cartilage toxicity that halted phase 3.",
+   "citations": []
+  },
+  {
+   "target": "e_elunetirom_active",
+   "field": "notes",
+   "from": "Prodrug status unknown; edge is a hypothesis by scaffold analogy.",
+   "to": "Prodrug status of elunetirom unknown; kept E6/inferred. Note the FAAH-activated amide-prodrug strategy is well established for the CNS-selective thyromimetic sobetirome/Sob-AM2 (Meinig 2017; Freund 2025), giving ~20-60x brain enrichment with lower peripheral exposure — the plausible basis if elunetirom is a brain-penetrant prodrug.",
+   "reason": "Document mechanistic basis for the hypothesized prodrug branch per gap-audit rule.",
+   "citations": [
+    {
+     "id": "PMID:28756656",
+     "title": "Targeting Fatty-Acid Amide Hydrolase With Prodrugs for CNS-Selective Therapy",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "Thyroid Hormone Analogs: Recent Developments",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Compound-specific identity and trial results (elunetirom / ABX-002)",
+   "detail": "Searched 'elunetirom', 'ABX-002', and 'Autobahn Therapeutics phase 2 bipolar depression'. No source in the medical-literature database names this compound or reports its trial data. Phase 2/3 bipolar pipeline reviews (Correll 2023; Yalin/Leucht 2026 NMA) do not list it among agents with reported results. Identity and the vendor's FDA-fast-track/adjunctive-bipolar claim remain unverified."
+  },
+  {
+   "topic": "Russian-language / Eastern European bioregulator literature",
+   "detail": "Searched for peptide-bioregulator and Eastern-bloc-journal coverage (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology). No hits — elunetirom is described as a Western synthetic small-molecule TRβ agonist, not a peptide bioregulator; this literature does not appear to cover it."
+  },
+  {
+   "topic": "Off-target receptor/enzyme/transporter/channel affinity for elunetirom",
+   "detail": "Searched for compound-specific off-target binding panels, GPCR/ion-channel/transporter activity, and Ki/IC50 data. None found for elunetirom. Only class off-targets identified: residual TRα agonism (cardiac HCN2 chronotropy, already in graph) and hepatic D1 deiodinase induction (added). No non-thyroid receptor off-targets documented."
+  },
+  {
+   "topic": "In-silico / docking studies of elunetirom at TRβ",
+   "detail": "Searched for computational/docking characterization. None retrieved; no E5 evidence available for this specific compound."
+  },
+  {
+   "topic": "Compulsivity, akathisia, EPS, dyskinesia for this compound or class",
+   "detail": "Searched motor/compulsivity adverse domains. No direct data for TRβ thyromimetics. Only indirect basis: T3 raises striatal tyrosine hydroxylase/dopamine turnover and motor activity in developing rats (Rastogi 1976), and tremor/agitation occur in thyrotoxicosis — captured qualitatively but no compound-specific EPS/akathisia/dyskinesia evidence exists (would be E6 only)."
+  },
+  {
+   "topic": "Rebound/withdrawal, chronic desensitization/downregulation of TRβ",
+   "detail": "Searched for tachyphylaxis, receptor downregulation, or rebound on discontinuation of thyromimetics. No specific studies found; HPT-axis feedback (TSH/FT4 changes) is documented and captured, but no evidence of TRβ desensitization or a withdrawal syndrome for this class."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

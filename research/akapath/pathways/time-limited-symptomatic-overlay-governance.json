@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "time-limited-symptomatic-overlay-governance",
+  "canonical_name": "Exit-rule governance for time-limited symptomatic overlays (benzodiazepine, beta-blocker, sedating adjuncts)",
+  "aliases": [
+    "bridge-agent sunset rules",
+    "overlay deprescribe-by milestone",
+    "PRN-to-scheduled creep guard",
+    "time-boxed symptomatic bridge"
+  ],
+  "one_line": "Fixed review milestones, maximum-exposure ceilings and pre-committed taper exits for the bridging agents that deliver fast relief but install counter-adaptation whose later unmasking mimics and amplifies akathisia.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "gabaergic",
+    "noradrenergic"
+  ],
+  "circuit_loci": [
+    "locus_coeruleus",
+    "basal_forebrain",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "GABRA1",
+      "name": "GABA-A receptor alpha-1 subunit",
+      "kind": "receptor",
+      "direction": "positive_allosteric_modulator",
+      "confidence": 0.6,
+      "note": "Primary overlay site (benzodiazepine-class bridges); helpful only within a bounded exposure envelope."
+    },
+    {
+      "symbol": "ADRB1",
+      "name": "Beta-1 adrenoceptor",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.5,
+      "note": "Beta-blocker overlay arm; withdrawal upregulation is the bounded-exposure justification."
+    },
+    {
+      "symbol": "HRH1",
+      "name": "Histamine H1 receptor",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.4,
+      "note": "Sedating-antihistamine overlay arm with H1-tolerance and unmasking dynamics."
+    },
+    {
+      "symbol": "Overlay deprescribe-by milestone clock",
+      "kind": "physiological_process",
+      "direction": "behavioural",
+      "confidence": 0.7,
+      "note": "Governance instrument: calendar-anchored review and sunset dates."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each overlay class installs its own counter-adaptation on a known timescale - GABA-A allosteric uncoupling and subunit shifts under benzodiazepines, beta-adrenoceptor upregulation under chronic beta-blockade, H1 receptor adaptation under sedating antihistamines - so relief purchased now is repaid with unmasking later unless exposure is bounded and exited.",
+    "cellular": "Receptor trafficking and expression changes accumulate with continuous occupancy; intermittent or ceiling-bounded exposure keeps the adaptation machinery below the unmasking threshold.",
+    "circuit": "Overlay-driven sedation and autonomic blunting mask restlessness centrally while the underlying striatal driver persists; governance keeps the mask time-limited so the driver remains visible and treatable.",
+    "symptom": "Delivers the rapid relief patients need to survive the worst days, while the exit rules prevent the second syndrome - dependence-installed restlessness that outlives the original episode and gets misread as treatment failure.",
+    "chain": [
+      "At overlay initiation, register the agent, indication, start date and a deprescribe-by milestone (default 2-4 weeks for benzodiazepine-class; longer for beta-blockers only if justified).",
+      "Ceiling the dose and forbid PRN-to-scheduled creep; log every use.",
+      "At each milestone, attempt the smallest decrement using proportional tapering; hold on emergence rather than reversing.",
+      "Substitute non-counter-adaptation-installing channels (behavioural, sleep repair) as the overlay shrinks.",
+      "Close the overlay formally; re-open only with a newly registered indication and a fresh milestone."
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate relief; governance horizon weeks-months",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Hard exit dates can strip relief before the primary driver resolves, precipitating crisis in fragile patients; governance also adds workflow friction that busy settings quietly abandon, making the record aspirational without system support."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "Bridging the acute window is legitimate and common; governance is what keeps a two-week benzodiazepine bridge from becoming a two-year dependence with its own withdrawal akathisia."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "Overlays are symptomatic in tardive syndromes and risk masking accrual; bounded use preserves visibility of the substrate while offering relief."
+    },
+    "withdrawal": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "Highest-value phenotype: the withdrawal window is where overlay counter-adaptation most readily converts a self-limiting state into a dependence cycle; enforced exits directly protect the conversion route."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "Limits stacked sedative burden and sleep fragmentation in persistent states, but offers no restorative mechanism of its own."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Registered overlay plan with deprescribe-by date and taper schedule",
+      "kind": "behavioural",
+      "availability": "nonpharmacological"
+    },
+    {
+      "name": "Lorazepam-class bridge under milestone governance",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Bridge protocols in the literature use short courses of low-to-moderate divided doses.",
+      "notes": "Half-life chosen to avoid interdose gaps."
+    },
+    {
+      "name": "Propranolol bridge with defined re-assessment point",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good"
+    },
+    {
+      "name": "Melatonin and sleep-channel substitution as the overlay shrinks",
+      "kind": "supplement",
+      "availability": "otc_supplement",
+      "bbb_penetration": "good"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Premature exit before driver resolution provokes a rebound crisis.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Plateau-hold rule; extend the milestone with explicit re-registration rather than silent drift."
+    },
+    {
+      "risk": "Governance failure in practice: dates logged but never acted upon.",
+      "severity": "low",
+      "mitigation": "Attach exits to existing review events such as appointment cadence."
+    },
+    {
+      "risk": "Abrupt beta-blocker stops trigger rebound adrenergic hypersensitivity.",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "Taper, never stop."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "gaba-a-subunit-reconfiguration-reversal",
+      "type": "compensates_for",
+      "note": "That record documents the counter-adaptation hazard; this record supplies the governance that bounds it.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "prerequisite_for",
+      "note": "Exit execution uses proportional taper mechanics.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "presynaptic-depletion-safety-corridor",
+      "type": "synergy",
+      "note": "Parallel governance instrument: corridors for supply-side levers, sunsets for overlay levers.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "beta-adrenoceptor-upregulation-on-discontinuation",
+      "type": "downstream_of",
+      "note": "One of the unmasking hazards the ceilings exist to prevent.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "downstream_of",
+      "note": "H1-arm unmasking dynamics motivate bounded sedating-antihistamine overlays.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "withdrawal-to-chronic-conversion-prevention",
+      "type": "synergy",
+      "note": "Governance closes the iatrogenic dependence route into chronification.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "mandatory-antipsychotic-maintenance-akathisia-strategy",
+      "type": "prerequisite_for",
+      "note": "All overlay layers inside the maintenance strategy run under this governance.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "acute-akathisia-multichannel-response-sequencing",
+      "type": "upstream_of",
+      "note": "The acute playbook's benzodiazepine and beta-blocker steps inherit their exit rules from here.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "benzodiazepine-withdrawal-lc-disinhibition",
+      "type": "downstream_of",
+      "note": "The LC-disinhibition state is what unbounded overlay withdrawal delivers.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "sustained-gaba-elevation-desensitisation-guard-rail",
+      "type": "shares_target",
+      "note": "Sibling guard rail on the GABA-raising side of the same coin.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Overlay exposure log (agent, dose, PRN count)",
+    "Days-on-overlay versus deprescribe-by delta",
+    "Weekly BARS during exit attempts",
+    "Sleep-efficiency metrics during taper"
+  ],
+  "testable_predictions": [
+    "Registering a deprescribe-by milestone at overlay initiation doubles the proportion of acute-akathisia patients off benzodiazepines at twelve weeks versus usual care.",
+    "Unmasking episodes after overlay exit cluster at one to three weeks post-cessation for benzodiazepine-class bridges, matching GABA-A recoupling timelines.",
+    "Governed cohorts show flatter withdrawal-conversion-risk-score trajectories than ungoverned historical controls."
+  ],
+  "open_questions": [
+    "What is the evidence-based default maximum duration for benzodiazepine bridging in acute akathisia?",
+    "Should beta-blocker overlays be exempt from hard exits when the noradrenergic driver persists?",
+    "Can electronic prescribing systems automate milestone enforcement?"
+  ],
+  "differential_notes": "Withdrawal earns the top rating because overlay counter-adaptation and withdrawal unmasking compound there; acute benefits from safe bridging; tardive and chronic get only modest credit since overlays are symptomatic and potentially masking in both.",
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Counter-adaptation timelines for the benzodiazepine, beta-blocker and H1 classes are established pharmacologically; applying them as governance milestones is an assembly of known kinetics into an operational rule.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.233Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Proportional benzodiazepine tapering yields better discontinuation outcomes than abrupt cessation in dependent populations, supporting taper-based exits.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Controlled benzodiazepine taper discontinuation trials",
+          "year": 1990,
+          "source_note": "dependence-treatment trial literature, PMID not confidently recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.233Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "40526204",
+          "title": "Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Risks Outweigh Benefits.",
+          "year": 2025,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.74, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Risks Outweigh Benefits.",
+            "title_similarity": null,
+            "cosine": 0.7358,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T08:09:23.998Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T08:09:23.998Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_time_limited_symptomatic_overlay_governance",
+  "scores": {
+    "breadth_score": 22.4,
+    "confidence": 0.54,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 18.3,
+    "translational_readiness": 0.9,
+    "discovery_value": 17.4,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+1 W+3 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+1 W+3 C+1 | POS=7 NEG=0 breadth=2 raw=7x1.18=8.26 breadth_score=22.4 conf=0.54 evid=0.05(mechanistic_inference) contra=0 => composite=18.3 translational=0.9 discovery=17.4"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 40526204 to evidence[1] (rct_human_adjacent, cosine 0.74) - pending promotion to verified; top-3 candidates: 40526204, 41925612, 2857066"
+  ]
+}

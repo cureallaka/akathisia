@@ -1,0 +1,43 @@
+{
+  "schema": "akagen-census-step0-registration/v1",
+  "registered_utc": "2026-10-02",
+  "registered_by": "owner directive 2026-10-02: the maintainer accepted seed 20261002, registered the step-0 exception as drafted, and approved running step 0 (42 asks) with a report of per-profile repeat agreement and the null-control retest, without starting the sweep",
+  "lane": "HYPOTHESIS WING — step-0 registration: same-profile repeat-run measurement on the calibration-control cells. Model-consistency measurement only; not evidence, not treatment guidance.",
+  "purpose": "measure same-profile repeat agreement (the Phase-5 stability instrument, draft v2 item 2) on cells whose published anchors are known, and re-test the null controls under the v2 no-confidence-gate semantics",
+  "template": "census_target_v3.md",
+  "template_version": "census_target_v3",
+  "universe_lineage": "census/targets-v2.json at FREEZE-2026-10-02.v2.json (the seven control targets are Tier-1 rows whose directions are identical in the v1 and v2 lineages; directions per engine/census/directions_v2.json)",
+  "cells": [
+    { "gene": "HTR2A", "perturbation": "antagonism", "directions_v2_term": "antagonism" },
+    { "gene": "ADRB1", "perturbation": "antagonism", "directions_v2_term": "open (conflict: ChEMBL carries agonist AND antagonist records; the registered perturbation follows the control anchor — propranolol antagonism — and matches the pilot render)" },
+    { "gene": "ADRB2", "perturbation": "antagonism", "directions_v2_term": "open (conflict; registered perturbation follows the control anchor)" },
+    { "gene": "CHRM1", "perturbation": "antagonism", "directions_v2_term": "open (conflict: xanomeline agonist vs biperiden antagonist records; registered perturbation follows the control anchor — biperiden antagonism)" },
+    { "gene": "HTR1B", "perturbation": "agonism", "directions_v2_term": "agonism" },
+    { "gene": "HTR1D", "perturbation": "agonism", "directions_v2_term": "agonism" },
+    { "gene": "ALDH5A1", "perturbation": "inhibition", "directions_v2_term": "inhibition" }
+  ],
+  "profiles": ["osler", "snow", "sackett"],
+  "repeats": 2,
+  "asks": 42,
+  "consultation_suffix": "the pilot's three asks on each control cell were consultations 1-3 of 3 (its own series); step 0 continues the series across the cell's registered 9-ask lifetime — osler repeats = consultations 4,5; snow = 6,7; sackett = 8,9, all 'of 9' — so every repeat is a distinct question hash without touching the shared depthSuffix function (changing its text would break byte-exact re-renders of committed tranches)",
+  "exception": {
+    "status": "REGISTERED (maintainer directive 2026-10-02, as drafted in phase5_prereg_DRAFT.md item 6)",
+    "text": "Engine section 3 rule 2 ('a re-ask requires a different OE profile') and the <=3-asks-per-cell cap are excepted for step 0 only, for exactly the seven cells listed above: up to 3 asks per profile per control cell (1 pilot ask + 2 repeat runs; 9 per cell across three profiles; 7 cells x 6 new asks = 42), rendered through the same census_target_v3.md template with the canonical consultation suffix so every repeat is a new question hash. Rationale: the repeat IS the measurement — the rule's anti-redundancy intent is served because the redundancy is registered, bounded (42 asks), and aimed at calibration cells whose published anchors make agreement interpretable. Scope hard limits: these seven cells only; no rated-universe cell gains same-profile repeats; anything beyond 2 repeats per profile is refused by the planner, which reads this registration. The doctor's cap check receives the same exception list.",
+    "max_asks_per_profile_per_cell": 3,
+    "max_asks_per_cell_total": 9,
+    "new_asks_this_registration": 42
+  },
+  "enforcement": {
+    "planner": "engine/census/plan_step0.mjs reads this file and refuses any ask beyond the registered shape",
+    "doctor": "engine/check.mjs reads this file and raises the per-cell cap to max_asks_per_cell_total for exactly these cells (all other cells keep the 3-ask cap)"
+  },
+  "also_registered": {
+    "null_reservoir_seed": 20261002,
+    "note": "seed 20261002 accepted by the maintainer 2026-10-02 (Phase 5 draft v2 item 5); every generation samples 30 reservoir rows with this seed via engine/census/sample_null_reservoir.mjs"
+  },
+  "analysis_plan": {
+    "repeat_agreement": "per profile, per cell, per phenotype: repeat-1 vs repeat-2 verdicts under signal = |effect| >= 1 (no confidence gate, draft v2 item 3); agreement = same non-abstain verdict; effect delta reported",
+    "null_retest": "CTL-4 (HTR1B/HTR1D agonism, NULL) and CTL-5 (ALDH5A1 inhibition, NULL) computed per profile per repeat with the same no-confidence-gate semantics; CTL-4/5 are permanent reported deviations (pilot 2026-10-02) — the retest measures whether they persist per profile per repeat, it does not gate anything",
+    "sweep": "explicitly NOT started by this registration; the sweep profile and repeat count are chosen by the maintainer after this report"
+  }
+}

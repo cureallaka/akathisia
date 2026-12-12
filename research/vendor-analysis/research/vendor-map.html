@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research-Chemical Vendor Map</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05);
+  --warn:#fab219; --crit:#f07070;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04);
+  --warn:#9a6700; --crit:#c02626;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+.title{display:flex;align-items:baseline;gap:12px;min-width:0}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+#q{width:240px;cursor:text}
+#q::placeholder{color:var(--muted)}
+#vendWrap{position:relative}
+#vendPanel{position:absolute;top:36px;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:250px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+#vendPanel.open{display:block}
+.vrow{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+.vrow:hover{background:var(--hover)}
+.vrow input{height:auto;margin:0;cursor:pointer}
+.vrow .nm{white-space:nowrap}
+.vrow .cnt{margin-left:auto;padding-left:12px;font-size:12px;color:var(--muted)}
+.vrow.off .nm{color:var(--muted)}
+#vendReset{display:block;width:100%;margin-top:4px;background:transparent;color:var(--muted);text-align:left;font-size:12px;height:28px;padding:0 8px}
+#vendReset:hover{color:var(--ink)}
+/* ---- export menu ("Export ▾"): mirrors the vendor menu's button + anchored-panel pattern; the panel's
+   entries are plain buttons. Palette variables only, so both themes and both UI densities are covered. ---- */
+#expWrap{position:relative}
+#expPanel{position:absolute;top:36px;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:200px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+#expPanel.open{display:block}
+#expPanel button{display:block;width:100%;text-align:left;background:transparent;font-size:13px;height:30px;padding:0 10px;border-radius:7px}
+#expPanel button:hover{background:var(--hover)}
+/* HYPOTHESIS LANE line: the project's standing rule is a banner on every rendered artifact; here it is one
+   unobtrusive amber line that sits on its own wrapped row above the title inside the header */
+.hyp{flex:0 0 100%;font-size:11px;line-height:1.45;color:var(--warn);letter-spacing:.02em}
+:root[data-ui="large"] .hyp{font-size:12px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 42vh}#side{border-left:none;border-top:1px solid var(--line)}}
+@media(max-width:700px){#hdrStats{display:none}#q{width:150px}}
+#cv{width:100%;height:100%;display:block;cursor:grab;min-width:0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cv:active{cursor:grabbing}
+#side{position:relative;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 18px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.k{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:22px 0 6px}
+.k:first-child{margin-top:2px}
+h2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;line-height:1.3;margin:0 32px 2px 0}
+.x{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;background:transparent;color:var(--muted);font-size:18px;line-height:1}
+.x:hover{background:var(--chip);color:var(--ink)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin:14px 0 0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+.lnk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border-bottom:1px solid transparent}
+.lnk:hover{border-bottom-color:currentColor}
+.mech{font-size:13.5px;line-height:1.6}
+.row{display:flex;gap:9px;align-items:flex-start;padding:4px 8px;margin:0 -8px;border-radius:7px;cursor:pointer;font-size:13px}
+.row:hover{background:var(--hover)}
+.row .nm{flex:1;min-width:0}
+.row .dot,.row .dia{margin-top:6px}
+.row .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.row .ic{width:12px;height:12px}
+.row.off{opacity:.45}
+/* <mark> wraps occurrences of the current search term in names and text; .snip shows the context under a row */
+mark{background:rgba(250,178,25,.38);color:inherit;border-radius:2px;padding:0 1px}
+:root[data-theme="light"] mark{background:rgba(154,103,0,.25)}
+.snip{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.dot.lg{width:11px;height:11px}
+.dot.hub{width:13px;height:13px;margin:0 -2.5px}
+.dia{display:inline-block;width:7px;height:7px;background:var(--muted);transform:rotate(45deg);flex:none;margin:0 1px}
+h2 .dia{width:9px;height:9px}
+.al{display:inline-flex;align-items:center;gap:5px}
+.al.warn{color:var(--warn)}
+.al.crit{color:var(--crit)}
+.ic{width:13px;height:13px;flex:none}
+.key div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2);padding:2px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:18px 0 0}
+a.lnk{color:inherit;text-decoration:none;font-size:13px}
+/* ---- watchlist ("Not on the map"): a collapsed reference block at the end of the overview sidebar. Its rows have
+   no map nodes, so they stay plain text — no hover/selection wiring and no wiring into the map's node search. ---- */
+#wl{margin:20px 0 0;border-top:1px solid var(--line)}
+#wl summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:7px 0}
+#wl summary::-webkit-details-marker{display:none}
+#wl summary:hover{color:var(--ink)}
+#wl .wlTw{font-size:9px}
+#wl[open] .wlTw{transform:rotate(90deg)}
+#wl .wlBadge{margin-left:auto;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:0 7px;font-size:10.5px;line-height:16px;color:var(--ink2)}
+#wl .wlSub{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+#wl .k{margin:15px 0 4px}
+.wlr{padding:5px 0}
+.wln{font-size:13px;line-height:1.45;color:var(--ink);font-weight:650}
+.wlRes{font-weight:400}
+.wlArr{color:var(--muted)}
+.wld{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.wlFix b{color:var(--warn);font-weight:600}
+.wlFix a.lnk{font-size:inherit;text-decoration:underline}
+/* pathway overlay (right-click a compound): fullscreen and see-through. The embedded page draws only the graph
+   block and its detail panel solid; everywhere else shows the dimmed map, and a click there returns to it */
+#pwOverlay{position:fixed;inset:0;z-index:50;background:rgba(6,6,4,.62)}
+:root[data-theme="light"] #pwOverlay{background:rgba(20,20,16,.38)}
+#pwOverlay[hidden]{display:none}
+.pw-panel{width:100%;height:100%}
+/* the frame keeps the map's color-scheme (dark/light, matching the embedded page's): a mismatch makes browsers
+   paint the frame opaque */
+#pwFrame{display:block;width:100%;height:100%;border:0;background:transparent}
+/* ---- Large UI (the "Aa" button; off by default). Everything above is the original compact UI. Large = a wider
+   side panel with bigger text, and hovering a panel row highlights that vendor/family/compound on the map. ---- */
+#uiBtn{font-weight:600}
+#uiBtn.on{border-color:var(--ink2)}
+@media(min-width:861px){:root[data-ui="large"] .wrap{grid-template-columns:minmax(0,1fr) 384px}}
+:root[data-ui="large"] #side{padding:18px 22px 28px;font-size:14.5px;line-height:1.5}
+:root[data-ui="large"] .k{font-size:12px;margin-top:24px;margin-bottom:8px}
+:root[data-ui="large"] .k:first-child{margin-top:2px}
+:root[data-ui="large"] h2{gap:9px;font-size:18px;margin-bottom:4px}
+:root[data-ui="large"] .meta{gap:8px 18px;font-size:14.5px;margin-top:16px}
+:root[data-ui="large"] .mech{font-size:14.5px;line-height:1.65}
+:root[data-ui="large"] .row{gap:10px;padding:5px 8px;font-size:14.5px}
+:root[data-ui="large"] .row .dot,:root[data-ui="large"] .row .dia{margin-top:7.5px}
+:root[data-ui="large"] .row .st{font-size:13px;margin-top:1.5px}
+:root[data-ui="large"] .row .ic{width:13px;height:13px}
+:root[data-ui="large"] .key div{font-size:14px;padding:3px 0}
+:root[data-ui="large"] .note{font-size:13px;line-height:1.6;margin-top:20px}
+:root[data-ui="large"] a.lnk{font-size:14.5px}
+:root[data-ui="large"] #side .dot:not(.lg):not(.hub){width:9px;height:9px}
+:root[data-ui="large"] #side .dia{width:8px;height:8px}
+:root[data-ui="large"] #side h2 .dia{width:9px;height:9px}
+/* watchlist ("Not on the map") at the larger density */
+:root[data-ui="large"] #wl summary{font-size:12px;gap:9px;padding:8px 0}
+:root[data-ui="large"] #wl .wlBadge{font-size:11.5px;line-height:18px;border-radius:10px;padding:0 8px}
+:root[data-ui="large"] #wl .wlSub{font-size:13px}
+:root[data-ui="large"] #wl .k{margin:17px 0 5px}
+:root[data-ui="large"] .wlr{padding:6px 0}
+:root[data-ui="large"] .wln{font-size:14.5px}
+:root[data-ui="large"] .wld{font-size:12.5px;line-height:1.5;margin-top:2px}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <div class="hyp">HYPOTHESIS LANE · literature-derived mechanism map · not evidence, not treatment guidance</div>
+  <div class="title">
+    <h1>Research-Chemical Vendor Map</h1>
+    <span class="sub" id="hdrStats"></span>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search compounds, targets, vendors, conditions" aria-label="Search">
+    <span id="vendWrap">
+      <button id="vendBtn">Vendors ▾</button>
+      <div id="vendPanel"></div>
+    </span>
+    <select id="typeSel" aria-label="Item type">
+      <option value="all">All items</option>
+      <option value="prod">Products only</option>
+      <option value="pipe">Pipeline only</option>
+      <option value="flag">Unverified only</option>
+    </select>
+    <select id="colorSel" aria-label="Color dots by">
+      <option value="family">Color: family</option>
+      <option value="vendor">Color: vendor</option>
+    </select>
+    <span id="expWrap">
+      <button id="expBtn" title="Download the current view (the items on the map right now) as CSV or JSON">Export ▾</button>
+      <div id="expPanel" aria-label="Export current view">
+        <button id="expCsvBtn">Export view (CSV)</button>
+        <button id="expJsonBtn">Export view (JSON)</button>
+      </div>
+    </span>
+    <button id="uiBtn" aria-pressed="false" aria-label="Large UI">Aa</button>
+    <button id="thmBtn" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="wrap">
+  <canvas id="cv"></canvas>
+  <div id="side"></div>
+</div>
+<div id="pwOverlay" hidden role="dialog" aria-modal="true" aria-label="Pathway graph (Esc or click outside to return to the map)">
+  <div class="pw-panel"><iframe id="pwFrame" title="Pathway graph"></iframe></div>
+</div>
+<!-- condition/effect label index built from the pathway graphs (build-data.mjs); optional: without it the map
+     just skips the "In their pathway graphs" search group -->
+<script src="pathways/data/terms.js"></script>
+<script>
+'use strict';
+/* ============================= DATA ============================= */
+/* vendor colors {d: dark theme, l: light theme}: every pair of the five stays distinct for normal and
+   color-blind (CVD) vision in both themes. A new vendor needs a color re-checked against all five. */
+const VENDORS=[
+ {id:'oc',n:'Vendor A',c:{d:'#d95926',l:'#eb6834'},
+  desc:'Research-chemical store; name withheld.'},
+ {id:'ec',n:'Vendor B',c:{d:'#3987e5',l:'#2a78d6'},
+  desc:'Research-chemical store; name withheld.'},
+ {id:'tg',n:'Vendor C',c:{d:'#199e70',l:'#1baf7a'},
+  desc:'Research-chemical store; name withheld.'},
+ {id:'pa',n:'Vendor D',c:{d:'#c01085',l:'#a82571'},
+  desc:'Research-chemical store; name withheld.'},
+ {id:'bp',n:'Vendor E',c:{d:'#733ad4',l:'#6327b5'},
+  desc:'Research-chemical store; name withheld.'},
+ {id:'pg',n:'Vendor F',c:{d:'#0e8f8f',l:'#0c7d7d'},
+  desc:'Research-chemical store; name withheld.'}
+];
+/* n: full family name (sidebar) · s: short label drawn on the map */
+const CATS=[
+ {id:'dopa', n:'Dopaminergic & monoamine', s:'Dopaminergic',        d:'Dopamine synthesis, reuptake, catabolism (MAO), TAAR1 enhancers, D1/D2 and D1-D2 heteromer pharmacology, VMAT2.'},
+ {id:'sero', n:'Serotonergic systems', s:'Serotonergic',            d:'5-HT receptor subtype pharmacology (1A/2A/2C/3/4/5A) and releasers; psychoplastogen serotonergics.'},
+ {id:'gaba', n:'GABAergic modulation', s:'GABAergic',            d:'GABA-A/B modulation: subtype-selective PAMs, α5 NAMs, orthosteric agonists, GABA-B PAMs.'},
+ {id:'arou', n:'Arousal, orexin & histamine', s:'Arousal & orexin',     d:'Sleep-wake circuitry: orexin OX1/2, histamine H1/H3, adenosine receptors, α2-adrenergic sedation, DAT/NET wakefulness.'},
+ {id:'glut', n:'Glutamate, excitability & glia', s:'Glutamate & glia',  d:'AMPA/NMDA modulation (ampakines, glycine site, GluN2 PAMs), excitotoxicity interfaces (NMDAR–TRPM4), astroglial connexins, mGluR, racetams.'},
+ {id:'mito', n:'NAD⁺ & mitochondrial energetics', s:'NAD⁺ & mitochondria', d:'NAD⁺ precursors (NRH/NMNH, NAMPT, KL1333), ETC carriers, mitochondria-targeted antioxidants, O₂ delivery, HIF.'},
+ {id:'prot', n:'Proteostasis & epigenetics', s:'Proteostasis',      d:'HDAC inhibition, autophagy/mitophagy, ER-stress chaperones, SIRT1/klotho aging biology.'},
+ {id:'nucr', n:'Nuclear receptors & metabolism', s:'Nuclear receptors',  d:'PPARα/γ/δ, THRβ, ERβ, retinoid, ERR/AMPK transcription programs.'},
+ {id:'endo', n:'Endocrine & anabolic axes', s:'Endocrine & anabolic',       d:'GH axis, gonadotropins, androgen/ecdysone anabolism, telomerase, mTORC1.'},
+ {id:'pep',  n:'Neuropeptides & stress axis', s:'Neuropeptides',     d:'PAC1R, CCK, oxytocin-family and Khavinson-style bioregulator peptides.'},
+ {id:'ecb',  n:'Endocannabinoid & lipid signaling', s:'Endocannabinoid',d:'FAAH/FABP enzymes, PPARα lipid mediators — endocannabinoid tone without CNS agonists.'},
+ {id:'opio', n:'Opioid system', s:'Opioid',                   d:'μ/κ receptor modulation: reward, craving, stress-dynorphin signaling.'},
+ {id:'troph',n:'Trophic factors & neurogenesis', s:'Trophic factors',  d:'GDNF/CDNF derivatives, Trk enhancers, BDNF/NGF upregulation, cholinergic cognition support, σ1 chaperone.'},
+ {id:'hair', n:'Hair & dermal targeting', s:'Hair & dermal',         d:'Follicle-cycle activation (Wnt/CXXC5, retinoid), tyrosinase-activated and PP405-family topical prodrugs.'},
+ {id:'imm',  n:'Immune & inflammatory signaling', s:'Immune & inflammatory', d:'Nrf2 activation, mast-cell/microglial stabilization, innate-immune priming, cholinergic anti-inflammatory reflex.'},
+ {id:'incr', n:'Incretins & metabolic mimetics', s:'Incretins',  d:'GLP-1/GIP/glucagon/amylin receptor agonists — semaglutide, tirzepatide, retatrutide, cagrilintide, mazdutide, survodutide — and peptide metabolic blends.'},
+ {id:'regen',n:'Regeneration & tissue repair', s:'Regeneration',    d:'BPC-157, TB-500/thymosin-β4, GHK-Cu — angiogenesis, actin remodeling, collagen gene-expression wound-healing.'},
+ {id:'mcr',  n:'Melanocortin system', s:'Melanocortin',             d:'MC1R/MC3R/MC4R agonists — pigmentation, appetite and sexual-arousal circuits (melanotans, bremelanotide).'}
+];
+const PAL=['#E8A155','#E15D5D','#A97FD1','#5D9CE6','#45B5A0','#D9C24C','#62B57E','#C68B59','#8A8FD8','#9DB55C','#C05B7E','#55B8D0','#B9A07E','#7BC4CF','#D97FA8','#88B04B','#8FBC94','#C77FD0'];
+const ST={approved:'approved',clinical:'clinical',preclinical:'preclinical',tool:'research tool',natural:'natural / endogenous',supplement:'supplement-grade',withdrawn:'withdrawn / toxic',vendor:'vendor-only / unverified'};
+/* the only statuses that get color (always with an icon); everything else is plain text */
+const ALERT={withdrawn:'crit',vendor:'warn'};
+
+/* v: space-separated vendor ids; c: space-separated category ids; st: pipeline stage;
+   fl:1 unverified; dg:1 vendor-designed */
+const P=[
+ {id:'nrh',n:'NRH (dihydronicotinamide riboside)',v:'oc',c:'mito',s:'preclinical',m:'Reduced nicotinamide riboside. Enters cells intact via equilibrative nucleoside transporters, bypassing the CD73/NRK bottleneck of NR/NMN, then → NMNH → NAD⁺. Fuels sirtuins (Sirt3 → anti-ferroptosis/anti-senescence) and PARPs; biphasic toxicity at sustained high dose.'},
+ {id:'dhed',n:'DHED',v:'oc',c:'nucr',s:'preclinical',m:'Brain-selective 17β-estradiol prodrug: short-chain dehydrogenase/reductases abundant in brain (absent in liver/plasma) oxidize it to E2 → ERα/ERβ transcription plus rapid PI3K/ERK membrane signaling. CNS estrogen replacement without endometrial/breast exposure.'},
+ {id:'pa915',n:'PA-915',v:'oc',c:'pep',s:'preclinical',m:'Small-molecule PAC1R (ADCYAP1R1) antagonist — class-B GPCR, Gs→cAMP→PKA plus PLC/ERK arms, central to HPA/stress sensitization. In chronic-stress mice: anxiolysis, cognitive improvement, and a single-dose ketamine-like antidepressant effect lasting 8 weeks (Mol Psychiatry 2026).'},
+ {id:'keradiol',n:'Keradiol',v:'oc',c:'hair',s:'vendor',fl:1,m:'Vendor-branded "tyrosinase-cleaved estradiol": E2 prodrug cleaved by tyrosinase in melanocytes/pigmented follicles → local ERα/ERβ signaling in skin with reduced systemic estrogen exposure. No indexed literature under this name — concept inferred.'},
+ {id:'nal',n:'Naltrexone HCl',v:'oc',c:'opio',s:'approved',m:'Competitive μ-opioid receptor antagonist (inverse agonist at constitutive MOR; κ/δ at higher exposure; TLR4 at low dose). Blocks opioid Gi/o signaling → blocks reward reinforcement; low-dose rebound ↑β-endorphin. Precipitates withdrawal in dependent users.'},
+ {id:'keraxidil',n:'Keraxidil',v:'oc',c:'hair',s:'vendor',fl:1,m:'Vendor-branded "tyrosinase-cleaved minoxidil": local minoxidil release in pigmented follicles; minoxidil must still be sulfated (SULT1A1) to the active KATP opener (SUR2/Kir6.x) → hyperpolarization, perifollicular vasodilation, Wnt/β-catenin, prolonged anagen.'},
+ {id:'elune',n:'Elunetirom',v:'oc',c:'nucr',s:'clinical',m:'TRβ-selective agonist (Autobahn; FDA fast track for adjunctive bipolar). TRβ → TRE transcription of T3-responsive genes; nonclinical synaptic-connection and neuronal-energy effects; spares TRα-mediated cardiac chronotropy.'},
+ {id:'cuta',n:'Cutamesine (SA4503)',v:'oc',c:'troph',s:'clinical',m:'σ1-receptor agonist: σ1R is an ER chaperone gating IP3R Ca²⁺ at mitochondria-associated membranes; agonism improves ER-stress handling and mitochondrial energetics, potentiates monoamine transmission, ↑BDNF; stroke-recovery development.'},
+ {id:'thn102',n:'THN102',v:'oc',c:'arou glut',s:'clinical',m:'Fixed modafinil + flecainide combination. Modafinil arm: weak DAT/NET inhibition → modest DA rises + cortical glutamate/GABA shifts. Flecainide arm: astroglial Cx43 gap-junction/hemichannel inhibition — reduced ATP/glutamate gliotransmission. Vigilance in 40 h sleep deprivation; phase 2a for EDS in Parkinson\u2019s.'},
+ {id:'declo',n:'Declozindol',v:'oc',c:'arou dopa',s:'vendor',fl:1,m:'Vendor-only name; tag "NET inhibitor + orexin-2 agonist". NET blockade raises synaptic NE (and PFC dopamine); OX2R agonism (Gq/11→PLC) directly excites TMN/LC/BF arousal nuclei. No published data — specifics unverified.'},
+ {id:'c054',n:'522-054',v:'oc',c:'troph gaba',s:'preclinical',m:'Dual allosteric modulator (Gee lab): type-I PAM at α7 nAChR (prolonged openings → high-Ca²⁺ transients → pERK/BDNF/LTP) + negative allosteric modulator at α5-GABA-A (removes hippocampal tonic-inhibition brake). Enhances cognitive recovery in chronic TBI (Exp Neurol 2024).'},
+ {id:'seleg',n:'Selegiline HCl',v:'oc pg',c:'dopa',s:'approved',m:'Irreversible MAO-B inhibitor (FAD adduct; MAO-A selectivity lost above ~10 mg/day) plus TAAR1 agonist "dopaminergic activity enhancer" at ultra-low doses (EPPTB-sensitive). Metabolites (−)-methamphetamine/(−)-amphetamine add weak DAT action. Early-PD (DATATOP), depression (Emsam).'},
+ {id:'clorg',n:'Clorgyline',v:'oc',c:'dopa',s:'tool',m:'Prototypical irreversible MAO-A-selective inhibitor: ↑5-HT/NE/DA with adaptive 5-HT₂A/β₁ downregulation over weeks; maximal tyramine hypertensive sensitivity. Essentially a research tool.'},
+ {id:'dex',n:'Dexmedetomidine HCl',v:'oc',c:'arou',s:'approved',m:'α2A-selective full agonist (~1600:1 over α1): locus-coeruleus α2A autoreceptors → Gi/o → ↓cAMP/PKA, GIRK K⁺ opening → LC silencing → "arousal-off" sedation resembling N3 sleep with preserved respiration; spinal α2A analgesia.'},
+ {id:'int131',n:'INT131',v:'oc',c:'nucr',s:'clinical',m:'Non-TZD selective PPARγ modulator (SPPARM): distinct coregulator recruitment keeps adiponectin/insulin-sensitizing transcription while reducing the TZD weight-gain/edema/cardiac gene program; phase 2 T2D, not approved.'},
+ {id:'imid',n:'Imidazenil',v:'oc pg',c:'gaba',s:'clinical',m:'Imidazo-benzodiazepine BZ-site partial agonist with skewed efficacy: strong α2/α3 allosteric potentiation, weak at α1-containing GABA-A → anxiolysis/anticonvulsant without sedation, amnesia or dependence liability (DN-2327 program).'},
+ {id:'flec',n:'Flecainide',v:'oc',c:'glut',s:'approved',m:'Class-IC use-dependent NaV blocker (proarrhythmic caveat) — here valued as an astroglial Cx43 gap-junction/hemichannel inhibitor: reduced ATP/glutamate gliotransmission and retuned astrocyte-neuron coupling (the THN102 rationale). Also blocks cardiac RyR2 leak (CPVT).'},
+ {id:'pema',n:'Pemafibrate',v:'oc',c:'nucr',s:'approved',m:'SPPARM-α (K-877): partial PPARα agonism → ↑LPL/apoA5, ↓apoC3, fatty-acid β-oxidation genes, NF-κB suppression — strong TG lowering with reduced full-agonist liabilities.'},
+ {id:'bpap',n:'(−)-BPAP HCl',v:'oc pg',c:'dopa',s:'preclinical',m:'Knoll "enhancer substance": intracellular TAAR1 (Gs) activation at 10⁻¹³–10⁻¹¹ M potentiates evoked vesicular dopamine/GABA release via PKC phosphorylation + increased VMAT2 operation; bell-shaped dose-response (TAAR1–D2 heterodimer hypothesis). Amplifies activity-dependent transmission without amphetamine-like efflux.'},
+ {id:'fenfl',n:'Fenfluramine fumarate',v:'oc',c:'sero troph',s:'approved',m:'SERT substrate driving 5-HT efflux (5-HT₂C anorexigenic; 5-HT₂B valvulopathy — the fen-phen withdrawal). Reborn as Fintepla for Dravet/LGS, where antiseizure efficacy exceeds serotonergic actions and is partly attributed to σ1-receptor positive allosteric modulation.'},
+ {id:'irda',n:'Irdabisant (CEP-26401)',v:'oc',c:'arou',s:'clinical',m:'Non-imidazole H3 inverse agonist/antagonist: disinhibits tuberomammillary histamine release (→ H1 cortical activation) with secondary ↑ACh/DA/NE; wakefulness/attention promoter, phase 1, never marketed.'},
+ {id:'sela',n:'Seladelpar',v:'oc',c:'nucr',s:'approved',m:'PPARδ agonist (Livdelzi; FDA 2024 for PBC): fatty-acid-oxidation gene program (CPT1, PDK4), lipophagy in cholangiocytes, ALP lowering and pruritus reduction.'},
+ {id:'esmir',n:'Esmirtazapine',v:'oc',c:'arou',s:'clinical',m:'S-(+)-mirtazapine enantiomer hypnotic (discontinued): H1 blockade removes tuberomammillary wake-drive (VLPO disinhibition) + 5-HT₂A blockade supports slow-wave sleep; the (+)-species carries the hypnotic pharmacology.'},
+ {id:'vori',n:'Vorinostat (SAHA)',v:'oc pg',c:'prot',s:'approved',m:'Pan-HDAC inhibitor (class I/II/IV Zn²⁺ chelation): histone hyperacetylation → transcriptional de-repression (p21), non-histone acetylation (p53, NF-κB p65, HDAC6 α-tubulin). Approved for CTCL; HDAC2-inhibition memory-gene research.'},
+ {id:'cxxc5',n:'CXXC5-DVL inhibitor',v:'oc',c:'hair',s:'preclinical',st:'Release',m:'Blocking the CXXC5–Dishevelled interface releases canonical Wnt/β-catenin → TCF/LEF transcription → follicle stem-cell activation and anagen entry (KY19382 precedent). Oncogenic-Wnt caveat mitigated by topical restriction.'},
+ {id:'mtorc1',n:'mTORC1 activator',v:'oc',c:'endo',s:'preclinical',st:'Release',m:'mTORC1 → p70S6K/4EBP1 → cap-dependent translation, ribosome biogenesis, autophagy suppression (MHY1485 precedent). Anabolic lever (muscle/hair) — but hyperactivation is pro-aging and oncogenic, in tension with the catalog\u2019s longevity logic.'},
+ {id:'mglu5',n:'mGluR5 NAM',v:'oc',c:'glut',s:'clinical',st:'Release',m:'Negative allosteric modulation of mGluR5 (Gq→PLC/IP₃) — the Fragile-X "mGluR theory" (fenobam/basimglurant/mavoglurant precedents). Strong preclinical base; clinical translation largely failed.'},
+ {id:'faah',n:'Peripheral FAAH inhibitor',v:'oc',c:'ecb',s:'preclinical',st:'Release',m:'Brain-excluded FAAH blockade (URB937 precedent): ↑anandamide (CB2 Gi/o) and PEA (PPARα) at peripheral immune cells/nociceptors → analgesia and anti-inflammation without psychoactivity.'},
+ {id:'maoa',n:'MAO-A reversible inhibitor',v:'oc',c:'dopa',s:'clinical',st:'Synthesis',m:'Moclobemide-class reversible, competitive MAO-A inhibition: ↑5-HT/NE/DA while tyramine can displace the inhibitor — the pragmatic successor to irreversible MAO-AIs (clorgyline) without the hypertensive-crisis liability.'},
+ {id:'h1a',n:'Dual 5-HT2A/H1 antagonist',v:'oc',c:'sero arou',s:'preclinical',st:'Synthesis',m:'Combined 5-HT₂A (Gq) blockade — cortical excitation down, SWS support — with H1 blockade — TMN wake-drive removal → hypnotic profile; a deliberate rebuild of the esmirtazapine enantiomer concept.'},
+ {id:'ca2',n:'CA2-binding steroid derivatives',v:'oc',c:'glut',s:'vendor',fl:1,dg:1,st:'Synthesis',m:'Vendor-designed steroid-scaffold carbonic-anhydrase-II inhibitors: acetazolamide-class excitability suppression via bicarbonate/pH shifts; steroid scaffold may add membrane/neurosteroid properties. No public data.'},
+ {id:'klotho',n:'Klotho inducer',v:'oc',c:'prot',s:'preclinical',st:'Synthesis',m:'Klotho (FGF23 co-receptor, insulin/IGF-1 modulator) is a PPARγ target gene; induction targets the anti-aging protein axis — documented transcriptional triggers exist (PPARγ, vitamin D) but systemic induction is early-stage.'},
+ {id:'creat',n:'Creatine-dependent thermogenic',v:'oc',c:'nucr',s:'preclinical',st:'Synthesis',m:'Enhances the beige-fat futile creatine cycle (CK-B ATP cycling; UCP1-independent thermogenesis) → energy expenditure without stimulant mechanisms.'},
+ {id:'5ht2c',n:'5-HT2C antagonist',v:'oc',c:'sero',s:'preclinical',st:'Synthesis',m:'Removes the tonic 5-HT₂C (Gq) brake on mesolimbic/mesocortical dopamine → pro-motivational, anti-fatigue; increases appetite (opposite lever to fenfluramine\u2019s 5-HT₂C agonism).'},
+ {id:'hdac16',n:'HDAC1-3/6 inhibitor',v:'oc',c:'prot',s:'clinical',st:'Synthesis',m:'Class-selective HDAC inhibitor: class-I (HDAC1/3) memory-gene and anti-inflammatory transcription programs + HDAC6 α-tubulin acetylation (axonal transport, autophagy) — a less toxic successor to pan-HDACi (vorinostat).'},
+ {id:'a2a',n:'Adenosine A2A antagonist',v:'oc',c:'arou',s:'approved',st:'Synthesis',m:'Istradefylline class: Gs-coupled A2A on striatopallidal neurons → indirect-pathway rescue, akinesia relief, caffeine-like wakefulness, glial anti-inflammatory signaling.'},
+ {id:'csppar',n:'CNS-selective PPAR agonist',v:'oc',c:'nucr imm',s:'preclinical',st:'Synthesis',m:'Brain-penetrant PPAR ligand targeting microglial NF-κB suppression and brain-insulin signaling — designed to escape the systemic edema/weight-gain failure mode of pioglitazone-class repurposing.'},
+ {id:'erbeta',n:'ER-β agonist',v:'oc',c:'nucr',s:'preclinical',st:'Synthesis',m:'ERβ-selective estrogen signaling: anxiolytic, anti-neuroinflammatory, neuroprotective — avoiding ERα uterotropic/proliferative liability; the refined version of the store\u2019s DHED/Keradiol estradiol axis.'},
+ {id:'5ht5a',n:'5-HT5A antagonist',v:'oc',c:'sero',s:'preclinical',st:'Synthesis',m:'HTR5A (Gi/o) in hippocampus/circadian nuclei; blockade relieves Gi/o inhibition → circadian/sleep indications; extremely few agents exist anywhere.'},
+ {id:'oxy',n:'Oxytocin agonist',v:'oc',c:'pep',s:'clinical',st:'Synthesis',m:'Non-peptidic OXTR agonists (Gq→IP₃/Ca²⁺) for social-cognition/anxiolytic circuits; translational fragility: vasopressin V1A/V2 cross-reactivity and the poor intranasal-oxytocin record.'},
+ {id:'cyp26',n:'CYP26B1 inhibitor',v:'oc',c:'hair nucr',s:'preclinical',st:'Synthesis',m:'Blocks retinoic-acid catabolism → ↑endogenous all-trans RA → RAR/RXR transcription; follicle-cycle and hippocampal-plasticity rationale; teratogenicity caveat.'},
+ {id:'twinf',n:'TwinF interface inhibitor (FP802)',v:'oc',c:'glut',s:'preclinical',st:'Funding',m:'Protein–protein-interaction inhibitor of the NMDAR–TRPM4 death-signaling complex: after excitotoxic NMDA activation, TRPM4 docks at the NMDAR and amplifies Na⁺/Ca²⁺ influx; FP802 blocks the interface, preventing dendritic blebbing (stroke/TBI) and retinal ganglion-cell loss in ALS models.'},
+ {id:'nampt',n:'NAMPT activator',v:'oc',c:'mito',s:'preclinical',st:'Funding',m:'Activating the rate-limiting NAD⁺ salvage enzyme (NAM→NMN) raises NAD⁺ endogenously — the in-body counterpart to exogenous precursors (NRH/NMNH). Claimed activators are contested; early field.'},
+ {id:'vmat2',n:'VMAT2 upregulator',v:'oc',c:'dopa',s:'preclinical',st:'Funding',m:'↑vesicular monoamine transporter 2 buffers cytosolic dopamine into vesicles (↓DOPAL/ROS) — dopamine-neuron protection; synergizes with TAAR1 enhancers\u2019 vesicular-release potentiation.'},
+ {id:'ox2',n:'OX2 agonist',v:'oc',c:'arou',s:'clinical',st:'Funding',m:'Direct orexin-2 receptor agonism (Gq/11→PLC/IP₃) to restore arousal signaling in narcolepsy-type circuitry; the class carries the TAK-994 hepatotoxicity precedent.'},
+ {id:'sst5',n:'SST5 antagonist',v:'oc',c:'endo',s:'preclinical',st:'Funding',m:'Gi/o somatostatin-receptor-5 blockade disinhibits growth-hormone secretion → GH/IGF-1 axis lever for recovery/body composition; chronic GH elevation carries oncogenic/metabolic risk.'},
+ {id:'gbpam',n:'GABA-B PAM',v:'oc',c:'gaba',s:'preclinical',st:'Funding',m:'GB1–GB2 (Gi/o) positive allosteric modulators (GS-39783/rac-BHFF class): amplify endogenous GABA only at active synapses → anxiolytic/anti-addiction effects without baclofen\u2019s sedation or tolerance.'},
+ {id:'glun2',n:'GluN2A/B/C PAM',v:'oc',c:'glut',s:'preclinical',st:'Optimization',m:'NMDA-receptor positive allosteric modulators (GNE-9278 class): potentiate glutamate-gated currents → LTP/memory enhancement; the engineering problem is excitotoxicity/seizure liability — hence subunit bias.'},
+ {id:'mglu3',n:'mGluR3 PAM',v:'oc',c:'glut',s:'preclinical',st:'Optimization',m:'GRM3 (Gi/o) PAM → presynaptic glutamate-release inhibition + astrocytic/microglial anti-inflammatory signaling; deliberately converges with the GCP2 inhibitor on the NAAG→mGluR3 neuroprotection axis.'},
+ {id:'gcp2',n:'GCP2 inhibitor',v:'oc',c:'glut',s:'vendor',fl:1,dg:1,st:'Optimization',m:'Designed glutamate-carboxypeptidase-II (GCPII/PSMA) inhibitor → ↑NAAG (the brain\u2019s most abundant neuropeptide, an mGluR3 agonist co-released with glutamate) → neuroprotection, anticonvulsant/analgesic effects (2-PMPA precedent).'},
+ {id:'5ht1a',n:'5-HT1A agonist',v:'oc',c:'sero',s:'clinical',st:'Optimization',m:'Full agonism at 5-HT1A (Gi/o → GIRK, ↓Ca²⁺ channels): postsynaptic anxiolytic/antidepressant signaling, tempered by presynaptic raphe autoreceptor suppression until desensitization.'},
+ {id:'a3',n:'Adenosine A3 agonist',v:'oc',c:'imm',s:'clinical',st:'Optimization',m:'ADORA3 (Gi/o + Gβγ→PI3K/Akt) is inflammation-inducible; selective agonists (piclidenoson/IB-MECA) suppress NF-κB/TNF with ischemic neuroprotection; glaucoma-track use.'},
+ {id:'a23pam',n:'GABA-A α2/α3 PAM',v:'oc',c:'gaba',s:'clinical',st:'Optimization',m:'Subtype-skewed BZ-site PAMs (TPA023/L-838417 class): α2/α3 efficacy gives anxiolysis/analgesia with weak α1 efficacy → no sedation, ataxia or dependence; imidazenil\u2019s design philosophy iterated.'},
+ {id:'m1pam',n:'Muscarinic M1 PAM',v:'oc',c:'troph',s:'clinical',st:'Optimization',m:'CHRM1 (Gq→PLC/IP₃) PAMs act only where acetylcholine is present → cortical/hippocampal cognitive enhancement with reduced peripheral cholinergic toxicity (mechanism family validated by xanomeline → KarXT/Cobenfy).'},
+ {id:'atic',n:'Aticaprant',v:'ec',c:'opio',s:'clinical',m:'JNJ-67953964 κ-opioid receptor antagonist: blocks dynorphin/KOR–p38 MAPK stress signaling; MDD-adjunct program reached phase 3 (negative/discontinued).'},
+ {id:'af710',n:'(RAC)-AF710B',v:'ec',c:'troph',s:'preclinical',m:'Dual M1-muscarinic + σ1-receptor agonist; long-lasting disease-modifying effects in transgenic Alzheimer\u2019s rats (M1 cognition + σ1 chaperone/neurotrophic signaling).'},
+ {id:'abt089',n:'ABT-089 HCl',v:'ec pg',c:'troph',s:'clinical',m:'Abbott neuronal nicotinic-receptor agonist (cholinergic channel modulator); ADHD/Alzheimer programs, not marketed.'},
+ {id:'acd856',n:'ACD856',v:'ec',c:'troph',s:'clinical',m:'AlzeCure allosteric TrkA/B/C signaling enhancer: potentiates NGF/BDNF downstream signaling (not a ligand mimic) → neurotrophic support for cognition; phase 1.'},
+ {id:'acip',n:'Acipimox',v:'ec',c:'nucr',s:'approved',m:'Nicotinic-acid analogue; HCA2/GPR109A agonist → potent anti-lipolysis, resetting lipid flux (niacin-family dyslipidemia drug).'},
+ {id:'agma',n:'Agmatine Sulfate',v:'ec',c:'glut dopa',s:'natural',m:'Endogenous arginine metabolite: imidazoline I₁ agonism, NMDA-channel modulation, nNOS inhibition; antidepressant-like and neuroprotective literature.'},
+ {id:'mannan',n:'Alpha Mannans',v:'ec',c:'imm',s:'natural',m:'Yeast polysaccharide; innate-immune priming via macrophage pattern-recognition (Dectin/TLR training) — immunometabolic support claims.'},
+ {id:'androst',n:'Androstadienone',v:'ec',c:'endo',s:'natural',m:'Human chemo-signal steroid (androgen metabolite); modulates limbic/prefrontal activation and mood in exposed subjects — "pheromone-adjacent" pharmacology.'},
+ {id:'anir',n:'Aniracetam',v:'ec',c:'glut',s:'supplement',m:'Lipophilic racetam; slows AMPA-receptor desensitization with cholinergic support; anxiolytic-adjacent reports.'},
+ {id:'art27',n:'ART27.13',v:'ec',c:'ecb',s:'clinical',m:'Artelo Biosciences endocannabinoid-system compound (FABP5 inhibition → ↑endocannabinoid tone → CB1/CB2 signaling); trialed for cancer anorexia/weight loss.'},
+ {id:'asp4345',n:'ASP-4345',v:'ec',c:'dopa',s:'clinical',m:'Astellas D1-receptor positive allosteric modulator: enhances cortical D1 working-memory signaling; phase 2 for cognitive dysfunction in schizophrenia (completed/inactive).'},
+ {id:'atx304',n:'ATX-304',v:'ec',c:'nucr',s:'preclinical',m:'AMPK activator: metabolic switching and oxidative-stress reduction (protection in AKI/MASLD models); exercise-adjacent metabolic lever.'},
+ {id:'bpn',n:'BPN14770',v:'ec',c:'troph',s:'clinical',m:'PDE4D allosteric inhibitor: ↑cAMP in memory circuits with reduced emesis liability vs catalytic PDE4 inhibitors; cognition/fragile-X-adjacent clinical programs.'},
+ {id:'broma',n:'Bromantane',v:'ec pg',c:'dopa',s:'approved',m:'Russian actoprotector: upregulates tyrosine hydroxylase and aromatic L-amino-acid decarboxylase → increased dopamine synthesis (not reuptake); antiasthenic/anxiolytic.'},
+ {id:'carno',n:'Carnosic Acid',v:'ec',c:'imm',s:'natural',m:'Rosemary diterpene; electrophilic Nrf2/KEAP1 activator → phase-II antioxidant gene program.'},
+ {id:'citic',n:'Citicoline (CDP-Choline)',v:'ec',c:'troph',s:'supplement',m:'CDP-choline: phosphatidylcholine synthesis substrate with dopaminergic-support literature; cholinergic membrane building block.'},
+ {id:'colu',n:'Coluracetam',v:'ec pg',c:'troph',s:'clinical',m:'MKC-231: high-affinity choline-uptake (HACU) enhancer → ↑acetylcholine synthesis capacity; depression/cognition programs.'},
+ {id:'cordy',n:'Cordycepin',v:'ec pg',c:'mito imm',s:'natural',m:"3'-deoxyadenosine (Cordyceps): adenosine-receptor actions, poly(A)-polymerase inhibition, AMPK activation; ergogenic/geroprotector claims."},
+ {id:'ecdy',n:'Ecdysterone',v:'ec',c:'endo',s:'natural',m:'Phytoecdysteroid; ERβ-mediated protein-synthesis anabolism in skeletal muscle (androgen-receptor independent).'},
+ {id:'epit',n:'Epitalon (Epithalon)',v:'ec pa',c:'endo pep',s:'preclinical',m:'Ala-Glu-Asp-Gly tetrapeptide (Khavinson school): pineal/telomerase-activation bioregulator claims; evidence largely Russian preclinical work.'},
+ {id:'faso',n:'Fasoracetam',v:'ec pg',c:'glut gaba',s:'clinical',m:'NS-105; racetam that modulates metabotropic glutamate receptors (reverses upregulated mGluR signaling) with GABA-B effects; ADHD program.'},
+ {id:'gala',n:'Galantamine HBr',v:'ec',c:'troph',s:'approved',m:'Dual mechanism: AChE inhibition + nAChR allosteric potentiation (α7/α4β2); approved AD symptomatic drug.'},
+ {id:'gb115',n:'GB-115',v:'ec',c:'pep',s:'preclinical',m:'Russian retro-dipeptide analogue of cholecystokinin tetrapeptide (CCK-4): non-sedating anxiolytic profile in preclinical/behavioral work.'},
+ {id:'ideb',n:'Idebenone',v:'ec',c:'mito',s:'approved',m:'CoQ10 analogue: ETC electron carrier; approved for Leber hereditary optic neuropathy.'},
+ {id:'idra',n:'IDRA-21',v:'ec pg',c:'glut',s:'preclinical',m:'Benzothiadiazine ampakine: positive allosteric modulation of AMPA (slowed desensitization) → LTP facilitation; excitotoxicity caveat.'},
+ {id:'ipam',n:'Indolepropionamide',v:'ec tg pg',c:'mito',s:'preclinical',m:'Indole-3-propionamide (CAS 21017-50-5): amide of the microbiome antioxidant indole-3-propionic acid; potent indolic free-radical scavenger; robust rotifer lifespan extension reported.'},
+ {id:'itpp',n:'ITPP Hexasodium',v:'ec pg',c:'mito',s:'preclinical',m:'Myo-inositol trispyrophosphate: allosteric hemoglobin effector that lowers Hb–O₂ affinity → enhanced tissue O₂ unloading (ergogenic rationale).'},
+ {id:'j147',n:'J-147',v:'ec pg',c:'troph mito',s:'preclinical',m:'Curcumin-derived Alzheimer candidate (Salk): neurotrophic/anti-aging signaling; molecular target debated (ATP-synthase α / DAT); BDNF-linked neurogenesis effects.'},
+ {id:'jxl',n:'JXL082',v:'ec',c:'hair',s:'vendor',fl:1,m:'Vendor-only 0.05% topical-gel code; the hair-growth community groups it with the PP405 (Pelage) dermal-papilla mitochondrial-metabolism series — identification unconfirmed.'},
+ {id:'kw6356',n:'KW-6356',v:'ec',c:'arou',s:'preclinical',m:'Kyowa adenosine A2A receptor antagonist/inverse agonist — istradefylline-family mechanism with higher potency; anti-parkinsonian/wakefulness rationale.'},
+ {id:'wgx50',n:'Lemairamin (WGX-50)',v:'ec',c:'troph',s:'preclinical',m:'Zanthoxylum (Sichuan pepper) amide; preclinical Alzheimer\u2019s neuroprotection including insulin-signaling pathway papers.'},
+ {id:'lgd4',n:'LGD4',v:'ec',c:'endo',s:'vendor',fl:1,m:'Myogenic androgen-family code; no confirmed indexed literature under this exact name.'},
+ {id:'lser',n:'L-Serine',v:'ec',c:'prot',s:'natural',m:'Neuroprotective amino acid: sphingolipid synthesis substrate; tested in ALS trials (endogenous-compound replacement logic).'},
+ {id:'mgac',n:'Magnesium Acetate',v:'ec',c:'glut',s:'natural',m:'Mg²⁺ blocks the NMDA-channel pore in a voltage-dependent manner — the brain\u2019s endogenous excitability gate; anxiolytic/sleep-adjacent claims.'},
+ {id:'mepb',n:'MEPB',v:'ec',c:'endo',s:'preclinical',m:'Androgen-receptor modulator (CAS 331948-99-3); nonsteroidal AR-modulator class per supplier data.'},
+ {id:'miro',n:'Mirodenafil',v:'ec',c:'mito',s:'approved',m:'PDE5 inhibitor (Korean; SLX-2101): cGMP/NO vasodilation — perfusion/ergogenic rationale.'},
+ {id:'mk677',n:'MK-677 (Ibutamoren)',v:'ec pa',c:'endo',s:'clinical',m:'Ghrelin-mimetic GH-secretagogue (GHS-R1a agonist): raises GH pulses and IGF-1 orally; appetite increase and insulin-resistance caveats.'},
+ {id:'nasel',n:'NA-Selank',v:'ec',c:'pep',s:'preclinical',m:'N-acetylated selank (tuftsin-derived heptapeptide): anxiolytic via enkephalin/GABAergic modulation; acylation improves stability.'},
+ {id:'nasem',n:'NA-Semax',v:'ec',c:'pep troph',s:'preclinical',m:'N-acetylated semax: ACTH(4-10)-derived peptide; ↑BDNF/NGF expression, neurotropic.'},
+ {id:'nebo',n:'Neboglamine',v:'ec',c:'glut',s:'clinical',m:'Glycine-site NMDA co-agonist (glycine derivative) targeting schizophrenia negative symptoms via the NMDA glycine co-agonist site (D-serine-adjacent).'},
+ {id:'neoh',n:'Neohesperidin',v:'ec',c:'imm',s:'natural',m:'Citrus flavanone; Nrf2/NF-κB balancing flavonoid with anti-inflammatory and neuroprotective literature.'},
+ {id:'noop',n:'Noopept',v:'ec pg',c:'troph pep',s:'approved',m:'N-phenylacetyl-L-prolylglycine: prolyl-endopeptidase inhibition → ↑NGF/BDNF; hippocampal cognition (Russian nootropic).'},
+ {id:'nsi189',n:'NSI-189',v:'ec pg',c:'troph',s:'clinical',m:'Neuralstem hippocampal-neurogenesis compound; MDD phase 2 (increased hippocampal volume signal); program discontinued but literature-active.'},
+ {id:'oea',n:'Oleoylethanolamide',v:'ec',c:'ecb',s:'natural',m:'Endogenous lipid amide: PPARα agonist → satiety and fatty-acid oxidation; endocannabinoid-family lipid mediator.'},
+ {id:'org43902',n:'ORG-43902',v:'ec',c:'endo',s:'clinical',m:'Organon thienopyrimidine gonadotropin-receptor (LH-receptor family) agonist — oral LH/hCG-mimetic studied for ovulation induction; sold here as an endogenous-anabolic axis lever.'},
+ {id:'oxir',n:'Oxiracetam',v:'ec',c:'glut',s:'supplement',m:'Racetam; mild AMPA potentiation and choline-uptake support.'},
+ {id:'pea',n:'Palmitoylethanolamide',v:'ec',c:'ecb',s:'natural',m:'Endogenous fatty-acid amide: PPARα agonism + mast-cell stabilization; peripheral analgesic/anti-inflammatory lipid mediator.'},
+ {id:'para',n:'Paraxanthine',v:'ec',c:'arou',s:'natural',m:'Caffeine\u2019s primary human metabolite: pan-adenosine (A1/A2A) antagonism with claimed cleaner side-effect profile.'},
+ {id:'phenyl',n:'Phenylpiracetam',v:'ec',c:'dopa glut',s:'approved',m:'Phenylated racetam: racetam core + DAT/NET inhibition → psychostimulant character (Phenotropil, RU-approved).'},
+ {id:'pine',n:'Pinealon',v:'ec',c:'pep troph',s:'preclinical',m:'Glu-Asp-Arg tripeptide (Khavinson bioregulator family); neurogenic/geroprotector claims.'},
+ {id:'pira',n:'Piracetam',v:'ec pg',c:'glut',s:'approved',m:'Prototypical racetam: membrane-fluidity and mild glutamatergic/cholinergic modulation; anti-thrombotic use in EU/JP.'},
+ {id:'pp30',n:'PP30',v:'ec',c:'hair',s:'vendor',fl:1,m:'Vendor-only 0.05% topical-gel code, grouped by the hair community with PP405 (Pelage) dermal-papilla mitochondrial-metabolism actives — identification unconfirmed.'},
+ {id:'ppap',n:'PPAP HCl',v:'ec',c:'dopa',s:'preclinical',m:'1-phenyl-2-propylaminopentane: the phenyl analogue of BPAP — Knoll-family catecholaminergic activity enhancer acting via TAAR1-type signaling at ultra-low doses (evoked vesicular-release potentiation).'},
+ {id:'pqq',n:'PQQ Disodium',v:'ec',c:'mito',s:'natural',m:'Pyrroloquinoline quinone: redox-cycling cofactor driving mitochondrial biogenesis (CREB/PGC-1α pathway literature).'},
+ {id:'pram',n:'Pramiracetam HCl',v:'ec',c:'troph',s:'supplement',m:'High-potency racetam; strong high-affinity choline-uptake enhancement.'},
+ {id:'prl853',n:'PRL-8-53',v:'ec pg',c:'troph',s:'tool',fl:1,m:'1970s Nicolaus nootropic; one small trial, mechanism never resolved — flagged as unverified pharmacology.'},
+ {id:'roxa',n:'Roxadustat',v:'ec',c:'mito',s:'approved',m:'HIF-prolyl-hydroxylase inhibitor: stabilizes HIF → ↑EPO and iron-metabolism genes (approved for anemia in China/EU); oxygen-carrying ergogenic angle.'},
+ {id:'salic',n:'Salicin',v:'ec',c:'imm',s:'natural',m:'Willow-bark salicylate prodrug → salicylate: COX inhibition and NF-κB suppression; classic anti-inflammatory.'},
+ {id:'sarco',n:'Sarcosine',v:'ec',c:'glut',s:'natural',m:'GlyT1 transporter inhibitor → ↑glycine tone at the NMDA co-agonist site; schizophrenia negative-symptom adjunct literature.'},
+ {id:'selank',n:'Selank',v:'ec pa',c:'pep',s:'approved',m:'Tuftsin-derived heptapeptide: anxiolytic via enkephalin/GABAergic modulation without sedation (Russian peptide drug).'},
+ {id:'selto',n:'Seltorexant',v:'ec',c:'arou',s:'clinical',m:'JNJ-42847922 OX2R-selective orexin antagonist: insomnia and MDD-adjunct programs; orexin-blockade disinhibition of sleep/wake networks.'},
+ {id:'semax',n:'Semax',v:'ec pa',c:'pep troph',s:'approved',m:'ACTH(4-10)-derived heptapeptide: ↑BDNF/NGF expression; neurotropic/procognitive (Russian peptide drug).'},
+ {id:'sialic',n:'Sialic Acid',v:'ec',c:'troph',s:'natural',m:'Neuraminic acid: structural component of gangliosides and sialylated glycoproteins — neural-development/cognition substrate claims.'},
+ {id:'skq1',n:'SkQ1 Bromide',v:'ec',c:'mito',s:'preclinical',m:'Plastoquinonyl-decyl-triphenylphosphonium ("Skulachev ion"): mitochondria-targeted antioxidant localizing at cardiolipin; geroprotector literature.'},
+ {id:'slupp',n:'SLU-PP-332',v:'ec pa bp',c:'nucr',s:'preclinical',m:'ERRα/γ agonist "exercise mimetic" (St. Louis University 2024): oxidative-fiber gene program and mitochondrial energy-pathway activation without exercise.'},
+ {id:'sperm',n:'Spermidine 3HCl',v:'ec pg',c:'prot',s:'natural',m:'Polyamine: autophagy induction (histone acetylation, hypusination), the classic lifespan-extension autophagy lever.'},
+ {id:'taber',n:'Tabernanthalog',v:'ec pg',c:'sero',s:'preclinical',m:'Simplified ibogaine analogue (Olson lab): serotonergic neuroplasticity ("psychoplastogen") without ibogaine\u2019s hERG cardiotoxicity.'},
+ {id:'tak653',n:'TAK-653',v:'ec pg',c:'glut',s:'clinical',m:'Takeda AMPA-receptor positive allosteric modulator: slowed AMPA desensitization → LTP facilitation; phase 2 for schizophrenia-related cognitive impairment.'},
+ {id:'tmf',n:'Tetramethoxyluteolin',v:'ec',c:'imm',s:'preclinical',m:'Methoxylated luteolin (Theoharides group): mast-cell/microglial stabilization, ↓IL-6/TNF release — anti-neuroinflammation.'},
+ {id:'tropi',n:'Tropisetron HCl',v:'ec',c:'imm sero',s:'approved',m:'5-HT3 antagonist (approved antiemetic) that is also an α7-nAChR partial agonist → cholinergic anti-inflammatory (vagal) signaling + pro-cognitive literature.'},
+ {id:'tudca',n:'TUDCA',v:'ec',c:'prot',s:'natural',m:'Tauroursodeoxycholate: chemical chaperone suppressing ER stress/UPR; anti-apoptotic bile acid.'},
+ {id:'urob',n:'Urolithin B',v:'ec',c:'prot',s:'natural',m:'Ellagitannin microbiome metabolite: mitophagy/autophagy induction with myotrophic (muscle) effects.'},
+ {id:'usma',n:'Usmarapride',v:'ec',c:'sero',s:'clinical',m:'SUVN-D4010 5-HT4 receptor partial agonist: ↑ACh/glutamate release and cAMP→CREB signaling in hippocampus; Alzheimer\u2019s-cognition program (J Med Chem 2021).'},
+ {id:'vesu',n:'Vesugen',v:'ec',c:'pep',s:'preclinical',m:'Khavinson vascular bioregulator peptide (endothelial).'},
+ {id:'vilon',n:'Vilon',v:'ec',c:'pep endo',s:'preclinical',m:'Khavinson thymic/immune bioregulator peptide; geroprotector claims.'},
+ {id:'hp3',n:'3HP',v:'ec',c:'hair',s:'vendor',fl:1,m:'Vendor-only 0.05% gel code; hair-growth community links it to the PP405 (Pelage) mitochondrial-metabolism hair series — identification unconfirmed.'},
+ {id:'d21',n:'D21 Peptide',v:'tg',c:'dopa',s:'vendor',fl:1,m:'Community-documented peptide (Penchant-library tier, not indexed literature) claimed to disrupt the D1-D2 receptor heteromer → increased dopamine sensitivity; the D1-D2 heteromer pharmacology itself is established. Antidepressant/stimulant-potentiating claims are vendor-reported.'},
+ {id:'dnsp5',n:'DNSP-5',v:'tg',c:'troph',s:'preclinical',m:'Dopamine-neuron stimulating peptide 5, derived from pro-GDNF (Sortwell-lab lineage): supports dopaminergic neuron health — trophic rather than receptor-level dopaminergic.'},
+ {id:'dnsp11',n:'DNSP-11',v:'tg',c:'troph',s:'preclinical',m:'GDNF-derived dopamine-neuron stimulating peptide 11: dopaminergic neuroprotection in toxin models; vendor-reported euphoric effects are anecdotal.'},
+ {id:'her096',n:'HER-096',v:'tg',c:'troph',s:'clinical',m:'Herantis CDNF-derived peptidomimetic: protects/repairs dopamine neurons (ER-stress/UPR rescue); clinical program for Parkinson\u2019s — FDA clearance reported 2026. The most translationally credible item in the Vendor C list.'},
+ {id:'kl1333',n:'KL1333',v:'tg',c:'mito',s:'clinical',m:'Yungjin Pharm compound: NQO1-dependent redox cycling that raises the NAD⁺/NADH ratio and mitochondrial ATP (mitochondrial-disease trials).'},
+ {id:'srt2104',n:'SRT2104',v:'tg',c:'prot',s:'clinical',m:'Sirtris/GSK SIRT1 activator (NAD⁺-dependent deacetylase): anti-aging/metabolic trial history (psoriasis, type-2 diabetes programs).'},
+ {id:'pemo',n:'Pemoline',v:'tg',c:'dopa',s:'withdrawn',m:'Formerly approved CNS stimulant (DAT inhibition + indirect sympathomimetic profile): smooth, long-acting stimulant effects — withdrawn for hepatotoxicity; a serious safety flag the vendor description omits.'},
+ {id:'thoz',n:'Thozalinone',v:'tg',c:'dopa',s:'vendor',fl:1,m:'Pemoline-analogue stimulant (unscheduled); community-documented mood/motivation effects; no indexed pharmacology.'},
+ {id:'beta',n:'Betahistine',v:'tg',c:'arou',s:'approved',m:'H1 partial agonist + H3 antagonist → ↑histamine release from the tuberomammillary nucleus (wakefulness) and vestibular compensation (Ménière\u2019s drug, Serc); secondary monoamine-elevation claims.'},
+ {id:'musci',n:'Muscimol HCl',v:'tg pg',c:'gaba',s:'tool',m:'Amanita muscaria GABA-A orthosteric agonist: direct channel activation (not a PAM) → sedation, sleep, and at higher doses an intoxication-like state.'},
+ {id:'bfi',n:'2-BFI',v:'tg',c:'dopa imm',s:'tool',m:'2-(benzofuranyl)-2-imidazoline: selective I₂-imidazoline site (I2BS, allosteric sites on monoamine oxidases) agonist → monoaminergic modulation, neuroprotection/analgesia; some MAO inhibition.'},
+ {id:'cgl',n:'Cyclo(Gly-Leu)',v:'tg',c:'pep opio',s:'preclinical',m:'Cyclic Gly-Leu diketopiperazine (oxytocin C-terminal dipeptide family; Soviet-era memory research): claims around memory modulation, opioid-tolerance inhibition and D2 upregulation.'},
+ {id:'aaz',n:'AAZ-A-154',v:'tg pg',c:'sero troph',s:'preclinical',fl:1,m:'Isotryptamine-derivative 5-HT₂A agonist from the non-hallucinogenic-psychoplastogen lineage (Olson lab): rapid, enduring BDNF/neurite-outgrowth plasticity without the psychedelic 5-HT₂A signaling signature. Community-documented code.'},
+ {id:'nmnh',n:'Reduced NMN (NMNH)',v:'tg',c:'mito',s:'preclinical',m:'Reduced nicotinamide mononucleotide: potent NAD⁺ precursor (Brenner-lab work) — larger/faster NAD⁺ elevations than NMN via reduced-nucleoside handling; the Vendor C counterpart to Vendor B\u2019s NRH.'},
+ {id:'nrp2945',n:'NRP-2945',v:'tg',c:'troph gaba',s:'clinical',m:'Curonz neural regeneration peptide (NRP family, found in rat brain-slice regeneration screens): agonist at a CXCR4 receptor complex (with CCR3) at very low concentrations; neuronal survival and migration. Anticonvulsant against PTZ seizures in rats (with \u2191GABA-A and GAD65 expression) and anti-epileptogenic in the GAERS absence-epilepsy model; Phase I in healthy volunteers (Australia) and a Phase II proof-of-concept in typical absence epilepsy.'},
+ {id:'pt00114',n:'PT00114',v:'tg',c:'pep',s:'clinical',m:'Protagenic Therapeutics\u2019 41-aa synthetic TCAP-1 (teneurin C-terminal associated peptide): ligand of the latrophilin adhesion GPCRs (with \u03b2-dystroglycan) \u2192 MEK/ERK cytoskeletal and synaptic remodeling; inhibits CRF-driven stress behaviors and lowers cortisol in animal models. Phase 1 single- and multiple-ascending-dose trials (2024\u201325) reported no clinically relevant adverse events; Phase 2 in stress-related mood and anxiety disorders planned.'},
+ {id:'cbt101',n:'CBT101 (dodecyl creatine ester)',v:'tg',c:'mito',s:'clinical',m:'Ceres Brain Therapeutics intranasal creatine prodrug: the lipophilic dodecyl ester crosses membranes passively, bypassing the SLC6A8 creatine transporter, and esterases release creatine \u2192 phosphocreatine/ATP buffering in neurons (nose-to-brain route). Developed for X-linked creatine transporter deficiency; preclinical work in Slc6a8-deficient mice and a 6-OHDA rat Parkinson model; Phase 1 in healthy men (NCT07050316: qEEG, P300, N-back).'},
+ {id:'hdap2',n:'HDAP2',v:'tg',c:'mito troph',s:'preclinical',m:'High-density aromatic peptide 2: mitochondria/cardiolipin-targeted aromatic peptide (Phe-Phe core, SS-31-like design) that stabilizes the inner membrane and its potential. Preserves axonal mitochondria and retinal ganglion cells after optic-nerve crush and in DBA/2J glaucoma mice; no human data.'},
+ {id:'ariacf3',n:'Ariadne-CF3 (Aria-CF3 / CF3)',v:'tg',c:'sero',s:'preclinical',fl:1,m:'Presumed 4C-TFM (TFM-Ariadne; 2,5-dimethoxy-4-trifluoromethyl-\u03b1-ethylphenethylamine), the 4-CF\u2083 analogue of Ariadne (4C-D), a non-hallucinogenic 5-HT\u2082A partial agonist with lower signaling efficacy than DOM (Bristol-Myers human trials of Ariadne in the 1970s). The CF\u2083 analogue appears only in in-vitro SAR work (5-HT\u2082A Gq EC\u2085\u2080 \u2248 29 nM); the identification from the vendor name is inferred.'},
+ {id:'ma5',n:'S-Mitochonic Acid-5 Ethyl Ester (MA-5)',v:'tg',c:'mito',s:'preclinical',m:'Ethyl ester of the S-enantiomer of mitochonic acid 5 (Tohoku; indole-3-acetic-acid derivative). MA-5 binds mitofilin/MIC60, promoting ATP-synthase oligomerization and ATP output independent of the electron transport chain and lowering mitochondrial ROS; the S-enantiomer also binds NAMPT, raising NAD\u207a and SIRT1. Parent MA-5 completed Phase 1 in Japan for mitochondrial disease (Phase 2 approved); the ethyl-ester form was not found in indexed literature.'},
+ {id:'crocin',n:'Crocin',v:'tg',c:'sero imm',s:'natural',m:'Saffron carotenoid glycoside (crocetin gentiobiosyl ester), hydrolyzed in the gut to crocetin. Antioxidant and anti-inflammatory (Nrf2, NF-\u03baB), with reported monoamine and NMDA/glutamate effects; small RCTs of saffron/crocin as adjunct antidepressant and anxiolytic, plus memory and metabolic studies.'},
+ {id:'breti',n:'Bretisilocin (GM-2505)',v:'tg',c:'sero',s:'clinical',m:'Gilgamesh Pharmaceuticals short-acting tryptamine psychedelic: 5-HT\u2082A agonist and serotonin releaser, designed for a short acute experience with a durable antidepressant effect. Phase 2a in MDD: one dose cut MADRS by 21.6 points vs 12.1 for a low-dose comparator at day 14. Acquired by AbbVie in Aug 2025.'},
+ {id:'sana',n:'MVD1 / SANA',v:'tg',c:'mito incr',s:'clinical',m:'SANA = 5-(2-nitroethenyl)salicylic acid (2-hydroxy-5-(2-nitroethenyl)benzoic acid; PubChem 54133300), a nitroalkene derivative of salicylate from Eolo Pharma (a small molecule, not a peptide; MVD1 is an alternate code). Raises mitochondrial respiration and creatine-dependent futile-cycle energy expenditure in adipose tissue, independently of UCP1 and AMPK (not a salicylate-style uncoupler); the 2023 preprint reports binding to the mitochondrial creatine kinases CKMT1/2. Reduced diet-induced obesity, liver steatosis and insulin resistance in rodents at far lower doses than salicylate (Nat Metab 2025). A randomized phase 1A/B (up to 400 mg/day for 15 days) reported good tolerability and early benefits on body weight and glucose. Also activates the immunoregulatory channel TMEM176B (graft-survival models).'},
+ /* ---- Vendor D ---- */
+ {id:'glp1sm',n:'GLP-1-Sm (semaglutide)',v:'pa',c:'incr',s:'approved',m:'GLP-1R agonist (Gs→cAMP→PKA): glucose-dependent insulin secretion, delayed gastric emptying, hypothalamic satiety. Approved as Ozempic/Wegovy. Vendor shorthand "GLP-1-Sm".'},
+ {id:'tirz',n:'GLP/GIP-Tz (tirzepatide)',v:'pa',c:'incr',s:'approved',m:'Dual GLP-1/GIP receptor agonist (Mounjaro/Zepbound); the GIP arm adds adipose insulin-sensitization — strongest approved weight-loss efficacy of the class.'},
+ {id:'reta',n:'GLP/GIP/GLC-Rt (retatrutide)',v:'pa',c:'incr',s:'clinical',m:'Triple GIP/GLP-1/glucagon receptor agonist: incretin satiety plus glucagon-mediated energy expenditure; phase 3. Vendor shorthand "Rt".'},
+ {id:'cagri',n:'CAGRI (cagrilintide)',v:'pa',c:'incr',s:'clinical',m:'Long-acting amylin analogue (calcitonin-receptor agonist) developed for co-administration with GLP-1 agonism. Vendor shorthand "CAGRI".'},
+ {id:'cagrisema',n:'Cagri/GLP-1-Sm (CagriSema)',v:'pa',c:'incr',s:'clinical',m:'Fixed cagrilintide + semaglutide combination (Novo program): amylin + GLP-1 dual satiety/energy signaling, phase 3.'},
+ {id:'cagritirz',n:'CagriTirz (cagrilintide+tirzepatide)',v:'pa',c:'incr',s:'vendor',fl:1,m:'Vendor-blended cagrilintide + tirzepatide combination — no such fixed combination exists in development; gray-market compounding logic. Unverified blend.'},
+ {id:'mazdu',n:'Mazdu (mazdutide)',v:'pa',c:'incr',s:'clinical',m:'GLP-1/glucagon dual agonist (Innovent/Lilly): glucagon arm raises energy expenditure and lipid oxidation; approved in China 2025. Vendor shorthand "Mazdu".'},
+ {id:'survo',n:'Survo (survodutide)',v:'pa',c:'incr',s:'clinical',m:'GLP-1/glucagon dual agonist (Boehringer BI 456906), phase 3 for MASH/obesity. Vendor shorthand "Survo".'},
+ {id:'glpsmbpc',n:'GLP-1-Sm / BPC-157 blend',v:'pa',c:'incr regen',s:'vendor',fl:1,m:'Vendor blend of semaglutide with BPC-157 in one vial — no clinical precedent for combining an incretin with a cytoprotective peptide; unverified blend.'},
+ {id:'aod',n:'AOD-9604',v:'pa',c:'endo',s:'preclinical',m:'hGH fragment 177-191: lipolytic/anti-lipogenic GH-mimetic claimed without IGF-1 axis effects; metabolic-syndrome studies, never approved.'},
+ {id:'adipo',n:'Adipotide (FTPP)',v:'pa',c:'nucr',s:'clinical',m:'Pro-apoptotic peptide homing to FATP-expressing white-adipose vasculature → selective adipocyte apoptosis; obesity candidate halted in early clinical (renal signal).'},
+ {id:'ara290',n:'ARA-290 (cibinetide)',v:'pa',c:'imm',s:'clinical',m:'11-aa erythropoietin-derived peptide agonist at the innate repair receptor (β-common / IL-6Rβ): tissue-protective without erythropoietic activity; trials in sarcoidosis-associated pain.'},
+ {id:'cereb',n:'Cerebrolysin',v:'pa',c:'troph',s:'approved',m:'Fractionated porcine-brain peptide mixture with neurotrophic/neuroprotective effects; marketed in some countries for stroke and vascular dementia.'},
+ {id:'derm',n:'Dermorphin',v:'pa',c:'opio',s:'tool',m:'Amphibian-skin peptide with high-affinity μ-opioid receptor agonism — potently analgesic; correspondingly high dependence/abuse risk (doping-control listed).'},
+ {id:'dsip',n:'DSIP',v:'pa',c:'arou',s:'tool',m:'Delta sleep-inducing peptide: poorly characterized sleep peptide; sedative/hypnotic claims, mechanism never pinned down.'},
+ {id:'igf1',n:'IGF-1 LR3',v:'pa',c:'endo',s:'vendor',fl:1,m:'Long-R3 IGF-1: IGF-1R agonist engineered to resist IGF-binding proteins → potent anabolic/tissue-growth signaling; no approved human use.'},
+ {id:'kiss',n:'Kisspeptin (Kp-10)',v:'pa',c:'pep endo',s:'clinical',m:'GPR54 agonist → triggers GnRH pulsatility → LH/FSH surge; fertility and pubertal-axis studies.'},
+ {id:'klow',n:'KLOW (klotho fragment)',v:'pa',c:'prot',s:'vendor',fl:1,m:'Vendor-shorthand Klotho-derived peptide fragment (also sold by other peptide vendors as "KLOW"); presumed anti-aging fragment rationale — exact sequence unverified.'},
+ {id:'lipoc',n:'LIPO-C',v:'pa',c:'nucr',s:'natural',fl:1,m:'Presumed lipotropic injection (methionine / inositol / choline ± B12) — metabolic micronutrient blend; composition unverified.'},
+ {id:'mela1',n:'Melanotan-I',v:'pa',c:'mcr',s:'tool',m:'MC1R-preferring melanocortin agonist: eumelanin pigmentation (investigational tanning peptide).'},
+ {id:'mela2',n:'Melanotan-II',v:'pa',c:'mcr',s:'tool',m:'Non-selective melanocortin agonist (MC1R–MC5R): pigmentation plus MC4R-mediated appetite/libido effects; unregulated-market safety warnings apply.'},
+ {id:'nad+',n:'NAD⁺',v:'pa',c:'mito',s:'natural',m:'The cofactor itself: direct administration is BBB-limited, which is precisely why the precursor products (NRH, NMNH, NMN) exist.'},
+ {id:'pt141',n:'PT-141 (bremelanotide)',v:'pa',c:'mcr',s:'approved',m:'MC4R agonist → hypothalamic sexual-arousal circuits; approved as Vyleesi for premenopausal HSDD (melanotan-II lineage).'},
+ {id:'sermo',n:'Sermorelin',v:'pa',c:'endo',s:'clinical',m:'GHRH(1-29) analogue: physiologic pituitary GH pulse stimulation (somaticaxis-preserving, unlike supraphysiologic GH).'},
+ {id:'snap8',n:'Snap-8',v:'pa',c:'hair',s:'supplement',m:'Acetyl octapeptide-3: topical SNARE-complex mimic → attenuates vesicular neurotransmitter release at neuromuscular junctions of expression-wrinkle muscles (cosmetic peptide).'},
+ {id:'tesof',n:'Tesofensine',v:'pa',c:'dopa',s:'clinical',m:'Triple monoamine reuptake inhibitor (NET>DAT>SERT) → strong appetite suppression; Danish obesity candidate discontinued at phase 3 (cardiovascular-risk profile). Sold as research tablets.'},
+ {id:'thymal',n:'Thymalin',v:'pa',c:'imm',s:'preclinical',m:'Thymic polypeptide extract (Khavinson-era): T-cell differentiation/regulation claims; Russian bioregulator tradition.'},
+ {id:'thyma1',n:'Thymosin α-1 (thymalfasin)',v:'pa',c:'imm',s:'approved',m:'28-aa thymic peptide; approved in several countries as an immunotherapy adjunct for HBV and malignancies; broad T-cell/dendritic-cell regulation.'},
+ {id:'vip',n:'VIP',v:'pa',c:'pep',s:'tool',m:'Vasoactive intestinal peptide: VPAC1/2 (Gs→cAMP) — vasodilation, circadian-entrainment and potent anti-inflammatory signaling; endogenous neuropeptide sold as research reagent.'},
+ {id:'bpc157',n:'BPC-157',v:'pa bp',c:'regen',s:'preclinical',m:'Gastric cytoprotective pentadecapeptide: NO-signaling, angiogenic/collagen effects in animal models; clinical programs in Eastern Europe.'},
+ {id:'tb500',n:'TB-500',v:'pa bp',c:'regen',s:'preclinical',m:'Thymosin β4 (1-4) fragment: actin-sequestration → cell migration, angiogenesis and wound-repair models.'},
+ {id:'ghkcu',n:'GHK-Cu',v:'pa bp',c:'regen',s:'natural',m:'Copper-binding tripeptide: resets gene expression toward wound-healing programs (topical dermatology research).'},
+ {id:'glow',n:'GLOW stack (GHK+TB+BPC)',v:'pa bp',c:'regen',s:'vendor',fl:1,m:'Combination protocol: GHK-Cu + TB-500 + BPC-157 in one vial — gray-market regeneration stack, no clinical precedent.'},
+ {id:'ipamor',n:'Ipamorelin',v:'pa bp',c:'endo',s:'clinical',m:'Selective ghrelin-mimetic (GHS-R1a agonist): pituitary GH-pulse stimulation without cortisol/prolactin rises; development halted (phase 3 as Pralmorelin).'},
+ {id:'cjc1295',n:'CJC-1295 (±DAC / no-DAC)',v:'pa bp',c:'endo',s:'clinical',m:'GHRH analogue; the DAC (drug-affinity-complex) version is long-acting, the no-DAC form is essentially modified GRF(1-29).'},
+ {id:'motsc',n:'MOTS-C',v:'pa bp',c:'mito',s:'preclinical',m:'Mitochondrial-derived peptide: exercise-mimetic AMPK signaling and metabolic-ageing claims.'},
+ {id:'am1mq',n:'5-Amino-1MQ',v:'pa bp',c:'nucr',s:'preclinical',m:'NNMT (nicotinamide N-methyltransferase) inhibitor: blocked nicotinamide clearance → NAD⁺ flux increase with adipocyte metabolic effects; anti-obesity literature.'},
+ /* ---- Vendor E ---- */
+ {id:'bpone',n:'BP-ONE-S (oral blend)',v:'bp',c:'incr',s:'vendor',fl:1,m:'BioPep codename oral-peptide capsule ("Oral Peptide Blowout" line); letter-suffix naming presumed semaglutide-family — exact composition unverified.'},
+ {id:'bptwo',n:'BP-TWO-T (oral blend)',v:'bp',c:'incr',s:'vendor',fl:1,m:'BioPep codename oral-peptide capsule, presumed tirzepatide-family blend sold at several dose tiers — exact composition unverified.'},
+ {id:'bpthree',n:'BP-THREE-R (oral blend)',v:'bp',c:'incr',s:'vendor',fl:1,m:'BioPep codename oral-peptide capsule, presumed retatrutide-family triple-agonist blend — exact composition unverified.'},
+ {id:'ss31',n:'SS-31 (elamipretide)',v:'bp',c:'mito',s:'clinical',m:'Mitochondria-targeted tetrapeptide that binds cardiolipin on the inner membrane → stabilizes cristae/ETC supercomplexes and lowers ROS; phase 3 programs in primary mitochondrial myopathy.'},
+ {id:'nmnres',n:'NMN + Resveratrol',v:'bp',c:'mito',s:'natural',m:'Fixed combination capsule: NMN (NAD⁺ precursor via the salvage pathway) + resveratrol (SIRT1-activating polyphenol).'},
+ /* ---- Vendor F ---- */
+ {id:'cycl',n:'Cyclazodone',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Pemoline-family central stimulant (cyclopropyl-oxazoline of the phenylmethyloxazoline lineage): DAT/NET inhibition without the 5-HT component of pemoline analogues; community-documented, no indexed pharmacology.'},
+ {id:'ph94b',n:'PH94B (4-androstadien-3β-ol)',v:'pg',c:'endo',s:'clinical',m:'Intranasal neurosteroid (prasterone/androstadienol family; Viatris social-anxiety program): reaches limbic circuits via olfactory pathways without systemic steroid exposure — the vendor sells it as a plain steroid reagent.'},
+ {id:'bifem',n:'Bifemelane HCl',v:'pg',c:'dopa',s:'approved',m:'Japanese antidepressant/nootropic (Alnert, discontinued): MAO-A inhibition plus norepinephrine/5-HT uptake modulation; anticholinergic-free monoaminergic profile.'},
+ {id:'norbni',n:'nor-BNI 2HCl',v:'pg',c:'opio',s:'tool',m:'Long-acting κ-opioid receptor antagonist: blocks dynorphin/KOR–p38 MAPK stress and dysphoria signaling for weeks from a single dose. Sold in vial and — unusually — nasal-spray formats (1 mg and 200 mcg/spray) as consumer-style dosing of a research antagonist.'},
+ {id:'m9bc',n:'9-methyl-β-carboline (9-MBC)',v:'pg',c:'dopa',s:'vendor',fl:1,m:'β-carboline: MAO inhibition plus claimed DAT interaction; community-documented dopaminergic "enhancer" with 5-HT/toxicity cautions; no indexed human pharmacology.'},
+ {id:'isrib',n:'trans-ISRIB',v:'pg',c:'prot',s:'preclinical',m:'Integrated-stress-response inhibitor: blocks eIF2α phosphorylation signaling (ATF4 arm) — memory enhancement without consolidation in animals; trade-off: the ISR is a normal stress response.'},
+ {id:'isrba17',n:'trans-ISRIB-A17',v:'pg',c:'prot',s:'preclinical',m:'Vendor-sold ISRIB analogue; ISRIB-class molecules share the eIF2α-P axis with varying potency/solubility — this specific analogue is not separately indexed.'},
+ {id:'seph1',n:'Sephin1 (acetate)',v:'pg',c:'prot',s:'preclinical',m:'Guanabenz-derived ISR protection: selectively prolongs the adaptive eIF2α-phosphorylated state after stress (GADD34/PP1c inhibition) — ER-stress protection without sedation.'},
+ {id:'cclz',n:'2-Chlorocyclazodone',v:'pg',c:'dopa',s:'vendor',fl:1,m:'In-house chloro analogue of cyclazodone — no indexed literature at all; pharmacology inferred (pemoline-family DAT/NET stimulant, uncertain potency).'},
+ {id:'prpg',n:'Propargylazodone',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Vendor-named propargyl variant of the cyclazodone/pemoline scaffold — possibly aims at selegiline-like propargyl chemistry; purely speculative, no public data.'},
+ {id:'pgl36',n:'PGL-36 (DAA-1097 analogue)',v:'pg',c:'glut',s:'vendor',fl:1,m:'Vendor code on an analogue of DAA-1097, a Russian nootropic scaffold (antihypoxic/cognition literature); the "PGL" re-code and exact structure are unconfirmed.'},
+ {id:'ce123',n:'CE-123',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Soviet/Russian "catecholaminergic activity enhancer" code in the BPAP/PPAP lineage; indexed only in old Russian literature.'},
+ {id:'tz650',n:'TZ-650 (nor-selegiline) HCl',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Vendor code for desmethylselegiline (the N-dealkylated selegiline metabolite): MAO-B inhibition plus DAT affinity without the amphetamine metabolites; powder/solution.'},
+ {id:'istra',n:'Istradefylline',v:'pg',c:'arou',s:'approved',m:'A2A receptor antagonist (Nourianz, approved Parkinson adjunct): striatopallidal indirect-pathway rescue; caffeine-like wakefulness/anti-fatigue profile.'},
+ {id:'solri',n:'Solriamfetol HCl',v:'pg',c:'arou',s:'approved',m:'Approved DNRI (Sunosi): DAT/NET inhibition with weak SERT action → wakefulness in narcolepsy/OSA; the "clean" amphetamine-like wakefulness lever.'},
+ {id:'astr2959',n:'Astra2959',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Vendor-only code for 3,3-diphenyl-N-dimethylaminocyclobutane HCl (aminocyclobutane scaffold); no indexed use — likely an in-house stimulant/mood analogue.'},
+ {id:'enclo',n:'Enclomiphene citrate',v:'pg',c:'endo',s:'clinical',m:'trans-isomer of clomiphene: pure ER antagonist → removes hypothalamic estrogen negative feedback → ↑GnRH/LH/FSH → testosterone; the estrogenic/sedating zuclomiphene cis-isomer removed.'},
+ {id:'mirog',n:'Mirogabalin besylate',v:'pg',c:'gaba',s:'approved',m:'α2δ-1 (CACNA2D1) ligand (approved in Japan for neuropathic pain) with pregabalin/gabapentin-class mechanism and reportedly better kinetics.'},
+ {id:'ulot',n:'Ulotaront HCl',v:'pg',c:'dopa',s:'clinical',m:'SEP-363856: dual TAAR1 agonist + 5-HT1A agonism (no D2 blockade) — phase 3 for schizophrenia; the only non-D2 antipsychotic mechanism to reach late-stage development.'},
+ {id:'mtep',n:'MTEP',v:'pg',c:'glut',s:'tool',m:'mGluR5 negative allosteric modulator (3-[(2-methyl-1,3-thiazol-4-yl)ethynyl]pyridine): reduces pathological glutamate excitability in Fragile-X/addiction models; a research tool.'},
+ {id:'vgx1027',n:'VGX-1027 (milesmidine)',v:'pg',c:'imm',s:'preclinical',m:'Indexed anti-inflammatory candidate (VG Life Sciences lineage): innate-immune modulation via TLR/MD-2-axis signaling, autoimmune preclinical package; repurposed as a neuroinflammation lever.'},
+ {id:'sr9009',n:'SR9009',v:'pg',c:'nucr',s:'preclinical',m:'REV-ERBα/β agonist: circadian transcription (BMAL1 repression) → mitochondrial-capacity and lipid-balance gene programs; the "exercise-in-a-pill" candidate that never cleared preclinical toxicity.'},
+ {id:'edara',n:'Edaravone',v:'pg',c:'mito',s:'approved',m:'Approved ROS scavenger (stroke; ALS as Radicava): lipophilic radical trapping protecting endothelial and motor neurons; repurposed as an antioxidant protectant.'},
+ {id:'dapan',n:'Dapansutrile (OLT1174)',v:'pg',c:'imm',s:'clinical',m:'Selective NLRP3 inflammasome inhibitor (Olatec): blocks IL-1β/IL-18 maturation; phase 2 in MASH/gout — an inflammasome anti-neuroinflammation angle.'},
+ {id:'nipec',n:'Nipecotic acid (+ butyl ester)',v:'pg',c:'gaba',s:'tool',m:'GAT1 GABA-transporter inhibitor (tiagabine-class pharmacology as a tool); the butyl ester is a CNS-penetrant prodrug — raises extracellular GABA by reuptake blockade.'},
+ {id:'cad031',n:'CAD031',v:'pg',c:'troph',s:'preclinical',m:'Published neurite-outgrowth/cognition enhancer (neurotrophin-signaling lineage): promotes NGF/BDNF-driven neurite extension — indexed preclinical, unusual on a storefront.'},
+ {id:'nv5138',n:'NV-5138 HCl',v:'pg',c:'endo',s:'clinical',m:'Leucine analogue binding Sestrin2 → disinhibits mTORC1 → protein-synthesis/neuroplasticity signaling; explored for depression and age-related physical decline.'},
+ {id:'ncpai',n:'N-Cyclopropyl-2-aminoindane HCl',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Aminoindane entactogen/stimulant family member (N-substituted 2-AI); community-documented empathogenic-motivational effects, no indexed pharmacology — flagged.'},
+ {id:'nabro',n:'N-Acetyl bromantane',v:'pg',c:'dopa',s:'vendor',fl:1,m:'N-acetylated bromantane derivative — acylation changes lipophilicity/esterase handling; a hypothetical prodrug of the TH/AADC-upregulating actoprotector, unverified.'},
+ {id:'ce158',n:'CE-158 (sulfate)',v:'pg',c:'glut',s:'vendor',fl:1,m:'Soviet-lineage nootropic code; no accessible indexed literature — flagged as unverified.'},
+ {id:'pba',n:'Sodium 4-phenylbutyrate (4-PBA)',v:'pg',c:'prot',s:'approved',m:'Short-chain fatty acid: chemical chaperone relieving ER stress/UPR + class-I HDAC inhibition; approved (urea-cycle disorder) with repurposing-stress-protection literature.'},
+ {id:'ap4',n:'4-Aminopyridine',v:'pg',c:'glut',s:'approved',m:'Voltage-gated Kv1 channel blocker → prolonged action potentials, ↑transmitter release; approved as dalfampridine (MS walking), potent convulsant — a serious tool-drug sold OTC-style.'},
+ {id:'o4i4',n:'O4I4 (OCT4 inducer)',v:'pg',c:'prot',s:'tool',m:'Small-molecule OCT4/POU5F1 transcriptional inducer (stem-cell reprogramming research): pushes somatic-cell pluripotency/epigenetic plasticity — a lab reagent, not a therapy.'},
+ {id:'iso1',n:'ISO-1',v:'pg',c:'imm',s:'preclinical',m:'Macrophage migration inhibitory factor (MIF) tautomerase-site inhibitor: blocks MIF-driven NF-κB/ERK inflammatory signaling — anti-inflammatory with neuroimmune rationale.'},
+ {id:'abbvint',n:'Fosigotifator (ABBV-CLS-7262) Intermediate 11',v:'pg',c:'mito prot',s:'vendor',fl:1,m:'A synthetic precursor of the Calico-AbbVie clinical "geroneuroprotective" candidate (fosigotifator) — selling an API intermediate instead of the compound; activity of the intermediate itself is unverified.'},
+ {id:'fencl',n:'(S)-Fenclonine (pCPA)',v:'pg',c:'sero',s:'tool',m:'Irreversible tryptophan-hydroxylase inhibitor: depletes central and peripheral serotonin — the classic 5-HT-depletion tool, sold as a reagent.'},
+ {id:'rbcl',n:'Rubidium chloride / Rb-K solution',v:'pg',c:'dopa',s:'tool',m:'K⁺-site analogue: Rb⁺ substitutes for potassium in depolarization/Nernst physiology; Soviet-era antidepressant (rubidium chloride) claims — a biological-curiosity lever.'},
+ {id:'obefa',n:'Obefazimod (ABX464)',v:'pg',c:'imm',s:'clinical',m:'Oral splicing modulator (AB Science): enhances constitutive splicing of the miR-146a primary transcript → miR-146a upregulation → broad anti-inflammatory tone; phase 3 ulcerative colitis.'},
+ {id:'hbt1',n:'HBT-1',v:'pg',c:'troph',s:'clinical',fl:1,m:'Phase-1 cognitive-enhancer code appearing in clinical-trial listings (MCI/AD direction); mechanism not clearly indexed — flagged as identification-unverified.'},
+ {id:'fgin27',n:'FGIN-1-27 (analogue)',v:'pg',c:'gaba',s:'tool',m:'18-kDa TSPO (former "peripheral benzodiazepine receptor") ligand of the FGIN series: TSPO activation drives mitochondrial cholesterol import → neurosteroidogenesis (GABA-A PAM allopregnanolone) — the non-BZ route to GABAergic enhancement.'},
+ {id:'fphenibut',n:'4-Fluorophenibut HCl',v:'pg',c:'gaba',s:'vendor',fl:1,m:'Para-fluoro phenibut analogue: retains GABA-B agonism/GAT-substrate profile; fluoro substitution stalls metabolism — community-documented only.'},
+ {id:'cpb33',n:'3,3-Diphenylcyclobutanamine HCl',v:'pg',c:'dopa',s:'vendor',fl:1,m:'Free-amine version of the Astra2959 cyclobutane scaffold; no indexed pharmacology.'},
+ {id:'dicaf',n:'Dicaffeine malate',v:'pg',c:'arou',s:'supplement',m:'Caffeine bound to malic acid (Infinergy): same adenosine A1/A2A antagonism, marketed as gentler gastric handling — the only clearly supplement-grade stimulant here.'},
+ {id:'mlt',n:'Melatonin (powder / MLTBS / nasal)',v:'pg',c:'arou',s:'natural',m:'MT1/MT2 (Gi/o) agonist — circadian phase-shifting sleep hormone; "MLTBS" water-soluble and nasal formulations are vendor-formulation claims, not indexed products.'},
+ {id:'mblue',n:'Methylene blue (solution)',v:'pg',c:'mito',s:'tool',m:'Redox-cycling phenothiazine: alternative ETC electron carrier with mitochondrial-rescue literature; potent MAO inhibition — interacts with the vendor\u2019s own MAOI SKUs.'},
+ {id:'dihexa',n:'Dihexa (PNB-0408)',v:'pg',c:'troph',s:'preclinical',m:'Angiotensin-IV-derived hexapeptide: potentiates hepatocyte growth factor / c-Met signaling orders of magnitude beyond ANG-IV — synaptogenesis and memory enhancement in rodents; no human safety data.'},
+ {id:'suni',n:'Sunifiram',v:'pg',c:'glut',s:'vendor',fl:1,m:'DM-235 desmethyl-piperazine "ampakine-like" compound: extremely potent in animal memory tasks via AMPA/glutamate signaling; zero human safety studies — flagged.'}
+ /* group-buy / sourcing watchlist: now structured data — see the WATCHLIST array below, placed after this array's closing bracket, outside the P slice that tools/build-manifest.mjs evals (from "const P=[" to the first "\n];"). */
+];
+/* ---- watchlist (no map nodes): the group-buy / sourcing watchlist, promoted from the comment that used to sit
+   inside the P array into structured data. It sits after P's closing bracket on purpose: tools/build-manifest.mjs
+   evals only the slice from "const P=[" to the first "\n];", so nothing below reaches the manifest build.
+   An entry corrected after its mechanism graph was asked (pathways/watchlist/) keeps the wording the graph was
+   asked with in `asked` — tools/build-watchlist-items.mjs reads it first — and names that graph and the checked
+   sources in `checked`. ---- */
+const WATCHLIST=[];
+/* ========================= END DATA ========================= */
+
+const byId={},catNode={},CATN={},VEND={};
+CATS.forEach((c,i)=>{c.col=PAL[i%PAL.length];CATN[c.id]=c});
+VENDORS.forEach(v=>VEND[v.id]=v);
+/* map labels drop a trailing parenthetical ("NRH (dihydronicotinamide riboside)" → "NRH"); the card keeps the full name */
+const short=s=>String(s).replace(/\s+\([^()]*\)$/,'');
+
+/* build nodes */
+const RING=560;
+const nodes=[],edges=[];
+CATS.forEach((c,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/CATS.length;
+  const nd={id:'c_'+c.id,k:'cat',n:c.n,lb:c.s||c.n,d:c.d,cid:c.id,r:16,ang:a,x:Math.cos(a)*RING,y:Math.sin(a)*RING,ax:Math.cos(a)*RING,ay:Math.sin(a)*RING,vx:0,vy:0,hidden:false};
+  nodes.push(nd);catNode[c.id]=nd;
+});
+const vNode={};
+VENDORS.forEach((v,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/VENDORS.length;
+  const nd={id:'v_'+v.id,k:'ven',n:v.n,lb:short(v.n),d:v.desc,r:28,x:Math.cos(a)*165,y:Math.sin(a)*165,ax:Math.cos(a)*165,ay:Math.sin(a)*165,vendor:v.id,vx:0,vy:0,hidden:false};
+  nodes.push(nd);vNode[v.id]=nd;
+});
+P.forEach(p=>{
+  const vs=p.v.split(' '),cs=p.c.split(' ');
+  const nd={id:p.id,k:'prod',n:p.n,lb:short(p.n),d:p.m,v:vs,c:cs,s:p.s,fl:!!p.fl,dg:!!p.dg,st:p.st,
+    r:8,x:0,y:0,vx:0,vy:0,hidden:false};
+  nodes.push(nd);byId[p.id]=nd;
+  cs.forEach(cid=>edges.push({a:nd,b:catNode[cid],k:'cat'}));
+  vs.forEach(vid=>edges.push({a:nd,b:vNode[vid],k:'ven'}));
+});
+nodes.forEach(nd=>{nd.nb=new Set();nd.hay=(nd.n+' '+(nd.d||'')).toLowerCase()});
+edges.forEach(e=>{e.a.nb.add(e.b);e.b.nb.add(e.a)});
+
+/* ========================= THEME ========================= */
+let T={v:{},f:{}};
+/* light theme: family colors a step deeper so the points hold up on the pale background */
+const deepen=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
+function readTheme(){
+  const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();
+  const dark=document.documentElement.dataset.theme!=='light';
+  T={bg:g('--bg'),ink:g('--ink'),ink2:g('--ink2'),muted:g('--muted'),warn:g('--warn'),dark,v:{},f:{}};
+  VENDORS.forEach(v=>T.v[v.id]=dark?v.c.d:v.c.l);
+  CATS.forEach(c=>T.f[c.id]=dark?c.col:deepen(c.col,0.25));
+}
+const vcol=id=>T.v[id],fcol=cid=>T.f[cid];
+/* one color per vendor currently on the map */
+const vcols=nd=>nd.v.filter(id=>visibleV[id]).map(vcol);
+/* what a compound's dot shows: its primary family's color, or its vendors' colors */
+const dotCols=nd=>colorBy==='family'?[fcol(nd.c[0])]:vcols(nd);
+
+/* ========================= STATE ========================= */
+let W=0,H=0,DPR=1;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const side=document.getElementById('side');
+let view={x:0,y:0,z:1};
+let hovered=null,selected=null,drag=null,panDrag=null,moved=0,searchQ='';
+/* true once something is picked while a search is active: the sidebar shows that item's card instead of the
+   results list (typing, the card's × or "Back to results" returns to the list) */
+let searchCard=false;
+let sideHover=null;   /* the node under the pointer in the sidebar: highlighted on the map like a canvas hover */
+/* every vendor is shown by default; the key is versioned so a selection saved while two were hidden by default is dropped */
+const DEFAULT_VIS={oc:true,ec:true,tg:true,pg:true,pa:true,bp:true};
+const VIS_KEY='vm-vendors-v2';
+let visibleV;
+try{visibleV=JSON.parse(localStorage.getItem(VIS_KEY)||'null')||{}}catch(_){visibleV={}}
+VENDORS.forEach(v=>{if(!(v.id in visibleV))visibleV[v.id]=DEFAULT_VIS[v.id]!==false});
+function saveVis(){try{localStorage.setItem(VIS_KEY,JSON.stringify(visibleV))}catch(_){}}
+let colorBy='family';   /* 'family' | 'vendor' — what the compound dots are colored by (persisted) */
+try{if(localStorage.getItem('vm-colorby')==='vendor')colorBy='vendor'}catch(_){}
+let typeF='all',settled=0;
+
+/* frame scheduling: the canvas is redrawn only when something on it changed (invalidate()), plus every frame while
+   the physics is still settling or a point is held for dragging, so an idle map costs nothing. Anything that
+   changes what the map shows calls invalidate(); updateSidebar() does, which covers selection, search, theme,
+   colors and filters. Declared up here because applyUi() runs resize() before the INIT block. */
+let frameQueued=false;
+function invalidate(){if(!frameQueued){frameQueued=true;requestAnimationFrame(frame)}}
+function frame(){
+  frameQueued=false;
+  if(settled<120)step();
+  draw();
+  if(settled<120||drag)invalidate();
+}
+
+function resize(){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  DPR=dpr;
+  const r=cv.getBoundingClientRect();
+  W=Math.max(1,Math.round(r.width*dpr));H=Math.max(1,Math.round(r.height*dpr));
+  cv.width=W;cv.height=H;   /* this clears the canvas, so a redraw must follow */
+  invalidate();
+}
+let autoFit=true;   /* keep the whole map in view on window resizes until the user pans or zooms */
+window.addEventListener('resize',()=>{resize();if(autoFit)fitView();draw()});
+
+/* ========================= PHYSICS ========================= */
+/* "settled" counts consecutive steps in which the points barely moved. It measures real displacement, not
+   velocity: at rest a compound's repulsion velocity is cancelled every step by the pull toward its family, so
+   its speed never reaches zero although it stays put (under 0.1 px a second), and a velocity test would keep
+   the physics, and the redraws, running forever. */
+function step(){
+  let ke=0;
+  for(const nd of nodes){
+    if(nd===drag||nd.pinned)continue;
+    const ox=nd.x,oy=nd.y;
+    if(nd.k!=='prod'){
+      nd.x+=(nd.ax-nd.x)*0.09;nd.y+=(nd.ay-nd.y)*0.09;
+    }else if(!nd.hidden){
+      let tx=0,ty=0,cw=0;
+      for(const cid of nd.c){const cn=catNode[cid];tx+=cn.x;ty+=cn.y;cw++;}
+      if(cw){nd.x+=(tx/cw-nd.x)*0.02;nd.y+=(ty/cw-nd.y)*0.02}
+    }
+    nd.vx*=0.82;nd.vy*=0.82;
+    if(!nd.hidden){nd.x+=nd.vx;nd.y+=nd.vy}
+    ke+=(nd.x-ox)**2+(nd.y-oy)**2;
+  }
+  for(let i=0;i<nodes.length;i++){
+    const a=nodes[i];if(a.hidden)continue;
+    for(let j=i+1;j<nodes.length;j++){
+      const b=nodes[j];if(b.hidden)continue;
+      const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r+16;
+      if(d2<min*min&&d2>0.01){
+        const d=Math.sqrt(d2),f=(min-d)/d*0.012,fx=dx*f,fy=dy*f;
+        const wa=a.k==='prod'?1:2,wb=b.k==='prod'?1:2;
+        if(a!==drag&&!a.pinned){a.vx-=fx*wb;a.vy-=fy*wb}
+        if(b!==drag&&!b.pinned){b.vx+=fx*wa;b.vy+=fy*wa}
+      }
+    }
+  }
+  if(ke<0.002)settled++;else settled=0;
+}
+
+/* ========================= TRANSFORM ========================= */
+const CXP=()=>W/(2*DPR),CYP=()=>H/(2*DPR);
+function s2w(x,y){return[(x-CXP())/view.z+view.x,(y-CYP())/view.z+view.y]}
+function w2s(x,y){return[(x-view.x)*view.z+CXP(),(y-view.y)*view.z+CYP()]}
+/* the farthest zoom-out (fit, wheel and pinch): low enough that the whole map fits a phone-width canvas */
+const MIN_Z=0.15;
+
+function fitView(){
+  let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+  for(const nd of nodes){if(nd.hidden)continue;
+    minx=Math.min(minx,nd.x-nd.r);miny=Math.min(miny,nd.y-nd.r);
+    maxx=Math.max(maxx,nd.x+nd.r);maxy=Math.max(maxy,nd.y+nd.r);
+  }
+  /* leave screen room for the family labels around the rim */
+  const padX=Math.min(150,W/DPR*0.2),padY=34;
+  const w=Math.max(1,maxx-minx),h=Math.max(1,maxy-miny);
+  view.z=Math.max(MIN_Z,Math.min(3.5,Math.min((W/DPR-2*padX)/w,(H/DPR-2*padY)/h)));
+  view.x=(minx+maxx)/2;view.y=(miny+maxy)/2;
+  invalidate();
+}
+function centerOn(nd){view.x=nd.x;view.y=nd.y;if(view.z<1.25)view.z=1.25;autoFit=false;invalidate()}
+
+/* ========================= RENDER ========================= */
+const TAU=Math.PI*2;
+const FONT=' ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
+const F_VEN='600 13.5px'+FONT,F_CAT='600 11.5px'+FONT,F_PROD='11px'+FONT,F_FOCUS='600 12px'+FONT;
+const PZ=1.1;          /* zoom at which compounds get labels (where they fit) */
+const labelHits=[];    /* screen-space label boxes from the last frame, so labels are clickable */
+/* on-screen radius [min, max] in px: compounds grow with zoom only up to a cap (zooming in spreads them apart
+   instead of inflating them); vendor hubs never shrink below a readable size */
+const SIZE={prod:[0,7],ven:[14,22],cat:[10,16]};
+const sr=nd=>{const[lo,hi]=SIZE[nd.k];return Math.max(lo,Math.min(nd.r*view.z,hi))};
+
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle=T.bg;ctx.fillRect(0,0,W/DPR,H/DPR);
+  ctx.translate(CXP(),CYP());ctx.scale(view.z,view.z);ctx.translate(-view.x,-view.y);
+  const z=view.z;
+  const em=hovered||(sideHover&&!sideHover.hidden?sideHover:null)||(selected&&!selected.hidden?selected:null);
+
+  /* links: at rest, every compound→family link in that family's color (neutral when coloring by vendor);
+     while hovering/selecting, only the focused node's links, drawn stronger — vendor rays in the vendor's color */
+  const fam=colorBy==='family';
+  if(!em){
+    ctx.lineWidth=1.2/z;
+    ctx.globalAlpha=fam?(T.dark?0.32:0.42):(T.dark?0.18:0.24);
+    for(const e of edges){
+      if(e.k!=='cat'||e.a.hidden||e.b.hidden||(searchQ&&!(mapMatch(e.a)&&mapMatch(e.b))))continue;
+      ctx.strokeStyle=fam?fcol(e.b.cid):T.ink;
+      ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);ctx.stroke();
+    }
+  }else{
+    const one=em.k==='prod';   /* a single compound's few links can be bolder than a hub's many */
+    for(const e of edges){
+      if(e.a.hidden||e.b.hidden||(e.a!==em&&e.b!==em))continue;
+      ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);
+      if(e.k==='ven'){
+        const mx=(e.a.x+e.b.x)/2+(e.a.y-e.b.y)*0.06,my=(e.a.y+e.b.y)/2+(e.b.x-e.a.x)*0.06;
+        ctx.quadraticCurveTo(mx,my,e.b.x,e.b.y);
+        ctx.strokeStyle=vcol(e.b.vendor);ctx.globalAlpha=one?0.95:0.65;
+      }else{
+        ctx.lineTo(e.b.x,e.b.y);
+        ctx.strokeStyle=fam?fcol(e.b.cid):T.ink;ctx.globalAlpha=one?0.95:0.75;
+      }
+      ctx.lineWidth=(one?2:1.5)/z;ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+
+  for(const nd of nodes){
+    if(nd.hidden)continue;
+    let a=(!em||nd===em||em.nb.has(nd))?1:0.12;
+    if(searchQ&&!mapMatch(nd)&&!prodLink(nd,em))a*=0.15;
+    ctx.globalAlpha=a;
+    const R=sr(nd)/z;
+    if(nd.k==='cat'){
+      /* surface halo, fill, then an ink outline so the family marker reads apart from its same-colored dots */
+      ctx.fillStyle=T.bg;diamond(nd.x,nd.y,R+2.5/z);ctx.fill();
+      ctx.fillStyle=colorBy==='family'?fcol(nd.cid):T.muted;diamond(nd.x,nd.y,R);ctx.fill();
+      ctx.strokeStyle=T.ink;ctx.lineWidth=1.3/z;ctx.globalAlpha=a*0.6;ctx.stroke();
+    }else if(nd.k==='ven'){
+      disc(nd.x,nd.y,R+2/z,T.bg);disc(nd.x,nd.y,R,vcol(nd.vendor));
+    }else drawCompound(nd,R);
+    /* search hit: an amber dashed ring on every compound whose name or mechanism text contains the query */
+    if(searchQ&&nd.k==='prod'&&match(nd)){
+      ctx.globalAlpha=1;ctx.strokeStyle=T.warn;ctx.lineWidth=1.5/z;ctx.setLineDash([3/z,2.5/z]);
+      ctx.beginPath();ctx.arc(nd.x,nd.y,R+3.5/z,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    }
+    if(nd===em||nd===selected){
+      ctx.globalAlpha=1;ctx.strokeStyle=T.ink;ctx.lineWidth=1.5/z;
+      ctx.beginPath();ctx.arc(nd.x,nd.y,R+4/z,0,TAU);ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+  drawLabels(em);
+}
+/* a focused compound and its own vendor hubs and families stay fully lit (and labeled) during a search,
+   so picking a search hit shows its links exactly as it does with no search */
+const prodLink=(nd,em)=>!!em&&em.k==='prod'&&(nd===em||em.nb.has(nd));
+function disc(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+function diamond(x,y,r){ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()}
+/* filled with the family color, or the vendor color (split into wedges when several vendors sell it);
+   hollow = unverified identification */
+function drawCompound(nd,R){
+  const z=view.z,cols=dotCols(nd),n=Math.max(1,cols.length);
+  disc(nd.x,nd.y,R+1.5/z,T.bg);   /* surface ring keeps touching points apart */
+  for(let i=0;i<n;i++){
+    const c=cols[i]||T.muted,a0=-Math.PI/2+i*TAU/n,a1=a0+TAU/n;
+    ctx.beginPath();
+    if(nd.fl){
+      ctx.strokeStyle=c;ctx.lineWidth=2/z;ctx.arc(nd.x,nd.y,R-1/z,a0,a1);ctx.stroke();
+    }else{
+      ctx.fillStyle=c;
+      if(n>1)ctx.moveTo(nd.x,nd.y);
+      ctx.arc(nd.x,nd.y,R,a0,a1);ctx.fill();
+    }
+  }
+}
+
+/* labels stay a constant screen size and are placed in priority order: focus, vendors, families, then
+   compounds, each compound trying right / below / left / above and skipping any spot that would cover
+   another label or point */
+function drawLabels(em){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.lineJoin='round';ctx.textBaseline='top';
+  labelHits.length=0;
+  const placed=[],dots=[],seen=new Set(),order=[];
+  for(const nd of nodes){
+    if(nd.hidden||(em&&nd!==em&&!em.nb.has(nd))||(searchQ&&!match(nd)&&!prodLink(nd,em)))continue;
+    const[sx,sy]=w2s(nd.x,nd.y),rr=sr(nd)+1;
+    dots.push({nd,b:[sx-rr,sy-rr,sx+rr,sy+rr]});
+  }
+  const add=nd=>{if(nd&&!nd.hidden&&!seen.has(nd)){seen.add(nd);order.push(nd)}};
+  add(em);add(selected);
+  for(const nd of nodes)if(nd.k==='ven')add(nd);
+  for(const nd of nodes)if(nd.k==='cat')add(nd);
+  for(const nd of nodes)if(nd.k==='prod'&&wantsLabel(nd,em))add(nd);
+  for(const nd of order){
+    const focus=nd===em||nd===selected;
+    const on=focus||prodLink(nd,em)||((!em||em.nb.has(nd))&&(!searchQ||match(nd)));
+    const txt=focus?nd.n:nd.lb;
+    if(nd.k==='cat'){
+      placeLabel(nd,txt,F_CAT,focus?T.ink:T.ink2,on?1:0.3,[rimPos(nd)],14,placed,null,focus);
+    }else{
+      const[sx,sy]=w2s(nd.x,nd.y),rr=sr(nd);
+      if(nd.k==='ven'){
+        /* vendor labels sit on the hub's outer side (away from the center), so neighboring hubs' labels spread apart */
+        const a=Math.atan2(nd.ay,nd.ax),ux=Math.cos(a),uy=Math.sin(a),g=rr+7;
+        const out=Math.abs(ux)>0.5?[sx+Math.sign(ux)*g,sy,ux>0?'left':'right','middle']:[sx,sy+Math.sign(uy)*g,'center',uy>0?'top':'bottom'];
+        placeLabel(nd,txt,F_VEN,T.ink,on?1:0.3,[out,[sx,sy+g,'center','top'],[sx,sy-g,'center','bottom']],16,placed,null,focus);
+      }else placeLabel(nd,txt,focus?F_FOCUS:F_PROD,T.ink,focus?1:0.85,
+        [[sx+rr+5,sy,'left','middle'],[sx,sy+rr+4,'center','top'],[sx-rr-5,sy,'right','middle'],[sx,sy-rr-4,'center','bottom']],
+        13,placed,dots,focus);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function wantsLabel(nd,em){
+  if(searchQ&&!match(nd)&&!prodLink(nd,em))return false;
+  if(em&&!em.nb.has(nd))return false;
+  return view.z>=PZ||!!searchQ;
+}
+/* family labels sit just outside their own cluster, along the ring's radius */
+function rimPos(cn){
+  const ux=Math.cos(cn.ang),uy=Math.sin(cn.ang);
+  let ext=RING+sr(cn)/view.z;
+  for(const m of cn.nb){if(m.hidden||m.k!=='prod')continue;const d=m.x*ux+m.y*uy+sr(m)/view.z;if(d>ext)ext=d}
+  const[x,y]=w2s(ux*ext,uy*ext);
+  return[x+ux*6,y+uy*6,ux>0.3?'left':ux<-0.3?'right':'center',uy>0.3?'top':uy<-0.3?'bottom':'middle'];
+}
+const wrapCache=new Map();
+function wrapText(font,txt,cap){
+  const key=font+'|'+cap+'|'+txt;let r=wrapCache.get(key);if(r)return r;
+  ctx.font=font;
+  const lines=[];let line='';
+  for(const w of String(txt).split(' ')){
+    const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>cap&&line){lines.push(line);line=w}else line=t;
+  }
+  if(line)lines.push(line);
+  r={lines,w:Math.max(...lines.map(l=>ctx.measureText(l).width))};
+  wrapCache.set(key,r);return r;
+}
+const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+/* spots: candidate [x, y, align, baseline]; the first free one wins. A focused label is always drawn. */
+function placeLabel(nd,txt,font,color,alpha,spots,lh,placed,dots,force){
+  const{lines,w}=wrapText(font,txt,nd.k==='prod'?130:180);
+  const h=lines.length*lh;
+  const box=([x,y,al,bl])=>{
+    const x0=al==='left'?x:al==='right'?x-w:x-w/2,y0=bl==='top'?y:bl==='bottom'?y-h:y-h/2;
+    return[x0-2,y0-1,x0+w+2,y0+h+1];
+  };
+  let spot=spots.find(s=>{
+    const b=box(s);
+    return !placed.some(p=>overlaps(b,p))&&!(dots&&dots.some(d=>d.nd!==nd&&overlaps(b,d.b)));
+  });
+  if(!spot){if(!force)return;spot=spots[0]}
+  const b=box(spot),x=spot[0],y0=b[1]+1;
+  placed.push(b);labelHits.push({nd,b});
+  ctx.font=font;ctx.textAlign=spot[2];ctx.globalAlpha=alpha;
+  ctx.strokeStyle=T.bg;ctx.lineWidth=3;
+  lines.forEach((l,i)=>ctx.strokeText(l,x,y0+i*lh));
+  ctx.fillStyle=color;
+  lines.forEach((l,i)=>ctx.fillText(l,x,y0+i*lh));
+}
+
+/* ========================= INTERACTION ========================= */
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const[wx,wy]=s2w(e.offsetX,e.offsetY);
+  const f=e.deltaY<0?1.12:1/1.12;
+  view.z=Math.min(4,Math.max(MIN_Z,view.z*f));autoFit=false;
+  const nx=(e.offsetX-CXP())/view.z+view.x,ny=(e.offsetY-CYP())/view.z+view.y;
+  view.x+=wx-nx;view.y+=wy-ny;
+  invalidate();
+},{passive:false});
+
+cv.addEventListener('mousedown',e=>{
+  if(e.button!==0)return;   /* right-click opens the pathway overlay (contextmenu), it neither drags nor selects */
+  const nd=pick(e.offsetX,e.offsetY);
+  if(nd){drag=nd}
+  else{panDrag={sx:e.offsetX,sy:e.offsetY,vx:view.x,vy:view.y};cv.style.cursor='grabbing'}
+  moved=0;
+});
+window.addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect();
+  const mx=e.clientX-r.left,my=e.clientY-r.top;
+  if(drag){
+    const[wx,wy]=s2w(mx,my);
+    drag.x=wx;drag.y=wy;drag.vx=0;drag.vy=0;drag.pinned=true;moved++;
+    settled=0;invalidate();return;
+  }
+  if(panDrag){
+    view.x=panDrag.vx-(mx-panDrag.sx)/view.z;autoFit=false;
+    view.y=panDrag.vy-(my-panDrag.sy)/view.z;
+    moved++;invalidate();return;
+  }
+  const h=e.target===cv?pick(mx,my):null;
+  if(h!==hovered){hovered=h;invalidate()}
+  cv.style.cursor=hovered?'pointer':'grab';
+});
+window.addEventListener('mouseup',e=>{
+  if(drag){
+    if(moved<=3)select(drag);
+    drag.pinned=false;drag=null;invalidate();
+  }else if(panDrag){
+    if(moved<=3&&e.target===cv)select(null);
+    panDrag=null;cv.style.cursor='grab';
+  }
+});
+/* touch (phones, tablets): one finger drags a point or pans the map, two fingers pinch-zoom and pan, a tap
+   selects (a tap on empty map clears), and a long press on a compound opens its pathway graph, as right-click
+   does with a mouse. The canvas keeps every touch to itself (touch-action:none plus preventDefault), so the page
+   neither scrolls nor zooms under the map and no emulated mouse events follow. Taps get a wider hit radius. */
+const TAP_SLOP=8,LONG_PRESS=550,TOUCH_HIT=16;
+/* a touch-first device (phone, tablet): the overview's how-to line names the touch gestures instead */
+const TOUCH_UI=matchMedia('(hover:none) and (pointer:coarse)').matches;
+let tch=null;   /* the gesture in progress: {x,y,vx,vy,nd,moved,lp} for one finger, {pinch,d0,z0,w} for two */
+const tpt=t=>{const r=cv.getBoundingClientRect();return[t.clientX-r.left,t.clientY-r.top]};
+function touchRelease(){
+  if(tch)clearTimeout(tch.lp);
+  if(drag){drag.pinned=false;drag=null;invalidate()}
+}
+cv.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  touchRelease();
+  if(e.touches.length>=2){   /* a second finger turns any one-finger gesture into a pinch */
+    const a=tpt(e.touches[0]),b=tpt(e.touches[1]);
+    tch={pinch:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z0:view.z,w:s2w((a[0]+b[0])/2,(a[1]+b[1])/2)};
+    autoFit=false;return;
+  }
+  const[x,y]=tpt(e.touches[0]),nd=pick(x,y,TOUCH_HIT);
+  tch={x,y,vx:view.x,vy:view.y,nd,moved:false};
+  if(nd&&nd.k==='prod')tch.lp=setTimeout(()=>{tch=null;openPathway(nd)},LONG_PRESS);
+},{passive:false});
+cv.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  if(!tch)return;
+  if(tch.pinch){
+    if(e.touches.length<2)return;
+    const a=tpt(e.touches[0]),b=tpt(e.touches[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    view.z=Math.min(4,Math.max(MIN_Z,tch.z0*Math.hypot(a[0]-b[0],a[1]-b[1])/tch.d0));
+    /* the map point that was under the fingers' midpoint stays under it */
+    view.x=tch.w[0]-(mx-CXP())/view.z;view.y=tch.w[1]-(my-CYP())/view.z;
+    invalidate();return;
+  }
+  const[x,y]=tpt(e.touches[0]);
+  if(!tch.moved){
+    if(Math.hypot(x-tch.x,y-tch.y)<TAP_SLOP)return;   /* finger jitter is still a tap */
+    tch.moved=true;clearTimeout(tch.lp);
+  }
+  if(tch.nd){
+    const[wx,wy]=s2w(x,y);drag=tch.nd;
+    drag.x=wx;drag.y=wy;drag.vx=0;drag.vy=0;drag.pinned=true;settled=0;
+  }else{view.x=tch.vx-(x-tch.x)/view.z;view.y=tch.vy-(y-tch.y)/view.z;autoFit=false}
+  invalidate();
+},{passive:false});
+function touchEnd(e){
+  e.preventDefault();
+  if(!tch||e.touches.length)return;   /* a pinch ends when its last finger lifts */
+  const t=tch;touchRelease();tch=null;
+  if(e.type==='touchend'&&!t.pinch&&!t.moved)select(t.nd||null);
+}
+cv.addEventListener('touchend',touchEnd,{passive:false});
+cv.addEventListener('touchcancel',touchEnd,{passive:false});
+window.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!pwO.hidden){closePathway();return}
+  /* an open Vendors ▾ / Export ▾ menu takes the first Esc (as Pages ▾ does), so it does not also wipe the
+     search and selection; focus inside the menu goes back to its button */
+  const menus=document.querySelectorAll('#vendPanel.open,#expPanel.open');
+  if(menus.length){
+    menus.forEach(p=>{
+      if(p.contains(document.activeElement))p.previousElementSibling.focus();
+      p.classList.remove('open');
+    });
+    return;
+  }
+  select(null);q.value='';searchQ='';deepHit.clear();updateSidebar();
+});
+
+/* ===================== PATHWAY OVERLAY (right-click) =====================
+   Right-clicking a compound (on the map or in the sidebar) opens pathways.html for it (embed mode: graph and
+   detail panel only) nearly fullscreen over the map. Esc or a click on the dimmed margin returns to the map as
+   it was; right-click never selects. The frame stays loaded, so reopening only switches compound. */
+const pwO=document.getElementById('pwOverlay'),pwF=document.getElementById('pwFrame');
+let pwLoaded=false,pwBack=null,pwWant=null;
+/* a reopen sent while the frame is still on its first load reaches no listener and is lost (the overlay would
+   show the first compound); once the frame has loaded, resend the latest request. pathways.html ignores a
+   pw-go for the compound and search it already shows, so this is harmless when nothing changed */
+pwF.addEventListener('load',()=>{if(pwWant)pwF.contentWindow.postMessage(pwWant,'*')});
+function openPathway(nd){
+  const theme=document.documentElement.dataset.theme==='light'?'light':'dark',ui=uiLarge()?'large':'compact';
+  // the overlay inherits the map's current search term (condition deep search included), so a condition
+  // search on the map lands pre-highlighted inside the graph (IDEAS §3 small mechanics)
+  pwWant={type:'pw-go',id:nd.id,q:searchQ,theme,ui};
+  if(pwLoaded)pwF.contentWindow.postMessage(pwWant,'*');
+  else{pwF.src='pathways.html?embed=1&theme='+theme+'&ui='+ui+(searchQ?'&q='+encodeURIComponent(searchQ):'')+'#'+encodeURIComponent(nd.id);pwLoaded=true}
+  pwBack=document.activeElement;
+  pwO.hidden=false;hovered=null;sideHover=null;invalidate();
+  setTimeout(()=>pwF.focus(),0);
+}
+function closePathway(){
+  if(pwO.hidden)return;
+  pwO.hidden=true;
+  if(pwBack&&pwBack.focus)pwBack.focus();
+}
+window.addEventListener('message',e=>{
+  if(e.source===pwF.contentWindow&&(e.data||{}).type==='pw-close')closePathway();
+});
+pwO.addEventListener('click',e=>{if(e.target===pwO)closePathway()});
+cv.addEventListener('contextmenu',e=>{
+  const nd=pick(e.offsetX,e.offsetY);
+  if(nd&&nd.k==='prod'){e.preventDefault();openPathway(nd)}
+});
+side.addEventListener('contextmenu',e=>{
+  const r=e.target.closest('.row[data-id]'),nd=r&&byId[r.dataset.id];
+  if(nd&&nd.k==='prod'){e.preventDefault();openPathway(nd)}
+});
+function pick(mx,my,slop=7){   /* slop: extra hit radius in screen px (a finger gets more than a cursor) */
+  const[wx,wy]=s2w(mx,my);
+  let best=null,bd=1e9;
+  for(const nd of nodes){
+    if(nd.hidden)continue;
+    const d=Math.hypot(nd.x-wx,nd.y-wy);
+    if(d<(sr(nd)+slop)/view.z&&d<bd){best=nd;bd=d}
+  }
+  if(best)return best;
+  for(const h of labelHits){const b=h.b;if(mx>=b[0]&&mx<=b[2]&&my>=b[1]&&my<=b[3])return h.nd}
+  return null;
+}
+
+/* search — two layers: "named matches" (the compound's own name or mechanism text, exactly as before) and,
+   when pathways/data/terms.js is present, compounds whose extracted pathway graph mentions the query in a
+   condition/effect node (indication, adverse effect, clinical effect, phenotype). The map lights both layers;
+   named matches additionally get an amber ring, and the sidebar splits the two groups. */
+const TERMS=window.PATHWAYS_TERMS||{};
+const deepHit=new Map();   /* compound id -> matched condition/effect labels (lowercase) */
+function recomputeDeep(){
+  deepHit.clear();
+  if(!searchQ)return;
+  for(const p of P){
+    if(match(byId[p.id]))continue;   /* already a named match */
+    const t=TERMS[p.id];if(!t)continue;
+    const labels=t.split(' | ').filter(l=>l.includes(searchQ));
+    if(labels.length)deepHit.set(p.id,labels);
+  }
+}
+const mapMatch=nd=>match(nd)||deepHit.has(nd.id);
+const deepList=()=>[...deepHit.keys()].sort((a,b)=>byName(byId[a],byId[b])).map(id=>byId[id]).filter(Boolean);
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{searchQ=q.value.trim().toLowerCase();searchCard=false;recomputeDeep();updateSidebar()});
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&searchQ){
+    const m=matchList(),first=m[0]||deepList()[0];
+    if(first){select(first);if(!first.hidden)centerOn(first)}
+  }
+});
+/* best matches first: name starts with the query, then name contains it, then description only; A–Z within each */
+function matchList(){
+  if(!searchQ)return[];
+  const rank=nd=>{const n=nd.n.toLowerCase();return n.startsWith(searchQ)?0:n.includes(searchQ)?1:2};
+  return nodes.filter(nd=>match(nd)).sort((a,b)=>rank(a)-rank(b)||byName(a,b));
+}
+function match(nd){return !!searchQ&&nd.hay.includes(searchQ)}
+
+/* vendor visibility menu — every vendor ON by default (persisted) */
+(function(){
+  const btn=document.getElementById('vendBtn'),panel=document.getElementById('vendPanel');
+  function renderPanel(){
+    panel.innerHTML=VENDORS.map(v=>{
+      const n=P.filter(x=>x.v.split(' ').includes(v.id)).length;
+      return '<label class="vrow'+(visibleV[v.id]?'':' off')+'"><input type="checkbox" data-vend="'+v.id+'"'+(visibleV[v.id]?' checked':'')+'><span class="dot" style="background:'+vcol(v.id)+'"></span><span class="nm">'+esc(v.n)+'</span><span class="cnt">'+n+'</span></label>';
+    }).join('')+
+    '<button id="vendReset">Reset to default (all vendors)</button>';
+    panel.querySelectorAll('input[data-vend]').forEach(cb=>{
+      cb.addEventListener('change',()=>{
+        visibleV[cb.getAttribute('data-vend')]=cb.checked;
+        cb.closest('.vrow').classList.toggle('off',!cb.checked);
+        saveVis();applyVisibility();updateSidebar();
+      });
+    });
+    document.getElementById('vendReset').addEventListener('click',()=>{
+      VENDORS.forEach(v=>{visibleV[v.id]=DEFAULT_VIS[v.id]!==false});
+      saveVis();renderPanel();applyVisibility();updateSidebar();
+    });
+  }
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    panel.classList.toggle('open');
+    if(panel.classList.contains('open'))renderPanel();
+  });
+  document.addEventListener('click',e=>{
+    const w=document.getElementById('vendWrap');
+    if(w&&!w.contains(e.target))panel.classList.remove('open');
+  });
+})();
+
+document.getElementById('typeSel').addEventListener('change',e=>{
+  typeF=e.target.value;applyVisibility();updateSidebar();
+});
+const colorSel=document.getElementById('colorSel');
+colorSel.value=colorBy;
+colorSel.addEventListener('change',()=>{
+  colorBy=colorSel.value;
+  try{localStorage.setItem('vm-colorby',colorBy)}catch(_){}
+  updateSidebar();
+});
+
+/* ========================= EXPORT (current view) ========================= */
+/* The current view = the items on the map right now: every P item not hidden by the vendor toggles and the
+   type filter; with an active search, only the search-selected set — named matches (the amber-ringed dots)
+   plus, when present, the "In their pathway graphs" group. Item rows mirror pathways/items.json's field
+   names and derivations (tools/build-manifest.mjs: kind, pipelineStage, vendors/families display names,
+   mapNote). CSV is RFC 4180 (a field is quoted when it contains a comma, quote or newline; quotes double).
+   No libraries, no network: Blob + object URL + a temporary download anchor. */
+const csvCell=v=>{const s=String(v==null?'':v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+function exportRow(nd){
+  return {
+    id:nd.id, name:nd.n,
+    kind:nd.st?'mechanism-class':'compound',
+    status:nd.s,
+    pipelineStage:nd.st||null,
+    unverified:!!nd.fl, vendorDesigned:!!nd.dg,
+    vendors:nd.v.map(id=>VEND[id].n),
+    families:nd.c.map(cid=>CATN[cid].n),
+    mapNote:nd.d||''
+  };
+}
+function exportItems(){
+  return P.map(p=>byId[p.id]).filter(nd=>!nd.hidden&&(!searchQ||match(nd)||deepHit.has(nd.id)));
+}
+function exportPayload(){
+  const items=exportItems();
+  return {
+    exported_from:'vendor-map.html',
+    filters:{
+      vendors_visible:VENDORS.filter(v=>visibleV[v.id]).map(v=>v.id),
+      type:typeF,
+      search:searchQ||null,
+      counts:{
+        rendered:P.map(p=>byId[p.id]).filter(nd=>!nd.hidden).length,
+        exported:items.length
+      }
+    },
+    items:items.map(exportRow)
+  };
+}
+function exportCsv(){
+  const head=['id','name','kind','status','pipeline_stage','unverified','vendor_designed','vendors','families','map_note'];
+  const lines=[head.join(',')].concat(exportItems().map(nd=>{
+    const r=exportRow(nd);
+    return [r.id,r.name,r.kind,r.status,r.pipelineStage||'',r.unverified,r.vendorDesigned,
+      r.vendors.join(';'),r.families.join(';'),r.mapNote].map(csvCell).join(',');
+  }));
+  return lines.join('\r\n');
+}
+function downloadFile(name,text,mime){
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+(function(){
+  const btn=document.getElementById('expBtn'),panel=document.getElementById('expPanel');
+  btn.addEventListener('click',e=>{e.stopPropagation();panel.classList.toggle('open')});
+  document.addEventListener('click',e=>{const w=document.getElementById('expWrap');if(w&&!w.contains(e.target))panel.classList.remove('open')});
+  document.getElementById('expCsvBtn').addEventListener('click',()=>{panel.classList.remove('open');downloadFile('vendor-map-view.csv',exportCsv(),'text/csv')});
+  document.getElementById('expJsonBtn').addEventListener('click',()=>{panel.classList.remove('open');downloadFile('vendor-map-view.json',JSON.stringify(exportPayload(),null,2),'application/json')});
+})();
+/* page-global builders, exposed for tools/test-export-browser.mjs */
+window.vmExportPayload=exportPayload;
+window.vmExportCsv=exportCsv;
+
+function applyVisibility(){
+  for(const nd of nodes){
+    if(nd.k==='prod'){
+      nd.hidden=!nd.v.some(v=>visibleV[v])
+        ||(typeF==='pipe'&&!nd.st)
+        ||(typeF==='prod'&&!!nd.st)
+        ||(typeF==='flag'&&!nd.fl);
+    }else if(nd.k==='ven'){
+      nd.hidden=!visibleV[nd.vendor];
+    }
+  }
+  /* families with no visible members disappear entirely */
+  for(const cid in catNode){
+    const cn=catNode[cid];
+    let visible=false;
+    for(const nd of nodes){if(nd.k==='prod'&&!nd.hidden&&nd.c.includes(cid)){visible=true;break}}
+    cn.hidden=!visible;
+  }
+  if(selected&&selected.hidden)select(null);
+  settled=0;invalidate();   /* let newly shown points settle into place */
+}
+/* UI size: compact (the original, default) or large — a wider side panel with bigger text, plus panel-row hover
+   highlighting on the map. Remembered under 'va-ui' (the pathway page uses the same key). */
+const uiBtn=document.getElementById('uiBtn');
+const uiLarge=()=>document.documentElement.dataset.ui==='large';
+function applyUi(large){
+  const h=document.documentElement;
+  if(large)h.dataset.ui='large';else delete h.dataset.ui;
+  uiBtn.classList.toggle('on',large);uiBtn.setAttribute('aria-pressed',String(large));
+  uiBtn.title=large?'Large UI: bigger panel text; hovering a panel row highlights it on the map. Click for the compact (original) UI.'
+    :'Compact UI (original). Click for the large UI: bigger panel text, and hovering a panel row highlights it on the map.';
+  sideHover=null;resize();if(autoFit)fitView();
+}
+try{applyUi(localStorage.getItem('va-ui')==='large')}catch(_){applyUi(false)}
+uiBtn.addEventListener('click',()=>{
+  const l=!uiLarge();applyUi(l);
+  try{localStorage.setItem('va-ui',l?'large':'compact')}catch(_){}
+});
+/* the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it */
+document.getElementById('thmBtn').addEventListener('click',()=>{
+  vaSetTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  readTheme();updateSidebar();
+});
+
+/* ========================= SIDEBAR ========================= */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* wrap every occurrence of the search term in <mark> (the only tag introduced, so it stays safe). The term is
+   found in the raw text and each piece is escaped afterwards: matching after escaping would let a query such as
+   "a", "amp" or "t" land inside an entity (&amp; &lt; &quot;) and print it as literal text */
+const markText=s=>{
+  s=String(s==null?'':s);
+  if(!searchQ)return esc(s);
+  /* a capture group keeps the matches in split()'s output, at the odd indexes */
+  return s.split(new RegExp('('+searchQ.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'))
+    .map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+};
+const ICON='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.8 14H1.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.8v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const CLOSE='<button class="x" data-close title="Back to overview (Esc)" aria-label="Back to overview">×</button>';
+function statusHtml(s){
+  const t=cap(ST[s]||s);
+  return ALERT[s]?'<span class="al '+ALERT[s]+'">'+ICON+t+'</span>':t;
+}
+function dotHtml(cols,hollow){
+  if(hollow||!cols.length)return '<span class="dot" style="box-shadow:inset 0 0 0 1.5px '+(cols[0]||'var(--muted)')+'"></span>';
+  const bg=cols.length===1?cols[0]:'conic-gradient('+cols.map((c,i)=>c+' '+(i*100/cols.length)+'% '+((i+1)*100/cols.length)+'%').join(',')+')';
+  return '<span class="dot" style="background:'+bg+'"></span>';
+}
+const byFam=()=>colorBy==='family';
+/* family swatch: its color while dots are colored by family, neutral gray otherwise */
+const diaHtml=cid=>'<span class="dia"'+(byFam()?' style="background:'+fcol(cid)+'"':'')+'></span>';
+/* sorting: names ignore a leading "(−)-" / "(RAC)-" prefix and compare numbers naturally */
+const sortKey=s=>s.replace(/^\([^)]*\)-?\s*/,'');
+const byName=(a,b)=>sortKey(a.n).localeCompare(sortKey(b.n),undefined,{numeric:true,sensitivity:'base'});
+const VCOUNT={};P.forEach(p=>p.v.split(' ').forEach(id=>VCOUNT[id]=(VCOUNT[id]||0)+1));
+/* vendors: the ones on the map first, then by how many items they sell */
+const vendorOrder=()=>VENDORS.map(v=>v.id).sort((a,b)=>(visibleV[b]?1:0)-(visibleV[a]?1:0)||VCOUNT[b]-VCOUNT[a]);
+/* list rows use one-word statuses; only the alert icon keeps its color (the compound card has the full wording) */
+const ST_ROW={approved:'approved',clinical:'clinical',preclinical:'preclinical',tool:'research tool',natural:'natural',supplement:'supplement',withdrawn:'withdrawn',vendor:'unverified'};
+const rowStatus=nd=>(ALERT[nd.s]?'<span class="al '+ALERT[nd.s]+'">'+ICON+'</span>':'')+(nd.st?'pipeline':ST_ROW[nd.s]||esc(nd.s));
+/* lead=false drops the marker where every row in the list would carry the same one; lead='vendor' forces vendor dots */
+function row(nd,right,lead=true){
+  lead=!lead?'':nd.k==='ven'?dotHtml([vcol(nd.vendor)]):nd.k==='cat'?diaHtml(nd.cid):dotHtml(lead==='vendor'?vcols(nd):dotCols(nd),nd.fl);
+  if(right==null&&nd.k==='prod')right=rowStatus(nd);
+  /* while searching, show where the term matched: a snippet of the mechanism text, or the pathway-graph
+     condition/effect labels that contain it for the deep group */
+  let snip='';
+  if(searchQ&&nd.k==='prod'){
+    const labs=deepHit.get(nd.id);
+    if(labs)snip='<span class="snip">'+esc(labs.slice(0,3).map(l=>cap(l)).join(' · '))+(labs.length>3?' …':'')+'</span>';
+    else{
+      const i=(nd.d||'').toLowerCase().indexOf(searchQ);
+      if(i>=0){const s0=Math.max(0,i-42),s1=Math.min(nd.d.length,i+searchQ.length+42);
+        snip='<span class="snip">'+(s0>0?'…':'')+markText(nd.d.slice(s0,s1))+(s1<nd.d.length?'…':'')+'</span>'}
+    }
+  }
+  return '<div class="row'+(nd.hidden?' off':'')+'" data-id="'+esc(nd.id)+'">'+lead+'<span class="nm">'+markText(nd.n)+snip+'</span>'+(right!=null?'<span class="st">'+right+'</span>':'')+'</div>';
+}
+function bindRows(){
+  side.querySelectorAll('.row').forEach(r=>{
+    r.addEventListener('click',()=>{
+      const nd=byId[r.dataset.id]||nodes.find(n=>n.id===r.dataset.id);
+      if(nd){select(nd);if(!nd.hidden)centerOn(nd)}
+    });
+  });
+  side.querySelectorAll('[data-sel]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const nd=nodes.find(n=>n.id===el.dataset.sel);
+      if(nd)select(nd);
+    });
+  });
+  const x=side.querySelector('[data-close]');
+  if(x)x.addEventListener('click',()=>select(null));
+  const back=side.querySelector('[data-results]');
+  if(back)back.addEventListener('click',()=>{searchCard=false;updateSidebar();side.scrollTop=0});
+}
+/* hovering a sidebar row (vendor, family or compound) or a vendor/family link on a compound card
+   focuses that node on the map, exactly as hovering it on the canvas does */
+side.addEventListener('mouseover',e=>{
+  if(!uiLarge()){sideHover=null;return}   /* a large-UI feature; the compact (original) UI has no panel hover */
+  const el=e.target.closest('.row[data-id],[data-sel]');
+  const id=el&&(el.dataset.id||el.dataset.sel);
+  const h=id?byId[id]||nodes.find(n=>n.id===id)||null:null;
+  if(h!==sideHover){sideHover=h;invalidate()}
+});
+side.addEventListener('mouseleave',()=>{if(sideHover){sideHover=null;invalidate()}});
+/* watchlist ("Not on the map") open state survives sidebar re-renders: theme/color/filter toggles and card
+   selection rebuild #side from scratch, and the section would otherwise snap shut on every one of them */
+let wlOpen=false;
+side.addEventListener('toggle',e=>{if(e.target.id==='wl')wlOpen=e.target.open},true);
+/* pipeline.html lane anchors are 'lane-' + this slug of the stage name (its own slug(), kept identical) */
+const laneSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'stage';
+function prodHtml(nd){
+  const flags=[];
+  if(nd.fl&&nd.s!=='vendor')flags.push('unverified identification');
+  if(nd.dg)flags.push('vendor-designed');
+  const vend=nd.v.map(id=>'<span class="lnk" data-sel="v_'+id+'">'+dotHtml([vcol(id)])+esc(VEND[id].n)+'</span>').join('<br>');
+  const fam=nd.c.map(cid=>'<span class="lnk" data-sel="c_'+cid+'">'+(byFam()?diaHtml(cid):'')+esc(CATN[cid].n)+'</span>').join('<br>');
+  /* an item can be opened while it is off the map (a link to vendor-map.html#<id>, or a row on a hidden
+     vendor's card): say so and why, as the vendor card does for a hidden vendor */
+  const off=!nd.hidden?'':nd.v.some(id=>visibleV[id])
+    ?'Hidden on the map by the item filter ('+esc(document.querySelector('#typeSel option:checked').textContent)+')'
+    :'Hidden on the map · '+(nd.v.length>1?'its vendors are':'its vendor is')+' switched off under Vendors ▾';
+  return CLOSE+'<h2>'+markText(nd.n)+'</h2>'+
+    (off?'<div class="sub">'+off+'</div>':'')+
+    '<dl class="meta">'+
+      '<dt>Status</dt><dd>'+statusHtml(nd.s)+'</dd>'+
+      (flags.length?'<dt>Flag</dt><dd><span class="al warn">'+ICON+cap(flags.join(' · '))+'</span></dd>':'')+
+      (nd.st?'<dt>Pipeline</dt><dd><a class="lnk" href="pipeline.html#lane-'+laneSlug(nd.st)+'" title="This stage’s lane on the pipeline board">'+esc(nd.st)+' stage →</a></dd>':'')+
+      '<dt>Sold by</dt><dd>'+vend+'</dd>'+
+      '<dt>'+(nd.c.length>1?'Families':'Family')+'</dt><dd>'+fam+'</dd>'+
+    '</dl>'+
+    '<div class="k">Pharmacodynamics</div><div class="mech">'+markText(nd.d)+'</div>'+
+    '<p style="margin:10px 0 0"><a class="lnk" href="pathways.html#'+encodeURIComponent(nd.id)+'">Open pathway graph →</a></p>'+
+    '<p style="margin:6px 0 0"><a class="lnk" href="sweeps.html#compounds/'+encodeURIComponent(nd.id)+'" title="PubMed sweep excerpts and topics behind this item’s literature turn">Sweep excerpts →</a></p>'+
+    '<p class="note">Status reflects development reality, not vendor claims.</p>';
+}
+function vendorHtml(nd){
+  const v=VEND[nd.vendor];
+  const ps=P.filter(p=>p.v.split(' ').includes(nd.vendor)).map(p=>byId[p.id]);
+  const cov=CATS.map(c=>({c,n:ps.filter(p=>p.c.includes(c.id)).length}))
+    .filter(x=>x.n).sort((a,b)=>b.n-a.n||a.c.n.localeCompare(b.c.n));
+  /* items: grouped by primary family in the coverage order (matching their dot colors), else A–Z */
+  const fr={};cov.forEach((x,i)=>fr[x.c.id]=i);
+  const items=ps.sort(byFam()?(a,b)=>fr[a.c[0]]-fr[b.c[0]]||byName(a,b):byName);
+  return CLOSE+'<h2>'+dotHtml([vcol(nd.vendor)]).replace('class="dot"','class="dot lg"')+esc(v.n)+'</h2>'+
+    '<div class="sub">'+ps.length+' items'+(visibleV[nd.vendor]?'':' · hidden on the map')+'</div>'+
+    '<div class="k">About</div><div class="mech">'+esc(v.desc)+'</div>'+
+    '<div class="k">Family coverage</div>'+cov.map(x=>row(catNode[x.c.id],x.n,byFam())).join('')+
+    '<div class="k">Items · '+(byFam()?'by family':'A–Z')+'</div>'+items.map(p=>row(p,null,byFam())).join('');
+}
+function catHtml(nd){
+  const c=CATN[nd.cid];
+  /* members grouped by vendor (in the sidebar's vendor order, shown by their vendor dots), then A–Z */
+  const vr={};vendorOrder().forEach((id,i)=>vr[id]=i);
+  const first=p=>Math.min(...p.v.map(id=>vr[id]));
+  const ps=P.filter(p=>p.c.split(' ').includes(nd.cid)).map(p=>byId[p.id]).sort((a,b)=>first(a)-first(b)||byName(a,b));
+  return CLOSE+'<h2>'+(byFam()?diaHtml(nd.cid):'')+esc(c.n)+'</h2>'+
+    '<div class="sub">'+ps.length+' items</div>'+
+    '<div class="k">Scope</div><div class="mech">'+esc(c.d)+'</div>'+
+    '<div class="k">Members · by vendor</div>'+ps.map(p=>row(p,null,'vendor')).join('');
+}
+/* ---- "Not on the map" (the watchlist): a collapsed <details> at the end of the overview. Group headers carry
+   entry counts; entries are label + smaller wrapping detail; alias-crosswalk rows read "alias → resolves to" plus
+   note. These rows have no map nodes, so they are plain text — deliberately not wired into the map's node search.
+   A corrected entry adds one line: the date, its sources, the wording it replaced and a link to its graph. ---- */
+const wlFix=e=>e.checked?'<div class="wld wlFix"><b>Corrected</b> '+esc(e.checked.on)+' from its graph’s note check ('+esc(e.checked.cites.join(', '))+') · was “'+esc(e.asked)+'” · <a class="lnk" href="pathways.html#'+encodeURIComponent(e.checked.graph)+'">graph →</a></div>':'';
+function watchlistHtml(){return '';
+  const total=WATCHLIST.reduce((a,g)=>a+g.entries.length,0);
+  return '<details id="wl"'+(wlOpen?' open':'')+'>'+
+    '<summary><span class="wlTw" aria-hidden="true">▸</span><span class="wlT">Not on the map</span><span class="wlBadge">'+total+'</span></summary>'+
+    '<p class="wlSub">Group-buy / sourcing watchlist — none of these entries is a map node.</p>'+
+    '<p style="margin:6px 0 0"><a class="lnk" href="pathways.html#w" title="Its compounds, run through the same four OpenEvidence turns as the map items">Watchlist pathway graphs →</a></p>'+
+    WATCHLIST.map(g=>
+      '<div class="wlG"><div class="k">'+esc(g.label)+' · '+g.entries.length+'</div>'+
+      g.entries.map(e=>e.alias!=null
+        ?'<div class="wlr"><div class="wln">'+esc(e.alias)+' <span class="wlArr">→</span> <span class="wlRes">'+esc(e.resolvesTo)+'</span></div>'+(e.note?'<div class="wld">'+esc(e.note)+'</div>':'')+'</div>'
+        :'<div class="wlr"><div class="wln">'+esc(e.label)+'</div>'+(e.detail?'<div class="wld">'+esc(e.detail)+'</div>':'')+wlFix(e)+'</div>'
+      ).join('')+
+      (g.note?'<div class="wld">'+esc(g.note)+'</div>':'')+
+      '</div>'
+    ).join('')+
+  '</details>';
+}
+function overviewHtml(){
+  const vend=vendorOrder().map(id=>row(vNode[id],visibleV[id]?VCOUNT[id]:'hidden · '+VCOUNT[id])).join('');
+  /* families by how many of their members are on the map, largest first */
+  const fams=CATS.filter(c=>!catNode[c.id].hidden).map(c=>{
+    let n=0;for(const m of catNode[c.id].nb)if(!m.hidden)n++;
+    return{c,n};
+  }).sort((a,b)=>b.n-a.n||a.c.n.localeCompare(b.c.n)).map(x=>row(catNode[x.c.id],x.n,byFam())).join('');
+  const off=VENDORS.filter(v=>!visibleV[v.id]).length;
+  const hub='<span class="dot hub" style="background:'+vcol('ec')+'"></span>Vendor — hover to see everything it sells';
+  const key=byFam()?[
+      dotHtml([fcol('glut')])+'Compound — color shows its mechanism family',
+      dotHtml([fcol('glut')],true)+'Unverified / vendor-only identification',
+      hub,
+      diaHtml('glut')+'Mechanism family (labeled around the rim)']
+    :[
+      dotHtml([vcol('ec')])+'Compound — color shows the vendor',
+      dotHtml([vcol('ec'),vcol('oc')])+'Sold by more than one vendor',
+      dotHtml([vcol('ec')],true)+'Unverified / vendor-only identification',
+      hub,
+      diaHtml('glut')+'Mechanism family (labeled around the rim)'];
+  return '<div class="k">Vendors</div>'+vend+
+    '<div class="k">Mechanism families</div>'+fams+
+    '<div class="k">Key</div>'+
+    '<div class="key">'+key.map(k=>'<div>'+k+'</div>').join('')+'</div>'+
+    '<p class="note">'+(TOUCH_UI
+      ?'Tap anything for details; press and hold a compound to open its pathway graph over the map. Pinch to zoom, drag to pan; names appear as you zoom in.'
+      :'Click anything for details; right-click a compound to open its pathway graph over the map. Scroll to zoom, drag to pan; names appear as you zoom in.')+
+      (off?' '+(off===1?'One more vendor is':off+' more vendors are')+' under Vendors ▾.':'')+'</p>'+
+    '<p class="note">Sources: six research-chemical stores, names withheld. '+P.filter(p=>p.fl).length+' items carry an unverified flag.</p>'+
+    watchlistHtml();
+}
+function updateSidebar(){
+  invalidate();   /* every sidebar-changing action (selection, search, theme, colors, filters) also changes the map */
+  if(searchQ&&!(selected&&searchCard)){
+    const m=matchList(),deep=deepList();
+    side.innerHTML='<div class="k">'+(m.length?m.length+' named match'+(m.length===1?'':'es'):'No named matches')+'</div>'+
+      m.slice(0,60).map(nd=>row(nd)).join('')+
+      (m.length>60?'<p class="note">… '+(m.length-60)+' more</p>':'')+
+      (deep.length?'<div class="k">In their pathway graphs · '+deep.length+'</div>'+
+        deep.slice(0,60).map(nd=>row(nd,'pathway')).join('')+
+        (deep.length>60?'<p class="note">… '+(deep.length-60)+' more</p>':'')+
+        '<p class="note">These compounds’ extracted pathway graphs mention “'+esc(searchQ)+'” in a condition/effect node (indication, adverse effect, clinical effect or phenotype). A click opens the compound; a right-click opens its pathway graph.</p>':'')+
+      (m.length?'<p class="note">Enter jumps to the first match.</p>':'');
+    bindRows();return;
+  }
+  if(!selected)side.innerHTML=overviewHtml();
+  else if(selected.k==='ven')side.innerHTML=vendorHtml(selected);
+  else if(selected.k==='cat')side.innerHTML=catHtml(selected);
+  else side.innerHTML=prodHtml(selected);
+  /* a card opened from the results list keeps a way back to that list */
+  if(searchQ)side.insertAdjacentHTML('afterbegin','<p style="margin:0 40px 12px 0"><span class="lnk" data-results>← Back to results for “'+esc(searchQ)+'”</span></p>');
+  bindRows();
+}
+function select(nd){
+  selected=nd;searchCard=!!nd;
+  updateSidebar();
+  side.scrollTop=0;
+  /* the address names the open item (vendor-map.html#<id>, the same ids as pathways.html#<id>), so a
+     reload or a link from another page reopens its card; replaceState keeps Back for leaving the page */
+  const h=nd&&nd.k==='prod'?'#'+encodeURIComponent(nd.id):'';
+  if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);
+}
+/* vendor-map.html#<item id> (pipeline board cards, sweep digests): open that item's card and center on it */
+function openFromHash(){
+  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(_){}
+  const nd=byId[id];
+  if(!nd){if(selected&&selected.k==='prod')select(null);return}   /* an emptied or unknown id closes the item card */
+  if(nd===selected)return;
+  if(!nd.hidden)centerOn(nd);   /* a hidden item has no dot to center on; its card says why it is hidden */
+  select(nd);
+}
+addEventListener('hashchange',openFromHash);
+
+document.getElementById('hdrStats').textContent=
+  VENDORS.length+' vendors · '+P.length+' items · '+CATS.length+' mechanism families';
+
+/* ========================= INIT ========================= */
+readTheme();
+resize();
+P.forEach(p=>{
+  const nd=byId[p.id];if(!nd)return;
+  const cn=catNode[nd.c[0]];
+  const a=Math.random()*Math.PI*2,rr=110+Math.random()*170;
+  nd.x=cn.x+Math.cos(a)*rr;nd.y=cn.y+Math.sin(a)*rr;
+});
+applyVisibility();
+for(let i=0;i<600&&settled<120;i++)step();   /* settle before the first paint so the map opens still */
+fitView();
+updateSidebar();
+openFromHash();
+invalidate();   /* first paint; frame() keeps stepping and drawing only while the physics settles */
+</script>
+</body>
+</html>

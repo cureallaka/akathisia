@@ -1,0 +1,27 @@
+{
+  "schema": "akawors-run-record/v0",
+  "run_id": "retrigger-dryrun-2026-10-19",
+  "spec_version": "retrigger-pass-spec-v0 (section 7.1)",
+  "scope": "n=30 kratom-class candidates only; no aggregate output published beyond this folder",
+  "extractor": "deterministic-lexer-v0 (no LLM in the write path; conservative defaults; uncertainty kept as data)",
+  "gates": {
+    "privacy": "pass - every excerpt_ref <=12 words (enforced in the schema gate); no raw ids beyond opaque refs; doc ids resolve only inside cureallaka/thought-experiments",
+    "schema": "pass - every record validated against data/akawors/episode.schema.json before write; a failure aborts the run",
+    "lexicon": "pass - tokens resolve only through the declared ALIASES table; unresolved routed to lexicon_gaps, never ad-hoc categories",
+    "role": "pass - trigger_agent_role === reported_suspicion on every record (schema const)",
+    "dedup": "pass - headline counts author-deduplicated within platform; doc-episode counts reported alongside",
+    "threshold": "pass - everything ships UNDERPOWERED (no count approaches 500 bounded / 5,000 pooled)",
+    "contagion": "pass - GLP-1 candidates carry earliest-narrative dates; label-arrival approximations declared in the run record, not recomputed",
+    "no_ranking": "pass - counts, contrasts, schema'd episodes only; no composite score, no ranking, no mechanism ranking"
+  },
+  "funnel": {
+    "candidates_in": 30,
+    "unresolved_count": 0
+  },
+  "defect_list": "reviewed separately in data/akawors/retrigger/dryrun/defect-list.md (owner-review artifact)",
+  "outputs": [
+    "episodes-dryrun.jsonl",
+    "counts-dryrun.json",
+    "contrast-dryrun.json"
+  ]
+}

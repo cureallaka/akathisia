@@ -1,0 +1,364 @@
+{
+ "patch_version": "1.1",
+ "compound": "Ecdysterone (20-hydroxyecdysone)",
+ "add_nodes": [
+  {
+   "id": "pn_no",
+   "label": "Nitric oxide (NO)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:16480",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "NO identified as a mediator of ecdysterone's cellular effects (NO donor/inhibitor experiments) in a mammalian cell study."
+  },
+  {
+   "id": "pn_erk",
+   "label": "ERK1/2 (MAPK)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:P28482",
+   "xrefs": {
+    "HGNC": "6871",
+    "second": "MAPK3"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "ERK activation reported as a mediator of ecdysterone-regulated cellular processes; a MAPK arm parallel to the PI3K/Akt axis already in the graph."
+  },
+  {
+   "id": "pn_mucositis",
+   "label": "Radiation-induced oral mucositis (attenuated)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "MedDRA": "Stomatitis / mucosal inflammation"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Ecdysterone attenuated early-stage radiation-induced oral mucositis in rats; presumed antioxidant/anti-inflammatory mechanism (links to existing anti-inflammatory/antioxidant branch)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p42",
+   "source": "ecd",
+   "target": "pn_no",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro cellular regulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mammalian cells",
+    "system": "cell culture, NO donor/inhibitor manipulation",
+    "citations": [
+     {
+      "id": "PMID:27448766",
+      "title": "Nitric Oxide and ERK mediates regulation of cellular processes by Ecdysterone",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NO shown to mediate ecdysterone's effects on cellular processes (anabolic/anti-diabetic/hepatoprotective attributed)."
+  },
+  {
+   "id": "p43",
+   "source": "pn_no",
+   "target": "pn_erk",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mammalian cells",
+    "system": "cell culture, ERK phosphorylation + inhibitor",
+    "citations": [
+     {
+      "id": "PMID:27448766",
+      "title": "Nitric Oxide and ERK mediates regulation of cellular processes by Ecdysterone",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NO and ERK jointly mediate ecdysterone signaling; ordering (NO upstream of ERK) is the study's proposed model."
+  },
+  {
+   "id": "p44",
+   "source": "pn_erk",
+   "target": "protsyn",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro anabolic signaling",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mammalian cells",
+    "system": "cell culture",
+    "citations": [
+     {
+      "id": "PMID:27448766",
+      "title": "Nitric Oxide and ERK mediates regulation of cellular processes by Ecdysterone",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "MAPK/ERK arm converges on the anabolic/proliferative output alongside PI3K/Akt/mTOR."
+  },
+  {
+   "id": "p45",
+   "source": "ecd",
+   "target": "pn_mucositis",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "radiation exposure, in vivo",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant / anti-inflammatory (inferred)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "radiation-induced oral mucositis model",
+    "citations": [
+     {
+      "id": "PMID:34237140",
+      "title": "Ecdysterone Attenuates the Development of Radiation-Induced Oral Mucositis in Rats at Early Stage",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Therapeutic effect consistent with the existing NF-κB/antioxidant anti-inflammatory branch; mechanism not dissected in the paper."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p36",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Efficacy of Oral 20-Hydroxyecdysone (BIO101), a MAS Receptor Activator, in Adults With Severe COVID-19 (COVA): A randomized, Placebo-Controlled, Phase 2/3 Trial",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:38545090",
+     "title": "Efficacy of oral 20-hydroxyecdysone (BIO101), a MAS receptor activator, in adults with severe COVID-19 (COVA): a randomized, placebo-controlled, phase 2/3 trial",
+     "year": 2024
+    }
+   ],
+   "reason": "Confirmed the identifier and exact title of the COVA phase 2/3 results paper (EClinicalMedicine 2024); citation id was previously null.",
+   "citations": [
+    {
+     "id": "PMID:38545090",
+     "title": "Efficacy of oral 20-hydroxyecdysone (BIO101), a MAS receptor activator, in adults with severe COVID-19 (COVA): a randomized, placebo-controlled, phase 2/3 trial",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p40",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Efficacy of Oral 20-Hydroxyecdysone (BIO101), a MAS Receptor Activator, in Adults With Severe COVID-19 (COVA): A randomized, Placebo-Controlled, Phase 2/3 Trial",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:38545090",
+     "title": "Efficacy of oral 20-hydroxyecdysone (BIO101), a MAS receptor activator, in adults with severe COVID-19 (COVA): a randomized, placebo-controlled, phase 2/3 trial",
+     "year": 2024
+    }
+   ],
+   "reason": "Same COVA results paper is the source of the hypokalaemia imbalance signal; adding the confirmed PMID.",
+   "citations": [
+    {
+     "id": "PMID:38545090",
+     "title": "Efficacy of oral 20-hydroxyecdysone (BIO101), a MAS receptor activator, in adults with severe COVID-19 (COVA): a randomized, placebo-controlled, phase 2/3 trial",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "pn_covid",
+   "field": "identity_status",
+   "from": "tentative",
+   "to": "verified",
+   "reason": "The COVA indication is now anchored to a confirmed, fully identified phase 2/3 RCT (PMID:38545090) plus its published protocol (PMID:33430924); the investigational use itself is established even though efficacy was not definitive.",
+   "citations": [
+    {
+     "id": "PMID:38545090",
+     "title": "Efficacy of oral 20-hydroxyecdysone (BIO101), a MAS receptor activator, in adults with severe COVID-19 (COVA): a randomized, placebo-controlled, phase 2/3 trial",
+     "year": 2024
+    },
+    {
+     "id": "PMID:33430924",
+     "title": "Testing the efficacy and safety of BIO101, for the prevention of respiratory deterioration, in patients with COVID-19 pneumonia (COVA study): a structured summary of a study protocol for a randomised controlled trial",
+     "year": 2021
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Aromatic-L-amino-acid decarboxylase (AADC/DOPA decarboxylase) and monoamine synthesis",
+   "detail": "PMID:1084837 shows 20E induces AADC/DOPA-decarboxylase in mosquito (Aedes aegypti), but in insects this enzyme drives cuticular sclerotization/tanning, not CNS monoamine synthesis; no mammalian data link 20E to dopamine/serotonin synthesis, so no edge added. This refines — but does not overturn — the prior 'no MAO/monoamine-enzyme' negative, which remains for mammals."
+  },
+  {
+   "topic": "Direct 20E effects on learning/memory acquisition",
+   "detail": "Correction to the prior neuropsychiatric negative: PMID:23858051 is a direct 20E study on aversive olfactory memory acquisition, but in honeybees (Apis mellifera) as an endogenous developmental hormone; invertebrate learning data do not transfer to a mammalian pharmacology graph, so no reward/memory edge was added from it. Mammalian nootropic edges remain anchored only to rodent models already in the patch."
+  },
+  {
+   "topic": "Innate-immune / antimicrobial-peptide gene regulation",
+   "detail": "PMID:19754738 shows 20E enhances diptericin/AMP gene expression via a defined cis-element, but in Drosophila mbn2 cells; insect innate-immunity transcriptional control does not transfer to mammals, so no edge added despite relevance to the anti-inflammatory theme."
+  },
+  {
+   "topic": "Psoriasis / topical nano-delivery efficacy",
+   "detail": "PMID:42797271 (20E-loaded niosomes for psoriasis) is a formulation-characterization and zebrafish (Danio rerio) toxicity study, not an efficacy study; it does not support an efficacy edge, so psoriasis was not added as an indication."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:34955298",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Reflexology/music therapy for burn-dressing pain and sleep; unrelated to ecdysterone (keyword collision, likely on 'BIO'/unrelated terms). No relevance."
+  },
+  {
+   "pmid": "PMID:33430924",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "COVA study protocol for BIO101 (20E) as a MAS-receptor activator in COVID-19. Not primary results, but confirms the investigational indication and its identifier; used only to upgrade pn_covid identity_status alongside the results paper, not to create a new efficacy edge."
+  },
+  {
+   "pmid": "PMID:25523124",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Hospital pharmacists' interventions on psychotropic prescribing; nothing to do with ecdysterone. Keyword collision."
+  },
+  {
+   "pmid": "PMID:38545090",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "The actual COVA phase 2/3 RCT results (EClinicalMedicine 2024). Confirms the previously null-id citation behind the severe-COVID-19 (p36) and hypokalaemia (p40) edges; revised both to carry the PMID and upgraded pn_covid identity_status."
+  },
+  {
+   "pmid": "PMID:23858051",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "20E modulates aversive olfactory memory acquisition, but in honeybees as an endogenous hormone. Invertebrate learning data do not transfer to a mammalian pharmacology graph; logged as a correction in searched_not_found."
+  },
+  {
+   "pmid": "PMID:1084837",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "20E induces aromatic-L-amino-acid decarboxylase in mosquito; insect AADC serves cuticular sclerotization, not CNS monoamine synthesis. Not transferable to mammalian neurotransmitter synthesis; logged in searched_not_found."
+  },
+  {
+   "pmid": "PMID:29895506",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Measures endogenous 20E as a molting hormone in a marine mysid exposed to tributyltin; concerns 20E as a biomarker, not its pharmacology. No edge."
+  },
+  {
+   "pmid": "PMID:19754738",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "20E enhances antimicrobial-peptide (diptericin) gene expression via a cis-element in Drosophila cells; insect innate immunity, not transferable to mammals."
+  },
+  {
+   "pmid": "PMID:27448766",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mammalian cell study identifying nitric oxide and ERK as mediators of ecdysterone-regulated cellular processes; supports new NO (p42) and ERK/MAPK (p43, p44) signaling branch parallel to PI3K/Akt, graded E4."
+  },
+  {
+   "pmid": "PMID:27824901",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sublethal insecticidal effects of β-ecdysterone on grape phylloxera (fecundity, population growth). Insect toxicology; no mammalian mechanism."
+  },
+  {
+   "pmid": "PMID:42797271",
+   "used": false,
+   "access": "title_only",
+   "reason": "20E-loaded niosomes for psoriasis: in vitro characterization + zebrafish toxicity only, not an efficacy study. Does not support an indication edge; logged in searched_not_found."
+  },
+  {
+   "pmid": "PMID:34237140",
+   "used": true,
+   "access": "title_only",
+   "reason": "Rat in vivo study showing ecdysterone attenuates radiation-induced oral mucositis; supports a new therapeutic edge (p45, E3) consistent with the existing anti-inflammatory/antioxidant branch."
+  },
+  {
+   "pmid": "PMID:41296471",
+   "used": false,
+   "access": "title_only",
+   "reason": "Multi-omics/Mendelian-randomization study of sleep and neurocognitive decline; does not study ecdysterone. No relevance."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

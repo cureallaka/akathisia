@@ -1,0 +1,129 @@
+{
+ "schema": "mechmap/p3a-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P3a brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P3a outputs, which are unchanged (constraint 12). Every change applies to P3a's existing extractions under a new registration (P3b); nothing is re-scored",
+ "sources_read": [
+  "runs/P3A/REPORT.md",
+  "runs/P3A/metrics.json",
+  "HANDOFF-2026-10-06b.md section 10 (LOG and final report)",
+  "store/r3/manifest.json, store/r3/gate.jsonl",
+  "runs/P3A/r3-judging/verdicts.jsonl",
+  "work/store-r3/quarantine.jsonl and work/store-r3/statements.jsonl (gitignored; read for names and counts only)",
+  "work/items/r3-judging.jsonl (gitignored; the renderings)",
+  "registry/r3-slice-v1.json, r3-readouts-v1.json, seeds-v1.json, drug-universe-v1.json, gate-v2.json, seats-v1.json",
+  "discovery/schema/g0/v3/MAINTAINER-DECISIONs-2026-10-05.json",
+  "https://openrouter.ai/api/v1/models and the endpoint lists of the candidate seats, read 2026-10-06"
+ ],
+ "error_analysis": {
+  "note": "read by the deciding session after the panel; counts are from the files above",
+  "extracted": 3425,
+  "admitted": 123,
+  "quarantined": 3300,
+  "quarantine_by_reason": {"UNRESOLVED_SUBJECT": 1805, "UNMAPPED_READOUT": 1125, "UNRESOLVED_OBJECT": 197, "UNRESOLVED_SUBJECT_PLACE": 39, "UNRESOLVED_OBJECT_PLACE": 35, "VALIDATION_M05": 32, "VARIABLE_WITHOUT_PLACE": 31, "AMBIGUOUS_SUBJECT": 21, "AMBIGUOUS_SUBJECT_PLACE": 5, "AMBIGUOUS_OBJECT": 4, "SITE_UNPARSED": 3, "STATE_WITHOUT_REGIMEN": 2, "AMBIGUOUS_OBJECT_PLACE": 1},
+  "unresolved_subject_by_kind": {"DRUG": 1405, "PROTEIN": 187, "CELL_POPULATION": 74, "SMALL_MOLECULE": 60, "PROTEIN_FAMILY_OR_COMPLEX": 45, "REGION": 34},
+  "unresolved_drug_subjects": {
+   "distinct_names": 354,
+   "most_frequent": ["quinpirole 104", "sulpiride 69", "cocaine 61", "caffeine 44", "nicotine 44", "apomorphine 32", "amphetamine 32", "SCH23390 31 (plus SCH 23390 14, SCH-23390 12)", "methamphetamine 26 (plus METH 13, MAP 8)", "SKF 38393 21 (plus SKF38393 11)", "olanzapine 16", "eticlopride 16", "6-OHDA 15 (plus 6-hydroxydopamine 13)"],
+   "abbreviations_left_as_written": ["HAL", "QNP", "PPX", "METH", "MAP", "AMPH"],
+   "design_error": "the slice's queries named seven D2 blockers; four of them (eticlopride, sulpiride, risperidone, olanzapine) are not among the 56 A-seed drugs the resolver used, so the drugs the slice was selected for could not be resolved. The error is the orchestration session's (r3-slice-v1.json), not the executor's"
+  },
+  "unresolved_receptor_and_marker_forms": ["D1R, D2Rs, D(2)-receptors, D2 DA-R, D-2, dopamine D(1)", "A(2A) receptors, A(2A)R, adenosine A(2A) receptor", "5-HT1A receptors, 5-HT2A receptors", "kappa opioid receptor, CB1R", "c-Fos, Fos-like immunoreactivity (FLI)", "dopamine transporter, substance P, enkephalin, prodynorphin, choline acetyltransferase", "DA (dopamine)"],
+  "adaptation_and_withdrawal": {
+   "ADAPTS_UP_or_ADAPTS_DOWN_extracted": 102,
+   "their_quarantine": {"UNRESOLVED_SUBJECT": 55, "UNRESOLVED_OBJECT": 33, "UNMAPPED_READOUT": 6, "UNRESOLVED_OBJECT_PLACE": 5, "VARIABLE_WITHOUT_PLACE": 3},
+   "states_in_quarantine": {"ADAPTED": 380, "EARLY_WITHDRAWAL": 168, "LATE_WITHDRAWAL": 5},
+   "reading": "the reading did capture adaptation and withdrawal findings; name resolution, not the reading, removed them"
+  },
+  "readouts": {
+   "unmapped_by_cause": {"NO_PHRASE": 905, "AS_SUBJECT": 118, "RELATION": 102},
+   "distinct_object_phrases_no_phrase": 574,
+   "in_two_or_more_pmids": 46,
+   "examples": ["locomotor activation", "motor activity", "spontaneous locomotor activity", "rearing", "turning behavior", "contralateral rotation", "stereotyped sniffing", "PPI", "AIMs", "locomotor depression", "motor freezing"]
+  },
+  "second_judge_abstentions": {
+   "r3_judging": "28 of 115 J2 answers were content-filter abstentions; J1 had SUPPORTED 18 of those, CANNOT_DETERMINE 6, NOT_SUPPORTED 4",
+   "calibration_v5": "13 of 60",
+   "r3_diagnostic": "3 of 24",
+   "pattern": "no drug, relation or level dominates (haloperidol 2 of its 27 items; regions, transmitters and receptors among the rest), as in G0 v2, where all 168 retries were filtered the same way"
+  },
+  "first_judge_unparseable": "8 of 115 J1 answers, after the second attempt",
+  "system_level": "VARIABLE_WITHOUT_PLACE rows are mostly molecular variables whose region the abstract did not state (for example a D2 level after haloperidol), not system variables"
+ },
+ "decisions": [
+  {
+   "id": "P3A-D1",
+   "question": "the gate",
+   "decision": "ACCEPT_OPEN (routes-v4.json)",
+   "rule": "R1-SIGNOR, R2 and R3 stay GATED: a statement from them enters a path only once the panel clears it; R1-ChEMBL and R1-UniProt-CA are traversed",
+   "caveat_kept": "the opening rule was changed after two calibrations failed the old recall bar; it was registered before calibration v5 and tested only on papers no earlier panel had judged"
+  },
+  {
+   "id": "P3A-D2",
+   "question": "is R3 enough for P5x's exploratory run",
+   "decision": "RUN_P5X_NOW_ON_STORE_R3; RE-RUN_ON_STORE_R3B_LATER",
+   "reason": "P5x's T2 condition holds (routes-v4 OPEN, store/r3 judged). Its gap register is part of the result: Q2 having no cleared input is itself a finding. The engine is deterministic, so a later run on the widened store costs only its on-demand judging",
+   "note": "P5x stopped after T0 and its T1 plan (2026-10-06T15:38Z); the maintainer resumes it"
+  },
+  {
+   "id": "P3A-D3",
+   "question": "the drug list",
+   "decision": "WIDEN_BY_RULE (r3-resolution-v2.json drugs), NOT_BY_HAND",
+   "rule": "after the 56 A-seeds and the 242 drugs of drug-universe-v1.json, a DRUG mention resolves to a ChEMBL compound whose preferred name or synonym equals it after normalisation (parent form; one parent or AMBIGUOUS); an abbreviation the paper defines is replaced by its long form first",
+   "reason": "1,407 drug mentions were unresolved, led by standard ligands and four of the slice's own query drugs (design error above). A rule over ChEMBL resolves them without choosing drugs after seeing results",
+   "not_resolved_on_purpose": "diets, lesions, stimulation and genotypes stay UNRESOLVED and are counted by class"
+  },
+  {
+   "id": "P3A-D4",
+   "question": "the other names",
+   "decision": "WIDEN_BY_RULE (r3-resolution-v2.json)",
+   "rule": "a receptor-nomenclature table (IUPHAR names to HGNC symbols), UniProt gene names and gene synonyms (reviewed human entries), expression-marker rows (c-Fos, FLI, enkephalin, substance P and others), brain regions by exact UBERON label or synonym under brain, cell populations by an MSN grammar, transmitter classes and 'neurons of <region>', transmitter abbreviations; every id is read from its source at T1",
+   "deferred": "loss-of-function subjects (knockouts, 'lack of A2A receptors'; about 50 rows), radioligand binding sites, behaviour as a cause (118 rows; relevant to relief by movement), places outside the brain"
+  },
+  {
+   "id": "P3A-D5",
+   "question": "readout matching",
+   "decision": "NO_FUZZY_OR_PARTIAL_MATCHING; NORMALISED_EXACT_MATCHING; TABLE_EXTENDED_BY_PANEL (r3-readouts-v2.json)",
+   "rule": "every unmatched object-side phrase from P3a whose subject resolves under resolution v2 is judged against each of the seven constructs (prompt readout-review-v2: same direction, opposite direction, or not a measure). A pair enters only when both judges give the same direction; a phrase entering for two or more constructs is AMBIGUOUS and unused",
+   "reason": "partial matching would map 'inhibition of locomotor activity' onto locomotor hyperactivity with the wrong sign; letting the panel judge each new phrase keeps the orchestration session from choosing mappings after seeing the data"
+  },
+  {
+   "id": "P3A-D6",
+   "question": "J2's content-filter abstentions under the both-judges rule",
+   "decision": "SUBSTITUTE_SEAT_S (seats-v2.json), CHOSEN_BY_ITS_OWN_GATE",
+   "rule": "S, from a fourth model family, judges exactly the items on which J2's answer is a content-filter abstention, and nothing else; R3 clears when J1 and J2 (or S in J2's place) both return SUPPORTED. J2's call is never retried and the item is never reworded. Candidates google/gemini-3.8-flash, then deepseek/deepseek-v4-pro-0813; S must pass the seat gate (calibration v5 and the R3 diagnostic, combined with J1's recorded verdicts) or no substitute is used",
+   "reason": "G0V3-D2's revisit trigger (more than 5% of a task's items J2-filtered) fired: 28 of 115 in R3 judging. The abstentions are not random noise but a fixed property of the items, so leaving them NOT_CLEARED removes a non-random fifth of the slice",
+   "also": "S judges P3a's 28 abstained R3 items; J1's recorded verdicts stand"
+  },
+  {
+   "id": "P3A-D7",
+   "question": "the R3 diagnostic's SIGN type",
+   "decision": "SIGN_CORRUPTIONS_ONLY_ON_SUPPORTS_STATEMENTS (va-v6.json)",
+   "reason": "both SIGN corruptions the judges cleared were swaps on NULL_RESULT statements, which stay 'not found' either way"
+  },
+  {
+   "id": "P3A-D8",
+   "question": "system-level variables (L5)",
+   "decision": "NO_CHANGE_NOW",
+   "reason": "paths may skip a level (SPEC §7), so an empty L5 blocks none of Q1 to Q3; the place rule stays because a variable without a place is ambiguous",
+   "later": "a SYSTEMIC place class (blood plasma, cerebrospinal fluid, whole body) when a slice needs one"
+  },
+  {
+   "id": "P3A-D9",
+   "question": "more reading",
+   "decision": "NONE_IN_P3B; DECIDE_AFTER_P3B_AND_P5X",
+   "reason": "the adaptation and withdrawal findings are already extracted; resolution is the bottleneck. A withdrawal-focused query (P3c) follows only if Q2 is still thin after P3b"
+  },
+  {
+   "id": "P3A-D10",
+   "question": "push",
+   "decision": "PUSH",
+   "how": "after the repository was confirmed private (unauthenticated API 404) and a secret scan of the outgoing commits found nothing"
+  },
+  {
+   "id": "P3A-D11",
+   "question": "the second pasted report (G0 v3 decisions: proposals as C-side SPECULATIVE edges, a J2 substitute seat, reviving T4)",
+   "decision": "ALREADY_DECIDED_2026-10-05 (discovery/schema/g0/v3/MAINTAINER-DECISIONs-2026-10-05.json); UNCHANGED",
+   "note": "the pasted text is G0 v3's final report of 2026-10-05, not P5x's. G0V3-D1 (22-edge comparator overlay, never facts) and G0V3-D3 (T4 deferred) stand. G0V3-D2's revisit condition is now met in the Mechanism Map's R3 panels; P3A-D6 answers it there. G0 v3 itself is finished and is not re-run"
+  }
+ ]
+}

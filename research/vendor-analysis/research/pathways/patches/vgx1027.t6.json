@@ -1,0 +1,565 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_cdk2",
+   "label": "Cyclin-dependent kinase 2 (CDK2)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:P24941",
+   "xrefs": {
+    "HGNC": "CDK2"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "GIT27 prevented LPS-induced CDK2 downregulation in podocytes in vitro and in vivo via TLR-pathway inhibition; preserved CDK2 is anti-apoptotic. New kinase node (PMID:26876672)."
+  },
+  {
+   "id": "pn_podocyte_apop",
+   "label": "Podocyte apoptosis",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006915",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "TLR-driven podocyte apoptosis reduced when GIT27 preserves CDK2; links the renal branch to glomerular injury (PMID:26876672)."
+  },
+  {
+   "id": "pn_ckd",
+   "label": "Non-diabetic / metabolic chronic kidney disease (high-fat-diet nephropathy, podocytopathy, free-light-chain tubulopathy)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Distinct from the db/db diabetic-nephropathy node (pn_dn): GIT27 slowed high-fat-diet kidney disease (PMID:26877948), protected podocytes (PMID:26876672) and reduced free-light-chain proximal-tubule cytokine injury (PMID:32544092). All preclinical (E3/E4)."
+  },
+  {
+   "id": "pn_hnscc",
+   "label": "Head and neck squamous cell carcinoma (HNSCC)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Parent VGX-1027 used as an inhibitor of macrophage-derived TNF-alpha/IL-1beta slowed HNSCC progression — an IMMUNOMODULATORY anti-tumor effect of the parent compound, mechanistically separate from the direct cytotoxicity of the GIT-27NO derivative (PMID:39726047)."
+  },
+  {
+   "id": "pn_breast_ca",
+   "label": "Luminal B breast cancer (immune evasion / CD8+ T-cell exhaustion)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "GIT27 used as a TLR-pathway tool: reduced cancer-cell invasion and relieved CD8+ T-cell exhaustion markers (PD-1/PRF1/GZMB) in vitro (PMID:41795804). In vitro only; tool-compound context."
+  },
+  {
+   "id": "pn_tbi",
+   "label": "Traumatic brain injury / post-traumatic cerebral edema",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "HP:0002181",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Pharmacological TLR4 inhibition with VGX-1027 attenuated the HMGB1-driven neuroinflammatory response and limited post-traumatic cerebral edema with a delayed, clinically implementable therapeutic window (PMID:24166800). Reinforces the neuroinflammation-lever framing via a direct TLR4 route."
+  },
+  {
+   "id": "pn_efferocytosis",
+   "label": "Macrophage efferocytosis (apoptotic-cell clearance)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0043277",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "A VGX-1027-loaded multi-modal microcarrier reprogrammed macrophage mitochondrial metabolism and activated efferocytosis; attribution to VGX-1027 alone is confounded by the composite delivery system (PMID:40319678)."
+  },
+  {
+   "id": "pn_bone",
+   "label": "Osteoporotic bone repair",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Osteoporotic bone-repair benefit of a VGX-1027-loaded microcarrier; delivery-system confound as above (PMID:40319678)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p20",
+   "source": "vgx1027",
+   "target": "pn_cdk2",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "LPS/TLR-driven podocyte injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TLR pathway inhibition (prevents LPS-induced CDK2 downregulation)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "podocytes in vitro and in vivo",
+    "citations": [
+     {
+      "id": "PMID:26876672",
+      "title": "Cyclin-dependent kinase 2 protects podocytes from apoptosis",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Net restoration of CDK2; indirect (TLR-pathway) rather than direct kinase binding."
+  },
+  {
+   "id": "p21",
+   "source": "pn_cdk2",
+   "target": "pn_podocyte_apop",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "LPS/TLR-driven podocyte injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "podocytes in vitro and in vivo",
+    "citations": [
+     {
+      "id": "PMID:26876672",
+      "title": "Cyclin-dependent kinase 2 protects podocytes from apoptosis",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.38,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preserved CDK2 is anti-apoptotic in podocytes."
+  },
+  {
+   "id": "p22",
+   "source": "pn_podocyte_apop",
+   "target": "pn_ckd",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "podocytopathy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "podocytes in vivo",
+    "citations": [
+     {
+      "id": "PMID:26876672",
+      "title": "Cyclin-dependent kinase 2 protects podocytes from apoptosis",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.28,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Podocyte loss drives glomerular/chronic kidney disease."
+  },
+  {
+   "id": "p23",
+   "source": "vgx1027",
+   "target": "pn_ckd",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high-fat-diet kidney disease",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "macrophage-targeted TLR inhibition (reduced TNF-alpha/IL-1beta/IL-10/IFN-gamma)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "high-fat-diet nephropathy",
+    "citations": [
+     {
+      "id": "PMID:26877948",
+      "title": "Effects of Toll-like receptor antagonist 4,5-dihydro-3-phenyl-5-isoxasole acetic acid on the progression of kidney disease in mice on a high-fat diet",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.42,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Distinct model from db/db diabetic nephropathy; also reconfirms macrophage IL-10 inhibition consistent with e17."
+  },
+  {
+   "id": "p24",
+   "source": "vgx1027",
+   "target": "cyto",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "free-light-chain (myeloma) proximal-tubule injury",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TLR2 + TLR4 + TLR6 blockade (STAT1/HMGB1/TLR axis)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "proximal tubule epithelial cells",
+    "citations": [
+     {
+      "id": "PMID:32544092",
+      "title": "Free light chains injure proximal tubule cells through the STAT1/HMGB1/TLR axis",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Independent corroboration that GIT-27 blocks TLR2/4/6 and reduces downstream cytokines."
+  },
+  {
+   "id": "p25",
+   "source": "cyto",
+   "target": "pn_hnscc",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "SPP1+ macrophage tumor microenvironment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "macrophage-derived TNF-alpha and IL-1beta",
+   "evidence": {
+    "grade": "E3",
+    "species": "human/mouse",
+    "system": "HNSCC in vitro and in vivo",
+    "citations": [
+     {
+      "id": "PMID:39726047",
+      "title": "SPP1+ macrophages promote head and neck squamous cell carcinoma progression by secreting TNF-alpha and IL-1beta",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "TNF-alpha/IL-1beta support tumor-cell proliferation and migration."
+  },
+  {
+   "id": "p26",
+   "source": "vgx1027",
+   "target": "pn_hnscc",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "parent VGX-1027 (immunomodulatory, NOT GIT-27NO)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "inhibition of macrophage-derived TNF-alpha and IL-1beta",
+   "evidence": {
+    "grade": "E3",
+    "species": "human/mouse",
+    "system": "HNSCC in vitro and in vivo",
+    "citations": [
+     {
+      "id": "PMID:39726047",
+      "title": "SPP1+ macrophages promote head and neck squamous cell carcinoma progression by secreting TNF-alpha and IL-1beta",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Parent-compound anti-tumor effect via cytokine blockade — mechanistically separate from the GIT-27NO direct-cytotoxicity branch (p13-p17)."
+  },
+  {
+   "id": "p27",
+   "source": "vgx1027",
+   "target": "pn_breast_ca",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "luminal B breast cancer, in vitro tool use",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TLR pathway inhibition (reduced CD8+ T-cell exhaustion, reduced invasion)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "breast cancer cell lines",
+    "citations": [
+     {
+      "id": "PMID:41795804",
+      "title": "SLC12A8 Drives Immune Evasion and Metastasis in Luminal B Breast Cancer by Inducing CD8+ T-Cell Exhaustion via the TLR Signaling Pathway",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tool-compound in vitro context; direction inferred from knockdown/GIT27 congruence."
+  },
+  {
+   "id": "p28",
+   "source": "vgx1027",
+   "target": "pn_tbi",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "traumatic brain injury, delayed dosing window",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TLR4 inhibition of the HMGB1-TLR4 neuroinflammatory axis",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "controlled cortical impact TBI model",
+    "citations": [
+     {
+      "id": "PMID:24166800",
+      "title": "High mobility group box protein-1 promotes cerebral edema after traumatic brain injury via activation of toll-like receptor 4",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.48,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct parent-compound TLR4 route; reinforces the neuroinflammation-lever theme with a delayed, clinically implementable therapeutic window."
+  },
+  {
+   "id": "p29",
+   "source": "vgx1027",
+   "target": "pn_efferocytosis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "VGX-1027-loaded mesoporous-silica/PLLA microcarrier",
+    "route": "implanted composite",
+    "dose_threshold": null
+   },
+   "via": "macrophage mitochondrial-metabolism reprogramming (delivery-system confounded)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "osteoporotic bone-repair model + macrophages",
+    "citations": [
+     {
+      "id": "PMID:40319678",
+      "title": "Multi-modal microcarriers reprogram mitochondrial metabolism and activate efferocytosis in macrophages for osteoporotic bone repair",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.22,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Effect cannot be cleanly attributed to VGX-1027 alone because the multi-modal microcarrier is itself bioactive."
+  },
+  {
+   "id": "p30",
+   "source": "pn_efferocytosis",
+   "target": "pn_bone",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "osteoporotic defect",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "osteoporotic bone-repair model",
+    "citations": [
+     {
+      "id": "PMID:40319678",
+      "title": "Multi-modal microcarriers reprogram mitochondrial metabolism and activate efferocytosis in macrophages for osteoporotic bone repair",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pro-resolution macrophage phenotype supports bone repair; delivery-system confound applies."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "VGX-1027/GIT27 effect on tumor-cell invasion (oral tongue SCC)",
+   "detail": "PMID:26426362 tested GIT27 directly and found it did NOT affect invasion of HSC-3 oral-tongue-SCC cells. This is a genuine negative for a direct anti-invasion effect, recorded so the negative is distinguishable from not looking; no edge added."
+  },
+  {
+   "topic": "VGX-1027/GIT27 in preimplantation-embryo autophagy",
+   "detail": "PMID:31453635 concerns IL-1beta-induced autophagy of mouse embryos; the excerpt gives no evidence that VGX-1027/GIT27 was the agent tested. Rejected as unverifiable for this compound."
+  },
+  {
+   "topic": "Correction to turn-3 podocyte negative (PMID:25950482)",
+   "detail": "The earlier searched_not_found entry flagged 'podocyte apoptosis prevented by blocking the TLR pathway' as title-only with the agent unverifiable. PMID:26876672 now confirms GIT27/VGX-1027 is a podocyte-protective TLR-pathway inhibitor (via CDK2), so the renal/podocyte branch is now supported (p20-p22); the earlier negative is superseded."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:40319678",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uses a VGX-1027-loaded microcarrier; supports macrophage efferocytosis/mitochondrial reprogramming and osteoporotic bone repair (p29-p30), but graded minor because the composite delivery system is itself bioactive and confounds attribution to VGX-1027."
+  },
+  {
+   "pmid": "PMID:26877948",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "GIT27 (4,5-dihydro-3-phenyl-5-isoxazole acetic acid) directly; slowed high-fat-diet kidney disease via macrophage TLR inhibition. Adds a non-diabetic metabolic-CKD branch (p23), distinct from db/db nephropathy, and reconfirms macrophage IL-10/TNF/IL-1beta/IFN-gamma suppression. E3."
+  },
+  {
+   "pmid": "PMID:26876672",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "GIT27 prevented LPS-induced CDK2 downregulation in podocytes in vitro and in vivo; supports a CDK2->anti-apoptosis renal mechanism (p20-p22) and resolves the earlier title-only podocyte paper. E3."
+  },
+  {
+   "pmid": "PMID:26426362",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "GIT27 tested directly but did NOT affect oral-tongue-SCC invasion — a negative result. Logged in searched_not_found; no edge."
+  },
+  {
+   "pmid": "PMID:39726047",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "VGX-1027 used as inhibitor of macrophage-derived TNF-alpha/IL-1beta slowed HNSCC progression; supports a parent-compound immunomodulatory anti-tumor edge (p25-p26), distinct from the GIT-27NO cytotoxic branch. E3."
+  },
+  {
+   "pmid": "PMID:41795804",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "GIT27 used as a TLR-pathway inhibitor reduced breast-cancer invasion and CD8+ T-cell exhaustion markers in vitro; supports a minor edge (p27). E4, tool-compound context."
+  },
+  {
+   "pmid": "PMID:32544092",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "GIT-27 countering TLR2/TLR4/TLR6 reduced cytokine responses in free-light-chain proximal-tubule injury; corroborates dual/triple-TLR blockade and adds a minor renal cytokine edge (p24). E4."
+  },
+  {
+   "pmid": "PMID:31453635",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "About IL-1beta-induced embryo autophagy; excerpt gives no confirmation that VGX-1027/GIT27 was tested. Rejected."
+  },
+  {
+   "pmid": "PMID:24166800",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Pharmacological VGX-1027 TLR4 inhibition attenuated HMGB1-driven neuroinflammation and limited post-traumatic cerebral edema; adds a direct TLR4 neuroinflammation/TBI edge with a delayed therapeutic window (p28). E3."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

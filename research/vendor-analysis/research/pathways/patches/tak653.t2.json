@@ -1,0 +1,753 @@
+{
+ "patch_version": "1.0",
+ "compound": "TAK-653 (osavampator / NBI-1065845)",
+ "add_nodes": [
+  {
+   "id": "pn_trkb",
+   "label": "TrkB (NTRK2) receptor",
+   "layer": 3,
+   "kind": "transducer",
+   "primary_id": "UniProt:Q16620",
+   "xrefs": {
+    "HGNC": "NTRK2"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "AMPA-PAM-released BDNF acts autocrine/paracrine on TrkB; TrkB activation is the obligatory relay from BDNF to plasticity. Shown for ampakine CX614 (TrkB-Fc scavenger and K252a block the effect) and for AMPA-evoked BDNF release, not directly for TAK-653."
+  },
+  {
+   "id": "pn_dopamine",
+   "label": "Dopamine release (PFC / striatum / hippocampus)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18243",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Neurotransmitter level (layer 4). AMPA receptors on dopaminergic terminals facilitate DA release (microdialysis/synaptosome studies). Direction is dose/region dependent — high AMPA concentrations in hippocampus paradoxically decrease DA. Not measured for TAK-653 itself."
+  },
+  {
+   "id": "pn_ngf",
+   "label": "NGF (expression up)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:7808",
+   "xrefs": {
+    "gene": "NGF"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "AMPA-PAMs (CX546/CX614/CX516) raise NGF mRNA in dentate gyrus/piriform cortex; a mechanism-class neurotrophin effect, not demonstrated for TAK-653."
+  },
+  {
+   "id": "pn_social",
+   "label": "Improved sociability / social interaction",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "TAK-653 0.3 mg/kg p.o. restored the sniffing index in the poly-I:C developmental-immune-activation (schizophrenia-relevant) mouse model."
+  },
+  {
+   "id": "pn_attention",
+   "label": "Enhanced sustained attention",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In the rat 5-choice serial reaction time task, TAK-653 increased correct responses and decreased omissions only in poor-performing animals (ADHD-like sub-population); no whole-population effect."
+  },
+  {
+   "id": "pn_scz",
+   "label": "Schizophrenia-related social/cognitive deficits (preclinical only)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005090",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Addresses the catalog's (otherwise wrong) schizophrenia claim: TAK-653 has schizophrenia-relevant PRECLINICAL activity (poly-I:C sociability, attention), but NO human schizophrenia trial was found. Clinical development is for MDD."
+  },
+  {
+   "id": "pn_trd",
+   "label": "Treatment-resistant depression (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0001716",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Proposed as a ketamine-like, non-dissociative option for TRD. A Phase 2 TRD trial (NCT03312894) was planned but WITHDRAWN; development pivoted to broader MDD (NCT05203341)."
+  },
+  {
+   "id": "pn_anxiety",
+   "label": "Anxiogenic potential",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10002855",
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Paradoxical class signal: the agonistic AMPA-PAM LY451646 increased anxiety-like behavior in the elevated zero maze while being antidepressant-like. Not observed/assessed as an AE for TAK-653; added as a mechanism-implied liability."
+  },
+  {
+   "id": "pn_reward",
+   "label": "Reward / reinforcement facilitation (abuse liability)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "AMPA-PAM aniracetam increased operant alcohol self-administration and cue-induced reinstatement via amygdala GluA1/CaMKII. Mechanism-class liability; TAK-653 human data show NO euphoria and no subjective drug effect (counter-evidence)."
+  },
+  {
+   "id": "pn_resp",
+   "label": "Respiratory stimulation (opioid-induced respiratory depression)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "AMPA-PAMs (ampakines) counter opioid-induced respiratory depression without reversing analgesia — a mechanism-class investigational use. Not studied for TAK-653 specifically."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_bdnf",
+   "target": "pn_trkb",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "activity-dependent BDNF release",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "autocrine/paracrine BDNF",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "primary neurons / hippocampal slices (ampakine CX614, AMPA)",
+    "citations": [
+     {
+      "id": "PMID:19587275",
+      "title": "Positive AMPA receptor modulation rapidly stimulates BDNF release and increases dendritic mRNA translation",
+      "year": 2009
+     },
+     {
+      "id": "PMID:15287886",
+      "title": "AMPA protects cultured neurons against glutamate excitotoxicity through a phosphatidylinositol 3-kinase-dependent activation in extracellular signal-regulated kinase to upregulate BDNF gene expression",
+      "year": 2004
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.6,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inserts the missing BDNF->TrkB relay; demonstrated for AMPA-PAM class, extrapolated to TAK-653."
+  },
+  {
+   "id": "p2",
+   "source": "pn_trkb",
+   "target": "n_ltp",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "TrkB-mTOR / dendritic translation",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "hippocampal slice",
+    "citations": [
+     {
+      "id": "PMID:19587275",
+      "title": "Positive AMPA receptor modulation rapidly stimulates BDNF release and increases dendritic mRNA translation",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Refines existing e15 (n_bdnf->n_ltp) by routing through TrkB; TrkB blockade (K252a/TrkB-Fc) abolishes ampakine-induced dendritic translation/plasticity."
+  },
+  {
+   "id": "p3",
+   "source": "n_ampar",
+   "target": "pn_dopamine",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "DA efflux",
+    "value": null,
+    "unit": "fold increase (AMPA infusion, microdialysis)",
+    "assay": "in vivo microdialysis / synaptosomes",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "CNQX/NBQX-reversible, confirming AMPA-R mediation; presynaptic AMPARs on DA terminals."
+   },
+   "condition": {
+    "applies_when": "physiological AMPA-R activation; high-dose hippocampal AMPA can paradoxically decrease DA",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "presynaptic AMPARs on dopaminergic terminals",
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (class) / human (inferred for TAK-653)",
+    "system": "microdialysis & synaptosome studies with AMPA, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:8627297",
+      "title": "Characterization of excitatory amino acid modulation of dopamine release in the prefrontal cortex of conscious rats",
+      "year": 1996
+     },
+     {
+      "id": "PMID:9041565",
+      "title": "AMPA receptors modulate dopamine release in the striatum, as measured by brain microdialysis",
+      "year": 1997
+     },
+     {
+      "id": "PMID:1682483",
+      "title": "Presynaptic facilitation of dopamine release through D,L-alpha-amino-3-hydroxy-5-methyl-4-isoxazole propionate receptors on synaptosomes from the rat striatum",
+      "year": 1991
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanism-implied for TAK-653 (E6 inferred): AMPA-R potentiation should facilitate phasic DA release; could contribute to the psychostimulant-like NeuroCart profile. Dose/region-dependent sign is a documented paradoxical effect."
+  },
+  {
+   "id": "p4",
+   "source": "pn_dopamine",
+   "target": "n_psychostim",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human (inferred)",
+    "system": "conceptual link to NeuroCart psychostimulant-like profile",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inferred contributor to the dexamphetamine-like NeuroCart signature; TAK-653 produced stimulant-like SPV/SP/adaptive-tracking changes WITHOUT euphoria, so DA facilitation (if present) is modest/non-reinforcing."
+  },
+  {
+   "id": "p5",
+   "source": "n_ampar",
+   "target": "pn_ngf",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic AMPA-PAM dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (class) / inferred for TAK-653",
+    "system": "ampakine CX546/CX614/CX516 chronic dosing, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:29886374",
+      "title": "Effects of chronic systemic low-impact ampakine treatment on neurotrophin expression in rat brain",
+      "year": 2018
+     },
+     {
+      "id": "PMID:10627576",
+      "title": "Positive modulation of AMPA receptors increases neurotrophin expression by hippocampal and cortical neurons",
+      "year": 2000
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class neurotrophin effect beyond BDNF; NGF induction is region-specific (dentate gyrus/piriform) and becomes refractory with prolonged exposure."
+  },
+  {
+   "id": "p6",
+   "source": "n_pyramidal",
+   "target": "pn_social",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "dose",
+    "value": 0.3,
+    "unit": "mg/kg p.o.",
+    "assay": "social approach-avoidance test, poly-I:C mouse",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "poly-I:C maternal immune activation model",
+    "citations": [
+     {
+      "id": "PMID:34267258",
+      "title": "Strictly Regulated Agonist-Dependent Activation of AMPA-R Is the Key Characteristic of TAK-653 for Robust Synaptic Responses and Cognitive Improvement",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Schizophrenia-relevant preclinical efficacy."
+  },
+  {
+   "id": "p7",
+   "source": "n_pyramidal",
+   "target": "pn_attention",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "dose",
+    "value": 0.3,
+    "unit": "mg/kg p.o.",
+    "assay": "rat 5-choice serial reaction time task",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Effect only in poor-performing (low-baseline) sub-population; no change in premature responses."
+   },
+   "condition": {
+    "applies_when": "low-baseline-performance animals",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "5CSRTT",
+    "citations": [
+     {
+      "id": "PMID:34267258",
+      "title": "Strictly Regulated Agonist-Dependent Activation of AMPA-R Is the Key Characteristic of TAK-653 for Robust Synaptic Responses and Cognitive Improvement",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Attention/ADHD-relevant; baseline-dependent effect."
+  },
+  {
+   "id": "p8",
+   "source": "pn_social",
+   "target": "pn_scz",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical model only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "poly-I:C schizophrenia model",
+    "citations": [
+     {
+      "id": "PMID:34267258",
+      "title": "Strictly Regulated Agonist-Dependent Activation of AMPA-R Is the Key Characteristic of TAK-653 for Robust Synaptic Responses and Cognitive Improvement",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Supports only a PRECLINICAL schizophrenia rationale; the catalog's clinical schizophrenia-cognition claim remains unverified."
+  },
+  {
+   "id": "p9",
+   "source": "n_ampar",
+   "target": "pn_anxiety",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AMPA-R potentiation (agonistic PAM)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse (class) / inferred for TAK-653",
+    "system": "elevated zero maze with LY451646, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:25578259",
+      "title": "Differential role of AMPA receptors in mouse tests of antidepressant and anxiolytic action",
+      "year": 2015
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical mechanism-implied liability (AMPAR activation anxiogenic, AMPAR blockade anxiolytic). Not reported for TAK-653."
+  },
+  {
+   "id": "p10",
+   "source": "n_ampar",
+   "target": "pn_reward",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "amygdala AMPA-R potentiation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "amygdala GluA1 S831 / CaMKII",
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (class) / inferred for TAK-653",
+    "system": "aniracetam alcohol self-administration, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:23126443",
+      "title": "Enhanced AMPA receptor activity increases operant alcohol self-administration and cue-induced reinstatement",
+      "year": 2013
+     },
+     {
+      "id": "PMID:26742808",
+      "title": "Potentiation of amygdala AMPA receptor activity selectively promotes escalated alcohol self-administration in a CaMKII-dependent manner",
+      "year": 2017
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanism-class reinforcement signal; however AMPA-PAMs are also studied AS anti-addiction adjuncts, and TAK-653 showed no human euphoria."
+  },
+  {
+   "id": "p11",
+   "source": "pn_reward",
+   "target": "pn_abuse",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human (inferred)",
+    "system": "conceptual",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Hypothesized abuse-liability link; directly countered by TAK-653 human data (no euphoria, no subjective drug effect on Bowdle/Bond-Lader VAS). Added as placeholder adverse-effect node."
+  },
+  {
+   "id": "pn_abuse_note",
+   "source": "pn_reward",
+   "target": "pn_resp",
+   "type": "component_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E0",
+    "species": null,
+    "system": "placeholder — do not use",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.05,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "IGNORE: structural placeholder only; retained empty to avoid renumbering. No mechanistic claim."
+  },
+  {
+   "id": "p12",
+   "source": "n_ampar",
+   "target": "pn_resp",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ampakine class",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "brainstem respiratory AMPA-R potentiation",
+   "evidence": {
+    "grade": "E6",
+    "species": "rodent (class) / inferred for TAK-653",
+    "system": "ampakine respiratory studies, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:39894310",
+      "title": "Amplification of the therapeutic potential of AMPA receptor potentiators from the nootropic era to today",
+      "year": 2025
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanism-class investigational use (opioid-induced respiratory depression, spinal cord injury breathing); not tested for TAK-653."
+  },
+  {
+   "id": "p13",
+   "source": "n_antidepressant",
+   "target": "pn_trd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "investigational",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ketamine-mimetic NBQX-sensitive antidepressant model; proposed for TRD",
+    "citations": [
+     {
+      "id": "PMID:34655652",
+      "title": "TAK-653, an AMPA Receptor Potentiator With Minimal Agonistic Activity, Produces an Antidepressant-Like Effect With a Favorable Safety Profile in Rats",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "TRD rationale is preclinical; the dedicated Phase 2 TRD trial (NCT03312894) was WITHDRAWN and replaced by the MDD program."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e26",
+   "field": "evidence.grade",
+   "from": "E1",
+   "to": "E2",
+   "reason": "Insomnia appears among Phase 2 TEAEs but the reported breakdown lists insomnia prominently in the PLACEBO group (headache, nasopharyngitis, insomnia), so a clean drug-attributable RCT effect is not established; downgrade to human-mechanistic/observational.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Next-Generation Pharmacotherapies for Unipolar Mood Disorders: A Leading Article on Phase II/III Drug Development Across Diverse Mechanisms",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "n_insomnia",
+   "field": "notes",
+   "from": "Reported among Phase 2 TEAEs; consistent with CNS-stimulatory profile.",
+   "to": "Listed among Phase 2 TEAEs but also prominent in placebo; attribution to drug uncertain. Total TEAEs: placebo 42.9%, osavampator 1 mg 55.6%, 3 mg 44.7%. Consistent with CNS-stimulatory profile.",
+   "reason": "Add trial-level TEAE denominators and note placebo overlap.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Next-Generation Pharmacotherapies for Unipolar Mood Disorders: A Leading Article on Phase II/III Drug Development Across Diverse Mechanisms",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e23",
+   "field": "notes",
+   "from": "1 mg significant (day 28 -4.3 p=0.02; day 56 -7.5 p<0.01); 3 mg less clear. Indication is MDD, NOT schizophrenia cognition. No seizures in trial.",
+   "to": "Phase 2 NCT05203341 (SAVITRI), 183 randomized 2:1:1 to placebo/1 mg/3 mg x8 wk; primary endpoint MADRS change at day 28 met for 1 mg (LS diff -4.3, ES 0.53, p=0.02), larger at day 56 (-7.5, ES 0.73, p<0.01); 3 mg less clear. A separate Phase 2 TRD trial (NCT03312894) was WITHDRAWN; Phase 1 was NCT03792672. Indication is MDD, NOT schizophrenia cognition.",
+   "reason": "Add trial identifiers, sample size, and the withdrawn TRD trial; correct over-implied Phase 3 certainty.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Next-Generation Pharmacotherapies for Unipolar Mood Disorders: A Leading Article on Phase II/III Drug Development Across Diverse Mechanisms",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Glutamatergic Modulators for Major Depression from Theory to Clinical Use",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "notes",
+   "from": "BDNF/TrkB required for LTP induction and late-phase maintenance; link is extrapolated (not TAK-653-specific LTP recording retrieved).",
+   "to": "Now routed through explicit TrkB node (p1, p2). BDNF->TrkB->LTP relay demonstrated for AMPA-PAM class (CX614: K252a and TrkB-Fc block dendritic translation/plasticity); still extrapolated to TAK-653, for which no direct LTP recording was retrieved.",
+   "reason": "Account for the newly inserted TrkB intermediate and the class-level BDNF-release mechanism.",
+   "citations": [
+    {
+     "id": "PMID:19587275",
+     "title": "Positive AMPA receptor modulation rapidly stimulates BDNF release and increases dendritic mRNA translation",
+     "year": 2009
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Eastern European literature",
+   "detail": "Targeted the request's named outlets (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology) and peptide-bioregulator framing. No TAK-653/osavampator records found — it is a Takeda/Neurocrine Western-Japanese synthetic small molecule with no Eastern-bloc bioregulator literature."
+  },
+  {
+   "topic": "Hormone / endocrine effects",
+   "detail": "Searched for TAK-653 effects on cortisol, prolactin, HPA-axis or other hormone levels; none found. Healthy-volunteer studies reported no clinically significant laboratory changes."
+  },
+  {
+   "topic": "Additional off-target receptors/transporters/channels",
+   "detail": "Beyond the 97-target Ricerca panel, no further off-target binding was found. Only 5-lipoxygenase (IC50 5.9 uM) was a hit; no monoamine receptor/transporter, hERG, or ion-channel off-target activity reported."
+  },
+  {
+   "topic": "Active human metabolite",
+   "detail": "Searched for circulating active metabolites / metabolite-mediated targets; none identified. Terminal half-life 33-48 h, CSF penetration noted, but parent remains the active species."
+  },
+  {
+   "topic": "Cardiac / QT and hepatotoxicity signals",
+   "detail": "Searched toxicology and trial safety; no clinically significant ECG/QT, vital-sign, or lab (including hepatic) changes reported in healthy-volunteer or Phase 2 data."
+  },
+  {
+   "topic": "Motor adverse effects (akathisia, EPS, dyskinesia, tremor)",
+   "detail": "Searched specifically; none reported for TAK-653. The only motor-system finding is increased TMS-evoked MEP amplitude (cortical excitability biomarker), not an EPS signal."
+  },
+  {
+   "topic": "Human abuse-liability / dependence study",
+   "detail": "No formal human abuse-potential study for TAK-653 found; inference drawn only from AMPA-PAM class reward literature, against which TAK-653's lack of euphoria/subjective effect is counter-evidence."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

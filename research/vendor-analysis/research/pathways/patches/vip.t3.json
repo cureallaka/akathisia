@@ -1,0 +1,567 @@
+{
+ "patch_version": "1.0",
+ "compound": "Vasoactive intestinal peptide (VIP)",
+ "add_nodes": [
+  {
+   "id": "pn_coronary_flow",
+   "label": "Coronary vasodilation / increased coronary blood flow (+ positive inotropy-chronotropy)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "VIP is present in epicardial coronary nerves (NANC transmitter); intracoronary/IV VIP increases cross-sectional area and coronary flow; vagal (20 Hz) stimulation releases endogenous VIP that reproduces the effect. Also direct positive inotropy and chronotropy."
+  },
+  {
+   "id": "pn_parkinsons",
+   "label": "Parkinson's disease (neuroprotection, investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005180",
+   "xrefs": {
+    "MONDO": "MONDO:0005180"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Preclinical only. Low-dose VIP (25 ng/kg i.p.) in 6-OHDA rats reduces oxidative stress/apoptosis, preserves dopaminergic neurons, reverses motor deficits and enhances striatal spine density/ADNP/GAD expression. No human trials."
+  },
+  {
+   "id": "pn_bpd",
+   "label": "Hyperoxic lung injury / bronchopulmonary dysplasia / bronchial hyperreactivity",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "MONDO": "MONDO:0016292"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Preclinical: VIP prevents hyperoxia-induced bronchial hyperreactivity in rats, preserving alveolarization and suppressing inflammation/edema (NO-pathway dependent); apoptosis NOT prevented. Relevant to preterm/BPD and acute lung injury."
+  },
+  {
+   "id": "pn_neurite_outgrowth",
+   "label": "Cortical neurite (axon/dendrite) outgrowth & arborization",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "VIP (and VPAC2 agonist Ro25-1553) reduce total number and length of axons AND dendrites in cultured mouse cortical neurons via PKA; opposite to PACAP38 (dendrite-promoting, MEK-dependent)."
+  },
+  {
+   "id": "pn_cortical_neuron",
+   "label": "Neocortical pyramidal neuron / cortical network",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "CL": "CL:0000598"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "VIP (from bipolar interneurons) acts on pyramidal VPAC1 to raise cAMP/PKA (up to ~80-140x basal in slices); modulates slow AHP and excitability. Conflicting firing data: excitation reported in some studies, NA-synergistic depression in others."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p31",
+   "source": "vascular_smc",
+   "target": "pn_coronary_flow",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "coronary blood flow increase (exogenous VIP vs 20 Hz vagal)",
+    "value": "~106-169% / 62%",
+    "unit": "% rise",
+    "assay": "in vivo Doppler, anesthetized dog",
+    "species": "dog"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "coronary circulation",
+    "route": "intracoronary/IV",
+    "dose_threshold": null
+   },
+   "via": "VPAC2 > VPAC1; K_ATP channel opening (glibenclamide-sensitive), BK/Kv-mediated hyperpolarization, ↓[Ca2+]i and ↓Ca-sensitivity",
+   "evidence": {
+    "grade": "E3",
+    "species": "dog/rat/pig",
+    "system": "in vivo coronary + isolated perfused heart + coronary artery strips",
+    "citations": [
+     {
+      "id": "PMID:3944362",
+      "title": "Action and Localization of Vasoactive Intestinal Peptide in the Coronary Circulation: Evidence for Nonadrenergic, Noncholinergic Coronary Regulation",
+      "year": 1986
+     },
+     {
+      "id": "PMID:9876316",
+      "title": "Vagal Nerve Stimulation Releases Vasoactive Intestinal Peptide Which Significantly Increases Coronary Artery Blood Flow",
+      "year": 1998
+     },
+     {
+      "id": "PMID:17030371",
+      "title": "Mechanisms of Vasoactive Intestinal Peptide-Elicited Coronary Vasodilation in the Isolated Perfused Rat Heart",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Also released during coronary occlusion/reperfusion (possible free-radical scavenging). VPAC2/K_ATP-mediated per selective-agonist/blocker studies."
+  },
+  {
+   "id": "p32",
+   "source": "vip",
+   "target": "pn_neuroprotection",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "VIP neuroprotective concentration (cultures)",
+    "value": "10^-16 to 10^-8",
+    "unit": "M",
+    "assay": "cell viability (PC12/SH-SY5Y/cerebellar granule)",
+    "species": "rat/human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oxidative/dopaminergic toxicity (6-OHDA, dopamine, BSO)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant (↓lipid peroxidation, ↑GSH resistance), anti-apoptotic (↓DNA fragmentation), ↓NO; partly ADNP/NAP-independent direct action",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/in vitro",
+    "system": "6-OHDA-lesioned rat striatum + neuronal cultures",
+    "citations": [
+     {
+      "id": "PMID:21850490",
+      "title": "Antioxidant and Anti-Apoptotic Activity of Vasoactive Intestinal Peptide (VIP) Against 6-Hydroxy Dopamine Toxicity in the Rat Corpus Striatum",
+      "year": 2012
+     },
+     {
+      "id": "PMID:10784133",
+      "title": "Vasoactive Intestinal Peptide (VIP) Prevents Neurotoxicity in Neuronal Cultures: Relevance to Neuroprotection in Parkinson's Disease",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct antioxidant/anti-apoptotic route complementing the ADNP-mediated branch (p6). VIP did NOT rescue against MPP+ toxicity — toxin-specific."
+  },
+  {
+   "id": "p33",
+   "source": "pn_neuroprotection",
+   "target": "pn_parkinsons",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "6-OHDA rat model; preclinical only",
+    "route": "i.p.",
+    "dose_threshold": "25 ng/kg every 2 days"
+   },
+   "via": "preserved SNc dopaminergic neurons, ↑striatal TH+ cells and dendritic spine density, reversed motor deficits, remyelination",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "6-OHDA Parkinson model",
+    "citations": [
+     {
+      "id": "PMID:22544516",
+      "title": "Vasoactive Intestinal Peptide Enhances Striatal Plasticity and Prevents Dopaminergic Cell Loss in Parkinsonian Rats",
+      "year": 2012
+     },
+     {
+      "id": "PMID:27115671",
+      "title": "Modulation of Corpus Striatal Neurochemistry by Astrocytes and Vasoactive Intestinal Peptide (VIP) in Parkinsonian Rats",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No human data; peptidase lability and BBB penetration remain barriers."
+  },
+  {
+   "id": "p34",
+   "source": "vip",
+   "target": "pn_bpd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "72 h hyperoxia exposure, developing rat lung",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NO-pathway stimulation → preserved alveolarization, ↓lung volume enlargement, ↓inflammation/edema (apoptosis unaffected)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "neonatal/developing-lung hyperoxia model",
+    "citations": [
+     {
+      "id": "PMID:25117627",
+      "title": "Prevention of Hyperoxia-Induced Bronchial Hyperreactivity by Sildenafil and Vasoactive Intestinal Peptide: Impact of Preserved Lung Function and Structure",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Extends the airway/anti-inflammatory branch to hyperoxic lung injury/BPD; effect comparable to sildenafil."
+  },
+  {
+   "id": "p35",
+   "source": "vpac2",
+   "target": "pn_neurite_outgrowth",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "PACAP38 (dendrite-promoting)",
+    "note": "VIP/Ro25-1553 impair; PACAP38 facilitates dendrites via MEK"
+   },
+   "condition": {
+    "applies_when": "early postnatal cortical neurons; VPAC2 overactivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "PKA (H89-sensitive; PKC- and MEK-independent)",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "primary cortical neuron culture (± VPAC2-KO, antagonist PG99-465)",
+    "citations": [
+     {
+      "id": "PMID:32581681",
+      "title": "Activation of the VPAC2 Receptor Impairs Axon Outgrowth and Decreases Dendritic Arborization in Mouse Cortical Neurons by a PKA-Dependent Mechanism",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Effect produced by VIP itself (not only the agonist Ro25-1553); abolished in VPAC2-deficient neurons → VIP/VPAC2-specific."
+  },
+  {
+   "id": "p36",
+   "source": "pn_neurite_outgrowth",
+   "target": "pn_cortical_neuron",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cortical maturation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "impaired neuronal maturation/connectivity",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "cortical neuron culture + in vivo Ro25-1553 postnatal model",
+    "citations": [
+     {
+      "id": "PMID:32581681",
+      "title": "Activation of the VPAC2 Receptor Impairs Axon Outgrowth and Decreases Dendritic Arborization in Mouse Cortical Neurons by a PKA-Dependent Mechanism",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p37",
+   "source": "pn_cortical_neuron",
+   "target": "pn_schizophrenia",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "VPAC2 overactivation during development",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "deficient neuronal maturation + sensorimotor-gating/synaptic deficits (prefrontal cortex)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "early-postnatal VPAC2 agonist model",
+    "citations": [
+     {
+      "id": "PMID:32581681",
+      "title": "Activation of the VPAC2 Receptor Impairs Axon Outgrowth and Decreases Dendritic Arborization in Mouse Cortical Neurons by a PKA-Dependent Mechanism",
+      "year": 2020
+     },
+     {
+      "id": "PMID:24220567",
+      "title": "PACAP and PAC1 Receptor in Brain Development and Behavior",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Cortical (neurite/maturation) route complements the striatal-D2R route (p9/p10) for the VPAC2→schizophrenia link."
+  },
+  {
+   "id": "p38",
+   "source": "vip",
+   "target": "pn_cortical_neuron",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "cAMP elevation (cortical/hippocampal slices)",
+    "value": "~30-140",
+    "unit": "fold over basal",
+    "assay": "cAMP assay",
+    "species": "rat/mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neocortex/hippocampus",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "VPAC1 → cAMP/PKA → slow-AHP modulation; glycogenolysis in astrocytes; synergized by NA (α1)/histamine (H1) via arachidonate metabolites",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat/mouse",
+    "system": "cortical/hippocampal slices, electrophysiology + cAMP sensors",
+    "citations": [
+     {
+      "id": "PMID:20501252",
+      "title": "Vasoactive Intestinal Polypeptide Excitation of Cerebral Cortical Neurons: Lack of Synergism With Adenosine and Noradrenaline",
+      "year": 1988
+     },
+     {
+      "id": "PMID:20699230",
+      "title": "VIP, CRF, and PACAP Act at Distinct Receptors to Elicit Different cAMP/PKA Dynamics in the Neocortex",
+      "year": 2011
+     },
+     {
+      "id": "PMID:6317811",
+      "title": "Activators of Cyclic Adenosine 3':5'-Monophosphate Accumulation in Rat Hippocampal Slices: Action of Vasoactive Intestinal Peptide (VIP)",
+      "year": 1983
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Directional effect on firing is disputed: 20501252 reports excitation with no adenosine/NA synergism, whereas Magistretti studies report NA/histamine synergism and depression of firing — conflicting data, kept low-confidence."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p8",
+   "field": "evidence.citations",
+   "from": "[{\"id\": \"PMID:21346763\", \"title\": \"Duplications of the Neuropeptide Receptor Gene VIPR2 Confer Significant Risk for Schizophrenia\", \"year\": 2011}, {\"id\": null, \"title\": \"Copy Number Variants in Schizophrenia: Confirmation of Five Previous Findings and New Evidence for 3q29 Microdeletions and VIPR2 Duplications\", \"year\": 2011}]",
+   "to": "[{\"id\": \"PMID:21346763\", \"title\": \"Duplications of the Neuropeptide Receptor Gene VIPR2 Confer Significant Risk for Schizophrenia\", \"year\": 2011}, {\"id\": \"PMID:30077368\", \"title\": \"Discovery of Artificial VIPR2-antagonist Peptides Possessing Receptor- and Ligand-Selectivity\", \"year\": 2018}, {\"id\": \"PMID:34819858\", \"title\": \"Generation of KS-133 as a Novel Bicyclic Peptide With a Potent and Selective VIPR2 Antagonist Activity That Counteracts Cognitive Decline in a Mouse Model of Psychiatric Disorders\", \"year\": 2021}]",
+   "reason": "Pharmacological corroboration of the gain-of-function direction: selective VPAC2 antagonist peptides (VIpep-3, Ki ~41 nM; bicyclic KS-133) counteract cognitive decline in VPAC2-hyperactivation mouse models, supporting that VPAC2 overactivation is causal and druggable. These antagonists are separate compounds (not VIP), so they corroborate directionality but do not create new VIP agonist edges.",
+   "citations": [
+    {
+     "id": "PMID:34819858",
+     "title": "Generation of KS-133 as a Novel Bicyclic Peptide With a Potent and Selective VIPR2 Antagonist Activity That Counteracts Cognitive Decline in a Mouse Model of Psychiatric Disorders",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p8",
+   "field": "notes",
+   "from": "Replicated in Han Chinese and PGC. Gain-of-function direction — overactive VPAC2/cAMP is pathogenic.",
+   "to": "Replicated in Han Chinese and PGC. Gain-of-function direction — overactive VPAC2/cAMP is pathogenic. Pharmacologically corroborated: VPAC2-selective antagonist peptides (VIpep-3; bicyclic KS-133, including a brain-penetrant nanoformulation) reverse cognitive/novel-object-recognition deficits in VPAC2-hyperactivation mice, nominating VPAC2 as an antipsychotic drug target.",
+   "reason": "Add investigational-antagonist context strengthening the causal interpretation.",
+   "citations": [
+    {
+     "id": "PMID:30077368",
+     "title": "Discovery of Artificial VIPR2-antagonist Peptides Possessing Receptor- and Ligand-Selectivity",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "e35",
+   "field": "notes",
+   "from": "null",
+   "to": "Cardiac VIP also drives coronary vasodilation, positive inotropy and chronotropy; see coronary-flow branch (p31). Confirmed in dog/rat/pig in vivo and isolated-heart studies.",
+   "reason": "Cross-link the new coronary-circulation evidence to the general vasodilation node.",
+   "citations": [
+    {
+     "id": "PMID:11121793",
+     "title": "Vasoactive Intestinal Peptide: Cardiovascular Effects",
+     "year": 2001
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Chang-Kang-Fang herbal formula and VIP (PMID:28263849)",
+   "detail": "Retrieved context: study measures colonic VIP as one of several neuropeptide biomarkers after a multi-herb formula in a rat IBS model. No VIP administration or VIP-driven mechanism; results pertain to the herbal formula, so nothing transfers to VIP."
+  },
+  {
+   "topic": "VIP as intrinsic neuronal marker vs VIP-peptide signaling (PMID:40590229, Mfn2)",
+   "detail": "Retrieved (JCI 2025): Mfn2 ablation in VIP-expressing SCN neurons disrupts mitochondrial/synaptic rhythms and entrainment. This concerns the cell-intrinsic biology of VIP-expressing neurons, NOT VIP→VPAC receptor pharmacology; no edge added. Reinforces the prior caveat distinguishing VIP-expressing neurons from VIP-ligand signaling."
+  },
+  {
+   "topic": "VIP-induced extrapyramidal/motor adverse effects (correction of prior-turn negative)",
+   "detail": "Prior patch logged absence of VIP motor-adverse-effect data. These papers do not add adverse motor effects but do show the opposite: systemic VIP reverses motor deficits and preserves dopaminergic neurons in 6-OHDA rats (PMID:22544516). The human-adverse-motor gap stands; a preclinical therapeutic-motor benefit is now captured (p33)."
+  },
+  {
+   "topic": "VIP direct action on monoamine synthesis in cortex vs biomarker-only reports",
+   "detail": "Retinal diabetic study (PMID:11274084) and Scn11a visceral-pain study (PMID:35711274) measure tissue VIP content only — descriptive, not a VIP action; no edges. Searched for VIP regulation of cortical catecholamine/serotonin synthesis enzymes beyond the already-added TH/ChAT edges; none retrieved from these papers."
+  },
+  {
+   "topic": "Withdrawn COPD paper (PMID:36468362)",
+   "detail": "Article is formally withdrawn ('Withdrawn: Therapeutic effect of N-Acetyl-Seryl-Aspartyl-Proline and vasoactive intestinal peptide on COPD pathophysiology'). Excluded per policy; not used for any edge."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "28263849",
+   "used": false,
+   "access": "title_only",
+   "reason": "Multi-herb Chinese formula (Chang-Kang-Fang) in a rat IBS model; VIP measured only as an outcome biomarker. Results belong to the herbal formula, not VIP — do not transfer."
+  },
+  {
+   "pmid": "35163768",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study of buspirone in a rotenone Parkinson model; VIP/PACAP cited only as expression biomarkers 'preserved' by buspirone. Concerns buspirone, not VIP action."
+  },
+  {
+   "pmid": "3944362",
+   "used": true,
+   "access": "retrieved",
+   "reason": "VIP itself localizes to coronary nerves and intracoronary VIP produces dose-dependent coronary vasodilation in dogs (in vivo, E3). Supports new coronary-flow branch (node pn_coronary_flow, edge p31), corroborated by PMID:9876316 and PMID:17030371."
+  },
+  {
+   "pmid": "21850490",
+   "used": true,
+   "access": "retrieved",
+   "reason": "VIP (25 ng/kg i.p.) reduces oxidative stress, lipid peroxidation, DNA fragmentation and NO in 6-OHDA rat striatum (E3). Supports direct antioxidant/anti-apoptotic neuroprotection edge (p32) and Parkinson's indication (pn_parkinsons, p33)."
+  },
+  {
+   "pmid": "40590229",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Mfn2 controls mitochondrial/synaptic dynamics of VIP-expressing SCN neurons; about cell-intrinsic mitochondrial biology, not VIP-peptide→VPAC2 signaling. No ligand-target edge warranted."
+  },
+  {
+   "pmid": "35711274",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Scn11a gain-of-function visceral-hyperalgesia mouse study; VIP measured only as an intestinal tissue biomarker. Not a VIP action."
+  },
+  {
+   "pmid": "36990792",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Japanese-language review on VPAC2-antagonist development for schizophrenia — not primary evidence, so no graded edge. Used as context: the underlying primary antagonist papers (PMID:30077368, 34819858) were added to corroborate the VPAC2→schizophrenia gain-of-function direction (revise p8). Antagonists are separate compounds, so no new VIP agonist edge."
+  },
+  {
+   "pmid": "32138406",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Hypothalamic neurocytoma case report; tumor cells were VIP-immunonegative. No VIP mechanism."
+  },
+  {
+   "pmid": "36127739",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study protocol for an inhaled-aviptadil COVID-19 trial — no outcome data; protocols are not primary evidence. Completed aviptadil COVID trials are already captured (p27)."
+  },
+  {
+   "pmid": "41293964",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Octreotide/bisphenol-A testicular-toxicity study; VIP named only within 'VIP-secreting tumors' as an octreotide indication. Concerns octreotide, not VIP."
+  },
+  {
+   "pmid": "25117627",
+   "used": true,
+   "access": "retrieved",
+   "reason": "VIP prevents hyperoxia-induced bronchial hyperreactivity in rats, preserving alveolarization and suppressing inflammation/edema via the NO pathway (E3). Supports new hyperoxic-lung-injury/BPD indication (pn_bpd, edge p34)."
+  },
+  {
+   "pmid": "11274084",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Descriptive immunohistochemistry of SP/VIP content in streptozotocin-diabetic rat retina; a biomarker observation, not a VIP-driven mechanism. No edge."
+  },
+  {
+   "pmid": "36468362",
+   "used": false,
+   "access": "title_only",
+   "reason": "Article is formally WITHDRAWN; excluded per policy on retracted/withdrawn literature."
+  },
+  {
+   "pmid": "20501252",
+   "used": true,
+   "access": "title_only",
+   "reason": "Primary ex vivo report that VIP excites cerebral cortical neurons (E4). Added to the cortical-neuron/cAMP edge (p38), explicitly flagged as conflicting with the Magistretti NA/histamine-synergism-and-depression findings; kept low-confidence."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

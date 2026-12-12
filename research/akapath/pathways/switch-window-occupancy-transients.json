@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "switch-window-occupancy-transients",
+  "canonical_name": "Occupancy transients during antipsychotic cross-tapers and switches",
+  "aliases": [
+    "cross-taper overlap hump",
+    "switch gap unmasking",
+    "handover transient",
+    "switch-window akathisia"
+  ],
+  "one_line": "Every switch passes through either an overlap phase, where two agents sum occupancy above either steady state, or a gap phase, where supersensitive receptors meet unblocked dopamine before the replacement arrives - transient windows that generate much of the akathisia blamed on the destination drug.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "mesocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.85,
+      "note": "the managed quantity is the summed occupancy excursion across the window"
+    }
+  ],
+  "mechanism": {
+    "molecular": "During overlap, summed occupancy from the departing agent's declining concentration plus the arriving agent's rising concentration forms a hump exceeding either steady state, because occupancies saturate additively at the receptor; in stop-start designs the opposite occurs - a trough where the departing drug has cleared before the replacement reaches threshold, exposing whatever supersensitivity the preceding treatment built.",
+    "cellular": "MSNs experience either transient dual blockade beyond anything either regimen produced alone, or a brief dopamine-receptor reunion after chronic blockade - both maximally provocative stimuli.",
+    "circuit": "The indirect pathway seesaws through the window: overdriven at the hump, unbraked at the trough, with mesocortical territories swinging in parallel.",
+    "symptom": "Restlessness peaking mid-switch, routinely misread as intolerance of the new agent - prompting abandonment of a suitable replacement and sometimes permanent aversion to switching.",
+    "chain": [
+      "Switch initiated, overlapped or sequential.",
+      "Overlap design: agent A declining plus agent B rising produce a summed-occupancy hump above both steady states.",
+      "Or gap design: agent A clears before agent B reaches threshold, imposing an unmasking trough.",
+      "Akathisia emerges inside the window and is attributed to agent B.",
+      "Window-aware scheduling - staggered decrements, threshold-aware increments - flattens the excursion and preserves the switch."
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "the window spans days to weeks depending on both agents' kinetics",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Many switches complete uneventfully because conservative overlap designs are already standard practice; individual kinetics dominate population averages; and the additive-occupancy assumption breaks down when the arrival agent is a partial agonist, whose contribution depends on ambient dopamine rather than concentration alone."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.65,
+      "rationale": "Much acute akathisia arises during switches; flattening the overlap hump or filling the gap directly prevents the transient that crosses the emergence threshold."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Switch windows subject supersensitive receptors to the steepest occupancy swings anywhere in treatment; smoothing them protects the substrate at its most vulnerable moment."
+    },
+    "withdrawal": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "A badly designed switch is an inadvertent withdrawal; window discipline is withdrawal prevention wearing switch-shaped clothing."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Repeated failed switches leave chronic patients oscillating between regimens; window discipline helps marginally but cannot touch entrenched states."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Staggered cross-taper schedule with decrement sizes keyed to both agents' half-lives",
+      "kind": "deprescribing",
+      "availability": "nonpharmacological",
+      "notes": "Descriptive design principle; the specific schedule belongs to the prescriber."
+    },
+    {
+      "name": "Level-guided overlap management",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Serial levels convert the window from blind overlap into plotted handover."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Summed fractional occupancy during overlap phases exceeds either agent's steady-state contribution, and stop-start designs impose a trough before the arrival threshold is reached.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": []
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Cross-taper periods are disproportionately represented among akathisia onset reports relative to the stable-treatment time they occupy.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "EPS onset clustered around antipsychotic switches",
+          "source_note": "pharmacovigilance recall",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.217Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "3753158",
+          "title": "Toward a more reliable diagnosis of akathisia.",
+          "year": 1986,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.60, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "Toward a more reliable diagnosis of akathisia.",
+            "title_similarity": null,
+            "cosine": 0.604,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "rule:cosine-below-0.64",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "BELOW_COSINE_THRESHOLD"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Prolonged overlap extends total blockade exposure and total polypharmacy duration",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "bound the overlap explicitly rather than letting it drift"
+    },
+    {
+      "risk": "Slower switches delay urgently needed regimen change",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "risk-tier the pace against the reason for switching"
+    }
+  ],
+  "contraindications": [
+    "Abrupt stop-then-start sequences between D2-active agents without a threshold-aware bridge"
+  ],
+  "interactions": [
+    {
+      "slug": "cross-taper-to-low-affinity-d2-agent",
+      "type": "synergy",
+      "note": "that record chooses the destination; this record shapes the road there",
+      "confidence": 0.8
+    },
+    {
+      "slug": "depot-release-tail-occupancy-persistence",
+      "type": "synergy",
+      "note": "departures from LAIs create the longest and least controllable windows",
+      "confidence": 0.75
+    },
+    {
+      "slug": "d2-partial-agonist-emergent-akathisia",
+      "type": "synergy",
+      "note": "arrival onto a partial agonist makes the window's exit behaviour nonlinear",
+      "confidence": 0.7
+    },
+    {
+      "slug": "dopaminergic-polypharmacy-burden-audit",
+      "type": "upstream_of",
+      "note": "the window is a planned, temporary violation of the aggregate-occupancy budget",
+      "confidence": 0.75
+    },
+    {
+      "slug": "brief-reinstatement-with-controlled-retaper",
+      "type": "compensates_for",
+      "note": "the rescue manoeuvre when a gap has already opened",
+      "confidence": 0.7
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "synergy",
+      "note": "hyperbolic decrements on the departing leg minimise the trough",
+      "confidence": 0.7
+    },
+    {
+      "slug": "withdrawal-glutamate-rebound-dampening",
+      "type": "synergy",
+      "note": "the window is precisely when rebound excitability peaks; pairing levers is rational",
+      "confidence": 0.6
+    },
+    {
+      "slug": "brain-compartment-equilibration-lag",
+      "type": "synergy",
+      "note": "both legs of the switch express on lagged CNS clocks",
+      "confidence": 0.65
+    },
+    {
+      "slug": "long-half-life-occupancy-tail",
+      "type": "upstream_of",
+      "note": "Outgoing tail length sets the minimum gap before the incoming agent reaches a meaningful occupancy share; short-t1/2 outgoing agents need almost no gap, aripiprazole-class needs weeks.",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "daily BARS across the window",
+    "serial levels of both agents",
+    "estimated summed-occupancy curve"
+  ],
+  "testable_predictions": [
+    "Mid-switch summed-occupancy estimates will predict incident akathisia better than departure or arrival dose alone.",
+    "Gap-design switches will show earlier, sharper akathisia onset than overlap-design switches to the same destination.",
+    "Flattening the excursion with staggered schedules will reduce switch-attributed akathisia incidence in prospective comparison."
+  ],
+  "open_questions": [
+    "Additivity parameters when the arrival agent is a partial agonist",
+    "Optimal overlap ratio as a function of both half-life pairs",
+    "Whether deliberate brief-gap designs ever serve receptor-renormalisation goals"
+  ],
+  "differential_notes": "Strong in acute and withdrawal because the window manufactures those phenotypes in miniature; protective-leaning in tardive; marginal in chronic where entrenchment dominates.",
+  "provenance": {
+    "created_at": "2026-08-26T21:43:34.949Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p4",
+    "domain": "gap-review-gaps",
+    "revision": 2,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T23:34:57.729Z",
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p6:pharmacokinetic-deprescribing"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_switch_window_occupancy_transients",
+  "scores": {
+    "breadth_score": 33.3,
+    "confidence": 0.56,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 27.3,
+    "translational_readiness": 1.4,
+    "discovery_value": 26,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+3 T+2 W+3 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+2 W+3 C+1 | POS=9 NEG=0 breadth=3 raw=9x1.36=12.24 breadth_score=33.3 conf=0.56 evid=0.05(mechanistic_inference) contra=0 => composite=27.3 translational=1.4 discovery=26"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 3753158 to evidence[1] (case_series_human, cosine 0.60) - pending promotion to verified; top-3 candidates: 3753158, 13701605, 10954061"
+  ]
+}

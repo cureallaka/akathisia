@@ -1,0 +1,1760 @@
+{
+  "schema": "akafp-repurposing-rules/v1",
+  "registration_id": "akafp-T2-repurposing-ledger-v1",
+  "pre_registered": "target set, direction map, CNS MPO formula and peripheral-partner rule are fixed by this file; it is committed before the first ledger request (COMMON RULES rule 9)",
+  "purpose": "Hypothesis-generation only: which existing molecules act at targets the program's persistent-priority hypotheses name, in the proposed direction. No ranking, no treatment claim.",
+  "inputs": {
+    "akapath_pin": "a2bf0a41220ae36e4d2fb513bada9001f45e7540",
+    "akapath_pathway_files_read": 1225,
+    "akapath_persistent_priority_rule": "phenotype_ratings.withdrawal.effect >= 2 AND phenotype_ratings.chronic.effect >= 2",
+    "akapath_persistent_priority_records": 218,
+    "akapath_pass_c_verdicts": "runs/falsify-2026-09-23/verdicts.json at the pin (50 items); slugs absent from it are recorded as not_falsified",
+    "wp1_anchor_source": "akafp FINDINGS.md §2 anchor-verification table; axis labels from FINDINGS.md §3"
+  },
+  "target_selection_rule": "symbol matches /^[A-Z][A-Z0-9]{1,9}$/ AND (named by >= 2 persistent-priority records OR named by 1 such record and it is a WP-1 anchor); every WP-1 anchor is also included",
+  "direction_map": {
+    "agonist": [
+      "AGONIST",
+      "PARTIAL AGONIST",
+      "POSITIVE ALLOSTERIC MODULATOR"
+    ],
+    "partial_agonist": [
+      "AGONIST",
+      "PARTIAL AGONIST",
+      "POSITIVE ALLOSTERIC MODULATOR"
+    ],
+    "antagonist": [
+      "ANTAGONIST",
+      "INVERSE AGONIST",
+      "NEGATIVE ALLOSTERIC MODULATOR",
+      "BLOCKER"
+    ],
+    "inverse_agonist": [
+      "ANTAGONIST",
+      "INVERSE AGONIST",
+      "NEGATIVE ALLOSTERIC MODULATOR",
+      "BLOCKER"
+    ],
+    "positive_allosteric_modulator": [
+      "POSITIVE ALLOSTERIC MODULATOR"
+    ],
+    "negative_allosteric_modulator": [
+      "NEGATIVE ALLOSTERIC MODULATOR"
+    ],
+    "enzyme_inhibitor": [
+      "INHIBITOR"
+    ],
+    "reuptake_inhibitor": [
+      "INHIBITOR"
+    ],
+    "transporter_inhibitor": [
+      "INHIBITOR"
+    ],
+    "ion_channel_blocker": [
+      "BLOCKER",
+      "INHIBITOR"
+    ],
+    "ion_channel_opener": [
+      "OPENER",
+      "ACTIVATOR"
+    ]
+  },
+  "direction_match_values": [
+    "match",
+    "opposite",
+    "other",
+    "unmapped"
+  ],
+  "action_classes": {
+    "agonist_like": [
+      "AGONIST",
+      "PARTIAL AGONIST",
+      "POSITIVE ALLOSTERIC MODULATOR",
+      "OPENER",
+      "ACTIVATOR"
+    ],
+    "antagonist_like": [
+      "ANTAGONIST",
+      "INVERSE AGONIST",
+      "NEGATIVE ALLOSTERIC MODULATOR",
+      "BLOCKER",
+      "INHIBITOR"
+    ]
+  },
+  "cns_mpo": {
+    "label": "a physicochemical desirability score for CNS drugs, not a measurement of brain penetration",
+    "reference": "Wager et al. 2010 (six desirability components)",
+    "components": {
+      "cx_logp": {
+        "one_at_or_below": 3,
+        "zero_at_or_above": 5
+      },
+      "cx_logd": {
+        "one_at_or_below": 2,
+        "zero_at_or_above": 4
+      },
+      "mw_freebase": {
+        "one_at_or_below": 360,
+        "zero_at_or_above": 500
+      },
+      "psa": {
+        "one_between": [
+          40,
+          90
+        ],
+        "zero_at_or_below": 20,
+        "zero_at_or_above": 120
+      },
+      "hbd": {
+        "one_at_or_below": 0.5,
+        "zero_at_or_above": 3.5
+      },
+      "cx_most_bpka": {
+        "one_at_or_below": 8,
+        "zero_at_or_above": 10
+      }
+    },
+    "interpolation": "linear between the break-points",
+    "range": [
+      0,
+      6
+    ],
+    "missing_property": "score is null; never imputed"
+  },
+  "cns_likeness_4c": {
+    "registration_id": "akafp-T2-cns-likeness-4c-v1",
+    "label": "a four-component physicochemical CNS-likeness score computed from the ChEMBL properties that remain available; NOT the Wager six-component CNS MPO, and not a measurement of brain penetration",
+    "reason_for_second_registration": "cx_logp, cx_logd and cx_most_bpka are absent from the ChEMBL API response as of 2026-09-28, so the pre-registered six-component score is null for every molecule",
+    "components": {
+      "alogp": {
+        "one_at_or_below": 3,
+        "zero_at_or_above": 5,
+        "note": "alogp stands in for cLogP; a different descriptor, not equivalent"
+      },
+      "mw_freebase": {
+        "one_at_or_below": 360,
+        "zero_at_or_above": 500
+      },
+      "psa": {
+        "one_between": [
+          40,
+          90
+        ],
+        "zero_at_or_below": 20,
+        "zero_at_or_above": 120
+      },
+      "hbd": {
+        "one_at_or_below": 0.5,
+        "zero_at_or_above": 3.5
+      }
+    },
+    "range": [
+      0,
+      4
+    ],
+    "missing_property": "score is null; never imputed",
+    "peripheral_partner_thresholds": {
+      "note": "the pre-registered partner rule's 0-6 thresholds (>= 4 central, < 3 peripheral) scaled to this 0-4 range by the same fraction",
+      "central_at_or_above": 2.667,
+      "peripheral_below": 2
+    }
+  },
+  "peripheral_partner_rule": "for a target with >= 1 match-direction molecule of CNS MPO >= 4, list molecules at the SAME target with the opposite action, max_phase 4 and CNS MPO < 3 as peripheral_partner_candidates (the KarXT shape, mechanical)",
+  "corpus_join_rule": "four-class counts from cureallaka data/processed/aggregates/interventions.json only when compound_label.toLowerCase() equals an intervention key exactly; else unmapped. No fuzzy matching.",
+  "no_ranking": "rows are sorted by compound label within a target section; no score orders them, no row is recommended",
+  "budgets": {
+    "uniprot_requests_max": 150,
+    "chembl_requests_max": 760,
+    "host_gap_ms": 1000,
+    "retries_max": 4,
+    "retry_on": [
+      "5xx",
+      "429"
+    ]
+  },
+  "counts": {
+    "targets_total": 84,
+    "targets_wp1_anchor_only": 6,
+    "targets_wp1_anchor_and_akapath": 18,
+    "targets_akapath_only": 60,
+    "symbols_seen_in_persistent_priority_records": 180,
+    "non_symbol_like_target_strings_skipped": 192
+  },
+  "targets": [
+    {
+      "symbol": "AADAT",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "kynurenic-acid-endogenous-glycine-site-antagonism": "not_falsified",
+        "kynurenine-pathway-diversion-from-quinolinic-acid": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "AANAT",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "evening-melanopsin-light-avoidance": "not_falsified",
+        "lipophilic-beta-blocker-nocturnal-arousal-cost": "not_falsified",
+        "pineal-beta1-melatonin-suppression-compensation": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "repletion"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "ADORA1",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "adenosine-brake-on-tuberomammillary-arousal-output": "not_falsified",
+        "adenosine-tone-restoration-versus-supraphysiological-elevation-rule": "not_falsified",
+        "anandamide-adenosine-a1-sleep-pressure-coupling": "not_falsified",
+        "process-s-homeostatic-pressure-restoration": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other",
+        "positive_allosteric_modulator"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "ADORA2A",
+      "source": "akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "a2a-gs-arm-of-indirect-msn-camp-cassette": "SURVIVED_SEARCHED",
+        "adenosine-a2a-receptor-antagonism": "not_falsified",
+        "adenosine-tone-restoration-versus-supraphysiological-elevation-rule": "not_falsified",
+        "d2-renormalisation-obstruction-audit": "not_falsified",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "receptor_downregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "ADRA1A",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "lc-thalamic-relay-gating-of-interoceptive-traffic": "not_falsified",
+        "lc-tonic-phasic-mode-imbalance": "not_falsified",
+        "noradrenergic-precision-weighting-of-urge-signals": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist"
+      ],
+      "akapath_uniprot_hints": [
+        "P35348"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "alpha1A"
+    },
+    {
+      "symbol": "ADRA2A",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 12,
+      "akapath_slugs": {
+        "central-chemoreflex-lc-drive-nocturnal-hypercapnia": "not_falsified",
+        "cue-conditioned-withdrawal-surge-extinction": "not_falsified",
+        "lc-thalamic-relay-gating-of-interoceptive-traffic": "not_falsified",
+        "nocturnal-locus-coeruleus-dearousal-failure": "not_falsified",
+        "noradrenergic-arousal-impulsivity-coupling": "not_falsified",
+        "noradrenergic-precision-weighting-of-urge-signals": "not_falsified",
+        "post-depressant-ei-setpoint-drift": "not_falsified",
+        "prefrontal-a2a-dendritic-network-stabilisation": "not_falsified",
+        "sleep-deprivation-striatal-dopamine-threshold-lowering": "SURVIVED_SEARCHED",
+        "sympathetically-driven-emergency-myelopoiesis-limitation": "not_falsified",
+        "taper-plateau-hold-resumption-rule": "not_falsified",
+        "withdrawal-restlessness-multichannel-package": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P08913"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "alpha2A"
+    },
+    {
+      "symbol": "ADRA2B",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": "alpha2B"
+    },
+    {
+      "symbol": "ADRA2C",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": "alpha2C"
+    },
+    {
+      "symbol": "ADRB1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 8,
+      "akapath_slugs": {
+        "circulating-catecholamine-area-postrema-lc-route": "not_falsified",
+        "lipophilic-beta-blocker-nocturnal-arousal-cost": "not_falsified",
+        "noradrenergic-arousal-impulsivity-coupling": "not_falsified",
+        "pineal-beta1-melatonin-suppression-compensation": "not_falsified",
+        "propranolol-response-heterogeneity-moderators": "not_falsified",
+        "structured-aerobic-exercise": "not_falsified",
+        "symptomatic-masking-overlay-ledger": "SURVIVED_SEARCHED",
+        "withdrawal-restlessness-multichannel-package": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P08588"
+      ],
+      "wp1_axis": "beta_blockade_at_or_slightly_above_base",
+      "wp1_findings_label": "ADRB1 (beta-blockade)"
+    },
+    {
+      "symbol": "ADRB2",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "lipophilic-beta-blocker-nocturnal-arousal-cost": "not_falsified",
+        "propranolol-response-heterogeneity-moderators": "not_falsified",
+        "sympathetically-driven-emergency-myelopoiesis-limitation": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "beta_blockade_at_or_slightly_above_base",
+      "wp1_findings_label": "ADRB2 (beta-blockade)"
+    },
+    {
+      "symbol": "AKR1C2",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "glucocorticoid-allopregnanolone-deficit-loop": "not_falsified",
+        "pregnenolone-precursor-supplementation": "not_falsified",
+        "srd5a-neurosteroid-biosynthesis-enhancement": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "ARRB2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "d2-receptor-phosphorylation-barcode-retuning": "not_falsified",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "BDNF",
+      "source": "akapath",
+      "n_persistent_priority_records": 9,
+      "akapath_slugs": {
+        "bdnf-trkb-signaling-restoration": "not_falsified",
+        "exercise-and-environmental-enrichment": "SURVIVED_SEARCHED",
+        "gad1-gad2-expression-restoration": "not_falsified",
+        "grin2a-grin2b-synaptic-ratio-renormalisation": "not_falsified",
+        "mindful-movement-proprioceptive-interoceptive-training": "not_falsified",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED",
+        "silent-synapse-maturation-withdrawal-window": "not_falsified",
+        "striatal-msn-dendritic-spine-restoration": "not_falsified",
+        "structured-aerobic-exercise": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "CACNA2D1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "a11-diencephalospinal-dopamine-support": "not_falsified",
+        "dose-reduction-of-causative-agent": "SURVIVED_SEARCHED",
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified",
+        "rls-overlap-akathisia-subtype-protocol": "INSUFFICIENT"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "alpha2delta_at_base",
+      "wp1_findings_label": "CACNA2D1 (alpha2delta-1)"
+    },
+    {
+      "symbol": "CACNA2D2",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "alpha2delta_at_base",
+      "wp1_findings_label": "CACNA2D2 (alpha2delta-2)"
+    },
+    {
+      "symbol": "CHRM1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 7,
+      "akapath_slugs": {
+        "anticholinergic-deprescribing-attribution-window": "not_falsified",
+        "m1-m4-agonist-substitution-for-d2-antagonist": "SURVIVED_SEARCHED",
+        "multi-arm-affinity-ranked-unmasking-sequence": "SURVIVED_SEARCHED",
+        "muscarinic-burden-sleep-architecture-fragmentation": "not_falsified",
+        "striatal-tan-d2-supersensitivity-ach-deficit-tardive": "not_falsified",
+        "symptomatic-masking-overlay-ledger": "SURVIVED_SEARCHED",
+        "wake-state-cholinergic-tone-coupling": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "antagonist",
+        "other",
+        "positive_allosteric_modulator"
+      ],
+      "akapath_uniprot_hints": [
+        "P11229"
+      ],
+      "wp1_axis": "antimuscarinic_at_base_opposite_to_registration",
+      "wp1_findings_label": "M1"
+    },
+    {
+      "symbol": "CHRM2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "muscarinic-burden-sleep-architecture-fragmentation": "not_falsified",
+        "striatal-dopamine-acetylcholine-balance-restoration": "INSUFFICIENT"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "CHRM3",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "antimuscarinic_at_base_opposite_to_registration",
+      "wp1_findings_label": "M3"
+    },
+    {
+      "symbol": "CHRM4",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "m1-m4-agonist-substitution-for-d2-antagonist": "SURVIVED_SEARCHED",
+        "striatal-dopamine-acetylcholine-balance-restoration": "INSUFFICIENT",
+        "striatal-tan-d2-supersensitivity-ach-deficit-tardive": "not_falsified",
+        "terminal-m4-heteroreceptor-brake-on-corticostriatal-glutamate": "WEAKENED"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P08173"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "CNR1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 11,
+      "akapath_slugs": {
+        "aerobic-exercise-endocannabinoid-elevation": "SURVIVED_SEARCHED",
+        "bla-ecb-extinction-facilitation-conditioned-arousal": "not_falsified",
+        "cannabidiol-multi-target-modulation": "WEAKENED",
+        "cb1-positive-allosteric-modulation": "INSUFFICIENT",
+        "endocannabinoid-corticostriatal-ltd-restoration": "not_falsified",
+        "endocannabinoid-glucocorticoid-feedback-restoration": "not_falsified",
+        "endocannabinoid-system-modulation": "SURVIVED_SEARCHED",
+        "faah-inhibition-anandamide-elevation": "SURVIVED_SEARCHED",
+        "mesolimbic-ecb-stress-coping-buffer": "not_falsified",
+        "metaplasticity-threshold-retuning": "not_falsified",
+        "structured-aerobic-exercise": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "negative_allosteric_modulator",
+        "other",
+        "partial_agonist",
+        "positive_allosteric_modulator"
+      ],
+      "akapath_uniprot_hints": [
+        "P21554"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "CB1"
+    },
+    {
+      "symbol": "CNR2",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "aerobic-exercise-endocannabinoid-elevation": "SURVIVED_SEARCHED",
+        "endocannabinoid-system-modulation": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "agonist"
+      ],
+      "akapath_uniprot_hints": [
+        "P34972"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "CB2"
+    },
+    {
+      "symbol": "CREB1",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "bdnf-trkb-signaling-restoration": "not_falsified",
+        "lc-adenylyl-cyclase-sensitisation-reversal": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "gene_expression_downregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "CRHR1",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "crh-locus-coeruleus-excitatory-drive": "not_falsified",
+        "crhr1-antagonism": "not_falsified",
+        "fkbp5-nr3c1-genotype-stratification": "not_falsified",
+        "withdrawal-kindling-prevention": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P34998"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "DAGLA",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "dagl-mediated-2ag-synthesis-restoration": "not_falsified",
+        "endocannabinoid-corticostriatal-ltd-restoration": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "DAO",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "nmda-glycine-co-agonist-site-antagonism": "not_falsified",
+        "nmda-glycine-site-direction-selection-by-state-and-window": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "DRD2",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 31,
+      "akapath_slugs": {
+        "anticholinergic-deprescribing-attribution-window": "not_falsified",
+        "brief-reinstatement-with-controlled-retaper": "not_falsified",
+        "chronopharmacological-dose-timing-alignment": "not_falsified",
+        "cross-taper-to-low-affinity-d2-agent": "WEAKENED",
+        "d2-receptor-phosphorylation-barcode-retuning": "not_falsified",
+        "d2-renormalisation-obstruction-audit": "not_falsified",
+        "dopaminergic-polypharmacy-burden-audit": "WEAKENED",
+        "dose-reduction-of-causative-agent": "SURVIVED_SEARCHED",
+        "glucocorticoid-striatal-d2-attrition": "not_falsified",
+        "grm5-upregulation-under-chronic-d2-blockade": "not_falsified",
+        "hyperbolic-proportional-dose-tapering": "not_falsified",
+        "iron-deficiency-striatal-dopaminergic-remodelling": "SURVIVED_SEARCHED",
+        "iron-repletion-ferritin-deficiency": "SURVIVED_SEARCHED",
+        "m1-m4-agonist-substitution-for-d2-antagonist": "SURVIVED_SEARCHED",
+        "multi-agent-deprescribing-sequencing": "INSUFFICIENT",
+        "multi-arm-affinity-ranked-unmasking-sequence": "SURVIVED_SEARCHED",
+        "multi-arm-worst-case-union-rating-rule": "not_falsified",
+        "multilayer-tardive-response-tracking-panel": "not_falsified",
+        "peak-trough-locked-symptom-timing-phenotyping": "INSUFFICIENT",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED",
+        "propranolol-response-heterogeneity-moderators": "not_falsified",
+        "sleep-deprivation-striatal-dopamine-threshold-lowering": "SURVIVED_SEARCHED",
+        "striatal-dopamine-acetylcholine-balance-restoration": "INSUFFICIENT",
+        "striatal-insular-coupling-biomarker-panel": "not_falsified",
+        "striatal-tan-d2-supersensitivity-ach-deficit-tardive": "not_falsified",
+        "structured-aerobic-exercise": "not_falsified",
+        "symptomatic-masking-overlay-ledger": "SURVIVED_SEARCHED",
+        "taper-plateau-hold-resumption-rule": "not_falsified",
+        "tardive-three-layer-integrated-protocol": "not_falsified",
+        "vmat2-inhibition": "not_falsified",
+        "vta-local-gabaergic-interneuron-restraint": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "receptor_desensitisation",
+        "receptor_downregulation",
+        "receptor_upregulation",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [
+        "P14416"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "D2"
+    },
+    {
+      "symbol": "ESR1",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "perimenopausal-oestradiol-withdrawal-akathisia": "WEAKENED",
+        "stress-induced-hpg-suppression": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "FAAH",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "cannabidiol-multi-target-modulation": "WEAKENED",
+        "endocannabinoid-corticostriatal-ltd-restoration": "not_falsified",
+        "faah-inhibition-anandamide-elevation": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "enzyme_inhibitor"
+      ],
+      "akapath_uniprot_hints": [
+        "O00519"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "FKBP5",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "fkbp5-nr3c1-genotype-stratification": "not_falsified",
+        "hpa-axis-dysregulation": "not_falsified",
+        "withdrawal-conversion-risk-score": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_downregulation",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "FOSB",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "d2-renormalisation-obstruction-audit": "not_falsified",
+        "deltafosb-striatal-entrenchment-decay": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_downregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "FYN",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "grin2b-preferring-antagonism": "SURVIVED_SEARCHED",
+        "htr2a-gain-amplifier-family-rule": "WEAKENED",
+        "mglu5-fyn-nmda-potentiation-amplifier": "INSUFFICIENT"
+      },
+      "proposed_directions": [
+        "enzyme_inhibitor"
+      ],
+      "akapath_uniprot_hints": [
+        "P06241"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GABRA1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 9,
+      "akapath_slugs": {
+        "allopregnanolone-gaba-a-pam": "not_falsified",
+        "brief-reinstatement-with-controlled-retaper": "not_falsified",
+        "dose-reduction-of-causative-agent": "SURVIVED_SEARCHED",
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified",
+        "gaba-a-surface-trafficking-stabilisation": "not_falsified",
+        "hyperbolic-proportional-dose-tapering": "not_falsified",
+        "multi-agent-deprescribing-sequencing": "INSUFFICIENT",
+        "sedative-deepened-sleep-counterregulatory-failure": "not_falsified",
+        "taper-plateau-hold-resumption-rule": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "positive_allosteric_modulator",
+        "receptor_upregulation",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "gabaergic_sedation_above_base",
+      "wp1_findings_label": "GABA-A (alpha subunit)"
+    },
+    {
+      "symbol": "GABRA2",
+      "source": "akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "alcohol-superimposed-gaba-deficit-cycle": "not_falsified",
+        "central-gabaergic-reserve-stratification": "not_falsified",
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified",
+        "hyperbolic-proportional-dose-tapering": "not_falsified",
+        "post-depressant-ei-setpoint-drift": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "positive_allosteric_modulator",
+        "receptor_upregulation",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GABRB2",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 1,
+      "akapath_slugs": {
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified"
+      },
+      "proposed_directions": [
+        "positive_allosteric_modulator"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "gabaergic_sedation_above_base",
+      "wp1_findings_label": "GABA-A (beta subunit)"
+    },
+    {
+      "symbol": "GABRD",
+      "source": "akapath",
+      "n_persistent_priority_records": 7,
+      "akapath_slugs": {
+        "allopregnanolone-deficit-convergence-node": "not_falsified",
+        "allopregnanolone-gaba-a-pam": "not_falsified",
+        "chronic-subjective-dominant-integrated-protocol": "not_falsified",
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified",
+        "hyperbolic-proportional-dose-tapering": "not_falsified",
+        "neurosteroid-disrupting-coexposure-audit": "not_falsified",
+        "pregnenolone-precursor-supplementation": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "positive_allosteric_modulator",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GABRG2",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 1,
+      "akapath_slugs": {
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "gabaergic_sedation_above_base",
+      "wp1_findings_label": "GABA-A (gamma subunit)"
+    },
+    {
+      "symbol": "GAD1",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "gaba-a-subunit-reconfiguration-reversal": "not_falsified",
+        "gad1-gad2-expression-restoration": "not_falsified",
+        "glucocorticoid-gabaergic-interneuron-suppression": "not_falsified",
+        "post-depressant-ei-setpoint-drift": "not_falsified"
+      },
+      "proposed_directions": [
+        "cofactor_supplementation",
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GAD2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "gad1-gad2-expression-restoration": "not_falsified",
+        "glucocorticoid-gabaergic-interneuron-suppression": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GLUL",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "astrocytic-glutamine-shuttle-support": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRIA1",
+      "source": "akapath",
+      "n_persistent_priority_records": 7,
+      "akapath_slugs": {
+        "ampa-receptor-antagonism-corticostriatal": "SURVIVED_SEARCHED",
+        "cp-ampa-receptor-trafficking-reversal": "not_falsified",
+        "nmdar-dependent-depotentiation-of-corticostriatal-synapses": "not_falsified",
+        "nptx2-ampar-clustering-feedforward-inhibition": "not_falsified",
+        "silent-synapse-maturation-withdrawal-window": "not_falsified",
+        "tardive-three-layer-integrated-protocol": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "ion_channel_blocker",
+        "receptor_downregulation",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRIA2",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "ampa-receptor-antagonism-corticostriatal": "SURVIVED_SEARCHED",
+        "cp-ampa-receptor-trafficking-reversal": "not_falsified",
+        "silent-synapse-maturation-withdrawal-window": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation",
+        "ion_channel_blocker",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRIN1",
+      "source": "akapath",
+      "n_persistent_priority_records": 10,
+      "akapath_slugs": {
+        "acamprosate-glutamatergic-abstinence-stabilisation": "not_falsified",
+        "amantadine-dual-arm-attribution": "WEAKENED",
+        "extrasynaptic-nmdar-tonic-overdrive-restraint": "not_falsified",
+        "kynurenic-acid-endogenous-glycine-site-antagonism": "not_falsified",
+        "nmda-glycine-co-agonist-site-antagonism": "not_falsified",
+        "nmda-glycine-site-direction-selection-by-state-and-window": "not_falsified",
+        "nmdar-dependent-depotentiation-of-corticostriatal-synapses": "not_falsified",
+        "rls-overlap-akathisia-subtype-protocol": "INSUFFICIENT",
+        "subanesthetic-ketamine-nmda-antagonism": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "ion_channel_blocker",
+        "negative_allosteric_modulator",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRIN2A",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "alcohol-superimposed-gaba-deficit-cycle": "not_falsified",
+        "grin2a-grin2b-synaptic-ratio-renormalisation": "not_falsified",
+        "metaplasticity-threshold-retuning": "not_falsified",
+        "subanesthetic-ketamine-nmda-antagonism": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "receptor_downregulation",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRIN2B",
+      "source": "akapath",
+      "n_persistent_priority_records": 12,
+      "akapath_slugs": {
+        "acamprosate-glutamatergic-abstinence-stabilisation": "not_falsified",
+        "extrasynaptic-nmdar-tonic-overdrive-restraint": "not_falsified",
+        "grin2a-grin2b-synaptic-ratio-renormalisation": "not_falsified",
+        "grin2b-preferring-antagonism": "SURVIVED_SEARCHED",
+        "metaplasticity-threshold-retuning": "not_falsified",
+        "mglu5-fyn-nmda-potentiation-amplifier": "INSUFFICIENT",
+        "post-depressant-ei-setpoint-drift": "not_falsified",
+        "subanesthetic-ketamine-nmda-antagonism": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified",
+        "withdrawal-kindling-prevention": "not_falsified",
+        "withdrawal-restlessness-multichannel-package": "not_falsified",
+        "withdrawal-to-chronic-conversion-prevention": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "negative_allosteric_modulator",
+        "other",
+        "receptor_downregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "Q14957"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRM2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "grm2-grm3-presynaptic-activation": "WEAKENED",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist"
+      ],
+      "akapath_uniprot_hints": [
+        "Q14416"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRM3",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "astrocytic-grm3-trophic-control-of-glutamate-clearance": "not_falsified",
+        "grm2-grm3-presynaptic-activation": "WEAKENED"
+      },
+      "proposed_directions": [
+        "agonist"
+      ],
+      "akapath_uniprot_hints": [
+        "Q14832"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "GRM5",
+      "source": "akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "acamprosate-glutamatergic-abstinence-stabilisation": "not_falsified",
+        "grm5-negative-allosteric-modulation": "SURVIVED_SEARCHED",
+        "grm5-upregulation-under-chronic-d2-blockade": "not_falsified",
+        "mglu5-fyn-nmda-potentiation-amplifier": "INSUFFICIENT",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "negative_allosteric_modulator",
+        "receptor_downregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P41594"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "HDC",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "aggregate-histaminergic-pharmacodynamic-burden-audit": "not_falsified",
+        "hdc-inhibition-histamine-synthesis-limitation": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inhibitor",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "HRH1",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 10,
+      "akapath_slugs": {
+        "chronopharmacological-dose-timing-alignment": "not_falsified",
+        "cns-penetrant-h1-antagonism": "not_falsified",
+        "h1-signalling-tolerance-sedative-fade-under-stable-exposure": "not_falsified",
+        "hrh1-upregulation-transition-rebound": "not_falsified",
+        "multi-arm-affinity-ranked-unmasking-sequence": "SURVIVED_SEARCHED",
+        "sedative-deepened-sleep-counterregulatory-failure": "not_falsified",
+        "symptomatic-masking-overlay-ledger": "SURVIVED_SEARCHED",
+        "tmn-h1-insular-interoceptive-salience-drive": "not_falsified",
+        "tmn-histaminergic-nocturnal-arousal-fragmenting-sleep": "not_falsified",
+        "tuberomammillary-histaminergic-overdrive": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P35367"
+      ],
+      "wp1_axis": "h1_sedation_above_base",
+      "wp1_findings_label": "H1"
+    },
+    {
+      "symbol": "HRH3",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "aggregate-histaminergic-pharmacodynamic-burden-audit": "not_falsified",
+        "h3-heteroreceptor-brake-on-corticostriatal-glutamate-terminals": "SURVIVED_SEARCHED",
+        "h3-receptor-activation": "not_falsified",
+        "nighttime-h3-agonism-for-nocturnal-restlessness-window": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "Q9Y5N1"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "HTR1A",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 1,
+      "akapath_slugs": {
+        "cannabidiol-multi-target-modulation": "WEAKENED"
+      },
+      "proposed_directions": [
+        "positive_allosteric_modulator"
+      ],
+      "akapath_uniprot_hints": [
+        "P08908"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "5-HT1A"
+    },
+    {
+      "symbol": "HTR2A",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "cross-taper-to-low-affinity-d2-agent": "WEAKENED",
+        "htr2a-antagonism-slow-wave-sleep-restoration": "not_falsified",
+        "htr2a-gain-amplifier-family-rule": "WEAKENED",
+        "htr2a-receptor-downregulation-induction": "WEAKENED",
+        "serotonergic-htr2a-lc-excitation": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "receptor_downregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P28223"
+      ],
+      "wp1_axis": "serotonergic_gain_below_base",
+      "wp1_findings_label": "5-HT2A"
+    },
+    {
+      "symbol": "HTR2C",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": "serotonergic_gain_below_base",
+      "wp1_findings_label": "5-HT2C"
+    },
+    {
+      "symbol": "IL6",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "exercise-induced-myokine-anti-inflammatory-tone": "SURVIVED_SEARCHED",
+        "withdrawal-conversion-risk-score": "not_falsified"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "KMO",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "kynurenic-acid-endogenous-glycine-site-antagonism": "not_falsified",
+        "kynurenine-pathway-diversion-from-quinolinic-acid": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inhibitor"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "MTNR1A",
+      "source": "wp1_anchor",
+      "n_persistent_priority_records": 0,
+      "akapath_slugs": {},
+      "proposed_directions": [],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": "MT1"
+    },
+    {
+      "symbol": "MTNR1B",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "circadian-gating-of-histaminergic-arousal-tone": "not_falsified",
+        "nocturnal-hypoglycaemia-sleep-fragmentation-window": "not_falsified",
+        "pineal-beta1-melatonin-suppression-compensation": "not_falsified",
+        "withdrawal-restlessness-multichannel-package": "not_falsified",
+        "withdrawal-to-chronic-conversion-prevention": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": "MT2"
+    },
+    {
+      "symbol": "NFE2L2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED",
+        "tardive-three-layer-integrated-protocol": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "NR3C1",
+      "source": "akapath",
+      "n_persistent_priority_records": 16,
+      "akapath_slugs": {
+        "chronic-subjective-dominant-integrated-protocol": "not_falsified",
+        "d2-renormalisation-obstruction-audit": "not_falsified",
+        "endocannabinoid-glucocorticoid-feedback-restoration": "not_falsified",
+        "fkbp5-nr3c1-genotype-stratification": "not_falsified",
+        "gad1-gad2-expression-restoration": "not_falsified",
+        "glucocorticoid-allopregnanolone-deficit-loop": "not_falsified",
+        "glucocorticoid-amygdala-threat-sensitisation": "not_falsified",
+        "glucocorticoid-gabaergic-interneuron-suppression": "not_falsified",
+        "glucocorticoid-striatal-d2-attrition": "not_falsified",
+        "hpa-axis-dysregulation": "not_falsified",
+        "hpa-axis-multimodal-phenotyping-panel": "not_falsified",
+        "neuroimmune-endocrine-eaat2-suppression-reversal": "not_falsified",
+        "neurosteroid-disrupting-coexposure-audit": "not_falsified",
+        "social-rhythm-regularity-stabilisation": "not_falsified",
+        "stress-induced-hpg-suppression": "not_falsified",
+        "sympathetically-driven-emergency-myelopoiesis-limitation": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "receptor_upregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P04150"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "NTRK2",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "bdnf-trkb-signaling-restoration": "not_falsified",
+        "exercise-and-environmental-enrichment": "SURVIVED_SEARCHED",
+        "structured-aerobic-exercise": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "OPN4",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "evening-melanopsin-light-avoidance": "not_falsified",
+        "extended-evening-darkness-arousal-reduction": "not_falsified",
+        "scn-bright-light-phase-entrainment": "not_falsified"
+      },
+      "proposed_directions": [
+        "behavioural",
+        "physical_stimulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "OPRK1",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "intermittent-opioid-antagonist-renormalisation": "not_falsified",
+        "kappa-opioid-receptor-antagonism": "SURVIVED_SEARCHED",
+        "lateral-habenula-kor-dynorphin-aversion-drive": "not_falsified",
+        "opioid-maintenance-akathisia-attribution-checkpoint": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P41145"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "OPRM1",
+      "source": "akapath",
+      "n_persistent_priority_records": 8,
+      "akapath_slugs": {
+        "dose-reduction-of-causative-agent": "SURVIVED_SEARCHED",
+        "exercise-induced-endogenous-opioid-elevation": "not_falsified",
+        "expectation-nocebo-amplification-of-restlessness": "not_falsified",
+        "intermittent-opioid-antagonist-renormalisation": "not_falsified",
+        "lc-adenylyl-cyclase-sensitisation-reversal": "not_falsified",
+        "opioid-induced-sleep-architecture-fragmentation": "not_falsified",
+        "opioid-maintenance-akathisia-attribution-checkpoint": "not_falsified",
+        "rls-overlap-akathisia-subtype-protocol": "INSUFFICIENT"
+      },
+      "proposed_directions": [
+        "agonist",
+        "antagonist",
+        "other",
+        "receptor_upregulation",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "PDYN",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "kappa-opioid-receptor-antagonism": "SURVIVED_SEARCHED",
+        "lateral-habenula-kor-dynorphin-aversion-drive": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_downregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "POMC",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "exercise-induced-endogenous-opioid-elevation": "not_falsified",
+        "intermittent-opioid-antagonist-renormalisation": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "PPP1R1B",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "a2a-gs-arm-of-indirect-msn-camp-cassette": "SURVIVED_SEARCHED",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "PVALB",
+      "source": "akapath",
+      "n_persistent_priority_records": 5,
+      "akapath_slugs": {
+        "corticostriatal-terminal-gain-convergence-node": "SURVIVED_SEARCHED",
+        "glucocorticoid-gabaergic-interneuron-suppression": "not_falsified",
+        "nptx2-ampar-clustering-feedforward-inhibition": "not_falsified",
+        "postsynaptic-d2-supersensitivity-tardive": "SURVIVED_SEARCHED",
+        "tardive-three-layer-integrated-protocol": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation",
+        "other",
+        "repletion"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SIGMAR1",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "amantadine-dual-arm-attribution": "WEAKENED",
+        "pregnenolone-precursor-supplementation": "not_falsified"
+      },
+      "proposed_directions": [
+        "agonist"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC18A2",
+      "source": "akapath",
+      "n_persistent_priority_records": 8,
+      "akapath_slugs": {
+        "chronic-subjective-dominant-integrated-protocol": "not_falsified",
+        "presynaptic-depletion-safety-corridor": "not_falsified",
+        "presynaptic-dopamine-supply-net-direction-audit": "SURVIVED_SEARCHED",
+        "rls-overlap-akathisia-subtype-protocol": "INSUFFICIENT",
+        "tardive-three-layer-integrated-protocol": "not_falsified",
+        "transient-vmat2-scaffolding-across-deblockade-window": "not_falsified",
+        "vmat2": "not_falsified",
+        "vmat2-inhibition": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "transporter_inhibitor"
+      ],
+      "akapath_uniprot_hints": [
+        "Q05938"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC1A2",
+      "source": "akapath",
+      "n_persistent_priority_records": 8,
+      "akapath_slugs": {
+        "astrocytic-grm3-trophic-control-of-glutamate-clearance": "not_falsified",
+        "astrocytic-kir41-spatial-buffering": "not_falsified",
+        "diurnal-glutamate-clearance-rhythm": "not_falsified",
+        "neuroimmune-endocrine-eaat2-suppression-reversal": "not_falsified",
+        "post-depressant-ei-setpoint-drift": "not_falsified",
+        "riluzole-presynaptic-glutamate-release-reduction": "WEAKENED",
+        "slc1a2-glt1-upregulation": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P43004"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC1A3",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "astrocytic-glutamine-shuttle-support": "not_falsified",
+        "astrocytic-grm3-trophic-control-of-glutamate-clearance": "not_falsified",
+        "astrocytic-slc1a3-eaat1-clearance-support": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "P43003"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC29A1",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "adenosine-tone-restoration-versus-supraphysiological-elevation-rule": "not_falsified",
+        "cannabidiol-multi-target-modulation": "WEAKENED"
+      },
+      "proposed_directions": [
+        "other",
+        "transporter_inhibitor"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC40A1",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "brain-iron-deficiency-convergence-node": "SURVIVED_SEARCHED",
+        "iron-repletion-ferritin-deficiency": "SURVIVED_SEARCHED"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC6A2",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "amantadine-dual-arm-attribution": "WEAKENED",
+        "orthostatic-intolerance-dysautonomia-mimic-differentiation": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "transporter_inhibitor"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SLC6A3",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "amantadine-dual-arm-attribution": "WEAKENED",
+        "iron-deficiency-striatal-dopaminergic-remodelling": "SURVIVED_SEARCHED",
+        "presynaptic-dopamine-supply-net-direction-audit": "SURVIVED_SEARCHED",
+        "structured-aerobic-exercise": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "transporter_inhibitor"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": "DAT"
+    },
+    {
+      "symbol": "SLC6A4",
+      "source": "wp1_anchor+akapath",
+      "n_persistent_priority_records": 9,
+      "akapath_slugs": {
+        "brief-reinstatement-with-controlled-retaper": "not_falsified",
+        "chronopharmacological-dose-timing-alignment": "not_falsified",
+        "dose-reduction-of-causative-agent": "SURVIVED_SEARCHED",
+        "multi-agent-deprescribing-sequencing": "INSUFFICIENT",
+        "rem-rebound-serotonergic-withdrawal-fragmentation": "not_falsified",
+        "serotonergic-htr2a-lc-excitation": "not_falsified",
+        "serotonergic-load-deprescribing": "SURVIVED_SEARCHED",
+        "serotonergic-withdrawal-alpha4beta2-nicotinic-resensitisation-lability": "not_falsified",
+        "sert-renormalisation-after-chronic-blockade": "not_falsified"
+      },
+      "proposed_directions": [
+        "other",
+        "withdrawal_of_agent"
+      ],
+      "akapath_uniprot_hints": [
+        "P31645"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": "SERT"
+    },
+    {
+      "symbol": "SLC7A11",
+      "source": "akapath",
+      "n_persistent_priority_records": 4,
+      "akapath_slugs": {
+        "astrocytic-grm3-trophic-control-of-glutamate-clearance": "not_falsified",
+        "cystine-glutamate-antiporter-restoration": "not_falsified",
+        "glutathione-repletion": "not_falsified",
+        "withdrawal-glutamate-rebound-dampening": "not_falsified"
+      },
+      "proposed_directions": [
+        "gene_expression_upregulation"
+      ],
+      "akapath_uniprot_hints": [
+        "Q9UPY5"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SRD5A1",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "allopregnanolone-deficit-convergence-node": "not_falsified",
+        "glucocorticoid-allopregnanolone-deficit-loop": "not_falsified",
+        "srd5a-neurosteroid-biosynthesis-enhancement": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P18405"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SRD5A2",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "glucocorticoid-allopregnanolone-deficit-loop": "not_falsified",
+        "neurosteroid-disrupting-coexposure-audit": "not_falsified",
+        "srd5a-neurosteroid-biosynthesis-enhancement": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inducer",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P31213"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "SRR",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "nmda-glycine-co-agonist-site-antagonism": "not_falsified",
+        "nmda-glycine-site-direction-selection-by-state-and-window": "not_falsified"
+      },
+      "proposed_directions": [
+        "enzyme_inhibitor",
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "TFRC",
+      "source": "akapath",
+      "n_persistent_priority_records": 2,
+      "akapath_slugs": {
+        "iron-repletion-ferritin-deficiency": "SURVIVED_SEARCHED",
+        "occult-iron-loss-source-audit": "INSUFFICIENT"
+      },
+      "proposed_directions": [
+        "other"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "TH",
+      "source": "akapath",
+      "n_persistent_priority_records": 8,
+      "akapath_slugs": {
+        "a11-diencephalospinal-dopamine-support": "not_falsified",
+        "brain-iron-deficiency-convergence-node": "SURVIVED_SEARCHED",
+        "iron-deficiency-corticostriatal-plasticity-permission": "not_falsified",
+        "iron-repletion-ferritin-deficiency": "SURVIVED_SEARCHED",
+        "presynaptic-depletion-safety-corridor": "not_falsified",
+        "presynaptic-dopamine-supply-net-direction-audit": "SURVIVED_SEARCHED",
+        "structured-aerobic-exercise": "not_falsified",
+        "vmat2-inhibition": "not_falsified"
+      },
+      "proposed_directions": [
+        "cofactor_supplementation",
+        "enzyme_inhibitor",
+        "gene_expression_upregulation",
+        "other"
+      ],
+      "akapath_uniprot_hints": [
+        "P07101"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "TLR4",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "chronic-subjective-dominant-integrated-protocol": "not_falsified",
+        "intermittent-opioid-antagonist-renormalisation": "not_falsified",
+        "withdrawal-to-chronic-conversion-prevention": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist"
+      ],
+      "akapath_uniprot_hints": [],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    },
+    {
+      "symbol": "TNF",
+      "source": "akapath",
+      "n_persistent_priority_records": 3,
+      "akapath_slugs": {
+        "inflammatory-cytokine-vagal-lc-activation": "not_falsified",
+        "low-grade-inflammatory-destabilisation-of-arousal-switching": "not_falsified",
+        "neuroimmune-endocrine-eaat2-suppression-reversal": "not_falsified"
+      },
+      "proposed_directions": [
+        "antagonist"
+      ],
+      "akapath_uniprot_hints": [
+        "P01375"
+      ],
+      "wp1_axis": null,
+      "wp1_findings_label": null
+    }
+  ]
+}

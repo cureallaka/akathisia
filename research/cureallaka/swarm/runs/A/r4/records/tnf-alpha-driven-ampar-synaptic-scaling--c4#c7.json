@@ -1,0 +1,116 @@
+{
+  "id": "tnf-alpha-driven-ampar-synaptic-scaling#c4#c7",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "tnf-alpha-driven-ampar-synaptic-scaling#c4#c7",
+    "slug": "tnf-alpha-driven-ampar-synaptic-scaling#c4",
+    "verdict": "WEAKENED",
+    "severity": "critical",
+    "polarity": "CONTRADICTS",
+    "evidence_id": "10.1038/nature09159",
+    "experiment_needed": "Record identified D2 neurons and downstream GPe, STN, and SNr or GPi simultaneously. Prespecify whether TNF is claimed to increase or decrease D2-neuron firing, and test the causal sign using selective D2-neuron perturbation.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|critical"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "BaseTen",
+      "prompt_tokens": 1594,
+      "completion_tokens": 1395,
+      "reasoning_tokens": 0,
+      "billed_usd": 0.0009366,
+      "router_estimate_usd": 0.0009366,
+      "content_chars": 6451,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000937,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "TNF-α acts directly on D2-expressing striatal projection neurons to increase their firing rate (via TNF receptor-mediated changes in excitability or AMPAR scaling on these cells), which suppresses the direct pathway relative to the indirect pathway and produces akathisia as an urge-to-move state arising from imbalanced basal ganglia output.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Provides a single molecular locus (TNF on D2 neurons) that links an inflammatory variable to a specific cell-class change, and predicts a directional, dose-related shift in D2-neuron activity that maps onto temporal onset and dechallenge behaviour if TNF tracks the drug/inflammatory time course.",
+        "fails_to_explain": "It is a partial mechanism: it does not account for why the subjective urge precedes and dissociates from observable motor output, nor for persistence of symptoms after the inciting exposure has cleared, since receptor-level scaling should reverse with the stimulus.",
+        "kills": "Selective perturbation of D2 neurons showing that increasing their firing reduces rather than produces restless movement, or that TNF manipulation changes behaviour with no measurable change in D2-neuron firing.",
+        "experiment_prediction": "Simultaneous recording would show TNF exposure increasing D2-neuron firing with downstream GPe/STN/SNr shifts consistent with indirect-pathway dominance; selective D2 perturbation in the 'increase' direction would reproduce akathisia-like restlessness.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "TNF-α does not change D2-neuron firing rate at all; instead it alters the temporal pattern (bursting vs. regular firing) of these neurons, and akathisia arises from circuit-level disruption of pallido-subthalamic oscillatory coupling rather than from any net rate change.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for cases where akathisia appears without a net firing-rate change in D2 neurons, and explains the motor phenomenology (rhythmic, poorly suppressible movement) as an oscillation/coupling disorder rather than a rate disorder.",
+        "fails_to_explain": "Does not by itself explain the subjective urge component, which need not track oscillatory state, and gives no account of dose-related onset unless bursting probability is dose-dependent.",
+        "kills": "Recording that shows TNF changes D2 firing rate without changing burst structure, or that disrupting burst pattern in D2 neurons fails to produce any restless-movement phenotype.",
+        "experiment_prediction": "Simultaneous recording would show unchanged mean D2 firing with altered burst/oscillation structure, and correlated phase disruption in GPe-STN-SNr activity; perturbation restoring normal patterning (without changing rate) would relieve the phenotype.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "The apparent D2-neuron change is a homeostatic compensation, not a cause: TNF-driven AMPAR scaling occurs first elsewhere (e.g., corticostriatal inputs onto D1 neurons or pallidal cells), and the D2-neuron firing change is the network's compensatory rebalancing, so akathisia reflects maladaptive compensation dynamics rather than primary D2 dysfunction.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "subjective urge"
+        ],
+        "explains": "Explains delayed onset and persistence after dechallenge: homeostatic rebalancing has its own slow time constant and can overshoot or fail to reverse promptly, which a direct receptor effect does not naturally produce.",
+        "fails_to_explain": "Does not explain why the subjective urge has its particular quality (focal lower-limb restlessness) rather than a generalised dysphoria, and predicts that correcting the primary site of TNF action — not D2 neurons — should be therapeutic, which is not yet testable within this experiment alone.",
+        "kills": "Observation that D2-neuron firing changes precede any measurable change in the candidate primary targets (D1-neuron or pallidal synaptic measures) with a time course too short for compensation.",
+        "experiment_prediction": "Simultaneous recording would show D2-neuron firing changes lagging behind changes in GPe/STN/SNr output or in other cell classes, and selective D2 perturbation would fail to reproduce or rescue the phenotype because D2 is downstream of the primary site.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "TNF-α alters the gain of the striato-pallidal transfer function through glial/inflammatory modulation of extracellular dynamics (non-neural), shifting the timing at which downstream GPe/STN/SNr respond to striatal input; akathisia is a network-timing disorder in which movement-gating loops fire at the wrong phase relative to intention signals.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely addresses all three components: mistimed gating can produce both an urge-like mismatch between intention and motor output and observable restless movement, with temporal signature set by the slow dynamics of glial/inflammatory state rather than receptor occupancy.",
+        "fails_to_explain": "Does not specify a molecular target amenable to intervention, and predicts that timing, not rate, is the changed variable — which may be hard to distinguish from M2's circuit-level account if recording resolution is insufficient.",
+        "kills": "Observation that downstream GPe/STN/SNr response timing relative to striatal input is unchanged by TNF while behaviour still changes, or that experimentally forcing normal timing (e.g., closed-loop stimulation) fails to relieve the phenotype.",
+        "experiment_prediction": "Simultaneous recording would show preserved D2-neuron firing rate and pattern but shifted response latencies or phase relationships in GPe/STN/SNr relative to striatal events; D2 perturbation would have little effect because the locus is downstream/glial.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"TNF-α acts directly on D2-expressing striatal projection neurons to increase their firing rate (via TNF receptor-mediated changes in excitability or AMPAR scaling on these cells), which suppresses the direct pathway relative to the indirect pathway and produces akathisia as an urge-to-move state arising from imbalanced basal ganglia output.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Provides a single molecular locus (TNF on D2 neurons) that links an inflammatory variable to a specific cell-class change, and predicts a directional, dose-related shift in D2-neuron activity that maps onto temporal onset and dechallenge behaviour if TNF tracks the drug/inflammatory time course.\",\n      \"fails_to_explain\": \"It is a partial mechanism: it does not account for why the subjective urge precedes and dissociates from observable motor output, nor for persistence of symptoms after the inciting exposure has cleared, since receptor-level scaling should reverse with the stimulus.\",\n      \"kills\": \"Selective perturbation of D2 neurons showing that increasing their firing reduces rather than produces restless movement, or that TNF manipulation changes behaviour with no measurable change in D2-neuron firing.\",\n      \"experiment_prediction\": \"Simultaneous recording would show TNF exposure increasing D2-neuron firing with downstream GPe/STN/SNr shifts consistent with indirect-pathway dominance; selective D2 perturbation in the 'increase' direction would reproduce akathisia-like restlessness.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"TNF-α does not change D2-neuron firing rate at all; instead it alters the temporal pattern (bursting vs. regular firing) of these neurons, and akathisia arises from circuit-level disruption of pallido-subthalamic oscillatory coupling rather than from any net rate change.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for cases where akathisia appears without a net firing-rate change in D2 neurons, and explains the motor phenomenology (rhythmic, poorly suppressible movement) as an oscillation/coupling disorder rather than a rate disorder.\",\n      \"fails_to_explain\": \"Does not by itself explain the subjective urge component, which need not track oscillatory state, and gives no account of dose-related onset unless bursting probability is dose-dependent.\",\n      \"kills\": \"Recording that shows TNF changes D2 firing rate without changing burst structure, or that disrupting burst pattern in D2 neurons fails to produce any restless-movement phenotype.\",\n      \"experiment_prediction\": \"Simultaneous recording would show unchanged mean D2 firing with altered burst/oscillation structure, and correlated phase disruption in GPe-STN-SNr activity; perturbation restoring normal patterning (without changing rate) would relieve the phenotype.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"The apparent D2-neuron change is a homeostatic compensation, not a cause: TNF-driven AMPAR scaling occurs first elsewhere (e.g., corticostriatal inputs onto D1 neurons or pallidal cells), and the D2-neuron firing change is the network's compensatory rebalancing, so akathisia reflects maladaptive compensation dynamics rather than primary D2 dysfunction.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"subjective urge\"],\n      \"explains\": \"Explains delayed onset and persistence after dechallenge: homeostatic rebalancing has its own slow time constant and can overshoot or fail to reverse promptly, which a direct receptor effect does not naturally produce.\",\n      \"fails_to_explain\": \"Does not explain why the subjective urge has its particular quality (focal lower-limb restlessness) rather than a generalised dysphoria, and predicts that correcting the primary site of TNF action — not D2 neurons — should be therapeutic, which is not yet testable within this experiment alone.\",\n      \"kills\": \"Observation that D2-neuron firing changes precede any measurable change in the candidate primary targets (D1-neuron or pallidal synaptic measures) with a time course too short for compensation.\",\n      \"experiment_prediction\": \"Simultaneous recording would show D2-neuron firing changes lagging behind changes in GPe/STN/SNr output or in other cell classes, and selective D2 perturbation would fail to reproduce or rescue the phenotype because D2 is downstream of the primary site.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"TNF-α alters the gain of the striato-pallidal transfer function through glial/inflammatory modulation of extracellular dynamics (non-neural), shifting the timing at which downstream GPe/STN/SNr respond to striatal input; akathisia is a network-timing disorder in which movement-gating loops fire at the wrong phase relative to intention signals.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely addresses all three components: mistimed gating can produce both an urge-like mismatch between intention and motor output and observable restless movement, with temporal signature set by the slow dynamics of glial/inflammatory state rather than receptor occupancy.\",\n      \"fails_to_explain\": \"Does not specify a molecular target amenable to intervention, and predicts that timing, not rate, is the changed variable — which may be hard to distinguish from M2's circuit-level account if recording resolution is insufficient.\",\n      \"kills\": \"Observation that downstream GPe/STN/SNr response timing relative to striatal input is unchanged by TNF while behaviour still changes, or that experimentally forcing normal timing (e.g., closed-loop stimulation) fails to relieve the phenotype.\",\n      \"experiment_prediction\": \"Simultaneous recording would show preserved D2-neuron firing rate and pattern but shifted response latencies or phase relationships in GPe/STN/SNr relative to striatal events; D2 perturbation would have little effect because the locus is downstream/glial.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:05:33.531Z"
+}

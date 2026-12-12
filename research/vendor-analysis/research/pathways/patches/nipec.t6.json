@@ -1,0 +1,542 @@
+{
+ "patch_version": "1.0",
+ "compound": "Nipecotic acid (piperidine-3-carboxylic acid) + n-butyl ester prodrug",
+ "add_nodes": [
+  {
+   "id": "pn_neuroprotect",
+   "label": "Dopaminergic neuroprotection / anti-neuroinflammation",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Class (tiagabine) finding: tiagabine protects dopaminergic neurons against neurotoxins (MPP+/MPTP, LPS) by inhibiting microglial activation and reducing pro-inflammatory mediator release (in vivo + microglial culture). Not demonstrated for nipecotic acid itself. Opens an anti-neuroinflammatory branch distinct from the acute GABAergic signalling path."
+  },
+  {
+   "id": "pn_overdose_tox",
+   "label": "Overdose toxidrome (coma, respiratory depression, dystonia/involuntary movements, agitation, tachycardia, BP lability)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Class (tiagabine) case-level toxicology: acute overdose produces seizures, coma, respiratory depression and, less often, dystonias/involuntary movements, somnolence, agitation, tachycardia, and increased or decreased blood pressure. Partially closes the previously-unfilled motor (dystonia/dyskinesia) gap — but only at supratherapeutic exposure, not therapeutic dosing."
+  },
+  {
+   "id": "pn_cardiac_ch",
+   "label": "Cardiac ion channels Kv11.1 (hERG), Nav1.5, Cav1.2 — tested NEGATIVE off-target",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q12809",
+   "xrefs": {
+    "note": "hERG/KCNH2 (Q12809); Nav1.5/SCN5A; Cav1.2/CACNA1C"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Documented NON-target: tiagabine does not directly act on the key cardiac depolarization/repolarization channels; tiagabine-associated tachycardia is not due to a direct cardiac ion-channel effect. Recorded to delimit the off-target map (negative result)."
+  },
+  {
+   "id": "pn_ocd",
+   "label": "Obsessive-compulsive disorder augmentation (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "OVERFLOW (exceeds L10 display cap). Single case report: adjunctive tiagabine to a fluvoxamine–risperidone combination reduced Y-BOCS by ~47%. Addresses the compulsivity gap flagged in the earlier audit, but single uncontrolled case only."
+  },
+  {
+   "id": "pn_bipolar",
+   "label": "Treatment-refractory bipolar disorder (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "OVERFLOW (exceeds L10 display cap). Open clinical case series of tiagabine in refractory bipolar disorder; limited efficacy and tolerability concerns reported. Class-level, not nipecotic acid."
+  },
+  {
+   "id": "pn_ptsd",
+   "label": "Post-traumatic stress disorder (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "OVERFLOW (exceeds L10 display cap). Tiagabine open-label improvement followed by randomized double-blind discontinuation; overall PTSD evidence for the class remains weak/negative (prior Cochrane note). Class-level only."
+  },
+  {
+   "id": "pn_ltd",
+   "label": "Rescue of impaired hippocampal long-term depression (synaptic plasticity)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0016311",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class (tiagabine) finding: raising ambient GABA by reuptake blockade did not alter LTD in controls but fully prevented LTD impairment in male offspring of LPS-challenged dams (prenatal-inflammation model). Niche developmental-plasticity branch."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p26",
+   "source": "n0_tiag",
+   "target": "pn_reward",
+   "type": "upstream_inhibits",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "human, acute oral tiagabine, fMRI/PET of mesolimbic reward during intravenous ethanol challenge",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "functional neuroimaging challenge study",
+    "citations": [
+     {
+      "id": "PMID:17265078",
+      "title": "Tiagabine does not attenuate alcohol-induced activation of the human reward system",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human NEGATIVE: tiagabine did not prevent ethanol-induced stimulation of the mesolimbic reward system (it augmented ethanol-induced hypometabolism in visual/cerebellar areas). Reconciles with the positive rodent ethanol-reward finding (p21) by species/endpoint — see reconciled."
+  },
+  {
+   "id": "p27",
+   "source": "n0_tiag",
+   "target": "pn_neuroprotect",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine); neurotoxin/neuroinflammation models",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": "inhibition of microglial activation and pro-inflammatory mediator release",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat + microglial culture",
+    "system": "in vivo neurotoxin models + BV-2/primary microglia",
+    "citations": [
+     {
+      "id": "PMID:26499517",
+      "title": "Tiagabine Protects Dopaminergic Neurons against Neurotoxins by Inhibiting Microglial Activation",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anti-neuroinflammatory/neuroprotective branch via microglia, partly independent of neuronal GAT1 signalling; class-level only."
+  },
+  {
+   "id": "p28",
+   "source": "n0_tiag",
+   "target": "pn_overdose_tox",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute overdose / supratherapeutic exposure",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "overdose case reports",
+    "citations": [
+     {
+      "id": "PMID:17724893",
+      "title": "Tiagabine overdose - report of two cases",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Overdose toxidrome including dystonias/involuntary movements and respiratory depression; mechanistically consistent with excessive GABAergic inhibition. Distinct from the therapeutic CNS-depressant cluster (e23) and from NCSE (p18)."
+  },
+  {
+   "id": "p29",
+   "source": "n0_tiag",
+   "target": "pn_cardiac_ch",
+   "type": "binds",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro electrophysiology of Kv11.1/Nav1.5/Cav1.2",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human (heterologous expression)",
+    "system": "patch-clamp / cardiac ion-channel assays",
+    "citations": [
+     {
+      "id": "PMID:34207748",
+      "title": "Antiepileptic Drug Tiagabine Does Not Directly Target Key Cardiac Ion Channels Kv11.1, Nav1.5 and Cav1.2",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Negative off-target: no direct cardiac channel activity; tachycardia/cardiac complications are not from direct channel block."
+  },
+  {
+   "id": "p30",
+   "source": "n9_inhtone",
+   "target": "pn_ocd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine), augmentation; single case",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "single case report (augmentation)",
+    "citations": [
+     {
+      "id": "PMID:19224410",
+      "title": "Tiagabine augmentation to fluvoxamine-risperidone combination in the treatment of obsessive-compulsive disorder",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Single uncontrolled case; weakest possible human signal, included to document the compulsivity branch."
+  },
+  {
+   "id": "p31",
+   "source": "n9_inhtone",
+   "target": "pn_bipolar",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine); treatment-refractory bipolar",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open clinical case series",
+    "citations": [
+     {
+      "id": "PMID:12479659",
+      "title": "Tiagabine in treatment refractory bipolar disorder: a clinical case series",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Uncontrolled case series with limited/mixed benefit; class-level only."
+  },
+  {
+   "id": "p32",
+   "source": "n9_inhtone",
+   "target": "pn_ptsd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine); open-label then randomized discontinuation",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label + randomized double-blind discontinuation (small)",
+    "citations": [
+     {
+      "id": "PMID:16341846",
+      "title": "Tiagabine for posttraumatic stress disorder: effects of open-label and double-blind discontinuation treatment",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Small discontinuation-design study; overall class PTSD evidence weak/negative. Graded E2 given small size and discontinuation (not parallel-group efficacy) design."
+  },
+  {
+   "id": "p33",
+   "source": "n4_exgaba",
+   "target": "pn_ltd",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "class (tiagabine); prenatal LPS-inflammation model, male offspring",
+    "route": "ex vivo/systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat (pups)",
+    "system": "hippocampal slice LTD electrophysiology",
+    "citations": [
+     {
+      "id": "PMID:25184226",
+      "title": "Tiagabine improves hippocampal long-term depression in rat pups subjected to prenatal inflammation",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Raising ambient GABA rescued impaired LTD selectively in prenatally-inflamed male offspring; no effect in controls. Niche developmental-plasticity finding."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p21",
+   "field": "condition.applies_when",
+   "from": "class (tiagabine) systemic dosing, acute and chronic",
+   "to": "rodent operant ethanol self-administration (C57BL/6, SC, acute and chronic); NOT replicated in humans — acute oral tiagabine did not attenuate ethanol-induced mesolimbic reward activation on fMRI (see p26)",
+   "reason": "A human neuroimaging challenge study failed to reproduce the rodent ethanol-reward reduction, so the positive edge must be restricted to the rodent operant model and flagged for species non-replication.",
+   "citations": [
+    {
+     "id": "PMID:17265078",
+     "title": "Tiagabine does not attenuate alcohol-induced activation of the human reward system",
+     "year": 2007
+    }
+   ]
+  },
+  {
+   "target": "pn_reward",
+   "field": "mechanism_confidence",
+   "from": "moderate",
+   "to": "low",
+   "reason": "Rodent-positive but human-negative for the mesolimbic reward endpoint; confidence in a translatable reward effect is reduced.",
+   "citations": [
+    {
+     "id": "PMID:17265078",
+     "title": "Tiagabine does not attenuate alcohol-induced activation of the human reward system",
+     "year": 2007
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e12",
+   "e13",
+   "e16",
+   "e17",
+   "e19",
+   "e20",
+   "e21",
+   "p17",
+   "p18",
+   "e23"
+  ],
+  "secondary": [
+   "e2",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e10",
+   "e15",
+   "e18",
+   "e22",
+   "p3",
+   "p6",
+   "p10",
+   "p13",
+   "p15",
+   "p19",
+   "p24",
+   "p26",
+   "p27",
+   "p28"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p21",
+    "p26"
+   ],
+   "resolution": "Opposite reward findings reconciled by species/endpoint, not retraction. p21 (reduced ethanol reward) is restricted to the rodent operant self-administration model; p26 (no attenuation of ethanol-induced mesolimbic activation) is the human fMRI endpoint, graded E2 with sign 0. Both retained with disjoint condition.applies_when; pn_reward confidence lowered to reflect the translational discordance."
+  },
+  {
+   "edges": [
+    "p28",
+    "e23",
+    "p18"
+   ],
+   "resolution": "Three distinct GABA-excess adverse states kept separate by exposure/context: e23 = therapeutic-dose CNS-depressant cluster (dizziness/somnolence/tremor); p18 = nonconvulsive status epilepticus (paradoxical ictal state, including non-epileptic patients); p28 = acute overdose toxidrome (coma, respiratory depression, dystonia/involuntary movements, autonomic lability). Disjoint condition.applies_when (therapeutic vs ictal vs overdose); no sign change."
+  }
+ ],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "17265078",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human mechanistic (E2) study of class member tiagabine; negative for attenuating ethanol-induced mesolimbic reward activation. Added as p26 and used to reconcile/qualify the rodent reward edge p21."
+  },
+  {
+   "pmid": "16341846",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small human discontinuation study of class member tiagabine in PTSD; added pn_ptsd + p32 at E2 (small, discontinuation design). Overall class PTSD evidence weak."
+  },
+  {
+   "pmid": "26499517",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo + microglial-culture (E3) study of class member tiagabine showing dopaminergic neuroprotection via microglial-activation inhibition; added pn_neuroprotect + p27."
+  },
+  {
+   "pmid": "19224410",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Single case report (E2) of tiagabine augmentation reducing OCD symptoms; added pn_ocd + p30, flagged as single uncontrolled case. Addresses compulsivity gap at class level."
+  },
+  {
+   "pmid": "25184226",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study of class member tiagabine rescuing impaired hippocampal LTD in prenatally-inflamed rat pups; added pn_ltd + p33 as a minor plasticity branch."
+  },
+  {
+   "pmid": "16440513",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Explicitly a review/retrospective overview ('no published studies or case series') — not primary evidence; overdose toxicity already captured via p18/p28."
+  },
+  {
+   "pmid": "17724893",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Two overdose case reports (E2) of class member tiagabine detailing coma, respiratory depression, dystonias/involuntary movements and autonomic effects; added pn_overdose_tox + p28, partially closing the motor gap at overdose."
+  },
+  {
+   "pmid": "16777090",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Compound-specific (tiagabine) rat study, but the excerpt gives no determinable direction of tiagabine's effect on cocaine-evoked hyperlocomotion/sensitization ('differently affect'); no sign assignable, so no edge added."
+  },
+  {
+   "pmid": "11520323",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Long-term safety overview/review article; not primary evidence, and the therapeutic adverse-effect profile is already represented (e23, p19)."
+  },
+  {
+   "pmid": "34207748",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro (E4) study of class member tiagabine documenting NO direct activity at cardiac Kv11.1/Nav1.5/Cav1.2; added pn_cardiac_ch + p29 as a negative off-target."
+  },
+  {
+   "pmid": "17146766",
+   "used": false,
+   "access": "title_only",
+   "reason": "About topiramate, an unrelated compound; results do not transfer to nipecotic acid or tiagabine."
+  },
+  {
+   "pmid": "12479659",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Open clinical case series (E2) of class member tiagabine in refractory bipolar disorder; added pn_bipolar + p31, flagged limited/uncontrolled."
+  },
+  {
+   "pmid": "23087134",
+   "used": false,
+   "access": "title_only",
+   "reason": "Medicinal-chemistry synthesis of new GABA-uptake inhibitors (other compounds); no result specific to nipecotic acid, its butyl ester, or tiagabine identifiable from the title."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

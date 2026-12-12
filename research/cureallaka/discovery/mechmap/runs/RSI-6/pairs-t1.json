@@ -1,0 +1,2782 @@
+{
+ "schema": "rsi6-pairs-t1/v1",
+ "version": "rsi6-rules/v1.1",
+ "brief": "HANDOFF-2026-10-14 §6 P6, §7 T1 step 4",
+ "tool": "py -B discovery/mechmap/tools/rsi6_rules.py --check",
+ "inputs_sha256": {
+  "small-bundle/audit.json": "46c3cf45f379e32b36efc6ba8af3112c100bd78c3e22c1e77713c4583ac55383",
+  "small-bundle/audit.py": "b21a3ef1c0449c318ed962a9d091eabde6efa6f02afe461e8d801bda70058a7a",
+  "small-bundle/manifest_check": true,
+  "complex-group/audit.json": "4ed92806de3e480add0cb85cb02bc690303f1c037f35b414aebaa91d03556b8e",
+  "runs/RSI-5/pairs-t2.json": "13dcc8b77da95879ae8e3cd2f5b50336950220e2d8269770f79434f4cf753efe",
+  "store/rsi4/entities.jsonl": "d1485a5f8cd87c6a46131511e9dd3e27ceb8c8451e2a9afddcaced60696515e8",
+  "store/v3/entities.jsonl": "aacfed3b12351bbc21b5338e59dce1dc2f11bcbd33cc1554969577ef05c9556f",
+  "store/r1cov/entities.jsonl": "bb77ba87cc47192abba3aaac15e7b6846d405e98b889122589f28e40033ce76f"
+ },
+ "wrap_points": {
+  "a": "tools/r3_store.py:114 parse_site (SITE_UNPARSED raised at :236, :244, :251 in Builder._end)",
+  "b": "tools/r3_store.py:261 Builder._end (VARIABLE_WITHOUT_PLACE)",
+  "c": "tools/p3d_places.py:119 PlaceRules.population_in_region, entry PlaceRules.apply :160",
+  "d": "tools/r3d_store.py:131 Builder4._place (same check tools/r3b_store.py:145 Builder2._place)",
+  "e": "tools/resolve.py:455-457 FPLX_MEMBER_SET test; quarantine :461 NON_PROTEIN_TARGET"
+ },
+ "fixes": {
+  "a": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read",
+  "b": "OTHER_END_PLACE: the place the same statement's other end names",
+  "c": "POPULATION_IN_REGION extended: '<population> in the <region>', one CL and one UBERON id",
+  "d": "REPLAY_PLACE: the end's own place text, the same words as its NEURON_AT_REGION region, resolves alone",
+  "e": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+ },
+ "reproduction": {
+  "SITE_UNPARSED": {
+   "brief": 6,
+   "audit_json": 6,
+   "audit_code_rerun": 6,
+   "audit_rule_row_by_row": 6,
+   "rsi6_rules_expected": 5,
+   "rows_audit_only": [
+    "P3A:24760847:2"
+   ],
+   "rows_rsi6_only": []
+  },
+  "VARIABLE_WITHOUT_PLACE": {
+   "brief": 8,
+   "audit_json": 8,
+   "audit_code_rerun": 8,
+   "audit_rule_row_by_row": 8,
+   "rsi6_rules_expected": 8,
+   "rows_audit_only": [],
+   "rows_rsi6_only": []
+  },
+  "PLACE_AMBIGUOUS": {
+   "brief": 2,
+   "audit_json": 2,
+   "audit_code_rerun": 2,
+   "audit_rule_row_by_row": 2,
+   "rsi6_rules_expected": 2,
+   "rows_audit_only": [],
+   "rows_rsi6_only": []
+  },
+  "PLACE_RESOLVES_ON_REPLAY": {
+   "brief": 1,
+   "audit_json": 1,
+   "audit_code_rerun": 1,
+   "audit_rule_row_by_row": 1,
+   "rsi6_rules_expected": 1,
+   "rows_audit_only": [],
+   "rows_rsi6_only": []
+  },
+  "R1_COMPLEX_GROUP_TARGETS": {
+   "brief": 8,
+   "audit_json": 8,
+   "rsi6_rules_expected": 8,
+   "same_pairs_as_audit": true,
+   "rows_audit_only": [],
+   "rows_rsi6_only": []
+  }
+ },
+ "counts": {
+  "listed": {
+   "a": 10,
+   "b": 29,
+   "c": 3,
+   "d": 1,
+   "e": 8
+  },
+  "expected": {
+   "a": 5,
+   "b": 8,
+   "c": 2,
+   "d": 1,
+   "e": 8
+  },
+  "expected_total": 24,
+  "refused_listed": 13,
+  "refused_counted_only": {
+   "b:OTHER_END_NAMES_NO_PLACE": 202
+  }
+ },
+ "t2_contract": "T2 adds verdicts (OK / WRONG / UNSURE, a reason of at most 12 words) to these pairs; a store/rsi6 or store/r1cg admission that is not listed here is reported and stops adoption",
+ "pairs": [
+  {
+   "row": "P5N:14529709:0",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:14529709:0",
+     "label": "GluR1 [Ser(845)] ACTIVE_FORM AMPA activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P42261",
+     "label": "GRIA1",
+     "as_written": "GluR1"
+    },
+    {
+     "hop": "object",
+     "value": "fam:FPLX:GRIA",
+     "label": "GRIA",
+     "as_written": "AMPA"
+    },
+    {
+     "hop": "subject_site",
+     "value": "S845",
+     "label": "Ser845, phosphorylated form (:p)",
+     "as_written": "Ser(845)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:14529709:13",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:14529709:13",
+     "label": "PKA PHOSPHORYLATES DARPP-32 [Thr(34)]"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:PKA",
+     "label": "PKA",
+     "as_written": "PKA"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "Thr(34)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:14529709:14",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:14529709:14",
+     "label": "DARPP-32 [Thr(34)] INHIBITS protein phosphatase 1 (PP1) activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "protein phosphatase 1 (PP1)"
+    },
+    {
+     "hop": "subject_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "Thr(34)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:16353915:1",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:16353915:1",
+     "label": "DARPP-32 [Thr(34)] INHIBITS PP-1 activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "PP-1"
+    },
+    {
+     "hop": "subject_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "Thr(34)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:16353915:2",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:16353915:2",
+     "label": "Cdk5 PHOSPHORYLATES DARPP-32 [Thr(75)]"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q00535",
+     "label": "CDK5",
+     "as_written": "Cdk5"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object_site",
+     "value": "T75",
+     "label": "Thr75, phosphorylated form (:p)",
+     "as_written": "Thr(75)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:16353915:3",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:16353915:3",
+     "label": "DARPP-32 [Thr(75)] INHIBITS protein kinase A activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "protein kinase A"
+    },
+    {
+     "hop": "subject_site",
+     "value": "T75",
+     "label": "Thr75, phosphorylated form (:p)",
+     "as_written": "Thr(75)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:16353915:4",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:16353915:4",
+     "label": "CK2 PHOSPHORYLATES DARPP-32 [Ser(97)]"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:CK2",
+     "label": "CK2",
+     "as_written": "CK2"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object_site",
+     "value": "S97",
+     "label": "Ser97, phosphorylated form (:p)",
+     "as_written": "Ser(97)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:18954090:1",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:18954090:1",
+     "label": "DARPP-32 [Thr(34)] INHIBITS PP1 activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "PP1"
+    },
+    {
+     "hop": "subject_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "Thr(34)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:30043390:2",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:30043390:2",
+     "label": "PKA PHOSPHORYLATES DARPP-32 [threonine (Thr) 34]"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:PKA",
+     "label": "PKA",
+     "as_written": "PKA"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "threonine (Thr) 34"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P5N:30043390:3",
+   "fix": "a",
+   "target": "SITE_UNPARSED",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P5N:30043390:3",
+     "label": "DARPP-32 [threonine (Thr) 34] INHIBITS protein phosphatase 1 activity"
+    },
+    {
+     "hop": "rule",
+     "value": "a",
+     "label": "SITE_GRAMMAR: one phospho-acceptor residue and one position, bracketed forms read"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:Q9UD71",
+     "label": "PPP1R1B",
+     "as_written": "DARPP-32"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "protein phosphatase 1"
+    },
+    {
+     "hop": "subject_site",
+     "value": "T34",
+     "label": "Thr34, phosphorylated form (:p)",
+     "as_written": "threonine (Thr) 34"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "row": "P3A:10363818:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "SUBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:10363818:1",
+     "label": "Projection neurons of the striatum @ striatum RELEASES GABA release"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Projection neurons of the striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:16865",
+     "label": "gamma-aminobutyric acid",
+     "as_written": "GABA"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "OBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:11207379:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:11207379:0",
+     "label": "D2 dopamine receptors activity DECREASES_AMOUNT gamma-aminobutyric acid (GABA) release @ intrapallidal nerve terminals"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P14416",
+     "label": "DRD2",
+     "as_written": "D2 dopamine receptors"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "gamma-aminobutyric acid (GABA)"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "intrapallidal nerve terminals"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "intrapallidal nerve terminals"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:21248720:8",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:21248720:8",
+     "label": "Ca(2+) release INHIBITS D(2) activity @ VTA"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "chebi:29108",
+     "label": "calcium(2+)",
+     "as_written": "Ca(2+)"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:P14416",
+     "label": "DRD2",
+     "as_written": "D(2)"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "VTA"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "VTA"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:21248720:10",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:21248720:10",
+     "label": "Ca(2+) release INHIBITS GABA(B) activity @ VTA"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "chebi:29108",
+     "label": "calcium(2+)",
+     "as_written": "Ca(2+)"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:16865",
+     "label": "gamma-aminobutyric acid",
+     "as_written": "GABA(B)"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "VTA"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "VTA"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:27196975:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:27196975:1",
+     "label": "D2Rs @ iMSNs MODULATES_NEGATIVELY GABA activity"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P14416",
+     "label": "DRD2",
+     "as_written": "D2Rs"
+    },
+    {
+     "hop": "subject_place",
+     "value": "CL:4023029",
+     "label": "indirect pathway medium spiny neuron",
+     "as_written": "iMSNs"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:16865",
+     "label": "gamma-aminobutyric acid",
+     "as_written": "GABA"
+    },
+    {
+     "hop": "object_place",
+     "value": "CL:4023029",
+     "label": "indirect pathway medium spiny neuron",
+     "as_written": "iMSNs"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "OBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:31610050:7",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:31610050:7",
+     "label": "CB2 R activity DECREASES_AMOUNT dopamine release @ dorsal striatal slices"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P34972",
+     "label": "CNR2",
+     "as_written": "CB2 R"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:18243",
+     "label": "dopamine",
+     "as_written": "dopamine"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "dorsal striatal slices"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "dorsal striatal slices"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:31610050:10",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:31610050:10",
+     "label": "PKA activity NECESSARY_FOR [3 H]-dopamine release @ dorsal striatal slices"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:PKA",
+     "label": "PKA",
+     "as_written": "PKA"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "[3 H]-dopamine"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "dorsal striatal slices"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "dorsal striatal slices"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:41120321:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:41120321:0",
+     "label": "Gastrin-releasing peptide (GRP) expression EXPRESSED_IN subpopulations of ventral tegmental area (VTA) dopamine neurons @ ventral tegmental area (VTA)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Gastrin-releasing peptide (GRP)"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "subpopulations of ventral tegmental area (VTA) dopamine neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "ventral tegmental area (VTA)"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002691",
+     "label": "ventral tegmental area",
+     "as_written": "ventral tegmental area (VTA)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:9096399:5",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:9096399:5",
+     "label": "D1 receptor activity NECESSARY_FOR D3 receptor expression @ denervated caudate putamen"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P21728",
+     "label": "DRD1",
+     "as_written": "D1 receptor"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:P35462",
+     "label": "DRD3",
+     "as_written": "D3 receptor"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0005383",
+     "label": "caudate-putamen",
+     "as_written": "denervated caudate putamen"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0005383",
+     "label": "caudate-putamen",
+     "as_written": "denervated caudate putamen"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:12805477:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:12805477:0",
+     "label": "DA D1 receptor activity INHIBITS_FIRING wild-type spiny cells @ striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "DA D1 receptor"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "wild-type spiny cells"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:16758237:7",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:16758237:7",
+     "label": "protein-kinase A (PKA) activity NECESSARY_FOR MSN activity @ striatal"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "protein-kinase A (PKA)"
+    },
+    {
+     "hop": "object",
+     "value": "CL:1001474",
+     "label": "medium spiny neuron",
+     "as_written": "MSN"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatal"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatal"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:18055458:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:18055458:0",
+     "label": "CREB activity ACTIVATES Nucleus accumbens (NAc) medium spiny neurons activity @ Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:CREB",
+     "label": "CREB",
+     "as_written": "CREB"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:18055458:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:18055458:1",
+     "label": "CREB activity EXCITES Nucleus accumbens (NAc) medium spiny neurons firing_rate @ Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:CREB",
+     "label": "CREB",
+     "as_written": "CREB"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:18055458:2",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:18055458:2",
+     "label": "CREB activity ACTIVATES N-methyl-d-aspartate glutamate receptor (NMDAR) activity @ Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:CREB",
+     "label": "CREB",
+     "as_written": "CREB"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "N-methyl-d-aspartate glutamate receptor (NMDAR)"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:18055458:3",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:18055458:3",
+     "label": "CREB activity INCREASES_AMOUNT NMDARs level @ Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:CREB",
+     "label": "CREB",
+     "as_written": "CREB"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "NMDARs"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "Nucleus accumbens (NAc) medium spiny neurons"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:22262884:4",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:22262884:4",
+     "label": "GDNF expression EXPRESSED_IN parvalbumin-positive (PV+) interneurons @ neostriatal"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P39905",
+     "label": "GDNF",
+     "as_written": "GDNF"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "parvalbumin-positive (PV+) interneurons"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "neostriatal"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "neostriatal"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:25818655:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:25818655:0",
+     "label": "Ras homolog enriched in striatum (Rhes) expression EXPRESSED_IN striatal medium spiny neurons (MSNs) @ striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Ras homolog enriched in striatum (Rhes)"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "striatal medium spiny neurons (MSNs)"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:25818655:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:25818655:1",
+     "label": "Rhes expression EXPRESSED_IN striatal cholinergic interneurons (ChIs) @ striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Rhes"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "striatal cholinergic interneurons (ChIs)"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:25818655:2",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:25818655:2",
+     "label": "Rhes expression EXPRESSED_IN GABAergic parvalbumin- @ striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Rhes"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "GABAergic parvalbumin-"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:25818655:3",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:25818655:3",
+     "label": "Rhes expression EXPRESSED_IN neuropeptide Y-positive cell populations @ striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Rhes"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "neuropeptide Y-positive cell populations"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0002435",
+     "label": "striatum",
+     "as_written": "striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:32216748:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:32216748:0",
+     "label": "protein kinase A (PKA) activity EXCITES D1 neurons firing_rate @ dorsal striatum"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "fam:FPLX:PKA",
+     "label": "PKA",
+     "as_written": "protein kinase A (PKA)"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "D1 neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3C:40991929:4",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:40991929:4",
+     "label": "TAAR1 activity PHOSPHORYLATES GluA1 [Ser831] @ nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "TAAR1"
+    },
+    {
+     "hop": "object",
+     "value": "uniprot:P42261",
+     "label": "GRIA1",
+     "as_written": "GluA1"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "nucleus accumbens (NAc)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:25843402:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:25843402:0",
+     "label": "Nkx2-1 expression EXPRESSED_IN Prototypic GPe neurons @ external globus pallidus (GPe)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "Nkx2-1"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "Prototypic GPe neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "external globus pallidus (GPe)"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "external globus pallidus (GPe)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:25843402:2",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:25843402:2",
+     "label": "FoxP2 expression EXPRESSED_IN arkypallidal GPe neurons @ external globus pallidus (GPe)"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "FoxP2"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "arkypallidal GPe neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "external globus pallidus (GPe)"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "external globus pallidus (GPe)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:26831103:0",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:26831103:0",
+     "label": "dopamine D1 expression EXPRESSED_IN D1 MSNs @ NAc"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P21728",
+     "label": "DRD1",
+     "as_written": "dopamine D1"
+    },
+    {
+     "hop": "object",
+     "value": "CL:4023026",
+     "label": "direct pathway medium spiny neuron",
+     "as_written": "D1 MSNs"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "NAc"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "NAc"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:26831103:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:26831103:1",
+     "label": "D2 receptors expression EXPRESSED_IN D2 MSNs @ NAc"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P14416",
+     "label": "DRD2",
+     "as_written": "D2 receptors"
+    },
+    {
+     "hop": "object",
+     "value": "CL:4023029",
+     "label": "indirect pathway medium spiny neuron",
+     "as_written": "D2 MSNs"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "NAc"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0001882",
+     "label": "nucleus accumbens",
+     "as_written": "NAc"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:36796365:1",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "OTHER_END_PLACE_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4",
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:36796365:1",
+     "label": "MOR activity INHIBITS GABAergic striatopallidal activity @ habenula-projecting globus pallidus neurons"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "MOR"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "GABAergic striatopallidal"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "habenula-projecting globus pallidus neurons"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "habenula-projecting globus pallidus neurons"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "SUBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:38978598:3",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "SUBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:38978598:3",
+     "label": "patch striatonigral neuron activity @ dorsal striatum DECREASES_AMOUNT dopamine release"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "patch striatonigral neuron"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:18243",
+     "label": "dopamine",
+     "as_written": "dopamine"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "OBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3E:38978598:4",
+   "fix": "b",
+   "target": "VARIABLE_WITHOUT_PLACE",
+   "expected": false,
+   "proxy_fails": [
+    "SUBJECT_ENTITY_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:38978598:4",
+     "label": "matrix striatonigral neuron activity @ dorsal striatum INCREASES_AMOUNT dopamine release"
+    },
+    {
+     "hop": "rule",
+     "value": "b",
+     "label": "OTHER_END_PLACE: the place the same statement's other end names"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "matrix striatonigral neuron"
+    },
+    {
+     "hop": "subject_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:18243",
+     "label": "dopamine",
+     "as_written": "dopamine"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0005382",
+     "label": "dorsal striatum",
+     "as_written": "dorsal striatum"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "OBJECT end takes the place its own statement's other end names"
+  },
+  {
+   "row": "P3A:27068462:0",
+   "fix": "c",
+   "target": "PLACE_AMBIGUOUS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:27068462:0",
+     "label": "dopamine INCREASES_AMOUNT Ca(2+) level @ a subpopulation of MSNs in the NAc core"
+    },
+    {
+     "hop": "rule",
+     "value": "c",
+     "label": "POPULATION_IN_REGION extended: '<population> in the <region>', one CL and one UBERON id"
+    },
+    {
+     "hop": "mention",
+     "value": "a subpopulation of MSNs in the NAc core",
+     "label": "OBJECT place as written; v2 AMBIGUOUS, replay candidates CL:1001474 medium spiny neuron, UBERON:0012170 core of nucleus accumbens"
+    },
+    {
+     "hop": "subject",
+     "value": "chebi:18243",
+     "label": "dopamine",
+     "as_written": "dopamine"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:29108",
+     "label": "calcium(2+)",
+     "as_written": "Ca(2+)"
+    },
+    {
+     "hop": "object_place",
+     "value": "CL:1001474",
+     "label": "medium spiny neuron",
+     "as_written": "a subpopulation of MSNs in the NAc core",
+     "qualifier_dropped": "a subpopulation of"
+    },
+    {
+     "hop": "object_region",
+     "value": "UBERON:0012170",
+     "label": "core of nucleus accumbens"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "ids from the RSI-1 diagnosis replay (work/rsi1/diag); T2's build resolves them itself"
+  },
+  {
+   "row": "P3A:27068462:1",
+   "fix": "c",
+   "target": "PLACE_AMBIGUOUS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [
+    "SUBJECT_ENTITY_NOT_CONFIRMED_IN_RSI4"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3A:27068462:1",
+     "label": "D1 dopamine receptors @ a subpopulation of MSNs in the NAc core INCREASES_AMOUNT Ca(2+) level @ a subpopulation of MSNs in the NAc core"
+    },
+    {
+     "hop": "rule",
+     "value": "c",
+     "label": "POPULATION_IN_REGION extended: '<population> in the <region>', one CL and one UBERON id"
+    },
+    {
+     "hop": "mention",
+     "value": "a subpopulation of MSNs in the NAc core",
+     "label": "SUBJECT place as written; v2 AMBIGUOUS, replay candidates CL:1001474 medium spiny neuron, UBERON:0012170 core of nucleus accumbens"
+    },
+    {
+     "hop": "subject",
+     "value": null,
+     "label": "",
+     "as_written": "D1 dopamine receptors"
+    },
+    {
+     "hop": "object",
+     "value": "chebi:29108",
+     "label": "calcium(2+)",
+     "as_written": "Ca(2+)"
+    },
+    {
+     "hop": "object_place",
+     "value": "CL:1001474",
+     "label": "medium spiny neuron",
+     "as_written": "a subpopulation of MSNs in the NAc core",
+     "qualifier_dropped": "a subpopulation of"
+    },
+    {
+     "hop": "subject_place",
+     "value": "CL:1001474",
+     "label": "medium spiny neuron",
+     "as_written": "a subpopulation of MSNs in the NAc core",
+     "qualifier_dropped": "a subpopulation of"
+    },
+    {
+     "hop": "subject_region",
+     "value": "UBERON:0012170",
+     "label": "core of nucleus accumbens"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "ids from the RSI-1 diagnosis replay (work/rsi1/diag); T2's build resolves them itself"
+  },
+  {
+   "row": "P3C:34349226:1",
+   "fix": "c",
+   "target": "PLACE_AMBIGUOUS",
+   "expected": false,
+   "proxy_fails": [
+    "REPLAY_CANDIDATES_NOT_ONE_CL_AND_ONE_UBERON",
+    "OBJECT_ENTITY_NOT_RESOLVED_IN_RSI4",
+    "OBJECT_PLACE_NOT_RESOLVED_IN_RSI4"
+   ],
+   "later_check_fails": [
+    "VARIABLE_WITHOUT_PLACE"
+   ],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3C:34349226:1",
+     "label": "D2 receptor @ D2 receptor-expressing medium spiny neurons (D2-MSNs) in the nucleus accumbens core (NAcore) INHIBITS D2 receptor-expressing medium spiny neurons (D2-MSNs) activity @ nucleus accumbens core (NAcore)"
+    },
+    {
+     "hop": "rule",
+     "value": "c",
+     "label": "POPULATION_IN_REGION extended: '<population> in the <region>', one CL and one UBERON id"
+    },
+    {
+     "hop": "mention",
+     "value": "D2 receptor-expressing medium spiny neurons (D2-MSNs) in the nucleus accumbens core (NAcore)",
+     "label": "SUBJECT place as written; v2 AMBIGUOUS, replay candidates CL:1001474 medium spiny neuron, CL:4023029 indirect pathway medium spiny neuron, UBERON:0012170 core of nucleus accumbens"
+    },
+    {
+     "hop": "subject",
+     "value": "uniprot:P14416",
+     "label": "DRD2",
+     "as_written": "D2 receptor"
+    },
+    {
+     "hop": "object",
+     "value": null,
+     "label": "",
+     "as_written": "D2 receptor-expressing medium spiny neurons (D2-MSNs)"
+    },
+    {
+     "hop": "object_place",
+     "value": null,
+     "label": "",
+     "as_written": "nucleus accumbens core (NAcore)"
+    },
+    {
+     "hop": "subject_place",
+     "value": null,
+     "label": "",
+     "as_written": "D2 receptor-expressing medium spiny neurons (D2-MSNs) in the nucleus accumbens core (NAcore)",
+     "brackets_dropped": [
+      "(d2-msns)"
+     ]
+    },
+    {
+     "hop": "subject_region",
+     "value": null,
+     "label": ""
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "ids from the RSI-1 diagnosis replay (work/rsi1/diag); T2's build resolves them itself"
+  },
+  {
+   "row": "P3E:11431506:6",
+   "fix": "d",
+   "target": "PLACE_RESOLVES_ON_REPLAY",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "statement",
+     "value": "P3E:11431506:6",
+     "label": "APO INHIBITS_FIRING GPi neurons firing_rate @ GPi"
+    },
+    {
+     "hop": "rule",
+     "value": "d",
+     "label": "REPLAY_PLACE: the end's own place text, the same words as its NEURON_AT_REGION region, resolves alone"
+    },
+    {
+     "hop": "mention",
+     "value": "GPi",
+     "label": "OBJECT place as written; v2 RESOLVED, replay candidates UBERON:0002477 medial globus pallidus"
+    },
+    {
+     "hop": "subject",
+     "value": "chembl:CHEMBL53",
+     "label": "APOMORPHINE",
+     "as_written": "APO"
+    },
+    {
+     "hop": "object",
+     "value": "CL:0000540",
+     "label": "neuron",
+     "as_written": "GPi neurons"
+    },
+    {
+     "hop": "object_place",
+     "value": "UBERON:0002477",
+     "label": "medial globus pallidus",
+     "as_written": "GPi"
+    },
+    {
+     "hop": "implied_place",
+     "value": null,
+     "label": "",
+     "as_written": "NEURON_AT_REGION's own reading; T2's build records it"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one statement, RSI6_CANDIDATE"
+    }
+   ],
+   "note": "ids from the RSI-1 diagnosis replay (work/rsi1/diag); T2's build resolves them itself"
+  },
+  {
+   "row": "chembl:CHEMBL660|CHEMBL2094124",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-5787608b7d17ec26",
+     "label": "AMANTADINE BINDS Glutamate [NMDA] receptor (CHEMBL_BINDS, pmid 9464369, None)",
+     "as_written": "chembl_affinity:CHEMBL660|CHEMBL2094124"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL660",
+     "label": "AMANTADINE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2094124",
+     "label": "Glutamate [NMDA] receptor (PROTEIN COMPLEX GROUP, 7 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIN",
+     "label": "GRIN (FamPlex; 7 members = 7 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL730|CHEMBL2111348",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-f8e874bd2379f211",
+     "label": "NITROGLYCERIN None Soluble guanylate cyclase (CHEMBL_MECHANISM, pmid None, None)",
+     "as_written": "chembl_mechanism:1218"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL730",
+     "label": "NITROGLYCERIN"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2111348",
+     "label": "Soluble guanylate cyclase (PROTEIN COMPLEX GROUP, 4 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:SGC",
+     "label": "SGC (FamPlex; 4 members = 4 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL742|CHEMBL2094124",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-d9fd6ccbd42355e7",
+     "label": "KETAMINE BINDS Glutamate [NMDA] receptor (CHEMBL_BINDS, pmid 9464369, None)",
+     "as_written": "chembl_affinity:CHEMBL742|CHEMBL2094124"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL742",
+     "label": "KETAMINE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2094124",
+     "label": "Glutamate [NMDA] receptor (PROTEIN COMPLEX GROUP, 7 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIN",
+     "label": "GRIN (FamPlex; 7 members = 7 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL807|CHEMBL2094124",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-ada0bf84f5d3d0ae",
+     "label": "MEMANTINE BINDS Glutamate [NMDA] receptor (CHEMBL_BINDS, pmid 9464369, None)",
+     "as_written": "chembl_affinity:CHEMBL807|CHEMBL2094124"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL807",
+     "label": "MEMANTINE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2094124",
+     "label": "Glutamate [NMDA] receptor (PROTEIN COMPLEX GROUP, 7 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIN",
+     "label": "GRIN (FamPlex; 7 members = 7 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL220492|CHEMBL2096670",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-77ac0a441433b13b",
+     "label": "TOPIRAMATE ANTAGONIZES Glutamate receptor ionotropic AMPA (CHEMBL_MECHANISM, pmid 10768292, T3)",
+     "as_written": "chembl_mechanism:1039"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL220492",
+     "label": "TOPIRAMATE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2096670",
+     "label": "Glutamate receptor ionotropic AMPA (PROTEIN COMPLEX GROUP, 4 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIA",
+     "label": "GRIA (FamPlex; 4 members = 4 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL220492|CHEMBL2109241",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-77ac0a441433b13b",
+     "label": "TOPIRAMATE ANTAGONIZES Glutamate receptor ionotropic kainate (CHEMBL_MECHANISM, pmid 10768292, T3)",
+     "as_written": "chembl_mechanism:1155"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL220492",
+     "label": "TOPIRAMATE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2109241",
+     "label": "Glutamate receptor ionotropic kainate (PROTEIN COMPLEX GROUP, 5 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:Kainate_family",
+     "label": "Kainate_family (FamPlex; 5 members = 5 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL275528|CHEMBL2094124",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-dc9ea8b31b0f4313",
+     "label": "PHENCYCLIDINE BINDS Glutamate [NMDA] receptor (CHEMBL_BINDS, pmid 9464369, None)",
+     "as_written": "chembl_affinity:CHEMBL275528|CHEMBL2094124"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL275528",
+     "label": "PHENCYCLIDINE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2094124",
+     "label": "Glutamate [NMDA] receptor (PROTEIN COMPLEX GROUP, 7 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIN",
+     "label": "GRIN (FamPlex; 7 members = 7 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL284237|CHEMBL2094124",
+   "fix": "e",
+   "target": "R1_COMPLEX_GROUP_TARGETS",
+   "expected": true,
+   "proxy_fails": [],
+   "later_check_fails": [],
+   "hops": [
+    {
+     "hop": "line",
+     "value": "S-0851ff52402106ef",
+     "label": "DIZOCILPINE BINDS Glutamate [NMDA] receptor (CHEMBL_BINDS, pmid 9464369, None)",
+     "as_written": "chembl_affinity:CHEMBL284237|CHEMBL2094124"
+    },
+    {
+     "hop": "rule",
+     "value": "e",
+     "label": "COMPLEX_GROUP_FAMILY: the FamPlex family with the identical member set, family-level only"
+    },
+    {
+     "hop": "drug",
+     "value": "chembl:CHEMBL284237",
+     "label": "DIZOCILPINE"
+    },
+    {
+     "hop": "target",
+     "value": "CHEMBL2094124",
+     "label": "Glutamate [NMDA] receptor (PROTEIN COMPLEX GROUP, 7 components)"
+    },
+    {
+     "hop": "family",
+     "value": "fam:FPLX:GRIN",
+     "label": "GRIN (FamPlex; 7 members = 7 components, identical)"
+    },
+    {
+     "hop": "rows",
+     "value": 1,
+     "label": "one family-level row, R1CG_CANDIDATE; never expanded to members"
+    }
+   ]
+  }
+ ],
+ "refused": [
+  {
+   "row": "P3A:24760847:1",
+   "fix": "a",
+   "as_written": "Met(66)",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "P3A:24760847:2",
+   "fix": "a",
+   "as_written": "Met(66)",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "P3A:24760847:4",
+   "fix": "a",
+   "as_written": "Met(66)",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "P5N:21927600:6",
+   "fix": "a",
+   "as_written": "Thr-34 and dephosphorylated on Ser-97",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "P5N:2557337:10",
+   "fix": "a",
+   "as_written": "Ser45 and Ser102",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "P5N:33706939:6",
+   "fix": "a",
+   "as_written": "serine residues",
+   "reason": "NOT_ONE_PHOSPHO_ACCEPTOR_AND_ONE_POSITION"
+  },
+  {
+   "row": "chembl:CHEMBL3|CHEMBL2094132",
+   "fix": "e",
+   "as_written": "NICOTINE / Serotonin 3 (5-HT3) receptor",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:HTR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL526|CHEMBL2093872",
+   "fix": "e",
+   "as_written": "PROPOFOL / GABA-A receptor; anion channel",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:GABR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL708|CHEMBL2094132",
+   "fix": "e",
+   "as_written": "ZIPRASIDONE / Serotonin 3 (5-HT3) receptor",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:HTR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL715|CHEMBL2094132",
+   "fix": "e",
+   "as_written": "OLANZAPINE / Serotonin 3 (5-HT3) receptor",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:HTR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL1059|CHEMBL2363032",
+   "fix": "e",
+   "as_written": "PREGABALIN / Voltage-gated calcium channel",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:Calcium_channels",
+    "fam:FPLX:Cation_channels",
+    "fam:FPLX:Voltage_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL220492|CHEMBL2093872",
+   "fix": "e",
+   "as_written": "TOPIRAMATE / GABA-A receptor; anion channel",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:GABR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  },
+  {
+   "row": "chembl:CHEMBL273481|CHEMBL2093872",
+   "fix": "e",
+   "as_written": "MUSCIMOL / GABA-A receptor; anion channel",
+   "reason": "NO_FAMILY_WITH_IDENTICAL_MEMBER_SET",
+   "superset_families_not_used": [
+    "fam:FPLX:GABR",
+    "fam:FPLX:Ligand_gated_ion_channels"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "patch_version": "1.0",
+ "compound": "(RAC)-AF710B",
+ "revise": [
+  {
+   "target": "p16",
+   "field": "type",
+   "from": "worsens",
+   "to": "upstream_inhibits",
+   "reason": "Target node n_mito is defined as 'Mitochondrial Ca2+/ATP homeostasis & neuroprotection' (a beneficial process). A 'worsens' edge type is reserved for adverse/disease nodes; acting on a homeostasis node it is sign-inconsistent with the other inputs e17 (Ca2+, upstream_activates +1) and p24 (Complex I, upstream_activates +1). Converting to upstream_inhibits makes GSK3β's harmful influence on mitochondrial homeostasis consistent with the rest of the node's edges.",
+   "citations": [
+    {
+     "id": null,
+     "title": "GSK3: A potential target and pending issues for treatment of Alzheimer's disease",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p16",
+   "field": "sign",
+   "from": 1,
+   "to": -1,
+   "reason": "With type corrected to upstream_inhibits, the sign must be -1: higher GSK3β activity reduces mitochondrial homeostasis (fragmentation, bioenergetic failure). Because AF710B lowers GSK3β (e19), the drug's net effect through this branch is to relieve the inhibition — consistent with its σ1-driven pro-homeostatic arm (e17, p24).",
+   "citations": [
+    {
+     "id": null,
+     "title": "GSK3: A potential target and pending issues for treatment of Alzheimer's disease",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e2",
+   "e3",
+   "e18",
+   "e19",
+   "e22",
+   "e24",
+   "e26",
+   "e27",
+   "e30",
+   "e35",
+   "e37",
+   "e38",
+   "e39",
+   "e40",
+   "e41",
+   "e42"
+  ],
+  "secondary": [
+   "e7",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e17",
+   "e20",
+   "e21",
+   "e23",
+   "e28",
+   "e29",
+   "e31",
+   "e34",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p14",
+   "p16",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25",
+   "p26"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p22",
+    "p23"
+   ],
+   "resolution": "Not a true conflict — the paradoxical bidirectional ROS effect is already separated by condition.applies_when: p22 (Complex I → mitoROS, +1) applies in physiological conditions where moderate ROS acts as a signal, while p23 (σ1 → mitoROS, -1) applies under pathological Aβ1-42 stress where the compound reduces ROS. Disjoint conditions retained; no change needed. Both kept in the core as secondary because they are directly compound-specific (AN3-71) and capture the defining 'Ying-Yang' mitochondrial behavior."
+  },
+  {
+   "edges": [
+    "p7",
+    "p10"
+   ],
+   "resolution": "Opposing dopamine effects reconciled by receptor and condition, not by overriding either: p7 (DAT → DA, -1) is the σ1-mediated reduction of psychostimulant-evoked dopamine efflux, whereas p10 (σ2 → DA, +1) is the σ2/non-selective high-concentration arm that raises accumbal dopamine. Disjoint condition.applies_when already present. Both demoted to minor because AF710B σ2 affinity (~10 µM) makes p10 implausible at efficacious doses and the whole dopamine/reward branch is off the defining AD causal path."
+  },
+  {
+   "edges": [
+    "e17",
+    "p24",
+    "p16"
+   ],
+   "resolution": "The n_mito node carried inconsistent polarity: p16 (GSK3β) was 'worsens/+1' while e17 (Ca2+) and p24 (Complex I) were 'upstream_activates/+1'. Corrected p16 to upstream_inhibits/-1 so the two beneficial, drug-engaged inputs (σ1-driven Ca2+ transfer and Complex I activation) are sign-consistent with the single pathological input (GSK3β) that AF710B down-regulates. Net drug effect on mitochondrial homeostasis is positive across all three arms."
+  },
+  {
+   "edges": [
+    "e22",
+    "p4"
+   ],
+   "resolution": "Not a contradiction — opposite signs on n_plaque reflect two genuinely opposing APP-processing routes: e22 (amyloidogenic APP → plaque, +1 via BACE1) and p4 (non-amyloidogenic sAPPα shedding → plaque, -1 via ADAM17). Retained as parallel branches representing the processing balance that M1 agonism shifts away from amyloidogenesis; no sign or grade change."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

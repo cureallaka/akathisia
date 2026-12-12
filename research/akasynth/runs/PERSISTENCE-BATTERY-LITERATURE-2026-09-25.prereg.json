@@ -1,0 +1,68 @@
+{
+  "schema": "akasynth/persistence-literature-prereg/v1",
+  "id": "PBL-2026-09-25",
+  "registered_by": "Claude Opus 5.5 (claude-opus-5-5), handoff runs/HANDOFF-2026-09-25.md T2",
+  "registered_before": "any E-utilities or Europe PMC request for this check; this file and tools/persistence-literature.mjs are committed before the first fetch",
+  "experiment": "registry/experiments/post-withdrawal-persistence-battery.json (X5 / P-L1 / P-SS1; RUN-3-REPORT.md §8)",
+  "question": "Has any part of the post-withdrawal persistence battery already been done: presynaptic dopamine imaging or D2/D3 receptor density measured in persistent, chronic or tardive akathisia; and, as the analogue, the same measures after antipsychotic withdrawal in tardive dyskinesia?",
+  "arms": {
+    "a": {
+      "label": "presynaptic dopamine imaging ([18F]-DOPA PET, DAT or VMAT2 SPECT/PET) in persistent, chronic or tardive akathisia",
+      "queries": [
+        "akathisia AND (FDOPA OR \"18F-DOPA\" OR fluorodopa OR \"F-DOPA\")",
+        "akathisia AND (\"dopamine transporter\" OR DAT OR DaTSCAN OR ioflupane) AND (SPECT OR PET OR imaging)",
+        "akathisia AND (VMAT2 OR \"vesicular monoamine transporter\" OR dihydrotetrabenazine) AND (PET OR SPECT OR imaging)",
+        "\"tardive akathisia\" AND (PET OR SPECT OR imaging OR tomography)",
+        "(persistent OR chronic OR tardive) AND akathisia AND (presynaptic OR \"dopamine synthesis\" OR \"dopamine uptake\")",
+        "akathisia AND (PET OR SPECT) AND (normal OR \"no difference\" OR unchanged OR \"no evidence\" OR \"not altered\")"
+      ]
+    },
+    "b": {
+      "label": "D2/D3 receptor density ([11C]raclopride, [11C]N-methylspiperone, [18F]fallypride) in persistent, chronic or tardive akathisia",
+      "queries": [
+        "akathisia AND raclopride",
+        "akathisia AND (methylspiperone OR NMSP OR spiperone)",
+        "akathisia AND (fallypride OR \"D3 receptor\")",
+        "akathisia AND (\"D2 receptor\" OR \"D2 receptors\" OR \"D2-receptor\") AND (PET OR SPECT OR \"receptor density\" OR binding)",
+        "\"tardive akathisia\" AND (receptor OR binding OR occupancy)",
+        "akathisia AND (\"D2 receptor\" OR \"D2 receptors\" OR \"dopamine receptor\") AND (PET OR SPECT) AND (normal OR \"no evidence\" OR \"not altered\" OR unchanged OR \"no difference\")"
+      ]
+    },
+    "c": {
+      "label": "analogue: the same presynaptic and D2/D3 measures after antipsychotic withdrawal in tardive dyskinesia",
+      "queries": [
+        "\"tardive dyskinesia\" AND (FDOPA OR fluorodopa OR \"18F-DOPA\" OR \"F-DOPA\")",
+        "\"tardive dyskinesia\" AND (\"dopamine transporter\" OR DAT OR VMAT2 OR dihydrotetrabenazine) AND (SPECT OR PET)",
+        "\"tardive dyskinesia\" AND (raclopride OR methylspiperone OR NMSP OR fallypride)",
+        "\"tardive dyskinesia\" AND (withdrawal OR discontinuation OR \"drug-free\" OR \"neuroleptic-free\") AND (PET OR SPECT)",
+        "\"tardive dyskinesia\" AND (\"D2 receptor\" OR \"D2 receptors\" OR \"receptor density\") AND (PET OR SPECT) AND (normal OR \"no evidence\" OR \"not altered\" OR unchanged)",
+        "(\"neuroleptic withdrawal\" OR \"antipsychotic withdrawal\" OR \"antipsychotic discontinuation\") AND (\"D2 receptor\" OR \"dopamine transporter\" OR FDOPA OR raclopride) AND (PET OR SPECT)"
+      ]
+    }
+  },
+  "hosts": {
+    "e_utilities": "every query: esearch db=pubmed retmax=200 retmode=json tool=akathisia-research-program; then efetch db=pubmed retmode=xml rettype=abstract for the union of PMIDs in batches of <= 200",
+    "europe_pmc": "every query: REST search format=json resultType=lite pageSize=100 (first page, relevance order). A Europe PMC record joins the abstract screen only if it has a PMID not already in the PubMed union and its title matches /PET|SPECT|tomograph|imaging|raclopride|DOPA|spiperone|fallypride|transporter|receptor/i and /akathisia|tardive|withdrawal|dyskinesia/i; its abstract is then fetched with the same efetch call",
+    "pacing_and_cache": "E-utilities >= 2.5 s apart, Europe PMC >= 1 s; back-off on 429/5xx, at most 4 retries, then a recorded tool failure; every body cached under runs/_handoff-cache/persistence/<sha256(url)>",
+    "budget": {"eutils.ncbi.nlm.nih.gov": 40, "www.ebi.ac.uk": 25}
+  },
+  "screening": {
+    "who": "model judgement (Claude Opus 5.5), one seat — not adjudication; cross-family to akasynth's earlier material",
+    "unit": "every abstract in the screen set, once per arm whose query returned it",
+    "labels": {
+      "IN_TARGET": "arm a/b: the arm's measure was made in patients with persistent, chronic, tardive or post-withdrawal akathisia. arm c: the arm's measure was made in tardive-dyskinesia patients after antipsychotic withdrawal (drug-free at scan)",
+      "ACUTE_AKATHISIA_IMAGING": "arm a/b only: the arm's imaging measure related to acute or on-drug akathisia (e.g. receptor occupancy), not the persistent state",
+      "ANALOGUE": "the arm's measure in tardive dyskinesia (arm c: on drug or withdrawal status not stated), restless legs syndrome, or after antipsychotic withdrawal without akathisia",
+      "OFF_TOPIC": "none of the above (including reviews that report no new measurement)"
+    },
+    "quote": "every IN_TARGET, ACUTE_AKATHISIA_IMAGING or ANALOGUE label carries one verbatim quote from the PubMed abstract showing the measurement; a record without an indexed abstract cannot carry a label other than OFF_TOPIC (quote null)"
+  },
+  "decision_rule": {
+    "TESTED": ">= 1 IN_TARGET record in the arm",
+    "ANALOGUE_ONLY": "no IN_TARGET, >= 1 ACUTE_AKATHISIA_IMAGING or ANALOGUE record",
+    "UNTESTED": "neither: searches logged, nothing found — not evidence of absence"
+  },
+  "expected": "S4 and the 2026-09-23 conflict check (X5 UNTESTED) lead us to expect arms a and b UNTESTED or ANALOGUE_ONLY, and arm c ANALOGUE_ONLY or TESTED; no direction is claimed for the battery itself",
+  "verification": "node tools/conflict-check-verify.mjs --check runs/PERSISTENCE-BATTERY-LITERATURE-2026-09-25.json --cache runs/_handoff-cache/persistence/abstract-cache.json --log runs/_handoff-cache/persistence/search-log.jsonl --verdicts TESTED,ANALOGUE_ONLY,UNTESTED (the existing quote matcher, parametrised; defaults unchanged)",
+  "not_done": "No OE ask, no model call, no patient data, nothing under blind/, no edit to docs/MANUSCRIPT.md in this task."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-PVR-12",
+  "title": "timeline: >= 1 window",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "docs/HANDOFF-2026-09-25.md#T4",
+    "sha": "a0f249c"
+  },
+  "hypothesis_under_test": "PPW-strict greater than RES in prevalence of: timeline: >= 1 window (windows and waves). Hypothesis-lane; not an effect estimate; not a risk factor.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "timeline": {
+        "windows_min": 1
+      }
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25,
+    "expected_direction": "greater"
+  }
+}

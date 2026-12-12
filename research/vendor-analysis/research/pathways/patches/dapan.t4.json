@@ -1,0 +1,105 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dapansutrile (OLT1177)",
+ "revise": [
+  {
+   "target": "e_dapa_indep",
+   "field": "condition.applies_when",
+   "from": "certain cell systems",
+   "to": "cellular target-engagement assays in PBMCs/HEK293/J774A.1 (Teske 2024), where direct NLRP3 binding was not detected and ATPase deactivation was only partial",
+   "reason": "Sharpen the scope of the contested NLRP3-independent branch so it is explicitly separated by model from the functional-inhibition evidence, rather than overlapping it.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Interrogating Direct NLRP3 Engagement and Functional Inflammasome Inhibition Using Cellular Assays",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e_nfkb_prime",
+   "field": "condition.applies_when",
+   "from": "priming",
+   "to": "in vivo systemic inflammation (LPS, DSS colitis); NOT observed in isolated inflammasome-activation assays, where Marchetti 2018 found no effect on priming / pro-IL-1β synthesis",
+   "reason": "Reconcile the apparent contradiction between the in vivo NF-κB/priming suppression and the direct-assay finding of no priming effect by scoping the edge to intact-organism models.",
+   "citations": [
+    {
+     "id": "PMID:29378952",
+     "title": "OLT1177, a β-Sulfonyl Nitrile Compound, Safe in Humans, Inhibits the NLRP3 Inflammasome and Reverses the Metabolic Cost of Inflammation",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_oral_deliver",
+   "e_dapa_nlrp3",
+   "e_nlrp3_asc",
+   "e_asc_casp1",
+   "e_casp1_mat",
+   "e_mat_macro",
+   "e_syn_joint",
+   "e_dapa_gout",
+   "e_dapa_safety"
+  ],
+  "secondary": [
+   "e_casp1_gsdmd",
+   "e_gsdmd_pyro",
+   "p31",
+   "e_dapa_casp1_neutro",
+   "e_dapa_ikk",
+   "e_ikk_nfkb",
+   "e_dapa_mapk",
+   "e_mat_chemo",
+   "e_chemo_neutro",
+   "e_mat_microglia",
+   "e_mat_myo",
+   "e_microglia_neuro",
+   "e_neutro_joint",
+   "e_dapa_oxmetab",
+   "e_dapa_hf",
+   "e_dapa_ae",
+   "p1",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p19",
+   "p20",
+   "p21"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_dapa_nlrp3",
+    "e_dapa_indep"
+   ],
+   "resolution": "Direct NLRP3 engagement is contested. e_dapa_nlrp3 (functional inhibition of NLRP3-ASC/caspase-1 assembly and IL-1β/IL-18 maturation) is well replicated and kept as the primary mechanism; e_dapa_indep (Teske 2024: no detectable direct binding, only partial ATPase deactivation in PBMC/HEK293/J774A.1) is scoped to those specific cellular engagement assays via condition.applies_when and held at minor/low-confidence. The edges no longer overlap in model, so they are complementary rather than contradictory."
+  },
+  {
+   "edges": [
+    "e_nfkb_prime",
+    "e_dapa_ikk",
+    "e_ikk_nfkb",
+    "e_casp1_mat"
+   ],
+   "resolution": "The NF-κB/priming suppression (dapa→IKK→NF-κB→NLRP3 expression) seen in vivo (LPS, DSS colitis) conflicts with Marchetti 2018's finding of no effect on priming/pro-IL-1β synthesis in isolated inflammasome-activation assays. Reconciled by scoping e_nfkb_prime to intact-organism systemic inflammation; the canonical post-translational mechanism (e_casp1_mat) is the dominant, model-independent action, so the priming/feedback edge remains minor."
+  },
+  {
+   "edges": [
+    "e_casp1_gsdmd",
+    "e_gsdmd_pyro",
+    "p31"
+   ],
+   "resolution": "No true contradiction: e_casp1_gsdmd and e_gsdmd_pyro (sign +1) describe endogenous caspase-1→GSDMD→pyroptosis biology, whereas p31 (sign -1) is the drug's net action (OLT1177 suppresses GSDMD-dependent IL-1β release and pyroptotic death in BMDMs, PMID:42282704). Retained together as the pathway plus the compound's inhibitory effect on it; all three kept in the secondary pyroptosis branch."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

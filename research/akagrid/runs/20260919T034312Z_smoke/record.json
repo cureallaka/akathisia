@@ -1,0 +1,34 @@
+{
+  "job": "smoke",
+  "started_at_utc": "2026-09-19T03:43:12Z",
+  "ended_at_utc": "2026-09-19T03:43:19Z",
+  "akagrid_commit": "b9f001c0f3a5a61fdbf2612c8c45d30a77049450",
+  "budget_usd": 5.0,
+  "prices_verified": "2026-09-18",
+  "status": "fail-cpu-only",
+  "platform": "modal",
+  "gpu": {
+    "gpu_requested": "T4",
+    "method": null,
+    "memory_mib": null,
+    "nvidia_smi_error": "[Errno 2] No such file or directory: 'nvidia-smi'",
+    "libcuda_error": "libcuda.so.1: cannot open shared object file: No such file or directory",
+    "container_seconds": 0.005,
+    "device": null
+  },
+  "cost_estimate_usd": 0.01,
+  "notes": "smoke test, CPU only: auth + container",
+  "cost_actual_usd": 0.0001,
+  "cpu": {
+    "python": "3.13.3",
+    "system": "Linux",
+    "machine": "x86_64",
+    "container_seconds": 0.0
+  },
+  "round_trip_seconds": {
+    "cpu": 4.1,
+    "gpu": 2.7
+  },
+  "postmortem_2026-09-19": "Auth and CPU containers verified (4.1 s round trip). The GPU leg reported FAIL because the container did not receive AKAGRID_SMOKE_GPU=none: Modal does not propagate local environment variables, so module-level os.environ reads fall back to their defaults remotely. The remote side probed for a GPU in a CPU container and found none. Fixed by passing configuration as function arguments in every job (smoke, extraction bench, lit index); rule added to AGENTS.md. Cost of the lesson: $0.0001.",
+  "note_2026-09-19": "field gpu.name renamed to gpu.device: the project's privacy gate treats `name` as an identity key; value unchanged"
+}

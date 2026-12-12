@@ -1,0 +1,42 @@
+{
+  "schema": "akawors-run-record/v0",
+  "run_id": "retrigger-pilot-2026-10-19",
+  "spec_version": "retrigger-pass-spec-v0 (sections 7.2-7.3)",
+  "scope": "ledger episode candidates (pilot-scope agents) + recon-sweep class-b docs (pilot-scope agents); section 7.4 incident arm NOT run",
+  "extractor": "deterministic-lexer-v0 (no LLM in the write path; conservative defaults; uncertainty kept as data)",
+  "gates": {
+    "privacy": "pass - every excerpt_ref <=12 words (enforced in the schema gate); no raw ids beyond opaque refs; doc ids resolve only inside cureallaka/thought-experiments",
+    "schema": "pass - every record validated against data/akawors/episode.schema.json before write; a failure aborts the run",
+    "lexicon": "pass - tokens resolve only through the declared ALIASES table; unresolved routed to lexicon_gaps, never ad-hoc categories",
+    "role": "pass - trigger_agent_role === reported_suspicion on every record (schema const)",
+    "dedup": "pass - headline counts author-deduplicated within platform; doc-episode counts reported alongside",
+    "threshold": "pass - everything ships UNDERPOWERED (no count approaches 500 bounded / 5,000 pooled)",
+    "contagion": "pass - GLP-1 candidates carry earliest-narrative dates; label-arrival approximations declared in the run record, not recomputed",
+    "no_ranking": "pass - counts, contrasts, schema'd episodes only; no composite score, no ranking, no mechanism ranking"
+  },
+  "funnel": {
+    "candidates_in": 144,
+    "unresolved_count": 4
+  },
+  "glp1_contagion": {
+    "earliest_narrative": "2025-05-24",
+    "latest_narrative": "2025-05-24",
+    "declared_label_arrival_approx": {
+      "wegovy_fda_approval": "2021-06",
+      "zepbound_fda_approval": "2023-11",
+      "note": "declared approximations for the change-point gate; narratives before label arrival are the validation set"
+    }
+  },
+  "deviations": [
+    "extractor is a deterministic lexer, not an LLM parser - the spec's 'extractor model behind the one-way firewall' is recorded as NOT AVAILABLE in this session; the conservative-lexer substitution favors specificity over recall and is itself recorded on every record (extraction.extractor_model)",
+    "episode_index_within_author is candidate-set-scoped, not corpus-history-scoped (the corpus carries no episode ledger outside these candidates) - recorded as a known limitation",
+    "within-person pairs use same-platform author keys only (cross-platform merge is NOT attempted, per spec gate 5)"
+  ],
+  "outputs": [
+    "episodes-pilot.jsonl",
+    "counts-pilot.json",
+    "contrast-pilot.json",
+    "run-summary-pilot.md",
+    "glp1-contagion.json"
+  ]
+}

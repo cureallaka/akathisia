@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "mitochondrial-calcium-overload-restraint",
+  "canonical_name": "Mitochondrial calcium uniporter overload restraint in chronically excited striatal neurons",
+  "aliases": [
+    "MCU restraint",
+    "MICU1 gatekeeping support",
+    "matrix calcium loading limitation"
+  ],
+  "one_line": "Limiting pathological matrix Ca2+ loading through the mitochondrial calcium uniporter preserves oxidative phosphorylation and prevents ROS-amplified injury in overdriven striatal medium spiny neurons.",
+  "system": "mitochondrial_metabolic",
+  "secondary_systems": [
+    "oxidative_redox",
+    "ion_channel"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "snc",
+    "gpe"
+  ],
+  "targets": [
+    {
+      "symbol": "MCU",
+      "name": "mitochondrial calcium uniporter",
+      "kind": "ion_channel",
+      "direction": "negative_allosteric_modulator",
+      "confidence": 0.4,
+      "note": "partial restraint of uptake, never abolition"
+    },
+    {
+      "symbol": "MICU1",
+      "kind": "other",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.35,
+      "note": "raises the gate threshold guarding uniporter opening"
+    },
+    {
+      "symbol": "SLC8B1",
+      "name": "mitochondrial Na+/Ca2+ exchanger (NCLX)",
+      "kind": "transporter",
+      "direction": "gene_expression_upregulation",
+      "confidence": 0.3,
+      "note": "supports matrix Ca2+ efflux"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Under sustained indirect-pathway firing and glutamatergic rebound, repeated ER store release and NMDA influx drive matrix Ca2+ through the MICU1-guarded MCU above buffering capacity, depolarising mitochondria and augmenting electron leak and ROS generation.",
+    "cellular": "Chronically loaded mitochondria in MSNs and SNc dopaminergic terminals show depressed membrane potential, reduced ATP output, sensitised permeability transition pores and amplified superoxide; restraint restores bioenergetic headroom.",
+    "circuit": "Preserved terminal energetics maintain reliable GABA release in indirect-pathway output and protect nigrostriatal terminals from activity-triggered degeneration, lowering basal-ganglia output noise.",
+    "symptom": "Addresses the slow injury component underlying persistence — reduced energetic failure in overactive circuits lowers the background irritability of both motor urgency and subjective unrest over weeks to months.",
+    "chain": [
+      "Sustained indirect-pathway firing and glutamate rebound repeatedly elevate cytosolic Ca2+",
+      "MICU1-guarded MCU admits matrix Ca2+ pulses exceeding buffering capacity",
+      "Membrane potential collapses intermittently, raising electron leak and ROS and sensitising the permeability transition pore",
+      "Terminal ATP failure destabilises inhibitory output timing",
+      "Restraining uniporter overload restores bioenergetic reserve and lowers circuit noise"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "weeks",
+    "reversibility": "partly_reversible",
+    "counter_argument": "Matrix Ca2+ is essential for dehydrogenase activation and normal oxidative phosphorylation; blanket uniporter suppression would impair energetics and could mimic the injury it seeks to prevent — the therapeutic window is narrow and unquantified in neurons."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.6,
+      "rationale": "Acute akathisia is an occupancy-signalling event without established mitochondrial calcium pathology on the hours-to-days timescale; no plausible rapid effect — stated as neutral by mechanism."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "The tardive substrate includes cumulative oxidative and mitochondrial injury from chronic catecholamine turnover; limiting activity-triggered matrix Ca2+ load addresses a plausible amplifier of that injury."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.25,
+      "rationale": "Glutamatergic rebound during withdrawal transiently loads mitochondria; restraint could blunt excitotoxic conversion to chronicity, but supersensitivity and noradrenergic surge dominate the withdrawal picture."
+    },
+    "chronic": {
+      "effect": 3,
+      "confidence": 0.3,
+      "rationale": "Chronic persistence plausibly reflects accumulated bioenergetic injury; a restorative mitochondrial-quality intervention fits the entrenchment account and is the phenotype the repository flags as highest-value, though it is wholly untested in humans."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Experimental uniporter blockers (ru360-class, mitoxantrone analogues)",
+      "kind": "small_molecule_drug",
+      "availability": "preclinical_only",
+      "bbb_penetration": "unknown",
+      "notes": "Research tools only; no clinical path exists"
+    },
+    {
+      "name": "Elamipretide-class inner-membrane stabilisers (downstream consequence reduction)",
+      "kind": "biologic",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "poor",
+      "notes": "See cardiolipin-inner-membrane-redox-repair for the shared mechanism"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Matrix Ca2+ overload through MCU collapses mitochondrial membrane potential and amplifies ROS in hyperexcitable neurons",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from mitochondrial calcium-handling literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.040Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "MICU1 loss causes muscle and neuronal vulnerability through excessive basal uniporter Ca2+ entry, establishing the gatekeeping role",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "Micu1 knockout rodent studies",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.040Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Excessive uniporter suppression starves dehydrogenase activation and impairs ATP production",
+      "severity": "moderate",
+      "mitigation": "Any approach must titrate partial restraint, never abolish uptake"
+    },
+    {
+      "risk": "No CNS-available tool exists; all current agents are research chemicals",
+      "severity": "moderate"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "cardiolipin-inner-membrane-redox-repair",
+      "type": "synergy",
+      "note": "inner-membrane stabilisation complements uptake restraint",
+      "confidence": 0.5
+    },
+    {
+      "slug": "controlled-mild-mitochondrial-uncoupling",
+      "type": "synergy",
+      "note": "mild uncoupling lowers the membrane-potential driving force for matrix Ca2+ accumulation",
+      "confidence": 0.4
+    },
+    {
+      "slug": "withdrawal-glutamate-rebound-dampening",
+      "type": "downstream_of",
+      "note": "uniporter overload is a downstream energetic consequence of NMDA calcium loading",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "pgc1a-mitochondrial-biogenesis",
+      "type": "synergy",
+      "note": "biogenesis raises per-cell mitochondrial capacity, diluting per-organelle load",
+      "confidence": 0.4
+    },
+    {
+      "slug": "oxidised-mtdna-damp-release-limitation",
+      "type": "same_final_common_path",
+      "note": "both converge on preventing permeability-transition-mediated mtDNA escape",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "mitochondrial membrane-potential probes (research)",
+    "lactate-to-pyruvate ratio",
+    "basal-ganglia phosphocreatine/inorganic phosphate on 31P-MRS",
+    "plasma F2-isoprostanes"
+  ],
+  "testable_predictions": [
+    "Haloperidol-exposed rodents show elevated striatal matrix Ca2+ indicators preceding overt dyskinetic phenomenology",
+    "MICU1 haploinsufficiency models display heightened sensitivity to neuroleptic-induced extrapyramidal signs",
+    "A chronic akathisia cohort shows reduced basal-ganglia phosphocreatine/inorganic phosphate on 31P-MRS versus matched controls"
+  ],
+  "open_questions": [
+    "What degree of uniporter restraint is tolerable in neurons?",
+    "Do antipsychotics alter MICU1 expression in striatum?",
+    "Is there a non-invasive human readout of striatal matrix Ca2+ load?"
+  ],
+  "differential_notes": "Zero acute rating reflects the occupancy-vs-entrenchment axis split; tardive and chronic positives track the oxidative-injury and restorative axes; withdrawal stays marginal because its dominant drivers are transmitter counter-adaptation rather than energetic injury.",
+  "provenance": {
+    "created_at": "2026-08-26T23:33:43.681Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "dangling-6-5",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T23:33:43.681Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_mitochondrial_calcium_overload_restraint",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.31,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 13.9,
+    "translational_readiness": 0.7,
+    "discovery_value": 13.2,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+1 C+3",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+1 C+3 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.31 evid=0.05(mechanistic_inference) contra=0 => composite=13.9 translational=0.7 discovery=13.2"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)"
+  ]
+}

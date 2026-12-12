@@ -1,0 +1,325 @@
+{
+ "patch_version": "1.1",
+ "compound": "4-Aminopyridine",
+ "add_nodes": [
+  {
+   "id": "pn_kv15",
+   "label": "Kv1.5 / IKur (KCNA5, cardiac ultrarapid delayed rectifier)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P22460",
+   "xrefs": {
+    "HGNC": "6224"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "high",
+   "notes": "4-AP blocks both the Ca2+-independent transient outward current (Ito1, Kv4.3-based) and the ultrarapid delayed rectifier (IKur, Kv1.5) in isolated HUMAN atrial myocytes in a concentration-, voltage-, time- and frequency-dependent manner. Kv1.5/IKur is atrial-selective, making this the most clinically relevant cardiac channel target of 4-AP."
+  },
+  {
+   "id": "pn_ead",
+   "label": "Early afterdepolarizations / triggered activity (arrhythmogenic)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "In canine cardiac Purkinje fibers 4-AP induces early afterdepolarizations and triggered activity; the triggered activity is TTX-abolishable (Na+-dependent) and suppressed by magnesium. Provides a concrete cellular mechanism linking cardiac Kv block to the arrhythmias (AF/SVT) seen in overdose."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p60",
+   "source": "n_4ap",
+   "target": "pn_kv15",
+   "type": "channel_block",
+   "sign": -1,
+   "quant": {
+    "metric": null,
+    "value": null,
+    "unit": null,
+    "assay": "whole-cell voltage clamp, isolated human atrial myocytes",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "blocks both Ito1 and IKur; concentration-, voltage-, time- and frequency-dependent"
+   },
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "isolated human atrial myocytes (ex vivo)",
+    "citations": [
+     {
+      "id": "PMID:7815332",
+      "title": "Effects of flecainide, quinidine, and 4-aminopyridine on transient outward and ultrarapid delayed rectifier currents in human atrial myocytes",
+      "year": 1995
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct human cardiac data; IKur/Kv1.5 block is the mechanistic basis for 4-AP effects on atrial repolarization."
+  },
+  {
+   "id": "p61",
+   "source": "pn_kv15",
+   "target": "n_cardiac",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "human atrial myocytes",
+    "citations": [
+     {
+      "id": "PMID:7815332",
+      "title": "Effects of flecainide, quinidine, and 4-aminopyridine on transient outward and ultrarapid delayed rectifier currents in human atrial myocytes",
+      "year": 1995
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Ito/IKur block prolongs atrial action-potential plateau/repolarization — substrate for the arrhythmogenic cascade below."
+  },
+  {
+   "id": "p62",
+   "source": "n_cardiac",
+   "target": "pn_ead",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "triggered activity abolished by TTX; suppressed by magnesium"
+   },
+   "condition": {
+    "applies_when": "high/supratherapeutic exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "canine",
+    "system": "cardiac Purkinje fibers (ex vivo)",
+    "citations": [
+     {
+      "id": "PMID:2549775",
+      "title": "Depressant effect of magnesium on early afterdepolarizations and triggered activity induced by cesium, quinidine, and 4-aminopyridine in canine cardiac Purkinje fibers",
+      "year": 1989
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic bridge from Kv/Ito block to proarrhythmia."
+  },
+  {
+   "id": "p63",
+   "source": "pn_ead",
+   "target": "n_cardiac_ae",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high/supratherapeutic exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "canine",
+    "system": "cardiac Purkinje fibers",
+    "citations": [
+     {
+      "id": "PMID:2549775",
+      "title": "Depressant effect of magnesium on early afterdepolarizations and triggered activity induced by cesium, quinidine, and 4-aminopyridine in canine cardiac Purkinje fibers",
+      "year": 1989
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Triggered activity provides a plausible mechanism for the AF/SVT documented in human 4-AP overdose; magnesium is a candidate antidotal suppressor."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e35",
+   "field": "evidence.citations",
+   "from": "Badruddin 2009 (case report) plus second-pass SAN/QT citations",
+   "to": "Add direct human and in vivo cardiac Ito/IKur evidence: 4-AP blocks Ito1 and IKur in human atrial myocytes (PMID:7815332) and blocks Ito in vivo in the canine heart, abolishing pacing-induced T-wave 'cardiac memory' changes (PMID:1555287).",
+   "reason": "Upgrades the cardiac channel-block edge from case-report-level support to direct human ex-vivo and in vivo animal electrophysiology.",
+   "citations": [
+    {
+     "id": "PMID:7815332",
+     "title": "Effects of flecainide, quinidine, and 4-aminopyridine on transient outward and ultrarapid delayed rectifier currents in human atrial myocytes",
+     "year": 1995
+    },
+    {
+     "id": "PMID:1555287",
+     "title": "T wave changes persisting after ventricular pacing in canine heart are altered by 4-aminopyridine but not by lidocaine. Implications with respect to phenomenon of cardiac 'memory'",
+     "year": 1992
+    }
+   ]
+  },
+  {
+   "target": "e22",
+   "field": "evidence.citations",
+   "from": "Fragoso-Veloz 1999 (synaptosome/hippocampus)",
+   "to": "Add classic slice evidence that 50 uM 4-AP evokes giant (synchronous) IPSPs in granule cells with Cl- and K- components, demonstrating strongly enhanced synchronous GABA release (PMID:8137162).",
+   "reason": "Reinforces the increased presynaptic GABA-release edge with a well-characterized electrophysiological hallmark (4-AP-induced giant IPSPs).",
+   "citations": [
+    {
+     "id": "PMID:8137162",
+     "title": "Effects of serotonin on hilar neurons and granule cell inhibition in the guinea pig hippocampal slice",
+     "year": 1994
+    }
+   ]
+  },
+  {
+   "target": "e30",
+   "field": "evidence.citations",
+   "from": "AMPYRA label + Valet 2019 meta-analysis",
+   "to": "Add the phase III ENHANCE RCT: prolonged-release fampridine produced clinically meaningful self-reported walking improvement (MSWS-12 responder analysis) versus placebo (PMID:30535670).",
+   "reason": "Adds a further independent randomized confirmation of the walking-benefit edge using a patient-reported clinically-meaningful-improvement endpoint.",
+   "citations": [
+    {
+     "id": "PMID:30535670",
+     "title": "Assessment of Clinically Meaningful Improvements in Self-Reported Walking Ability in Participants with Multiple Sclerosis: Results from the Randomized, Double-Blind, Phase III ENHANCE Trial of Prolonged-Release Fampridine",
+     "year": 2019
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior cardiac-AE sourcing",
+   "detail": "Previous passes graded the cardiac branch chiefly on overdose case reports (E4). PMID:7815332 (human atrial myocytes) and PMID:1555287 (in vivo canine) now provide direct electrophysiological support for Ito/IKur block; prior framing of cardiac mechanism as purely case-report-level is corrected upward (no prior searched_not_found entry explicitly denied this, so this is an evidence upgrade rather than a contradiction)."
+  },
+  {
+   "topic": "Kv1.5/IKur as a 4-AP target",
+   "detail": "Not previously represented; now added (pn_kv15) on the strength of direct human atrial myocyte data (PMID:7815332)."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:7815332",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct human atrial myocyte data: 4-AP blocks Ito1 and the ultrarapid delayed rectifier (IKur/Kv1.5). Supports new Kv1.5 node (pn_kv15), new edges p60/p61, and a citation upgrade to e35. Graded E4 (isolated human myocytes, ex vivo)."
+  },
+  {
+   "pmid": "PMID:42441191",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns 4-aminoPHENOL detection with carbon quantum dots, a different compound; the '4-AP' abbreviation here is not 4-aminopyridine. No transfer."
+  },
+  {
+   "pmid": "PMID:9120559",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Aplysia data showing 4-AP spike broadening parallels synaptic facilitation corroborate the existing AP-prolongation -> transmitter-release cascade (e18/e20/e21) but add no new target, node, or quantitative value; rejected to avoid redundant citation."
+  },
+  {
+   "pmid": "PMID:2549775",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Canine Purkinje-fiber data: 4-AP induces early afterdepolarizations and TTX-abolishable triggered activity (Mg-suppressible). Supports new proarrhythmia node (pn_ead) and edges p62/p63 mechanistically linking cardiac Kv block to the AF/SVT seen in overdose. Graded E3 (animal ex vivo)."
+  },
+  {
+   "pmid": "PMID:22232599",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "4-AP is used only as a tool to initiate spontaneous network activity for a study of brain-slice energy metabolism/oxygen dependence; yields no new 4-AP pharmacologic mechanism."
+  },
+  {
+   "pmid": "PMID:1555287",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo canine evidence that 4-AP blocks Ito and abolishes pacing-induced T-wave ('cardiac memory') changes; used as an added citation strengthening the cardiac channel-block edge e35. Graded E3."
+  },
+  {
+   "pmid": "PMID:27372365",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Uncontrolled real-life observational cohort of fampridine for MS gait (E2 at most); the walking-benefit edge is already supported by E1 RCTs/meta-analyses, so it adds no stronger or new evidence."
+  },
+  {
+   "pmid": "PMID:8137162",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "50 uM 4-AP evokes giant (synchronous) IPSPs in granule cells, a hallmark of strongly enhanced GABA release; used as an added citation to the increased-GABA-release edge e22. Graded E4 (guinea-pig slice, ex vivo)."
+  },
+  {
+   "pmid": "PMID:16325966",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study of anandamide/WIN55,212-2 on glutamatergic nerve endings; 4-AP (if present) serves as an evoking stimulus, not the subject. No new 4-AP mechanism beyond the already-captured glutamate-release action."
+  },
+  {
+   "pmid": "PMID:22814532",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Homer 1a mRNA induction is driven by combined bicuculline + 4-AP burst firing; the expression change cannot be attributed to 4-AP alone (confounded co-stimulus), so it does not support a clean 4-AP expression edge."
+  },
+  {
+   "pmid": "PMID:30535670",
+   "used": true,
+   "access": "title_only",
+   "reason": "Phase III ENHANCE randomized double-blind trial of prolonged-release fampridine showing clinically meaningful self-reported (MSWS-12) walking improvement; used as an added E1 citation to the walking-benefit edge e30."
+  },
+  {
+   "pmid": "PMID:35318036",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study characterizes the vasodilator effect of EUGENOL in human umbilical cord arteries; a different compound. Any 4-AP use would be as a mechanistic probe only, not transferable."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

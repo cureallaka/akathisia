@@ -1,0 +1,1911 @@
+{
+ "patch_version": "1.0",
+ "compound": "Aramisulpride",
+ "add_nodes": [
+  {
+   "id": "pn_insulin",
+   "label": "Circulating insulin during oral glucose challenge",
+   "layer": 4,
+   "kind": "active_species",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "high",
+   "notes": "Increased after isolated R-amisulpride in mice. This is a measured circulating-hormone endpoint, not evidence of increased insulin transcription or a directly identified pancreatic molecular target."
+  },
+  {
+   "id": "pn_glucose_excursion",
+   "label": "Blood-glucose excursion during oral glucose tolerance testing",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "high",
+   "notes": "Reduced by isolated R-amisulpride in mice, including diet-induced obese mice. Human antidiabetic efficacy is unverified."
+  },
+  {
+   "id": "pn_reward_responsiveness",
+   "label": "Reward responsiveness and motivated behavior",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Aramisulpride-specific effects remain unmeasured. Presynaptic dopamine disinhibition and postsynaptic dopamine blockade support potentially opposing predictions; neither improved anhedonia nor impaired motivation is established for this enantiomer."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "aramisulpride",
+   "target": "pn_glucose_excursion",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "Approximate ED50 for reduction of glucose excursion",
+    "value": 1,
+    "unit": "mg/kg",
+    "assay": "Oral glucose tolerance testing after five daily intraperitoneal administrations",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Chirally purified R-amisulpride in diet-induced obese mice in the repeated-administration glucose-disposal experiment",
+    "route": "intraperitoneal",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "Diet-induced obesity model; oral glucose tolerance test",
+    "citations": [
+     {
+      "id": "PMID:22059694",
+      "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.95,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Previously omitted isolated-enantiomer finding. The ED50 is approximate and describes an animal experiment, not a human dosing recommendation. The responsible receptor, enzyme, transporter, or channel was not identified."
+  },
+  {
+   "id": "p2",
+   "source": "aramisulpride",
+   "target": "pn_insulin",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "Approximate circulating-insulin ratio versus vehicle",
+    "value": 2.5,
+    "unit": "fold",
+    "assay": "Insulin measurement during oral glucose tolerance testing after a single experimental R-amisulpride administration of 10 mg/kg",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Acute R-amisulpride experiment in normal mice undergoing oral glucose challenge, distinct from the repeated-administration obese-mouse experiment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "In vivo circulating insulin and glucose measurements",
+    "citations": [
+     {
+      "id": "PMID:22059694",
+      "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.9,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "The retrieved results support increased circulating insulin. They do not establish increased INS expression, increased beta-cell mass, or direct binding to a beta-cell target."
+  },
+  {
+   "id": "p3",
+   "source": "pn_insulin",
+   "target": "pn_glucose_excursion",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Insulin-responsive glucose disposal during the R-amisulpride mouse glucose-challenge experiments",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "Mechanistic interpretation of concurrent insulin elevation and improved glucose tolerance",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.75,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Increased insulin secretion was the authors' interpretation in Roix et al., PMID:22059694. Insulin-receptor blockade, secretion blockade, or another intervention proving mediation was not recovered; this causal bridge is therefore inferred."
+  },
+  {
+   "id": "p4",
+   "source": "aramisulpride",
+   "target": "hyperprolactinemia",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "Approximate ED50 for circulating-prolactin elevation",
+    "value": 1.5,
+    "unit": "mg/kg",
+    "assay": "Terminal circulating prolactin after five daily intraperitoneal administrations",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "R-amisulpride in the diet-induced obese mouse experiment of Roix et al.; excludes the rat experiment represented by e47",
+    "route": "intraperitoneal",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "Enantiomer-resolved circulating-prolactin dose-response",
+    "citations": [
+     {
+      "id": "PMID:22059694",
+      "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.65,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "This is an additional species- and protocol-specific estimate, not a replacement for the rat ED50. The corresponding S-enantiomer ED50 was approximately 0.01 mg/kg. Weaker prolactin elevation does not mean absence of prolactin liability."
+  },
+  {
+   "id": "p5",
+   "source": "aramisulpride",
+   "target": "pn_reward_responsiveness",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Hypothetical exposure producing substantial sustained postsynaptic striatal D2/D3 antagonism, rather than predominantly presynaptic disinhibition with relatively spared postsynaptic signaling",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human extrapolation",
+    "system": "Dopamine-antagonist mechanism-class inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: postsynaptic striatal dopamine blockade can blunt reward-related responses. Osugo et al., Striatal dopamine D2/D3 receptor regulation of human reward processing and behaviour, studied racemic amisulpride, not aramisulpride. Its significant reward-outcome and expressive-deficit findings must not be restated as a demonstrated increase in anhedonia: the anhedonia and motivation/pleasure subscales were not significantly changed. Aramisulpride exposure thresholds and net behavioral direction are unknown."
+  },
+  {
+   "id": "p6",
+   "source": "aramisulpride",
+   "target": "htr7",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Hypothesized adaptation to repeated 5-HT7 antagonist exposure; not acute competitive receptor occupancy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rat-to-aramisulpride extrapolation",
+    "system": "Receptor-antagonist class analogy",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tokarski et al., PMID:22661174, found reduced hippocampal 5-HT7 binding-site density after repeated SB-269970. Aramisulpride was not tested. The proposed effect concerns receptor availability or abundance, not demonstrated HTR7 transcriptional repression. Different antagonists and receptor splice variants can regulate trafficking differently."
+  },
+  {
+   "id": "p7",
+   "source": "aramisulpride",
+   "target": "drd2",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Hypothesized adaptation after prolonged exposure sufficient to maintain postsynaptic D2 antagonism; excludes acute exposure and predominantly 5-HT7-selective engagement",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "Chronic dopamine-antagonist class extrapolation",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sustained D2 blockade can produce increased receptor availability and dopamine supersensitivity in other antipsychotic models, as reviewed in Antipsychotic-Evoked Dopamine Supersensitivity. Neither DRD2 mRNA induction nor increased D2 receptor density has been demonstrated for isolated aramisulpride. This is a conditional risk hypothesis, not an inevitable class effect."
+  },
+  {
+   "id": "p8",
+   "source": "aramisulpride",
+   "target": "prl_transcription",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Sufficient pituitary D2 antagonism in a Pit-1-responsive lactotroph context with tonic dopaminergic inhibition",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "Inference from D2-dependent prolactin-promoter repression",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Antagonism could relieve the Gi2/Go-dependent, Pit-1-dependent promoter inhibition documented by Lew et al., PMID:8163504. The aramisulpride hormone studies measured circulating prolactin, not PRL transcription; acute release of stored hormone must not be mistaken for increased synthesis."
+  }
+ ],
+ "revise": [
+  {
+   "target": "aramisulpride",
+   "field": "notes",
+   "from": "Literature identity is verified; identity, purity, stereochemical purity, salt form, and authenticity of any catalog material are not verified.[172][159]",
+   "to": "Literature identity remains verified; catalog-material identity, purity, stereochemical purity, salt form, and authenticity remain unverified. Second-pass audit covered all existing edges: e01/e02/e04/e05/e07/e09/e10/e43-e49 were re-found in their cited compound-specific sources; e03/e06/e08 remain conservative E6 functional assignments because isolated-enantiomer functional potency was not recovered. The receptor-generic support for e11-e22, e26-e32, and e35-e41 was re-found, with primary-source improvements below for e13/e14. e33/e34 are narrowed to measured receptor-level effects rather than uniquely established Galpha-o effector mechanisms. e24 is retracted. e23/e25/e42/e50 remain explicitly inferred. Reverification of an abstract or reported result does not imply recovery of every original assay table or protocol.",
+   "reason": "Record the scope and outcome of the complete edge audit without relabeling receptor-generic experiments as aramisulpride experiments.",
+   "citations": [
+    {
+     "id": "PMID:33961287",
+     "title": "Discovery of Nonracemic Amisulpride to Maximize Benefit/Risk of 5-Ht7 and D2 Receptor Antagonism for the Treatment of Mood Disorders",
+     "year": 2021
+    },
+    {
+     "id": "PMID:11740949",
+     "title": "(-)S Amisulpride Binds With High Affinity to Cloned Dopamine D(3) and D(2) Receptors",
+     "year": 2001
+    },
+    {
+     "id": "PMID:12191584",
+     "title": "Effect of the Amisulpride Isomers on Rat Catalepsy",
+     "year": 2002
+    },
+    {
+     "id": "PMID:12144950",
+     "title": "Effect of the Amisulpride Isomers on Rat Prolactinemia",
+     "year": 2002
+    },
+    {
+     "id": "PMID:28921163",
+     "title": "Discriminative Stimulus Properties of the Atypical Antipsychotic Amisulpride: Comparison to Its Isomers and to Other Benzamide Derivatives, Antipsychotic, Antidepressant, and Antianxiety Drugs in C57bl/6 Mice",
+     "year": 2017
+    },
+    {
+     "id": "PMID:24726559",
+     "title": "(S)-Amisulpride as a Discriminative Stimulus in C57bl/6 Mice and Its Comparison to the Stimulus Effects of Typical and Atypical Antipsychotics",
+     "year": 2014
+    },
+    {
+     "id": "PMID:9651336",
+     "title": "Stimulation of Type 1 and Type 8 Ca2+/Calmodulin-Sensitive Adenylyl Cyclases by the Gs-Coupled 5-Hydroxytryptamine Subtype 5-Ht7a Receptor",
+     "year": 1998
+    },
+    {
+     "id": "PMID:16120784",
+     "title": "5-Ht7 Receptor Is Coupled to G Alpha Subunits of Heterotrimeric G12-Protein to Regulate Gene Transcription and Neuronal Morphology",
+     "year": 2005
+    },
+    {
+     "id": "PMID:26347612",
+     "title": "5-Ht7 Receptor Modulates GABAergic Transmission in the Rat Dorsal Raphe Nucleus and Controls Cortical Release of Serotonin",
+     "year": 2015
+    },
+    {
+     "id": "PMID:18218829",
+     "title": "G Protein Coupling and Ligand Selectivity of the D2L and D3 Dopamine Receptors",
+     "year": 2008
+    },
+    {
+     "id": "PMID:8163504",
+     "title": "G(i) Alpha 2- And G(o) Alpha-Mediated Signaling in the Pit-1-Dependent Inhibition of the Prolactin Gene Promoter. Control of Transcription by Dopamine D2 Receptors",
+     "year": 1994
+    },
+    {
+     "id": "PMID:18096663",
+     "title": "Dopamine Inhibits Basal Prolactin Release in Pituitary Lactotrophs Through Pertussis Toxin-Sensitive and -Insensitive Signaling Pathways",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "hyperprolactinemia",
+   "field": "label",
+   "from": "Hyperprolactinemia: demonstrated in rats",
+   "to": "Prolactin elevation: demonstrated in rats and mice",
+   "reason": "The newly recovered isolated-R-enantiomer study includes circulating prolactin measurements in mice.",
+   "citations": [
+    {
+     "id": "PMID:22059694",
+     "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "hyperprolactinemia",
+   "field": "notes",
+   "from": "An isolated-aramisulpride adverse pharmacodynamic effect in rats; human incidence and clinical sequelae are not established here.[161]",
+   "to": "Isolated-R-enantiomer prolactin elevation is documented in rats and mice. Species, administration schedule, and assay differ between studies; their ED50 values are not interchangeable. Human incidence and clinical sequelae remain unestablished for aramisulpride alone.",
+   "reason": "Update species coverage while preserving the distinction between an animal hormone endpoint and a demonstrated human adverse event.",
+   "citations": [
+    {
+     "id": "PMID:12144950",
+     "title": "Effect of the Amisulpride Isomers on Rat Prolactinemia",
+     "year": 2002
+    },
+    {
+     "id": "PMID:22059694",
+     "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "e13",
+   "field": "evidence",
+   "from": {
+    "grade": "E4",
+    "species": "experimental hippocampal systems summarized in review",
+    "system": "Biochemical and electrophysiological PKA literature",
+    "citations": [
+     {
+      "id": "PMID:15013227",
+      "title": "Regulation of Hippocampal Synaptic Plasticity by Cyclic AMP-dependent Protein Kinases",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "to": {
+    "grade": "E4",
+    "species": "rat-derived neuronal systems",
+    "system": "Cultured hippocampal neurons and transfected PC12 cells; receptor-coupled adenylyl cyclase and PKA activation",
+    "citations": [
+     {
+      "id": "PMID:14622088",
+      "title": "Coupling of Neuronal 5-Ht7 Receptors to Activation of Extracellular-Regulated Kinase Through a Protein Kinase a-Independent Pathway That Can Utilize Epac",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "reason": "Replace review-only provenance with directly retrieved primary receptor-signaling experiments. The direction and E4 grade remain appropriate; the experiment did not administer aramisulpride.",
+   "citations": [
+    {
+     "id": "PMID:14622088",
+     "title": "Coupling of Neuronal 5-Ht7 Receptors to Activation of Extracellular-Regulated Kinase Through a Protein Kinase a-Independent Pathway That Can Utilize Epac",
+     "year": 2003
+    }
+   ]
+  },
+  {
+   "target": "e14",
+   "field": "evidence",
+   "from": {
+    "grade": "E4",
+    "species": "experimental neuronal systems",
+    "system": "Hippocampal signaling literature",
+    "citations": [
+     {
+      "id": "PMID:15013227",
+      "title": "Regulation of Hippocampal Synaptic Plasticity by Cyclic AMP-dependent Protein Kinases",
+      "year": 2003
+     },
+     {
+      "id": "PMID:26773257",
+      "title": "Hippocampal 5-Ht7 Receptors Signal Phosphorylation of the GluA1 Subunit to Facilitate AMPA Receptor Mediated-Neurotransmission in Vitro and in Vivo",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "to": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "NIH 3T3 cells; cAMP/PKA-dependent CREB phosphorylation and transcription",
+    "citations": [
+     {
+      "id": "PMID:16125054",
+      "title": "The cAMP Signalling Pathway Activates CREB Through PKA, P38 and MSK1 in NIH 3T3 Cells",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "reason": "The hippocampal 5-HT7 paper reports increased cAMP and pCREB but does not, in the retrieved material, uniquely establish the direct kinase-substrate step. Replace that attribution with primary evidence for direct early PKA-mediated CREB phosphorylation.",
+   "citations": [
+    {
+     "id": "PMID:16125054",
+     "title": "The cAMP Signalling Pathway Activates CREB Through PKA, P38 and MSK1 in NIH 3T3 Cells",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "e14",
+   "field": "condition.applies_when",
+   "from": "PKA-dependent CREB signaling in responsive neuronal systems",
+   "to": "Early cAMP/PKA-dependent CREB phosphorylation in NIH 3T3 cells; not an aramisulpride-treated neuronal preparation",
+   "reason": "Align the experimental context with the replacement primary source.",
+   "citations": [
+    {
+     "id": "PMID:16125054",
+     "title": "The cAMP Signalling Pathway Activates CREB Through PKA, P38 and MSK1 in NIH 3T3 Cells",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "e14",
+   "field": "notes",
+   "from": "Receptor-generic branch. No aramisulpride-induced CREB, BDNF, or epigenetic response is asserted.[188][179]",
+   "to": "Generic biochemical relationship, not an aramisulpride response. The primary study distinguishes early direct PKA-mediated CREB phosphorylation from a delayed PKA-dependent p38/MSK1 route. No aramisulpride-induced CREB, BDNF, BCL2, or epigenetic response is established.",
+   "reason": "Prevent a generic phosphorylation edge from being read as a verified drug-specific transcriptional program.",
+   "citations": [
+    {
+     "id": "PMID:16125054",
+     "title": "The cAMP Signalling Pathway Activates CREB Through PKA, P38 and MSK1 in NIH 3T3 Cells",
+     "year": 2005
+    },
+    {
+     "id": "PMID:21663752",
+     "title": "Differential Effects of Amisulpride and Haloperidol on Dopamine D2 Receptor-Mediated Signaling in SH-SY5Y Cells",
+     "year": 2011
+    }
+   ]
+  },
+  {
+   "target": "e33",
+   "field": "source",
+   "from": "gnao1",
+   "to": "drd3",
+   "reason": "The study directly demonstrates D3-agonist inhibition of forskolin-stimulated cAMP together with preferential Go activation. It does not isolate Galpha-o as the necessary direct inhibitory effector of ADCY5.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "e33",
+   "field": "collapsed",
+   "from": true,
+   "to": false,
+   "reason": "Do not encode an exclusively established ADCY5 intermediate in this particular cellular experiment.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "e33",
+   "field": "hidden_members",
+   "from": [
+    "adcy5"
+   ],
+   "to": [],
+   "reason": "ADCY5 expression was demonstrated, but its unique necessity for the SH-SY5Y response was not established.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "e33",
+   "field": "notes",
+   "from": "Collapsed receptor-coupled inhibition of adenylyl-cyclase signaling; AC5 is identified as a relevant effector in this neuronal system. No direct aramisulpride inhibition of ADCY5 is implied.[130]",
+   "to": "Measured integrated D3-agonist inhibition of forskolin-stimulated cAMP in SH-SY5Y cells. Go activation and ADCY5 expression were also observed, but their conjunction does not prove a direct Galpha-o-to-ADCY5 inhibitory interaction. Other studies demonstrate cell-dependent use of G-protein alpha versus beta-gamma subunits; no universal replacement pathway is imposed here. Aramisulpride was not tested.",
+   "reason": "Preserve the observed result while removing the over-specific causal attribution.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    },
+    {
+     "id": "PMID:23059541",
+     "title": "Multiple Signaling Routes Involved in the Regulation of Adenylyl Cyclase and Extracellular Regulated Kinase by Dopamine D(2) and D(3) Receptors",
+     "year": 2013
+    }
+   ]
+  },
+  {
+   "target": "e34",
+   "field": "source",
+   "from": "gnao1",
+   "to": "drd3",
+   "reason": "The experiment establishes receptor-dependent N-type current inhibition but does not establish direct channel inhibition by the Galpha-o subunit.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    }
+   ]
+  },
+  {
+   "target": "e34",
+   "field": "notes",
+   "from": "Collapsed N-type-channel inhibition. The precise intervening Gbeta-gamma composition was not resolved; this is not direct aramisulpride channel block.[130]",
+   "to": "Integrated D3-agonist inhibition of N-type calcium current. Go activation was observed in the same cellular system, but the experiment does not uniquely identify the alpha-subunit-to-channel effector step. Gbeta-gamma-mediated CaV2.2 inhibition is established in other preparations; the beta/gamma isoforms and channel auxiliary subunits are unresolved here. This is not direct aramisulpride channel block.",
+   "reason": "Distinguish receptor coupling specificity from the molecular subunit that directly modulates the channel.",
+   "citations": [
+    {
+     "id": "PMID:10578130",
+     "title": "Efficient Functional Coupling of the Human D3 Dopamine Receptor to G(o) Subtype of G Proteins in SH-SY5Y Cells",
+     "year": 1999
+    },
+    {
+     "id": null,
+     "title": "Modulation of Ca2+ Channels by G-Protein Beta Gamma Subunits",
+     "year": 1996
+    }
+   ]
+  },
+  {
+   "target": "e43",
+   "field": "notes",
+   "from": "The human effect is directly reported. Exact dose levels, administration route, percent suppression, and REM-latency values were not recovered; REM suppression is not a direct receptor-occupancy measurement.[172]",
+   "to": "The discovery paper reports a human aramisulpride REM-suppression dose-response investigation, supporting retention as E2. The underlying protocol, individual dose levels, route, quantitative polysomnographic results, and a separately published study report were not recovered. REM suppression is neither direct 5-HT7 occupancy measurement nor proof of antidepressant efficacy.",
+   "reason": "Clarify the evidentiary granularity without incorrectly downgrading a reported human pharmacodynamic observation to animal or in-vitro evidence.",
+   "citations": [
+    {
+     "id": "PMID:33961287",
+     "title": "Discovery of Nonracemic Amisulpride to Maximize Benefit/Risk of 5-Ht7 and D2 Receptor Antagonism for the Treatment of Mood Disorders",
+     "year": 2021
+    },
+    {
+     "id": "PMID:22570363",
+     "title": "Translational Evaluation of JNJ-18038683, a 5-Hydroxytryptamine Type 7 Receptor Antagonist, on Rapid Eye Movement Sleep and in Major Depressive Disorder",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "e50",
+   "field": "notes",
+   "from": "Racemic amisulpride lost antidepressant-like effects in 5-HT7-knockout mice, but that experiment did not isolate aramisulpride. SEP-4199 trials cannot establish R-enantiomer monotherapy efficacy; no treats edge is assigned.[148][142]",
+   "to": "Retain E6. The knockout experiment used racemic amisulpride, not isolated aramisulpride. SEP-4199 is a mixture, and its prespecified primary bipolar-depression analysis did not meet conventional significance despite a positive expanded secondary analysis. At the mechanism-class level, JNJ-18038683 suppressed human REM sleep but neither it nor the active comparator separated from placebo in the primary major-depression trial, which lacked assay sensitivity. These findings support investigation, not a validated aramisulpride antidepressant indication or a REM-to-efficacy causal shortcut.",
+   "reason": "Add the important negative clinical validation result for selective 5-HT7 antagonism and preserve mixture-versus-single-enantiomer attribution.",
+   "citations": [
+    {
+     "id": "PMID:19337725",
+     "title": "Amisulpride Is a Potent 5-Ht7 Antagonist: Relevance for Antidepressant Actions in Vivo",
+     "year": 2009
+    },
+    {
+     "id": "PMID:34614447",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled Proof-of-Concept Trial to Evaluate the Efficacy and Safety of Non-Racemic Amisulpride (SEP-4199) for the Treatment of Bipolar I Depression",
+     "year": 2022
+    },
+    {
+     "id": "PMID:22570363",
+     "title": "Translational Evaluation of JNJ-18038683, a 5-Hydroxytryptamine Type 7 Receptor Antagonist, on Rapid Eye Movement Sleep and in Major Depressive Disorder",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "overflow",
+   "field": "nodes",
+   "from": [
+    {
+     "id": "adenylyl_cyclase_unresolved",
+     "label": "Adenylyl-cyclase catalytic step: aramisulpride-relevant isoform unresolved",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "secondary",
+     "mechanism_confidence": "moderate",
+     "notes": "Hidden in e12 to preserve the fixed transducer-to-second-messenger layer ordering. Receptor studies identify context-dependent AC recruitment, not a drug-specific cyclase target.[132]"
+    },
+    {
+     "id": "adcy5",
+     "label": "Adenylyl cyclase 5: ADCY5",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": "UniProt:O95622",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "high",
+     "notes": "Hidden effector in e33; D3-associated neuronal signaling, not direct aramisulpride enzyme inhibition.[130]"
+    },
+    {
+     "id": "cav22",
+     "label": "N-type calcium-channel pore-forming subunit CaV2.2: CACNA1B",
+     "layer": 5,
+     "kind": "target_protein",
+     "primary_id": "UniProt:Q00975",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Hidden channel effector in e34. The experiment identifies N-type current; ancillary beta and alpha2delta subunits and splice variants were not resolved. No direct aramisulpride binding is asserted.[130]"
+    }
+   ],
+   "to": [
+    {
+     "id": "adenylyl_cyclase_unresolved",
+     "label": "Adenylyl-cyclase catalytic step: aramisulpride-relevant isoform unresolved",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "secondary",
+     "mechanism_confidence": "moderate",
+     "notes": "Retained as the hidden effector in e12. Calcium-dependent recruitment of AC1/AC8 must not be recast as proof of direct Gs stimulation of those specific isoforms."
+    },
+    {
+     "id": "adcy5",
+     "label": "Adenylyl cyclase 5: ADCY5",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": "UniProt:O95622",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Retained as contextual overflow information, no longer a required hidden intermediate in e33. ADCY5 expression was found in the SH-SY5Y study; a separate recombinant study supports D3-dependent ADCY5 inhibition, but neither establishes direct aramisulpride enzyme inhibition."
+    },
+    {
+     "id": "cav22",
+     "label": "N-type calcium-channel pore-forming subunit CaV2.2: CACNA1B",
+     "layer": 5,
+     "kind": "target_protein",
+     "primary_id": "UniProt:Q00975",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Retained hidden channel effector in corrected e34. N-type current was identified; auxiliary subunits and splice variants were not resolved. No direct aramisulpride binding is asserted."
+    },
+    {
+     "id": "pn_gnas_transcript",
+     "label": "GNAS transcript abundance",
+     "layer": 6,
+     "kind": "gene",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Added separately from the Galpha-s protein node so transcript changes are not mislabeled as measured protein changes."
+    },
+    {
+     "id": "pn_gna12_transcript",
+     "label": "GNA12 transcript abundance",
+     "layer": 6,
+     "kind": "gene",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Aramisulpride-specific transcriptional regulation is unmeasured; the proposed edge is a selective-5-HT7-antagonist analogy."
+    },
+    {
+     "id": "pn_insulin_secretion",
+     "label": "Pancreatic insulin secretion",
+     "layer": 7,
+     "kind": "cellular_process",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Proposed explanation for increased circulating insulin; a direct isolated-beta-cell mechanism was not established in the retrieved R-amisulpride results."
+    },
+    {
+     "id": "pn_beta_cell",
+     "label": "Pancreatic beta cell",
+     "layer": 8,
+     "kind": "cell_tissue",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Physiological source of insulin, not a demonstrated direct site of aramisulpride target engagement."
+    },
+    {
+     "id": "pn_antidiabetic_hypothesis",
+     "label": "Antidiabetic benefit in humans: unproven development hypothesis",
+     "layer": 10,
+     "kind": "clinical_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "tentative",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Proposed by the isolated-enantiomer mouse study; no aramisulpride diabetes trial or validated clinical indication was recovered."
+    },
+    {
+     "id": "pn_tyrosine_hydroxylase",
+     "label": "Tyrosine hydroxylase activity",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": "UniProt:P07101",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "A downstream dopamine-synthesis effector, not a verified aramisulpride binding target. Human identifier denotes the ortholog; no enantiomer-specific enzyme assay was recovered."
+    },
+    {
+     "id": "pn_dopamine_availability",
+     "label": "Extracellular dopamine availability",
+     "layer": 4,
+     "kind": "active_species",
+     "primary_id": "ChEBI:18243",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Potential consequence of presynaptic autoreceptor antagonism; unmeasured for isolated aramisulpride."
+    },
+    {
+     "id": "pn_parkinsonism",
+     "label": "Drug-induced parkinsonism",
+     "layer": 10,
+     "kind": "adverse_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Conditional D2-antagonist class risk, not an observed aramisulpride human adverse event."
+    },
+    {
+     "id": "pn_akathisia",
+     "label": "Akathisia",
+     "layer": 10,
+     "kind": "adverse_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Mechanism-class risk; isolated-enantiomer incidence and exposure relationship are unknown."
+    },
+    {
+     "id": "pn_tardive_dyskinesia",
+     "label": "Tardive dyskinesia",
+     "layer": 10,
+     "kind": "adverse_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Long-term dopamine-blockade risk hypothesis; not documented for isolated aramisulpride in the retrieved literature."
+    },
+    {
+     "id": "pn_withdrawal_rebound",
+     "label": "Dopamine-supersensitivity-related rebound after withdrawal",
+     "layer": 10,
+     "kind": "adverse_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "tentative",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Conditional class extrapolation; not evidence of an established aramisulpride withdrawal syndrome or REM rebound."
+    },
+    {
+     "id": "pn_prolactin_sequelae",
+     "label": "Prolactin-mediated reproductive and sexual dysfunction",
+     "layer": 10,
+     "kind": "adverse_effect",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Possible consequences of sustained biologically significant hyperprolactinemia; not demonstrated human outcomes of isolated aramisulpride."
+    },
+    {
+     "id": "pn_anxiety",
+     "label": "Anxiety-related symptoms or behavior",
+     "layer": 9,
+     "kind": "phenotype",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "5-HT7 ligand effects vary by paradigm and compound. SEP-4199 anxiety findings are mixture findings."
+    },
+    {
+     "id": "pn_circadian_phase_shift",
+     "label": "Serotonergically induced circadian phase shifting",
+     "layer": 9,
+     "kind": "phenotype",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "low",
+     "notes": "Suprachiasmatic 5-HT7 biology provides a hypothesis; neither a direction of clinical clock correction nor an aramisulpride circadian effect is established."
+    },
+    {
+     "id": "pn_htr1a_htr7_heteromer",
+     "label": "5-HT1A–5-HT7 receptor heteromer",
+     "layer": 2,
+     "kind": "target_protein",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Receptor-generic complex demonstrated experimentally. No aramisulpride heteromer-selective affinity, binding mode, or effect on heteromer abundance was recovered."
+    },
+    {
+     "id": "pn_htr1a_internalization",
+     "label": "Serotonin-induced 5-HT1A receptor internalization",
+     "layer": 7,
+     "kind": "cellular_process",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Heteromer-dependent trafficking context; not a demonstrated aramisulpride-induced response."
+    },
+    {
+     "id": "pn_epac1",
+     "label": "EPAC1: RAPGEF3",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": "UniProt:O95398",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "EPAC1 overexpression enhanced 5-HT7-associated ERK activation. The study does not establish exclusive physiological necessity of EPAC1 rather than EPAC2."
+    },
+    {
+     "id": "pn_erk12",
+     "label": "ERK1 and ERK2: MAPK3 and MAPK1",
+     "layer": 5,
+     "kind": "kinase",
+     "primary_id": null,
+     "xrefs": [
+      "UniProt:P27361",
+      "UniProt:P28482"
+     ],
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Both ERK isoforms are represented because the relevant studies assess ERK1/2 signaling. Upstream pathway dependence varies by cell preparation."
+    },
+    {
+     "id": "pn_arrb2",
+     "label": "Beta-arrestin 2: ARRB2",
+     "layer": 3,
+     "kind": "transducer",
+     "primary_id": "UniProt:P32121",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Hidden scaffold member in the receptor-generic D2-to-Akt pathway; aramisulpride-specific signaling bias was not established."
+    },
+    {
+     "id": "pn_pp2a",
+     "label": "Protein phosphatase 2A complex: subunit composition unresolved",
+     "layer": 5,
+     "kind": "enzyme",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Hidden phosphatase component in the D2/beta-arrestin2/Akt scaffold. No unique catalytic or regulatory PP2A isoform is assigned."
+    },
+    {
+     "id": "pn_akt",
+     "label": "Akt kinase activity: isoform unresolved",
+     "layer": 5,
+     "kind": "kinase",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Receptor-generic and racemic-amisulpride evidence must not be relabeled as an isolated-aramisulpride AKT1-specific result."
+    },
+    {
+     "id": "pn_gsk3b",
+     "label": "Glycogen synthase kinase 3 beta: GSK3B",
+     "layer": 5,
+     "kind": "kinase",
+     "primary_id": "UniProt:P49841",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Ser9 phosphorylation inhibits kinase activity. No direct aramisulpride binding or enzyme inhibition has been verified."
+    },
+    {
+     "id": "pn_gria1",
+     "label": "AMPA receptor GluA1 subunit: GRIA1, Ser845 phosphorylation state",
+     "layer": 5,
+     "kind": "target_protein",
+     "primary_id": "UniProt:P42261",
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "Downstream effector of receptor-generic 5-HT7 signaling, not a direct aramisulpride target. Experiments used rat hippocampal preparations; the identifier denotes the human ortholog."
+    },
+    {
+     "id": "pn_ampar_transmission",
+     "label": "Hippocampal AMPA-receptor-mediated neurotransmission",
+     "layer": 7,
+     "kind": "cellular_process",
+     "primary_id": null,
+     "xrefs": null,
+     "identity_status": "verified",
+     "tier": "minor",
+     "mechanism_confidence": "moderate",
+     "notes": "A receptor-generic electrophysiological endpoint, not established aramisulpride-induced enhancement of cognition or plasticity."
+    }
+   ],
+   "reason": "Capacity-preserving structural patch to the existing overflow container: retain its original entities, correct ADCY5 attribution, and place lower-salience additions here. After the main additions and the e24 retraction, the main graph has 40 nodes and 57 edges; no main layer exceeds eight nodes.",
+   "citations": [
+    {
+     "id": "PMID:22059694",
+     "title": "Effect of the antipsychotic agent amisulpride on glucose lowering and insulin secretion",
+     "year": 2012
+    },
+    {
+     "id": "PMID:22661174",
+     "title": "Acute and Repeated Treatment With the 5-Ht7 Receptor Antagonist SB 269970 Induces Functional Desensitization of 5-Ht7 Receptors in Rat Hippocampus",
+     "year": 2012
+    },
+    {
+     "id": "PMID:22357950",
+     "title": "Heterodimerization of Serotonin Receptors 5-Ht1a and 5-Ht7 Differentially Regulates Receptor Signalling and Trafficking",
+     "year": 2012
+    },
+    {
+     "id": "PMID:14622088",
+     "title": "Coupling of Neuronal 5-Ht7 Receptors to Activation of Extracellular-Regulated Kinase Through a Protein Kinase a-Independent Pathway That Can Utilize Epac",
+     "year": 2003
+    },
+    {
+     "id": "PMID:16051150",
+     "title": "An Akt/Beta-Arrestin 2/Pp2a Signaling Complex Mediates Dopaminergic Neurotransmission and Behavior",
+     "year": 2005
+    },
+    {
+     "id": "PMID:26773257",
+     "title": "Hippocampal 5-Ht7 Receptors Signal Phosphorylation of the GluA1 Subunit to Facilitate AMPA Receptor Mediated-Neurotransmission in Vitro and in Vivo",
+     "year": 2016
+    },
+    {
+     "id": "PMID:9281614",
+     "title": "Selective Inhibition of Adenylyl Cyclase Type v by the Dopamine D3 Receptor",
+     "year": 1997
+    }
+   ]
+  },
+  {
+   "target": "overflow",
+   "field": "edges",
+   "from": [],
+   "to": [
+    {
+     "id": "p9",
+     "source": "aramisulpride",
+     "target": "pn_gnas_transcript",
+     "type": "expression_down",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothesized adaptation resembling the hippocampal response to SB-269970",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Selective-5-HT7-antagonist analogy",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Tokarski et al., PMID:22661174, measured reduced Galpha-s mRNA after SB-269970, not aramisulpride. Transfer to this compound is unverified; transcript reduction does not establish reduced protein abundance."
+    },
+    {
+     "id": "p10",
+     "source": "aramisulpride",
+     "target": "pn_gna12_transcript",
+     "type": "expression_down",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothesized adaptation resembling the hippocampal response to SB-269970",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Selective-5-HT7-antagonist analogy",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Tokarski et al., PMID:22661174, measured reduced Galpha-12 mRNA after SB-269970. There is no retrieved aramisulpride-specific transcript or protein measurement."
+    },
+    {
+     "id": "p11",
+     "source": "aramisulpride",
+     "target": "pn_insulin_secretion",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "R-amisulpride mouse glucose-challenge setting",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "mouse",
+      "system": "Interpretation of increased circulating insulin",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.45,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Roix et al., PMID:22059694, interpreted the findings as enhanced secretion. A direct beta-cell target and an experiment separating secretion from altered insulin clearance were not recovered. Neither D2 nor 5-HT7 mediation is assigned."
+    },
+    {
+     "id": "p12",
+     "source": "pn_insulin_secretion",
+     "target": "pn_beta_cell",
+     "type": "component_of",
+     "sign": 0,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Physiological localization of pancreatic insulin secretion",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "mouse",
+      "system": "Physiological localization applied to the observed hormone response",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "This localizes the proposed process; it does not establish direct aramisulpride action on an isolated beta cell or pancreatic receptor."
+    },
+    {
+     "id": "p13",
+     "source": "aramisulpride",
+     "target": "pn_antidiabetic_hypothesis",
+     "type": "causes",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical translation of the isolated-enantiomer mouse glucose-lowering effect to human diabetes",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "mouse-to-human extrapolation",
+      "system": "Preclinical development hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.35,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "The development opportunity was explicitly proposed by Roix et al., PMID:22059694. Human efficacy, durability, hypoglycemia risk, and benefit-risk balance remain unverified; no treats edge is assigned."
+    },
+    {
+     "id": "p14",
+     "source": "aramisulpride",
+     "target": "pn_tyrosine_hydroxylase",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical acute presynaptic D2-autoreceptor blockade with relief of dopamine-synthesis feedback inhibition",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Dopamine-autoreceptor mechanism extrapolation",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.25,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "The basis is autoreceptor control of dopamine synthesis and racemic-amisulpride presynaptic pharmacology, including PMID:8996185. No R-enantiomer TH activity, phosphorylation, protein, or mRNA assay was recovered. This is indirect regulation, not direct enzyme binding or activation."
+    },
+    {
+     "id": "p15",
+     "source": "aramisulpride",
+     "target": "pn_dopamine_availability",
+     "type": "increases_level",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical predominantly presynaptic autoreceptor antagonism with relatively spared postsynaptic dopamine signaling; excludes the postsynaptic-blockade-dominated condition of p5",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Presynaptic dopamine-release disinhibition hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.4,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "D2 autoreceptor antagonism can disinhibit neuronal firing and transmitter release. Racemic amisulpride demonstrates presynaptic actions, but a presynaptic-selective R-enantiomer exposure window and measured dopamine increase have not been established. No racemate dose threshold is transferred."
+    },
+    {
+     "id": "p16",
+     "source": "pn_dopamine_availability",
+     "target": "pn_reward_responsiveness",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Presynaptic disinhibition in reward circuits with sufficiently available postsynaptic dopamine receptors, not substantial sustained postsynaptic blockade",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Circuit-level hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.3,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Provides the mechanistically opposing branch to p5. More extracellular dopamine does not guarantee improved pleasure, effort allocation, or clinical anhedonia. Racemate reward-imaging studies are heterogeneous and do not establish an R-enantiomer clinical effect."
+    },
+    {
+     "id": "p17",
+     "source": "aramisulpride",
+     "target": "pn_parkinsonism",
+     "type": "adverse_effect",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical substantial postsynaptic nigrostriatal D2 blockade",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "human extrapolation",
+      "system": "Dopamine-antagonist mechanism-class risk",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.4,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Blocking D2-mediated inhibition of indirect-pathway striatal neurons can produce bradykinesia and rigidity. Aramisulpride's weaker D2 affinity and rat anticataleptic findings limit extrapolation; absence of rat catalepsy does not establish human protection."
+    },
+    {
+     "id": "p18",
+     "source": "aramisulpride",
+     "target": "pn_akathisia",
+     "type": "adverse_effect",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical clinically meaningful central dopamine-receptor antagonism",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "human extrapolation",
+      "system": "Antidopaminergic mechanism-class risk",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.35,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Akathisia occurs with racemic amisulpride and other D2-modulating drugs, but its mechanism is not reducible to a single proven D2 circuit. No isolated-aramisulpride incidence, causal case report, or occupancy threshold was found."
+    },
+    {
+     "id": "p19",
+     "source": "aramisulpride",
+     "target": "pn_tardive_dyskinesia",
+     "type": "adverse_effect",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical prolonged exposure sufficient to sustain central D2 blockade and induce maladaptive motor-circuit plasticity",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "human extrapolation",
+      "system": "Long-term dopamine-antagonist risk hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Mechanistic basis includes chronic dopaminergic adaptation and striatal plasticity; receptor upregulation alone is not a complete explanation. No R-enantiomer longitudinal safety evidence or incidence estimate was recovered."
+    },
+    {
+     "id": "p20",
+     "source": "aramisulpride",
+     "target": "pn_withdrawal_rebound",
+     "type": "adverse_effect",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "After withdrawal of hypothetical prolonged, substantial D2 blockade in a system that developed dopamine supersensitivity; not during initial or stable exposure",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Chronic dopamine-antagonist adaptation hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Extrapolated from antipsychotic-evoked dopamine-supersensitivity literature. This does not establish an aramisulpride withdrawal syndrome, predict psychosis in otherwise healthy users, or establish REM rebound."
+    },
+    {
+     "id": "p21",
+     "source": "hyperprolactinemia",
+     "target": "pn_prolactin_sequelae",
+     "type": "adverse_effect",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothetical sustained, clinically significant human prolactin elevation",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "human extrapolation from animal hormone findings",
+      "system": "Prolactin-pathophysiology inference",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.35,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Potential consequences include galactorrhea and suppression of gonadal function with menstrual or sexual symptoms. These outcomes are documented with hyperprolactinemia and amisulpride mixtures, but not established for isolated aramisulpride."
+    },
+    {
+     "id": "p22",
+     "source": "aramisulpride",
+     "target": "pn_anxiety",
+     "type": "upstream_inhibits",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothesized 5-HT7-antagonist-responsive anxiety context; not a universal prediction across anxiety models or exposure levels",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Serotonergic mechanism-class hypothesis",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Some selective 5-HT7 antagonist models support anxiolytic-like effects, but agonists can also appear anxiolytic in other paradigms. SEP-4199 anxiety improvement cannot identify the R-enantiomer contribution. Direct R-amisulpride anxiety studies were not recovered."
+    },
+    {
+     "id": "p23",
+     "source": "aramisulpride",
+     "target": "pn_circadian_phase_shift",
+     "type": "upstream_inhibits",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothesized 5-HT7-dependent serotonergic phase-resetting input to the suprachiasmatic clock",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": null,
+      "system": "Suprachiasmatic 5-HT7 antagonist extrapolation",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Selective-antagonist studies support attenuation of particular serotonin-dependent phase shifts. Aramisulpride circadian effects, clock-gene expression changes, and effects on clinical sleep timing have not been established; suppression of a phase-resetting signal is not synonymous with normalizing circadian rhythm."
+    },
+    {
+     "id": "p24",
+     "source": "htr7",
+     "target": "pn_htr1a_htr7_heteromer",
+     "type": "component_of",
+     "sign": 0,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Coexpression of 5-HT1A and 5-HT7 receptors in the tested heterologous and neuronal systems",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "heterologous systems and mouse neuronal preparations",
+      "system": "FRET, co-immunoprecipitation, signaling, and trafficking experiments",
+      "citations": [
+       {
+        "id": "PMID:22357950",
+        "title": "Heterodimerization of Serotonin Receptors 5-Ht1a and 5-Ht7 Differentially Regulates Receptor Signalling and Trafficking",
+        "year": 2012
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.25,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Establishes a receptor-complex context, not aramisulpride binding selectivity for the heteromer. Heteromerization reduced 5-HT1A Gi/GIRK signaling without reducing 5-HT7 Gs signaling in the reported systems."
+    },
+    {
+     "id": "p25",
+     "source": "pn_htr1a_htr7_heteromer",
+     "target": "pn_htr1a_internalization",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Serotonin exposure in the receptor-coexpression systems studied by Renner et al.",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "heterologous and neuronal experimental systems",
+      "system": "Receptor trafficking experiments",
+      "citations": [
+       {
+        "id": "PMID:22357950",
+        "title": "Heterodimerization of Serotonin Receptors 5-Ht1a and 5-Ht7 Differentially Regulates Receptor Signalling and Trafficking",
+        "year": 2012
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "No direction of aramisulpride's effect on heteromerization or this trafficking response is assigned. Antagonist occupancy cannot automatically be equated with altered heteromer abundance."
+    },
+    {
+     "id": "p26",
+     "source": "camp",
+     "target": "pn_epac1",
+     "type": "activates_enzyme",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "EPAC-permissive neuronal 5-HT7 signaling context",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "rat-derived neuronal systems",
+      "system": "Hippocampal cultures and transfected PC12 cells; EPAC-directed pharmacology and EPAC1 overexpression",
+      "citations": [
+       {
+        "id": "PMID:14622088",
+        "title": "Coupling of Neuronal 5-Ht7 Receptors to Activation of Extracellular-Regulated Kinase Through a Protein Kinase a-Independent Pathway That Can Utilize Epac",
+        "year": 2003
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.25,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Adds a cAMP effector alternative to PKA. EPAC1 overexpression supported pathway participation; the endogenous response was not shown to require EPAC1 exclusively."
+    },
+    {
+     "id": "p27",
+     "source": "pn_epac1",
+     "target": "pn_erk12",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "The EPAC-responsive hippocampal/PC12 preparations of Lin et al.; not all HEK293 preparations",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "rat-derived neuronal systems",
+      "system": "PKA-independent 5-HT7-associated ERK signaling",
+      "citations": [
+       {
+        "id": "PMID:14622088",
+        "title": "Coupling of Neuronal 5-Ht7 Receptors to Activation of Extracellular-Regulated Kinase Through a Protein Kinase a-Independent Pathway That Can Utilize Epac",
+        "year": 2003
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.25,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "A permissive pathway, not a universal EPAC-Rap1-ERK chain. Other retrieved studies found Ras-dependent, Rap-independent or EPAC-independent ERK activation in different cell preparations. Aramisulpride was not tested."
+    },
+    {
+     "id": "p28",
+     "source": "htr7",
+     "target": "pn_erk12",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Agonist activation of 5-HT7 receptors in cultured rat hippocampal neurons",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "rat",
+      "system": "Primary hippocampal-neuron cultures",
+      "citations": [
+       {
+        "id": "PMID:11166122",
+        "title": "5-Ht(7) Receptors Activate the Mitogen Activated Protein Kinase Extracellular Signal Related Kinase in Cultured Rat Hippocampal Neurons",
+        "year": 2001
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.3,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Describes receptor activation. It does not establish that the antagonist aramisulpride increases ERK activity, neurogenesis, or neuroprotection."
+    },
+    {
+     "id": "p29",
+     "source": "drd2",
+     "target": "pn_akt",
+     "type": "upstream_inhibits",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Dopamine-activated D2-class signaling in the striatal beta-arrestin2/PP2A/Akt context",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E3",
+      "species": "mouse",
+      "system": "Genetic beta-arrestin2 deficiency, striatal signaling-complex analysis, and dopamine-dependent behavior",
+      "citations": [
+       {
+        "id": "PMID:16051150",
+        "title": "An Akt/Beta-Arrestin 2/Pp2a Signaling Complex Mediates Dopaminergic Neurotransmission and Behavior",
+        "year": 2005
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.3,
+     "collapsed": true,
+     "hidden_members": [
+      "pn_arrb2",
+      "pn_pp2a"
+     ],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "Collapsed receptor-generic scaffold pathway: beta-arrestin2 facilitates association of Akt with its negative regulator PP2A. This does not identify an aramisulpride-specific signaling bias or AKT isoform."
+    },
+    {
+     "id": "p30",
+     "source": "pn_akt",
+     "target": "pn_gsk3b",
+     "type": "phosphorylates",
+     "sign": -1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Akt-linked inhibitory GSK3beta Ser9 phosphorylation in D2-responsive signaling systems",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "mouse and human",
+      "system": "Renal proximal-tubule cell signaling experiments",
+      "citations": [
+       {
+        "id": null,
+        "title": "Dopamine D2 receptor modulates Wnt expression and control of cell proliferation",
+        "year": 2019
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "The negative sign denotes inhibition of GSK3beta activity by Ser9 phosphorylation, not reduced phosphorylation. The cited cells were not treated with isolated aramisulpride."
+    },
+    {
+     "id": "p31",
+     "source": "htr7",
+     "target": "pn_gria1",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "5-HT7 agonist activation in rat hippocampal neuronal preparations",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E4",
+      "species": "rat",
+      "system": "Hippocampal-neuron cultures; whole-cell and surface-compartment phosphoprotein measurements",
+      "citations": [
+       {
+        "id": "PMID:26773257",
+        "title": "Hippocampal 5-Ht7 Receptors Signal Phosphorylation of the GluA1 Subunit to Facilitate AMPA Receptor Mediated-Neurotransmission in Vitro and in Vivo",
+        "year": 2016
+       }
+      ],
+      "inferred": false
+     },
+     "tier": "minor",
+     "salience": 0.25,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "The measured endpoint was increased GluA1 Ser845 phosphorylation, including surface-associated protein. This is not proof of increased GRIA1 transcription, increased total receptor synthesis, or an aramisulpride agonist-like effect."
+    },
+    {
+     "id": "p32",
+     "source": "pn_gria1",
+     "target": "pn_ampar_transmission",
+     "type": "upstream_activates",
+     "sign": 1,
+     "quant": null,
+     "selectivity": null,
+     "condition": {
+      "applies_when": "Hypothesized contribution of the observed GluA1 phosphorylation change to 5-HT7-enhanced hippocampal AMPA responses",
+      "route": null,
+      "dose_threshold": null
+     },
+     "via": null,
+     "evidence": {
+      "grade": "E6",
+      "species": "rat",
+      "system": "Mechanistic linkage of biochemical and electrophysiological observations",
+      "citations": [],
+      "inferred": true
+     },
+     "tier": "minor",
+     "salience": 0.2,
+     "collapsed": false,
+     "hidden_members": [],
+     "feedback": false,
+     "blend_emergent": false,
+     "notes": "The phosphorylation and enhanced neurotransmission were reported together in PMID:26773257. A retrieved experiment proving that the Ser845 change is necessary and sufficient for that functional effect was not available; the specific causal bridge is conservatively inferred."
+    }
+   ],
+   "reason": "Store lower-salience receptor-generic pathways and explicitly inferred aramisulpride consequences outside the capped main graph. E6 edges have empty citation arrays and name their inferential basis; measured receptor-generic edges retain their actual species and experimental systems.",
+   "citations": []
+  }
+ ],
+ "retract": [
+  {
+   "target": "e24",
+   "reason": "The serotonin_projection node was supported by prefrontal serotonin measurements after a different antagonist. That does not establish serotonin changes at REM-regulating brainstem terminals or a causal prefrontal-serotonin-to-REM pathway. Retract this anatomical shortcut rather than promote an inferred cross-region connection. Retain the direct aramisulpride-to-REM observation e43 and the separately labeled dorsal-raphe circuit hypothesis e25.",
+   "citations": [
+    {
+     "id": "PMID:26347612",
+     "title": "5-Ht7 Receptor Modulates GABAergic Transmission in the Rat Dorsal Raphe Nucleus and Controls Cortical Release of Serotonin",
+     "year": 2015
+    },
+    {
+     "id": "PMID:33961287",
+     "title": "Discovery of Nonracemic Amisulpride to Maximize Benefit/Risk of 5-Ht7 and D2 Receptor Antagonism for the Treatment of Mood Disorders",
+     "year": 2021
+    },
+    {
+     "id": null,
+     "title": "Microinjection of the 5-Ht7 Receptor Antagonist SB-269970 Into the Rat Brainstem and Basal Forebrain: Site-Dependent Effects on REM Sleep",
+     "year": 2012
+    }
+   ]
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Isolated-aramisulpride transcriptomic, proteomic, and epigenetic effects",
+   "detail": "Medical-literature searches used aramisulpride, R-amisulpride, (+)-amisulpride, enantiomer and isomer terminology with gene expression, protein expression, receptor expression, transcriptomics, BDNF, CREB, BCL2, immediate-early genes, and epigenetic terms. No directly attributable isolated-R study was recovered. Racemic-amisulpride studies were found, including PMID:21663752 on Akt/GSK3beta, pCREB, BDNF and Bcl-2; PMID:23357084 on postsynaptic-density transcripts; PMID:32450569 on human treatment-response expression; and PMID:40020893 on peripheral gene-expression changes. Those results were not assigned as direct aramisulpride effects."
+  },
+  {
+   "topic": "Russian-language and Eastern European literature",
+   "detail": "The investigation included indexed translated and Russian/Eastern European literature alongside the enantiomer-name searches. An analytical amisulpride plasma-assay paper, PMID:21423321, was recovered, but no isolated-aramisulpride expression or synthesis study was identified. Complete coverage of Cyrillic-only archives or every issue of Bulletin of Experimental Biology and Medicine, Advances in Gerontology, and Neuroscience and Behavioral Physiology could not be established; this is a retrieval limitation, not proof that those archives contain no relevant material."
+  },
+  {
+   "topic": "Neurotransmitter synthesis and degradation enzymes",
+   "detail": "Searched for isolated-R effects on tyrosine hydroxylase, aromatic L-amino-acid decarboxylase, tryptophan hydroxylase, MAO-A, MAO-B, COMT, dopamine turnover, serotonin synthesis, and transporter expression. No direct enantiomer-specific enzyme assay, synthesis-rate measurement, or expression result was recovered. The TH and dopamine-release additions are explicitly E6 autoreceptor inferences, not newly verified enzyme targets."
+  },
+  {
+   "topic": "Pancreatic molecular target and incretin mechanism",
+   "detail": "The Roix study was recovered in abstract and results text, including R-specific glucose, insulin, and prolactin findings. It reported unchanged active GLP-1 and unchanged in-vitro DPP-4 activity, but the complete DPP-4 assay table, concentrations, and compound-by-compound enantiomer attribution were not recovered. No pancreatic receptor/channel binding result, isolated-beta-cell target-engagement experiment, insulin-clearance experiment, or INS-expression result was verified. No DPP-4 inhibition, GLP-1 agonism, or direct beta-cell-target edge was added."
+  },
+  {
+   "topic": "Additional direct targets and functional pharmacology",
+   "detail": "Searched 5-HT2B, other serotonin receptors, alpha2 subtypes, hERG/KCNH2, dopamine receptor functional assays, neutral antagonism versus inverse agonism, and broad screening panels. The original isolated-R binding findings were confirmed. Grattan et al., PMID:31497735, supplied independent stereoselectivity confirmation, but its complete numerical binding tables were not recovered. No additional isolated-R target with a verified affinity or activity value, alpha2 subtype assignment, or enantiomer-resolved functional IC50/EC50/Kb was verified. Behavioral partial substitution or anticatalepsy was not converted into a molecular partial-agonist claim."
+  },
+  {
+   "topic": "Transporters, docking, metabolites, and stereoselective pharmacokinetics",
+   "detail": "Searched organic-cation transporters, MATE, P-glycoprotein, BCRP, GLUT1, CYP enzymes, metabolites, chiral inversion, and molecular docking. Racemate transporter and computational studies were found, including GLUT1 docking and network-pharmacology predictions, but no verified isolated-R docking/transport result or active-metabolite mechanism was recovered. Separately resolved human R-enantiomer PK parameters and chiral inversion remain unconfirmed. Racemate metabolites and photodegradation products were not relabeled as active aramisulpride species."
+  },
+  {
+   "topic": "Reward, compulsivity, addiction, cognition, and anxiety",
+   "detail": "Searched isolated-R reward learning, effort allocation, anhedonia, motivation, compulsivity/OCD, impulsivity, self-administration, conditioned place preference, anxiety, and cognitive tasks. Beyond the already represented drug-discrimination studies, no directly attributable R-enantiomer study establishing these outcomes was recovered. Racemate reward and cognitive studies and selective-5-HT7 ligand studies were found. No directional compulsivity, addiction-liability, or cognitive-enhancement edge was added because a sufficiently specific prediction was not supported."
+  },
+  {
+   "topic": "Chronic adaptation, receptor heteromers, and withdrawal",
+   "detail": "Searched chronic R-amisulpride receptor density, desensitization, internalization, G-protein expression, heteromers, tolerance, dopamine supersensitivity, discontinuation, and REM rebound. No isolated-R adaptation or withdrawal study was recovered. SB-269970 expression/desensitization studies and 5-HT1A–5-HT7 heteromer studies were found and clearly separated from drug-specific evidence. No direct 5-HT7–D2 heteromer evidence was recovered, and no aramisulpride-induced change in heteromer abundance or REM rebound was established."
+  },
+  {
+   "topic": "Human REM protocol and remaining assay-level details",
+   "detail": "The Hopkins discovery report confirms an aramisulpride human REM investigation, but its detailed protocol and quantitative polysomnographic dataset were not recovered. The retrieved material also did not independently resolve the administration route for the original rat prolactin experiment or the 2017 R-enantiomer drug-discrimination generalization test; those previously null fields remain null. Missing full-text details were not filled from companion studies or assumed standard methods."
+  },
+  {
+   "topic": "Clinical uses, small trials, and psychiatric augmentation",
+   "detail": "Searched isolated aramisulpride monotherapy, depression, bipolar depression, schizophrenia, augmentation, open-label studies, diabetes, and antiemesis. No isolated-R therapeutic efficacy trial or augmentation series was recovered. SEP-4199 bipolar-depression and controlled-release studies concern an R:S mixture. Racemic-amisulpride augmentation reports, including PMID:12429360, PMID:17286793, and PMID:18442877, do not establish R-alone efficacy. Mechanism-class clinical validation includes the JNJ-18038683 depression study, PMID:22570363, whose primary efficacy analysis did not separate from placebo. No new validated treats edge was added."
+  },
+  {
+   "topic": "Adverse events, toxicology, pharmacovigilance, and anecdotes",
+   "detail": "Searched isolated-R QT/hERG findings, motor adverse events, reproductive effects, overdose, case reports, pharmacovigilance, and repeat-dose toxicology. No enantiomer-specific human incidence series, case report, hERG potency, or public comprehensive toxicology dataset was recovered. Racemate QT/torsades reports and SEP-4199 prolactin and other adverse events were found but not attributed directly to aramisulpride. Vendor/forum coverage was not comprehensive, and no retrievable anecdotal source was used to create an E0 edge."
+  },
+  {
+   "topic": "Catalog and chemical-identifier verification",
+   "detail": "The literature identity as R-(+)-amisulpride remains supported. A stereospecific primary chemical-database identifier, vendor material identity, live retail availability, and the catalog's October 2026 watchlist audit were not independently verified through the available medical-literature resources."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

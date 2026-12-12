@@ -1,0 +1,510 @@
+{
+ "patch_version": "1.0",
+ "compound": "5-HT1A receptor agonist (mechanism class)",
+ "add_nodes": [
+  {
+   "id": "pn_cannabis_dep",
+   "label": "Cannabis/marijuana dependence (tested)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005001",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Two named class members tested in controlled trials (buspirone, vilazodone); neither clearly efficacious."
+  },
+  {
+   "id": "pn_opioid_withdrawal",
+   "label": "Opioid withdrawal (tested)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "MedDRA": "10048253"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Distinct from the opioid-dependence anxiety node (pn_sud); rationale = reduced serotonergic tone in withdrawal."
+  },
+  {
+   "id": "pn_td",
+   "label": "Tardive dyskinesia (tested treatment)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "MedDRA": "10043118"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "High-dose open-label buspirone; proposed anti-TD mechanism via modulation of dopaminergic supersensitivity. Paradoxical against buspirone's own movement-disorder/EPS liability."
+  },
+  {
+   "id": "pn_cachexia",
+   "label": "Cancer cachexia / wasting (treatment)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "HP:0004326",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Tandospirone in a rat cancer-cachexia model; reduced wasting and improved cardiac function, with ~49% lower noradrenaline and ~52% lower cortisol and reduced muscle caspase activity. Preclinical only."
+  },
+  {
+   "id": "pn_pd_worsen",
+   "label": "Worsening of parkinsonism / motor-tolerability in PD",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {
+    "MedDRA": "10034010"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Buspirone can worsen parkinsonian motor symptoms / is poorly tolerated motor-wise in PD; attributed to noradrenergic (LC) overactivation and dopaminergic effects. Distinct from its anti-LID action."
+  },
+  {
+   "id": "pn_lc",
+   "label": "Locus coeruleus noradrenergic neurons",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0002148",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Buspirone dose-dependently stimulates LC NE neuron firing (largely via 1-PP metabolite α2-adrenoceptor antagonism); links to activation/anxiogenesis and PD worsening."
+  },
+  {
+   "id": "pn_da_supersens",
+   "label": "Dopaminergic (D2) supersensitivity",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Haloperidol-induced DA supersensitivity model; buspirone's effect studied as the putative substrate for its anti-tardive-dyskinesia action (direction not extractable from excerpt)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p67",
+   "source": "tandospirone",
+   "target": "pn_cachexia",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "plasma noradrenaline / cortisol reduction (high-dose)",
+    "value": null,
+    "unit": "-49% NA, -52% cortisol",
+    "assay": "rat hepatoma cancer-cachexia model",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high-dose chronic dosing (rodent)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced sympathetic/HPA drive → lower gastrocnemius caspase activity",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo cancer-cachexia model",
+    "citations": [
+     {
+      "id": "PMID:24207070",
+      "title": "Tandospirone reduces wasting and improves cardiac function in experimental cancer cachexia",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Chronic cortisol REDUCTION here contrasts with acute 5-HT1A-driven HPA activation (p20); context = chronic stress/cachexia normalization. Preclinical only."
+  },
+  {
+   "id": "p68",
+   "source": "buspirone",
+   "target": "pn_cannabis_dep",
+   "type": "treats",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized placebo-controlled trial",
+    "citations": [
+     {
+      "id": "PMID:19699593",
+      "title": "A placebo-controlled trial of buspirone for the treatment of marijuana dependence",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No clear efficacy; authors suggest further study may be warranted (sign 0)."
+  },
+  {
+   "id": "p69",
+   "source": "vilazodone",
+   "target": "pn_cannabis_dep",
+   "type": "treats",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized controlled pilot trial",
+    "citations": [
+     {
+      "id": "PMID:26685701",
+      "title": "Vilazodone for cannabis dependence: A randomized, controlled pilot trial",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pilot RCT; no demonstrated benefit for cannabis dependence (sign 0). Second class member tested on same indication as p68."
+  },
+  {
+   "id": "p70",
+   "source": "buspirone",
+   "target": "pn_opioid_withdrawal",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "clinical trial (design/size not confirmable from excerpt)",
+    "citations": [
+     {
+      "id": "PMID:15876901",
+      "title": "Efficacy of buspirone in the treatment of opioid withdrawal",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Graded E2 conservatively (randomization/sample size not confirmed); rationale = reduced serotonergic neurotransmission in withdrawal."
+  },
+  {
+   "id": "p71",
+   "source": "buspirone",
+   "target": "pn_td",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "dose",
+    "value": 180,
+    "unit": "mg/day (up to)",
+    "assay": "12-week open-label, rater blind to dose (n=8)",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high-dose open-label",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label uncontrolled study",
+    "citations": [
+     {
+      "id": "PMID:8102622",
+      "title": "Buspirone in the treatment of tardive dyskinesia",
+      "year": 1993
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Small uncontrolled; mechanistic rationale links to modulation of dopaminergic supersensitivity (p72)."
+  },
+  {
+   "id": "p72",
+   "source": "buspirone",
+   "target": "pn_da_supersens",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic haloperidol-induced supersensitivity model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "D2 antagonism (see e13)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "open-field locomotion + apomorphine-induced stereotypy",
+    "citations": [
+     {
+      "id": "PMID:9244363",
+      "title": "Effects of buspirone on dopaminergic supersensitivity",
+      "year": 1997
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.28,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Effect direction not extractable from excerpt (sign 0); provides the mechanistic substrate proposed for the anti-TD action (p71)."
+  },
+  {
+   "id": "p73",
+   "source": "buspirone",
+   "target": "pn_lc",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dose-dependent",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "1-PP metabolite α2-adrenoceptor antagonism → disinhibition of LC firing",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "clinical observation (Clin Neuropharmacol), with reported preclinical LC stimulation",
+    "citations": [
+     {
+      "id": "PMID:2873889",
+      "title": "Buspirone, Parkinson's disease, and the locus ceruleus",
+      "year": 1986
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Noradrenergic activation; coheres with cortical NA rise (p61) and the activation/anxiogenesis node (pn_activation)."
+  },
+  {
+   "id": "p74",
+   "source": "pn_lc",
+   "target": "pn_pd_worsen",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Parkinson's disease",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "central noradrenergic overactivation (± dopaminergic effects)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "clinical observations + PD anxiety safety/tolerability trial",
+    "citations": [
+     {
+      "id": "PMID:2873889",
+      "title": "Buspirone, Parkinson's disease, and the locus ceruleus",
+      "year": 1986
+     },
+     {
+      "id": "PMID:33070009",
+      "title": "A trial of buspirone for anxiety in Parkinson's disease: Safety and tolerability",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Buspirone worsened/was poorly tolerated motor-wise in PD — opposite clinical direction to its anti-levodopa-induced-dyskinesia action (p38), reflecting different circuits (LC noradrenergic vs raphe autoreceptor)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p45",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "SSRI-associated Bruxism: A Systematic Review of Published Case Reports",
+     "year": 2018
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "SSRI-associated Bruxism: A Systematic Review of Published Case Reports",
+     "year": 2018
+    },
+    {
+     "id": "PMID:10665633",
+     "title": "Buspirone as an antidote to SSRI-induced bruxism in 4 cases",
+     "year": 1999
+    }
+   ],
+   "reason": "Add a primary buspirone-specific case series (4 cases) directly supporting the bruxism edge; keeps grade E4 (case-report level) but strengthens compound-specific support and names the proposed postsynaptic dopaminergic mechanism.",
+   "citations": [
+    {
+     "id": "PMID:10665633",
+     "title": "Buspirone as an antidote to SSRI-induced bruxism in 4 cases",
+     "year": 1999
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "5-HT1A-receptor dependence of buspirone's tardive-dyskinesia / dopaminergic-supersensitivity effect",
+   "detail": "Neither the TD open trial (PMID:8102622) nor the supersensitivity study (PMID:9244363) used a 5-HT1A antagonist control; the anti-TD action is as plausibly D2-mediated as 5-HT1A-mediated, so the mechanism remains unconfirmed."
+  },
+  {
+   "topic": "Human confirmation of tandospirone anti-cachexia effect",
+   "detail": "The cancer-cachexia benefit (PMID:24207070) is rat-only; no human trial of any class member for cachexia was identified among the returned papers."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "24207070",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tandospirone (named class member), rat E3: reduced wasting/improved cardiac function with lower NA (-49%) and cortisol (-52%) in cancer cachexia → new edge p67."
+  },
+  {
+   "pmid": "19699593",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, human placebo-controlled RCT E1: no clear efficacy for marijuana dependence → new edge p68 (sign 0)."
+  },
+  {
+   "pmid": "6150510",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review article ('Neuropharmacology of buspirone'); not primary evidence and adds no quantitative finding beyond content already graphed."
+  },
+  {
+   "pmid": "2873889",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, human clinical paper E2: dose-dependent locus coeruleus NE stimulation and worsening of parkinsonism → new edges p73 (LC) and p74 (PD worsening)."
+  },
+  {
+   "pmid": "15876901",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, human trial (design not confirmable) graded E2: opioid-withdrawal indication → new edge p70."
+  },
+  {
+   "pmid": "8102622",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, small open-label human study (E2 max): tardive dyskinesia treatment up to 180 mg/day → new edge p71 and node pn_td."
+  },
+  {
+   "pmid": "26685701",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Vilazodone (named class member), randomized controlled pilot E1: cannabis dependence, no demonstrated benefit → new edge p69 on shared node pn_cannabis_dep."
+  },
+  {
+   "pmid": "9244363",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, rat E3: effect on haloperidol-induced dopaminergic supersensitivity → new edge p72 (sign 0; direction not in excerpt), mechanistic substrate for p71."
+  },
+  {
+   "pmid": "10665633",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Buspirone, 4-case series (E4): SSRI-induced bruxism relief → added as a compound-specific citation to existing edge p45."
+  },
+  {
+   "pmid": "32191616",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Literature review (compiles case reports) of buspirone-associated movement disorder; reviews are not primary evidence, so no E1–E4 edge added. Signal overlaps with existing pn_activation (akathisia/restlessness) and pn_pd_worsen."
+  },
+  {
+   "pmid": "2866549",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review ('Pharmacological and clinical effects of buspirone'); not primary evidence."
+  },
+  {
+   "pmid": "33070009",
+   "used": true,
+   "access": "title_only",
+   "reason": "Buspirone, human PD anxiety safety/tolerability trial (E2): motor-tolerability concern → cited on new edge p74 (PD worsening)."
+  },
+  {
+   "pmid": "2868495",
+   "used": false,
+   "access": "title_only",
+   "reason": "Early buspirone anxiolytic trial; GAD/anxiolytic efficacy is already captured compound-specifically (edge e45, RCT/label), so no new edge and e45's full citation list cannot be safely restated from this excerpt."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

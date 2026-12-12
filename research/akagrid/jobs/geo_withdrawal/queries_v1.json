@@ -1,0 +1,42 @@
+{
+  "schema": "akagrid/geo-withdrawal/v1",
+  "id": "geo_withdrawal_v1",
+  "registered_for": "runs/HANDOFF-2026-09-25.md T3",
+  "question": "Is there any public expression dataset (GEO series) with a post-withdrawal time point after dosing with an antipsychotic, SSRI or benzodiazepine?",
+  "why_now": "R7/P2: the discovery review's 8 GEO queries found none; one wider pre-registered search, then a decision.",
+  "lane": "O (NCBI E-utilities db=gds; public GEO metadata)",
+  "cost_model_usd": 0.0,
+  "request_budget": 100,
+  "drugs": ["haloperidol", "olanzapine", "risperidone", "clozapine", "aripiprazole", "fluoxetine",
+            "sertraline", "paroxetine", "diazepam", "lorazepam", "clonazepam"],
+  "terms": "(withdrawal OR washout OR discontinuation OR abstinence OR recovery OR \"drug-free\")",
+  "tissues": "(striatum OR \"nucleus accumbens\" OR prefrontal OR \"basal ganglia\" OR brain)",
+  "entry_filter": "gse[Entry Type]",
+  "query_templates": {
+    "D_<drug>": "<drug> AND <terms> AND <entry_filter>",
+    "T_<drug>": "<drug> AND <terms> AND <tissues> AND <entry_filter>",
+    "K_antipsychotic": "(antipsychotic OR neuroleptic) AND <terms> AND <entry_filter>",
+    "K_antidepressant": "(antidepressant OR SSRI OR \"serotonin reuptake\") AND <terms> AND <entry_filter>",
+    "K_benzodiazepine": "benzodiazepine AND <terms> AND <entry_filter>"
+  },
+  "n_queries": 25,
+  "esearch": "one call per query, retmax 10000, ids cached; esummary (retmode json, version 2.0) on the union in POST batches of 200",
+  "prescreen": {
+    "regex": "withdraw|wash-?out|discontinu|abstinen|drug[- ]free|cessation|recovery",
+    "flags": "case-insensitive, over title + ' ' + summary as returned by esummary",
+    "rule": "no match -> ABSENT (mechanical); a match -> reviewed"
+  },
+  "verdict_rule": {
+    "PRESENT": "the GEO title or summary states that animals/subjects/cells were dosed with a listed drug (or a member of its class) and then sampled after a stated drug-free interval (withdrawal, washout, discontinuation, abstinence) — quoted verbatim",
+    "UNCLEAR": "withdrawal/washout vocabulary present but no stated post-dosing drug-free sampling interval, or the interval follows a drug not in the list",
+    "ABSENT": "no post-dosing drug-free interval (prescreen negative, or the matched word is unrelated, e.g. functional recovery)"
+  },
+  "reviewer": "model judgement (Claude Opus 5.5), one seat; written to jobs/geo_withdrawal/review_v1.json before finalize; not an adjudication",
+  "design_text_note": "GEO's 'overall design' field is not served by E-utilities esummary; only title and summary are judged (logged as a brief correction)",
+  "check": "every PRESENT quote must be found verbatim in the JSON-decoded title or summary of the cached esummary response; finalize exits non-zero otherwise",
+  "decision": {
+    "if_any_present": "list the PRESENT series for a future analysis job",
+    "if_none": "[…])"
+  },
+  "stop_the_line": "zero PRESENT series ends the public-data route for P2"
+}

@@ -1,0 +1,115 @@
+{
+  "id": "glutathione-redox-buffering#c4",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "glutathione-redox-buffering#c4",
+    "slug": "glutathione-redox-buffering",
+    "verdict": "FALSIFIED",
+    "severity": "critical",
+    "polarity": "CONTRADICTS",
+    "evidence_id": null,
+    "experiment_needed": "In identified striatal neurons, control extracellular thiol redox conditions while measuring NMDA currents and channel gating. Repeat with validated redox-insensitive receptor mutants. Independently measure presynaptic release probability so that presynaptic changes cannot be mistaken for NMDA-receptor potentiation.",
+    "also_in": [],
+    "stratum": "FALSIFIED"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Together",
+      "prompt_tokens": 1543,
+      "completion_tokens": 1322,
+      "reasoning_tokens": 0,
+      "billed_usd": 0.00073117,
+      "router_estimate_usd": 0.00089245,
+      "content_chars": 6080,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000731,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Extracellular thiol redox state directly allosterically modulates the NMDA receptor channel in striatal medium spiny neurons: reducing conditions potentiate NMDA currents through redox-sensitive cysteines on the receptor complex, and drug-induced redox shifts translate into altered postsynaptic NMDA drive.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for why akathisia emerges with a delay tied to redox-buffer depletion and why motor restlessness follows: potentiated NMDA drive in striatal output neurons raises the gain of the indirect pathway. It is the only mechanism here that places the causal lesion at the receptor protein itself, predicting mutant receptors abolish the effect.",
+        "fails_to_explain": "The subjective urge component: a postsynaptic gain change in motor neurons does not by itself generate the aversive, 'need to move' qualia. Also partial on temporal signature of dechallenge, since receptor redox state should revert quickly whereas symptoms often persist.",
+        "kills": "Redox-insensitive NMDA receptor mutants show the same redox-dependent modulation of NMDA currents as wild-type receptors — the receptor is not the redox sensor.",
+        "experiment_prediction": "In the quoted experiment, NMDA current amplitude and channel gating (open probability, mean open time) change with extracellular thiol redox in wild-type identified neurons, the change vanishes in redox-insensitive mutants, and presynaptic release probability is unchanged.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Thiol redox state acts presynaptically on glutamate terminals in the striatum, altering vesicular release probability; apparent NMDA 'potentiation' is an increased glutamate transient arriving at unmodified postsynaptic receptors, not a receptor-level change.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains circuit-selectivity: corticostriatal afferents onto different striatal compartments may differ in redox sensitivity, so the phenotype reflects a redistribution of input balance rather than uniform receptor gain — something a receptor-level story cannot produce.",
+        "fails_to_explain": "Subjective urge, for the same reason as M1; and it predicts the effect should be seen at non-NMDA synapses sharing the same terminals, which is not part of the akathisia phenotype as reported.",
+        "kills": "Presynaptic release probability is measured as unchanged under redox manipulation while NMDA currents still change — the presynaptic account is dead.",
+        "experiment_prediction": "Release probability shifts in parallel with the redox manipulation; NMDA current changes disappear when release probability is held constant (e.g., by evoked minimal stimulation), and redox-insensitive receptor mutants show the same 'potentiation' as wild-type because the receptor was never the target.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Redox manipulation changes NMDA currents as a secondary homeostatic consequence: the cell's own glutathione buffering capacity sets a compensatory set-point, and acute redox shifts trigger slow homeostatic adjustments (receptor trafficking, synaptic scaling) rather than fast allosteric modulation.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "subjective urge"
+        ],
+        "explains": "The delayed onset and slow dechallenge of akathisia: homeostatic compensation has its own time constant, which neither fast receptor allostery (M1) nor presynaptic release changes (M2) naturally produce. The slow drift in set-point can plausibly be experienced as an aversive internal state, touching the urge component.",
+        "fails_to_explain": "Acute, rapid effects of redox manipulation within a single recording session; if the experiment sees changes in minutes, this mechanism is strained.",
+        "kills": "NMDA current changes appear within seconds-to-minutes of redox manipulation and reverse immediately on washout, with no slow component or persistence after return to baseline redox.",
+        "experiment_prediction": "NMDA current changes develop slowly over tens of minutes, persist after redox conditions are restored, and are accompanied by changes in synaptic AMPA currents (scaling) — a signature absent under M1 and M2.",
+        "incompatible_with": [
+          "M1",
+          "M2"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The redox effect is an artifact of network-timing: thiol redox state modulates interneuron firing or oscillatory timing in the striatal microcircuit, so NMDA currents recorded from identified neurons change because of altered spike timing and synchronized afferent activity, not because of any molecule-level redox sensitivity.",
+        "level": "network-timing",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "Links akathisia to the reported timing/rhythm disturbances of movement: if redox shifts alter oscillatory coupling in striatal circuits, the phenotype is a timing disorder, which none of M1–M3 address.",
+        "fails_to_explain": "Dose–response relation of akathisia to drug levels; a timing mechanism does not straightforwardly predict dose dependence.",
+        "kills": "Redox manipulation changes NMDA currents in single-neuron recordings where network activity is pharmacologically blocked (e.g., TTX, synaptic blockers) — the effect survives isolation and cannot be network-driven.",
+        "experiment_prediction": "NMDA current changes correlate with changes in spontaneous network oscillation frequency or interneuron firing, and disappear when the network is silenced; gating of isolated channels (outside-out patches or silenced preparations) is unchanged.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Extracellular thiol redox state directly allosterically modulates the NMDA receptor channel in striatal medium spiny neurons: reducing conditions potentiate NMDA currents through redox-sensitive cysteines on the receptor complex, and drug-induced redox shifts translate into altered postsynaptic NMDA drive.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for why akathisia emerges with a delay tied to redox-buffer depletion and why motor restlessness follows: potentiated NMDA drive in striatal output neurons raises the gain of the indirect pathway. It is the only mechanism here that places the causal lesion at the receptor protein itself, predicting mutant receptors abolish the effect.\",\n      \"fails_to_explain\": \"The subjective urge component: a postsynaptic gain change in motor neurons does not by itself generate the aversive, 'need to move' qualia. Also partial on temporal signature of dechallenge, since receptor redox state should revert quickly whereas symptoms often persist.\",\n      \"kills\": \"Redox-insensitive NMDA receptor mutants show the same redox-dependent modulation of NMDA currents as wild-type receptors — the receptor is not the redox sensor.\",\n      \"experiment_prediction\": \"In the quoted experiment, NMDA current amplitude and channel gating (open probability, mean open time) change with extracellular thiol redox in wild-type identified neurons, the change vanishes in redox-insensitive mutants, and presynaptic release probability is unchanged.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Thiol redox state acts presynaptically on glutamate terminals in the striatum, altering vesicular release probability; apparent NMDA 'potentiation' is an increased glutamate transient arriving at unmodified postsynaptic receptors, not a receptor-level change.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains circuit-selectivity: corticostriatal afferents onto different striatal compartments may differ in redox sensitivity, so the phenotype reflects a redistribution of input balance rather than uniform receptor gain — something a receptor-level story cannot produce.\",\n      \"fails_to_explain\": \"Subjective urge, for the same reason as M1; and it predicts the effect should be seen at non-NMDA synapses sharing the same terminals, which is not part of the akathisia phenotype as reported.\",\n      \"kills\": \"Presynaptic release probability is measured as unchanged under redox manipulation while NMDA currents still change — the presynaptic account is dead.\",\n      \"experiment_prediction\": \"Release probability shifts in parallel with the redox manipulation; NMDA current changes disappear when release probability is held constant (e.g., by evoked minimal stimulation), and redox-insensitive receptor mutants show the same 'potentiation' as wild-type because the receptor was never the target.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Redox manipulation changes NMDA currents as a secondary homeostatic consequence: the cell's own glutathione buffering capacity sets a compensatory set-point, and acute redox shifts trigger slow homeostatic adjustments (receptor trafficking, synaptic scaling) rather than fast allosteric modulation.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"subjective urge\"],\n      \"explains\": \"The delayed onset and slow dechallenge of akathisia: homeostatic compensation has its own time constant, which neither fast receptor allostery (M1) nor presynaptic release changes (M2) naturally produce. The slow drift in set-point can plausibly be experienced as an aversive internal state, touching the urge component.\",\n      \"fails_to_explain\": \"Acute, rapid effects of redox manipulation within a single recording session; if the experiment sees changes in minutes, this mechanism is strained.\",\n      \"kills\": \"NMDA current changes appear within seconds-to-minutes of redox manipulation and reverse immediately on washout, with no slow component or persistence after return to baseline redox.\",\n      \"experiment_prediction\": \"NMDA current changes develop slowly over tens of minutes, persist after redox conditions are restored, and are accompanied by changes in synaptic AMPA currents (scaling) — a signature absent under M1 and M2.\",\n      \"incompatible_with\": [\"M1\", \"M2\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The redox effect is an artifact of network-timing: thiol redox state modulates interneuron firing or oscillatory timing in the striatal microcircuit, so NMDA currents recorded from identified neurons change because of altered spike timing and synchronized afferent activity, not because of any molecule-level redox sensitivity.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"Links akathisia to the reported timing/rhythm disturbances of movement: if redox shifts alter oscillatory coupling in striatal circuits, the phenotype is a timing disorder, which none of M1–M3 address.\",\n      \"fails_to_explain\": \"Dose–response relation of akathisia to drug levels; a timing mechanism does not straightforwardly predict dose dependence.\",\n      \"kills\": \"Redox manipulation changes NMDA currents in single-neuron recordings where network activity is pharmacologically blocked (e.g., TTX, synaptic blockers) — the effect survives isolation and cannot be network-driven.\",\n      \"experiment_prediction\": \"NMDA current changes correlate with changes in spontaneous network oscillation frequency or interneuron firing, and disappear when the network is silenced; gating of isolated channels (outside-out patches or silenced preparations) is unchanged.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:08:29.046Z"
+}

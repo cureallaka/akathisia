@@ -1,0 +1,15 @@
+You are reading a paper's title and abstract to find out whether it reports how often akathisia occurred with one drug compared with placebo. Judge only the text below. Do not use outside knowledge.
+
+DRUG: {{DRUG}}
+
+Answer with one JSON object and nothing else:
+{"reported": true | false, "drug_rate_percent": <number or null>, "placebo_rate_percent": <number or null>, "significance": "SIGNIFICANTLY_HIGHER_WITH_DRUG" | "NOT_SIGNIFICANT" | "NOT_TESTED_OR_NOT_STATED", "design": "RCT" | "POOLED_RCTS" | "META_ANALYSIS" | "OTHER", "quote": "<one sentence copied exactly from the title or abstract that states the akathisia comparison, or an empty string>"}
+
+Rules:
+- reported is true only if the abstract compares akathisia between {{DRUG}} and placebo (rates, an effect estimate, or a test). Otherwise reported is false and the other fields are null or NOT_TESTED_OR_NOT_STATED.
+- Give rates only as the abstract states them, as percentages of participants. If the abstract gives counts, convert to percentages only when both numerator and denominator are stated; otherwise null.
+- significance: SIGNIFICANTLY_HIGHER_WITH_DRUG only if the abstract says the difference is statistically significant or gives a confidence interval or p-value showing it; NOT_SIGNIFICANT only if the abstract says the difference is not significant or shows it; otherwise NOT_TESTED_OR_NOT_STATED.
+- If several doses are reported, use the pooled drug arm if one is given, else the highest dose.
+
+TITLE: {{TITLE}}
+ABSTRACT: {{ABSTRACT}}

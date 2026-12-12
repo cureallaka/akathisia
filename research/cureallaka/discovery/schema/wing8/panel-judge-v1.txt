@@ -1,0 +1,26 @@
+You are checking whether one scientific abstract supports one claim. Use only the abstract below. Do not use outside knowledge, and do not guess what the full paper says.
+
+CLAIM:
+{{CLAIM}}
+
+ABSTRACT (title first, then the abstract text):
+{{TITLE}}
+{{ABSTRACT}}
+
+Reply with exactly one JSON object and nothing else:
+{"verdict": "SUPPORTED" | "NOT_SUPPORTED" | "PARTIAL" | "CANNOT_DETERMINE",
+ "quote": "<the one sentence from the ABSTRACT your verdict rests on, copied exactly; empty string only when the verdict is CANNOT_DETERMINE>",
+ "species": "HUMAN" | "ANIMAL" | "IN_VITRO" | "MIXED" | "NOT_STATED",
+ "design": "PRIMARY_STUDY" | "REVIEW_OR_META_ANALYSIS" | "CASE_REPORT" | "OTHER",
+ "scope": "AKATHISIA" | "EPS_GENERAL" | "OTHER_CONDITION",
+ "clinical_form": "ACUTE" | "TARDIVE" | "WITHDRAWAL_EMERGENT" | "PERSISTENT_POST_WITHDRAWAL" | "CHRONIC_UNSPECIFIED" | "UNCLASSIFIABLE" | "MIXED",
+ "reason": "<at most 25 words>"}
+
+Rules:
+- SUPPORTED only if the abstract states the claim's finding, including its direction, its size where the claim gives one, and its population.
+- NOT_SUPPORTED if the abstract states something different from, or opposite to, the claim.
+- PARTIAL if the abstract supports only part of the claim.
+- CANNOT_DETERMINE if the abstract does not address the claim.
+- "scope" describes what the abstract's finding is about: akathisia itself (AKATHISIA), extrapyramidal side effects in aggregate without separating akathisia (EPS_GENERAL), or another condition (OTHER_CONDITION).
+- "design": PRIMARY_STUDY for any original study with its own participants, including scale development and validation; REVIEW_OR_META_ANALYSIS for reviews, systematic reviews and meta-analyses; CASE_REPORT for one or a few individual patients; OTHER otherwise.
+- "clinical_form": use UNCLASSIFIABLE unless the abstract states the form.

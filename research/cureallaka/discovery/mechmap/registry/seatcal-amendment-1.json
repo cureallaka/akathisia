@@ -1,0 +1,25 @@
+{
+  "schema": "mechmap/seat-gate-amendment/v1",
+  "id": "SEATCAL-A1",
+  "owner_instruction": "2026-10-04 (maintainer)",
+  "supersedes": "the served check of registry/seats-v1.json (arbiter_candidates[].served_check), for the gate re-run only; REGISTRATION-SEATCAL and its runs stay on record",
+  "reason": "under SEATCAL, a correctly routed openai/gpt-6.1-sol call (servedProvider OpenAI, registered model) was billed a prompt-cache write and fell 6.0% outside the 5% band of prompt x 2 + completion x 10; the call was void and the Sol run stopped at 5 of 48 items (runs/P0/seatcal/sol-run.json, BLOCKED_ROUTING)",
+  "served_check": "every Sol / Sol Pro call: servedProvider OpenAI; servedModel the registered id or its dated version; usage.cost within 5% of (uncached prompt tokens x in + cache-read tokens x cache_read + cache-write tokens x cache_write + completion tokens x out) per Mtok, where uncached = prompt_tokens - prompt_tokens_details.cached_tokens - prompt_tokens_details.cache_write_tokens; anything else voids the call and stops the run (BLOCKED routing)",
+  "prices_usd_per_mtok": {
+    "openai/gpt-6.1-sol": {"in": 2.0, "out": 10.0, "cache_read": 0.10, "cache_write": 2.50},
+    "openai/gpt-6.1-sol-pro": {"in": 2.0, "out": 10.0, "cache_read": 0.10, "cache_write": 2.50}
+  },
+  "prices_basis": "observed 2026-10-04 in the SEATCAL calls' usage.cost_details.upstream_inference_prompt_cost, which these rates reproduce exactly: cache reads 0.05x and cache writes 1.25x the $2.00 input price (Sol call X-58e75988ff: 1,358 write tokens; Sol Pro calls X-58e75988ff and X-ce7953b02a: reads, and reads plus writes). Flex ($1/$5) and fast ($4/$20) still fall outside the band",
+  "rerun": {
+    "candidates": ["openai/gpt-6.1-sol"],
+    "items": "the same 48 items (runs/P0/seatcal/calibration-tf-v1.jsonl, sha256 8ba862cdb2f0b971...), the same prompt (registry/prompts/arbiter-calibration-v1.txt) and seat settings (effort max, provider pinned to openai, seed 20261007, maxTokens 64000, no temperature); every item judged afresh; SEATCAL's partial Sol run is void for the gate",
+    "run_order": "seeded shuffle 20261005, as SEATCAL"
+  },
+  "sol_pro": "not re-run: its SEATCAL run is complete (48 of 48) and every one of its calls also passes this amended check (checked before registration); re-running a candidate that failed on its merits would select on run-to-run variation (brief §8: no re-runs), so its SEATCAL result stands in the P5 order",
+  "order": "P5 unchanged: openai/gpt-6.1-sol (this re-run) first; if it does not meet every bar, openai/gpt-6.1-sol-pro's standing SEATCAL result; if that does not either, openai/gpt-6-astra stays",
+  "bars": "registry/seats-v1.json calibration.bars (TF1 >= 0.80, TF2 >= 0.90, each corruption type caught in >= 4 of 6), unchanged",
+  "cap_usd": {"openai/gpt-6.1-sol": "15 cumulative over SEATCAL and this re-run (box A2), measured by the seat ledger at the in/out prices"},
+  "outputs": "runs/P0/seatcal-a1/ (sol-verdicts.jsonl, sol-run.json, metrics.json); seat-ledger phase seatcal-a1:openai/gpt-6.1-sol",
+  "task_panels": "the P0 task panels (brief T4-T6) were adjudicated by the arbiter registered in REGISTRATION-P0PANEL (openai/gpt-6-astra); this amendment does not re-run them",
+  "result": {"registered_arbiter":"openai/gpt-6-astra","candidates":{"openai/gpt-6.1-sol":{"source":"SEATCAL-A1 re-run","TF1":0.7917,"TF2":0.9583,"per_type_caught":{"DIR":6,"ENT":5,"REL":6,"POL":6},"final_states":48,"spend_usd":0.753,"verdict":"FAIL"},"openai/gpt-6.1-sol-pro":{"source":"SEATCAL (standing; not re-run under amendment 1)","TF1":0.7917,"TF2":1,"per_type_caught":{"DIR":6,"ENT":6,"REL":6,"POL":6},"final_states":48,"spend_usd":2.1561,"verdict":"FAIL"}},"metrics":"runs/P0/seatcal-a1/metrics.json"}
+}

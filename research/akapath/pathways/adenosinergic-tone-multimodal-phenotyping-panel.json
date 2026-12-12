@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "adenosinergic-tone-multimodal-phenotyping-panel",
+  "canonical_name": "Multimodal adenosinergic tone phenotyping panel for routing A1- versus A2A-directed levers",
+  "aliases": [
+    "adenosine tone routing panel",
+    "caffeine-genotype-sleep pressure composite",
+    "A1/A2A lever selection instrument"
+  ],
+  "one_line": "An integrated readout of ambient adenosinergic tone (caffeine exposure history, genotype, sleep-pressure markers, optional A1/A2A PET) that routes between A2A-directed striatal levers and A1-tone-restoring levers.",
+  "system": "adenosinergic",
+  "secondary_systems": [
+    "circadian_sleep",
+    "other"
+  ],
+  "circuit_loci": [
+    "not_localised",
+    "dorsal_striatum",
+    "locus_coeruleus"
+  ],
+  "targets": [
+    {
+      "symbol": "ADORA2A",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "striatal availability determines A2A-lever headroom"
+    },
+    {
+      "symbol": "ADORA1",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "tone-restoring route depends on intact A1 reserve"
+    },
+    {
+      "symbol": "CYP1A2",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "half-life adjustment of measured caffeine exposure"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Composite estimate combining quantified caffeine exposure (mg/day corrected for CYP1A2 genotype and timing), ADORA1/ADORA2A variant burden, sleep-onset latency as a homeostatic-pressure proxy, and where available striatal A2A BPND or cortical A1 availability by PET.",
+    "cellular": "Not applicable at cellular resolution: the panel estimates the system-level adenosinergic operating point that individual neurons experience as ambient tone and receptor availability.",
+    "circuit": "High A2A availability with preserved sleep pressure argues for the A2A-directed striatal motor lever; depleted tone (heavy caffeine, short sleep, depressant withdrawal) argues for A1-side tone restoration before adding any receptor-active drug.",
+    "symptom": "No direct symptom effect: the panel's value is choosing the correct adenosinergic lever and avoiding pro-arousal A2A antagonism in sleep-fragile patients, which indirectly protects the nocturnal reset that thresholds depend on.",
+    "chain": [
+      "Quantify caffeine exposure, genotype and sleep-pressure markers",
+      "Estimate ambient adenosinergic tone and receptor availability",
+      "Route between the A2A-antagonist striatal lever and the A1-tone-restoring glutamate/LC/sleep lever",
+      "Withhold pro-arousal A2A antagonism where sleep architecture is the limiting resource"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "unclear",
+    "onset_estimate": "immediate (measurement); routing effect unfolds over the subsequent treatment interval",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Composite panels can over-route: treating a tone estimate as ground truth and withholding otherwise useful levers; component validity does not guarantee incremental validity of the combination."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Routing value in the acute window is modest because the acute ladder is already well determined by exposure history and symptom profile; the panel mainly catches occult caffeine load.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Helps decide whether the A2A lever has headroom against a densified receptor population, but tardive decisions are dominated by VMAT2-direction questions the panel does not address.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Identifies caffeine-compounded and sleep-depleted withdrawal states where tone restoration outranks receptor-active levers; contribution is real but subordinate to the taper plan itself.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Weighted to chronic because lever selection under maximal evidential uncertainty yields the largest expected information gain, and because protecting sleep architecture in chronic patients is where routing errors are most costly.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured caffeine-history interview with mg/day estimation and timing map",
+      "kind": "behavioural",
+      "availability": "nonpharmacological"
+    },
+    {
+      "name": "ADORA2A rs5751876 and CYP1A2 genotyping",
+      "kind": "procedural",
+      "availability": "prescription_specialist"
+    },
+    {
+      "name": "Striatal A2A PET ([11C]TMSX or [11C]SCH442416)",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Component validity (caffeine exposure quantification, ADORA2A rs5751876 effect sizes, striatal A2A PET availability, sleep-onset latency as a pressure proxy) supports a composite tone estimate sufficient for lever routing.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Mechanistic inference from component validation studies",
+          "year": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.704Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-routing: treating a tone estimate as ground truth and withholding otherwise useful levers",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "treat panel output as a prior, not a gate"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "adora2a-rs5751876-caffeine-response-stratification",
+      "type": "upstream_of",
+      "note": "genotype component feeds the composite",
+      "confidence": 0.6
+    },
+    {
+      "slug": "striatal-a2a-availability-pet-stratification",
+      "type": "upstream_of",
+      "note": "PET component feeds the composite",
+      "confidence": 0.6
+    },
+    {
+      "slug": "caffeine-exposure-interaction-audit",
+      "type": "upstream_of",
+      "note": "exposure quantification component",
+      "confidence": 0.55
+    },
+    {
+      "slug": "adenosine-a2a-receptor-antagonism",
+      "type": "prerequisite_for",
+      "note": "routes when the A2A lever is appropriate and when arousal cost forbids it",
+      "confidence": 0.5
+    },
+    {
+      "slug": "adora1-agonism",
+      "type": "prerequisite_for",
+      "note": "routes the tone-restoring arm and screens for desensitisation-prone exposure patterns",
+      "confidence": 0.5
+    },
+    {
+      "slug": "ethanol-adenosinergic-brake-loss-withdrawal",
+      "type": "downstream_of",
+      "note": "panel detects the depleted-tone signature this mechanism produces",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.45
+    },
+    {
+      "slug": "bars-subjective-motor-dissociation-phenotyping",
+      "type": "synergy",
+      "note": "component-level phenotyping instruments compose into the same assessment visit",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "caffeine exposure history (mg/day, CYP1A2-adjusted)",
+    "ADORA2A rs5751876 genotype",
+    "dim-light melatonin onset and sleep-onset latency",
+    "striatal A2A BPND ([11C]TMSX) where available",
+    "[18F]CPFPX A1 availability where available"
+  ],
+  "testable_predictions": [
+    "Panel-derived routing concordance predicts four-week Barnes-score improvement better than unselected adenosinergic prescribing in a prospective pilot",
+    "The heavy-caffeine subgroup shows blunted response to A2A-antagonist add-on relative to low-exposure patients",
+    "Sleep-onset-latency-normalised caffeine burden correlates with taper-phase restlessness amplitude within subjects"
+  ],
+  "open_questions": [
+    "thresholds separating routed categories",
+    "real-world access to PET components",
+    "whether genotype adds predictive value beyond measured exposure"
+  ],
+  "differential_notes": "Instrument record: ratings reflect routing value, not direct symptom action, and are deliberately chronic-weighted because selection under maximal uncertainty is where information pays. Fills the adenosinergic analogue of the corpus's existing tone-panel pattern (histaminergic, noradrenergic, GABAergic equivalents). Produced as part of converging the contested adenosinergic duplicate pairs, which left lever-routing logic implicit.",
+  "provenance": {
+    "created_at": "2026-08-27T08:05:51.784Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "fix-contested-0._7ae6y-3",
+    "grounding": "parametric_recall",
+    "revision": 1,
+    "updated_at": "2026-08-27T08:05:51.784Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_adenosinergic_tone_multimodal_phenotyping_panel",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.42,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 10.4,
+    "translational_readiness": 0.5,
+    "discovery_value": 9.9,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+1 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+1 C+2 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.42 evid=0.05(mechanistic_inference) contra=0 => composite=10.4 translational=0.5 discovery=9.9"
+  }
+}

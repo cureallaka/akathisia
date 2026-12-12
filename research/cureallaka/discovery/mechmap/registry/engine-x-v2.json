@@ -1,0 +1,43 @@
+{
+ "schema": "mechmap/engine-x/v2",
+ "spec": "SPEC.md §7 and §17 (v1.7); registry/review-p5x-2026-10-07.json; registry/review-p3b-2026-10-07.json P3B-D2",
+ "status": "DRAFT (P5y): registered in P5Y before any on-demand judging call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "everything in engine-x-v1.json and templates-v3.json that this file does not change: levels L0 to L6 by entity and place kind, hop cap 8, place, state, species, verification, sign, family, scope and state-v1.2 rules, the two passes, on-demand gating (at most 300 statements, G0's combine with the registered arbiter), ends, outputs, the $5 cap",
+ "inputs": {
+  "store": "store v3 plus one R3 store, named by the brief: store/r3b for P5Y (a later run may name store/r3c)",
+  "admitted": "statements of TRAVERSE routes (routes-v4.json) plus R3 statements CLEARED in that store's gate.jsonl",
+  "clearance_flag": "an R3 statement cleared with seat S in J2's place (store/r3b/gate.jsonl source P3B_S, or a judging verdict with an S answer) carries CLEARED_J1_S; any other cleared R3 statement carries CLEARED_J1_J2"
+ },
+ "changes": {
+  "repeats": "L2, L3 and L4 may repeat (steps within signalling, between cell populations, and along a circuit); L1, L5 and L6 never repeat; levels never decrease (supersedes templates-v3 order's 'L2 may repeat')",
+  "level_skips": "a step may skip levels; every skipped level is recorded on the path. This supersedes the P5x brief's rule that a skipping statement joins a path only as a SHORTCUT",
+  "path_classes": {
+   "FULL": "visits L1, L2, L3 and L4 between the start and L6; L5 is optional, because behaviour enters as constructs at L6 through the readout table",
+   "PARTIAL": "visits at least one level between the start and L6, and misses one or more of L1, L2, L3 and L4 (for a start at L1, of L2 to L4); the missing levels are listed",
+   "SHORTCUT": "visits no level between the start and L6",
+   "reporting": "three tables, never mixed, never ranked; counts per question, state and class"
+  },
+  "bare_nodes": "a bare CL node is read as var:<CL>|<CL>|activity (L3) and a bare UBERON node as var:<UBERON>|<UBERON>|activity (L4), for EXCITES, INHIBITS_FIRING and RELEASES statements as subject and for PROJECTS_TO statements at both ends. PROJECTS_TO keeps sign 0 (vocab-v3: its sign comes from the transmitter), so a path through it has net sign UNKNOWN",
+  "null_results": "a statement whose polarity is not SUPPORTS is never traversed. Each path step lists the CLEARED NULL_RESULT, CONTRADICTS and MIXED statements between the same two nodes (counter-evidence beside the path), and the gap register lists cleared null results whose object is a construct",
+  "parallel_merge": "paths with the same node sequence and the same step signs are one path, listing every parallel statement and every context place (the P5x place-split defect)"
+ },
+ "starts": {
+  "Q1": "any drug (chembl:) in the usable statements with an R1-ChEMBL ANTAGONIZES, INVERSE_AGONIZES or PARTIAL_AGONIZES statement on DRD2 or a family containing it, or with a GtoPdb interaction at human DRD2 whose action is Antagonist, Inverse agonist or Partial agonist",
+  "Q2": "the Q1 starts in state ADAPTED (ADAPTED, GENERIC and NAIVE statements) and in state EARLY_WITHDRAWAL (EARLY_WITHDRAWAL and GENERIC statements; the drug's direct actions absent); LATE_WITHDRAWAL paths start from the object of an ADAPTS_UP or ADAPTS_DOWN statement of a Q1 drug whose reversal is MONTHS_PLUS or IRREVERSIBLE_REPORTED, with the adaptation's sign",
+  "Q3": "ADORA2A (uniprot:P29274, at L1), plus any drug with an R1-ChEMBL statement on ADORA2A or a GtoPdb interaction at human ADORA2A; the start's sign is +1 for an agonist or partial agonist and -1 for an antagonist or inverse agonist",
+  "basis": "each start records A_SEED, CHEMBL_MECHANISM or GTOPDB_ACTION (all that apply), written to runs/<RUN>/starts.json",
+  "gtopdb": {
+   "files": "interactions.csv and ligand_id_mapping.csv from https://www.guidetopharmacology.org/DATA/, version 2026.3 (published 2026-09-16), each saved once to MM/work/cache/gtopdb/ with its sha256 in starts.json",
+   "match": "Target Gene Symbol DRD2 or ADORA2A with Target Species Human; the ligand's ChEMBL id from ligand_id_mapping.csv must equal a drug id in the usable statements",
+   "use": "GtoPdb only qualifies a start; it never adds an edge. A drug qualified only by GtoPdb reaches the map through its own statements",
+   "licence": "database ODbL, contents CC BY-SA 4.0 (licences-v3.json): starts.json carries the attribution and only ids, the target and the action"
+  }
+ },
+ "outputs_added": [
+  "per path: class (FULL, PARTIAL, SHORTCUT), skipped levels, the start's basis, each statement's clearance flag (CLEARED_J1_J2, CLEARED_J1_S or TRAVERSE), and the counter-evidence listed beside each step",
+  "per question, state and class: paths, and the number resting on at least one CLEARED_J1_S statement",
+  "runs/<RUN>/starts.json"
+ ],
+ "cap_usd": 5
+}

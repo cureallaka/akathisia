@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pipeline kanban — Vendor A mechanism classes</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<style>
+/* palette copied from dashboard.html (same project palette family as targets.html / vendor-map.html) */
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05); --node:#1c1c18;
+  --warn:#fab219; --crit:#f07070;
+  --pos:#46b98c; --neg:#ec6a74; --neu:#8d8d85; --flag:#e0a526; --p2:#4fc3dc;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04); --node:#ffffff;
+  --warn:#9a6700; --crit:#c02626;
+  --pos:#18845a; --neg:#c42b3c; --neu:#8a8a83; --flag:#a86b00; --p2:#0e7c93;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+.hypban{font-size:12px;line-height:1.5;padding:6px 12px;border-radius:8px;border:1px solid var(--warn);color:var(--warn)}
+.hypban b{font-weight:700}
+main{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 30px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.wrap{max-width:1280px;margin:0 auto}
+h2{font-size:16px;font-weight:650;line-height:1.3;margin:2px 0 10px}
+.small{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+.note code,.small code{font-size:11px}
+.methods{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.gr{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px}
+.methods .gr{margin-top:0}
+
+/* ---------- swim-lane kanban ---------- */
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(225px,1fr));gap:10px;align-items:start}
+@media(max-width:1020px){.lanes{grid-template-columns:repeat(2,minmax(225px,1fr))}}
+@media(max-width:540px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 8px 10px;min-width:0;scroll-margin-top:10px;transition:border-color .4s}
+.lane.flash{border-color:var(--warn);transition:none}
+.lane>h2{display:flex;align-items:baseline;gap:7px;font-size:13.5px;margin:2px 2px 9px}
+.lane>h2 a{color:inherit;text-decoration:none}
+.lane>h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.lane .stg{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.cnt{font-size:11px;color:var(--muted);background:var(--chip);border-radius:99px;padding:0 7px;line-height:18px;font-variant-numeric:tabular-nums;flex:none;align-self:center}
+.stack{display:flex;flex-direction:column;gap:8px}
+/* a card is an <article>; its name is the one link, stretched over the whole card (::after), so the card stays
+   clickable while the more/less button sits beside the link instead of inside it */
+.kcard{display:block;position:relative;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:9px 10px 7px;min-width:0}
+.kcard:hover{border-color:var(--muted)}
+.kcard .nm{display:block;font-size:13px;font-weight:650;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere;color:inherit;text-decoration:none}
+.kcard .nm::after{content:"";position:absolute;inset:-1px;border-radius:8px}
+.kcard .nm:focus-visible{outline:none}
+.kcard .nm:focus-visible::after{outline:2px solid var(--ink2);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 6px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:0 7px;border-radius:99px;background:var(--panel);color:var(--ink2);line-height:19px;white-space:nowrap;min-width:0}
+.pill .dot{margin:0 -1px 0 0}
+.schip.st-approved{border:1px solid var(--pos);color:var(--pos)}
+.schip.st-clinical{border:1px solid var(--p2);color:var(--p2)}
+.schip.st-preclinical{color:var(--ink2)}
+.schip.st-tool{border:1px solid var(--neu);color:var(--neu)}
+.schip.st-withdrawn{border:1px solid var(--crit);color:var(--crit)}
+.schip.st-vendor{border:1px solid var(--warn);color:var(--warn)}
+.dchip{border:1px solid var(--flag);color:var(--flag);cursor:help}
+.uchip{border:1px solid var(--warn);color:var(--warn);cursor:help}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.vend{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);min-width:0}
+.vend .vn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.knote{display:block;font-size:12px;line-height:1.5;color:var(--ink2);margin-top:6px;overflow-wrap:anywhere}
+.knote.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.more{all:unset;position:relative;z-index:1;display:inline-block;height:20px;padding:0 4px;margin:3px 0 0;font-size:11.5px;line-height:20px;color:var(--muted);cursor:pointer;border-radius:4px}
+.more:hover{color:var(--ink)}
+.more:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+footer{flex:none;border-top:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--muted);display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <h1>Pipeline kanban — Vendor A mechanism classes</h1>
+  <span class="sub" id="hdr"></span>
+  <div class="tools">
+    <button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="hypban" id="banner" style="margin:8px 16px 0"><b>HYPOTHESIS LANE</b> · vendor-stated pipeline stages for mechanism-class research cards · not evidence, not treatment guidance. Nothing here is a reason for any person to start, stop or change a medication.</div>
+<main id="main"></main>
+<footer>
+  <span>data: pathways/data/pipeline.js · built by pathways/tools/build-pipeline.mjs</span>
+</footer>
+<script>/* cache-busted so a reload always picks up a freshly built pipeline data file; dashboard.html does the same */
+document.write('<script src="pathways/data/pipeline.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+'use strict';
+/* test hook: ?nodata=1 pretends the data file is absent, to verify the missing-data banner */
+if (new URLSearchParams(location.search).has('nodata')) { try { delete window.PIPELINE; } catch {} window.PIPELINE = undefined; }
+const D = window.PIPELINE;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]));
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'stage';
+/* status display text mirrors vendor-map.html's const ST vocabulary */
+const STATUS_TXT = { approved: 'approved', clinical: 'clinical', preclinical: 'preclinical', tool: 'research tool', natural: 'natural / endogenous', supplement: 'supplement-grade', withdrawn: 'withdrawn / toxic', vendor: 'vendor-only / unverified' };
+
+/* ---------- theme (same toggle/palette family as the other pages) ---------- */
+// the theme is set in the head by the shared block ('va-theme': dark unless the reader chose light, the same on
+// every page); the toggle stores the choice for all of them
+$('#thm').onclick = () => vaSetTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- missing data ---------- */
+if (!D || !Array.isArray(D.items) || !D.items.length) {
+  $('#hdr').textContent = '· data missing';
+  $('#main').innerHTML = `<div class="hypban" style="margin:0 0 12px"><b>Data file absent.</b> <code>pathways/data/pipeline.js</code> did not load (or contains no items) — run <code>node tools/build-pipeline.mjs</code> from <code>pathways/</code> first, then reload this page. Nothing on this page is computed client-side from source data; every card comes from that build step.</div>`;
+} else {
+
+  $('#hdr').textContent = D.items.length + ' mechanism-class cards · ' + D.stages.length + ' stages · Vendor A pipeline via the vendor map';
+
+  /* ---------- theme-aware family/vendor dot colors, straight from the data ---------- */
+  const HEX = /^#[0-9a-f]{6}$/i, IDENT = /^[a-z0-9_-]+$/i;
+  let famcss = '';
+  for (const [id, f] of Object.entries(D.families || {})) if (IDENT.test(id) && f.col && HEX.test(f.col.d) && HEX.test(f.col.l)) famcss += `:root[data-theme="dark"] .f-${id}{background:${f.col.d}}:root[data-theme="light"] .f-${id}{background:${f.col.l}}`;
+  for (const [id, v] of Object.entries(D.vendors || {})) if (IDENT.test(id) && v.col && HEX.test(v.col.d) && HEX.test(v.col.l)) famcss += `:root[data-theme="dark"] .v-${id}{background:${v.col.d}}:root[data-theme="light"] .v-${id}{background:${v.col.l}}`;
+  if (famcss) { const st = document.createElement('style'); st.textContent = famcss; document.head.appendChild(st); }
+
+  /* ---------- render: one lane per stage (data order), cards in map data order ---------- */
+  const byStage = {};
+  for (const s of D.stages) byStage[s] = [];
+  for (const it of D.items) (byStage[it.stage] || (byStage[it.stage] = [])).push(it); // stable: map data order
+  /* lane display order: the canonical R&D progression Synthesis → Optimization → Funding → Release
+     (the project README's stated order) — a presentation choice; cards within a lane keep the map's
+     data order. A stage outside the canonical list would still render, appended in the data's order. */
+  const CANON = ['Synthesis', 'Optimization', 'Funding', 'Release'];
+  const laneStages = [...CANON.filter(s => byStage[s] && byStage[s].length), ...D.stages.filter(s => !CANON.includes(s))];
+
+  const cardHtml = it => {
+    const fams = it.families.map(f => `<span class="pill fchip" title="${esc(f.n)}"><span class="dot f-${esc(f.id)}"></span>${esc(f.s)}</span>`).join('');
+    const stTxt = STATUS_TXT[it.status] || it.status;
+    const stCls = 'st-' + String(it.status).replace(/[^a-zA-Z0-9_-]/g, '');
+    const flags =
+      (it.unverified && it.status !== 'vendor' ? '<span class="pill uchip" title="Vendor-only name with no indexed literature (the map\u2019s unverified flag)">unverified identification</span>' : '') +
+      (it.vendorDesigned ? '<span class="pill dchip" title="Vendor-designed compound (the map\u2019s vendor-designed flag)">vendor-designed</span>' : '');
+    const vdots = (it.vendorIds || []).map(vid => `<span class="dot v-${esc(vid)}"></span>`).join('');
+    return `<article class="kcard" data-id="${esc(it.id)}" data-stage="${esc(it.stage)}">` +
+      `<a class="nm" href="vendor-map.html#${encodeURIComponent(it.id)}" target="_blank" rel="noopener" title="Open this card on the vendor map">${esc(it.name)}</a>` +
+      `<span class="chips">${fams}<span class="pill schip ${stCls}" title="Catalog status in the vendor map (the map\u2019s own status vocabulary)">${esc(stTxt)}</span>${flags}</span>` +
+      `<span class="vend">${vdots}<span class="vn">${esc(it.vendors.join(', '))}</span></span>` +
+      `<span class="knote clamp">${esc(it.note)}</span>` +
+      `<button class="more" type="button" hidden aria-expanded="false">more ▸</button>` +
+      `</article>`;
+  };
+
+  const laneHtml = s => {
+    const items = byStage[s] || [], id = 'lane-' + slug(s);
+    return `<section class="lane" id="${id}" data-stage="${esc(s)}">` +
+      `<h2><a href="#${id}"><span class="stg">stage</span> ${esc(s)}</a><span class="cnt" title="${items.length} cards">${items.length}</span></h2>` +
+      `<div class="stack">${items.map(cardHtml).join('')}</div>` +
+      `</section>`;
+  };
+
+  $('#main').innerHTML = `<div class="wrap"><div class="lanes" id="lanes">${laneStages.map(laneHtml).join('')}</div>` +
+    `<div class="methods"><div class="gr">Methods</div>` +
+    `<div class="small">Data: <code>pathways/data/pipeline.js</code>, extracted from the vendor map\u2019s pipeline cards (<code>vendor-map.html</code>, <code>const P</code> entries with a non-empty <code>st</code> field — ${D.items.length} cards, all attributed to Vendor A) by <code>pathways/tools/build-pipeline.mjs</code> (rebuild: <code>node tools/build-pipeline.mjs</code> from <code>pathways/</code>). The build is deterministic — no timestamps, two consecutive runs produce byte-identical output. Family names, colors, statuses, vendor names and the map notes are the map data\u2019s own, carried as-is and HTML-escaped at render time.</div>` +
+    `<div class="small" style="margin-top:6px">Stages: the lane names — ${laneStages.map(esc).join(', ')} — are the vendor\u2019s own stage labels; the <b>lane order is the canonical R&D progression Synthesis → Optimization → Funding → Release</b>, as stated in the project README (a presentation choice: the map data\u2019s own first-appearance order is Release, Synthesis, Funding, Optimization, and the vendor page\u2019s nav tab strip reads Optimization / Funding / Synthesis / Release — neither is used for the lanes). They are <b>vendor-stated R&D stages, not clinical or regulatory status</b> — no implication of approval, trial phase or manufacturing maturity. Cards within a lane keep the map\u2019s data order (stable, never re-sorted). The status chip on each card is the map\u2019s catalog status for the mechanism class (e.g. the adenosine-A2A card carries \u201capproved\u201d because the class is represented by an approved drug, istradefylline — it does not mean this pipeline item is an approved product). \u201cvendor-designed\u201d marks the two cards the vendor presents as designed compounds (CA2-binding steroid derivatives, GCP2 inhibitor); \u201cunverified identification\u201d is the map\u2019s flag for vendor-only names with no indexed literature.</div>` +
+    `<div class="small" style="margin-top:6px">Clicking a card opens that item’s card on <code>vendor-map.html</code> (<code>#&lt;id&gt;</code> deep link) in a new tab; the map card links back to its lane here. Long map notes are clamped to four lines with an expand/collapse control. Zero network dependencies: no CDN, no external fonts, no external icons.</div>` +
+    `<div class="note">Hypothesis-lane artifact built from the vendor map — see the banner above. Stage lanes are a reading aid for one vendor\u2019s marketing page, not a clinical evidence hierarchy.</div>` +
+    `</div></div>`;
+
+  /* ---------- note clamp: show the toggle only where the note actually overflows ---------- */
+  for (const n of document.querySelectorAll('.knote')) {
+    if (n.scrollHeight > n.clientHeight + 1) {
+      const b = n.parentElement.querySelector('.more');
+      if (b) { b.hidden = false; b.onclick = () => { /* sits above the stretched card link, so it never opens the map */ const clamped = n.classList.toggle('clamp'); b.textContent = clamped ? 'more ▸' : 'less ▾'; b.setAttribute('aria-expanded', String(!clamped)); }; }
+    }
+  }
+
+  /* ---------- hash-routed lane jumps (#lane-release etc.) ---------- */
+  const laneScroll = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1200);
+  };
+  addEventListener('hashchange', laneScroll);
+  requestAnimationFrame(laneScroll);
+}
+</script>
+</body>
+</html>

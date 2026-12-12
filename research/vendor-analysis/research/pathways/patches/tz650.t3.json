@@ -1,0 +1,284 @@
+{
+ "patch_version": "1.0",
+ "compound": "TZ-650 (nor-selegiline / N-desmethylselegiline) HCl",
+ "add_nodes": [
+  {
+   "id": "pn_spleen_na",
+   "label": "Splenic noradrenergic (sympathetic) nerve fibers",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0002106",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "DMS-SPECIFIC in vivo finding: L-desmethyldeprenyl increased NA nerve-fiber volume density in spleens of aged F344 rats (first pass/patch had no neuroimmune/peripheral-sympathetic branch)."
+  },
+  {
+   "id": "pn_immune",
+   "label": "Immune reactivity / splenic B-cell (sIgM+) maintenance in aging",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "DMS 0.25 mg/kg prevented age-related decline in % sIgM+ B cells; proposed neuroimmunomodulation via restored sympathetic innervation."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p38",
+   "source": "cmpd",
+   "target": "pn_spleen_na",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "splenic NA nerve-fiber volume density",
+    "value": null,
+    "unit": "increased vs untreated old rats",
+    "assay": "glyoxylic acid histofluorescence, aged F344 rat spleen",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "L-deprenyl",
+    "note": "DMS comparable to parent L-deprenyl in restoring innervation"
+   },
+   "condition": {
+    "applies_when": "chronic dosing, aged animals",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo aged F344 rat spleen",
+    "citations": [
+     {
+      "id": "PMID:10785549",
+      "title": "Restoration of splenic noradrenergic nerve fibers and immune reactivity in old F344 rats: a comparison between L-deprenyl and L-desmethyldeprenyl",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "DMS-specific; distinct peripheral/neuroimmune action separate from central dopaminergic effects."
+  },
+  {
+   "id": "p39",
+   "source": "pn_spleen_na",
+   "target": "pn_immune",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "preservation of sIgM+ B-cell percentage",
+    "value": 0.25,
+    "unit": "mg/kg effective dose",
+    "assay": "flow cytometry, aged rat spleen",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aging",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo aged F344 rat",
+    "citations": [
+     {
+      "id": "PMID:10785549",
+      "title": "Restoration of splenic noradrenergic nerve fibers and immune reactivity in old F344 rats: a comparison between L-deprenyl and L-desmethyldeprenyl",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restored sympathetic innervation proposed to maintain splenic humoral immune reactivity in aging."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "L-(-)-Desmethylselegiline, a Metabolite of Selegiline [L-(-)-Deprenyl], Protects Mesencephalic Dopamine Neurons From Excitotoxicity in Vitro",
+     "year": 1997
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "L-(-)-Desmethylselegiline, a Metabolite of Selegiline [L-(-)-Deprenyl], Protects Mesencephalic Dopamine Neurons From Excitotoxicity in Vitro",
+     "year": 1997
+    },
+    {
+     "id": "PMID:12498910",
+     "title": "Protective effects of selegiline and desmethylselegiline against N-methyl-D-aspartate-induced rat retinal damage",
+     "year": 2003
+    }
+   ],
+   "reason": "Adds independent DMS-specific in vivo confirmation of NMDA-excitotoxicity protection in a second system (rat retina), strengthening the functional NMDA edge beyond the single in vitro mesencephalic study. Both are DMS-specific.",
+   "citations": [
+    {
+     "id": "PMID:12498910",
+     "title": "Protective effects of selegiline and desmethylselegiline against N-methyl-D-aspartate-induced rat retinal damage",
+     "year": 2003
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E3",
+   "reason": "Upgraded from in vitro-only (E4) to in vivo animal (E3): PMID:12498910 demonstrates DMS protection against intravitreal NMDA damage in live rat retina, an in vivo design.",
+   "citations": [
+    {
+     "id": "PMID:12498910",
+     "title": "Protective effects of selegiline and desmethylselegiline against N-methyl-D-aspartate-induced rat retinal damage",
+     "year": 2003
+    }
+   ]
+  },
+  {
+   "target": "e3",
+   "field": "notes",
+   "from": "Irreversible (activity recovers only after ~2 weeks, i.e., enzyme resynthesis). FDA label: only N-desmethylselegiline among metabolites has MAO-B activity. No numeric IC50/Ki published for DMS.",
+   "to": "Irreversible (activity recovers only after ~2 weeks, i.e., enzyme resynthesis). FDA label: only N-desmethylselegiline among metabolites has MAO-B activity. No numeric IC50/Ki published for DMS. Human multiple-dose PK shows apparent non-linear accumulation of selegiline and DMS consistent with SATURABLE tissue (MAO-B) binding, independent mechanistic support (E2) for high-affinity covalent occupancy of brain/tissue MAO-B.",
+   "reason": "PMID:10682227 (human multiple-dose PK) provides E2 mechanistic support for saturable MAO-B tissue binding by DMS.",
+   "citations": [
+    {
+     "id": "PMID:10682227",
+     "title": "Multiple-dose pharmacokinetics of selegiline and desmethylselegiline suggest saturable tissue binding",
+     "year": 2000
+    }
+   ]
+  },
+  {
+   "target": "e2",
+   "field": "notes",
+   "from": "Directly refutes vendor 'no amphetamine metabolites' claim. DMS's ONLY amphetamine metabolite is l-(R)-amphetamine (no methamphetamine, as the N-methyl is already removed) — confirmed by Heinonen PK work. All metabolites are levorotatory (no racemization to the more potent S-(+) forms).",
+   "to": "Refutes vendor 'no amphetamine metabolites' claim. DMS's ONLY amphetamine metabolite is l-(R)-amphetamine (no methamphetamine, as the N-methyl is already removed); methamphetamine is a metabolite of the PARENT selegiline, not of DMS. All metabolites are levorotatory. In vivo human DDI trials indicate CYP3A4 is NOT rate-limiting for selegiline metabolite formation (itraconazole had no effect on DMS or l-methamphetamine formation), and CYP2C19 polymorphism is not important; so the CYP2A6/2B6/3A4/3A5 'via' list reflects in vitro capacity, with CYP3A4's in vivo contribution appearing minor.",
+   "reason": "PMID:11372588 (itraconazole trial) and PMID:11417445 (CYP2C19 trial) qualify the in vivo CYP dependence; also clarify methamphetamine arises from selegiline, not DMS.",
+   "citations": [
+    {
+     "id": "PMID:11372588",
+     "title": "Selegiline pharmacokinetics are unaffected by the CYP3A4 inhibitor itraconazole",
+     "year": 2001
+    },
+    {
+     "id": "PMID:11417445",
+     "title": "CYP2C19 polymorphism is not important for the in vivo metabolism of selegiline",
+     "year": 2001
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "DMS effect on peripheral hormones (prolactin, cortisol, GH, sex steroids)",
+   "detail": "PMID:12136372 (HRT estradiol/levonorgestrel + selegiline) tests the REVERSE direction — exogenous hormones altering selegiline/DMS PK, not DMS altering endogenous hormone levels — so it does NOT fill the prior-answer gap; no DMS→hormone pharmacodynamic edge is supported."
+  },
+  {
+   "topic": "DMS-specific immune / neuroimmune effects",
+   "detail": "Now PARTIALLY FOUND via PMID:10785549 (aged rat spleen): added as p38/p39. This corrects the implicit prior gap; only aging-rat data exist, no human immune data."
+  },
+  {
+   "topic": "DMS clinical trials as a stand-alone drug",
+   "detail": "Of the trial-tagged papers (PMID:11372588, 12136372, 11417445, 9373724), all are selegiline PK/DDI or delivery-system studies measuring DMS only as a metabolite; none evaluate DMS administered as a therapeutic agent."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:12422997",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical LC-APCI-MS/MS method for quantifying selegiline and its metabolites; bioanalytical validation only, no pharmacodynamic/mechanistic result. Confirms already-established metabolite identities (DMS, methamphetamine, amphetamine are selegiline metabolites). No edge."
+  },
+  {
+   "pmid": "PMID:10785549",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "DMS-specific (L-desmethyldeprenyl) in vivo animal result: restored splenic noradrenergic innervation and preserved sIgM+ B-cell percentage in aged rats. Novel neuroimmune/peripheral-sympathetic branch; added nodes pn_spleen_na, pn_immune and edges p38/p39 at E3."
+  },
+  {
+   "pmid": "PMID:10682227",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human multiple-dose PK of selegiline and DMS indicating saturable tissue (MAO-B) binding; E2 mechanistic support for high-affinity covalent MAO-B occupancy. Used to revise e3 notes (no new edge)."
+  },
+  {
+   "pmid": "PMID:16893687",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "HS-SPME GC-MS bioanalytical method for selegiline/DMS in blood and urine; method development only, no mechanism. No edge."
+  },
+  {
+   "pmid": "PMID:40162015",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Therapeutic drug monitoring system for antiepileptic drugs; unrelated to desmethylselegiline (likely retrieved on an incidental term match). Irrelevant. No edge."
+  },
+  {
+   "pmid": "PMID:12498910",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "DMS-specific in vivo protection against NMDA-induced rat retinal damage; independent confirmation of the functional NMDA-excitotoxicity protection edge (p15) in a second system. Used to add citation and upgrade p15 from E4 to E3."
+  },
+  {
+   "pmid": "PMID:8481411",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "GC/NICI-MS plasma assay for amphetamine, methamphetamine, desmethyldeprenyl; bioanalytical only. No mechanism. No edge."
+  },
+  {
+   "pmid": "PMID:11372588",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human DDI trial (E2) plus liver-microsome data: itraconazole does not alter formation of DMS or l-methamphetamine, indicating CYP3A4 is not rate-limiting in vivo. Used to qualify the CYP 'via' field/notes on e2; does not create a new target edge."
+  },
+  {
+   "pmid": "PMID:12136372",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Tests exogenous HRT effect on selegiline/DMS PK (hormones → drug), not DMS → endogenous hormones; does not support any DMS pharmacodynamic or hormone-level edge. Noted as correcting the prior hormone searched_not_found entry's directionality."
+  },
+  {
+   "pmid": "PMID:11417445",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human in vivo study showing CYP2C19 polymorphism is not important for selegiline/DMS metabolism; used alongside PMID:11372588 to qualify the CYP dependence note on e2. No new target edge."
+  },
+  {
+   "pmid": "PMID:9373724",
+   "used": false,
+   "access": "title_only",
+   "reason": "PK evaluation of a pulsatile oral selegiline delivery system; formulation PK only, DMS measured as metabolite, no mechanistic/pharmacodynamic finding. No edge."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Claim Support Check</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<!-- Does each cited abstract state what the akathisia record says? Withdrawal and chronic-persistent claims.
+     Data: claim-support-data.js, built by `node pathways/tools/claim-support.mjs merge` from the seat outputs in
+     pathways/audit/claim-support-2026-10-16/. Static, no network; PubMed links are plain hrefs. -->
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05);
+  --warn:#fab219; --crit:#f07070; --pos:#46b98c; --p2:#4fc3dc; --arch:#8d8d85;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04);
+  --warn:#9a6700; --crit:#c02626; --pos:#18845a; --p2:#0e7c93; --arch:#6b6b66;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a{font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 8px;border-radius:8px}
+.nav a:hover{background:var(--hover)}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer;max-width:100%}
+input{cursor:text;min-width:0}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+code{font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.hypban{font-size:12px;line-height:1.5;padding:6px 12px;border-radius:8px;border:1px solid var(--warn);color:var(--warn);margin-bottom:14px}
+.hypban b{font-weight:700}
+.intro{color:var(--ink2);font-size:13px;margin:0 0 6px;max-width:980px}
+h2{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:22px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:right;padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0;white-space:normal;vertical-align:bottom;line-height:1.3}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0;max-width:980px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 8px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.filters input{flex:1 1 200px}
+.count{font-size:12px;color:var(--muted);margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:0 8px;border-radius:99px;line-height:19px;white-space:nowrap;border:1px solid currentColor}
+.chip.soft{font-weight:500;border-color:var(--line);color:var(--ink2);background:var(--chip)}
+.l-supports{color:var(--pos)} .l-partly{color:var(--p2)} .l-silent{color:var(--warn)}
+.l-contradicts{color:var(--crit)} .l-unrelated{color:var(--crit)} .l-none{color:var(--arch)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;min-width:0}
+.top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.cmp{font-weight:650;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+a.cmp:hover{text-decoration:underline}
+.meta{font-size:11.5px;color:var(--muted)}
+.claim{margin:6px 0 4px;color:var(--ink);font-size:13.5px;overflow-wrap:anywhere}
+.cites{margin:6px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line)}
+.cites>li{padding:7px 0 2px;border-bottom:1px dashed var(--line)}
+.cites>li:last-child{border-bottom:0}
+.ptitle{font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere}
+.ptitle a{color:var(--ink2)}
+.seat{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;font-size:12.5px;margin:4px 0 0}
+.seat .who{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.seat .body{min-width:0;overflow-wrap:anywhere;color:var(--ink2)}
+.q{color:var(--muted);font-style:italic}
+.fl{font-size:11px;color:var(--warn);font-weight:600}
+.empty{color:var(--muted);font-size:13px;padding:20px 0}
+details.method{margin-top:22px;font-size:13px;color:var(--ink2);max-width:980px}
+details.method summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.method li{margin:3px 0}
+@media (max-width:560px){ .nav{margin-left:0} .seat{grid-template-columns:1fr} }
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Claim support check</h1>
+  <span class="sub">withdrawal and chronic-persistent claims · does the cited abstract say it?</span>
+  <div class="nav">
+    <button id="theme" type="button" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="hypban"><b>HYPOTHESIS LANE</b> · mechanism research only · not evidence, not treatment guidance. This page checks sources; it does not judge any drug.</div>
+<p class="intro">Each akathisia record was written by OpenEvidence and its citations were checked to exist. This page goes one step further for the
+  claims filed under <b>withdrawal</b> (after stopping) and <b>chronic / persistent</b> (over three months): for each claim and each cited paper,
+  independent model seats read the PubMed abstract and said whether it states what the claim says. Abstract only — a claim marked
+  "not in abstract" may still be in the full paper, or may not be anywhere.</p>
+<p class="intro"><b>Read "stated" carefully.</b> Most of these claims say that nothing compound-specific was found, then add general background
+  (for example, how long tardive akathisia lasts after a drug is stopped). No abstract can confirm the "nothing found" part, so the seats judged
+  the rest: a claim marked "stated in abstract" usually means its background sentence checks out, not that the compound has evidence.
+  The issue filter "includes a nothing-found statement" shows which claims these are.</p>
+<div class="filters" role="search" style="position:static;margin-top:4px">
+  <select id="fSection" aria-label="Which claims"></select>
+</div>
+<div id="sum"></div>
+<div class="filters" role="search">
+  <select id="fState" aria-label="State"><option value="">Both states</option><option value="withdrawal">Withdrawal</option><option value="chronic_persistent">Chronic / persistent</option></select>
+  <select id="fLevel" aria-label="Support"><option value="">Any support</option></select>
+  <select id="fFlag" aria-label="Issue"><option value="">Any issue</option></select>
+  <select id="fSchema" aria-label="Schema"><option value="">Both schemas</option><option value="2.1">Schema v2.1</option><option value="2.2">Schema v2.2</option></select>
+  <select id="fSort" aria-label="Order"><option value="cmp">Compound A–Z</option><option value="weak">Weakest support first</option><option value="strong">Strongest support first</option></select>
+  <input id="q" type="search" placeholder="Search compound, claim, paper…" aria-label="Search">
+</div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+<details class="method" id="method"></details>
+</main>
+<script>/* data built by pathways/tools/claim-support.mjs merge; cache-busted */document.write('<script src="claim-support-data.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+'use strict';
+const D = window.CLAIM_SUPPORT || { claims: [], summary: {}, batched_sections: [] };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LEVELS = ['supports', 'partly', 'silent', 'contradicts', 'unrelated'];
+const RANK = { unrelated: 0, contradicts: 1, silent: 2, partly: 3, supports: 4 };
+const LNAME = { supports: 'Stated in abstract', partly: 'Partly stated', silent: 'Not in abstract', contradicts: 'Abstract disagrees', unrelated: 'Unrelated paper', none: 'Not checkable' };
+const LLONG = { supports: 'the abstract states the claim', partly: 'the abstract states some of the claim, not all of it',
+  silent: 'related paper, but the abstract does not state this claim', contradicts: 'the abstract says something incompatible with the claim',
+  unrelated: 'the paper is about something else — likely a wrong citation', none: 'no cited paper with an abstract to check (label, missing abstract, or unresolved citation)' };
+const FNAME = { agent: 'different drug', phenotype: 'different movement disorder', state: 'no after-stopping / long-term data',
+  species: 'animal vs human', numbers: 'numbers differ', overreach: 'goes beyond the abstract' };
+const SNAME = { withdrawal: 'Withdrawal', chronic_persistent: 'Chronic / persistent' };
+const KIND = { label: 'Drug label — not checked against an abstract', no_abstract: 'No abstract in PubMed — not checkable here', unresolved: 'Citation did not resolve to a paper' };
+const SECT = {
+  state_finding: { opt: 'State findings', sumKey: 'state_findings_by_state', row: 'Findings filed under',
+    note: 'A finding is filed under exactly one state.' },
+  mechanism: { opt: 'Mechanism chains', sumKey: 'mechanisms_by_state', row: 'Chains tagged',
+    note: 'A chain can be tagged with both states, so the two rows overlap.' },
+  eps_inventory: { opt: 'Condition inventory', sumKey: null, row: 'Entries tagged', note: '' },
+};
+const SEATNAME = s => `Seat ${s}`;
+const states = c => c.state.split('+');
+const lvl = c => c.level || 'none';
+const inSection = sec => D.claims.filter(c => c.section === sec);
+const seatsOf = sec => [...new Set(inSection(sec).flatMap(c => c.cites.flatMap(x => Object.keys(x.seats || {}))))].sort();
+
+/* section selector: only sections that were sent to seats */
+$('#fSection').innerHTML = (D.batched_sections || []).map(s => { const n = seatsOf(s).length;
+  return `<option value="${s}">${esc(SECT[s].opt)} · ${inSection(s).length} · ${n === 1 ? 'one seat' : n + ' seats'}</option>`; }).join('');
+try { const saved = localStorage.getItem('cs-section'); if (saved && D.batched_sections.includes(saved)) $('#fSection').value = saved; } catch (e) {}
+const section = () => $('#fSection').value || 'state_finding';
+
+function renderSummary() {
+  const sec = section(), S = (SECT[sec].sumKey && D.summary[SECT[sec].sumKey]) || {};
+  const head = `<tr><th>${esc(SECT[sec].row)}</th><th>Claims</th>` + LEVELS.map(l => `<th title="${esc(LLONG[l])}">${esc(LNAME[l])}</th>`).join('') +
+    `<th title="${esc(LLONG.none)}">Not checkable</th><th title="Every checked paper lacks after-stopping or over-three-month data, per every seat that read it">No time-course data</th>` +
+    `<th title="The claim includes a statement that something was not found in the literature — no single abstract can confirm that part">Has "nothing found" part</th></tr>`;
+  const body = Object.entries(SNAME).map(([k, n]) => { const t = S[k] || {}; return `<tr><td>${n}</td><td>${t.claims ?? 0}</td>` + LEVELS.map(l => `<td>${t[l] ?? 0}</td>`).join('') +
+    `<td>${(t.not_checkable ?? 0) + (t.pending ?? 0)}</td><td>${t.state_unshown ?? 0}</td><td>${t.absence_part ?? 0}</td></tr>`; }).join('');
+  const pairs = inSection(sec).flatMap(c => c.cites.filter(x => x.batch));
+  const two = pairs.filter(x => x.level && !x.single), agreed = two.filter(x => x.agreed).length, one = pairs.filter(x => x.level && x.single).length;
+  const ab = (D.summary.abstentions || []).filter(a => pairs.some(x => x.batch === a.batch))
+    .map(a => `${SEATNAME(a.seat)} on batch ${esc(a.batch)} (${esc(a.reason)})`).join('; ');
+  const seats = seatsOf(sec);
+  $('#sum').innerHTML = `<div class="tw"><table>${head}${body}</table></div>
+    <p class="note">One row per claim, scored by its best-supported cited paper; ${seats.length > 1 ? "for each paper the lower of the seats' readings is used. " : ''}${esc(SECT[sec].note)}
+    ${pairs.length} claim–paper pairs: ${seats.length > 1 ? `${two.length} read by two seats (${agreed} same answer), ${one} by one seat only.` : `read by ${seats.map(SEATNAME).join(', ')} only — a screen, not a panel.`}
+    ${ab ? `Abstained: ${ab}. An abstention is recorded, never retried.` : ''}</p>`;
+}
+
+/* filters */
+$('#fLevel').insertAdjacentHTML('beforeend', [...LEVELS, 'none'].map(l => `<option value="${l}">${esc(LNAME[l])}</option>`).join(''));
+$('#fFlag').insertAdjacentHTML('beforeend', Object.entries(FNAME).map(([k, v]) => `<option value="f:${k}">${esc(v)}</option>`).join('') +
+  '<option value="wrongcite">a cited paper is unrelated</option><option value="absence">includes a "nothing found" statement</option><option value="split">seats differ</option><option value="single">one seat only</option>');
+const blob = c => [c.compound, c.item, c.claim, ...c.cites.flatMap(x => [x.title, x.claimed_title, x.id,
+  ...Object.values(x.seats || {}).map(v => (v && typeof v === 'object' ? v.note : ''))])].join(' ').toLowerCase();
+function rows() {
+  const q = $('#q').value.trim().toLowerCase(), st = $('#fState').value, lv = $('#fLevel').value, fl = $('#fFlag').value, sc = $('#fSchema').value, so = $('#fSort').value;
+  const xs = inSection(section())
+    .filter(c => !st || states(c).includes(st)).filter(c => !lv || lvl(c) === lv).filter(c => !sc || c.schema === sc)
+    .filter(c => !fl || (fl.startsWith('f:') ? c.cites.some(x => (x.flags_all || []).includes(fl.slice(2)))
+      : fl === 'wrongcite' ? c.cites.some(x => x.level === 'unrelated') : fl === 'absence' ? c.absence_part : fl === 'split' ? c.cites.some(x => x.level && !x.single && !x.agreed) : fl === 'single' ? c.single_seat : true))
+    .filter(c => !q || blob(c).includes(q));
+  const r = c => (c.level ? RANK[c.level] : -1);
+  xs.sort((a, b) => so === 'weak' ? r(a) - r(b) || a.compound.localeCompare(b.compound)
+    : so === 'strong' ? r(b) - r(a) || a.compound.localeCompare(b.compound)
+    : a.compound.localeCompare(b.compound) || a.state.localeCompare(b.state));
+  return xs;
+}
+function seatLine(s, v) {
+  if (v === 'abstained') return `<div class="seat"><span class="who">${SEATNAME(s)}</span><span class="body q">abstained (content filter stop; recorded, not retried)</span></div>`;
+  if (!v) return '';
+  const fl = v.flags.length ? ` <span class="fl">${v.flags.map(f => esc(FNAME[f] || f)).join(' · ')}</span>` : '';
+  return `<div class="seat"><span class="who">${SEATNAME(s)}</span><span class="body"><span class="chip l-${esc(v.support)}">${esc(LNAME[v.support] || v.support)}</span>${fl}
+    ${v.note ? ' ' + esc(v.note) : ''}${v.quote ? ` <span class="q">“${esc(v.quote)}”</span>` : ''}${v.absence_part ? ' <span class="meta">· claim includes a "nothing found" statement</span>' : ''}</span></div>`;
+}
+function citeItem(x) {
+  const pm = x.id && /^PMID:\d+$/.test(x.id) ? x.id.slice(5) : null;
+  const t = esc(x.title || x.claimed_title || 'untitled');
+  const link = pm ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${pm}/" target="_blank" rel="noopener noreferrer">${t}</a>` : t;
+  const head = `<div class="ptitle">${link}${x.year ? ` (${esc(x.year)})` : ''}${x.journal ? ` · ${esc(x.journal)}` : ''}${pm ? ` · PMID ${pm}` : ''}</div>`;
+  if (x.kind !== 'abstract' || !x.seats) return `<li>${head}<div class="meta">${esc(KIND[x.kind] || 'not sent to the seats')}</div></li>`;
+  return `<li>${head}${Object.keys(x.seats).sort().map(s => seatLine(s, x.seats[s])).join('')}</li>`;
+}
+function card(c) {
+  const l = lvl(c);
+  const tag = !c.judged ? '' : c.single_seat ? 'one seat' : c.cites.some(x => x.level && !x.single && !x.agreed) ? 'seats differ' : 'seats agree';
+  const st = c.evidence_status ? ` · record status: ${esc(c.evidence_status.replace(/_/g, ' '))}` : '';
+  return `<article class="card"><div class="top">
+    <a class="cmp" href="akathisia-v2.html#${encodeURIComponent(c.item)}">${esc(c.compound)}</a>
+    ${states(c).map(s => `<span class="chip soft">${esc(SNAME[s] || s)}</span>`).join('')}
+    <span class="chip l-${l}" title="${esc(LLONG[l])}">${esc(LNAME[l])}</span>
+    ${tag ? `<span class="meta">${tag}</span>` : ''}
+    <span class="meta">· grade ${esc(c.grade || '—')} · schema v${esc(c.schema)}${st}${c.state_unshown ? ' · <span class="fl">no after-stopping / long-term data in the cited abstracts</span>' : ''}</span>
+  </div>
+  <p class="claim">${esc(c.claim)}</p>
+  <ul class="cites">${c.cites.map(citeItem).join('')}</ul></article>`;
+}
+function render() {
+  const xs = rows(), all = inSection(section()).length;
+  $('#count').textContent = `Showing ${xs.length} of ${all} ${section() === 'mechanism' ? 'chains' : 'claims'}.`;
+  $('#list').innerHTML = xs.length ? xs.map(card).join('') : '<p class="empty">No claim matches these filters.</p>';
+}
+$('#fSection').onchange = () => { try { localStorage.setItem('cs-section', section()); } catch (e) {} renderSummary(); render(); };
+['#fState', '#fLevel', '#fFlag', '#fSchema', '#fSort'].forEach(s => $(s).onchange = render);
+$('#q').oninput = render;
+renderSummary();
+render();
+
+{
+  const nF = inSection('state_finding').length, nM = inSection('mechanism').length;
+  $('#method').innerHTML = `<summary>How this was checked</summary><ul>
+  <li>Scope: the ${nF} findings filed under withdrawal or chronic / persistent in the 241 akathisia records (both schemas)${nM ? `, and the ${nM} mechanism chains tagged with either state` : ''}. Condition-inventory entries tagged with these states are not checked yet.</li>
+  <li>Inputs: the claim text and context as banked, and the PubMed title and abstract of each cited paper, taken from the project's own citation cache (ids as repaired by the earlier citation check). No OpenEvidence asks and no web access.</li>
+  <li>Seats: independent model readers with identical written instructions (<code>pathways/audit/claim-support-2026-10-16/JUDGE.md</code>), each batch or batch-slice in a fresh context; none saw another's answers. Findings: seat A Claude Sonnet 5.5 and seat B Claude Opus 5.5 — the same model family, so their agreement is weaker evidence than agreement across families; the batch seat B abstained on was re-read by seat C GLM 5.3 Flash, a different family. Mechanism chains: seat A and seat C — cross-family.</li>
+  <li>Reading: per paper, the lower of the seats' answers; per claim, its best-supported paper. "No after-stopping / long-term data" means every seat flagged every checked paper for lacking time-course data matching the state the claim was filed under.</li>
+  <li>Records are unchanged. Raw seat outputs, batches, the merged file and the report: <code>pathways/audit/claim-support-2026-10-16/</code>. Checked by <code>pathways/tools/test-claim-support.mjs</code>.</li></ul>`;
+}
+
+/* the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it */
+document.getElementById('theme').addEventListener('click', function(){
+  vaSetTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>

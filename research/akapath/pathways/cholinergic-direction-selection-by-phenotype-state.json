@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "cholinergic-direction-selection-by-phenotype-state",
+  "canonical_name": "Phenotype-contingent direction selection for the cholinergic lever: antimuscarinic, cholinomimetic, or neither",
+  "aliases": [
+    "cholinergic direction adjudication",
+    "muscarinic lever routing rule",
+    "state-gated cholinergic pharmacology",
+    "anticholinergic-versus-cholinomimetic decision rule"
+  ],
+  "one_line": "The cholinergic lever points in opposite directions across phenotypes - antimuscarinic for acute D2-blockade states, cholinomimetic for tardive deficit states, and pacing-only for anticholinergic-taper windows - and a state-gated routing rule prevents the cross-phenotype errors that make this the corpus's sharpest discriminator.",
+  "system": "cholinergic",
+  "secondary_systems": [
+    "dopaminergic",
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "basal_forebrain"
+  ],
+  "targets": [
+    {
+      "symbol": "CHRM1",
+      "name": "cholinergic receptor muscarinic 1",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Direction is state-dependent; the record is the adjudication rule, not a fixed modulation."
+    },
+    {
+      "symbol": "CHRM4",
+      "name": "cholinergic receptor muscarinic 4",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.6
+    },
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "The D2 occupancy/sensitivity state is the primary gate the rule reads."
+    }
+  ],
+  "mechanism": {
+    "molecular": "The same receptor population requires opposite modulation depending on the dopamine state: under acute D2 blockade, striatal ACh excess dominates and M1/M4 antagonism rebalances; under tardive supersensitivity, TAN D2-autoreceptor supersensitisation has driven ACh output down and M1/M4 agonism or AChE inhibition restores tone; under anticholinergic-taper windows, neither direction is correct and pacing is.",
+    "cellular": "The routing rule reads the striatal dopamine-acetylcholine operating point - the sign and direction of imbalance - rather than the symptom label.",
+    "circuit": "Correct direction selection keeps the modulatory layer opposed to the current dopamine-state error; wrong selection doubles the error (anticholinergic in tardive, cholinomimetic in acute ACh-excess states).",
+    "symptom": "Prevents the two canonical cross-phenotype errors: giving anticholinergics to a tardive patient (aggravation) and giving cholinomimetics to an acute ACh-excess patient (worsening); both errors present as 'treatment made it worse' and erode adherence.",
+    "chain": [
+      "Establish the D2 state: acute blockade versus supersensitivity versus taper window",
+      "Read the cholinergic pole: ACh excess (acute D2 blockade) versus ACh deficit (tardive) versus rebound window (taper)",
+      "Route: antagonism for ACh excess, deficit-gated restoration for ACh deficit, pacing-only for taper windows",
+      "Verify direction with the anticholinergic or cholinomimetic response probe before committing",
+      "Re-adjudicate at every state transition (switch, taper, conversion)"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate (routing decision); downstream effects depend on the routed lever",
+    "reversibility": "unknown",
+    "counter_argument": "The routing rule assumes the D2 state is knowable at the point of decision, but acute-versus-tardive attribution is often uncertain in practice, and mixed states (acute-on-tardive, parkinsonism-plus-akathisia coexistence) have no clean pole - the rule degrades exactly where it is most needed."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "In acute states the rule's main job is preventing the cholinomimetic error and confirming that antimuscarinic direction is correct - a modest but real ameliorator through error prevention."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "In tardive states the rule prevents the anticholinergic error - the corpus's most consequential cross-phenotype harm - and routes toward the deficit-gated restoration layer."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "In anticholinergic-taper windows the rule's output is 'neither lever' - pacing only - which prevents both reinstatement and premature cholinomimetic patching of the rebound."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Chronic states are the most likely to be mixed or misclassified; the rule's re-adjudication discipline and its honesty about mixed states add the most value exactly where the corpus is thinnest."
+    }
+  },
+  "interventions": [
+    {
+      "name": "State-gated cholinergic routing protocol",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Combines the D2-state stratification records, the anticholinergic and cholinomimetic response probes, and the BARS dissociation split into a pre-committed routing decision."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The routing rule is a synthesis of the corpus's own asymmetry table (anticholinergic helps acute, worsens tardive) plus the deficit-state cholinergic literature; no validation study exists.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.796Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misclassifying the D2 state routes the wrong direction and doubles the cholinergic error.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "mitigation": "Probe-verified direction before committing; re-adjudicate at transitions."
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "a2a-direction-selection-by-d2-occupancy-state",
+      "type": "redundant_with",
+      "note": "Structural sibling: the same state-gated direction-selection pattern applied to the adenosinergic lever; the two rules share the D2-state gate.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "htr2c-direction-selection-by-d2-occupancy-state",
+      "type": "redundant_with",
+      "note": "Second structural sibling in the serotonergic family.",
+      "confidence": 0.65
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "prerequisite_for",
+      "note": "The D2-sensitivity state is the primary gate the rule reads.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "anticholinergic-response-phenotype-probe",
+      "type": "downstream_of",
+      "note": "The probe is the rule's direction-verification instrument.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "cholinomimetic-response-phenotype-probe",
+      "type": "downstream_of",
+      "note": "The inverse probe verifies the cholinomimetic direction.",
+      "confidence": 0.65
+    },
+    {
+      "slug": "cholinergic-restoration-layer-tardive-akathisia",
+      "type": "downstream_of",
+      "note": "The tardive branch routes into the restoration layer.",
+      "confidence": 0.65
+    },
+    {
+      "slug": "muscarinic-receptor-antagonism",
+      "type": "downstream_of",
+      "note": "The acute branch routes into antimuscarinic therapy.",
+      "confidence": 0.65
+    },
+    {
+      "slug": "parkinsonism-akathisia-coexistence-direction-conflict",
+      "type": "same_final_common_path",
+      "note": "The mixed-state problem is shared; the coexistence record handles the dopaminergic pole, this rule the cholinergic pole.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "Serum anticholinergic activity (current muscarinic load)",
+    "Cholinomimetic and anticholinergic challenge responses",
+    "BARS subjective/motor split",
+    "D2-state stratification panel"
+  ],
+  "testable_predictions": [
+    "Routing errors (anticholinergic in tardive, cholinomimetic in acute ACh-excess) should predict symptom worsening within days, providing a natural test of the rule's discriminants.",
+    "Probe-verified direction selection should outperform symptom-label-based selection on BARS trajectories across state transitions.",
+    "The rule's error rate should concentrate in mixed states, quantifying where the discipline fails."
+  ],
+  "open_questions": [
+    "No validated bedside readout of the striatal dopamine-acetylcholine operating point exists; the rule runs on proxies.",
+    "How the rule should route true mixed states (acute-on-tardive) is unresolved."
+  ],
+  "differential_notes": "All four ratings are moderate because the record is a routing instrument whose value is error prevention. Tardive +2 and acute +2 carry the two canonical errors it prevents; chronic +2 because mixed and misclassified states concentrate there; withdrawal +1 because its branch output is 'neither lever'.",
+  "provenance": {
+    "created_at": "2026-08-27T22:25:18.945Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "gap-cholinergic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:25:18.945Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_cholinergic_direction_selection_by_phenotype_state",
+  "scores": {
+    "breadth_score": 25.9,
+    "confidence": 0.56,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 21.3,
+    "translational_readiness": 1.1,
+    "discovery_value": 20.2,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+1 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+1 C+2 | POS=7 NEG=0 breadth=3 raw=7x1.36=9.52 breadth_score=25.9 conf=0.56 evid=0.05(mechanistic_inference) contra=0 => composite=21.3 translational=1.1 discovery=20.2"
+  }
+}

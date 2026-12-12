@@ -1,0 +1,131 @@
+{
+  "id": "abca1-apoe-lipidation-microglial-homeostasis#c1",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "abca1-apoe-lipidation-microglial-homeostasis#c1",
+    "slug": "abca1-apoe-lipidation-microglial-homeostasis",
+    "verdict": "INSUFFICIENT",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "10.1038/s41593-019-0566-1",
+    "experiment_needed": "In aged and otherwise healthy microglia, manipulate apoE particle lipidation while matching apoE abundance and isoform. Measure cholesterol flux, triglyceride-rich droplets, lysosomal function, respiration and process dynamics. Demonstrate that changing lipidation precedes and reverses dysfunction rather than merely accompanying it.",
+    "also_in": [],
+    "stratum": "INSUFFICIENT|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Friendli",
+      "prompt_tokens": 1554,
+      "completion_tokens": 1374,
+      "reasoning_tokens": 22,
+      "billed_usd": 0.0007665,
+      "router_estimate_usd": 0.0009201,
+      "content_chars": 6470,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000767,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Poorly lipidated apoE particles have reduced cholesterol-acceptor capacity, so microglial membrane cholesterol efflux stalls; membranes stiffen, cholesterol crystallizes in lysosomes, and lysosomal dysfunction secondarily drives the homeostatic failure phenotype.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "A direct causal chain from lipidation state to lysosomal and membrane defects that would track lipidation manipulations with matched apoE abundance, and predicts reversibility when lipidation is restored.",
+        "fails_to_explain": "Why dysfunction would appear in microglia whose primary defect is inflammatory or energetic rather than cholesterol-handling; it says nothing about process dynamics independent of membrane biophysics.",
+        "kills": "Restoring lipidation with abundance and isoform matched fails to rescue lysosomal function or respiration, or dysfunction appears before any measurable change in cholesterol efflux.",
+        "experiment_prediction": "Manipulating lipidation first changes cholesterol flux and lysosomal readouts, and restoring lipidation reverses them; dysfunction follows lipidation change in time.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "ApoE lipidation is a readout, not a driver: an age-related transcriptional drift in lipid-handling genes (Abca1, Lxr targets, lipid droplet machinery) simultaneously lowers lipidation and impairs homeostasis, so both are downstream of a shared regulatory cause.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature"
+        ],
+        "explains": "The tight correlation between lipidation and dysfunction without requiring a causal efflux mechanism, and predicts that pushing lipidation alone will not rescue if the upstream regulator is untouched.",
+        "fails_to_explain": "Why lipidation manipulation would show any rescue in the experiment; it predicts only correlation, and offers no account of acute reversibility.",
+        "kills": "Artificially forcing lipidation (with abundance and isoform matched) rescues cholesterol flux, lysosomal function and respiration, which a pure correlation account forbids.",
+        "experiment_prediction": "Lipidation and dysfunction change together but manipulating lipidation alone neither precedes nor reverses dysfunction; rescue requires restoring the upstream transcriptional state.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Hypolipidated apoE fails to engage its signalling receptors (e.g. TREM2/REELIN-type pathways) in the correct conformation, so the defect is a receptor-signalling failure, not a cholesterol-flux failure; triglyceride droplets and lysosomal changes are secondary to altered phagocytic and trophic signalling.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Process-dynamics and surveillance deficits that cholesterol-flux accounts handle poorly, since signalling competence and lipid-acceptor capacity can dissociate.",
+        "fails_to_explain": "Cell-autonomous metabolic readouts (respiration, intracellular droplets) that should be insensitive to receptor signalling; predicts these change late or not at all.",
+        "kills": "Respiration and cholesterol flux change in lockstep with lipidation even when receptor engagement is pharmacologically blocked or genetically ablated.",
+        "experiment_prediction": "Lipidation manipulation alters process dynamics and phagocytic signalling first; metabolic and lysosomal readouts follow later or only partially, and receptor blockade occludes any lipidation effect.",
+        "incompatible_with": [
+          "M1",
+          "M5"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The relevant variable is not lipidation per se but the timing/rhythm of apoE particle turnover: poorly lipidated particles are cleared or exchanged abnormally fast, creating oscillatory mismatch between cholesterol delivery and demand, and dysfunction is an entrainment failure of this flux rhythm.",
+        "level": "network-timing",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Why static measures of lipidation correlate imperfectly with dysfunction and why the phenotype is age-dependent: cumulative phase drift in a dynamic flux cycle rather than a fixed biochemical deficit.",
+        "fails_to_explain": "Acute, non-rhythmic components of the phenotype and any steady-state biochemical defects that persist under constant conditions without flux oscillation.",
+        "kills": "Clamping flux at a constant (non-oscillating) rate with matched lipidation reproduces the full dysfunction, showing rhythm contributes nothing, or dysfunction is fully rescued by constant flux.",
+        "experiment_prediction": "Lipidation manipulation shifts the phase and amplitude of cholesterol-flux oscillations before any steady-state defect appears; dysfunction tracks the phase drift, and restoring phase relationships reverses it.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M5",
+        "statement": "A published-adjacent competitor: microglial dysfunction in ageing is driven primarily by non-neural systemic factors (plasma lipid milieu, peripheral inflammatory tone) that alter apoE lipidation and microglial state in parallel; the cell-autonomous lipidation axis is a bystander.",
+        "level": "non-neural",
+        "components": [
+          "temporal signature"
+        ],
+        "explains": "Why dysfunction appears in otherwise healthy aged tissue and why it correlates with lipidation without any intrinsic microglial defect being necessary.",
+        "fails_to_explain": "Cell-autonomous rescue: if the experiment's manipulations are confined to microglia and still reverse dysfunction, the systemic account has no role left.",
+        "kills": "Microglia-intrinsic lipidation manipulation, in a fixed systemic environment, both precedes and reverses the dysfunction.",
+        "experiment_prediction": "Isolated microglia with manipulated lipidation show no primary defect; dysfunction only appears when systemic factors are present, and lipidation changes track the systemic milieu rather than the manipulation.",
+        "incompatible_with": [
+          "M1",
+          "M3",
+          "M4"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Poorly lipidated apoE particles have reduced cholesterol-acceptor capacity, so microglial membrane cholesterol efflux stalls; membranes stiffen, cholesterol crystallizes in lysosomes, and lysosomal dysfunction secondarily drives the homeostatic failure phenotype.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"A direct causal chain from lipidation state to lysosomal and membrane defects that would track lipidation manipulations with matched apoE abundance, and predicts reversibility when lipidation is restored.\",\n      \"fails_to_explain\": \"Why dysfunction would appear in microglia whose primary defect is inflammatory or energetic rather than cholesterol-handling; it says nothing about process dynamics independent of membrane biophysics.\",\n      \"kills\": \"Restoring lipidation with abundance and isoform matched fails to rescue lysosomal function or respiration, or dysfunction appears before any measurable change in cholesterol efflux.\",\n      \"experiment_prediction\": \"Manipulating lipidation first changes cholesterol flux and lysosomal readouts, and restoring lipidation reverses them; dysfunction follows lipidation change in time.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"ApoE lipidation is a readout, not a driver: an age-related transcriptional drift in lipid-handling genes (Abca1, Lxr targets, lipid droplet machinery) simultaneously lowers lipidation and impairs homeostasis, so both are downstream of a shared regulatory cause.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\"],\n      \"explains\": \"The tight correlation between lipidation and dysfunction without requiring a causal efflux mechanism, and predicts that pushing lipidation alone will not rescue if the upstream regulator is untouched.\",\n      \"fails_to_explain\": \"Why lipidation manipulation would show any rescue in the experiment; it predicts only correlation, and offers no account of acute reversibility.\",\n      \"kills\": \"Artificially forcing lipidation (with abundance and isoform matched) rescues cholesterol flux, lysosomal function and respiration, which a pure correlation account forbids.\",\n      \"experiment_prediction\": \"Lipidation and dysfunction change together but manipulating lipidation alone neither precedes nor reverses dysfunction; rescue requires restoring the upstream transcriptional state.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Hypolipidated apoE fails to engage its signalling receptors (e.g. TREM2/REELIN-type pathways) in the correct conformation, so the defect is a receptor-signalling failure, not a cholesterol-flux failure; triglyceride droplets and lysosomal changes are secondary to altered phagocytic and trophic signalling.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Process-dynamics and surveillance deficits that cholesterol-flux accounts handle poorly, since signalling competence and lipid-acceptor capacity can dissociate.\",\n      \"fails_to_explain\": \"Cell-autonomous metabolic readouts (respiration, intracellular droplets) that should be insensitive to receptor signalling; predicts these change late or not at all.\",\n      \"kills\": \"Respiration and cholesterol flux change in lockstep with lipidation even when receptor engagement is pharmacologically blocked or genetically ablated.\",\n      \"experiment_prediction\": \"Lipidation manipulation alters process dynamics and phagocytic signalling first; metabolic and lysosomal readouts follow later or only partially, and receptor blockade occludes any lipidation effect.\",\n      \"incompatible_with\": [\"M1\", \"M5\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The relevant variable is not lipidation per se but the timing/rhythm of apoE particle turnover: poorly lipidated particles are cleared or exchanged abnormally fast, creating oscillatory mismatch between cholesterol delivery and demand, and dysfunction is an entrainment failure of this flux rhythm.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Why static measures of lipidation correlate imperfectly with dysfunction and why the phenotype is age-dependent: cumulative phase drift in a dynamic flux cycle rather than a fixed biochemical deficit.\",\n      \"fails_to_explain\": \"Acute, non-rhythmic components of the phenotype and any steady-state biochemical defects that persist under constant conditions without flux oscillation.\",\n      \"kills\": \"Clamping flux at a constant (non-oscillating) rate with matched lipidation reproduces the full dysfunction, showing rhythm contributes nothing, or dysfunction is fully rescued by constant flux.\",\n      \"experiment_prediction\": \"Lipidation manipulation shifts the phase and amplitude of cholesterol-flux oscillations before any steady-state defect appears; dysfunction tracks the phase drift, and restoring phase relationships reverses it.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M5\",\n      \"statement\": \"A published-adjacent competitor: microglial dysfunction in ageing is driven primarily by non-neural systemic factors (plasma lipid milieu, peripheral inflammatory tone) that alter apoE lipidation and microglial state in parallel; the cell-autonomous lipidation axis is a bystander.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"temporal signature\"],\n      \"explains\": \"Why dysfunction appears in otherwise healthy aged tissue and why it correlates with lipidation without any intrinsic microglial defect being necessary.\",\n      \"fails_to_explain\": \"Cell-autonomous rescue: if the experiment's manipulations are confined to microglia and still reverse dysfunction, the systemic account has no role left.\",\n      \"kills\": \"Microglia-intrinsic lipidation manipulation, in a fixed systemic environment, both precedes and reverses the dysfunction.\",\n      \"experiment_prediction\": \"Isolated microglia with manipulated lipidation show no primary defect; dysfunction only appears when systemic factors are present, and lipidation changes track the systemic milieu rather than the manipulation.\",\n      \"incompatible_with\": [\"M1\", \"M3\", \"M4\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:07:18.264Z"
+}

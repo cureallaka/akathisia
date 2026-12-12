@@ -1,0 +1,727 @@
+{
+ "patch_version": "1.0",
+ "compound": "Obefazimod (ABX464)",
+ "add_nodes": [
+  {
+   "id": "pn_pik3r2",
+   "label": "PIK3R2 (PI3K regulatory subunit p85beta)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:O00459",
+   "xrefs": {
+    "HGNC": "HGNC:8980"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Direct miR-124-5p 3'UTR target validated by luciferase in macrophages; a second effector arm of miR-124 parallel to the STAT3 arm already in the graph."
+  },
+  {
+   "id": "pn_pi3k",
+   "label": "PI3K/Akt signaling",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Suppressed when PIK3R2 falls; drives proinflammatory cytokine output and opposes M2 polarization."
+  },
+  {
+   "id": "pn_m2",
+   "label": "M2 (anti-inflammatory) macrophage polarization",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Promoted via miR-124-5p->PIK3R2->PI3K/Akt suppression; demonstrated with ABX464 as comparator."
+  },
+  {
+   "id": "pn_hivrna",
+   "label": "Rev-mediated nuclear export of unspliced HIV-1 RNA",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "ABX464-CBC enhances splicing of viral RNA and blocks Rev-mediated export of unspliced HIV transcripts; the proximate antiviral mechanism visualized by single-molecule HIV RNA imaging."
+  },
+  {
+   "id": "pn_akr",
+   "label": "Predicted nematode aldo-keto reductase (HCON_00074590, H. contortus)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In-silico/thermal-proteome-profiling-predicted target in a parasitic nematode; NOT validated, non-human, unrelated to the human CBC/miR-124 mechanism."
+  },
+  {
+   "id": "pn_nemat",
+   "label": "Nematocidal activity (C. elegans, H. contortus)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Whole-organism killing of C. elegans and H. contortus; moderate activity against Ancylostoma/Heligmosomoides/Strongyloides."
+  },
+  {
+   "id": "pn_anthel",
+   "label": "Anthelmintic / veterinary nematode infection (investigational, repurposing)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Drug-repurposing candidate (Pandemic Response Box hit); preclinical only, distinct mechanism from the human indication."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p17",
+   "source": "n_mir124",
+   "target": "pn_pik3r2",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "direct miR-124-5p 3'UTR binding confirmed by luciferase reporter"
+   },
+   "condition": {
+    "applies_when": "macrophages",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse/human",
+    "system": "macrophage culture (ABX464 as comparator miR-124 inducer)",
+    "citations": [
+     {
+      "id": "PMID:40553443",
+      "title": "Novel Small-Molecule miR-124 Inducer Acts as \"A Physiological Brake\" of Inflammation in Ulcerative Colitis by Targeting the PIK3R2/PI3K/Akt Axis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ABX464 raised macrophage miR-124 in vitro and in vivo (less potently than the study's lead FHND5032); the PIK3R2 target was validated in that shared system."
+  },
+  {
+   "id": "p18",
+   "source": "pn_pik3r2",
+   "target": "pn_pi3k",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "always",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse/human",
+    "system": "macrophage culture",
+    "citations": [
+     {
+      "id": "PMID:40553443",
+      "title": "Novel Small-Molecule miR-124 Inducer Acts as \"A Physiological Brake\" of Inflammation in Ulcerative Colitis by Targeting the PIK3R2/PI3K/Akt Axis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "p85beta is a PI3K regulatory subunit; its miR-124-mediated loss suppresses PI3K/Akt."
+  },
+  {
+   "id": "p19",
+   "source": "pn_pi3k",
+   "target": "pn_m2",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "always",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "DSS colitis macrophages",
+    "citations": [
+     {
+      "id": "PMID:40553443",
+      "title": "Novel Small-Molecule miR-124 Inducer Acts as \"A Physiological Brake\" of Inflammation in Ulcerative Colitis by Targeting the PIK3R2/PI3K/Akt Axis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Suppressing PI3K/Akt promotes M2 polarization."
+  },
+  {
+   "id": "p20",
+   "source": "pn_pi3k",
+   "target": "n_cytdn",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "always",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "DSS colitis macrophages",
+    "citations": [
+     {
+      "id": "PMID:40553443",
+      "title": "Novel Small-Molecule miR-124 Inducer Acts as \"A Physiological Brake\" of Inflammation in Ulcerative Colitis by Targeting the PIK3R2/PI3K/Akt Axis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PI3K/Akt drives proinflammatory cytokines; its miR-124-mediated suppression lowers them, converging on the existing cytokine-down node."
+  },
+  {
+   "id": "p21",
+   "source": "pn_m2",
+   "target": "n_inflam",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "colitis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "DSS-induced colitis (ABX464 comparator)",
+    "citations": [
+     {
+      "id": "PMID:40553443",
+      "title": "Novel Small-Molecule miR-124 Inducer Acts as \"A Physiological Brake\" of Inflammation in Ulcerative Colitis by Targeting the PIK3R2/PI3K/Akt Axis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "M2 shift restores barrier/colon length; ABX464 was the benchmarked comparator."
+  },
+  {
+   "id": "p22",
+   "source": "n_cbc",
+   "target": "pn_hivrna",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "retained viral RNA is massively spliced while normal cellular splicing is unaffected"
+   },
+   "condition": {
+    "applies_when": "HIV-infected cells",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "human/humanized mouse",
+    "system": "humanized mouse models, PBMC, single-molecule HIV RNA imaging",
+    "citations": [
+     {
+      "id": "PMID:25889234",
+      "title": "Long Lasting Control of Viral Rebound With a New Drug ABX464 Targeting Rev - Mediated Viral RNA Biogenesis",
+      "year": 2015
+     },
+     {
+      "id": null,
+      "title": "Both anti-inflammatory and antiviral properties of novel drug candidate ABX464 are mediated by modulation of RNA splicing",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ABX464-CBC prevents Rev-mediated nuclear export of unspliced HIV-1 transcripts, the proximate antiviral step."
+  },
+  {
+   "id": "p23",
+   "source": "pn_hivrna",
+   "target": "n_hiv",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "HIV infection",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "humanized mouse",
+    "system": "HIV-infected humanized mice",
+    "citations": [
+     {
+      "id": "PMID:25889234",
+      "title": "Long Lasting Control of Viral Rebound With a New Drug ABX464 Targeting Rev - Mediated Viral RNA Biogenesis",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Blocked export of unspliced RNA compromises infectious particle production and gave a long-lasting post-treatment effect in humanized mice."
+  },
+  {
+   "id": "p24",
+   "source": "n_cmpd",
+   "target": "pn_akr",
+   "type": "binds",
+   "sign": 0,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "predicted only (TPP + in-silico docking), not biochemically validated"
+   },
+   "condition": {
+    "applies_when": "nematode",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "nematode (in silico)",
+    "system": "thermal proteome profiling + structure prediction/docking",
+    "citations": [
+     {
+      "id": "PMID:38134663",
+      "title": "Structure Activity Relationship and Target Prediction for ABX464 Analogues in Caenorhabditis Elegans",
+      "year": 2023
+     },
+     {
+      "id": "PMID:38295619",
+      "title": "Structure-activity relationship and target investigation of 2-aryl quinolines with nematocidal activity",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Predicted aldo-keto reductase HCON_00074590 in H. contortus; speculative, non-human."
+  },
+  {
+   "id": "p25",
+   "source": "pn_akr",
+   "target": "pn_nemat",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "nematode",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "nematode",
+    "system": "inferred from target prediction",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E6/inferred: link from the predicted AKR target to the observed nematocidal phenotype is hypothetical; mechanism of nematode killing remains unconfirmed."
+  },
+  {
+   "id": "p26",
+   "source": "n_cmpd",
+   "target": "pn_nemat",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "nematode exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "nematode",
+    "system": "whole-organism C. elegans and H. contortus assays",
+    "citations": [
+     {
+      "id": "PMID:38134663",
+      "title": "Structure Activity Relationship and Target Prediction for ABX464 Analogues in Caenorhabditis Elegans",
+      "year": 2023
+     },
+     {
+      "id": null,
+      "title": "Biotransformation of obefazimod, a novel potential anthelmintic, in sheep and the target nematode Haemonchus contortus",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Observed nematocidal activity independent of target identity."
+  },
+  {
+   "id": "p27",
+   "source": "n_cmpd",
+   "target": "pn_anthel",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "veterinary nematode infection (investigational)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "nematode/ex vivo",
+    "system": "whole-organism assays + ovine liver biotransformation",
+    "citations": [
+     {
+      "id": null,
+      "title": "Biotransformation of obefazimod, a novel potential anthelmintic, in sheep and the target nematode Haemonchus contortus",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical repurposing only; 13 phase I/II metabolites characterized in sheep and H. contortus."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p8",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E1",
+   "reason": "A placebo-controlled, double-blind, parallel-group phase 2a RCT in active RA (inadequate responders to MTX/anti-TNF) was identified; design-based grade is E1.",
+   "citations": [
+    {
+     "id": "PMID:35641124",
+     "title": "Safety and efficacy of the miR-124 upregulator ABX464 (obefazimod, 50 and 100 mg per day) in patients with active rheumatoid arthritis and inadequate response to methotrexate and/or anti-TNFalpha therapy: a placebo-controlled phase II study",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p8",
+   "field": "evidence.citations",
+   "from": "[Brillante 2024 review]",
+   "to": "[Deschamps/Abivax phase II RA RCT PMID:35641124]",
+   "reason": "Replace the review citation with the primary RCT. Efficacy was limited and the RA program was not advanced to phase 3; the treats edge is retained as 'investigational' with that caveat.",
+   "citations": [
+    {
+     "id": "PMID:35641124",
+     "title": "Safety and efficacy of the miR-124 upregulator ABX464 (obefazimod, 50 and 100 mg per day) in patients with active rheumatoid arthritis and inadequate response to methotrexate and/or anti-TNFalpha therapy: a placebo-controlled phase II study",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E1",
+   "reason": "The COVID-19 use is backed by the miR-AGE randomized, double-blind, placebo-controlled trial; design-based grade E1.",
+   "citations": [
+    {
+     "id": "PMID:37781656",
+     "title": "ABX464 (obefazimod) for patients with COVID-19 at risk for severe disease: miR-AGE, a randomized, double-blind placebo-controlled trial",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "evidence.citations",
+   "from": "[Brillante 2024 review]",
+   "to": "[miR-AGE RCT PMID:37781656]",
+   "reason": "Cite the primary RCT; it did not establish clinical benefit, so the treats edge stays 'investigational/negative'.",
+   "citations": [
+    {
+     "id": "PMID:37781656",
+     "title": "ABX464 (obefazimod) for patients with COVID-19 at risk for severe disease: miR-AGE, a randomized, double-blind placebo-controlled trial",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "e28",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E1",
+   "reason": "A phase 2 randomized controlled study in treatment-naive HIV showed a viral-load reduction signal (mainly at the highest dose), providing RCT-level support for antiviral activity (in addition to the E2 reservoir substudy and E3 humanized-mouse mechanism).",
+   "citations": [
+    {
+     "id": "PMID:28507108",
+     "title": "Safety, Pharmacokinetics, and Antiviral Activity of a Novel HIV Antiviral, ABX464, in Treatment-Naive HIV-Infected Subjects in a Phase 2 Randomized, Controlled Study",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "e28",
+   "field": "evidence.citations",
+   "from": "[Moron-Lopez 2022; Vautrin 2019; Bernal 2023]",
+   "to": "[Moron-Lopez 2022; Vautrin 2019; Bernal 2023; phase 2 RCT PMID:28507108; mechanism Campos 2015 PMID:25889234]",
+   "reason": "Add the treatment-naive phase 2 antiviral RCT and the foundational Rev/CBC mechanism paper. Caveat retained: the phase IIa treatment-interruption study showed no delay in rebound, so durable reservoir benefit is unproven.",
+   "citations": [
+    {
+     "id": "PMID:28507108",
+     "title": "Safety, Pharmacokinetics, and Antiviral Activity of a Novel HIV Antiviral, ABX464, in Treatment-Naive HIV-Infected Subjects in a Phase 2 Randomized, Controlled Study",
+     "year": 2017
+    },
+    {
+     "id": "PMID:25889234",
+     "title": "Long Lasting Control of Viral Rebound With a New Drug ABX464 Targeting Rev - Mediated Viral RNA Biogenesis",
+     "year": 2015
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "evidence.citations",
+   "from": "[Chebli 2017 IL-22 paper]",
+   "to": "[Chebli 2017; macrophage RNA-seq dataset PMID:29039845]",
+   "reason": "Add the ABX464 activated-macrophage RNA-sequencing data descriptor as supporting transcriptomic evidence for the macrophage/cytokine effect.",
+   "citations": [
+    {
+     "id": "PMID:29039845",
+     "title": "RNA sequencing analysis of activated macrophages treated with the anti-HIV ABX464 in intestinal inflammation",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior patch — 'no computational docking study for obefazimod'",
+   "detail": "That negative is now partially wrong: in-silico docking/thermal-proteome-profiling target prediction exists (PMID:38134663, PMID:38295619), but ONLY in nematodes (predicted aldo-keto reductase HCON_00074590). No docking/binding study against any HUMAN receptor, enzyme, channel or transporter was found; the human off-target panel remains empty."
+  },
+  {
+   "topic": "CORRECTION to prior patch — RA and COVID indications",
+   "detail": "Previously graded E2 with null citations; now upgraded to E1 primary RCTs (PMID:35641124 RA; PMID:37781656 COVID miR-AGE). Both trials did not establish robust efficacy and neither program advanced on that indication."
+  },
+  {
+   "topic": "Human off-target receptor/enzyme/channel affinity (Ki/IC50/EC50), CYP/hERG",
+   "detail": "Re-searched alongside these 15 papers; still no human off-target binding/potency data. The only non-CBC molecular target anywhere in the literature is a PREDICTED nematode aldo-keto reductase, not a human target."
+  },
+  {
+   "topic": "Neurotransmitter synthesis/degradation enzymes and hormone levels for obefazimod",
+   "detail": "None of the 15 papers measured neurotransmitter enzymes or hormones; the neuropsychiatric/HPA branch from the prior patch remains inferred (E6) from miR-124 biology only."
+  },
+  {
+   "topic": "Mucormycosis (PMID:41706727) and C. difficile (PMID:39671442) antiviral-repurposing screens",
+   "detail": "Title-only; could not confirm ABX464/obefazimod is among the screened compounds, so no edge added. If ABX464 is included, it would at most support an antifungal/antibacterial repurposing node at E4-E5."
+  },
+  {
+   "topic": "Russian/Eastern-European peptide-bioregulator literature",
+   "detail": "Re-confirmed negative and categorically inapplicable; obefazimod is a Western synthetic quinoline, and the newly surfaced non-Western work is Czech anthelmintic pharmacology (Lochman/Rychla/Sterbova), not peptide-bioregulator gerontology."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "35641124",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary placebo-controlled phase 2a RA RCT; upgrades the RA indication edge p8 from E2(null) to E1. Efficacy limited; program not advanced."
+  },
+  {
+   "pmid": "37781656",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "miR-AGE RCT in COVID-19; upgrades COVID edge p10 to E1. Confirms single-miR-124/cytokine mechanism; did not establish benefit."
+  },
+  {
+   "pmid": "28507108",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Phase 2 RCT in treatment-naive HIV with a viral-load reduction signal; strengthens HIV treats edge e28 to E1."
+  },
+  {
+   "pmid": "42020481",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Biotransformation (13 metabolites) in SHEEP and H. contortus only; species-specific metabolism not transferable to the human mechanism graph. Cited as supporting context on the anthelmintic branch (p27) but adds no human node."
+  },
+  {
+   "pmid": "38134663",
+   "used": true,
+   "access": "retrieved",
+   "reason": "SAR + TPP/in-silico target prediction in C. elegans; supports anthelmintic branch (p24/p26) and the predicted nematode AKR target. Graded E5 for prediction, E4 for whole-organism activity."
+  },
+  {
+   "pmid": "25889234",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Primary mechanism paper: ABX464 blocks Rev-mediated export of unspliced HIV RNA via CBC; adds the HIV Rev/RNA-export branch (p22/p23) and supports e28. E3 (humanized mice) + E4."
+  },
+  {
+   "pmid": "37129565",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of obefazimod in UC; not primary evidence, nothing it adds beyond cited trials."
+  },
+  {
+   "pmid": "26215448",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Commentary/'news and views' on the Campos paper; proposes an alternative explanation for the durable antiviral effect but presents no primary data."
+  },
+  {
+   "pmid": "42322247",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of obefazimod clinical development in Crohn's; not primary. Crohn's indication node (pn_cd) already present."
+  },
+  {
+   "pmid": "38295619",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "2-aryl quinoline SAR predicting aldo-keto reductase HCON_00074590 as ABX464 nematode target; co-supports predicted-target edge p24 (E5)."
+  },
+  {
+   "pmid": "29039845",
+   "used": true,
+   "access": "title_only",
+   "reason": "Primary RNA-seq data descriptor of ABX464-treated activated macrophages; added as supporting transcriptomic citation to the macrophage/cytokine edge e15 (E4)."
+  },
+  {
+   "pmid": "40553443",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Validates miR-124-5p->PIK3R2->PI3K/Akt->M2 axis with ABX464 as the benchmarked miR-124-inducing comparator; adds a new effector branch (p17-p21). E4/E3."
+  },
+  {
+   "pmid": "41642459",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review on miRNAs/ferroptosis in IBD; not primary evidence and no obefazimod-specific ferroptosis data confirmable."
+  },
+  {
+   "pmid": "41706727",
+   "used": false,
+   "access": "title_only",
+   "reason": "Mucormycosis antiviral-repurposing screen; cannot confirm ABX464 is among screened agents from title alone — no edge added."
+  },
+  {
+   "pmid": "39671442",
+   "used": false,
+   "access": "title_only",
+   "reason": "C. difficile antiviral-repurposing screen; cannot confirm ABX464 inclusion from title alone — no edge added."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

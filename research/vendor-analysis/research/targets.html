@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Target Browser — reverse index</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05); --node:#1c1c18;
+  --warn:#fab219; --crit:#f07070;
+  --pos:#46b98c; --neg:#ec6a74; --neu:#8d8d85; --flag:#e0a526; --p2:#4fc3dc;
+  --k-mol:#e3a052; --k-tgt:#5d9ce6; --k-sig:#a97fd1; --k-nuc:#45b5a0; --k-cel:#6fb56b;
+  --k-tis:#c2b55a; --k-phe:#d97fa8; --k-cli:#8a9bd8; --k-adv:#e15d5d; --k-ph:#77776f;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04); --node:#ffffff;
+  --warn:#9a6700; --crit:#c02626;
+  --pos:#18845a; --neg:#c42b3c; --neu:#8a8a83; --flag:#a86b00; --p2:#0e7c93;
+  --k-mol:#c77a1e; --k-tgt:#2f73c9; --k-sig:#8455b8; --k-nuc:#1d8f7b; --k-cel:#3f8f3c;
+  --k-tis:#948515; --k-phe:#b8467c; --k-cli:#5065b8; --k-adv:#c23030; --k-ph:#8a8a83;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+/* <mark> wraps every occurrence of the current search term in the list and the detail panel */
+mark{background:rgba(250,178,25,.38);color:inherit;border-radius:2px;padding:0 1px}
+:root[data-theme="light"] mark{background:rgba(154,103,0,.25)}
+.hypban{font-size:12px;line-height:1.5;padding:6px 12px;border-radius:8px;border:1px solid var(--warn);color:var(--warn);flex:none}
+.hypban b{font-weight:700}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);flex:1;min-height:0}
+#list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+#lq{margin:12px 12px 6px;cursor:text}
+#lq::placeholder{color:var(--muted)}
+#lctl{display:flex;align-items:center;gap:6px;padding:0 12px 6px;flex-wrap:wrap}
+#lcount{font-size:11.5px;color:var(--muted);padding:0 14px 6px}
+#litems{overflow-y:auto;padding:0 6px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grp{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:14px 8px 4px}
+.it{display:flex;gap:8px;align-items:center;padding:3px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+.it:hover{background:var(--hover)}
+.it.on{background:var(--chip);font-weight:600}
+.it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .gr{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.it.idl .nm{color:var(--muted)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;flex:none;vertical-align:baseline}
+#side{border-left:0;background:var(--panel);overflow-y:auto;padding:16px 18px 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.k{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 6px}
+.k:first-child{margin-top:2px}
+h2{font-size:16px;font-weight:650;line-height:1.3;margin:0 0 2px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;margin:12px 0 0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.txt{font-size:13.5px;line-height:1.6}
+.small{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+.note code{font-size:11px}
+.al{display:inline-flex;align-items:center;gap:5px}
+.al.warn{color:var(--warn)}
+.al.crit{color:var(--crit)}
+.pill{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--ink2);line-height:20px;white-space:nowrap}
+.pill.ak{border:1px solid var(--warn);color:var(--warn);cursor:help}
+.pill.dir{border:1px solid var(--p2);color:var(--p2);cursor:help}
+.pill.out{border:1px solid var(--line);cursor:help}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:12px;max-width:520px}
+.bars .b{height:7px;border-radius:4px;background:var(--ink2);opacity:.55}
+#sidectl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px;font-size:13px}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer;padding:0 4px}
+label.chk input{height:auto;margin:0}
+.cmp{margin:8px 0 12px;padding:8px 10px 6px;border:1px solid var(--line);border-radius:9px}
+.cmp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cmp-h a{font-weight:600;text-decoration:none}
+.cmp-h a:hover{text-decoration:underline}
+.cmp-h .vend{color:var(--muted);font-size:12px;margin-left:auto;text-align:right}
+.eds{margin-top:5px;display:grid;gap:3px}
+.ed{font-size:12.5px;color:var(--ink2);line-height:1.45}
+.ed .g{font-weight:600;color:var(--ink)}
+.ed .via{color:var(--muted)}
+.ed.ret{text-decoration:line-through;opacity:.65}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+details{margin:8px 0;font-size:13px}
+details summary{cursor:pointer;color:var(--ink2)}
+ul.plain{margin:0;padding-left:18px;font-size:13px}
+ul.plain li{margin:3px 0}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#list{border-right:none;border-bottom:1px solid var(--line);max-height:45vh}}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <h1>Target Browser</h1>
+  <span class="sub" id="hdr"></span>
+  <div class="tools">
+    <button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="hypban"><b>HYPOTHESIS LANE</b> — mechanism research only; not evidence and not treatment guidance. Nothing here is a reason for any person to start, stop or change a medication.</div>
+<div class="wrap">
+  <aside id="list">
+    <input id="lq" type="search" placeholder="Search targets, ids, compounds" aria-label="Filter targets" autocomplete="off" spellcheck="false">
+    <div id="lctl">
+      <select id="sortSel" aria-label="Sort targets" title="Compounds: most compounds first · Evidence mix: human/animal-weighted edge count (E1×6, E2×3, E3×1) first · Name">
+        <option value="cpd">Sort: compounds</option>
+        <option value="ev">Sort: evidence mix</option>
+        <option value="nm">Sort: name</option>
+      </select>
+    </div>
+    <div id="lcount"></div>
+    <div id="litems"></div>
+  </aside>
+  <div id="side"></div>
+</div>
+<script src="pathways/data/targets.js"></script>
+<script>
+'use strict';
+const T = window.PATHWAYS_TARGETS || { generated: null, counts: {}, targets: [], labelOnly: [] };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]));
+const TYPE_TXT = t => String(t || '').replace(/_/g, ' ');
+// merged targets carry key "fam|CURIE"; label-only groups "fam|~label" (idless, never identity merges)
+const isIdless = k => String(k || '').includes('|~');
+const KIND_GROUP = { target_protein: 'tgt', enzyme: 'sig', kinase: 'sig', transducer: 'sig', gene: 'nuc' };
+const KG_NAME = { tgt: 'Receptor / molecular target', sig: 'Enzyme / kinase / transducer', nuc: 'Gene (expression)' };
+const KG_COLOR = { tgt: 'var(--k-tgt)', sig: 'var(--k-sig)', nuc: 'var(--k-nuc)' };
+const GRADE_TXT = { E1: 'human RCT/meta-analysis', E2: 'human mechanistic', E3: 'in vivo animal', E4: 'in vitro', E5: 'computational', E6: 'inferred', E0: 'unverified vendor claim' };
+const EV_ORDER = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E0'];
+const evScore = t => (t.ev.E1 || 0) * 6 + (t.ev.E2 || 0) * 3 + (t.ev.E3 || 0); // evidence-mix sort weight: human/animal first
+const DIRECT = new Set(['E1', 'E2', 'E3']);
+
+/* ---------- theme (same toggle/palette family as the other pages) ---------- */
+// the theme is set in the head by the shared block ('va-theme': dark unless the reader chose light, the same on
+// every page); the toggle stores the choice for all of them
+$('#thm').onclick = () => vaSetTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- id links (same targets as pathways.html idLink) ---------- */
+function idLink(curie) {
+  if (!curie) return '';
+  const s = String(curie).trim(), m = s.match(/^([A-Za-z_]+):(.+)$/);
+  if (!m) return esc(s);
+  let [, p, v] = m; const P = p.toUpperCase();
+  let url = null;
+  if (P === 'PUBCHEM') url = 'https://pubchem.ncbi.nlm.nih.gov/compound/' + encodeURIComponent(v.replace(/^CID:?/i, ''));
+  else if (P === 'CHEBI') url = 'https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:' + encodeURIComponent(v.replace(/^CHEBI:/i, ''));
+  else if (P === 'UNIPROT') url = 'https://www.uniprot.org/uniprotkb/' + encodeURIComponent(v);
+  else if (P === 'HGNC') url = 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:' + encodeURIComponent(v.replace(/^HGNC:/i, ''));
+  else if (P === 'GO') url = 'https://amigo.geneontology.org/amigo/term/GO:' + encodeURIComponent(v);
+  else if (P === 'GTOPDB') url = 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=' + encodeURIComponent(v);
+  else if (P === 'DRUGBANK') url = 'https://go.drugbank.com/drugs/' + encodeURIComponent(v);
+  return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s) + '</a>' : esc(s);
+}
+
+/* ---------- search highlighting (escape first, then <mark> the matches) ---------- */
+let LQ = '';
+const escQ = () => LQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hl = s => { s = esc(s); return LQ && s ? s.replace(new RegExp(escQ(), 'gi'), m => '<mark>' + m + '</mark>') : s; };
+
+/* ---------- state ---------- */
+let sel = null; // { t: 'merged' | 'idless', key }
+let dirOnly = false;
+const findKey = key => { if (isIdless(key)) { const lo = T.labelOnly.find(x => x.key === key); return lo ? { t: 'idless', o: lo, key } : null; } const t = T.targets.find(x => x.key === key); return t ? { t: 'merged', o: t, key } : null; };
+const hasDirect = c => (c.edges || []).some(e => DIRECT.has(e.grade));
+
+/* ---------- left list ---------- */
+function renderList() {
+  const q = LQ;
+  const merged = T.targets.filter(t => !q || t.srch.includes(q));
+  const s = $('#sortSel').value;
+  if (s === 'cpd') merged.sort((a, b) => b.nCompounds - a.nCompounds || a.label.localeCompare(b.label));
+  else if (s === 'ev') merged.sort((a, b) => evScore(b) - evScore(a) || b.nCompounds - a.nCompounds || a.label.localeCompare(b.label));
+  else merged.sort((a, b) => a.label.localeCompare(b.label) || b.nCompounds - a.nCompounds);
+  const idless = T.labelOnly.filter(l => !q || (l.label + ' ' + l.kind + ' ' + l.fam + ' ' + l.compounds.map(c => c.name + ' ' + c.id).join(' ')).toLowerCase().includes(q));
+  let html = '';
+  for (const t of merged) {
+    html += `<div class="it${sel && sel.t === 'merged' && sel.key === t.key ? ' on' : ''}" data-k="${esc(t.key)}" title="${esc(t.kind + (t.primary_id ? ' · ' + t.primary_id : ''))}">` +
+      `<span class="sw" style="background:${KG_COLOR[KIND_GROUP[t.kind]] || 'var(--k-ph)'}"></span>` +
+      `<span class="nm">${hl(t.label)}</span>` +
+      `<span class="gr">${t.nCompounds}cpd${t.akN ? ' · ak' : ''}</span></div>`;
+  }
+  if (idless.length) {
+    html += `<div class="grp">Label-only nodes — not merged (${idless.length} group${idless.length === 1 ? '' : 's'})</div>`;
+    for (const l of idless) {
+      html += `<div class="it idl${sel && sel.t === 'idless' && sel.key === l.key ? ' on' : ''}" data-k="${esc(l.key)}" title="${esc('idless: no usable CURIE on the node; label text alone never joins mechanism nodes')}">` +
+        `<span class="sw" style="background:transparent;border:1px dashed var(--muted)"></span>` +
+        `<span class="nm">${hl(l.label)}</span>` +
+        `<span class="gr">${l.n}× · ${l.compounds.length}cpd</span></div>`;
+    }
+  }
+  $('#litems').innerHTML = html || '<div class="grp">No matches</div>';
+  $('#lcount').textContent = `${merged.length} of ${T.targets.length} merged targets` +
+    (idless.length ? ` · ${idless.length} of ${T.labelOnly.length} idless groups` : '') +
+    (q ? ` · search: “${q}”` : '') + ' · dots: ' + Object.keys(KG_NAME).map(k => KG_NAME[k].split(' ')[0].toLowerCase()).join(' / ');
+  $('#litems').querySelectorAll('.it').forEach(el => el.onclick = () => go(el.dataset.k));
+}
+
+/* ---------- right panel ---------- */
+function edgeRow(e) {
+  const signTxt = e.sign == null ? '<span class="via">sign not stated</span>' : `(${e.sign > 0 ? '+1' : e.sign < 0 ? '-1' : '0'})`;
+  const bits = [`<span class="g">${hl(TYPE_TXT(e.type))}</span> ${signTxt}`,
+    e.grade ? `· ${hl(e.grade)}${GRADE_TXT[e.grade] ? ` <span class="via">(${esc(GRADE_TXT[e.grade])})</span>` : ''}` : '· grade not stated',
+    e.tier ? `· ${esc(e.tier)}` : '', e.salience != null ? `· sal ${esc(e.salience)}` : '', `· ${e.citations || 0} cite${e.citations === 1 ? '' : 's'}`];
+  let extra = '';
+  if (e.e2e) extra += ' <span class="pill dir" title="the edge starts at a compound-side node: a direct compound→target edge in the graph">direct</span>';
+  if (e.out) extra += ' <span class="pill out" title="the edge leaves the target node (target is the source)">out</span>';
+  if (e.ret) extra += ' <span class="al crit">retracted in the graph</span>';
+  return `<div class="ed${e.ret ? ' ret' : ''}">${bits.filter(Boolean).join(' ')}${extra}` +
+    (e.via ? `<div class="via">via ${hl(e.via)}</div>` : '') +
+    (e.quant ? `<div class="via">${hl(e.quant)}</div>` : '') + `</div>`;
+}
+
+function cmpRow(c, t) {
+  const edges = (c.edges || []);
+  const shown = !dirOnly || hasDirect(c);
+  if (!shown) return '';
+  const eds = edges.length ? edges.map(edgeRow).join('') :
+    `<div class="ed via">no edge to this node in the compound's graph — the node is present but unconnected</div>`;
+  return `<div class="cmp"><div class="cmp-h">` +
+    `<a href="pathways.html#${esc(c.id)}">${hl(c.name)}</a>` +
+    (c.ak ? '<span class="pill ak" title="this compound\'s merged graph carries an akathisia record, schema v2.1 or v2.2 (see akathisia-v2.html)">ak</span>' : '') +
+    ((c.vendors || []).length ? `<span class="vend">${hl((c.vendors || []).join(', '))}</span>` : '') +
+    `</div><div class="eds">${eds}</div></div>`;
+}
+
+function methodsNote() {
+  return `<div class="k">Methods</div><div class="small"><p class="note" style="margin:0">Derived from <code>pathways/graphs2/*.json</code> merged records (first pass + second-pass patches, overflow included) and <code>pathways/items.json</code>; source extractions by OpenEvidence Snow. Grades, signs, tiers are carried as-is — never altered, never resolved. Model-consistency, never truth.</p>
+  <p class="note">Merging: nodes of kind <code>target_protein</code>/<code>enzyme</code>/<code>kinase</code>/<code>transducer</code>/<code>gene</code> merge across compounds by (kind family · first normalized CURIE) — <code>protein</code> vs <code>gene</code> never join; UniProt isoform suffixes (<code>-N</code>) are stripped, HGNC/PubChem/ChEBI prefixes normalized. Labels alone never join mechanism nodes: nodes with no usable CURIE stay in the separate <i>label-only</i> list (grouped by identical label text for browsing only, marked idless — not an identity merge, and never joined to identified targets).</p>
+  <p class="note">Edge rows are the graph's own edges incident to the node, read as-is; <i>direct</i> = the edge starts at a compound-side node; <i>out</i> = the edge leaves the target; <i>retracted</i> = the merged graph carries the edge as retracted. <i>citations</i> is only the count of the edge's own citation list. <i>ak</i> marks compounds whose merged graph carries an <code>akathisia</code> record (schema v2.1 or v2.2; see <a href="akathisia-v2.html">the evidence records</a>) — a banked research record, not a verdict. “Direct evidence” shows only compounds with at least one E1–E3 edge to this target.</p></div>`;
+}
+
+function render() {
+  const el = $('#side');
+  if (!sel) {
+    const c = T.counts || {};
+    el.innerHTML = `<h2>Pick a target on the left</h2><div class="txt" style="margin-top:8px">A reverse index over every molecular-target-level node in the 242-compound mechanism graphs: pick a target and see every compound whose graph touches it, with the graph's own edge sign, evidence grade and tier.</div>` +
+      `<dl class="meta">` +
+      `<dt>Merged targets</dt><dd>${esc((c.targets || 0).toLocaleString('en-US'))}</dd>` +
+      `<dt>Target-ish nodes</dt><dd>${esc((c.targetNodes || 0).toLocaleString('en-US'))} instances (target_protein / enzyme / kinase / transducer / gene, overflow included)</dd>` +
+      `<dt>Compounds covered</dt><dd>${esc((c.compoundsCovered || 0).toLocaleString('en-US'))} of the graphs carry at least one identified target</dd>` +
+      `<dt>Label-only nodes</dt><dd>${esc((c.labelOnlyNodes || 0).toLocaleString('en-US'))} with no usable CURIE — listed separately, never merged</dd>` +
+      `<dt>Built</dt><dd>${esc((T.generated || '').slice(0, 10) || 'unknown')}</dd></dl>` +
+      `<div class="k">Evidence grades</div><div class="small">E1 human RCT/meta-analysis · E2 human mechanistic · E3 in vivo animal · E4 in vitro · E5 computational · E6 inferred · E0 unverified vendor claim. Grades are the graphs' own, unchanged.</div>` +
+      methodsNote();
+    return;
+  }
+  if (sel.t === 'idless') {
+    const l = sel.o;
+    el.innerHTML = `<h2>${hl(l.label)}</h2><div class="small" style="margin-top:4px"><span class="al warn">label-only (idless)</span> · ${esc(TYPE_TXT(l.kind))} · family ${esc(l.fam)} · ${l.n} node instance${l.n === 1 ? '' : 's'} across ${l.compounds.length} compound${l.compounds.length === 1 ? '' : 's'}</div>` +
+      `<div class="txt" style="margin-top:10px">This node carries no usable CURIE (no UniProt/HGNC/GtoPdb/PubChem/ChEBI-style id), so it is <b>not merged</b> into the reverse index and not joined to anything: identical label text is grouped here for browsing only and is not an identity claim. Any same-named identified target above is a separate entry.</div>` +
+      `<div class="k">Compounds whose graph contains this node (${l.compounds.length})</div>` +
+      l.compounds.map(c => `<div class="it" style="padding-left:0"><a href="pathways.html#${esc(c.id)}">${hl(c.name)}</a></div>`).join('') +
+      methodsNote();
+    return;
+  }
+  const t = sel.o;
+  const evKeys = [...EV_ORDER, ...Object.keys(t.ev).filter(k => !EV_ORDER.includes(k))];
+  const mx = Math.max(1, ...evKeys.map(k => t.ev[k] || 0));
+  const bars = evKeys.filter(k => t.ev[k]).map(k => `<span>${k === '?' ? 'n/s' : esc(k)}</span><span class="b" style="width:${(t.ev[k] / mx * 100).toFixed(0)}%"></span><span>${t.ev[k]}</span>`).join('');
+  const compounds = t.compounds.filter(c => !dirOnly || hasDirect(c));
+  const xrefsHtml = Object.entries(t.xrefs || {}).flatMap(([p, vs]) => vs.map(v => idLink(p + ':' + v))).join(' · ');
+  el.innerHTML = `<h2>${hl(t.label)}</h2>` +
+    `<div class="small" style="margin-top:4px"><span class="sw" style="background:${KG_COLOR[KIND_GROUP[t.kind]] || 'var(--k-ph)'}"></span> ${esc(TYPE_TXT(t.kind))} · merge key <code>${esc(t.key)}</code></div>` +
+    `<dl class="meta">` +
+    (t.primary_id ? `<dt>ID</dt><dd>${idLink(t.primary_id)}</dd>` : '') +
+    (xrefsHtml ? `<dt>Xrefs</dt><dd>${xrefsHtml}</dd>` : '') +
+    `<dt>Compounds</dt><dd>${t.nCompounds} · ${t.edge_n} edge${t.edge_n === 1 ? '' : 's'} touch this node</dd>` +
+    `<dt>Evidence mix</dt><dd><div class="bars">${bars}</div></dd>` +
+    (t.akN ? `<dt>Akathisia</dt><dd>${t.akN} of ${t.nCompounds} compounds carry an akathisia record <span class="small">(<a href="akathisia-v2.html">cross-compound table</a>)</span></dd>` : '') +
+    ((t.vendors || []).length ? `<dt>Vendors</dt><dd>${hl(t.vendors.join(', '))}</dd>` : '') +
+    `</dl>` +
+    `<div id="sidectl"><label class="chk"><input type="checkbox" id="dirChk"${dirOnly ? ' checked' : ''}> Direct evidence only (≥1 E1–E3 edge)</label><span class="small" id="cmpCount"></span></div>` +
+    `<div id="cmps">${compounds.map(c => cmpRow(c, t)).join('') || `<div class="empty">No compound has an E1–E3 edge to this target.</div>`}</div>` +
+    methodsNote();
+  const cc = $('#cmpCount');
+  if (cc) cc.textContent = dirOnly ? `${compounds.length} of ${t.nCompounds} compounds shown` : `${t.nCompounds} compounds · sorted by edge count`;
+  const chk = $('#dirChk');
+  if (chk) chk.onchange = () => { dirOnly = chk.checked; render(); };
+}
+
+/* ---------- selection + hash routing ---------- */
+function go(key) {
+  const hit = findKey(key);
+  if (!hit) return;
+  sel = hit;
+  const h = '#' + encodeURIComponent(key);
+  if (location.hash !== h) history.replaceState(null, '', h);
+  renderList(); render();
+  const on = $('#litems .it.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  $('#side').scrollTop = 0;
+}
+addEventListener('hashchange', () => { const k = decodeURIComponent(location.hash.slice(1)); if (k && (!sel || sel.key !== k)) { const hit = findKey(k); if (hit) { sel = hit; renderList(); render(); } } });
+$('#lq').oninput = () => { LQ = $('#lq').value.trim().toLowerCase(); renderList(); };
+$('#sortSel').onchange = renderList;
+
+/* ---------- boot: counts computed from the data file, never hard-coded ---------- */
+{
+  const c = T.counts || {};
+  $('#hdr').textContent = `· ${c.targets ?? 0} merged targets · ${c.targetNodes ?? 0} target-ish nodes · ${c.compoundsCovered ?? 0} compounds · ${c.labelOnlyNodes ?? 0} label-only nodes` +
+    (T.generated ? ` · built ${T.generated.slice(0, 10)}` : '');
+  if (T.targets.length) { renderList(); render(); const first = decodeURIComponent(location.hash.slice(1)); if (first && findKey(first)) go(first); }
+  else { $('#litems').innerHTML = '<div class="grp">No targets — run pathways/tools/build-targets.mjs</div>'; render(); }
+}
+</script>
+</body>
+</html>

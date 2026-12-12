@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akathisia target ideas — v8</title>
+<!-- HYPOTHESIS WING — census generation 1, viewer v8 (2026-10-12).
+     Design: GPT-6 Astra (runs/census_viewer_design_2026-10-12/astra_design_v8.md, brief
+     prompts/design_census_viewer_v8.md) under the maintainer directive of 2026-09-20; implemented and
+     verified by a harness session. Reads data.js (registered generation-1 data) and
+     structure_v8.js (the 2026-10-12 structure re-read, gen1_structure_registration.json).
+     Model-consistency values, never evidence, never treatment guidance. Earlier versions untouched. -->
+<style>
+:root{
+  --bg:#101012; --panel:#17171a; --panel2:#1d1d21; --ink:#ececec; --ink2:#c4c4bc; --muted:#94948c; --line:#2b2b2e;
+  --chip:#222225; --hover:rgba(255,255,255,.05); --sel:rgba(255,255,255,.10);
+  --warn:#fab219; --rel:#2f9e63; --wor:#d95b4a; --mix:#dfa32a; --none:#7c7c76; --band:rgba(255,255,255,.045);
+  --grid:#26262a; --focus:#c4c4bc;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f6f6f4; --panel:#ffffff; --panel2:#f1f1ee; --ink:#1a1a18; --ink2:#4c4b48; --muted:#6b6b66; --line:#e0e0da;
+  --chip:#efefeb; --hover:rgba(0,0,0,.04); --sel:rgba(0,0,0,.08);
+  --warn:#8a5c00; --rel:#177a45; --wor:#c23b2b; --mix:#9a6700; --none:#8a8a84; --band:rgba(0,0,0,.045);
+  --grid:#ebebe6; --focus:#4c4b48;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+button,select,input{font:inherit;font-size:13.5px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;min-height:32px;padding:0 11px;cursor:pointer}
+input[type=search]{cursor:text;width:220px;max-width:100%}
+input[type=checkbox]{min-height:0;width:16px;height:16px;padding:0;accent-color:var(--ink2)}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+a{color:inherit}
+.strip{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+@media (max-width:760px){.strip{position:static;padding:8px 10px}.brand{flex-wrap:wrap}input[type=search]{flex:1 1 160px}main{padding:10px}}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:6px}
+.brand b{font-size:16px}
+.brand span{color:var(--muted);font-size:12.5px}
+.tabs{display:flex;gap:2px;background:var(--chip);border-radius:10px;padding:3px;flex-wrap:wrap}
+.tabs button{background:transparent;min-height:28px;border-radius:7px}
+.tabs button[aria-selected=true]{background:var(--panel);border-color:var(--line);font-weight:600}
+.spacer{flex:1}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.banner{padding:7px 14px;font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--line);display:flex;gap:6px 14px;flex-wrap:wrap}
+.banner b{color:var(--warn)}
+.banner .when{color:var(--muted)}
+main{padding:14px;max-width:1500px;margin:0 auto}
+.view[hidden]{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.panel h2,.panel h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.row{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+.chip.on{outline:1px solid var(--ink2)}
+.statesel button{min-height:28px}
+.statesel button[aria-pressed=true]{background:var(--panel2);border-color:var(--ink2);font-weight:600}
+.counts{display:flex;gap:6px 16px;flex-wrap:wrap;margin:8px 0 4px;font-size:13.5px}
+.counts span{display:inline-flex;align-items:center;gap:6px}
+.notice{border-left:3px solid var(--warn);padding:4px 10px;margin:8px 0 0;font-size:13px;color:var(--ink2);background:var(--band);border-radius:0 6px 6px 0}
+/* outcome symbols */
+.sym{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;position:relative;flex:none}
+.sym.e{background:var(--rel)}
+.sym.w{background:var(--wor)}
+.sym.z{background:var(--none)}
+.sym.z::after{content:"0";position:absolute;inset:0;font-size:10px;line-height:14px;text-align:center;color:#fff;font-weight:700}
+.sym.u{background:transparent;border:1.5px solid var(--mix)}
+.sym.u::after{content:"?";position:absolute;inset:0;font-size:11px;line-height:11px;text-align:center;color:var(--mix);font-weight:800}
+.sym.i{border:1.5px solid var(--muted);background:repeating-linear-gradient(45deg,var(--muted) 0 1.5px,transparent 1.5px 4px)}
+.sym.n{border:1.5px dashed var(--muted);background:transparent}
+.sym.wire{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink2)}
+/* map */
+.mapwrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.maphead{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.maphead .cap{font-weight:600}
+#map{display:block;width:100%;height:min(72vh,720px);touch-action:pan-y;cursor:default;user-select:none}
+#map.dragging{cursor:grabbing}
+#map text{fill:var(--ink2);font-size:11px}
+#map .axis text{fill:var(--muted)}
+#map .gridl{stroke:var(--grid)}
+#map .zero{stroke:var(--line);stroke-width:1.2}
+#map .bandr{fill:var(--band)}
+#map .pt{stroke-width:2}
+#map .lbl{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+#map .selring{fill:none;stroke:var(--ink);stroke-width:2}
+.zoomer{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+.zoomer button{min-height:30px;width:34px;padding:0;background:var(--panel2);border-color:var(--line)}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;max-width:320px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tip[hidden]{display:none}
+.chooser{position:fixed;z-index:61;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;max-height:300px;overflow:auto;min-width:220px;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.chooser button{display:block;width:100%;text-align:left;background:transparent;margin:1px 0}
+.chooser button:hover{background:var(--hover)}
+.tray{margin-top:10px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%}
+/* groups strip */
+details.groups>summary{cursor:pointer;font-weight:600;padding:2px 0}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:8px}
+.gcard{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.gcard h4{margin:0 0 4px;font-size:14px}
+.gcard ul{margin:4px 0 0;padding:0;list-style:none}
+.gcard li{margin:3px 0}
+.badge{font-size:11px;border-radius:5px;padding:0 6px;background:var(--chip);color:var(--muted);margin-left:4px;white-space:nowrap}
+.linkish{background:none;border:0;padding:0;min-height:0;color:var(--ink);text-decoration:underline dotted;cursor:pointer;font-size:inherit;text-align:left}
+/* list */
+.listhead{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.items{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:minmax(150px,1.3fr) 110px minmax(120px,1fr) minmax(120px,1fr);gap:6px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;width:100%;min-height:0}
+.item:hover{background:var(--panel2)}
+.item .nm b{font-size:14.5px}
+.item .nm div{color:var(--muted);font-size:12.5px}
+.gbars{display:flex;flex-direction:column;gap:2px}
+.gbar{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.gtrack{position:relative;height:7px;background:var(--chip);border-radius:4px}
+.gtrack i{position:absolute;top:0;bottom:0;border-radius:4px}
+.gtrack::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
+.dq{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+@media (max-width:760px){.item{grid-template-columns:1fr 1fr}}
+/* tables */
+.tblwrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--hover)}
+/* registered lists */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.cols2{grid-template-columns:1fr}}
+.reglist{display:flex;flex-direction:column;gap:2px}
+.reglist button{text-align:left;background:transparent;border-radius:6px}
+.reglist button:hover{background:var(--hover)}
+/* checks */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card p{margin:6px 0}
+.card details{margin-top:6px}
+.card summary{cursor:pointer;color:var(--ink2);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.scrim[hidden],.drawer[hidden]{display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:41;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.dhead{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0;font-size:17px}
+.dhead .sub{color:var(--muted);font-size:13px}
+.dbody{overflow:auto;padding:4px 14px 30px;flex:1}
+.dsec{border-bottom:1px solid var(--line);padding:10px 0}
+.dsec>h3{margin:0 0 6px;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.quote{background:var(--panel2);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13.5px}
+.quote .src{color:var(--muted);font-size:11.5px;margin-top:3px}
+.g2grid{display:grid;grid-template-columns:auto repeat(4,minmax(70px,1fr));gap:4px 6px;align-items:center;font-size:12.5px}
+.g2grid .h{color:var(--muted);font-size:11.5px}
+.g2cell{display:flex;align-items:center;gap:5px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:3px 6px;min-height:0;font-size:12px;text-align:left}
+.g2cell[aria-expanded=true]{background:var(--sel)}
+.mtab td{padding:3px 6px;font-size:12.5px}
+.mtab .cl td{color:var(--muted);font-size:11.5px;padding-top:8px}
+.vcell{display:inline-block;min-width:26px;text-align:center;border-radius:4px;padding:0 3px;font-variant-numeric:tabular-nums}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.err{padding:30px;max-width:720px;margin:30px auto;border:1px solid var(--wor);border-radius:12px}
+.about h3{margin:14px 0 4px;font-size:14px}
+.about p{margin:4px 0}
+.corr td{padding:2px 4px;text-align:center;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="strip" role="banner">
+  <button id="aboutBtn" aria-haspopup="dialog">About</button>
+  <div class="brand"><b>Akathisia target ideas</b><span>research screening · generation 1 · v8</span></div>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" data-view="map" aria-selected="true">Effect map</button>
+    <button role="tab" data-view="list" aria-selected="false">Ranked list</button>
+    <button role="tab" data-view="reg" aria-selected="false">Registered lists</button>
+    <button role="tab" data-view="checks" aria-selected="false">Checks</button>
+  </div>
+  <span class="spacer"></span>
+  <input type="search" id="q" placeholder="Find a gene, target or word…" aria-label="Search genes, targets, perturbations and mechanism text">
+  <label class="ck"><input type="checkbox" id="fSplit"> Opposing model groups</label>
+  <label class="ck"><input type="checkbox" id="fRes"> Show random genes</label>
+  <button id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+</div>
+<div class="banner"><span><b>HYPOTHESIS — not evidence or treatment guidance.</b> Nothing here is a reason for any person to start, stop, or change a medication. Model agreement measures model consistency, not biology.</span><span class="when">Banked-data reading · 12 October 2026</span></div>
+<main id="main">
+  <section class="view" id="v-map" aria-label="Effect map"></section>
+  <section class="view" id="v-list" hidden aria-label="Ranked list"></section>
+  <section class="view" id="v-reg" hidden aria-label="Registered lists"></section>
+  <section class="view" id="v-checks" hidden aria-label="Checks"></section>
+  <section class="view about" id="v-about" hidden aria-label="About"></section>
+</main>
+<div class="tip" id="tip" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dhead"><div style="flex:1"><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button id="dClose" aria-label="Close">✕</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script src="data.js"></script>
+<script src="structure_v8.js"></script>
+<script>
+"use strict";
+(function () {
+const D = window.CENSUS_GEN1, S = window.CENSUS_STRUCTURE;
+const mainEl = document.getElementById("main");
+if (!D || !S) {
+  mainEl.innerHTML = `<div class="err"><h2>The data files did not load</h2><p>This page needs <code>data.js</code> and <code>structure_v8.js</code> in the same folder. ${!D ? "<b>data.js</b> is missing or failed to parse. " : ""}${!S ? "<b>structure_v8.js</b> is missing — regenerate it with <code>node engine/census/gen1_structure.mjs</code>." : ""}</p></div>`;
+  return;
+}
+
+// ---------- vocabulary ----------
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (x, d = 2) => (x == null || !Number.isFinite(+x) ? "—" : (+x > 0 ? "+" : "") + (+x).toFixed(d));
+const STATES = S.states; // acute, tardive, withdrawal, chronic_persistent
+const SORDER = ["chronic_persistent", "tardive", "withdrawal", "acute"]; // the program's priority first
+const SNAME = { chronic_persistent: "After stopping", withdrawal: "Withdrawal", tardive: "Tardive", acute: "Acute" };
+const SDEF = {
+  chronic_persistent: "Akathisia persisting after the causing drug is stopped and cleared.",
+  withdrawal: "Akathisia emerging when the causing drug is reduced or stopped.",
+  tardive: "Akathisia emerging late, after months to years on the drug, and persisting on it.",
+  acute: "Akathisia early in exposure, while the causing drug is present.",
+};
+const PI = Object.fromEntries(D.phen_order.map((p, i) => [p, i])); // read e[] through phen_order
+const MSHORT = {
+  "accumbens-core-shell-mismatch": "Accumbens shell/core", "adenosine-a2a-d2-gain-control": "A2A–D2 gain",
+  "corticostriatal-plasticity-maintenance": "Corticostriatal plasticity", "dopamine-error-inverted-u": "Dopamine inverted-U",
+  "indirect-pathway-msn-imbalance": "Indirect-pathway MSN", "noradrenergic-interoceptive-gain": "Noradrenergic gain",
+  "sensorimotor-prediction-mismatch": "Sensorimotor prediction", "serotonergic-5ht2a-overdrive": "5-HT2A overdrive",
+  "striatal-iron-d2-coupling": "Striatal iron–D2", "striatal-mu-opioid-striosomal-signalling": "Mu-opioid striosome",
+};
+const GPLAIN = { "D2-MSN circuit cluster": "D2 circuit", "dopamine-tone cluster": "Dopamine level", "monoamine-gain cluster": "Noradrenaline/serotonin gain" };
+const GSHORT = { "D2-MSN circuit cluster": "D2 circuit", "dopamine-tone cluster": "DA level", "monoamine-gain cluster": "NA/5-HT" };
+const GEXPL = {
+  "D2-MSN circuit cluster": "Stories about the striatal indirect pathway and its modulators — D2-receptor neurons, A2A, opioid striosomes, plasticity at corticostriatal synapses.",
+  "dopamine-tone cluster": "Stories in which the level of dopamine itself sets the symptom — too little or too much, including iron's effect on dopamine signalling.",
+  "monoamine-gain cluster": "Stories about noradrenaline and serotonin turning up the body's alarm and urge signals.",
+};
+const CL = S.clusters; // [{id,name,members,mean_within_r}]
+const CI = Object.fromEntries(CL.map((c, i) => [c.name, i]));
+const iDT = CI["dopamine-tone cluster"], iMG = CI["monoamine-gain cluster"], iD2 = CI["D2-MSN circuit cluster"];
+const clusterOfModel = {}; CL.forEach((c, i) => c.members.forEach(m => (clusterOfModel[m] = i)));
+const MODELS = D.models;
+const MODEL_BY = Object.fromEntries(MODELS.map(m => [m.slug, m]));
+const SMODEL_BY = Object.fromEntries(S.models.map(m => [m.slug, m]));
+const PERT_WORD = { increase: "raising its activity", decrease: "lowering its activity", inhibition: "inhibiting it", antagonism: "blocking it", blockade: "blocking the channel", agonism: "activating it", partial: "partially activating it" };
+const OUT = {
+  IMPROVES: { k: "e", w: "eases" }, WORSENS: { k: "w", w: "worsens" }, "NO-EFFECT": { k: "z", w: "no effect" },
+  UNCERTAIN: { k: "u", w: "uncertain" }, INSUFFICIENT: { k: "i", w: "asked — too little information" },
+};
+const symFor = (o, wire) => { const x = OUT[o] || { k: "u", w: o || "?" }; return `<span class="sym ${x.k}${wire ? " wire" : ""}" aria-hidden="true"></span>`; };
+const NOTASKED = `<span class="sym n" aria-hidden="true"></span>`;
+const callColor = c => (c === "EASES" ? "var(--rel)" : c === "WORSENS" ? "var(--wor)" : "var(--none)");
+const callWord = c => (c === "EASES" ? "eases" : c === "WORSENS" ? "worsens" : "no clear balanced call");
+const valColor = v => {
+  if (v == null) return "transparent";
+  const a = Math.min(1, Math.abs(v) / 3);
+  return v < 0 ? `rgba(47,158,99,${0.15 + 0.6 * a})` : v > 0 ? `rgba(217,91,74,${0.15 + 0.6 * a})` : "var(--chip)";
+};
+
+// ---------- indices ----------
+const DROW = Object.fromEntries(D.rows.map(r => [r.id, r]));
+const SROW = Object.fromEntries(S.rows.map(r => [r.id, r]));
+const ROWS = S.rows.map(s => ({ id: s.id, s, d: DROW[s.id] }));
+const usedReps = id => ((D.detail[id] || {}).repeats || []).filter(x => x.status === "USED" && x.rec);
+const targetName = id => { const r = usedReps(id)[0]; return r && r.rec.target_name ? r.rec.target_name : ""; };
+const changeText = r => { const rep = usedReps(r.id)[0]; return (rep && rep.rec.perturbation_text) || PERT_WORD[r.s.pert] || r.s.pert; };
+const label = r => `${r.s.gene} — ${PERT_WORD[r.s.pert] || r.s.pert}`;
+const yOf = s => { const cm = s.st.acute.cm; return cm[iDT] == null || cm[iMG] == null ? null : cm[iDT] - cm[iMG]; };
+const xOf = s => s.st.acute.B;
+let searchIdx = null;
+function buildSearch() {
+  searchIdx = {};
+  for (const r of ROWS) {
+    const parts = [r.s.gene, r.s.pert, PERT_WORD[r.s.pert] || "", targetName(r.id)];
+    for (const rep of usedReps(r.id)) parts.push(rep.rec.why_verbatim || "", rep.rec.direction_note || "", rep.rec.falsifier || "");
+    searchIdx[r.id] = parts.join(" \u0001 ").toLowerCase();
+  }
+}
+
+// ---------- state ----------
+const st = { view: "map", q: "", split: false, res: false, gstate: "chronic_persistent", regstate: "chronic_persistent", sort: "abs", sel: null, zoom: { k: 1, x: 0, y: 0 }, showAllQ: false };
+try { const t = localStorage.getItem("akagen-v8-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("v") && ["map", "list", "reg", "checks", "about"].includes(h.get("v"))) st.view = h.get("v");
+  if (h.get("s") && SNAME[h.get("s")]) st.gstate = h.get("s");
+  if (h.get("r") && SROW[h.get("r")]) st.sel = h.get("r");
+}
+function writeHash() {
+  const h = new URLSearchParams(); h.set("v", st.view); h.set("s", st.gstate); if (st.sel) h.set("r", st.sel);
+  history.replaceState(null, "", "#" + h.toString());
+}
+const visibleRows = () => ROWS.filter(r => (st.res || r.s.role === "rated") && (!st.split || r.s.st.acute.split) && matchQ(r));
+function matchQ(r) {
+  if (!st.q) return true;
+  if (!searchIdx) buildSearch();
+  return searchIdx[r.id].includes(st.q);
+}
+
+// ---------- Gen2 helpers ----------
+const G2 = S.gen2_cells;
+const g2StateView = (cell, state) => {
+  const c = G2[cell]; if (!c) return null;
+  if (c.states[state]) return { kind: "measured", ...c.states[state] };
+  if (c.not_asked[state]) return { kind: "not_asked", ...c.not_asked[state] };
+  return { kind: "none" };
+};
+const g2Sym = v => (!v || v.kind !== "measured" ? NOTASKED : symFor(v.outcome, v.wire_only));
+const g2Word = v => (!v ? "no direct question" : v.kind === "measured" ? (OUT[v.outcome] || {}).w + (v.band ? " · " + v.band.toLowerCase() + " instrument confidence" : "") : v.kind === "not_asked" ? "registered but not asked" + (v.sent_instead ? " (asked instead: " + v.sent_instead + ")" : "") : "not asked");
+const REL_WORD = { exact: "Exact change asked", same_class: "Related change — same direction class", opposite_class: "Opposite change was asked" };
+
+// ---------- nav ----------
+const views = { map: renderMap, list: renderList, reg: renderReg, checks: renderChecks, about: renderAbout };
+function show(v) {
+  st.view = v;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+  for (const k of Object.keys(views)) document.getElementById("v-" + k).hidden = k !== v;
+  views[v]();
+  writeHash();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+document.getElementById("aboutBtn").addEventListener("click", () => show("about"));
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = cur;
+  try { localStorage.setItem("akagen-v8-theme", cur); } catch (e) {}
+});
+let qTimer = null;
+document.getElementById("q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value.trim().toLowerCase(); views[st.view](); }, 160); });
+document.getElementById("fSplit").addEventListener("change", e => { st.split = e.target.checked; views[st.view](); });
+document.getElementById("fRes").addEventListener("change", e => { st.res = e.target.checked; views[st.view](); });
+
+// ---------- state panel (direct questions) ----------
+function statePanel() {
+  const cells = Object.keys(G2).sort();
+  const n = { e: 0, w: 0, z: 0, u: 0, i: 0, n: 0 };
+  for (const c of cells) {
+    const v = g2StateView(c, st.gstate);
+    if (v.kind === "measured") n[(OUT[v.outcome] || { k: "u" }).k]++; else n.n++;
+  }
+  const genes = new Set(cells.map(c => G2[c].gene)).size;
+  const btns = SORDER.map(s => `<button data-gs="${s}" aria-pressed="${s === st.gstate}">${SNAME[s]}</button>`).join("");
+  return `<div class="panel" id="gpanel">
+    <div class="row" style="justify-content:space-between"><h2>Asked separately by state</h2><div class="row statesel" role="group" aria-label="State for direct questions">${btns}</div></div>
+    <div class="small muted">${esc(SDEF[st.gstate])} The direct per-state questions (generation 2) asked one state at a time — ${cells.length} target changes across ${genes} genes. Instrument agreement, never evidence.</div>
+    <div class="counts">
+      <span>${symFor("IMPROVES")} eases <b>${n.e}</b></span><span>${symFor("WORSENS")} worsens <b>${n.w}</b></span>
+      ${n.z ? `<span>${symFor("NO-EFFECT")} no effect <b>${n.z}</b></span>` : ""}
+      <span>${symFor("UNCERTAIN")} uncertain <b>${n.u}</b></span><span>${symFor("INSUFFICIENT")} asked — too little information <b>${n.i}</b></span>
+      <span>${NOTASKED} not asked for this change <b>${n.n}</b></span>
+    </div>
+    ${st.gstate === "chronic_persistent" ? `<div class="notice">For akathisia that persists after stopping, the direct questions almost always come back <b>too little information</b>: the literature is close to silent at the level of single targets. That is a gap, not a null.</div>` : ""}
+    <div class="notice">No demonstrated state-specific direction from generation 1: its later-state readings are its acute reading scaled down (see Checks).</div>
+    <div class="row" style="margin-top:8px"><button id="allQ" aria-expanded="${st.showAllQ}">${st.showAllQ ? "Hide" : "See"} every direct question</button></div>
+    ${st.showAllQ ? allQuestionsTable() : ""}
+  </div>`;
+}
+function allQuestionsTable() {
+  const cells = Object.keys(G2).sort((a, b) => a.localeCompare(b));
+  const rows = cells.map(c => {
+    const g = G2[c];
+    const tds = SORDER.map(s => { const v = g2StateView(c, s); return `<td title="${esc(g2Word(v))}">${g2Sym(v)} <span class="small">${v.kind === "measured" ? esc((OUT[v.outcome] || {}).w || v.outcome) : "not asked"}</span></td>`; }).join("");
+    const rev = isReversal(c);
+    return `<tr class="click" data-cell="${esc(c)}"><td><b>${esc(g.gene)}</b> <span class="muted small">${esc(PERT_WORD[g.pert] || g.pert)}</span>${rev ? ` <span class="chip" title="Explicit opposing directional outcomes between states">reverses</span>` : ""}</td>${tds}</tr>`;
+  }).join("");
+  return `<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>Target change (alphabetical)</th>${SORDER.map(s => `<th>${SNAME[s]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="small muted" style="margin-top:4px">A ringed symbol was read from the question actually sent (the registered direction was never asked). Bands are instrument confidence, not evidence strength.</div>`;
+}
+function isReversal(cell) {
+  const dirs = SORDER.map(s => g2StateView(cell, s)).filter(v => v.kind === "measured" && (v.outcome === "IMPROVES" || v.outcome === "WORSENS")).map(v => v.outcome);
+  return dirs.includes("IMPROVES") && dirs.includes("WORSENS");
+}
+function wireStatePanel(root) {
+  root.querySelectorAll("[data-gs]").forEach(b => b.addEventListener("click", () => { st.gstate = b.dataset.gs; views[st.view](); writeHash(); }));
+  const a = root.querySelector("#allQ"); if (a) a.addEventListener("click", () => { st.showAllQ = !st.showAllQ; views[st.view](); });
+  root.querySelectorAll("tr[data-cell]").forEach(tr => tr.addEventListener("click", () => openCell(tr.dataset.cell)));
+}
+
+// ---------- groups strip ----------
+function groupsStrip(open) {
+  const br = S.between_r;
+  const cards = CL.map((c, i) => `<div class="gcard"><h4>${esc(GPLAIN[c.name] || c.name)} <span class="badge">${c.members.length} model${c.members.length > 1 ? "s" : ""}</span></h4>
+    <div class="small muted">${esc(GEXPL[c.name] || "")}</div>
+    <ul>${c.members.map(m => `<li><button class="linkish" data-model="${esc(m)}">${esc(MSHORT[m] || m)}</button><span class="badge" title="The maintainer's DRAFT family board — a content lens, unchanged">DRAFT: ${esc((SMODEL_BY[m] || {}).draft_board || "?")}</span></li>`).join("")}</ul>
+    <div class="small muted" style="margin-top:4px">Answers alike within the group: r = ${fmt(c.mean_within_r).replace("+", "")}</div></div>`).join("");
+  const pairs = [];
+  for (let i = 0; i < CL.length; i++) for (let j = i + 1; j < CL.length; j++) pairs.push(`${GPLAIN[CL[i].name]} × ${GPLAIN[CL[j].name]}: r = ${(br[i][j]).toFixed(2)}`);
+  const eff = S.effective_models;
+  return `<details class="panel groups"${open ? " open" : ""}><summary>Why three model groups?</summary>
+    <p class="small" style="margin:6px 0">These models often give similar answers. Ten model stories behave like roughly <b>${eff.stacked.participation_ratio.toFixed(1)}</b> distinct raters. Equal group weighting prevents the largest group dominating. The dopamine-level and noradrenaline/serotonin groups vary almost independently of each other — that is the map's vertical axis. The DRAFT boards are the maintainer's content lens, kept beside the measured groups; neither is an independent vote.</p>
+    <div class="gcards">${cards}</div>
+    <div class="small muted" style="margin-top:6px">${pairs.join(" · ")}</div>
+    <div id="modelBox"></div></details>`;
+}
+function wireGroups(root) {
+  root.querySelectorAll("[data-model]").forEach(b => b.addEventListener("click", ev => {
+    ev.preventDefault();
+    const m = MODEL_BY[b.dataset.model]; const box = root.querySelector("#modelBox");
+    if (!m || !box) return;
+    const p = m.persistence || {};
+    box.innerHTML = `<div class="quote" style="margin-top:10px"><b>${esc(m.label)}</b><div style="margin-top:4px">${esc(m.one_line)}</div>
+      <div class="src">Could this mechanism outlast the drug? <b>${esc(p.predicts_outlasting_drug || "?")}</b> · role ${esc(p.role || "?")} · provenance ${esc(p.provenance || "?")}. Generation 1's rater saw only the first ~180 characters of this text plus that yes/no (Checks → card 1).</div></div>`;
+  }));
+}
+
+// ---------- effect map ----------
+let mapGeom = null;
+function renderMap() {
+  const root = document.getElementById("v-map");
+  root.innerHTML = statePanel() + groupsStrip(false) + `<div class="mapwrap">
+    <div class="maphead"><span class="cap">Generation 1 · acute reading; not an After stopping prediction.</span><span class="small muted" id="mapCount"></span></div>
+    <svg id="map" role="img" aria-label="Effect map: each dot is one target change; horizontal = balanced model reading, vertical = which model group rates it worse" tabindex="0"></svg>
+    <div class="zoomer"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset view">⟲</button></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--rel)"></i>eases (balanced call)</span><span><i class="dot" style="background:var(--wor)"></i>worsens</span><span><i class="dot" style="background:var(--none)"></i>no clear balanced call</span>
+      <span><i class="dot" style="background:transparent;box-shadow:0 0 0 2px var(--mix)"></i>amber rim: model groups point opposite ways beyond their comparison ranges</span>
+      <span>□ random gene (when shown)</span><span>Dot size means nothing. Shaded band: within the random-gene comparison range.</span>
+    </div></div>
+    <div class="panel tray" id="tray"></div>`;
+  wireStatePanel(root); wireGroups(root);
+  drawMap();
+}
+function drawMap() {
+  const svg = document.getElementById("map"); if (!svg) return;
+  const W = svg.clientWidth || 900, H = svg.clientHeight || 600;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const pad = { l: 58, r: 22, t: 34, b: 46 };
+  const all = ROWS.filter(r => xOf(r.s) != null && yOf(r.s) != null);
+  const xm = Math.ceil(Math.max(...all.map(r => Math.abs(xOf(r.s)))) * 2) / 2;
+  const ym = Math.ceil(Math.max(...all.map(r => Math.abs(yOf(r.s)))) * 2) / 2;
+  const z = st.zoom;
+  const sx = v => pad.l + ((v + xm) / (2 * xm)) * (W - pad.l - pad.r);
+  const sy = v => pad.t + ((ym - v) / (2 * ym)) * (H - pad.t - pad.b);
+  const tx = v => (sx(v) - W / 2) * z.k + W / 2 + z.x, ty = v => (sy(v) - H / 2) * z.k + H / 2 + z.y;
+  const vis = visibleRows();
+  const placed = vis.filter(r => xOf(r.s) != null && yOf(r.s) != null);
+  const unplaced = vis.filter(r => xOf(r.s) == null || yOf(r.s) == null);
+  mapGeom = { placed, tx, ty, W, H };
+  const T = S.counts.acute.T_balanced;
+  let g = "";
+  // grid + band
+  g += `<rect class="bandr" x="${Math.min(tx(-T), tx(T))}" y="0" width="${Math.abs(tx(T) - tx(-T))}" height="${H}"></rect>`;
+  for (let v = -Math.floor(xm); v <= xm; v += 1) g += `<line class="gridl" x1="${tx(v)}" x2="${tx(v)}" y1="${pad.t}" y2="${H - pad.b}"></line>`;
+  for (let v = -Math.floor(ym * 2) / 2; v <= ym; v += 0.5) g += `<line class="gridl" y1="${ty(v)}" y2="${ty(v)}" x1="${pad.l}" x2="${W - pad.r}"></line>`;
+  g += `<line class="zero" x1="${tx(0)}" x2="${tx(0)}" y1="0" y2="${H}"></line><line class="zero" y1="${ty(0)}" y2="${ty(0)}" x1="0" x2="${W}"></line>`;
+  // points
+  const sel = st.sel;
+  for (const r of placed) {
+    const x = tx(xOf(r.s)), y = ty(yOf(r.s)), a = r.s.st.acute;
+    if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+    const fill = callColor(a.call);
+    if (r.s.role !== "rated") g += `<rect class="pt" data-id="${esc(r.id)}" x="${x - 4}" y="${y - 4}" width="8" height="8" fill="none" stroke="var(--muted)" stroke-width="1.5"></rect>`;
+    else {
+      if (a.split) g += `<circle cx="${x}" cy="${y}" r="7.2" fill="none" stroke="var(--mix)" stroke-width="1.6"></circle>`;
+      g += `<circle class="pt" data-id="${esc(r.id)}" cx="${x}" cy="${y}" r="4.4" fill="${fill}" stroke="var(--panel)" stroke-width="1"></circle>`;
+    }
+  }
+  // labels: selected, searched, or zoomed (alphabetical, collision-free)
+  const boxes = [];
+  const want = [];
+  if (sel && SROW[sel]) want.push(ROWS.find(r => r.id === sel));
+  if (st.q) want.push(...placed.filter(r => r.id !== sel).slice(0, 40));
+  if (z.k >= 1.8) want.push(...[...placed].sort((a, b) => a.id.localeCompare(b.id)));
+  const seen = new Set();
+  for (const r of want) {
+    if (!r || seen.has(r.id) || xOf(r.s) == null || yOf(r.s) == null) continue; seen.add(r.id);
+    const x = tx(xOf(r.s)) + 7, y = ty(yOf(r.s)) + 4, text = r.s.gene + (r.s.pert === "increase" ? " ↑" : r.s.pert === "decrease" ? " ↓" : " · " + r.s.pert);
+    const w = text.length * 6.6, b = [x, y - 11, x + w, y + 3];
+    if (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H) continue;
+    if (r.id !== sel && boxes.some(o => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]))) continue;
+    boxes.push(b);
+    g += `<text class="lbl" x="${x}" y="${y}">${esc(text)}</text>`;
+  }
+  if (sel && SROW[sel] && xOf(SROW[sel]) != null && yOf(SROW[sel]) != null) g += `<circle class="selring" cx="${tx(xOf(SROW[sel]))}" cy="${ty(yOf(SROW[sel]))}" r="9"></circle>`;
+  // axes text
+  g += `<g class="axis"><text x="${pad.l}" y="${H - 14}">← eases</text><text x="${W - pad.r}" y="${H - 14}" text-anchor="end">worsens →</text>
+    <text x="${W / 2}" y="${H - 14}" text-anchor="middle">Balanced model reading, acute (each model group weighted equally)</text>
+    <text x="10" y="18">↑ dopamine-level models rate it worse</text><text x="${pad.l + 4}" y="${H - pad.b - 6}">↓ noradrenaline/serotonin-gain models rate it worse</text>`;
+  for (let v = -Math.floor(xm); v <= xm; v += 1) { const x = tx(v); if (x > pad.l - 2 && x < W - pad.r + 2) g += `<text x="${x}" y="${H - pad.b + 14}" text-anchor="middle">${v > 0 ? "+" + v : v}</text>`; }
+  g += `</g>`;
+  svg.innerHTML = g;
+  const rated = vis.filter(r => r.s.role === "rated").length;
+  document.getElementById("mapCount").textContent = `${placed.length} placed · ${rated} rated rows shown${st.res ? " + random genes" : ""}${st.split ? " · opposing model groups only" : ""}${st.q ? " · matching search" : ""}`;
+  const tray = document.getElementById("tray");
+  tray.innerHTML = unplaced.length ? `<h3>Cannot place on map (${unplaced.length})</h3><div class="small muted">A row needs a balanced acute reading and both the dopamine-level and noradrenaline/serotonin group means. Missing values are never drawn at zero.</div><div class="chips" style="margin-top:6px">${unplaced.sort((a, b) => a.id.localeCompare(b.id)).map(r => `<button class="chip" data-open="${esc(r.id)}" title="${esc(xOf(r.s) == null ? "no balanced acute reading (missing repeat or ratings)" : "a model group has no acute values")}">${esc(label(r))}</button>`).join("")}</div>` : `<span class="small muted">Every shown row has a place on the map.</span>`;
+  tray.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open)));
+}
+function nearPoints(cx, cy, rad) {
+  if (!mapGeom) return [];
+  const out = [];
+  for (const r of mapGeom.placed) { const x = mapGeom.tx(xOf(r.s)), y = mapGeom.ty(yOf(r.s)); const d = Math.hypot(x - cx, y - cy); if (d <= rad) out.push({ r, d }); }
+  return out.sort((a, b) => a.d - b.d || a.r.id.localeCompare(b.r.id)).map(o => o.r);
+}
+function svgPoint(svg, ev) { const rect = svg.getBoundingClientRect(); const vb = svg.viewBox.baseVal; return { x: (ev.clientX - rect.left) * (vb.width / rect.width), y: (ev.clientY - rect.top) * (vb.height / rect.height) }; }
+const tip = document.getElementById("tip");
+function tipFor(r) {
+  const a = r.s.st.acute;
+  const reps = usedReps(r.id).length;
+  return `<b>${esc(r.s.gene)}</b> — ${esc(changeText(r))}${targetName(r.id) ? `<div class="muted">${esc(targetName(r.id))}</div>` : ""}
+    <div>Balanced reading ${fmt(a.B)} · ${callWord(a.call)}</div>
+    <div>${CL.map((c, i) => `${esc(GSHORT[c.name])} ${fmt(a.cm[i])}`).join(" · ")}</div>
+    <div>${a.split ? "Model groups point opposite ways" : "No opposing model groups"} · ${reps} of 2 repeats</div>${r.s.role !== "rated" ? `<div class="muted">random gene (comparison)</div>` : ""}`;
+}
+let chooserEl = null;
+function closeChooser() { if (chooserEl) { chooserEl.remove(); chooserEl = null; } }
+function openChooser(list, ev) {
+  closeChooser();
+  chooserEl = document.createElement("div"); chooserEl.className = "chooser"; chooserEl.setAttribute("role", "listbox");
+  chooserEl.innerHTML = `<div class="small muted" style="padding:2px 6px">${list.length} overlapping rows</div>` + list.map(r => `<button data-open="${esc(r.id)}">${esc(label(r))}</button>`).join("");
+  document.body.appendChild(chooserEl);
+  const x = Math.min(ev.clientX + 8, innerWidth - 240), y = Math.min(ev.clientY + 8, innerHeight - 310);
+  chooserEl.style.left = x + "px"; chooserEl.style.top = y + "px";
+  chooserEl.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { closeChooser(); openRow(b.dataset.open); }));
+  chooserEl.querySelector("button[data-open]").focus();
+}
+document.addEventListener("click", e => { if (chooserEl && !chooserEl.contains(e.target) && e.target.id !== "map" && !(e.target.closest && e.target.closest("#map"))) closeChooser(); });
+// pointer: capture only once a drag starts (a capture on pointerdown would retarget every click)
+let drag = null;
+document.addEventListener("pointerdown", e => {
+  const svg = e.target.closest && e.target.closest("#map"); if (!svg || e.button !== 0) return;
+  drag = { x0: e.clientX, y0: e.clientY, zx: st.zoom.x, zy: st.zoom.y, moved: false, id: e.pointerId, svg, target: e.target };
+});
+document.addEventListener("pointermove", e => {
+  const svg = document.getElementById("map");
+  if (drag && drag.id === e.pointerId) {
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved && Math.hypot(dx, dy) > 5 && st.zoom.k > 1) { drag.moved = true; try { drag.svg.setPointerCapture(e.pointerId); } catch (_) {} drag.svg.classList.add("dragging"); }
+    if (drag.moved) { const sc = drag.svg.viewBox.baseVal.width / drag.svg.getBoundingClientRect().width; st.zoom.x = drag.zx + dx * sc; st.zoom.y = drag.zy + dy * sc; drawMap(); return; }
+  }
+  if (!svg || !(e.target.closest && e.target.closest("#map"))) { tip.hidden = true; return; }
+  const p = svgPoint(svg, e); const near = nearPoints(p.x, p.y, 9);
+  if (near.length) { tip.innerHTML = tipFor(near[0]) + (near.length > 1 ? `<div class="muted">+${near.length - 1} more here — click to choose</div>` : ""); tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 330) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - 140) + "px"; }
+  else tip.hidden = true;
+});
+document.addEventListener("pointerup", e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  const d = drag; drag = null; d.svg.classList.remove("dragging");
+  if (d.moved) return;
+  const p = svgPoint(d.svg, e); const near = nearPoints(p.x, p.y, 9);
+  if (near.length === 1) openRow(near[0].id); else if (near.length > 1) openChooser(near, e);
+});
+document.addEventListener("wheel", e => {
+  const svg = e.target.closest && e.target.closest("#map"); if (!svg || !(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.25 : 0.8);
+}, { passive: false });
+function zoomBy(f) { const k = Math.max(1, Math.min(12, st.zoom.k * f)); const r = k / st.zoom.k; st.zoom.k = k; st.zoom.x *= r; st.zoom.y *= r; if (k === 1) { st.zoom.x = 0; st.zoom.y = 0; } drawMap(); }
+document.addEventListener("click", e => {
+  const id = e.target && e.target.id;
+  if (id === "zIn") zoomBy(1.5); else if (id === "zOut") zoomBy(1 / 1.5); else if (id === "zReset") { st.zoom = { k: 1, x: 0, y: 0 }; drawMap(); }
+});
+document.addEventListener("keydown", e => {
+  const svg = document.getElementById("map");
+  if (document.activeElement === svg && mapGeom) {
+    const list = [...mapGeom.placed].sort((a, b) => a.id.localeCompare(b.id));
+    if (!list.length) return;
+    let i = list.findIndex(r => r.id === st.sel);
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { i = (i + 1) % list.length; st.sel = list[i].id; drawMap(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { i = (i - 1 + list.length) % list.length; st.sel = list[i].id; drawMap(); e.preventDefault(); }
+    else if (e.key === "Enter" && st.sel) { openRow(st.sel); e.preventDefault(); }
+    else if (e.key === "+" || e.key === "=") zoomBy(1.5); else if (e.key === "-") zoomBy(1 / 1.5);
+  }
+  if (e.key === "Escape") { if (chooserEl) closeChooser(); else if (!drawer.hidden) closeDrawer(); }
+});
+let rsz = null; addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (st.view === "map") drawMap(); }, 150); });
+
+// ---------- ranked list ----------
+function gbars(cm) {
+  return `<div class="gbars">${CL.map((c, i) => { const v = cm[i]; const w = v == null ? 0 : Math.min(50, Math.abs(v) / 3 * 50); return `<div class="gbar"><span title="${esc(GPLAIN[c.name])}">${esc(GSHORT[c.name])}</span><span class="gtrack" title="${esc(GPLAIN[c.name])}: ${fmt(v)}">${v == null ? "" : `<i style="${v < 0 ? `right:50%;width:${w}%` : `left:50%;width:${w}%`};background:${v < 0 ? "var(--rel)" : "var(--wor)"}"></i>`}</span></div>`; }).join("")}</div>`;
+}
+function dqStatus(r) {
+  const rel = r.s.gen2 || [];
+  if (!rel.length) return `<div class="dq">${NOTASKED} no direct question for this gene</div>`;
+  const ex = rel.find(x => x.relation === "exact");
+  const pick = ex || rel[0];
+  const boxes = SORDER.map(s => { const v = g2StateView(pick.cell, s); return `<span title="${esc(SNAME[s] + ": " + g2Word(v))}">${g2Sym(v)}</span>`; }).join("");
+  return `<div class="dq">${boxes}<span>${esc(ex ? "exact change asked" : REL_WORD[pick.relation])}</span></div>`;
+}
+function renderList() {
+  const root = document.getElementById("v-list");
+  let rows = visibleRows();
+  const B = r => r.s.st.acute.B;
+  const cmp = {
+    abs: (a, b) => (B(b) == null) - (B(a) == null) || Math.abs(B(b)) - Math.abs(B(a)) || a.s.gene.localeCompare(b.s.gene) || a.s.pert.localeCompare(b.s.pert),
+    ease: (a, b) => (B(a) == null) - (B(b) == null) || B(a) - B(b) || a.s.gene.localeCompare(b.s.gene) || a.s.pert.localeCompare(b.s.pert),
+    worse: (a, b) => (B(a) == null) - (B(b) == null) || B(b) - B(a) || a.s.gene.localeCompare(b.s.gene) || a.s.pert.localeCompare(b.s.pert),
+    alpha: (a, b) => a.s.gene.localeCompare(b.s.gene) || a.s.pert.localeCompare(b.s.pert),
+  }[st.sort];
+  rows = [...rows].sort(cmp);
+  const shown = rows.slice(0, 300);
+  root.innerHTML = `<div class="listhead"><b>Ranked list</b><select id="sortSel" aria-label="Order">
+      <option value="abs"${st.sort === "abs" ? " selected" : ""}>Strongest balanced reading first</option>
+      <option value="ease"${st.sort === "ease" ? " selected" : ""}>Most easing first</option>
+      <option value="worse"${st.sort === "worse" ? " selected" : ""}>Most worsening first</option>
+      <option value="alpha"${st.sort === "alpha" ? " selected" : ""}>Alphabetical</option></select>
+    <span class="small muted">Browsing aid — not a registered ranking or a persistence priority. Ordered by the generation-1 acute balanced reading; missing scores last.</span></div>
+    <div class="items">${shown.map(r => {
+      const a = r.s.st.acute, d = r.d;
+      const lists = SORDER.filter(s => d && d.ph[s] && d.ph[s].ls).map(s => `<span class="chip" title="Registered ${d.ph[s].ls === "RELIEF" ? "eases" : "worsens"} list">${SNAME[s]}: ${d.ph[s].ls === "RELIEF" ? "eases" : "worsens"}</span>`).join("");
+      return `<button class="item" data-open="${esc(r.id)}"><div class="nm"><b>${esc(r.s.gene)}</b><div>${esc(PERT_WORD[r.s.pert] || r.s.pert)}${r.s.role !== "rated" ? " · random gene" : ""}</div><div class="chips" style="margin-top:3px">${lists}</div></div>
+        <div><span class="chip" style="background:${valColor(a.B)}">${fmt(a.B)}</span><div class="small" style="color:${callColor(a.call)}">${callWord(a.call)}${a.split ? ' · <span style="color:var(--mix)">groups oppose</span>' : ""}</div></div>
+        ${gbars(a.cm)}${dqStatus(r)}</button>`;
+    }).join("")}</div>${rows.length > shown.length ? `<div class="small muted" style="margin-top:8px">Showing the first ${shown.length} of ${rows.length}; search or filter to narrow.</div>` : ""}`;
+  root.querySelector("#sortSel").addEventListener("change", e => { st.sort = e.target.value; renderList(); });
+  root.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open)));
+}
+
+// ---------- registered lists ----------
+function renderReg() {
+  const root = document.getElementById("v-reg");
+  const s = st.regstate, T = D.phenotypes[s].T;
+  const rows = D.rows.filter(r => r.role === "rated" && r.ph[s] && r.ph[s].ls && (!st.q || matchQ({ id: r.id })));
+  const by = k => rows.filter(r => r.ph[s].ls === k).sort((a, b) => a.gene.localeCompare(b.gene) || a.pert.localeCompare(b.pert));
+  const li = r => `<button data-open="${esc(r.id)}"><b>${esc(r.gene)}</b> <span class="muted">${esc(PERT_WORD[r.pert] || r.pert)}</span> <span class="small muted">· average ${fmt(r.ph[s].M)}</span></button>`;
+  const btns = SORDER.map(x => `<button data-rs="${x}" aria-pressed="${x === s}">${SNAME[x]}</button>`).join("");
+  root.innerHTML = `<div class="panel"><div class="row" style="justify-content:space-between"><h2>Registered lists</h2><div class="row statesel" role="group" aria-label="State">${btns}</div></div>
+    <div class="notice">Generation 1's later-state readings are scaled copies of its acute reading (After stopping ≈ ${S.residual_contrasts["chronic_persistent-acute"].beta.toFixed(2)} × acute). These lists are kept exactly as registered (D9: stable in both repeats, beyond the random-gene floor T = ${T}); they are not a statement about ${esc(SNAME[s])} biology.</div></div>
+    <div class="cols2"><div class="panel"><h3>Registered eases list <span class="muted small">(${by("RELIEF").length})</span></h3><div class="reglist">${by("RELIEF").map(li).join("") || '<span class="muted">none</span>'}</div></div>
+    <div class="panel"><h3>Registered worsens list <span class="muted small">(${by("WORSEN").length})</span></h3><div class="reglist">${by("WORSEN").map(li).join("") || '<span class="muted">none</span>'}</div></div></div>
+    <div class="small muted">Alphabetical by gene, then change. Registered names are RELIEF and WORSEN; definitions verbatim in About.</div>`;
+  root.querySelectorAll("[data-rs]").forEach(b => b.addEventListener("click", () => { st.regstate = b.dataset.rs; renderReg(); }));
+  root.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open)));
+}
+
+// ---------- checks ----------
+function previewOf(text) { const s = String(text || ""); if (s.length <= 180) return s; const cut = s.slice(0, 180); const sp = cut.lastIndexOf(" "); return (sp > 108 ? cut.slice(0, sp) : cut).replace(/[,;:]$/, "") + "…"; }
+function renderChecks() {
+  const root = document.getElementById("v-checks");
+  const rc = S.residual_contrasts, co = S.coherence, eff = S.effective_models, cn = S.counts, cc = S.concordance;
+  const ind = MODEL_BY["indirect-pathway-msn-imbalance"], inv = MODEL_BY["dopamine-error-inverted-u"];
+  const cutPart = m => { const p = previewOf(m.one_line).replace(/…$/, ""); return m.one_line.slice(p.length); };
+  const premise = S.premise.slice().sort((a, b) => a.model.localeCompare(b.model));
+  const rr = cc.reversal_residual;
+  root.innerHTML = `
+  <div class="card"><h3>1 · State questions were truncated</h3>
+    <p>Generation 1 asked the rater to judge each model in four states, but sent each model as its first ~180 characters. Every model's description ends with its state predictions, so the cut removed them all. For example, the rater saw only:</p>
+    <div class="quote">${esc(previewOf(ind.one_line))}<div class="src">${esc(MSHORT[ind.slug])} — as sent</div></div>
+    <p>and never saw:</p>
+    <div class="quote">…${esc(cutPart(ind))}<div class="src">removed by the cut</div></div>
+    <p>The only state information every model carried was a yes/no "could it outlast the drug?". The rater followed that yes/no — and nothing else: later states came back as the acute reading turned down (tardive ${rc["tardive-acute"].beta.toFixed(2)}×, after stopping ${rc["chronic_persistent-acute"].beta.toFixed(2)}×, withdrawal ${rc["withdrawal-acute"].beta.toFixed(2)}×), with no reversals. The 8 October conclusion that the instrument "cannot tell states apart" was reached with the same cut text in every framing, so it does not settle what full premises could achieve.</p>
+    <details><summary>Numbers</summary><div class="tblwrap"><table><thead><tr><th>Later − reference</th><th class="num">Scaling</th><th class="num">Rows standing out after scaling</th><th class="num">Random genes standing out</th></tr></thead><tbody>
+    ${Object.entries(rc).map(([k, v]) => `<tr><td>${esc(k.replace("chronic_persistent", "after stopping"))}</td><td class="num">${v.beta.toFixed(2)}×</td><td class="num">${v.rated_beyond_reservoir}/${v.rated_n} (${Math.round(v.rated_beyond_reservoir / v.rated_n * 100)}%)</td><td class="num">${v.reservoir_beyond}/${v.reservoir_n} (${Math.round(v.reservoir_beyond / v.reservoir_n * 100)}%)</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Does generation 1 anticipate the direct questions' reversals? Once the general turning-down is removed: ${rr.by_gene.agree} of ${rr.by_gene.n} genes lean the right way (p = ${rr.by_gene.p_two_sided.toFixed(2)}), against ${rr.control_summary.leans_to_flip} of ${rr.control_summary.n} non-reversing cells that lean the same way anyway. No demonstrated reversal information. Records: STRUCTURE §4–5, CONTRADICTIONS X1–X2.</p></details></div>
+
+  <div class="card"><h3>2 · Direction survives; independent votes shrink</h3>
+    <p>Raising and lowering the same gene get opposite answers (correlation ${co.acute.r_inc_dec.toFixed(2)} acute, ${co.chronic_persistent.r_inc_dec.toFixed(2)} after stopping), so the readings are about direction, not just "this gene matters". But ten model stories behave like about ${eff.stacked.participation_ratio.toFixed(1)} raters, in three groups. Weighting the groups equally keeps ${cn.acute.both} of the ${cn.acute.registered_relief + cn.acute.registered_worsen} acute registered-list rows; ${cn.acute.registered_only} drop out.</p>
+    <details><summary>Numbers</summary><div class="tblwrap"><table><thead><tr><th>State</th><th class="num">Effective raters</th><th class="num">Raise vs lower r</th><th class="num">Shared share</th><th class="num">Same sign, both clear the floor</th><th class="num">Registered / balanced / both</th><th class="num">Opposing groups (rated / random)</th></tr></thead><tbody>
+    ${SORDER.map(s => `<tr><td>${SNAME[s]}</td><td class="num">${eff[s].participation_ratio.toFixed(1)}</td><td class="num">${co[s].r_inc_dec.toFixed(2)}</td><td class="num">${Math.round(co[s].salience_share * 100)}%</td><td class="num">${co[s].same_sign_strict} of ${co[s].genes}</td><td class="num">${cn[s].registered_relief + cn[s].registered_worsen} / ${cn[s].balanced_eases + cn[s].balanced_worsens} / ${cn[s].both}</td><td class="num">${cn[s].splits_rated} / ${cn[s].splits_reservoir}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">The 2026-10-12 design consults said the score "mostly measures salience"; the shared-share column says otherwise. The "7 of 10 dopamine-striatal" framing sent to them matched neither the maintainer's DRAFT boards (4) nor the measured groups (${CL.map(c => c.members.length).join(" + ")}). STRUCTURE §1–3, CONTRADICTIONS X3–X4.</p></details></div>
+
+  <div class="card"><h3>3 · Persistence answers mostly repeat direction</h3>
+    <p>The models' yes/no persistence premise set how large the after-stopping ratings were — models that say "does not outlast the drug" rarely rate it — but not their direction. Each answer's own persistence call ("drives" / "reverses") matches the sign of its after-stopping rating almost every time, so it is not independent confirmation.</p>
+    <details><summary>Numbers</summary><div class="tblwrap"><table><thead><tr><th>Model</th><th>Outlasts the drug?</th><th class="num">Rows with a sizeable after-stopping rating</th><th class="num">Mean size, after stopping</th><th class="num">Mean size, acute</th></tr></thead><tbody>
+    ${premise.map(p => `<tr><td>${esc(MSHORT[p.model] || p.model)}</td><td>${esc(p.predicts_outlasting_drug)}</td><td class="num">${p.chronic_abs_ge_1}/${p.rows} (${Math.round(p.share * 100)}%)</td><td class="num">${p.mean_abs_chronic.toFixed(2)}</td><td class="num">${p.mean_abs_acute.toFixed(2)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tblwrap"><table><thead><tr><th>Persistence call (both repeats)</th><th class="num">After-stopping rating worsens</th><th class="num">eases</th><th class="num">near zero</th></tr></thead><tbody>
+    ${["drives", "reverses", "neutral", "underdetermined", "unstable"].map(k => { const t = S.persistence[k] || {}; return `<tr><td>${k}</td><td class="num">${t.worsens || 0}</td><td class="num">${t.eases || 0}</td><td class="num">${t.near_zero || 0}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="small muted">STRUCTURE §6.</p></details></div>
+
+  <div class="card"><h3>4 · Controls do not establish discrimination</h3>
+    <p>The registered positive controls (5-HT2A blockade as for mirtazapine; β1/β2 blockade as for propranolol) do not separate from the weak-null controls (5-HT1B/1D activation as for zolmitriptan; ALDH5A1 inhibition as for valproate) in any state. Roles are as registered: the weak nulls have been "reported, never gating" since 2 October; biperiden's M1 blockade is "contested" and left out.</p>
+    <details><summary>Numbers</summary><div class="tblwrap"><table><thead><tr><th>State</th><th class="num">Positive beats weak null (AUC)</th><th class="num">Z′</th><th class="num">Mean positive</th><th class="num">Mean weak null</th></tr></thead><tbody>
+    ${SORDER.map(s => { const a = S.anchors[s]; return `<tr><td>${SNAME[s]}</td><td class="num">${a.auc.toFixed(2)}</td><td class="num">${a.z_prime.toFixed(1)}</td><td class="num">${fmt(a.mean_positive)}</td><td class="num">${fmt(a.mean_weak_null)}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="small muted">3 positives × 3 weak nulls; reported, never a validation badge. STRUCTURE §7.</p></details></div>
+
+  <div class="card"><h3>5 · Cell-type placement withheld</h3>
+    <p>A circuit map would place each gene in the brain cells that express it. The open single-cell source tried for this missed expected marker genes in their own cell types, so no cell-type layer is shown — a gap, not a finding. A usable source (the Allen Institute basal-ganglia cell atlas) needs a download the maintainer has not yet approved.</p>
+    <details><summary>Numbers</summary><div class="tblwrap"><table><thead><tr><th>Marker</th><th>Its own cell type</th><th class="num">Share of those cells where it was detected</th><th>Pass (≥ 50%)</th></tr></thead><tbody>
+    ${(S.cell_types.gate || []).map(g => `<tr><td>${esc(g.gene)}</td><td>${esc(g.cell_type)}</td><td class="num">${(g.pc * 100).toFixed(1)}%</td><td>${g.pass ? "yes" : "no"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">CONTRADICTIONS X8; registration amendment A1.</p></details></div>
+
+  <details class="card"><summary><b>Unvalidated reversal screen</b> <span class="muted small">— an archive, not a list of what to ask next</span></summary>
+    <p class="small">Rows whose later-state reading, after removing the general turning-down, moves away from their acute direction beyond the random-gene range. Card 1 found no demonstrated reversal information in these residuals; kept so the idea can be re-tested when more states are asked directly.</p>
+    <div class="tblwrap"><table><thead><tr><th>Row (alphabetical)</th><th>Later state</th><th class="num">Acute → later average</th><th>Crosses zero</th></tr></thead><tbody>
+    ${S.reversal_candidates.items.map(c => `<tr class="click" data-open="${esc(c.id)}"><td>${esc(c.gene)} <span class="muted small">${esc(PERT_WORD[(SROW[c.id] || {}).pert] || "")}</span></td><td>${esc(c.pair.split("-")[0].replace("chronic_persistent", "after stopping"))}</td><td class="num">${fmt(c.M_acute)} → ${fmt(c.M_later)}</td><td>${c.crosses_zero ? "yes" : "no"}</td></tr>`).join("")}</tbody></table></div></details>`;
+  root.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open)));
+}
+
+// ---------- about ----------
+function renderAbout() {
+  const root = document.getElementById("v-about");
+  const defs = Object.entries(D.definitions || {}).filter(([k]) => /^D\d+$/.test(k)).map(([k, v]) => `<p class="small">${esc(v).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")}</p>`).join("");
+  const srcs = Object.entries({ ...D.sources, ...S.sources }).map(([f, h]) => `<tr><td class="small">${esc(f)}</td><td class="small"><code>${esc(String(h).slice(0, 16))}…</code></td></tr>`).join("");
+  const corr = `<table class="corr"><tr><td></td>${S.models.map(m => `<td title="${esc(m.slug)}">${esc((MSHORT[m.slug] || m.slug).split(" ")[0])}</td>`).join("")}</tr>${S.corr.map((row, i) => `<tr><td style="text-align:left">${esc(MSHORT[S.models[i].slug] || S.models[i].slug)}</td>${row.map(v => `<td style="background:${v == null ? "transparent" : `rgba(150,150,150,${Math.max(0, v) * 0.6})`}">${v == null ? "" : v.toFixed(2)}</td>`).join("")}</tr>`).join("")}</table>`;
+  root.innerHTML = `<div class="panel"><h2>About this board</h2>
+    <p>Generation 1 asked OpenEvidence (osler profile), twice, how raising or lowering each of ~250 brain-signalling targets would change akathisia under ten written mechanism models, in four states. The <b>Effect map</b> shows that answer once — as its acute reading with the three measured model groups weighted equally — because the later states turned out to be the same pattern scaled down. What is known state by state comes from the separate <b>direct per-state questions</b> (generation 2), shown above the map. The <b>Registered lists</b> are the pre-registered shortlists, unchanged.</p>
+    <p class="small muted">Instrument agreement — between repeats, between models, or between the two question forms — is model consistency, never biological validity (AGENTS.md rule 5). Nothing here is evidence or treatment guidance.</p>
+    <h3>Reading the map</h3><p class="small">Horizontal: the balanced reading (B) — the mean of the three model groups' acute ratings, −5 eases … +5 worsens. Vertical: the dopamine-level group's rating minus the noradrenaline/serotonin group's. Colour: the balanced call (beyond its own random-gene floor T_B = ${S.counts.acute.T_balanced} and the same sign in both repeats). Amber rim: two groups point opposite ways, each beyond its own random-gene range.</p>
+    <h3>Version and provenance notes</h3>
+    <p class="small">Generation-2 values here come only from the wire-truth re-read (<code>gen2_grid_eval_v2.json</code>): 224 of 552 grid questions had asked the opposite direction of their label. Older viewers (v4–v7) also loaded the pre-fix file. Outcomes are shown as asked and never inverted; a different change of the same gene is labelled "related" or "opposite", never treated as the same test. The two 12 October design consults are kept outside the repository (maintainer ruling of 25 September); viewer v7, built on them, was retired. Design of this page: GPT-6 Astra (maintainer directive of 20 September); implementation and checks: a harness session.</p>
+    <h3>Registered definitions (generation 1, verbatim)</h3>${defs}
+    <h3>Structure re-read</h3><p class="small">Definitions S1–S13 and amendments A1–A3: <code>engine/census/gen1_structure_registration.json</code>; report <code>gen1/structure/STRUCTURE-2026-10-12.md</code>; defects <code>gen1/structure/CONTRADICTIONS-2026-10-12.md</code>. Exploratory and post hoc; the registered shortlists are unchanged.</p>
+    <h3>Model correlation (all states stacked)</h3><div class="tblwrap">${corr}</div>
+    <h3>Sources</h3><div class="tblwrap"><table>${srcs}</table></div></div>`;
+}
+
+// ---------- drawer ----------
+const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+let lastFocus = null;
+function openDrawer(title, sub, html, after) {
+  lastFocus = document.activeElement;
+  document.getElementById("dTitle").textContent = title;
+  document.getElementById("dSub").innerHTML = sub;
+  document.getElementById("dBody").innerHTML = html;
+  drawer.hidden = false; scrim.hidden = false;
+  document.getElementById("dBody").scrollTop = 0;
+  document.getElementById("dClose").focus();
+  if (after) after(document.getElementById("dBody"));
+}
+function closeDrawer() {
+  drawer.hidden = true; scrim.hidden = true;
+  st.sel = st.sel; writeHash();
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.getElementById("dClose").addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+
+function g2Block(cell, relation) {
+  const g = G2[cell];
+  const head = SORDER.map(s => `<span class="h">${SNAME[s]}</span>`).join("");
+  const cells = SORDER.map(s => { const v = g2StateView(cell, s); return `<button class="g2cell" data-g2="${esc(cell)}|${s}" aria-expanded="false" title="${esc(g2Word(v))}">${g2Sym(v)}<span>${v.kind === "measured" ? esc((OUT[v.outcome] || {}).w || v.outcome).replace("asked — ", "") : "not asked"}</span></button>`; }).join("");
+  return `<div style="margin:6px 0 10px"><div class="small"><b>${esc(g.gene)}</b> — ${esc(PERT_WORD[g.pert] || g.pert)} <span class="chip">${esc(REL_WORD[relation] || relation)}</span></div>
+    <div class="g2grid" style="margin-top:4px"><span></span>${head}<span class="small muted">direct</span>${cells}</div><div class="g2detail" data-for="${esc(cell)}"></div></div>`;
+}
+function g2Detail(cell, state) {
+  const v = g2StateView(cell, state);
+  if (v.kind === "not_asked") return `<div class="quote">Registered but never asked for ${SNAME[state]}.${v.sent_instead ? ` The question sent instead asked about <b>${esc(v.sent_instead)}</b>.` : ""}<div class="src">${esc((v.asks || []).join(", "))}</div></div>`;
+  if (v.kind !== "measured") return `<div class="quote">No direct question for ${SNAME[state]}.</div>`;
+  const ks = v.consults.map(k => `<div class="quote"><div><b>Consultation ${k.consult}</b>: ${esc((OUT[k.dir] || {}).w || k.dir || "?")}${k.band ? " · " + esc(k.band.toLowerCase()) : ""}</div>
+      ${k.asked_change ? `<div class="small muted">Asked about: ${esc(k.asked_change)}${k.asked_state ? " · in " + esc(k.asked_state) : ""}</div>` : ""}
+      ${k.short ? `<p class="small">${esc(k.short)}</p>` : `<p class="small muted">Part (1) not found in the banked answer.</p>`}
+      ${k.long ? `<p class="small">${esc(k.long)}</p>` : ""}
+      ${k.tiers ? `<details><summary>Evidence by tier and uncertainty</summary><p class="small">${esc(k.tiers)}</p>${k.uncertainty ? `<p class="small">${esc(k.uncertainty)}</p>` : ""}</details>` : ""}
+      <div class="src">${esc(k.ask_id)} · run ${esc(k.run || "?")} · ${esc(k.file || "answer file not found")}</div></div>`).join("");
+  return `<div class="small" style="margin:6px 0"><b>${SNAME[state]}</b>: ${esc((OUT[v.outcome] || {}).w)}${v.band ? " · " + esc(v.band.toLowerCase()) + " instrument confidence (not evidence strength)" : ""}${v.wire_only ? " · read from the question actually sent" : ""}${v.stricter_reading ? ` · the stricter registered reading gives ${esc(v.stricter_reading.outcome)}` : ""}</div>${ks}`;
+}
+function wireG2(body) {
+  body.querySelectorAll("[data-g2]").forEach(b => b.addEventListener("click", () => {
+    const [cell, s] = b.dataset.g2.split("|");
+    const box = body.querySelector(`.g2detail[data-for="${CSS.escape(cell)}"]`);
+    const open = b.getAttribute("aria-expanded") === "true";
+    body.querySelectorAll(`[data-g2^="${CSS.escape(cell)}|"]`).forEach(x => x.setAttribute("aria-expanded", "false"));
+    if (open) { box.innerHTML = ""; return; }
+    b.setAttribute("aria-expanded", "true"); box.innerHTML = g2Detail(cell, s);
+  }));
+}
+function openCell(cell) {
+  const g = G2[cell];
+  const rows = ROWS.filter(r => r.s.gene === g.gene);
+  openDrawer(`${g.gene} — ${PERT_WORD[g.pert] || g.pert}`, "Direct per-state questions (generation 2)",
+    `<div class="dsec"><h3>Asked separately by state</h3>${g2Block(cell, "exact")}<div class="small muted">Tap a state for each consultation's answer and provenance.</div></div>
+     <div class="dsec"><h3>Generation-1 rows for ${esc(g.gene)}</h3>${rows.length ? rows.map(r => `<button class="linkish" data-open="${esc(r.id)}">${esc(label(r))}</button>`).join("<br>") : '<span class="muted">This gene has no generation-1 row (it was a step-0 control or outside the rated universe).</span>'}</div>`,
+    body => { wireG2(body); body.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open))); });
+}
+function modelTable(id) {
+  const reps = usedReps(id);
+  if (!reps.length) return `<div class="muted">No used repeat record.</div>`;
+  const hdr = `<tr><th>Model</th>${SORDER.map(s => `<th class="num" title="${SNAME[s]}: repeat 1 / repeat 2">${SNAME[s].replace("After stopping", "After stop.")}</th>`).join("")}</tr>`;
+  let body = "";
+  CL.forEach((c, ci) => {
+    body += `<tr class="cl"><td colspan="5">${esc(GPLAIN[c.name])}</td></tr>`;
+    for (const m of c.members) {
+      body += `<tr><td>${esc(MSHORT[m] || m)}</td>${SORDER.map(s => {
+        const vals = reps.map(rp => { const mm = rp.rec.models && rp.rec.models[m]; return mm && mm.e ? mm.e[PI[s]] : undefined; });
+        return `<td class="num">${vals.map(v => v === undefined ? `<span class="vcell muted" title="missing">·</span>` : v === null ? `<span class="vcell muted" title="abstained">abst.</span>` : `<span class="vcell" style="background:${valColor(v)}">${v > 0 ? "+" + v : v}</span>`).join(" ")}</td>`;
+      }).join("")}</tr>`;
+    }
+  });
+  // one-model-only flags (D5 signal cells: |effect| >= 1)
+  const one = [];
+  reps.forEach((rp, k) => SORDER.forEach(s => {
+    const sig = MODELS.filter(m => { const mm = rp.rec.models && rp.rec.models[m.slug]; return mm && mm.e && mm.e[PI[s]] != null && Math.abs(mm.e[PI[s]]) >= 1; });
+    if (sig.length === 1) one.push(`${SNAME[s]}, repeat ${k + 1}: ${MSHORT[sig[0].slug]}`);
+  }));
+  return `<div class="tblwrap"><table class="mtab"><thead>${hdr}</thead><tbody>${body}</tbody></table></div>
+    <div class="small muted">Each cell: repeat 1 then repeat 2; −5 eases … +5 worsens. "·" = missing, "abst." = abstained.</div>
+    ${one.length ? `<div class="small" style="margin-top:4px"><b>One model only</b> (a single model carries the signal; kept, not dropped): ${esc(one.join("; "))}</div>` : ""}`;
+}
+function openRow(id) {
+  const r = ROWS.find(x => x.id === id); if (!r) return;
+  closeChooser(); tip.hidden = true;
+  st.sel = id; writeHash();
+  if (st.view === "map") drawMap();
+  const s = r.s, d = r.d, reps = usedReps(id), a = s.st.acute;
+  const siblings = ROWS.filter(x => x.s.gene === s.gene && x.id !== id);
+  // 2. direct questions
+  const rel = s.gen2 || [];
+  const g2 = rel.length ? rel.map(x => g2Block(x.cell, x.relation)).join("") + `<div class="small muted">Tap a state for each consultation's answer and provenance. Outcomes are shown as asked, never inverted.</div>`
+    : `<div class="dq">${NOTASKED} No direct per-state question has been asked for ${esc(s.gene)}. For After stopping and every other state, what is known here is generation 1's acute reading only.</div>`;
+  // 3. mechanism
+  const mech = reps.map((rp, k) => `<div class="quote"><div>${esc(rp.rec.why_verbatim || "—")}</div>
+      ${rp.rec.direction_note && rp.rec.direction_note !== "NONE" ? `<p class="small"><b>Direction note:</b> ${esc(rp.rec.direction_note)}</p>` : ""}
+      ${rp.rec.falsifier ? `<p class="small"><b>What would refute it:</b> ${esc(rp.rec.falsifier)}</p>` : ""}
+      <div class="src">Repeat ${k + 1} · ${esc(rp.run)} · extracted by ${esc(rp.rec.extractor || "?")} · ${esc(rp.rec.source_answer || "")}</div></div>`).join("") || `<div class="muted">No used repeat.</div>`;
+  // 5. grounding
+  const c = d && d.cites;
+  const cites = reps.map((rp, k) => (rp.rec.citations || []).map(x => `<li class="small">${esc(x.id || "")}${x.title ? " — " + esc(x.title) : ""}${x.year ? " (" + esc(x.year) + ")" : ""} <span class="muted">· repeat ${k + 1}</span></li>`).join("")).join("");
+  const agreeNoCheck = d && SORDER.some(st2 => d.ph[st2] && d.ph[st2].st) && (!c || !c.resolved_strict);
+  const grounding = `${c ? `<div class="kv"><span>Citations given</span><span>${c.given}</span><span>Matched a real record (strict)</span><span>${c.resolved_strict}</span><span>Title mismatch / weak / unresolvable</span><span>${c.title_mismatch} / ${c.weak} / ${c.unresolvable}</span><span>Not checked</span><span>${c.unchecked}</span></div>` : `<div class="small muted">No existence check ran for this row (only shortlisted rows were checked, and that pass was partial).</div>`}
+    <div class="small" style="margin-top:4px">A matching citation record does not establish support.</div>
+    ${agreeNoCheck ? `<div class="small" style="color:var(--mix)">Agreement without a checked citation match${c ? "" : " (unchecked — not the same as failed)"}.</div>` : ""}
+    ${cites ? `<details style="margin-top:4px"><summary class="small">Citations as given</summary><ul style="margin:4px 0;padding-left:18px">${cites}</ul></details>` : ""}`;
+  // 6. original record
+  const orig = d ? `<div class="tblwrap"><table><thead><tr><th>State</th><th class="num">Average (M)</th><th class="num">Repeat 1 / 2</th><th>Verdicts</th><th>Stable</th><th>Registered list</th><th class="num">Balanced (B)</th></tr></thead><tbody>
+      ${SORDER.map(x => { const p = d.ph[x], q = s.st[x]; return `<tr><td>${SNAME[x]}</td><td class="num">${fmt(p.M)}</td><td class="num">${fmt(p.m1)} / ${fmt(p.m2)}</td><td>${esc(p.v1 || "—")} / ${esc(p.v2 || "—")}</td><td>${p.st ? "yes" : "no"}</td><td>${p.ls ? (p.ls === "RELIEF" ? "eases" : "worsens") : "—"}</td><td class="num">${fmt(q.B)}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="small muted">Original persistence answer — not independent confirmation: ${esc(s.persistence || "—")} (repeat 1: ${esc(d.ph.acute.p1 || "—")}, repeat 2: ${esc(d.ph.acute.p2 || "—")}). Direction source: ${esc(d.dir)} · layer ${esc(d.layer)} · tier ${esc(d.tier)} · UniProt ${esc(d.uniprot || "—")} · asks ${esc(d.asks)}${d.cap ? " · over the per-cell ask cap" : ""}.</div>
+      <div class="small muted">Provenance: ${reps.map((rp, k) => `repeat ${k + 1}: ${esc(rp.ask)} → ${esc(rp.rec.file || "")}`).join(" · ")}</div>` : "";
+  const sub = `${esc(changeText(r))}${targetName(id) ? " · " + esc(targetName(id)) : ""}${s.role !== "rated" ? " · random gene (comparison)" : ""}`;
+  openDrawer(`${s.gene} — ${PERT_WORD[s.pert] || s.pert}`, sub, `
+    ${siblings.length ? `<div class="dsec"><div class="small">Other tested changes: ${siblings.map(x => `<button class="linkish" data-open="${esc(x.id)}">${esc(PERT_WORD[x.s.pert] || x.s.pert)}</button>`).join(" · ")}</div></div>` : ""}
+    <div class="dsec"><h3>After stopping</h3>
+      ${rel.length ? "" : ""}<div class="small">${(() => { const ex = rel.find(x => x.relation === "exact"); const v = ex ? g2StateView(ex.cell, "chronic_persistent") : null; return ex ? `Direct question: ${g2Sym(v)} <b>${esc(g2Word(v))}</b>.` : rel.length ? `Only a related change was asked directly (below).` : `Not asked directly.`; })()} Generation 1 gives no state-specific direction here — its after-stopping average (${fmt(d && d.ph.chronic_persistent.M)}) is its acute reading scaled down.</div>
+      <h3 style="margin-top:10px">Asked separately by state</h3>${g2}</div>
+    <div class="dsec"><h3>Mechanism and possible tests</h3>${mech}<div class="small muted">Model-written mechanism text, attributed as banked. These files provide no biomarker validation.</div></div>
+    <div class="dsec"><h3>Model consistency</h3>
+      <div class="small">Balanced acute reading <b>${fmt(a.B)}</b> · ${callWord(a.call)} (repeat 1 ${fmt(a.B1)}, repeat 2 ${fmt(a.B2)})${a.split ? ' · <span style="color:var(--mix)">model groups point opposite ways</span>' : ""}</div>
+      <div style="margin:6px 0;max-width:340px">${gbars(a.cm)}</div>${modelTable(id)}</div>
+    <div class="dsec"><h3>Literature grounding</h3>${grounding}</div>
+    <details class="dsec"><summary><b>Original generation-1 record</b></summary>${orig}</details>`,
+    body => { wireG2(body); body.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openRow(b.dataset.open))); });
+}
+
+// ---------- boot ----------
+readHash();
+document.getElementById("q").value = "";
+show(st.view);
+if (st.sel) openRow(st.sel);
+})();
+</script>
+</body>
+</html>

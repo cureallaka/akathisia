@@ -1,0 +1,497 @@
+{
+ "patch_version": "1.0",
+ "compound": "Semaglutide",
+ "add_nodes": [
+  {
+   "id": "pn_tau",
+   "label": "Pathological tau (hyperphosphorylation/aggregation)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:1904874",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Compound-specific tau lowering now documented in two transgenic tauopathy models: rTg4510 (↓cortical AT8 p-tau, ↓18F-PM-PBB3 tau-PET uptake, preserved cortical neurons, improved pole-test motor coordination and cued fear memory) and P301S (↓total/p-tau via autophagy–ACE2/SIRT1/FOXO1 and GSK3β-Ser9). Mechanistically downstream of GSK3β inhibition (pn_gsk3b)."
+  },
+  {
+   "id": "pn_depr_anx",
+   "label": "Depression/anxiety disproportionality reporting signal",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10057668",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Spontaneous-reporting (pharmacovigilance) signal only — NOT established as causal. Distinct from, and opposite in direction to, the controlled-data mood effect (pn_mood). Strongly confounded by notoriety bias (no signal before June 2021 media coverage) and channeling."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p53",
+   "source": "n_glp1r",
+   "target": "pn_tau",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": {
+    "metric": "cortical AT8 phospho-tau / tau-PET uptake",
+    "value": null,
+    "unit": "significant reduction",
+    "assay": "IHC/immunoblot + 18F-PM-PBB3 micro-PET",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "transgenic tauopathy (rTg4510, P301S)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GSK3β inhibition (Ser9) + enhanced autophagic flux (ACE2/SIRT1/FOXO1)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo tauopathy models",
+    "citations": [
+     {
+      "id": "PMID:40882702",
+      "title": "GLP-1 Receptor Agonist Semaglutide Ameliorates Motor Deficits and Tau Pathology in the rTg4510s Mouse Model",
+      "year": 2025
+     },
+     {
+      "id": "PMID:39875022",
+      "title": "The GLP-1 Agonist Semaglutide Ameliorates Cognitive Regression in P301S Tauopathy Mice Model via Autophagy/Ace2/Sirt1/FOXO1-Mediated Microglia Polarization",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [
+    "pn_gsk3b"
+   ],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "rTg4510 also showed domain-specific motor-coordination improvement (pole test, not rotarod) and enhanced cued fear memory, but no effect on GFAP/Iba1 glial activation in that model."
+  },
+  {
+   "id": "p54",
+   "source": "pn_tau",
+   "target": "pn_neuroprotect",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "tauopathy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo tauopathy models",
+    "citations": [
+     {
+      "id": "PMID:40882702",
+      "title": "GLP-1 Receptor Agonist Semaglutide Ameliorates Motor Deficits and Tau Pathology in the rTg4510s Mouse Model",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tau pathology drives neurodegeneration; its reduction preserves neuronal integrity (sign -1: more tau = less neuroprotection)."
+  },
+  {
+   "id": "p55",
+   "source": "n_sema",
+   "target": "pn_cardioprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "doxorubicin-induced cardiotoxicity",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "PI3K/AKT-mediated reduction of mitochondrial BNIP3 → improved mitochondrial function (BNIP3 overexpression abolishes the benefit)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo doxorubicin model + cardiomyocytes (AAV9-cTnT BNIP3 rescue)",
+    "citations": [
+     {
+      "id": "PMID:38574433",
+      "title": "Semaglutide Attenuates Doxorubicin-Induced Cardiotoxicity by Ameliorating BNIP3-Mediated Mitochondrial Dysfunction",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [
+    "pn_cardiomyocyte"
+   ],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistically convergent with the cisplatin (PGC-1α/Mfn2) and Cx43 edges already in the graph; identifies BNIP3 as a causal node (genetic rescue)."
+  },
+  {
+   "id": "p56",
+   "source": "n_sema",
+   "target": "pn_cardioprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "pressure-overload heart failure (transverse aortic constriction)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "PI3K/AKT → ↓Creb5/NR4a1 and ↓NR4a1 nuclear→mitochondrial translocation; shifts substrate use to pyruvate oxidation/fatty-acid oxidation (NR4a1 knockdown reproduces benefit)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo TAC heart failure + NRVMs",
+    "citations": [
+     {
+      "id": "PMID:38834564",
+      "title": "Semaglutide ameliorates cardiac remodeling in male mice by optimizing energy substrate utilization through the Creb5/NR4a1 axis",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduces hypertrophy/fibrosis and preserves mitochondrial structure/ATP; weight-loss-independent direct cardiac effect (consistent with HFpEF models and the human SELECT/STEP-HFpEF benefit)."
+  },
+  {
+   "id": "p57",
+   "source": "n_sema",
+   "target": "pn_depr_anx",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "adjusted reporting odds ratio (VigiBase)",
+    "value": 1.7,
+    "unit": "depressed mood (95% CI 1.57-1.84); anxiety aROR 1.26",
+    "assay": "disproportionality analysis",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "spontaneous pharmacovigilance reporting; notoriety-biased",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "EudraVigilance + VigiBase disproportionality",
+    "citations": [
+     {
+      "id": "PMID:40617160",
+      "title": "Psychiatric and Psychological Adverse Effects Associated With Dulaglutide, Semaglutide, and Liraglutide: A Vigibase Study",
+      "year": 2025
+     },
+     {
+      "id": "PMID:38265519",
+      "title": "Psychiatric adverse events associated with semaglutide, liraglutide and tirzepatide: a pharmacovigilance analysis of individual case safety reports submitted to the EudraVigilance database",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Depression most-reported psychiatric term; signals vanish in pre-June-2021 sensitivity analyses, indicating notoriety bias. Eating-disorder signal is stronger (aROR 4.17-6.80) but reflects indication/behavioral overlap. Directly contradicted by controlled data (pn_mood) — reconciled by condition."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p51",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Higher semaglutide dose is associated with lower neuropsychiatric event incidence independent of weight loss",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Neuropsychiatric association of tirzepatide and semaglutide in obesity with and without type 2 diabetes",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Higher semaglutide dose is associated with lower neuropsychiatric event incidence independent of weight loss",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Neuropsychiatric association of tirzepatide and semaglutide in obesity with and without type 2 diabetes",
+     "year": 2026
+    },
+    {
+     "id": "PMID:39764175",
+     "title": "12-Month Neurological and Psychiatric Outcomes of Semaglutide Use for Type 2 Diabetes: A Propensity-Score Matched Cohort Study",
+     "year": 2024
+    }
+   ],
+   "reason": "A 23,386-pair propensity-matched cohort found semaglutide NOT associated with increased neurological/psychiatric outcomes and associated with LOWER risk of cognitive deficit (HR 0.72) and dementia (HR 0.52) — strengthening the net-favorable mood/neuropsychiatric edge. E2.",
+   "citations": [
+    {
+     "id": "PMID:39764175",
+     "title": "12-Month Neurological and Psychiatric Outcomes of Semaglutide Use for Type 2 Diabetes: A Propensity-Score Matched Cohort Study",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "DOI:10.1038/s41591-023-02691-z",
+     "title": "Semaglutide and Risk of Suicidal Ideations",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "FDA Requests Removal of Suicidal Ideation Warning From GLP-1 RA Medications",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Disproportionality Analysis From World Health Organization Data on Semaglutide, Liraglutide, and Suicidality",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "DOI:10.1038/s41591-023-02691-z",
+     "title": "Semaglutide and Risk of Suicidal Ideations",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "FDA Requests Removal of Suicidal Ideation Warning From GLP-1 RA Medications",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Disproportionality Analysis From World Health Organization Data on Semaglutide, Liraglutide, and Suicidality",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    },
+    {
+     "id": "PMID:39764175",
+     "title": "12-Month Neurological and Psychiatric Outcomes of Semaglutide Use for Type 2 Diabetes: A Propensity-Score Matched Cohort Study",
+     "year": 2024
+    },
+    {
+     "id": "PMID:39433133",
+     "title": "Glucagon-Like Peptide-1 Receptor Agonists (GLP-1 RAs) and Suicidality: A Replication Study Using Reports to the World Health Organization Pharmacovigilance Database (VigiBase)",
+     "year": 2025
+    }
+   ],
+   "reason": "Adds the VigiBase replication (raised ROR for ideation 5.82 but DECREASED ROR for attempts/completed suicide; causality not ascertainable) and the reassuring 12-month matched cohort, both reinforcing sign 0.",
+   "citations": [
+    {
+     "id": "PMID:39433133",
+     "title": "Glucagon-Like Peptide-1 Receptor Agonists (GLP-1 RAs) and Suicidality: A Replication Study Using Reports to the World Health Organization Pharmacovigilance Database (VigiBase)",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p6",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Once-Weekly Semaglutide Versus Placebo in Patients With Alcohol Use Disorder and Comorbid Obesity: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Once-Weekly Semaglutide in Adults With Alcohol Use Disorder: A Randomized Clinical Trial",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Oral Semaglutide for Alcohol Use Disorder: A Randomized Clinical Trial",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Once-Weekly Semaglutide Versus Placebo in Patients With Alcohol Use Disorder and Comorbid Obesity: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Once-Weekly Semaglutide in Adults With Alcohol Use Disorder: A Randomized Clinical Trial",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Oral Semaglutide for Alcohol Use Disorder: A Randomized Clinical Trial",
+     "year": 2026
+    },
+    {
+     "id": "PMID:39764175",
+     "title": "12-Month Neurological and Psychiatric Outcomes of Semaglutide Use for Type 2 Diabetes: A Propensity-Score Matched Cohort Study",
+     "year": 2024
+    }
+   ],
+   "reason": "The matched cohort also found lower incident nicotine misuse with semaglutide (HR 0.72 vs glipizide; 0.77 vs empagliflozin), adding human observational support to the anti-craving/SUD scope of this node.",
+   "citations": [
+    {
+     "id": "PMID:39764175",
+     "title": "12-Month Neurological and Psychiatric Outcomes of Semaglutide Use for Type 2 Diabetes: A Propensity-Score Matched Cohort Study",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "pn_neuroprotect",
+   "field": "notes",
+   "from": "↓Aβ deposition/BACE1, ↓tau-P, ↑autophagy, ↑LRP-1/P-gp clearance; robust preclinically, clinically unconfirmed.",
+   "to": "↓Aβ deposition/BACE1, ↓tau-P, ↑autophagy, ↑LRP-1/P-gp clearance; robust in many preclinical models but MODEL-DEPENDENT: a rigorous study (Forny Germano/Drucker lab) found semaglutide and tirzepatide did NOT reduce amyloid plaque density, Iba1/GFAP gliosis, neurobehavioral/cognitive deficits in 6- and 12-month-old 5XFAD and APP/PS1 mice despite confirmed metabolic target engagement. Combined with the negative EVOKE/EVOKE+ phase 3 cognitive endpoint, clinical neuroprotection remains unconfirmed; mechanism_confidence kept moderate for preclinical signal only.",
+   "reason": "A well-controlled null animal study directly contradicts part of the amyloid/gliosis neuroprotection branch and must be recorded alongside the positive studies.",
+   "citations": [
+    {
+     "id": "PMID:39216535",
+     "title": "The GLP-1 Medicines Semaglutide and Tirzepatide Do Not Alter Disease-Related Pathology, Behaviour or Cognitive Function in 5XFAD and APP/PS1 Mice",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Semaglutide augmentation in schizophrenia-spectrum disorder (metabolic/psychiatric)",
+   "detail": "SemaPsychiatry (PMID:36720576) is a randomised-trial PROTOCOL in clozapine/olanzapine-treated patients with no results reported; cannot ground an edge for a psychiatric/antipsychotic-augmentation indication. Flagged as pending outcome data."
+  },
+  {
+   "topic": "Single-case causal attribution of depression/suicidality to semaglutide",
+   "detail": "The dechallenge-positive case report (PMID:40652323, improvement after discontinuation) is case-level evidence only; it does not override the sign-0 suicidality edge (p10) or the net-favorable controlled-data mood edge (p51), and is subsumed by the disproportionality-signal node pn_depr_anx."
+  },
+  {
+   "topic": "Social-media / infodemiology adverse-event mentions as mechanistic or causal evidence",
+   "detail": "PMID:38002464 (mixed-methods social-media study) is not primary clinical evidence and supports no edge; consistent with the turn-3 rejection of Facebook infodemiology."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "39764175",
+   "used": true,
+   "access": "retrieved",
+   "reason": "23,386-pair propensity-matched 12-month cohort: no increased neuro/psychiatric risk, lower cognitive deficit (HR 0.72), dementia (HR 0.52), nicotine misuse (HR 0.72). E2 → added to p51, p10 and p6."
+  },
+  {
+   "pmid": "40652323",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Single case report (dechallenge-positive depression/suicidality); case-level evidence insufficient to add/change an edge and already subsumed by pn_depr_anx/p10."
+  },
+  {
+   "pmid": "40882702",
+   "used": true,
+   "access": "retrieved",
+   "reason": "rTg4510 tauopathy mouse: semaglutide reduced cortical AT8 p-tau and tau-PET uptake, preserved neurons, improved pole-test motor coordination. E3 → new node pn_tau and edges p53/p54."
+  },
+  {
+   "pmid": "36720576",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SemaPsychiatry is a trial protocol with no results; cannot support a psychiatric-augmentation indication edge. Noted in searched_not_found."
+  },
+  {
+   "pmid": "38002464",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Social-media mixed-methods study; not primary clinical/mechanistic evidence."
+  },
+  {
+   "pmid": "38265519",
+   "used": true,
+   "access": "retrieved",
+   "reason": "EudraVigilance disproportionality (depression 50.3% of psychiatric reports, anxiety, suicidal ideation). E2 → supports new disproportionality-signal node pn_depr_anx (p57)."
+  },
+  {
+   "pmid": "40617160",
+   "used": true,
+   "access": "retrieved",
+   "reason": "VigiBase disproportionality: semaglutide aROR depressed mood 1.70, anxiety 1.26, suicidality 1.45, eating disorders 4.17-6.80; no pre-2021 signal (notoriety bias). E2 → p57."
+  },
+  {
+   "pmid": "39216535",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rigorous null study: semaglutide did not alter amyloid, gliosis, behaviour or cognition in 5XFAD/APP/PS1 mice despite metabolic engagement. E3 → revises pn_neuroprotect notes and reconciles the neuroprotection branch."
+  },
+  {
+   "pmid": "38574433",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Doxorubicin-cardiotoxicity mouse: semaglutide reduces mitochondrial BNIP3 via PI3K/AKT (BNIP3 overexpression abolishes benefit). E3 → cardioprotection edge p55."
+  },
+  {
+   "pmid": "38834564",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Pressure-overload HF mouse: semaglutide reduces hypertrophy/fibrosis and optimizes energy substrate use via Creb5/NR4a1 (PI3K/AKT); NR4a1 knockdown reproduces benefit. E3 → cardioprotection edge p56 (replaces the prior notes-only reference)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

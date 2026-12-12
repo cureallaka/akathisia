@@ -1,0 +1,523 @@
+{
+ "patch_version": "1.0",
+ "compound": "Aniracetam",
+ "add_nodes": [
+  {
+   "id": "pn_camkii",
+   "label": "Ca2+/calmodulin-dependent protein kinase II (CaMKII)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "HGNC:1460",
+   "xrefs": {
+    "gene": "CAMK2A"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Recruited by the metabolite 2-pyrrolidinone to produce a lasting (long-term) enhancement of GluR1/2 AMPA-receptor responses — a metabolite-driven, CaMKII-dependent potentiation distinct from the parent's acute allosteric kinetic action."
+  },
+  {
+   "id": "pn_mito",
+   "label": "Mitochondrial membrane potential / integrity",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0051881",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Aniracetam preserves mitochondrial membrane potential and neuronal viability under H2O2 oxidative stress, protecting hippocampal LTP in vitro."
+  },
+  {
+   "id": "pn_solvent",
+   "label": "Chronic toxic (organic-solvent) psychosyndrome / encephalopathy",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Tested in a randomized, double-blind, placebo-controlled cross-over trial (n=44) in solvent-exposure chronic psychosyndrome; the excerpt does not report the outcome and this matches the solvent-encephalopathy trial flagged as unconvincing in pass 1."
+  },
+  {
+   "id": "pn_morphine",
+   "label": "Morphine analgesic tolerance & physical dependence (attenuation)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Investigational (preclinical): aniracetam as an AMPAR PAM prevented and reversed acute antinociceptive morphine tolerance and partially reduced acute morphine dependence."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p39",
+   "source": "pyrrolidinone",
+   "target": "pn_camkii",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "long-term enhancement of AMPA responses",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "recombinant/rat",
+    "system": "GluR1,2 & GluR1,3 heteromeric AMPARs in expression system / neurons",
+    "citations": [
+     {
+      "id": "PMID:11834304",
+      "title": "The Aniracetam Metabolite 2-Pyrrolidinone Induces a Long-Term Enhancement in AMPA Receptor Responses via a CaMKII Pathway",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Metabolite-specific CaMKII engagement; p-anisic acid and anisamide butyrate were comparatively less effective in the same study."
+  },
+  {
+   "id": "p40",
+   "source": "pn_camkii",
+   "target": "ampar",
+   "type": "phosphorylates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sustained potentiation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "recombinant/rat",
+    "system": "GluR1,2/GluR1,3 AMPARs",
+    "citations": [
+     {
+      "id": "PMID:11834304",
+      "title": "The Aniracetam Metabolite 2-Pyrrolidinone Induces a Long-Term Enhancement in AMPA Receptor Responses via a CaMKII Pathway",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Feedback phosphorylation (L5→L2) yielding long-term enhancement of AMPAR responses; canonical CaMKII→GluA1 potentiation."
+  },
+  {
+   "id": "p41",
+   "source": "pn_camkii",
+   "target": "ltp",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "recombinant/rat",
+    "system": "AMPAR expression system",
+    "citations": [
+     {
+      "id": "PMID:11834304",
+      "title": "The Aniracetam Metabolite 2-Pyrrolidinone Induces a Long-Term Enhancement in AMPA Receptor Responses via a CaMKII Pathway",
+      "year": 2002
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Provides a persistent (plasticity-like) component beyond the parent's acute kinetic modulation."
+  },
+  {
+   "id": "p42",
+   "source": "ani",
+   "target": "pn_mito",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "H2O2 oxidative stress",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "in vitro neurons / hippocampal slices",
+    "citations": [
+     {
+      "id": "PMID:17690727",
+      "title": "Aniracetam Attenuates H2O2-Induced Deficiency of Neuron Viability, Mitochondria Potential and Hippocampal Long-Term Potentiation of Mice in Vitro",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preserves mitochondrial membrane potential and neuron viability; also rescued H2O2-impaired LTP."
+  },
+  {
+   "id": "p43",
+   "source": "pn_mito",
+   "target": "neuroprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "in vitro",
+    "citations": [
+     {
+      "id": "PMID:17690727",
+      "title": "Aniracetam Attenuates H2O2-Induced Deficiency of Neuron Viability, Mitochondria Potential and Hippocampal Long-Term Potentiation of Mice in Vitro",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Independent antioxidant/mitochondrial arm of neuroprotection."
+  },
+  {
+   "id": "p44",
+   "source": "ani",
+   "target": "cog",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "dose",
+    "value": "50",
+    "unit": "mg/kg",
+    "assay": "conditioned active avoidance",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "1 h pretreatment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "facilitated signal transduction",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo behavior",
+    "citations": [
+     {
+      "id": "PMID:22298538",
+      "title": "Aniracetam Improves Behavioural Responses and Facilitates Signal Transduction in the Rat Brain",
+      "year": 1994
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Increased conditioned active-avoidance responses, reduced latency; adds a behavioral learning line to the cognition node."
+  },
+  {
+   "id": "p45",
+   "source": "ani",
+   "target": "pn_morphine",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute morphine tolerance/dependence",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "AMPA receptor positive allosteric modulation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo antinociception (tolerance/dependence)",
+    "citations": [
+     {
+      "id": "PMID:29751227",
+      "title": "AMPA Receptor Positive Allosteric Modulators Attenuate Morphine Tolerance and Dependence",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Completely prevented and reversed acute antinociceptive tolerance; partial effect on acute physical dependence — a mechanism-class-consistent new investigational use."
+  },
+  {
+   "id": "p46",
+   "source": "ani",
+   "target": "pn_solvent",
+   "type": "treats",
+   "sign": 0,
+   "quant": {
+    "metric": "n",
+    "value": "44",
+    "unit": "subjects",
+    "assay": "randomized double-blind placebo-controlled cross-over, neuropsychological battery",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic psychosyndrome after long-term organic-solvent exposure",
+    "route": "PO",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT (cross-over)",
+    "citations": [
+     {
+      "id": "PMID:2188276",
+      "title": "Aniracetam Tested in Chronic Psychosyndrome After Long-Term Exposure to Organic Solvents. A Randomized, Double-Blind, Placebo-Controlled Cross-Over Study With Neuropsychological Tests",
+      "year": 1990
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign set to 0: the available excerpt reports only the design, not a positive outcome; consistent with the pass-1 note that solvent-encephalopathy testing did not convincingly demonstrate benefit. Now provides the previously-uncited source for that claim."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_cog_ad",
+   "field": "evidence.citations",
+   "from": "positive/mixed dementia trials only",
+   "to": "add negative RCT PMID:3103163",
+   "reason": "An early SDAT trial found cognitive/memory improvement occurring in BOTH aniracetam and placebo groups, i.e., no significant drug-over-placebo effect. This strengthens the 'small/heterogeneous, partly negative' characterization of the human dementia evidence and must be cited alongside the positive trials.",
+   "citations": [
+    {
+     "id": "PMID:3103163",
+     "title": "Senile Dementia of the Alzheimer Type Treated With Aniracetam: A New Nootropic Agent",
+     "year": 1987
+    }
+   ]
+  },
+  {
+   "target": "e_cog_ad",
+   "field": "notes",
+   "from": "Positive at 1500 mg/day; negative in some 1 g/day and solvent-encephalopathy trials; overall small/heterogeneous evidence base.",
+   "to": "Positive at 1500 mg/day; negative in some 1 g/day trials, in an early SDAT trial (improvement seen equally with placebo, PMID:3103163), and in a solvent-psychosyndrome cross-over RCT (PMID:2188276); overall small/heterogeneous and partly negative evidence base with a substantial placebo response.",
+   "reason": "Incorporate the two newly identified controlled human trials with unconvincing/negative results.",
+   "citations": [
+    {
+     "id": "PMID:3103163",
+     "title": "Senile Dementia of the Alzheimer Type Treated With Aniracetam: A New Nootropic Agent",
+     "year": 1987
+    },
+    {
+     "id": "PMID:2188276",
+     "title": "Aniracetam Tested in Chronic Psychosyndrome After Long-Term Exposure to Organic Solvents. A Randomized, Double-Blind, Placebo-Controlled Cross-Over Study With Neuropsychological Tests",
+     "year": 1990
+    }
+   ]
+  },
+  {
+   "target": "e_ampar",
+   "field": "evidence.citations",
+   "from": "functional/binding studies (2003, 2005, 1995, 1990)",
+   "to": "add structural crystallography PMID:20163115",
+   "reason": "Co-crystal structure of the GluA3 ligand-binding domain with aniracetam defines its allosteric site and shows it differs considerably from the piracetam site — direct structural confirmation of the binding claim.",
+   "citations": [
+    {
+     "id": "PMID:20163115",
+     "title": "Piracetam Defines a New Binding Site for Allosteric Modulators of Alpha-Amino-3-Hydroxy-5-Methyl-4-Isoxazole-Propionic Acid (AMPA) Receptors",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e_ampar",
+   "field": "notes",
+   "from": "Binds dimer-interface site; primarily slows deactivation, less effect on desensitization (low-impact) — a correction to the catalog claim.",
+   "to": "Binds the dimer-interface allosteric site; a GluA3 LBD co-crystal shows the aniracetam site differs considerably from the piracetam site (PMID:20163115). Primarily slows deactivation, less effect on desensitization (low-impact) — a correction to the catalog claim.",
+   "reason": "Add the structural detail distinguishing aniracetam from piracetam binding.",
+   "citations": [
+    {
+     "id": "PMID:20163115",
+     "title": "Piracetam Defines a New Binding Site for Allosteric Modulators of Alpha-Amino-3-Hydroxy-5-Methyl-4-Isoxazole-Propionic Acid (AMPA) Receptors",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e_ltp_cog",
+   "field": "notes",
+   "from": "Bell-shaped dose-response; benefit restricted to impaired systems — a well-designed study found NO cognitive, anxiety, motor or repetitive-behavior effect of chronic 50 mg/kg aniracetam in healthy C57BL/6J mice, reinforcing the restorative-only condition.",
+   "to": "Bell-shaped dose-response; benefit restricted to impaired systems — NO effect on cognition/affect in healthy C57BL/6J mice (PMID:25099639) and NO working-memory improvement in neurologically healthy pigeons (PMID:31002681), reinforcing the restorative-only condition.",
+   "reason": "Add a second independent healthy-subject null result (pigeon working memory) that corroborates the restorative-only claim.",
+   "citations": [
+    {
+     "id": "PMID:31002681",
+     "title": "Aniracetam Does Not Improve Working Memory in Neurologically Healthy Pigeons",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "e_nachr_naga",
+   "field": "notes",
+   "from": "N-anisoyl-GABA perfused into VTA/DRN mimics aniracetam; effect abolished by mecamylamine (nAChR/NMDA).",
+   "to": "N-anisoyl-GABA perfused into VTA/DRN mimics aniracetam; effect abolished by mecamylamine (nAChR/NMDA). Scope note: the nAChR arm applies to VTA/DRN monoamine drive — aniracetam's facilitation of hippocampal neurotransmission is NOT blocked by nicotinic antagonists (PMID:10869513), so the hippocampal and mesocorticolimbic mechanisms are distinct.",
+   "reason": "Constrain the nAChR pathway to the monoaminergic circuit and note the nicotinic-independent hippocampal facilitation.",
+   "citations": [
+    {
+     "id": "PMID:10869513",
+     "title": "Nefiracetam Facilitates Hippocampal Neurotransmission by a Mechanism Independent of the Piracetam and Aniracetam Action",
+     "year": 2000
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:2188276",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human cross-over RCT (E1) in organic-solvent chronic psychosyndrome; added indication node pn_solvent and edge p46 with sign 0 because the excerpt gives design only, not a positive outcome. Also now the missing citation for the pass-1 solvent-encephalopathy claim."
+  },
+  {
+   "pmid": "PMID:22298538",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study showing improved conditioned active avoidance; added minor behavioral cognition edge p44. 'Signal transduction facilitation' too nonspecific from the excerpt to assign a molecular node."
+  },
+  {
+   "pmid": "PMID:17690727",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vitro (E4) H2O2 model showing preserved mitochondrial potential, neuron viability and LTP; added pn_mito node and edges p42/p43, strengthening the antioxidant/anti-apoptotic neuroprotection arm."
+  },
+  {
+   "pmid": "PMID:11834304",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mechanistic in vitro (E4) study; the metabolite 2-pyrrolidinone produces long-term enhancement of AMPAR responses via CaMKII. Added pn_camkii node and edges p39-p41 — a genuinely new metabolite-mediated, kinase-dependent mechanism."
+  },
+  {
+   "pmid": "PMID:3103163",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human SDAT trial (E2, small) with improvement in BOTH drug and placebo arms = effectively negative; used to revise e_cog_ad citations/notes toward a more honest, partly-negative characterization."
+  },
+  {
+   "pmid": "PMID:20163115",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Structural crystallography (E4) resolving the GluA3-aniracetam binding site and showing it differs from piracetam's; used to revise e_ampar with direct structural confirmation."
+  },
+  {
+   "pmid": "PMID:31994341",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical chemistry (spectrofluorimetric assay, fluorescence quenching of tyrosine/tryptophan for drug quantitation and pH stability); no biological target, pathway, or pharmacodynamic effect. Not mechanism evidence."
+  },
+  {
+   "pmid": "PMID:31002681",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) null result — no working-memory improvement in neurologically healthy pigeons; used to revise e_ltp_cog, corroborating the restorative-only (healthy-subject null) condition."
+  },
+  {
+   "pmid": "PMID:29751227",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3) study; aniracetam (named AMPAR PAM) prevented/reversed acute morphine antinociceptive tolerance and partly reduced dependence. Added new clinical/investigational node pn_morphine and edge p45."
+  },
+  {
+   "pmid": "PMID:10869513",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Ex vivo (E4) comparison; aniracetam facilitates hippocampal neurotransmission but this facilitation is nicotinic-independent. Used to revise e_nachr_naga scope note (hippocampal vs VTA/DRN mechanisms are distinct). Primary focus is nefiracetam, but aniracetam data are explicitly reported."
+  },
+  {
+   "pmid": "PMID:7644474",
+   "used": false,
+   "access": "title_only",
+   "reason": "Results are for IDRA 21, a different compound (a benzothiadiazine congener), not aniracetam and not a named member of the graph's mechanism-class node. Per the transfer rule, other-compound results do not count."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Correction to pass-2 'no isolated aniracetam BDNF/plasticity molecular pathway'",
+   "detail": "PMID:11834304 now supplies a metabolite-specific molecular plasticity mechanism (2-pyrrolidinone → CaMKII → long-term AMPAR enhancement), partially filling the earlier gap where lasting plasticity effects lacked an aniracetam-specific transducer/kinase."
+  },
+  {
+   "topic": "Human endocrine/hormone effects",
+   "detail": "None of the provided papers address HPA-axis, cortisol/corticosterone, or other hormone endpoints; the pass-2 negative for aniracetam-specific neuroendocrine data stands."
+  },
+  {
+   "topic": "Direct off-target (non-glutamatergic) receptor binding constants",
+   "detail": "The only receptor-structural paper here (PMID:20163115) is on-target (AMPAR LBD). No new off-target Ki/IC50 at monoamine, cholinergic, or ion-channel targets was provided; the pass-2 negative stands."
+  },
+  {
+   "topic": "Chronic tolerance/withdrawal/downregulation of aniracetam itself",
+   "detail": "PMID:29751227 concerns aniracetam reducing MORPHINE tolerance, not tolerance to aniracetam; PMID:11834304 shows a long-term potentiation (not desensitization). No data on aniracetam self-tolerance, downregulation, or withdrawal — pass-2 gap remains."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

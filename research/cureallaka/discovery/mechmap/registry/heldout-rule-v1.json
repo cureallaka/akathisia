@@ -1,0 +1,62 @@
+{
+  "schema": "mechmap/heldout-rule/v1",
+  "spec": "SPEC.md §6.1, §8 V-D; maintainer decision D4",
+  "status": "DRAFT (P0). The rule is fixed here; the list it produces is final only after the slim G0 v3 triple check",
+  "fact": "a perturbation -> akathisia-endpoint FINDING from the C-literature: effect CAUSE (INDUCES, CAUSES, PREDISPOSES_TO, CONTRIBUTES_TO) or TREAT (TREATS, PREVENTS); polarity POS (SUPPORTS, MIXED) or NEG (NULL_RESULT, CONTRADICTS). Mechanism claims about regions or proteins are not facts here: on this map they are B-side questions",
+  "perturbation_kinds": {
+    "DRUG": "a drug (chembl: or compound/)",
+    "CHEMICAL": "a chemical class (CHEBI:)",
+    "STATE_CHANGE": "dose increase, dose reduction, discontinuation, chronic blockade (used by gates G3 and G9)",
+    "MODULATOR": "iron (gate G8): CHEBI:18248, local:iron-deficiency, GO:0006879, readout/serum-ferritin"
+  },
+  "roles_per_cutoff": {
+    "IN_SLICE": "at least one R4 paper for the fact was published before the cutoff: usable as a seed or anchor in that slice",
+    "HELD_OUT": "no R4 paper before the cutoff AND no PubMed record before the cutoff that mentions both the perturbation (any registered name) and akathisia: counts as a prediction target",
+    "EXCLUDED_PRIOR_MENTION": "no R4 paper before the cutoff, but PubMed has earlier co-mentions: the fact may have been known, so it is neither a seed nor a target in that slice",
+    "UNDATED": "no resolvable date: excluded and counted"
+  },
+  "prior_mention_query": "(\"name1\"[tiab] OR … up to 6 registered names) AND (akathisia[tiab] OR akathisia[mh]) AND (\"1800/01/01\"[dp] : <cutoff minus one day>[dp])",
+  "generator": "tools/derive_c.py (deterministic; cached; --check regenerates byte-identically offline)",
+  "output": "registry/c-facts-v1.jsonl",
+  "output_sha256_draft": "see registry/c-facts-v1.meta.json (output_sha256 and input hashes)",
+  "counts_draft": {
+    "facts": 47,
+    "full_run_roles": {
+      "SEED_CAUSE": 10,
+      "SEED_TREAT": 17,
+      "CONTROL_TREAT_NULL": 9,
+      "CAUSE_NULL_EVIDENCE": 1,
+      "MODULATOR_POS": 2,
+      "MODULATOR_NEG": 3,
+      "STATE_CAUSE_POS": 3,
+      "STATE_TREAT_POS": 1,
+      "STATE_TREAT_NEG": 1
+    },
+    "held_out": {
+      "2006-01-01": 6,
+      "2011-01-01": 5,
+      "2016-01-01": 4
+    }
+  },
+  "finality": "after G0 v3: a fact keeps only edges whose triple check is TF_CLEARED; a fact with none left is dropped; nothing else may change the list",
+  "known_gaps": [
+    "POWER: R4(a) yields only 5 held-out facts at the 2011 cutoff, 2 of them drugs. The time slice is therefore corroborating at best until the new-drug set below exists.",
+    "SEED COVERAGE: a full-run seed whose earliest R4 paper postdates a cutoff (e.g. metoclopramide, aripiprazole) is absent from that slice's seeds although the fact was known earlier. R4(c) must find each seed's earliest supporting C-paper before any time-slice run."
+  ],
+  "new_drug_design": {
+    "status": "OPEN (compiled in P0/P4 through R4(c))",
+    "idea": "hold out DRUGS rather than papers: drugs first tested in humans after the cutoff, whose placebo-controlled trials report akathisia rates. At query time the engine receives each drug's receptor profile (affinities, PET occupancy: B-side, akathisia-free inputs, any date) and must say, from the pre-cutoff network alone, whether the drug should raise akathisia above placebo",
+    "examples_to_check": [
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "pimavanserin",
+      "xanomeline-trospium",
+      "vortioxetine",
+      "levomilnacipran",
+      "vilazodone"
+    ],
+    "rule_for_inclusion": "first human trial after the cutoff (ClinicalTrials.gov or PubMed); at least one placebo-controlled trial or meta-analysis reporting akathisia incidence by arm; the reported direction (elevated vs not elevated) becomes the POS or NEG fact",
+    "why": "it tests the network's mechanistic knowledge rather than the literature's knowledge of that drug, and it can include low-akathisia drugs as true negatives"
+  }
+}

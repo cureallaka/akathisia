@@ -1,0 +1,435 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_crt1",
+   "label": "Creatine transporter 1 (CRT-1 / SLC6A8)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P48029",
+   "xrefs": {
+    "UniProt": "P48029",
+    "HGNC": "11055"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "New chemical-chaperone target in the SLC6 family (alongside SERT/pn_sert and GAT1/pn_gat1): 4-PBA preincubation restored ER export, surface expression and creatine uptake of several folding-deficient CRT-1 missense variants; mutation-specific."
+  },
+  {
+   "id": "pn_ctd",
+   "label": "Creatine transporter deficiency syndrome (CTD / CCDS1, investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "OMIM": "300352"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed only from in vitro rescue of folding-deficient CRT-1 mutants; no animal or human efficacy data. MONDO not re-verified, left null."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p64",
+   "source": "pba",
+   "target": "pn_crt1",
+   "type": "binds",
+   "sign": 1,
+   "quant": {
+    "metric": "effect",
+    "value": null,
+    "unit": null,
+    "assay": "HEK293 transient transfection: ER-export/surface expression + [14C]creatine uptake",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Mutation-specific; rescues several folding-deficient missense CRT-1 variants, not all"
+   },
+   "condition": {
+    "applies_when": "folding-deficient SLC6A8 missense variant",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "chemical-chaperone promotion of folding/ER-exit/surface trafficking",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 cells",
+    "citations": [
+     {
+      "id": "PMID:30885608",
+      "title": "Rescue by 4-phenylbutyrate of several misfolded creatine transporter-1 variants linked to the creatine transporter deficiency syndrome",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Third documented SLC6-transporter chaperone off-target for 4-PBA"
+  },
+  {
+   "id": "p65",
+   "source": "pn_crt1",
+   "target": "pn_ctd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "rescuable missense variant only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 cell model (no in vivo/clinical data)",
+    "citations": [
+     {
+      "id": "PMID:30885608",
+      "title": "Rescue by 4-phenylbutyrate of several misfolded creatine transporter-1 variants linked to the creatine transporter deficiency syndrome",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Investigational, in vitro only"
+  },
+  {
+   "id": "p66",
+   "source": "pba",
+   "target": "pn_neuroinflam",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "manganese-induced ER-stress neuroinflammation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "autophagy induction and microglial M2 polarization (GSK-3β-dependent)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "manganese neurotoxicity model + microglia",
+    "citations": [
+     {
+      "id": "PMID:38118349",
+      "title": "Manganese activates autophagy and microglia M2 polarization against endoplasmic reticulum stress-induced neuroinflammation: Involvement of GSK-3β signaling",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds an autophagy/M2-microglia route to the anti-neuroinflammatory branch; mechanistically links to pn_gsk3b and pn_autophagy"
+  }
+ ],
+ "revise": [
+  {
+   "target": "p8",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "4-Phenylbutyrate promoted wild-type gamma-aminobutyric acid type A receptor trafficking, reduced endoplasmic reticulum stress, and mitigated seizures in Gabrg2+/Q390X mice associated with Dravet syndrome",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:41385967",
+     "title": "4-Phenylbutyrate rescues neurobehavioral phenotypes in SLC6A1-related encephalopathy",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "4-Phenylbutyrate promoted wild-type gamma-aminobutyric acid type A receptor trafficking, reduced endoplasmic reticulum stress, and mitigated seizures in Gabrg2+/Q390X mice associated with Dravet syndrome",
+     "year": 2024
+    }
+   ],
+   "reason": "Adds the SLC6A1-specific primary paper (4-PBA restores GAT-1 function and rescues neurobehavioral phenotypes in mouse models of SLC6A1-related encephalopathy), which is a more direct citation for the GAT1/SLC6A1 edge than the GABA-A trafficking paper previously attached.",
+   "citations": [
+    {
+     "id": "PMID:41385967",
+     "title": "4-Phenylbutyrate rescues neurobehavioral phenotypes in SLC6A1-related encephalopathy",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e16",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:28063906",
+     "title": "Pyrazinamide-induced hepatotoxicity is alleviated by 4-PBA via inhibition of the PERK-eIF2α-ATF4-CHOP pathway",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "4-phenylbutyric acid attenuates endoplasmic reticulum stress-mediated apoptosis and protects the hepatocytes from intermittent hypoxia-induced injury",
+     "year": 2019
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:28063906",
+     "title": "Pyrazinamide-induced hepatotoxicity is alleviated by 4-PBA via inhibition of the PERK-eIF2α-ATF4-CHOP pathway",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "4-phenylbutyric acid attenuates endoplasmic reticulum stress-mediated apoptosis and protects the hepatocytes from intermittent hypoxia-induced injury",
+     "year": 2019
+    },
+    {
+     "id": "PMID:24865413",
+     "title": "Sertraline induces endoplasmic reticulum stress in hepatic cells",
+     "year": 2014
+    }
+   ],
+   "reason": "Adds a third hepatocyte ER-stress-apoptosis model in which 4-PBA attenuates drug (sertraline)-induced apoptosis coupled to ER stress, corroborating the hepatoprotection edge.",
+   "citations": [
+    {
+     "id": "PMID:24865413",
+     "title": "Sertraline induces endoplasmic reticulum stress in hepatic cells",
+     "year": 2014
+    }
+   ]
+  },
+  {
+   "target": "p41",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:19145227",
+     "title": "Phenylbutyrate ameliorates cognitive deficit and reduces tau pathology in an Alzheimer's disease mouse model",
+     "year": 2009
+    },
+    {
+     "id": null,
+     "title": "Phenylbutyrate rescues dendritic spine loss associated with memory deficits in a mouse model of Alzheimer disease",
+     "year": 2012
+    },
+    {
+     "id": "PMID:34197000",
+     "title": "AMPA induced cognitive impairment in rats: Establishing the role of endoplasmic reticulum stress inhibitor, 4-PBA",
+     "year": 2021
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:19145227",
+     "title": "Phenylbutyrate ameliorates cognitive deficit and reduces tau pathology in an Alzheimer's disease mouse model",
+     "year": 2009
+    },
+    {
+     "id": null,
+     "title": "Phenylbutyrate rescues dendritic spine loss associated with memory deficits in a mouse model of Alzheimer disease",
+     "year": 2012
+    },
+    {
+     "id": "PMID:34197000",
+     "title": "AMPA induced cognitive impairment in rats: Establishing the role of endoplasmic reticulum stress inhibitor, 4-PBA",
+     "year": 2021
+    },
+    {
+     "id": "PMID:39442789",
+     "title": "Particulate matter induced cognitive impairments via endoplasmic reticulum stress-mediated damage to mitochondria-associated endoplasmic reticulum membranes in immature rats",
+     "year": 2024
+    }
+   ],
+   "reason": "Adds an in vivo model (immature rats) in which 4-PBA restores mitochondria-associated ER membrane (MAM) integrity and improves ER-stress-driven cognitive deficits, broadening the cognition branch beyond AD/aging/AMPA models.",
+   "citations": [
+    {
+     "id": "PMID:39442789",
+     "title": "Particulate matter induced cognitive impairments via endoplasmic reticulum stress-mediated damage to mitochondria-associated endoplasmic reticulum membranes in immature rats",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p45",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:27192986",
+     "title": "Lipopolysaccharide-induced behavioral alterations are alleviated by sodium phenylbutyrate via attenuation of oxidative stress and neuroinflammatory cascade",
+     "year": 2016
+    },
+    {
+     "id": null,
+     "title": "4-Phenylbutyrate ameliorates anxiety disorder by inhibiting endoplasmic reticulum stress after diffuse axonal injury",
+     "year": 2019
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:27192986",
+     "title": "Lipopolysaccharide-induced behavioral alterations are alleviated by sodium phenylbutyrate via attenuation of oxidative stress and neuroinflammatory cascade",
+     "year": 2016
+    },
+    {
+     "id": null,
+     "title": "4-Phenylbutyrate ameliorates anxiety disorder by inhibiting endoplasmic reticulum stress after diffuse axonal injury",
+     "year": 2019
+    },
+    {
+     "id": "PMID:38604556",
+     "title": "Inhibition of endoplasmic reticulum stress attenuates morphine protracted abstinence-induced anxiety-like behaviors in the male mice",
+     "year": 2024
+    }
+   ],
+   "reason": "Adds an in vivo anxiolytic-like finding in a new context (morphine protracted-abstinence anxiety), extending the anxiolytic-like phenotype into opioid-withdrawal states; also partially addresses the prior turn-2/turn-3 negative on withdrawal-related behavior (4-PBA treats, not causes, withdrawal anxiety).",
+   "citations": [
+    {
+     "id": "PMID:38604556",
+     "title": "Inhibition of endoplasmic reticulum stress attenuates morphine protracted abstinence-induced anxiety-like behaviors in the male mice",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:16539653",
+     "title": "Suppressive Effects of 4-Phenylbutyrate on the Aggregation of Pael Receptors and Endoplasmic Reticulum Stress",
+     "year": 2006
+    },
+    {
+     "id": "PMID:30114398",
+     "title": "Binge ethanol exposure induces endoplasmic reticulum stress in the brain of adult mice",
+     "year": 2018
+    },
+    {
+     "id": "PMID:38395217",
+     "title": "4-PBA exerts brain-protective effects against sepsis-associated encephalopathy in a mouse model of sepsis",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:16539653",
+     "title": "Suppressive Effects of 4-Phenylbutyrate on the Aggregation of Pael Receptors and Endoplasmic Reticulum Stress",
+     "year": 2006
+    },
+    {
+     "id": "PMID:30114398",
+     "title": "Binge ethanol exposure induces endoplasmic reticulum stress in the brain of adult mice",
+     "year": 2018
+    },
+    {
+     "id": "PMID:38395217",
+     "title": "4-PBA exerts brain-protective effects against sepsis-associated encephalopathy in a mouse model of sepsis",
+     "year": 2024
+    },
+    {
+     "id": "PMID:22223342",
+     "title": "Protective effects of 4-phenylbutyrate derivatives on the neuronal cell death and endoplasmic reticulum stress",
+     "year": 2012
+    }
+   ],
+   "reason": "Adds a corroborating in vitro study confirming that 4-PBA itself (not only its derivatives) reduces Pael-R aggregation and ER-stress-mediated neuronal death; derivative data are excluded as off-compound, but the parent-compound result supports the existing apop->neuron edge.",
+   "citations": [
+    {
+     "id": "PMID:22223342",
+     "title": "Protective effects of 4-phenylbutyrate derivatives on the neuronal cell death and endoplasmic reticulum stress",
+     "year": 2012
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "30885608",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct evidence for a new chemical-chaperone target: 4-PBA rescued ER export, surface expression and creatine uptake of folding-deficient CRT-1/SLC6A8 variants in HEK293 cells. Added node pn_crt1 (+ indication pn_ctd) and edges p64/p65 (E4)."
+  },
+  {
+   "pmid": "41385967",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "4-PBA restores GAT-1 function and rescues neurobehavioral phenotypes in SLC6A1-related encephalopathy (mouse models, with prior human data). Directly on the existing GAT1/SLC6A1 edge; added as a more specific citation to p8."
+  },
+  {
+   "pmid": "32062019",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "In vitro hippocampal study whose novel mechanism is Nrf2 (activated by TBHQ, not 4-PBA); 4-PBA serves only as a generic ER-stress inhibitor restoring cognition-related proteins, which duplicates the existing ER-stress->cognition branch and adds no compound-specific mechanism."
+  },
+  {
+   "pmid": "24865413",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "4-PBA attenuated sertraline-induced, ER-stress-coupled apoptosis in hepatic cells — a third hepatocyte ER-stress-apoptosis model corroborating e16; added as citation (E4)."
+  },
+  {
+   "pmid": "22355284",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Napb' here is the N-ethylmaleimide-sensitive-factor attachment protein beta gene (an Arx target), not 4-phenylbutyrate. Off-topic; no relation to the compound."
+  },
+  {
+   "pmid": "1684384",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'NaPB' here denotes sodium pentobarbital, not sodium phenylbutyrate. Irrelevant to this compound."
+  },
+  {
+   "pmid": "39442789",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo (immature rats): 4-PBA restored mitochondria-associated ER membrane integrity and improved ER-stress-driven cognitive deficits from particulate matter; corroborates the cognition branch and added as citation to p41 (E3)."
+  },
+  {
+   "pmid": "22223342",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Confirms the parent compound 4-PBA (distinct from its derivatives, which do not transfer) reduces Pael-R aggregation and ER-stress neuronal death; added as corroborating in vitro citation to e15. Derivative-specific results excluded."
+  },
+  {
+   "pmid": "38118349",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "4-PBA pretreatment upregulated autophagy and microglial M2 polarization, counteracting ER-stress-induced neuroinflammation via GSK-3β in a manganese model; adds a distinct autophagy/M2 route to the anti-neuroinflammatory branch (new minor edge p66, E3)."
+  },
+  {
+   "pmid": "38604556",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo: 4-PBA attenuated morphine protracted-abstinence anxiety-like behavior via ER-stress inhibition; extends the anxiolytic-like phenotype to opioid withdrawal and informs the prior withdrawal-related negative. Added as citation to p45 (E3)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

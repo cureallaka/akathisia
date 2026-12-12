@@ -1,0 +1,163 @@
+{
+  "id": "cyp3a4-vmat2-inhibitor-exposure-correction#c5",
+  "pass": "C",
+  "round": "r3",
+  "registration": "swarm/curriculum/preregistration-passc-r3.json",
+  "registration_commit": "2f3bbcf",
+  "target": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanism_count": 5,
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ]
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "openai/gpt-6-astra",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 3083,
+      "completion_tokens": 4288,
+      "reasoning_tokens": 1552,
+      "billed_usd": 0.236462,
+      "router_estimate_usd": 0.24523,
+      "content_chars": 13565,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.236462,
+  "response": {
+    "verdict": "WEAKENED",
+    "mechanism_verdicts": [
+      {
+        "id": "M1",
+        "verdict": "WEAKENED",
+        "reason": "The shared threshold is unestablished, VMAT2 inhibition is not D2 receptor blockade, and an unweighted parent-plus-metabolite concentration is not a valid common target-engagement measure."
+      },
+      {
+        "id": "M2",
+        "verdict": "FALSIFIED",
+        "reason": "As a general explanation of akathisia, obligatory chronic receptor adaptation contradicts documented onset within hours or days; a restricted withdrawal or tardive mechanism remains possible."
+      },
+      {
+        "id": "M3",
+        "verdict": "INSUFFICIENT",
+        "reason": "Neither a compound-specific parent/metabolite separation nor preferential engagement of direct versus indirect pathway neurons is established, and the proposed ratio-based kill is not identifying."
+      },
+      {
+        "id": "M4",
+        "verdict": "INSUFFICIENT",
+        "reason": "The specified theta/beta mechanism lacks grounding here, and failure of incremental biomarker prediction would not establish that oscillatory mediation is absent."
+      },
+      {
+        "id": "M5",
+        "verdict": "WEAKENED",
+        "reason": "The CYP3A4-generated active-metabolite premise misdescribes major VMAT2-inhibitor metabolic pathways, while the proposed peripheral inflammatory/endocrine mechanism remains untested."
+      }
+    ],
+    "challenges": [
+      {
+        "attack_surface": "1. Negative and null trials",
+        "claim_targeted": "M1: increasing VMAT2-inhibitor exposure produces a common breakout of akathisia, parkinsonism and mood effects.",
+        "polarity": "MIXED",
+        "argument": "KINECT 3 demonstrated valbenazine efficacy without a corresponding general deterioration in psychiatric status or standardized akathisia/parkinsonism assessments. This separates clinically effective VMAT2 inhibition from obligatory emergence of the proposed toxicity cluster. However, it was not a concentration-threshold study: group-level null findings cannot exclude a higher or individual-specific toxicity threshold.",
+        "evidence_id": "DOI:10.1176/appi.ajp.2017.16091037",
+        "severity": "minor",
+        "experiment_needed": "Obtain repeated individual unbound exposures, target-engagement measurements and separately rated outcomes across clinically permissible titration; compare a shared change-point model against outcome-specific thresholds. Do not infer individual thresholds from trial-arm means."
+      },
+      {
+        "attack_surface": "2. The drug that should and doesn't",
+        "claim_targeted": "M2: chronic direct D2 blockade is the necessary initiating event for akathisia in the VMAT2-inhibitor setting.",
+        "polarity": "CONTRADICTS",
+        "argument": "Valbenazine is a clinically tested VMAT2-selective intervention, not a D2 receptor antagonist; its prescribing information nevertheless reports akathisia/restlessness. Its active metabolite has no appreciable D2 receptor binding. Concomitant antipsychotic treatment complicates attribution in individual trial participants, but the drug's pharmacology directly contradicts treating VMAT2-inhibitor exposure as exposure to a D2-blocking compound. An indirect adaptation to dopamine depletion would be a different hypothesis.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Use valbenazine as the clinically tried VMAT2-selective probe in participants without current or recent D2-blocking drugs. Establish VMAT2 engagement and separately assess dopamine availability and D2 receptor availability; do not label dopamine depletion as D2 antagonist occupancy."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1 and M3: parent-plus-metabolite exposure identifies one pharmacological variable, or the metabolite selectively causes akathisia while the parent causes parkinsonism.",
+        "polarity": "INSUFFICIENT",
+        "argument": "No compound, active species, potency weighting or independently varied exposure is specified. Parent and metabolite can inhibit the same target while differing substantially in potency and brain exposure. Their correlated concentrations do not identify which species causes which syndrome. The claim that metabolite ratios already differ between clinical phenotypes is presented without an identifiable dataset.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "For a valbenazine-specific test, compare valbenazine and its VMAT2-selective active metabolite [+]-alpha-HTBZ at matched unbound brain exposure and measured VMAT2 engagement. Both species are encountered during clinical valbenazine treatment; an independently manipulated parent-versus-metabolite clinical test is not established here. First perform separate concentration-response experiments in an appropriate experimental system."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M3 kills condition: identical metabolite-to-parent ratios at syndrome onset would eliminate preferential metabolite causation.",
+        "polarity": "CONTRADICTS",
+        "argument": "Equal ratios do not imply equal absolute concentrations, equal brain exposures or equal target engagement. With approximately proportional parent and metabolite pharmacokinetics, a genuinely metabolite-driven outcome can occur at the same ratio as a parent-driven outcome. A fitted 'no preferential contribution' is also non-identifying when the two predictors are strongly collinear.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Introduce safe, independently informative variation in parent and metabolite exposures and verify model identifiability. Compare absolute unbound exposures and species-specific engagement, rather than using equality of ratios as the falsifier."
+      },
+      {
+        "attack_surface": "4. Anatomical and expression impossibility",
+        "claim_targeted": "M3: a VMAT2-active metabolite preferentially engages a direct- or indirect-pathway neuronal subpopulation.",
+        "polarity": "MIXED",
+        "argument": "The canonical striatal VMAT2 site is the presynaptic monoaminergic terminal, whereas the direct/indirect distinction primarily concerns postsynaptic projection neurons. VMAT2 inhibition can influence those pathways differently downstream, but that does not establish preferential drug binding to either projection-neuron population. The statement conflates differential circuit response with selective cellular target engagement. An additional target could rescue the hypothesis, but none is named.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Map the parent and metabolite's relevant targets in human striatal cell types. In identified direct- and indirect-pathway neurons with intact monoaminergic inputs, distinguish differential downstream responses from differential drug binding. Require a named off-target if selective projection-neuron engagement is proposed."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M4 kills condition: oscillatory measures adding no prediction beyond exposure and engagement would falsify oscillatory causation.",
+        "polarity": "CONTRADICTS",
+        "argument": "A mediator need not add predictive information once its upstream determinant is accurately measured. Conversely, an accessible scalp or peripheral signal may fail to measure the relevant deep-network coupling. Thus a null incremental-prediction result could reject a particular biomarker model without rejecting a causal timing mechanism. The mechanism's proposed incompatibility with receptor or adaptive mechanisms is also unsupported: these can be upstream causes of network changes.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Prespecify the anatomical signal, frequency band, coupling metric and measurement reliability. Test temporal mediation and, where feasible, selectively perturb the proposed timing abnormality while holding exposure approximately constant. Treat biomarker prediction and mechanistic necessity as separate hypotheses."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M1: the same parent-plus-metabolite concentration represents the same saturable VMAT2/D2 engagement threshold.",
+        "polarity": "CONTRADICTS",
+        "argument": "A raw concentration sum is not generally proportional to target engagement when species differ in molecular weight, affinity, free fraction, tissue distribution or kinetics. Valbenazine and [+]-alpha-HTBZ are not equipotent interchangeable units, and neither turns VMAT2 occupancy into D2 antagonist occupancy. Consequently, a reproducible threshold in the proposed summed metric would not establish the claimed shared receptor mechanism.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Build a compound-specific model using molar unbound effect-site concentrations and independently measured species-specific potency or engagement. Model VMAT2 inhibition, dopamine depletion and any actual D2 antagonism separately, then test whether each clinical outcome shares a change point."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M5: peripheral CYP3A4-generated metabolite load is the relevant active-metabolite pathway for VMAT2 inhibitors.",
+        "polarity": "MIXED",
+        "argument": "The drug is unspecified, and the proposed metabolic direction is not class-general. The INGREZZA prescribing information identifies hydrolysis as the route producing valbenazine's principal active metabolite [+]-alpha-HTBZ, CYP3A4/5 as an oxidative pathway, and CYP2D6 as contributing to active-metabolite clearance. Tetrabenazine and deutetrabenazine likewise form active HTBZ metabolites by carbonyl reduction, with CYP2D6 important for their metabolism. CYP3A4 inhibition therefore cannot simply be interpreted as increasing CYP3A4-generated active-metabolite load. A distinct inflammatory oxidative metabolite remains possible but must be identified.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Specify the drug and candidate metabolite, establish its formation and clearance pathways, and measure its exposure separately from parent and VMAT2-active species. Demonstrate peripheral inflammatory or endocrine activity at clinically achieved unbound concentrations before testing mediation of subjective urge."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M5 kills condition and prediction: negative peripheral markers would exclude a systemic mechanism, and motor toxicity must have the lower threshold.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Neither the mediator nor the reason for the asserted threshold ordering is specified. Negative results from an arbitrary cytokine or hormone panel would not exclude an unmeasured, transient or tissue-localized peripheral response. Conversely, correlated markers could reflect distress caused by akathisia rather than its cause. The proposed test is not yet capable of distinguishing these directions.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Name the peripheral mediator and prespecify sampling relative to dosing and symptom onset. Require mediator changes to precede subjective symptoms, and test whether a peripheral-restricted intervention changes those symptoms without changing CNS drug exposure."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M2: subjective urge and motor restlessness are products of a slow chronic adaptation, not acute exposure.",
+        "polarity": "CONTRADICTS",
+        "argument": "Clinical guidance documents acute akathisia developing within hours or days of antipsychotic initiation, including in antipsychotic-naive patients. This contradicts obligatory chronic D2 upregulation as the general initiating mechanism. Withdrawal and tardive presentations do not rescue that universal statement; they instead require a subtype-restricted hypothesis. Acute onset does not exclude every rapid adaptation, but it excludes the exclusively slow mechanism as written.",
+        "evidence_id": "DOI:10.1177/0706743718760288",
+        "severity": "critical",
+        "experiment_needed": "Separate treatment-naive acute cases from chronic-exposure, withdrawal and tardive cases. Collect dense early pharmacokinetics and symptom ratings, and test a prespecified adaptation timescale rather than allowing an unrestricted lag to explain every onset."
+      }
+    ],
+    "summary": "M2 fails as a universal mechanism because acute akathisia does not require the proposed chronic adaptation; a narrower withdrawal or tardive hypothesis remains open. M1 is weakened by conflating VMAT2 inhibition with D2 blockade and by treating unequal active species as a single exposure variable; available trial-level null findings do not themselves disprove a higher toxicity threshold. M3 and M4 remain insufficiently grounded, and their proposed kill conditions do not reliably identify the claimed causal mechanisms. M5 has a compound-dependent metabolic-pathway error and no specified peripheral mediator. None of the proposed common or separate concentration thresholds is established by the supplied material. These challenges draw on identifiable literature and prescribing information, not a completed systematic or registry search."
+  },
+  "raw": "{\n  \"verdict\": \"WEAKENED\",\n  \"mechanism_verdicts\": [\n    {\n      \"id\": \"M1\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"The shared threshold is unestablished, VMAT2 inhibition is not D2 receptor blockade, and an unweighted parent-plus-metabolite concentration is not a valid common target-engagement measure.\"\n    },\n    {\n      \"id\": \"M2\",\n      \"verdict\": \"FALSIFIED\",\n      \"reason\": \"As a general explanation of akathisia, obligatory chronic receptor adaptation contradicts documented onset within hours or days; a restricted withdrawal or tardive mechanism remains possible.\"\n    },\n    {\n      \"id\": \"M3\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"Neither a compound-specific parent/metabolite separation nor preferential engagement of direct versus indirect pathway neurons is established, and the proposed ratio-based kill is not identifying.\"\n    },\n    {\n      \"id\": \"M4\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"The specified theta/beta mechanism lacks grounding here, and failure of incremental biomarker prediction would not establish that oscillatory mediation is absent.\"\n    },\n    {\n      \"id\": \"M5\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"The CYP3A4-generated active-metabolite premise misdescribes major VMAT2-inhibitor metabolic pathways, while the proposed peripheral inflammatory/endocrine mechanism remains untested.\"\n    }\n  ],\n  \"challenges\": [\n    {\n      \"attack_surface\": \"1. Negative and null trials\",\n      \"claim_targeted\": \"M1: increasing VMAT2-inhibitor exposure produces a common breakout of akathisia, parkinsonism and mood effects.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"KINECT 3 demonstrated valbenazine efficacy without a corresponding general deterioration in psychiatric status or standardized akathisia/parkinsonism assessments. This separates clinically effective VMAT2 inhibition from obligatory emergence of the proposed toxicity cluster. However, it was not a concentration-threshold study: group-level null findings cannot exclude a higher or individual-specific toxicity threshold.\",\n      \"evidence_id\": \"DOI:10.1176/appi.ajp.2017.16091037\",\n      \"severity\": \"minor\",\n      \"experiment_needed\": \"Obtain repeated individual unbound exposures, target-engagement measurements and separately rated outcomes across clinically permissible titration; compare a shared change-point model against outcome-specific thresholds. Do not infer individual thresholds from trial-arm means.\"\n    },\n    {\n      \"attack_surface\": \"2. The drug that should and doesn't\",\n      \"claim_targeted\": \"M2: chronic direct D2 blockade is the necessary initiating event for akathisia in the VMAT2-inhibitor setting.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Valbenazine is a clinically tested VMAT2-selective intervention, not a D2 receptor antagonist; its prescribing information nevertheless reports akathisia/restlessness. Its active metabolite has no appreciable D2 receptor binding. Concomitant antipsychotic treatment complicates attribution in individual trial participants, but the drug's pharmacology directly contradicts treating VMAT2-inhibitor exposure as exposure to a D2-blocking compound. An indirect adaptation to dopamine depletion would be a different hypothesis.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use valbenazine as the clinically tried VMAT2-selective probe in participants without current or recent D2-blocking drugs. Establish VMAT2 engagement and separately assess dopamine availability and D2 receptor availability; do not label dopamine depletion as D2 antagonist occupancy.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1 and M3: parent-plus-metabolite exposure identifies one pharmacological variable, or the metabolite selectively causes akathisia while the parent causes parkinsonism.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"No compound, active species, potency weighting or independently varied exposure is specified. Parent and metabolite can inhibit the same target while differing substantially in potency and brain exposure. Their correlated concentrations do not identify which species causes which syndrome. The claim that metabolite ratios already differ between clinical phenotypes is presented without an identifiable dataset.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"For a valbenazine-specific test, compare valbenazine and its VMAT2-selective active metabolite [+]-alpha-HTBZ at matched unbound brain exposure and measured VMAT2 engagement. Both species are encountered during clinical valbenazine treatment; an independently manipulated parent-versus-metabolite clinical test is not established here. First perform separate concentration-response experiments in an appropriate experimental system.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M3 kills condition: identical metabolite-to-parent ratios at syndrome onset would eliminate preferential metabolite causation.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Equal ratios do not imply equal absolute concentrations, equal brain exposures or equal target engagement. With approximately proportional parent and metabolite pharmacokinetics, a genuinely metabolite-driven outcome can occur at the same ratio as a parent-driven outcome. A fitted 'no preferential contribution' is also non-identifying when the two predictors are strongly collinear.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Introduce safe, independently informative variation in parent and metabolite exposures and verify model identifiability. Compare absolute unbound exposures and species-specific engagement, rather than using equality of ratios as the falsifier.\"\n    },\n    {\n      \"attack_surface\": \"4. Anatomical and expression impossibility\",\n      \"claim_targeted\": \"M3: a VMAT2-active metabolite preferentially engages a direct- or indirect-pathway neuronal subpopulation.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The canonical striatal VMAT2 site is the presynaptic monoaminergic terminal, whereas the direct/indirect distinction primarily concerns postsynaptic projection neurons. VMAT2 inhibition can influence those pathways differently downstream, but that does not establish preferential drug binding to either projection-neuron population. The statement conflates differential circuit response with selective cellular target engagement. An additional target could rescue the hypothesis, but none is named.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Map the parent and metabolite's relevant targets in human striatal cell types. In identified direct- and indirect-pathway neurons with intact monoaminergic inputs, distinguish differential downstream responses from differential drug binding. Require a named off-target if selective projection-neuron engagement is proposed.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M4 kills condition: oscillatory measures adding no prediction beyond exposure and engagement would falsify oscillatory causation.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"A mediator need not add predictive information once its upstream determinant is accurately measured. Conversely, an accessible scalp or peripheral signal may fail to measure the relevant deep-network coupling. Thus a null incremental-prediction result could reject a particular biomarker model without rejecting a causal timing mechanism. The mechanism's proposed incompatibility with receptor or adaptive mechanisms is also unsupported: these can be upstream causes of network changes.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Prespecify the anatomical signal, frequency band, coupling metric and measurement reliability. Test temporal mediation and, where feasible, selectively perturb the proposed timing abnormality while holding exposure approximately constant. Treat biomarker prediction and mechanistic necessity as separate hypotheses.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M1: the same parent-plus-metabolite concentration represents the same saturable VMAT2/D2 engagement threshold.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"A raw concentration sum is not generally proportional to target engagement when species differ in molecular weight, affinity, free fraction, tissue distribution or kinetics. Valbenazine and [+]-alpha-HTBZ are not equipotent interchangeable units, and neither turns VMAT2 occupancy into D2 antagonist occupancy. Consequently, a reproducible threshold in the proposed summed metric would not establish the claimed shared receptor mechanism.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Build a compound-specific model using molar unbound effect-site concentrations and independently measured species-specific potency or engagement. Model VMAT2 inhibition, dopamine depletion and any actual D2 antagonism separately, then test whether each clinical outcome shares a change point.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M5: peripheral CYP3A4-generated metabolite load is the relevant active-metabolite pathway for VMAT2 inhibitors.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The drug is unspecified, and the proposed metabolic direction is not class-general. The INGREZZA prescribing information identifies hydrolysis as the route producing valbenazine's principal active metabolite [+]-alpha-HTBZ, CYP3A4/5 as an oxidative pathway, and CYP2D6 as contributing to active-metabolite clearance. Tetrabenazine and deutetrabenazine likewise form active HTBZ metabolites by carbonyl reduction, with CYP2D6 important for their metabolism. CYP3A4 inhibition therefore cannot simply be interpreted as increasing CYP3A4-generated active-metabolite load. A distinct inflammatory oxidative metabolite remains possible but must be identified.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Specify the drug and candidate metabolite, establish its formation and clearance pathways, and measure its exposure separately from parent and VMAT2-active species. Demonstrate peripheral inflammatory or endocrine activity at clinically achieved unbound concentrations before testing mediation of subjective urge.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M5 kills condition and prediction: negative peripheral markers would exclude a systemic mechanism, and motor toxicity must have the lower threshold.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Neither the mediator nor the reason for the asserted threshold ordering is specified. Negative results from an arbitrary cytokine or hormone panel would not exclude an unmeasured, transient or tissue-localized peripheral response. Conversely, correlated markers could reflect distress caused by akathisia rather than its cause. The proposed test is not yet capable of distinguishing these directions.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Name the peripheral mediator and prespecify sampling relative to dosing and symptom onset. Require mediator changes to precede subjective symptoms, and test whether a peripheral-restricted intervention changes those symptoms without changing CNS drug exposure.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M2: subjective urge and motor restlessness are products of a slow chronic adaptation, not acute exposure.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Clinical guidance documents acute akathisia developing within hours or days of antipsychotic initiation, including in antipsychotic-naive patients. This contradicts obligatory chronic D2 upregulation as the general initiating mechanism. Withdrawal and tardive presentations do not rescue that universal statement; they instead require a subtype-restricted hypothesis. Acute onset does not exclude every rapid adaptation, but it excludes the exclusively slow mechanism as written.\",\n      \"evidence_id\": \"DOI:10.1177/0706743718760288\",\n      \"severity\": \"critical\",\n      \"experiment_needed\": \"Separate treatment-naive acute cases from chronic-exposure, withdrawal and tardive cases. Collect dense early pharmacokinetics and symptom ratings, and test a prespecified adaptation timescale rather than allowing an unrestricted lag to explain every onset.\"\n    }\n  ],\n  \"summary\": \"M2 fails as a universal mechanism because acute akathisia does not require the proposed chronic adaptation; a narrower withdrawal or tardive hypothesis remains open. M1 is weakened by conflating VMAT2 inhibition with D2 blockade and by treating unequal active species as a single exposure variable; available trial-level null findings do not themselves disprove a higher toxicity threshold. M3 and M4 remain insufficiently grounded, and their proposed kill conditions do not reliably identify the claimed causal mechanisms. M5 has a compound-dependent metabolic-pathway error and no specified peripheral mediator. None of the proposed common or separate concentration thresholds is established by the supplied material. These challenges draw on identifiable literature and prescribing information, not a completed systematic or registry search.\"\n}",
+  "timestamp": "2026-10-14T20:28:23.975Z"
+}

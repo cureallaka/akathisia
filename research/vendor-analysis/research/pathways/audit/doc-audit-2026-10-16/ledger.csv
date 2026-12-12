@@ -1,0 +1,275 @@
+doc,line,claim,recomputed_value,verdict,method
+README.md,14,Vendor A: 24 products + 30-card pipeline board,items.json Vendor A: 24 compounds + 30 mechanism-class,MATCH,filter items.json by vendor
+README.md,19,Vendor B 83 SKUs,products.csv: 83 distinct titles,MATCH,csv distinct Title
+README.md,19,11 pharmacology-themed categories,11 category slugs incl. 'merchandise'; the parenthesis lists only 10,MATCH,csv Categories split on comma
+README.md,19,~74 distinct compounds,map carries 76 Vendor B items; dedupe rule not stated,UNVERIFIABLE,vendor-map P vendor 'ec'
+README.md,20,Vendor B products.csv 325 rows,325,MATCH,csv row count
+README.md,26,Vendor C 15 + 9 added = 24 compounds,24 items with vendor Vendor C,MATCH,items.json vendors
+README.md,31,"Vendor F 239 SKUs, 97 nootropics",239 rows; 97 tagged nootropics,MATCH,csv
+README.md,31,142 bulk basic-chemicals/building-blocks + equipment,139 basic-chemicals/building-blocks + 2 rows category '15' + 1 equipment = 142 (equipment already inside 142),WRONG,csv category split
+README.md,32,Vendor F products.csv 239 rows; shop.html + shop-page-2..20,239 rows; shop.html + 19 shop-page files,MATCH,ls + csv
+README.md,36,Vendor D 70 SKUs,70 rows,MATCH,csv
+README.md,36,54 unique products once supplies excluded,54 distinct titles INCLUDING 5 supply titles; 49 excluding them,WRONG,"csv distinct Title, 'supplies' category"
+README.md,38,Vendor D products.csv 70 rows,70,MATCH,csv
+README.md,39,"GLP-1-Sm, tirzepatide entered the akathisia-rank candidate set",glp1sm and tirz are in eps-rollup.json candidates (118),MATCH,eps-rollup.json candidates
+README.md,43,Vendor E 24 SKUs / products.csv 24 rows,24,MATCH,csv
+README.md,50,handoff bundle: 455 package / 446 snapshot files / 119 records / 238 graphs,"SHA256SUMS 455 entries; snapshot 446 files 37,431,062 B; 119 graphs + 119 graphs2",MATCH,read-only count of Desktop bundle
+README.md,52,"39 batches, 17 family reconciliations, 10 global audits, 119-record ledger",reviewFiles 39; 17 C*-review.json; 10 G*-review.json; ledger 119 records,MATCH,review-audit.json + reconciliation dir
+README.md,53,"2,650 raw + 238 graphs + 132 supplemental = 2,782 decisions -> 3,972 claims",review-audit.json coverage identical,MATCH,review-audit.json coverage
+README.md,54,"1,959 previously-unselected raw items reviewed",freshItemsReviewed 1959,MATCH,review-audit.json counts
+README.md,55,691 old anchor references all reconsidered,775 anchor references to 691 unique items,WRONG,review-audit.json oldSelectedReferences 775 / UniqueItems 691; REPORT.md:24 states it correctly
+README.md,55,the four zero-anchor records retained,"5ht5a, isrib, klow, tudca",MATCH,summary-data.json zeroOldAnchorRecords
+README.md,62,90 timing/domain/provenance/axis combinations,90,MATCH,browser-validation.json combinations
+README.md,71,evidence-unit suite 32/32,32 test() blocks in test-rank-v3-evidence.mjs (not re-run),MATCH,grep test( count
+README.md,72,"build suite 10,710 numeric + 10,710 driver checks, 90 maxima","build-validation.json on disk (written 2026-10-16 01:36): status failed, 0/0/0 checks; 10,710 survives only in RESUME-STATE.md",STALE,read build-validation.json
+README.md,72,"served Chrome 90/90 views, 88,561 assertions","browser-validation.json status passed, 88,561, 90 combos",MATCH,read live browser-validation.json (copy overwritten 12:13 by another process)
+README.md,73,SOURCE-PRESERVATION 444/446 byte-identical,"SOURCE-PRESERVATION.json on disk (2026-10-16 00:53): status failed, 439/446 (2 intended + 5 unexpected); snapshot now 438/446",STALE,read SOURCE-PRESERVATION.json; rehash vs backup SHA256SUMS
+README.md,76,reconciled.json SHA256 3f8838ed...b361,3f8838ed4e3e...e381b361,MATCH,sha256
+README.md,79,managed preview serve-rank-v3-preview.mjs on loopback 8765,PORT default 8765,MATCH,grep tool
+README.md,83,MPR built 2026-10-16,MPR files mtime 2026-10-15 20:39-21:13 local (=10-16 00:39-01:13 UTC); other dates in these docs are local,WRONG,file mtimes; akathisia-mpr-data.js generated 2026-10-16T00:43Z
+README.md,83,sources SEALED.../cleanslate/REPORT-v8.md and .../lab/REPORT-v3-39.md,no file at those paths; they exist as cleanslate/deliverable/REPORT-v8.md and lab/deliverable/REPORT-v3-39.md (RULES.md:50-51 has them right),WRONG,path existence under <archive>/SEALED-mechmap-comparator-2026-10-04
+README.md,84,"paradox gates 15/15, blind 12/12, rho=0.698",15 PASS rows; 12 HIT rows; Spearman recomputed from CALIBRATION.md s2 = 0.698,MATCH,count rows; avg-rank Spearman
+README.md,84,haloperidol 4.0 vs quetiapine 0.0,as in CALIBRATION.md:47,MATCH,read
+README.md,86,"v2 rank copied byte-identical, only data script src renamed",data.js identical (2ddaeebc); html differs in 2 hunks: script src AND an added 'SUPERSEDED - KNOWN-WRONG BUILD' banner (html line 129),WRONG,sha256 + diff vs rank/backup-pre-tolerability-20261015-123315
+README.md,86,v3 page byte-untouched,akathisia-rank.html f9c57b75 = SOURCE-PRESERVATION 'after' hash,MATCH,sha256
+README.md,87,accepted deliverables lab v3.40 / cleanslate v11,report headers read v3.40 and 'Checkpoint v11',MATCH,read file headers (read-only)
+README.md,89,markdown: '## The vendor map (all vendors combined)- **`vendor-map.html`**',heading run into a list item on one line,WRONG,markdown structure
+README.md,90,"6 vendor hubs, 18 families, 242 points","VENDORS 6, CATS 18, P 242",MATCH,eval of vendor-map.html arrays
+README.md,92,18-color palette,PAL has 18 entries,MATCH,grep const PAL
+README.md,96,WATCHLIST alias 6 / unmapped 27 / leads 4 / vendors 8 / status 8 = 53,6/27/4/8/8 = 53 in 5 groups,MATCH,eval WATCHLIST
+README.md,96,items.json byte-identical after the WATCHLIST move,SHA256 bd9a9494...071a60 = pre-repass backup hash,MATCH,sha256 vs backup SHA256SUMS
+README.md,103,38 archived t5 answers,38 .json in audit/akathisia-archived; akathisia-data.js asked 38,MATCH,ls + parse
+README.md,107,targets built from the 242 merged graphs,graphs2 has 241 files,CONTRADICTS:README.md:108,ls graphs2
+README.md,108,"978 targets / 3,741 instances / 241 graphs / 230 compounds","978 / 3,741 / 241 / 230",MATCH,targets.js counts + independent scratch rebuild
+README.md,108,13 retracted records struck through,13 edge rows with ret:1,MATCH,targets.js
+README.md,109,"1,212 label-only nodes in 885 groups","1,212 / 885",MATCH,targets.js labelOnly
+README.md,110,ak (akathisia-record) marker per compound,targets.js built 10-16 02:04Z flags 116 compounds; graphs2 now carries 241 records (scratch rebuild flags 230),STALE,targets.js generated vs akathisia attach time 09:20Z
+README.md,111,data file ~1.65 MB,"1,693,303 B (1,654 KiB)",MATCH,stat
+README.md,114,39 concepts: 11 EPS verbatim + 28 more,39; 11 EPS ids/regexes equal eps-rollup.mjs,MATCH,condition-concepts.mjs vs eps-rollup.mjs
+README.md,114,28 more across 8 themes,the 28 non-EPS concepts span 7 themes (8 themes incl. EPS & motor),WRONG,condition-rollup.json concepts[].theme
+README.md,114,"240 of 241 graphs; 2,429 concept-compound links","240 perCompound; 2,429 links",MATCH,condition-rollup.json
+README.md,114,parity check reproduces every banked bucket count,"payload counts differ by W-only hits (dyskinesia 44 vs 43, parkinsonism 81 vs 73, catalepsy 10 vs 9); builder self-check not re-run",UNVERIFIABLE,compare rollup byConcept vs eps-rollup bucket sets
+README.md,117,"E1 1,440 ... E0 108 over 18,007 edges","main+overflow edges: E1 1440 E2 1653 E3 7302 E4 5900 E5 59 E6 1482 E0 108 + 63 ungraded = 18,007",MATCH,graphs2 recount
+README.md,117,"citation checks 23,320 OK / 223 failed ~0.95%","23,543 records; 23,320 / 223; 0.947%",MATCH,dashboard.js catalog.citations
+README.md,117,safety cross-tab 142 rows; 17 quoted review.md statements,142 rows; 17 distinct file:line quotes (60 quote instances on 40 rows),MATCH,dashboard.js safety
+README.md,117,"39 x 18 matrix; EPS-silent = Melanocortin, Regeneration",39 concepts x 18 families; epsSilent = those two,MATCH,dashboard.js matrix
+README.md,117,per-compound akathisia-record flag,dashboard.js (03:33Z 10-16) akathisiaGraphs 119; 241 attached since 09:20Z,STALE,dashboard.js catalog.akathisiaGraphs
+README.md,120,30 pipeline cards: Synthesis 13 / Optimization 7 / Funding 6 / Release 4,30; 13/7/6/4,MATCH,pipeline.js + P st field
+README.md,121,status chips 18 preclinical / 8 clinical / 2 vendor-only / 1 approved,18 / 9 / 2 / 1 (doc sums to 29 of 30),WRONG,pipeline.js items[].status
+README.md,121,17 of 30 notes clamp; 23 checks,UI behaviour / test run,UNVERIFIABLE,not re-run
+README.md,124,336 canonical sweeps over 240 compounds; 96 redo; 3 superseded; pine/astr2959 none,"339 files = 240 base + 96 redo + 3 superseded; items without sweep: astr2959, pine",MATCH,ls audit/sweeps
+README.md,124,"8,106 candidates: 8,002 excerpts, 104 title-only, 27 empty sweeps","8,106 / 8,002 / 104; 27 sweeps with 0 candidates",MATCH,sweeps.js recount
+README.md,124,sweeps.js 3.8 MB,"4,031,944 B (3.85 MiB)",MATCH,stat
+README.md,125,"40 topics; Metabolism 130, Inflammation 124, Cognition 124, CV/QT 119, Abuse 111; akathisia 5/9",identical,MATCH,sweeps.js topics
+README.md,126,"absent strip = 1 topic, Orexin: 6 compounds, 34 hits",absent ['orexin']; 6 / 34,MATCH,sweeps.js
+README.md,127,16 browser checks,test run,UNVERIFIABLE,not re-run
+README.md,135,eps_family joins 127 -> 154,"conditions.js eps_family base 127, merged 154",MATCH,conditions.js joins
+README.md,135,"131 asks total, zero failures",ask-ledger 2026-10-16: 131 (1 condition + 3 probe + 127 batch incl. 5 'truncated' re-asked),MATCH,ask-ledger.json
+README.md,135,corpus now 241 records (119 v2.1 + 122 v2.2),119 + 122,MATCH,akathisia/*.json akathisia_version
+README.md,135,v3 --check now refuses on the enlarged inventory,not executed by this audit,UNVERIFIABLE,no tool runs
+pathways/README.md,3,242 items: 212 compounds + 30 pipeline classes,242 = 212 + 30,MATCH,items.json kind
+pathways/README.md,8,"six condition graphs, each asked r1 and r2",6 in conditions/ and conditions2/; raw r1+r2 for all 6,MATCH,ls
+pathways/README.md,18,"akathisia CURIE join: DRD2 18, SERT 24, HTR2A 21",18 / 24 / 21,MATCH,conditions.js joins merged
+pathways/README.md,28,`ak` marks compounds carrying an akathisia-v2.1 record,targets.js still flags the 116 v2.1-era compounds; 122 v2.2 records attached later,STALE,targets.js generated 02:04Z vs attach
+pathways/README.md,29,"978 / 3,741 / 230 / 1,212 in 885",identical,MATCH,targets.js + rebuild
+pathways/README.md,35,195 all-tie groups / 103-label reshuffle,"195 groups (>=2 labels, all count 1); 103 labels change under freq-shortest-locale",MATCH,scratch rebuild of build-targets.mjs logic
+pathways/README.md,38,28 curated concepts over 8 themes,28 non-EPS concepts span 7 themes,WRONG,condition-rollup.json
+pathways/README.md,38,kind-filtered payload's only EPS delta is pram,pram is the only eps-rollup parkinsonism compound that is W-only in the payload,MATCH,set compare
+pathways/README.md,40,matrix check: 499 nonzero cells agree,499 nonzero cells,MATCH,dashboard.js matrix.cells
+pathways/README.md,76,"pilot items on schema 1.1: seleg, bpc157, declo, glow, cxxc5",schema 1.1 = exactly those 5 in graphs/ and graphs2/,MATCH,graph schema_version
+pathways/README.md,133,38 answers archived in audit/akathisia-archived/,38 .json,MATCH,ls
+pathways/README.md,139,"762 uses: verified 434, repaired 296, label 17, mismatch 4, not_found 11",identical,MATCH,citations-akathisia-archive.json recount
+pathways/README.md,145,118 EPS-touched of 241 with graphs,118 candidates + 123 silent = 241,MATCH,"eps-rollup.json (live copy, 10-14)"
+pathways/README.md,148,203 not_studied states with findings (163 cited / 40 uncited),203 (163 / 40),MATCH,recount v2.1 records
+pathways/README.md,158,241 records; 119 v2.1 byte-identical to frozen bundle,119/119 SHA256 equal bundle snapshot copies,MATCH,sha256 vs bundle
+pathways/README.md,160,"v2.2: not_studied empty, snf all cited, 138 absence:true, residual selank/withdrawal",1 not_studied with findings (selank/withdrawal); 0 snf uncited; 138,MATCH,recount v2.2 records
+pathways/README.md,162,akathisia-v2-data.js regenerated (241 rows),n 241,MATCH,parse
+pathways/README.md,179,9 Vendor C additions ids,all 9 ids in items.json,MATCH,items.json
+pathways/README.md,196,'SANA' 683 hits,superseded sana sweep total 691 for terms MVD1+SANA; single-term count not stored,UNVERIFIABLE,audit/sweeps/sana.superseded.json
+pathways/README.md,196,'MA-5' 387 hits,ma5.superseded.json total 387,MATCH,sweep file
+pathways/README.md,199,"sweep-terms.json corrected cbt101, sana, ma5, ariacf3, breti",keys = those 5,MATCH,sweep-terms.json
+pathways/README.md,203,items.json = 242 items,242,MATCH,parse
+pathways/README.md,204,"per-item prompt <= 6,000 chars","Q_CAP 6000 in runners; template 5,268 B",MATCH,grep
+pathways/README.md,216,pipeline payload 30 cards,30,MATCH,pipeline.js
+pathways/README.md,219,sweeps payload 336 / 240 / 40,336 / 240 / 40,MATCH,sweeps.js counts
+pathways/README.md,236,hour-budget 42; back off >=3 min; halt after 12 throttles,BUDGET 42; 180_000 ms; ++throttles <= 12,MATCH,batch.mjs
+pathways/README.md,240,supervisor: every 15 min; 60+ min after pool refusal; 5 min; quits after 4 idle runs,EVERY 15; 60*(1+idle) / 5; idleRuns >= 4,MATCH,supervise.mjs
+pathways/README.md,256,max 3 asks per item by default,exhausted when attempts >= 3,MATCH,batch.mjs
+pathways/README.md,102,named runners/builders/tests exist,all present in pathways/tools,MATCH,ls tools
+pathways/SESSION-REPORT-2026-10-16.md,3,Zero OpenEvidence asks were made this session,Addendum 7 records 131 asks; ledger 131 dated 2026-10-16,CONTRADICTS:pathways/SESSION-REPORT-2026-10-16.md:570,ask-ledger.json
+pathways/SESSION-REPORT-2026-10-16.md,14,bridge into the 242 compound graphs,graphs2 241,WRONG,ls graphs2
+pathways/SESSION-REPORT-2026-10-16.md,35,"akathisia 129/69; strongest joins SERT 24, HTR2A 21, DRD2 18, GABA-A 14, DRD1 9, VMAT2 6","129/69 match; list omits NET (SLC6A2) = 22, the 2nd strongest",WRONG,conditions.js merged targets
+pathways/SESSION-REPORT-2026-10-16.md,36,"TD 125/48: GSK-3b 19, DRD2 18, VMAT2 6, Mn-SOD 5, NMDA 3",identical,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,37,drug-induced parkinsonism 168/77,identical,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,38,drug-induced dystonia 143/68,identical,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,39,EPS family 127 shared-id compounds,merged view now 154 (r2 added 10-16; SR:478),STALE,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,40,"RLS 121/90: TH 42, SERT 24, DRD2 18, muOR 12, DRD1 9, A1 8",identical,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,47,12 conditions/conditions2 outputs,6 + 6,MATCH,ls
+pathways/SESSION-REPORT-2026-10-16.md,50,python is not on this machine's PATH,Python 3.13 is on PATH; .claude/launch.json itself runs `python -m http.server 8765`,WRONG,environment fact + launch.json
+pathways/SESSION-REPORT-2026-10-16.md,52,akathisia base 95 vs merged 129,95 / 129,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,66,"heading: v2.2 wording drafted, NOT executed",executed 2026-10-16 (Addendum 7; REGISTRATION:151 'EXECUTED'),STALE,read
+pathways/SESSION-REPORT-2026-10-16.md,69,119 records / 476 states: 39/65/354/12/6,identical,MATCH,recount
+pathways/SESSION-REPORT-2026-10-16.md,71,203 not_studied with findings; 40 uncited; 1 positive under snf,203 / 40 / 1 (ulot acute),MATCH,recount + NEGEXIST row 244
+pathways/SESSION-REPORT-2026-10-16.md,76,"Amendment v2.2 (DRAFTED, NOT EXECUTED)",REGISTRATION now 'EXECUTED 2026-10-16',STALE,grep REGISTRATION
+pathways/SESSION-REPORT-2026-10-16.md,85,"targets.js 1,654 KB","1,693,303 B = 1,653.6 KiB",MATCH,stat
+pathways/SESSION-REPORT-2026-10-16.md,89,"230 of 241 graphs; 1,212 label-only in 885",identical,MATCH,targets.js
+pathways/SESSION-REPORT-2026-10-16.md,93,13 retracted; 98 present-but-unconnected,13 ret rows; 98 compound rows with zero edges,MATCH,targets.js
+pathways/SESSION-REPORT-2026-10-16.md,96,"top targets BDNF 44/42, TH 42, Akt 39, DAT 33, AMPK 29",values right but ERK1/2 (P28482) = 34 sits between Akt and DAT and is skipped,WRONG,targets.js sorted
+pathways/SESSION-REPORT-2026-10-16.md,98,"static checker 16,910 assertions",test run,UNVERIFIABLE,not re-run
+pathways/SESSION-REPORT-2026-10-16.md,101,browser DRD2 18 = akathisia DRD2 join,18 = 18,MATCH,targets.js vs conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,106,"11 compounds incl. muscimol, sunifiram, selank without merged-target touch",11: androst cad031 faso imid isrib musci oxir prl853 selank skq1 suni,MATCH,rebuild
+pathways/SESSION-REPORT-2026-10-16.md,129,"IDEAS s3 items not built (roll-up, matrix, dashboard, ...)",all built in Addenda 4-5,STALE,files exist; Addenda 4-5
+pathways/SESSION-REPORT-2026-10-16.md,135,"runbook staged, ZERO asks yet",executed: 131 asks,STALE,ask-ledger
+pathways/SESSION-REPORT-2026-10-16.md,150,122 ids in data/ak22-batch-ids.json,122; 0 overlap with the 119 v2.1,MATCH,parse
+pathways/SESSION-REPORT-2026-10-16.md,151,"ak2 defaults concurrency 4, gap 30 s, hour budget 42",4 / 30 / 42,MATCH,ak2.mjs
+pathways/SESSION-REPORT-2026-10-16.md,151,day cap honored via the shared ask log,ak2.mjs has no day-budget code (only pass3.mjs --day-budget 600),WRONG,grep ak2.mjs
+pathways/SESSION-REPORT-2026-10-16.md,160,budget ~126-127 asks,actual 131 (5 truncation retries),STALE,ask-ledger
+pathways/SESSION-REPORT-2026-10-16.md,161,viewer/table stays on banked v2.1 records,table now 241 rows (v2.1 + v2.2),STALE,akathisia-v2-data.js n
+pathways/SESSION-REPORT-2026-10-16.md,166,the OE runbook was NOT executed,executed later (Addendum 7),STALE,read
+pathways/SESSION-REPORT-2026-10-16.md,172,"concept table shape {id,label,theme,regex}",condition-concepts.mjs entries use key `re`,WRONG,read tool source
+pathways/SESSION-REPORT-2026-10-16.md,173,28 more over 8 themes,7 themes,WRONG,condition-rollup.json
+pathways/SESSION-REPORT-2026-10-16.md,176,"condition-rollup.js 432,782 B","432,782",MATCH,stat
+pathways/SESSION-REPORT-2026-10-16.md,181,"240/241 covered, 2,429 links",identical,MATCH,rollup json
+pathways/SESSION-REPORT-2026-10-16.md,187,36 populated concepts,36 of 39,MATCH,rollup byConcept
+pathways/SESSION-REPORT-2026-10-16.md,201,"grades / 63 unstated / identity mix / 23,543 OK 23,320 FAIL 223",identical,MATCH,graphs2 recount + dashboard.js
+pathways/SESSION-REPORT-2026-10-16.md,205,241 rows; 142 rows; 17 statements,241 / 142 / 17,MATCH,dashboard.js
+pathways/SESSION-REPORT-2026-10-16.md,207,sold-by-N 207/33/2,207/33/2,MATCH,items.json vendors
+pathways/SESSION-REPORT-2026-10-16.md,209,"29 dual-family items; 2,722 vs 2,429","29; 2,722; 2,429",MATCH,items.json + matrix cells
+pathways/SESSION-REPORT-2026-10-16.md,215,499 nonzero cells,499,MATCH,matrix cells
+pathways/SESSION-REPORT-2026-10-16.md,226,akathisia-v22/ still empty; 122 batch ids waiting,akathisia-v22/ holds 3 probe records; all 122 asked and attached,STALE,ls + state
+pathways/SESSION-REPORT-2026-10-16.md,228,"IDEAS s3 not built: watchlist, kanban, export, sweep topics",built in Addendum 5,STALE,files exist
+pathways/SESSION-REPORT-2026-10-16.md,241,watchlist comment was 37 lines inside P,comment removed; 4 comment-ish lines remain; prior state not in backup,UNVERIFIABLE,vendor-map.html not in backup
+pathways/SESSION-REPORT-2026-10-16.md,242,5 groups / 53 entries,5 / 53,MATCH,eval WATCHLIST
+pathways/SESSION-REPORT-2026-10-16.md,247,items.json SHA256 BD9A9494...71A60; 242; 212; 39 unverified,bd9a9494...071a60; 242; 212; 39,MATCH,sha256 + parse
+pathways/SESSION-REPORT-2026-10-16.md,254,Synthesis 13 / Optimization 7 / Funding 6 / Release 4,identical,MATCH,pipeline.js
+pathways/SESSION-REPORT-2026-10-16.md,258,status chips 18/8/2/1,18/9/2/1,WRONG,pipeline.js
+pathways/SESSION-REPORT-2026-10-16.md,266,"336 sweeps / 240 compounds / 96 redo / superseded cbt101, ma5, sana",identical,MATCH,ls + sweeps.js
+pathways/SESSION-REPORT-2026-10-16.md,286,seleg export 47 -> 13 rows across tier toggle,seleg main edges: primary 13 + secondary 34 = 47,MATCH,tier counts
+pathways/SESSION-REPORT-2026-10-16.md,288,vendor-map was the one rendered artifact without a HYPOTHESIS banner,banner semantics need page reading,UNVERIFIABLE,grep only
+pathways/SESSION-REPORT-2026-10-16.md,319,"VERIFY: 455 package, 446 snapshot, 37,431,062 B, 119 records, 238 graphs, 775 anchors","455 / 446 / 37,431,062 / 119 / 238; 775 anchors in tolerability-audit.json",MATCH,read-only bundle count
+pathways/SESSION-REPORT-2026-10-16.md,325,re-pass ran 13:52-19:33 on 10-15,repass dir mtimes 13:52 (CONTRACT.md) .. 19:33 (QUEUE-STATE.json) local time,MATCH,mtimes
+pathways/SESSION-REPORT-2026-10-16.md,330,reconciled.json SHA 3f8838ed...b361,match,MATCH,sha256
+pathways/SESSION-REPORT-2026-10-16.md,338,rank-akathisia-v3.mjs --check PASS,Addendum 7 (SR:550) says --check now refuses,STALE,read
+pathways/SESSION-REPORT-2026-10-16.md,346,acceptance record banked in build-validation / browser-validation / SOURCE-PRESERVATION,"build-validation.json status failed (01:36, 0 checks); SOURCE-PRESERVATION.json status failed (00:53, 439/446); only browser-validation passed",WRONG,read the three JSONs
+pathways/SESSION-REPORT-2026-10-16.md,349,"live vs backup: 439 identical, 7 changed, 0 missing",true for SOURCE-PRESERVATION at 00:53; snapshot now 438 / 8 / 0 (akathisia-v2-data.js regenerated),STALE,rehash 446 backup entries
+pathways/SESSION-REPORT-2026-10-16.md,353,119 banked records combined SHA256 d28e7db9...,"method unstated; 7 combination schemes tried, none gives d28e7db9; per-file 119/119 equal bundle",UNVERIFIABLE,sha256 variants
+pathways/SESSION-REPORT-2026-10-16.md,363,akathisia-v2-data.js restored to SHA C26180AB...7A106F,"backup hash confirmed, but the snapshot file is the 241-row regeneration (3,512,890 B, generated 09:22Z)",STALE,sha256 vs backup
+pathways/SESSION-REPORT-2026-10-16.md,365,203 flagged cells (163 cited / 40 uncited),203 / 163 / 40,MATCH,recount
+pathways/SESSION-REPORT-2026-10-16.md,371,test-akathisia-v2-browser 19/19,test run,UNVERIFIABLE,not re-run
+pathways/SESSION-REPORT-2026-10-16.md,376,oddities flagged by Addendum 4's build session,target browser + oddities are SR s4 (L83-109); Addendum 4 is roll-up/dashboard,CONTRADICTS:pathways/TARGET-ODDITIES-2026-10-16.md:4,read
+pathways/SESSION-REPORT-2026-10-16.md,379,tesof pn_d2d3r (D2/D3); mk677 pn_d2r gene:HGNC:DRD2,as stated,MATCH,graphs2 nodes
+pathways/SESSION-REPORT-2026-10-16.md,380,38 of 978 groups carry >1 UniProt,38,MATCH,rebuild
+pathways/SESSION-REPORT-2026-10-16.md,381,"hp3 e21 type superseded_by_p9_p10, retracted t4","n_chop->n_dystrophic, _rev + _retracted t4",MATCH,graphs2/hp3.json
+pathways/SESSION-REPORT-2026-10-16.md,383,Q05586 23 labels all count 1; 195 all-tied; 103 reshuffle,23 / 195 / 103,MATCH,rebuild
+pathways/SESSION-REPORT-2026-10-16.md,388,"1,320 HGNC-carrying nodes: 619 prefixed numbers / 669 bare symbols / 34 non-CURIE","1,339 nodes with an HGNC xref key: 622 numeric (195 'HGNC:n' + 427 bare n), 683 symbols, 34 other; doc parts sum to 1,322 not 1,320",WRONG,scratch scan graphs2 target-ish nodes
+pathways/SESSION-REPORT-2026-10-16.md,391,11 symbol-keyed groups,11 HGNC:<symbol> keys,MATCH,rebuild
+pathways/SESSION-REPORT-2026-10-16.md,402,.tmpdir directories removed,none under pathways/tools,MATCH,ls -a
+pathways/SESSION-REPORT-2026-10-16.md,435,bundle 456 files; backup 448 files,456 = 455 + SHA256SUMS; 448 = 446 + BACKUP-MANIFEST.json + SHA256SUMS,MATCH,find -type f (consistent with 455/446)
+pathways/SESSION-REPORT-2026-10-16.md,443,"test-rank-evidence.mjs:176 asserts rank.rated 119; v3 data version 3, 23:16, no rated","line 176 = assert.equal(rank.rated, 119); v3 version 3, generated 2026-10-15T23:16:33Z, no 'rated'",MATCH,read
+pathways/SESSION-REPORT-2026-10-16.md,447,22 of 23 blocks pass,23 test blocks; not re-run,UNVERIFIABLE,grep test(
+pathways/SESSION-REPORT-2026-10-16.md,448,heading: archived v2 data postdates its own validation,v2 data generated 12:09 local; tolerability-audit 12:52 local; data predates the validated build,WRONG,generated fields
+pathways/SESSION-REPORT-2026-10-16.md,452,v2 data generated 16:09:27 = a regeneration inside the v3 window,"16:09:27Z = 12:09 local, before re-pass start 13:52 local; page banner calls it the '12:09 pre-gate snapshot'",WRONG,timestamp arithmetic
+pathways/SESSION-REPORT-2026-10-16.md,453,one row whose status is absent,0 of 476 rows (273 rows + 203 nosig) carry any status field; suite fails at first row acute/ulot,WRONG,parse akathisia-rank-v2-data.js
+pathways/SESSION-REPORT-2026-10-16.md,454,"TOLERABILITY.md 49,294 assertions","49,294 in TOLERABILITY.md:86 and tolerability-browser-validation.json",MATCH,read live copy
+pathways/SESSION-REPORT-2026-10-16.md,456,tolerability-browser-validation.json + png restored byte-identical,live SHA = backup (2be3ec78 / 1040b4eb); scratch-copy versions were overwritten again at ~12:06 by a concurrent process,MATCH,sha256 vs backup
+pathways/SESSION-REPORT-2026-10-16.md,473,eps_family r2: 1 ask c3d6d0c4; 39 nodes/60 edges; overflow 36/15,identical,MATCH,conditions/state.json + runs/eps_family.r2.json
+pathways/SESSION-REPORT-2026-10-16.md,476,"replication nodes 35 of 63|75, edges 23 of 90|75",identical,MATCH,conditions2/eps_family.json
+pathways/SESSION-REPORT-2026-10-16.md,478,127 -> 154; shared-id nodes 13 -> 15; target split 45; joins HTR2A 21 ... RYR1 2,identical,MATCH,conditions.js
+pathways/SESSION-REPORT-2026-10-16.md,480,"new sharers incl. kl1333, lgd4, selank, thymalin, urob, j147",27 new incl. those (thyma1),MATCH,set diff
+pathways/SESSION-REPORT-2026-10-16.md,486,"probe asks seleg 7753d069 / ara290 0f5906f1 / 5ht2c 30376664, ~5.8 KB","ids match; 5,827 / 5,836 / 5,833 chars",MATCH,ask-ledger
+pathways/SESSION-REPORT-2026-10-16.md,494,"probe 93 uses, 0 failed (19/67/7); baseline 0.0197; allowed 2",identical,MATCH,citations-akathisia-v22.json + acceptance json
+pathways/SESSION-REPORT-2026-10-16.md,497,node anchors 17/25/24,17 / 25 / 24,MATCH,ak2-v22-probe-acceptance.json
+pathways/SESSION-REPORT-2026-10-16.md,517,122 finished + 5 retries (glpsmbpc ipamor nmnh thymal twinf) = 127; total 131,"125 distinct names, those 5 twice; 127 + 3 + 1 = 131",MATCH,ask-ledger
+pathways/SESSION-REPORT-2026-10-16.md,524,241 records; state 241/241; forget queue 241 threads; v22 queue 3,241 done; tsv 241 + 3 data rows,MATCH,state json + tsv
+pathways/SESSION-REPORT-2026-10-16.md,530,"7,593 uses; 139 failed (1.83%) = 130 + 9; 3,591 / 3,740 / 123",identical,MATCH,citations-akathisia-v2.json recount
+pathways/SESSION-REPORT-2026-10-16.md,534,"122 attached, 119 identical; graphs2-backup-2026-10-16",119 graphs2 hashes = backup; backup dir present,MATCH,sha256
+pathways/SESSION-REPORT-2026-10-16.md,537,"241 records / 3,431 KB","n 241; 3,512,890 B = 3,430.6 KiB",MATCH,stat
+pathways/SESSION-REPORT-2026-10-16.md,539,242 ready / 241 akathisia-attached,"data/index.js counts ready 242, akathisia 241",MATCH,parse
+pathways/SESSION-REPORT-2026-10-16.md,548,119/119 SHA256 equal bundle,119/119,MATCH,sha256
+pathways/SESSION-REPORT-2026-10-16.md,560,not_studied-with-findings 203/354 -> 1/351; 0 snf uncited; 138 absence,identical,MATCH,recount
+pathways/SESSION-REPORT-2026-10-16.md,570,"131 asks, zero failures",131,MATCH,ask-ledger
+pathways/TARGET-ODDITIES-2026-10-16.md,4,oddities come from SESSION-REPORT s4,s4 (L83-109),MATCH,read
+pathways/TARGET-ODDITIES-2026-10-16.md,14,"DRD2 group: 18 compounds, xrefs UNIPROT [P14416,P35462], HGNC [3023,DRD2], GTOPDB [215]",identical,MATCH,targets.js
+pathways/TARGET-ODDITIES-2026-10-16.md,20,tesof.json pn_d2d3r / mk677.json pn_d2r details,identical,MATCH,graphs2 nodes
+pathways/TARGET-ODDITIES-2026-10-16.md,31,38 of 978 groups with >1 UniProt,38,MATCH,rebuild
+pathways/TARGET-ODDITIES-2026-10-16.md,33,MAPK1/MAPK3 'ERK1/2' pairs P21397<->P27338,P21397/P27338 are the MAO-A/MAO-B pair; the ERK1/2 pair is P28482<->P27361,WRONG,rebuild multi-UniProt groups
+pathways/TARGET-ODDITIES-2026-10-16.md,33,GRIN2B Q13224 union also carries Q05586,yes,MATCH,rebuild
+pathways/TARGET-ODDITIES-2026-10-16.md,34,"1,320 nodes: 619 / 669 / 34","1,339: 622 numeric / 683 symbol / 34 other (parts in doc sum to 1,322)",WRONG,scratch scan
+pathways/TARGET-ODDITIES-2026-10-16.md,53,hp3 e21 superseded_by_p9_p10 with _retracted t4,identical,MATCH,graphs2/hp3.json
+pathways/TARGET-ODDITIES-2026-10-16.md,74,"GRIN1 group Q05586: 23 compounds, 60 edges",23 / 60,MATCH,targets.js
+pathways/TARGET-ODDITIES-2026-10-16.md,79,"23 distinct labels, each count 1",23 / max count 1,MATCH,rebuild
+pathways/TARGET-ODDITIES-2026-10-16.md,81,"tz650 pn_nmdar label, primary UniProt:Q05586",identical,MATCH,graphs2/tz650.json
+pathways/TARGET-ODDITIES-2026-10-16.md,85,anchors HGNC 4584 / GtoPdb 455,"xrefs HGNC [4584], GTOPDB [455]",MATCH,targets.js
+pathways/TARGET-ODDITIES-2026-10-16.md,87,195 of 978 all-tied,195,MATCH,rebuild
+pathways/TARGET-ODDITIES-2026-10-16.md,89,tie-break change relabels 103 groups,103,MATCH,rebuild
+pathways/TARGET-ODDITIES-2026-10-16.md,106,cites SEALED.../cleanslate/REPORT-v8.md and .../lab/REPORT-v3-39.md,not at those paths; under deliverable/,WRONG,path existence
+pathways/TARGET-ODDITIES-2026-10-16.md,107,workspace metadata akathisia-dual-lab-run-metadata.md,"exists at <archive>\ (beside the workspace, not inside it)",MATCH,find
+pathways/TARGET-ODDITIES-2026-10-16.md,108,thought-experiments/cross-arm-reconciliation.md,file is thought-experiments\docs\cross-arm-reconciliation.md,WRONG,find
+pathways/TARGET-ODDITIES-2026-10-16.md,109,lab deliverable v3.40; cleanslate v11; v8 slot holds v10 text,"headers: v3.40, v11, REPORT-v8.md says Checkpoint v10",MATCH,read headers
+pathways/TARGET-ODDITIES-2026-10-16.md,121,scratch tracers deleted,no tmp-*.mjs anywhere in project,MATCH,find
+pathways/NEGEXIST-AUDIT-2026-10-16.md,5,"119 records, 476 states, 39/65/354/12/6",identical,MATCH,recount
+pathways/NEGEXIST-AUDIT-2026-10-16.md,7,203 not_studied with findings,203,MATCH,recount
+pathways/NEGEXIST-AUDIT-2026-10-16.md,9,244 problem rows = 203 + 40 + 1,244 bullet rows: 203 / 40 / 1,MATCH,grep rows
+pathways/rank/repass-v3-20261015/REPORT.md,3,"90 view combinations, 88,561 assertions","90 / 88,561",MATCH,browser-validation.json
+pathways/rank/repass-v3-20261015/REPORT.md,3,"text defect: spaces lost before numerals ('all90', 'and88,561', 'passed90' ...)",36 lines affected,WRONG,regex [A-Za-z][0-9]
+pathways/rank/repass-v3-20261015/REPORT.md,11,"coverage table 119/2,650/238/39/17/10/132/2,782/3,972/119",identical,MATCH,review-audit.json coverage
+pathways/rank/repass-v3-20261015/REPORT.md,16,"1,308 global-audit items = 161 + 1,147",sum consistent; split not in checked JSON,UNVERIFIABLE,arithmetic only
+pathways/rank/repass-v3-20261015/REPORT.md,24,"775 refs to 691 items; 1,959 fresh; 54 with claims; zero-anchor 15/19/21/20",identical,MATCH,review-audit counts + summary-data
+pathways/rank/repass-v3-20261015/REPORT.md,38,125 eligible claims / 48 groups / 92 records none / 9 records human-direct,125 / 48 / 92 / 9,MATCH,review-audit counts; summary-data rows
+pathways/rank/repass-v3-20261015/REPORT.md,63,75 raw items across zero-anchor records,15+19+21+20 = 75,MATCH,arithmetic
+pathways/rank/repass-v3-20261015/REPORT.md,80,evidence unit suite 32 passed,32 test blocks,MATCH,grep
+pathways/rank/repass-v3-20261015/REPORT.md,81,"complete build suite passed; 10,710 / 10,710 / 90","build-validation.json now status failed, 0 / 0 / 0 (overwritten 2026-10-16 01:36)",STALE,read
+pathways/rank/repass-v3-20261015/REPORT.md,87,SOURCE-PRESERVATION passed: 444 of 446; 39 review hashes,"now status failed, 439 of 446 (00:53); 39 reviews unchanged",STALE,read
+pathways/rank/repass-v3-20261015/REPORT.md,87,"VERIFY 455 entries / 446 files / 37,431,062 bytes",identical,MATCH,bundle count
+pathways/rank/repass-v3-20261015/REPORT.md,97,reconciled.json SHA256,match,MATCH,sha256
+pathways/rank/repass-v3-20261015/REPORT.md,98,ledger 119 records + 39 review hashes,119 records,MATCH,final-accepted-ledger.json
+pathways/rank/repass-v3-20261015/README-RESULTS.md,5,119 / 2650 / 238 / 39 / 17 / 10 / 132 / 3972,identical,MATCH,review-audit.json
+pathways/rank/repass-v3-20261015/README-RESULTS.md,7,'Chrome15590 views/88561 assertions',"run-on text (Chrome 155 + 90 views); values 90 / 88,561 match",WRONG,formatting
+pathways/rank/repass-v3-20261015/README-RESULTS.md,7,444/446 original files byte-identical,SOURCE-PRESERVATION now 439/446 failed; snapshot 438/446,STALE,read + rehash
+pathways/rank/repass-v3-20261015/README-RESULTS.md,12,reconciled.json SHA256,match,MATCH,sha256
+pathways/rank/repass-v3-20261015/README-RESULTS.md,15,"build-/browser-validation, SOURCE-PRESERVATION = actual final validation outputs",two of the three now record status failed (overwritten 10-16 00:53 / 01:36),STALE,read
+pathways/rank/repass-v3-20261015/README-RESULTS.md,16,screenshot 2000x1400,PNG header 2000 x 1400,MATCH,read live PNG header
+pathways/rank/repass-v3-20261015/README-RESULTS.md,29,reproduce commands' tools exist,all 5 present,MATCH,ls tools
+pathways/rank/mpr/CALIBRATION.md,1,title: RULES.md v1 (frozen before run),content is the v2 run (rho 0.698; v1 run = CALIBRATION-v1.md rho 0.464); mpr data spec 'RULES.md v2',WRONG,compare with CALIBRATION-v1.md and akathisia-mpr-data.js
+pathways/rank/mpr/CALIBRATION.md,11,L severity NaN for haloperidol / fluphenazine,s2 uses haloperidol 4.0,CONTRADICTS:pathways/rank/mpr/CALIBRATION.md:47,read
+pathways/rank/mpr/CALIBRATION.md,47,composite = L bands + C/S route flags,RULES s9 item 2 defines the fidelity ordinal from Engine L band only,CONTRADICTS:pathways/rank/mpr/RULES.md:228,read
+pathways/rank/mpr/CALIBRATION.md,49,Spearman rho = 0.698 on 6 drugs,0.698 recomputed (average ranks),MATCH,python Spearman
+pathways/rank/mpr/CALIBRATION.md,71,gates 15 pass / 0 fail,15 PASS rows,MATCH,count
+pathways/rank/mpr/CALIBRATION.md,90,blind block 12/12,12 HIT rows,MATCH,count
+pathways/rank/mpr/RULES.md,4,written 2026-10-16,mtime 2026-10-16 00:51 UTC (= 10-16 00:51 UTC),UNVERIFIABLE,timezone-dependent
+pathways/rank/mpr/RULES.md,50,"source paths (deliverable/REPORT-v8.md, deliverable/REPORT-v3-39.md, notes/*, akasynth MANUSCRIPT.md)",all exist,MATCH,path existence (read-only)
+pathways/rank/mpr/RULES.md,54,graphs2 241 files,241,MATCH,ls
+pathways/rank/mpr/RULES.md,56,331 status-gated hypotheses,byDisposition status_gated 331,MATCH,tolerability-audit.json
+pathways/rank/mpr/RULES.md,60,119 akathisia-corpus compounds,mpr-results.json 119; corpus now 241 records,STALE,akathisia/*.json count
+pathways/rank/mpr/RULES.md,160,ladder RAISES-STRONG/RAISES/MIXED/LOWERS/NO-ROUTE,CALIBRATION.md and README:85 also use NO-CALL,CONTRADICTS:README.md:85,read
+pathways/rank/mpr/RULES.md,216,"v1 run: gates 15/15, blind 12/12, rho 0.464",CALIBRATION-v1.md: 15 / 12/12 / 0.464,MATCH,grep
+IDEAS.md,16,40 items with an unverified flag,39,WRONG,items.json unverified; P fl:1
+IDEAS.md,17,graphs2 242/242 ready,241 graphs2 files (astr2959 only in graphs/),WRONG,ls
+IDEAS.md,17,"14,181 nodes (+773 overflow)","14,181 + 773",MATCH,recount
+IDEAS.md,17,"18,007 edges (+404 overflow)","17,603 main + 404 overflow = 18,007",WRONG,recount
+IDEAS.md,18,"grade counts E1 1,440 ... E0 108",main+overflow counts identical,MATCH,recount
+IDEAS.md,18,"10,345 edges human/animal (E1-E3 = 10,395)","1,440 + 1,653 + 7,302 = 10,395",WRONG,arithmetic
+IDEAS.md,19,"23,543 checks: 11,344 / 11,176 / 465 / 335 / 223",identical (314 relevant + 21 on_topic = 335),MATCH,dashboard.js byStatus
+IDEAS.md,20,"5,385 labels: 997 / 1,516 / 877 / 1,995",main-node kind counts identical,MATCH,recount
+IDEAS.md,21,339 PubMed sweeps,339 files (336 canonical + 3 superseded),MATCH,ls
+IDEAS.md,22,38 answers: 7 worsens / 8 both / 7 may_treat / 16 none_known,identical,MATCH,akathisia-data.js counts
+IDEAS.md,22,204 compounds never asked,all 241 graphs now carry v2.1/v2.2 records,STALE,akathisia/*.json
+IDEAS.md,23,5 captured storefronts + Telegram list,5 site folders + Vendor C,MATCH,ls
+IDEAS.md,24,"watchlist: 40+ unmapped compounds, 8 vendors",structured WATCHLIST: 27 unmapped + 8 second-watchlist; 8 vendors,UNVERIFIABLE,comment block replaced
+IDEAS.md,41,"map search hits: parkinson 73, depression 194, seizure 56 (8 others)","terms.js: parkinson 72, depression 106 (union w/ names 108), seizure 55; other 8 terms match",WRONG,recount over terms.js + P
+IDEAS.md,54,Dyskinesia -> 43 compounds,43 (terms.js); roll-up payload 44 incl. 1 W-only,MATCH,recount
+IDEAS.md,71,"1,172 target_protein nodes","1,172 main nodes",MATCH,recount
+IDEAS.md,76,292 unverified + 103 unknown nodes,main nodes 292 / 103,MATCH,recount
+IDEAS.md,184,118 EPS-touched (99 clinical) / 123 silent,118 (99/13/6) / 123,MATCH,eps-rollup.json
+IDEAS.md,184,astr2959 has no graph at all,"graphs/astr2959.json exists (t1 done 2026-09-30, 15 nodes / 18 edges); t2 errored so no graphs2 file",WRONG,"state.json, pass2-state.json, ls"
+IDEAS.md,185,762 uses: 434 / 296 / 17 / 4 / 11,identical,MATCH,recount
+HANDOFF-EPS-OPUS-2026-10-14.md,16,118 EPS-touched compounds,118,MATCH,eps-rollup.json
+HANDOFF-EPS-OPUS-2026-10-14.md,28,118-compound batch after probe,produced 119 records = 118 candidates + ara290 (EPS-silent probe id),MATCH,set compare
+HANDOFF-EPS-OPUS-2026-10-14.md,51,"astr2959: no graph, vendor-only analog, never run","t1 ran (state.json done, graphs/astr2959.json); t2 audit errored",WRONG,state files
+HANDOFF-EPS-OPUS-2026-10-14.md,53,"14,181 nodes / 18,007 edges; kinds phenotype 2,025 ... circuit 369","values right but mixed basis: nodes main-only, edges and kind counts include overflow (14,954 nodes)",MATCH,recount
+HANDOFF-EPS-OPUS-2026-10-14.md,54,118 (99/13/6) / 123; bucket counts 13/10/43/9/73/17/19/9,identical,MATCH,eps-rollup.json (live 10-14 copy)
+HANDOFF-EPS-OPUS-2026-10-14.md,56,762 uses ~98.5% resolve,747/762 = 98.0%,WRONG,arithmetic
+HANDOFF-EPS-OPUS-2026-10-14.md,56,"4 answers' OE ref lists lost (a2a, csppar, erbeta, hdac16)",not checked,UNVERIFIABLE,-
+HANDOFF-EPS-OPUS-2026-10-14.md,58,pass3 --status remaining 0 / finished 241,"pass3-state: 241 t4 done, astr2959 empty",MATCH,pass3-state.json
+HANDOFF-EPS-OPUS-2026-10-14.md,130,"eps_family.r2 failed twice, base-only",completed 2026-10-16 on attempt 3 (c3d6d0c4),STALE,conditions/state.json
+HANDOFF-EPS-OPUS-2026-10-14.md,132,"119 records, 3,996 citations, 1.7% failed","v2.1 subset of citations-akathisia-v2.json: 3,996 uses, 69 failed = 1.73%",MATCH,recount

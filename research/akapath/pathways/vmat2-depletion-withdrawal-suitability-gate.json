@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "vmat2-depletion-withdrawal-suitability-gate",
+  "canonical_name": "Withdrawal-window suitability gate for deploying vesicular depletion across a D2-antagonist taper",
+  "aliases": [
+    "depletion withdrawal gate",
+    "scaffold qualification criteria",
+    "VMAT2 taper-window eligibility gate"
+  ],
+  "one_line": "A pre-deployment gating instrument that operationalises the converged withdrawal rating of VMAT2 inhibition: depletion may buffer a D2-antagonist withdrawal window only when supersensitivity unmasking is the attributed driver, no competing GABAergic or serotonergic withdrawal stream is active, an attribution checkpoint is armed, and a refill-paced exit is pre-committed.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic",
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "SLC18A2",
+      "name": "vesicular monoamine transporter 2",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Object of the gating decision, not a molecular target."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Sensitivity-state determination is the gating input."
+    }
+  ],
+  "mechanism": {
+    "molecular": "No direct molecular action; the gate is a decision layer over D2 occupancy/sensitivity state, causative-class attribution, and depletion-depth governance parameters derived from the offset-kinetics record.",
+    "cellular": "None directly; prevents depletion courses from being initiated into striatal states where presynaptic trimming moves signalling in the wrong direction or installs a confoundable second exposure.",
+    "circuit": "Ensures depletion is only deployed when the striatal D2 population is supersensitivity-dominated and occupancy is falling, so that supply-side trimming buffers the unmasking rather than deepening a blockade-driven deficit.",
+    "symptom": "Prevents the wrong-direction escalation in which depletion-induced restlessness is misread as worsening withdrawal akathisia and met with deeper depletion — the failure mode that converts a self-limiting withdrawal episode into entrenchment.",
+    "chain": [
+      "qualify the withdrawal episode as D2-antagonist withdrawal with supersensitivity unmasking and no concurrent GABAergic or serotonergic withdrawal stream",
+      "arm the depletion-emergent attribution checkpoint before the first depletion dose",
+      "pre-commit a refill-paced exit schedule derived from VMAT2 ligand offset kinetics",
+      "deploy time-limited depletion only across the occupancy-decay window, with exit obligations fixed at initiation"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "n/a (decision instrument)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "A gating instrument adds no treatment effect of its own; if the qualifying criteria are wrong (for example, if withdrawal akathisia in a given case is glutamate-rebound- or GABA-deficit-driven rather than supersensitivity-driven), the gate launders a wrong-direction deployment with procedural legitimacy."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.4,
+      "rationale": "No direct effect in acute blockade-dominated akathisia; the gate's function is to refuse depletion deployment there, which is captured by the causative records rather than by this instrument, hence an honest neutral with low confidence rather than a pseudo-positive."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "Indirect only: by reserving depletion for genuinely supersensitivity-dominated states and forcing exit planning, the gate raises the expected benefit and lowers the harm rate of the tardive-directed depletion layer, without itself treating anything."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.55,
+      "caveat": "Applies to D2-antagonist withdrawal specifically; for GABAergic, serotonergic or opioid withdrawal the gate's output is exclusion of the depletion lever, which is a harm-avoidance function rather than an amelioration.",
+      "rationale": "The gate operationalises the converged withdrawal +3 on vmat2-inhibition: depletion helps in D2-antagonist withdrawal only when the supersensitivity substrate is the driver and the exit is paced; the instrument exists to enforce exactly those conditions and to prevent the scaffold-attribution escalation failure."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "By preventing mis-deployed depletion courses that convert withdrawal episodes into entrenched states, the gate plausibly reduces chronification incidence; the effect is probabilistic and indirect, hence modest with low confidence."
+    }
+  },
+  "interventions": [
+    {
+      "name": "structured pre-depletion qualification checklist (occupancy state, attribution checkpoint arming, co-withdrawal exclusion, exit plan)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Protocol instrument; no compound involved."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The withdrawal rating of vesicular depletion is conditional on patient state; a formal qualification gate is the machine-readable form of that condition and derives entirely from the converged phenotype ratings of the VMAT2 records.",
+      "citations": [],
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "direction": "supports"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Checklist compliance theatre: a gate that is satisfied on paper but not in substance (unverified supersensitivity state, uncommitted exit plan) provides false assurance while the underlying direction conflict persists.",
+      "severity": "low",
+      "mitigation": "Require documented depletion-exit schedule and armed attribution checkpoint before first dose."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "vmat2-inhibition",
+      "type": "prerequisite_for",
+      "note": "The gate qualifies deployment of the converged VMAT2 mechanism in withdrawal contexts.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "slug": "transient-vmat2-scaffolding-across-deblockade-window",
+      "type": "prerequisite_for",
+      "note": "The scaffold variant must pass this gate before initiation; the gate encodes its dedicated withdrawal-conflict caveat.",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "slug": "depletion-emergent-restlessness-attribution-checkpoint",
+      "type": "synergy",
+      "note": "Pre-deployment gate and during-course checkpoint are the two halves of depletion governance in withdrawal contexts.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "vmat2-offset-kinetics-rebound-shape",
+      "type": "prerequisite_for",
+      "note": "Exit-plan derivation depends on ligand offset kinetics; the gate cannot be passed without a scheduled exit.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "withdrawal-conversion-risk-score",
+      "type": "upstream_of",
+      "note": "Conversion risk stratification should precede gate adjudication: high conversion-risk episodes are the strongest indication for a buffered, governed withdrawal window.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "shares_target",
+      "note": "The gate consumes the emergence-attribution taxonomy to qualify episodes before depletion is added.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "vesicular-refill-paced-depletion-taper",
+      "type": "prerequisite_for",
+      "note": "The pre-committed exit is a refill-paced taper; an unqualified exit invalidates the gate.",
+      "confidence": 0.8
+    }
+  ],
+  "biomarkers": [
+    "striatal D2 availability (PET) or clinical supersensitivity probes",
+    "temporal signature of restlessness onset relative to taper steps",
+    "vesicular-depletion depth monitors (platelet uptake surrogate)"
+  ],
+  "testable_predictions": [
+    "Episodes that pass the gate and receive scaffolded depletion show lower withdrawal-emergent akathisia severity and lower conversion-to-chronic incidence than unmatched episodes where depletion was added without qualification.",
+    "Gate-failure cases (attribution unresolved at initiation) show a higher rate of wrong-direction dose changes than gate-passed cases, measurable from prescription-record audit."
+  ],
+  "open_questions": [
+    "Can the supersensitivity-dominance requirement be operationalised without PET, using pharmacodynamic challenge probes alone?",
+    "What minimum evidence standard should the attribution checkpoint meet before the gate opens?"
+  ],
+  "differential_notes": "The gate itself treats nothing; ratings reflect its routing value. Withdrawal is where the convergence fix lands: the +3 on the underlying mechanism is only defensible under the gate's conditions, so the instrument carries the caveat that would otherwise be averaged away. Tardive and chronic scores are modest because depletion governance there is already covered by the safety-corridor and component-decoupling records; acute is a deliberate zero because the gate's acute role is purely exclusionary.",
+  "provenance": {
+    "created_at": "2026-08-27T22:27:52.913Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "fix-contested-1._6m4yk-3",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:27:52.913Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_vmat2_depletion_withdrawal_suitability_gate",
+  "scores": {
+    "breadth_score": 10.9,
+    "confidence": 0.5,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 8.7,
+    "translational_readiness": 0.4,
+    "discovery_value": 8.3,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+0 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+1 W+2 C+1 | POS=4 NEG=0 breadth=1 raw=4x1=4 breadth_score=10.9 conf=0.5 evid=0.05(mechanistic_inference) contra=0 => composite=8.7 translational=0.4 discovery=8.3"
+  }
+}

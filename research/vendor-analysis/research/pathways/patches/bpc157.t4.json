@@ -1,0 +1,162 @@
+{
+ "patch_version": "1.0",
+ "compound": "BPC-157 (Body Protection Compound-157, PL-14736)",
+ "revise": [
+  {
+   "target": "e7",
+   "field": "sign",
+   "from": 1,
+   "to": -1,
+   "reason": "Sign-propagation fix along the Src–Cav-1–eNOS branch. Src-mediated Tyr14 phosphorylation of Caveolin-1 REDUCES Cav-1's inhibitory binding to eNOS (functionally disinhibiting it). With e8 (cav1→enos) kept at -1 and e10 (enos→no) at +1, the branch bpc157(+)→src(+)→cav1(-)→enos(-)→no(+) now correctly nets to NO ACTIVATION; the prior +1 made the branch net to NO suppression, contradicting the measured ~50% fall in Cav-1/eNOS binding and increased DAF-FM NO signal.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Modulatory effects of BPC 157 on vasomotor tone and the activation of Src-Caveolin-1-endothelial nitric oxide synthase pathway",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e7",
+   "field": "notes",
+   "from": "Cav-1 phosphorylation reduces Cav-1/eNOS binding.",
+   "to": "Src phosphorylates Cav-1 at Tyr14; this phosphorylation REDUCES Cav-1's inhibitory binding to eNOS (sign -1, inhibitory phosphorylation of a repressor), so the net downstream effect is eNOS disinhibition/activation.",
+   "reason": "Align notes with the corrected sign.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Modulatory effects of BPC 157 on vasomotor tone and the activation of Src-Caveolin-1-endothelial nitric oxide synthase pathway",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e10",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "constitutive eNOS/nNOS activation (endothelial/neuronal, cytoprotective NO)",
+   "reason": "Disambiguate from the iNOS edge (p19). This edge is the constitutive NOS arm (NO increased); p19 is the inducible/inflammatory NOS2 arm (iNOS decreased). Adding the condition makes the two non-contradictory and isoform-specific.",
+   "citations": [
+    {
+     "id": "PMID:27847966",
+     "title": "Novel therapeutic effects of pentadecapeptide BPC 157 in the treatment of peripheral arterial disease",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "p19",
+   "field": "condition.applies_when",
+   "from": "hippocampal ischemia/reperfusion",
+   "to": "inflammatory/inducible NOS2 context (e.g. hippocampal ischemia/reperfusion); concurrent with eNOS/nNOS upregulation",
+   "reason": "Make explicit that iNOS downregulation is isoform-selective and co-occurs with constitutive-NOS upregulation, resolving the apparent NO-up vs NOS-down contradiction with e10.",
+   "citations": [
+    {
+     "id": "PMID:32558293",
+     "title": "The effect of pentadecapeptide BPC 157 on hippocampal ischemia/reperfusion injuries in rats",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e2",
+   "e4",
+   "e13",
+   "e12",
+   "e30",
+   "e31",
+   "e36",
+   "e16",
+   "e17",
+   "e34",
+   "e37",
+   "e38",
+   "e46",
+   "p25"
+  ],
+  "secondary": [
+   "e6",
+   "e5",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "p1",
+   "p2",
+   "p3",
+   "e19",
+   "e20",
+   "e32",
+   "e21",
+   "e33",
+   "e14",
+   "e18",
+   "e24",
+   "e26",
+   "eo5",
+   "p19",
+   "p26",
+   "p28",
+   "e39",
+   "e40",
+   "e42",
+   "e44",
+   "p4",
+   "p17",
+   "p10",
+   "p11",
+   "p12",
+   "p21",
+   "e48",
+   "e49",
+   "p15"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e7",
+    "e8",
+    "e9",
+    "e10"
+   ],
+   "resolution": "Src–Cav-1–eNOS branch sign consistency: e7 corrected from +1 to -1 (inhibitory Tyr14 phosphorylation that relieves Cav-1 repression of eNOS). The two convergent arms on eNOS — Akt phosphorylation (e9, +1) and Cav-1 disinhibition (e8 at -1 fed by e7 at -1) — now both net to eNOS/NO activation (e10), matching the ~50% drop in Cav-1/eNOS co-IP and raised DAF-FM NO. No longer contradictory."
+  },
+  {
+   "edges": [
+    "e10",
+    "p19"
+   ],
+   "resolution": "Apparent 'NO up vs NOS down' contradiction resolved as isoform selectivity: BPC-157 upregulates constitutive NOS3/eNOS and NOS1/nNOS (e10, net NO↑, now conditioned to the constitutive arm) while downregulating inducible NOS2/iNOS (p19, now conditioned to the inflammatory arm). Separated by condition.applies_when; both retained."
+  },
+  {
+   "edges": [
+    "e31",
+    "e49"
+   ],
+   "resolution": "Reparative vs pathologic angiogenesis reconciled by grade + condition: e31 (angiogenesis→healing) is well-evidenced physiologic reparative angiogenesis (E3, primary); e49 (angiogenesis→adv_tumor) remains a theoretical tumor-promotion concern (E6, inferred, secondary) that is directly contradicted by reports of anti-tumor/anti-neovascular effects and corneal angiogenic privilege. Kept distinct by condition (physiologic repair vs neoplastic context) and divergent grade; neither retracted."
+  },
+  {
+   "edges": [
+    "e45",
+    "p14"
+   ],
+   "resolution": "Analgesia direction reconciled as two mechanisms: BPC-157's intrinsic antinociception is weak, transient and phase-dependent (e45, minor), whereas it ATTENUATES exogenous morphine analgesia via the central dopamine system (p14, minor, drug-interaction adverse effect). Not a true sign conflict — different substrates (endogenous nociception vs opioid pharmacology); both demoted to minor and separated by condition (co-administration with morphine)."
+  },
+  {
+   "edges": [
+    "e39",
+    "p9"
+   ],
+   "resolution": "Dopamine edges are consistent, not contradictory: e39 (bpc157→da) is bidirectional 'normalization' (sign 0), and p9 (da→da_sensitization, -1) is prevention of maladaptive dopamine-receptor sensitization/supersensitivity. Both express the same homeostatic/anti-sensitization theme; retained as secondary without sign change."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

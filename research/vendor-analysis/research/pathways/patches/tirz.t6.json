@@ -1,0 +1,595 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_cd36",
+   "label": "CD36 (fatty-acid translocase) / OBP2A expression",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:1663",
+   "xrefs": {
+    "OBP2A": "HGNC:8166"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Hepatic and extrahepatic CD36 + OBP2A expression reduced -> less fatty-acid uptake/accumulation; mechanistically converges with the SREBP-1c lipogenic branch (CD36 was previously only mentioned in p19 notes, now a compound-specific primary finding)."
+  },
+  {
+   "id": "pn_nrf2",
+   "label": "Nrf2 (NFE2L2) / HRD1 antioxidant axis",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": "UniProt:Q16236",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Tirzepatide inhibits HRD1-mediated Nrf2 ubiquitination -> Nrf2 stabilization/accumulation -> antioxidant response."
+  },
+  {
+   "id": "pn_cardioprotect",
+   "label": "Protection against doxorubicin cardiotoxicity (investigational)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical only; Nrf2-mediated reduction in oxidative cardiomyocyte injury."
+  },
+  {
+   "id": "pn_taad",
+   "label": "Thoracic aortic aneurysm / dissection mitigation (investigational)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0019625",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical: preserved VSMC contractile phenotype + reduced vascular inflammation; VSMC detail folded into this node rather than a separate layer-8 node to respect node caps."
+  },
+  {
+   "id": "pn_bat",
+   "label": "Brown adipose tissue thermogenic-like signature / BCAA-BCKA catabolism",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0001348",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Tirzepatide induces a thermogenic-like branched-chain amino/keto-acid signature in BAT and lowers circulating BCAAs/BCKAs in humans (T2D) and obese mice, associated with improved insulin sensitivity."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p53",
+   "source": "n_tzp",
+   "target": "pn_cd36",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "MASLD model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "MASLD liver + extrahepatic tissue",
+    "citations": [
+     {
+      "id": "PMID:40837406",
+      "title": "Tirzepatide, a dual GIP/GLP-1 receptor agonist, alleviates metabolic dysfunction-associated steatotic liver disease by reducing the expression of CD36 and OBP2A",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific expression-level finding."
+  },
+  {
+   "id": "p54",
+   "source": "pn_cd36",
+   "target": "pn_liver",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "MASLD model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced fatty-acid uptake/accumulation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "MASLD liver",
+    "citations": [
+     {
+      "id": "PMID:40837406",
+      "title": "Tirzepatide, a dual GIP/GLP-1 receptor agonist, alleviates metabolic dysfunction-associated steatotic liver disease by reducing the expression of CD36 and OBP2A",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a transporter-expression contributor to the existing hepatic-steatosis/MASH branch."
+  },
+  {
+   "id": "p55",
+   "source": "n_tzp",
+   "target": "pn_neuroprotect",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "learning/memory-impairment models (positive); contrast null 5XFAD/APP-PS1 AD-pathology study PMID:39216535",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "multiple molecular pathways (anti-apoptotic/anti-inflammatory/neurotrophic)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent/in vitro",
+    "system": "neurodegeneration model",
+    "citations": [
+     {
+      "id": "PMID:38287296",
+      "title": "Tirzepatide prevents neurodegeneration through multiple molecular pathways",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reinforces the positive (cognition/learning-memory) arm of the already model-dependent/conflicting pn_neuroprotect node; does not override the negative AD-pathology data."
+  },
+  {
+   "id": "p56",
+   "source": "n_tzp",
+   "target": "pn_nrf2",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "doxorubicin cardiotoxicity model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "inhibition of HRD1-mediated Nrf2 ubiquitination",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/cardiomyocyte",
+    "system": "doxorubicin cardiotoxicity",
+    "citations": [
+     {
+      "id": "PMID:40036855",
+      "title": "Tirzepatide alleviates doxorubicin-induced cardiotoxicity via inhibiting HRD1-mediated Nrf2 ubiquitination",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "type approximates stabilization/activation of Nrf2 via reduced ubiquitin-mediated degradation."
+  },
+  {
+   "id": "p57",
+   "source": "pn_nrf2",
+   "target": "pn_cardioprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "doxorubicin cardiotoxicity model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant response -> reduced oxidative cardiomyocyte injury",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/cardiomyocyte",
+    "system": "doxorubicin cardiotoxicity",
+    "citations": [
+     {
+      "id": "PMID:40036855",
+      "title": "Tirzepatide alleviates doxorubicin-induced cardiotoxicity via inhibiting HRD1-mediated Nrf2 ubiquitination",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p58",
+   "source": "n_tzp",
+   "target": "pn_taad",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "thoracic aortic aneurysm/dissection model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "preservation of VSMC contractile phenotype + reduced vascular inflammation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/VSMC",
+    "system": "TAAD model",
+    "citations": [
+     {
+      "id": "PMID:41610999",
+      "title": "Tirzepatide mitigates thoracic aortic aneurysm and dissection by alleviating the loss of the contractile phenotype in vascular smooth muscle cells and reducing vascular inflammation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical; no human TAAD data."
+  },
+  {
+   "id": "p59",
+   "source": "pn_inflam_down",
+   "target": "pn_taad",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "TAAD model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced vascular inflammation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "TAAD model",
+    "citations": [
+     {
+      "id": "PMID:41610999",
+      "title": "Tirzepatide mitigates thoracic aortic aneurysm and dissection by alleviating the loss of the contractile phenotype in vascular smooth muscle cells and reducing vascular inflammation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links existing anti-inflammatory node to the new vascular branch."
+  },
+  {
+   "id": "p60",
+   "source": "n_tzp",
+   "target": "pn_bat",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "thermogenic-like BCAA/BCKA catabolic signature; lowered circulating BCAAs",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse (BAT signature) + human (BCAA reduction)",
+    "system": "BAT transcriptomics/metabolomics; T2D biomarker",
+    "citations": [
+     {
+      "id": "PMID:35921984",
+      "title": "Tirzepatide induces a thermogenic-like amino acid signature in brown adipose tissue",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "BAT thermogenic-like signature is murine (E3); the associated circulating BCAA/BCKA reduction linked to improved insulin sensitivity is also documented in humans with T2D. Mechanistically supports the adipose insulin-sensitization (GIP) arm."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p15",
+   "field": "evidence.grade",
+   "from": "E0",
+   "to": "E2",
+   "reason": "A published three-case series now documents tirzepatide-associated anhedonia-like symptoms (reduced motivation, emotional flatness, loss of interest) in patients on 15 mg weekly despite weight loss; this is named-compound human evidence, replacing the prior anecdotal/forum basis. Capped at E2 (small uncontrolled human series).",
+   "citations": [
+    {
+     "id": "PMID:42518361",
+     "title": "Resolution of anhedonia-like symptoms in patients treated for obesity with tirzepatide: A three-case series",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "evidence.inferred",
+   "from": true,
+   "to": false,
+   "reason": "Now supported by a direct human case series rather than inference.",
+   "citations": [
+    {
+     "id": "PMID:42518361",
+     "title": "Resolution of anhedonia-like symptoms in patients treated for obesity with tirzepatide: A three-case series",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "evidence.citations",
+   "from": [],
+   "to": [
+    {
+     "id": "PMID:42518361",
+     "title": "Resolution of anhedonia-like symptoms in patients treated for obesity with tirzepatide: A three-case series",
+     "year": 2026
+    }
+   ],
+   "reason": "Add the case-series source; E2 edge now requires a citation.",
+   "citations": [
+    {
+     "id": "PMID:42518361",
+     "title": "Resolution of anhedonia-like symptoms in patients treated for obesity with tirzepatide: A three-case series",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "notes",
+   "from": "E0: loss-of-coping/emotional-blunting reports in consensus statements and lay sources, not controlled data.",
+   "to": "Three-case series (15 mg weekly) documents reduced motivation, emotional flatness and anhedonia-like symptoms with resolution after management; counter-weighted by larger observational data (p48 reduced suicidal behavior; p13 no net psychiatric worsening). Remains low-confidence given uncontrolled n=3.",
+   "reason": "Reflect the new case-series evidence and keep the explicit counter-weighting against larger observational datasets.",
+   "citations": [
+    {
+     "id": "PMID:42518361",
+     "title": "Resolution of anhedonia-like symptoms in patients treated for obesity with tirzepatide: A three-case series",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Glucagon-Like Peptide 1 Receptor Agonists and Mental Health: A Systematic Review and Meta-Analysis",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Neuropsychiatric Outcomes With Tirzepatide, Semaglutide, and Other GLP-1 Receptor Agonists",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Glucagon-Like Peptide 1 Receptor Agonists and Mental Health: A Systematic Review and Meta-Analysis",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Neuropsychiatric Outcomes With Tirzepatide, Semaglutide, and Other GLP-1 Receptor Agonists",
+     "year": 2026
+    },
+    {
+     "id": "PMID:42373755",
+     "title": "Neuropsychiatric association of tirzepatide and semaglutide in obesity with and without type 2 diabetes",
+     "year": 2026
+    },
+    {
+     "id": "PMID:38265519",
+     "title": "Psychiatric adverse events associated with semaglutide, liraglutide and tirzepatide: a pharmacovigilance analysis of individual case safety reports submitted to the EudraVigilance database",
+     "year": 2024
+    }
+   ],
+   "reason": "Add a large observational neuropsychiatric cohort and a tirzepatide-specific EudraVigilance pharmacovigilance analysis; together they characterize the neuropsychiatric association while a disproportionality signal exists, consistent with no net worsening in controlled data.",
+   "citations": [
+    {
+     "id": "PMID:42373755",
+     "title": "Neuropsychiatric association of tirzepatide and semaglutide in obesity with and without type 2 diabetes",
+     "year": 2026
+    },
+    {
+     "id": "PMID:38265519",
+     "title": "Psychiatric adverse events associated with semaglutide, liraglutide and tirzepatide: a pharmacovigilance analysis of individual case safety reports submitted to the EudraVigilance database",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "notes",
+   "from": "No net increase in depression/anxiety vs placebo; nominal anxiety HR 1.052 vs semaglutide yr2 only.",
+   "to": "No net increase in depression/anxiety vs placebo (nominal anxiety HR 1.052 vs semaglutide yr2 only). Pharmacovigilance (EudraVigilance) does flag psychiatric-AE disproportionality signals for tirzepatide, but these spontaneous-report signals do not establish causation and are not confirmed by controlled/large cohort data.",
+   "reason": "Acknowledge the pharmacovigilance signal without overturning the controlled-data conclusion.",
+   "citations": [
+    {
+     "id": "PMID:38265519",
+     "title": "Psychiatric adverse events associated with semaglutide, liraglutide and tirzepatide: a pharmacovigilance analysis of individual case safety reports submitted to the EudraVigilance database",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e43",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:35658024",
+     "title": "Tirzepatide Once Weekly for the Treatment of Obesity",
+     "year": 2022
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:35658024",
+     "title": "Tirzepatide Once Weekly for the Treatment of Obesity",
+     "year": 2022
+    },
+    {
+     "id": "PMID:39834977",
+     "title": "Acute Pancreatitis Caused by Tirzepatide",
+     "year": 2024
+    }
+   ],
+   "reason": "Add a published single-patient causal case report to the trial-level incidence source, strengthening causal attribution of acute pancreatitis; grade remains E1 (anchored by the RCT).",
+   "citations": [
+    {
+     "id": "PMID:39834977",
+     "title": "Acute Pancreatitis Caused by Tirzepatide",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Off-target receptor/enzyme/channel binding affinity",
+   "detail": "None of the 11 papers report Ki/IC50/EC50 at non-incretin targets; prior-patch negative on off-target affinity stands."
+  },
+  {
+   "topic": "Obesity-driven endometrial cancer",
+   "detail": "PMID:39388742 reviewed but tagged as a review/not clearly primary; any effect is obesity/weight-mediated and could not be verified as compound-specific primary evidence, so no oncology edge added."
+  },
+  {
+   "topic": "Diabetic kidney disease (animal)",
+   "detail": "PMID:39212900 reviewed; tirzepatide improved renal function in db/db mice but was the weaker comparator vs retatrutide, and the kidney-benefit edge (p28) is already supported by E1 human SURPASS-CVOT data — animal data add nothing stronger, so not incorporated."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:42518361",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Named-compound human three-case series of tirzepatide-associated anhedonia-like symptoms; upgrades p15 from E0 anecdotal to E2 and converts it from inferred to evidence-based (capped at E2 as a small uncontrolled series)."
+  },
+  {
+   "pmid": "PMID:40837406",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 MASLD mouse study with a compound-specific expression-level effect (CD36/OBP2A down); supports new node pn_cd36 and edges p53/p54 feeding the hepatic-steatosis branch."
+  },
+  {
+   "pmid": "PMID:38287296",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 neurodegeneration study supporting the positive (cognition/learning-memory) arm of pn_neuroprotect (edge p55); does not override the negative AD-pathology data, so model-dependent conflict is preserved."
+  },
+  {
+   "pmid": "PMID:38265519",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific EudraVigilance pharmacovigilance analysis (E2) added as a citation to p13 to document a psychiatric-AE disproportionality signal, counter-weighted against controlled data."
+  },
+  {
+   "pmid": "PMID:42373755",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Large observational neuropsychiatric cohort (E2) added as a citation to p13 characterizing neuropsychiatric associations with tirzepatide."
+  },
+  {
+   "pmid": "PMID:40036855",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 study of a compound-specific molecular mechanism (HRD1->Nrf2 stabilization) and a new cardioprotection branch; supports nodes pn_nrf2/pn_cardioprotect and edges p56/p57."
+  },
+  {
+   "pmid": "PMID:39212900",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Animal DKD comparison where tirzepatide was the weaker comparator; kidney benefit is already supported at E1 (p28), so it adds no stronger or distinct mechanism."
+  },
+  {
+   "pmid": "PMID:41610999",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 study of a novel vascular indication (TAAD) via VSMC contractile-phenotype preservation and reduced vascular inflammation; supports node pn_taad and edges p58/p59."
+  },
+  {
+   "pmid": "PMID:35921984",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Compound-specific BAT thermogenic-like amino-acid signature (E3) with human BCAA-reduction correlate; supports node pn_bat and edge p60, reinforcing the adipose insulin-sensitization arm."
+  },
+  {
+   "pmid": "PMID:39388742",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Tagged as a review and not verifiable as compound-specific primary evidence; any endometrial-cancer effect is obesity/weight-mediated, so no edge added."
+  },
+  {
+   "pmid": "PMID:39834977",
+   "used": true,
+   "access": "title_only",
+   "reason": "Single-patient causal case report of tirzepatide-induced acute pancreatitis; added as a supporting citation to e43 (grade stays E1, anchored by the RCT)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

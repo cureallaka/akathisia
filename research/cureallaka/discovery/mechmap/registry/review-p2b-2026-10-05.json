@@ -1,0 +1,104 @@
+{
+ "schema": "mechmap/p2b-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P2b brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P2b outputs, which are unchanged (constraint 12); each is carried out under a new registration",
+ "sources_read": [
+  "runs/P2B/REPORT.md",
+  "runs/P2B/metrics.json",
+  "HANDOFF-2026-10-05b.md (C1-C4, final report)",
+  "runs/P0/newdrugs/aggregates.json",
+  "registry/c-facts-v2.jsonl"
+ ],
+ "own_errors_acknowledged": [
+  {
+   "code": "SITE_DESIGN_CONTRADICTION",
+   "what": "va-v2's SITE corruption keeps the residue type, and prompt v2 accepts any residue of that type under human numbering; the issuing session wrote both, so SITE could not be caught"
+  },
+  {
+   "code": "EMPTY_FRESH_FRAME",
+   "what": "va-v2 drew R1-SIGNOR from the P2 store's SIGNOR statements but excluded every PMID judged in P2; all 68 had been, so the frame was empty"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "P2B-D1",
+   "question": "what P5 may traverse",
+   "principle": "a route at or above its floor is traversed in bulk; a route below its floor is no longer excluded outright but panel-gated: one of its statements enters a path only after the statement-check panel, under a passing calibration, has cleared it (SPEC 5.3(4) already requires every statement on a reported path to be judged)",
+   "routes": [
+    {
+     "route": "R1-ChEMBL",
+     "decision": "TRAVERSE",
+     "basis": "curated V3; deterministic check 353/353 confirmed (runs/P2B/chembl-check.json)"
+    },
+    {
+     "route": "R1-UniProt catalytic activity",
+     "decision": "TRAVERSE",
+     "basis": "curated Rhea reactions with PubMed evidence; P2c adds a deterministic check of side placement and direction"
+    },
+    {
+     "route": "R1-SIGNOR",
+     "decision": "REMEASURE_THEN_TRAVERSE_OR_GATE",
+     "basis": "P2's 0.60 was mostly measurement error and P2b could not re-measure; P2c re-measures on fresh papers from SIGNOR's full human dataset with exact site positions; at or above 0.90 it is traversed, below it is panel-gated"
+    },
+    {
+     "route": "R2 (V1, V2)",
+     "decision": "PANEL_GATED",
+     "basis": "0.47 and 0.30 on fresh items under the admission rule, far below 0.70; individually cleared statements may enter paths, never un-judged ones"
+    },
+    {
+     "route": "R3 (P3 and later)",
+     "decision": "PANEL_GATED_BY_DESIGN",
+     "basis": "every R3 statement is judged before use"
+    }
+   ]
+  },
+  {
+   "id": "P2B-D2",
+   "question": "calibration design",
+   "decision": "REREGISTER_SITE_PAIR",
+   "rule": [
+    "the statement shows a site with every position at which the same residue sits in the human isoforms and the mouse and rat orthologues, found by matching the 15-residue peptide around the human site (exact, or at most 2 mismatches with the same centre residue)",
+    "prompt v3: a site matches when the text names that residue type at one of the listed positions",
+    "the SITE corruption moves the site to another residue of the same type at a position that is neither listed nor written in the text",
+    "calibration v3 draws fresh papers (none used by calibration v1 or v2 or any V-A); bars unchanged"
+   ]
+  },
+  {
+   "id": "P2B-D3",
+   "question": "P3 regimen extraction",
+   "decision": "PROCEED_AFTER_CALIBRATION_V3_PASSES",
+   "reasons": [
+    "the v2 failure is confined to the SITE contradiction: DIR, ENT and SIGN corruptions were caught 18 of 18 and positives cleared 21 of 24",
+    "P3's extracted statements are verified by the statement-check panel, so that panel must pass a valid calibration first",
+    "P3 also gets its own registered calibration for regimen reading"
+   ]
+  },
+  {
+   "id": "P2B-D4",
+   "question": "R4(c) before P5",
+   "decision": "YES_BY_RULE",
+   "rule": "a drug whose P0 incidence aggregate is ELEVATED becomes a SEED_CAUSE fact (effect CAUSE, polarity POS) with its CLEARED papers that report a higher rate as evidence; time slices by derive_c.py's rules; registered as its own stage before any engine run",
+   "adds": [
+    "asenapine (CHEMBL3187365)",
+    "ziprasidone (CHEMBL708)",
+    "brexpiprazole (CHEMBL2105760, held out at 2006 and 2011 by its dates)"
+   ],
+   "already_present": [
+    "aripiprazole",
+    "lurasidone",
+    "cariprazine"
+   ],
+   "not_added": "NOT_ELEVATED drugs are already cause-side controls (controls-v1.json); MIXED stays out",
+   "coverage_note": "cause facts then span D2 antagonists and partial agonists, SSRIs and a calcium-channel blocker; antiemetic D2 antagonists, TCAs and depleters stay uncovered (their P0 incidence evidence was MIXED); gate G5 needs at least 2 classes"
+  },
+  {
+   "id": "P2B-D5",
+   "question": "push",
+   "decision": "PUSH",
+   "conditions": [
+    "origin is private (unauthenticated GitHub API answers 404)",
+    "no key-like strings in the outgoing diff"
+   ]
+  }
+ ]
+}

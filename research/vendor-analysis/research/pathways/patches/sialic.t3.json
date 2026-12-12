@@ -1,0 +1,541 @@
+{
+ "patch_version": "1.0",
+ "compound": "N-Acetylneuraminic acid (Neu5Ac, sialic acid)",
+ "add_nodes": [
+  {
+   "id": "pn_athero",
+   "label": "Atherosclerosis / plaque progression",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0005311",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Node was referenced by edge p40 in the prior patch but never defined — added here. Exogenous Neu5Ac is pro-atherogenic in ApoE-/- mice through two converging mechanisms (M1 macrophage polarization; endothelial ferroptosis). Dose/context-dependent paradox vs anti-inflammatory low-dose/dietary effects."
+  },
+  {
+   "id": "pn_slc3a2",
+   "label": "SLC3A2 / CD98hc (system xc- / amino-acid transporter heavy chain)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P08195",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Neu5Ac triggers SLC3A2 protein degradation in vascular endothelial cells; loss of the system xc- chaperone impairs cystine import and glutathione synthesis, sensitizing to ferroptosis."
+  },
+  {
+   "id": "pn_ferroptosis",
+   "label": "Endothelial ferroptosis / lipid peroxidation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0097707",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "GPX4/GSH collapse downstream of SLC3A2 loss -> iron-dependent lipid peroxidation and endothelial inflammatory injury (↑IL-1β, ICAM-1, monocyte adhesion)."
+  },
+  {
+   "id": "pn_cardiac",
+   "label": "Cardiac pacemaker / myocyte electrogenesis",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0002349",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Surface sialic acid on cardiac Na+/Ca2+ channels sets membrane negative-surface-charge; neuraminidase removal of up to ~50% Sia hyperpolarizes maximum diastolic potential and flattens diastolic depolarization slope -> slowed automaticity (chick embryonic heart aggregates)."
+  },
+  {
+   "id": "pn_arrhythmia",
+   "label": "Conduction/rhythm disturbance (electrogenesis perturbation)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0011675",
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Implied but not directly demonstrated clinically: altered cardiac channel sialylation shifts gating/automaticity; NaV1.5 β-subunit Sia and congenital dysglycosylation are linked to conduction changes. No clinical arrhythmia study of Neu5Ac exposure."
+  },
+  {
+   "id": "pn_colitis",
+   "label": "Colitis / aging-associated colonic dysfunction",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0005292",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Dietary Neu5Ac maintains intestinal homeostasis and protects against aging- and inflammation-associated colonic dysfunction (barrier/microbiota/anti-inflammatory). Nuances the high-dose gut-injury finding in pn_gut_ae — effect is dose- and context-dependent."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p41",
+   "source": "n_neu5ac",
+   "target": "pn_slc3a2",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": {
+    "metric": "effect",
+    "value": "SLC3A2 protein degradation",
+    "unit": null,
+    "assay": "HUVEC/endothelial + ApoE-/- aorta",
+    "species": "mouse/human cells"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "elevated circulating/exogenous Neu5Ac, no HFD required",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ApoE-/- mice + endothelial cell culture",
+    "citations": [
+     {
+      "id": "PMID:37771765",
+      "title": "Metabolite Neu5Ac triggers SLC3A2 degradation promoting vascular endothelial ferroptosis and aggravates atherosclerosis progression in ApoE-/- mice",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "type 'inhibits_enzyme' used for functional loss of the transporter chaperone via degradation."
+  },
+  {
+   "id": "p42",
+   "source": "pn_slc3a2",
+   "target": "pn_ferroptosis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "cystine import / GSH-GPX4 collapse",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ApoE-/- + endothelial culture",
+    "citations": [
+     {
+      "id": "PMID:37771765",
+      "title": "Metabolite Neu5Ac triggers SLC3A2 degradation promoting vascular endothelial ferroptosis and aggravates atherosclerosis progression in ApoE-/- mice",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Loss of system xc- chaperone -> ferroptosis sensitization."
+  },
+  {
+   "id": "p43",
+   "source": "pn_ferroptosis",
+   "target": "pn_athero",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "endothelial inflammatory injury (↑IL-1β, ICAM-1, monocyte adhesion)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ApoE-/- atherosclerosis",
+    "citations": [
+     {
+      "id": "PMID:37771765",
+      "title": "Metabolite Neu5Ac triggers SLC3A2 degradation promoting vascular endothelial ferroptosis and aggravates atherosclerosis progression in ApoE-/- mice",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Second, independent pro-atherogenic mechanism parallel to the M1-polarization route (p40). Neu5Ac aggravated plaques even without HFD."
+  },
+  {
+   "id": "p44",
+   "source": "pn_vgic",
+   "target": "pn_cardiac",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "effect of desialylation",
+    "value": "hyperpolarized MDP, ↓diastolic depolarization slope",
+    "unit": null,
+    "assay": "chick embryo heart cell aggregates + neuraminidase",
+    "species": "chick"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cardiac Na+/Ca2+ channel sialylation; up to ~50% Sia removed",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "membrane surface-charge modulation",
+   "evidence": {
+    "grade": "E4",
+    "species": "chick",
+    "system": "cultured embryonic heart cells",
+    "citations": [
+     {
+      "id": "PMID:6776822",
+      "title": "Sialic acid: regulation of electrogenesis in cultured heart cells",
+      "year": 1980
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Intact Sia supports normal pacemaker automaticity; extends the VGIC surface-charge mechanism (p8) to cardiac tissue."
+  },
+  {
+   "id": "p45",
+   "source": "pn_cardiac",
+   "target": "pn_arrhythmia",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "marked perturbation of channel sialylation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No direct clinical arrhythmia study of Neu5Ac; inferred from demonstrated electrogenesis changes (PMID:6776822) and known NaV1.5 β-subunit Sia gating effects (p8)."
+  },
+  {
+   "id": "p46",
+   "source": "n_neu5ac",
+   "target": "pn_colitis",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dietary supplementation; aging/inflammation model",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "intestinal barrier/microbiota homeostasis",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "aging/inflammation colonic dysfunction model",
+    "citations": [
+     {
+      "id": "PMID:41880677",
+      "title": "Dietary N-acetylneuraminic acid maintains intestinal homeostasis and protects against aging- and inflammation-associated colonic dysfunction",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Protective GI effect opposing the high-dose gut-injury finding (pn_gut_ae) — the two define a dose/context-dependent intestinal paradox."
+  },
+  {
+   "id": "p47",
+   "source": "n_neuraminic",
+   "target": "n_siglec7",
+   "type": "binds",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "N-acetylated Sia",
+    "note": "de-N-acetylated (neuraminic acid) residues alter Siglec engagement"
+   },
+   "condition": {
+    "applies_when": "deacetylated surface sialoglycans on tumor cells",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "tumor cell cytotoxicity assays",
+    "citations": [
+     {
+      "id": "PMID:34192335",
+      "title": "Deacetylated sialic acids modulates immune mediated cytotoxicity via the sialic acid-Siglec pathway",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Gives the otherwise near-orphan n_neuraminic (vendor-named, de-N-acetylated) node a real mechanistic edge: de-N-acetyl Sia residues modulate Sia-Siglec immune-cytotoxicity. Feeds the cancer-escape branch (n_cancerescape)."
+  },
+  {
+   "id": "p48",
+   "source": "n_neu5ac",
+   "target": "pn_flu",
+   "type": "binds",
+   "sign": 1,
+   "quant": {
+    "metric": "affinity",
+    "value": "high-affinity α2,6",
+    "unit": null,
+    "assay": "glycan binding, NTHi HMW2 adhesin",
+    "species": "bacterial/human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "Neu5Gc (not bound)",
+    "note": "human-adapted: binds α2,6-Neu5Ac, not nonhuman Neu5Gc"
+   },
+   "condition": {
+    "applies_when": "bacterial adhesin recognition of host sialoglycan",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NTHi HMW2 lectin",
+   "evidence": {
+    "grade": "E4",
+    "species": "human/bacterial",
+    "system": "adhesin-glycan binding",
+    "citations": [
+     {
+      "id": "PMID:29944882",
+      "title": "The HMW2 adhesin of non-typeable Haemophilus influenzae is a human-adapted lectin that mediates high-affinity binding to α2-6 linked N-acetylneuraminic acid glycans",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Broadens pn_flu beyond influenza: host α2,6-Neu5Ac is also a bacterial adhesion receptor (sialophilic pathogen entry is double-edged)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e17",
+   "field": "notes",
+   "from": "Human data correlational only (confounded by DHA, sphingomyelin, bonding); no SA supplementation RCT. Dose-response is NON-LINEAR: UK Biobank dementia protection peaked at Q3 (not highest) intake, and elevated free circulating NANA is paradoxically harmful in obesity models (see pn_obesity_cognition).",
+   "to": "Human data correlational only; no SA supplementation RCT. Dose-response is NON-LINEAR and context-dependent: beneficial at moderate dietary intake but elevated/exogenous free Neu5Ac is harmful in disease models — accelerated memory deficit in obese AD mice (pn_obesity_cognition) and pro-atherogenic endothelial ferroptosis in ApoE-/- mice (pn_athero/PMID:37771765).",
+   "reason": "New primary paper (PMID:37771765) adds a second harmful high-exposure branch, reinforcing the dose/context paradox already flagged.",
+   "citations": [
+    {
+     "id": "PMID:37771765",
+     "title": "Metabolite Neu5Ac triggers SLC3A2 degradation promoting vascular endothelial ferroptosis and aggravates atherosclerosis progression in ApoE-/- mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p40",
+   "field": "notes",
+   "from": "Dose/context-dependent paradox: exogenous Sia pro-atherogenic here vs anti-inflammatory in aging/colitis models.",
+   "to": "Dose/context-dependent paradox: exogenous Sia pro-atherogenic (M1 polarization route) vs anti-inflammatory in aging/colitis models. Target node pn_athero is now defined (was previously undefined). A parallel ferroptosis route (p41-p43) independently drives the same atherosclerosis endpoint.",
+   "reason": "pn_athero node was referenced but undefined in the prior patch; now added and a second mechanism attached.",
+   "citations": [
+    {
+     "id": "PMID:37771765",
+     "title": "Metabolite Neu5Ac triggers SLC3A2 degradation promoting vascular endothelial ferroptosis and aggravates atherosclerosis progression in ApoE-/- mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p18",
+   "field": "evidence.citations",
+   "from": "Human-type sialic acid receptors contribute to avian influenza A virus binding and entry by hetero-multivalent interactions (2022)",
+   "to": "Add corroborating NMR binding study of Neu5Ac-α2,6 trisaccharide with cell-expressed influenza hemagglutinin.",
+   "reason": "PMID:29087468 independently confirms Neu5Ac-α2,6 : hemagglutinin binding.",
+   "citations": [
+    {
+     "id": "PMID:29944882",
+     "title": "The HMW2 adhesin of non-typeable Haemophilus influenzae is a human-adapted lectin that mediates high-affinity binding to α2-6 linked N-acetylneuraminic acid glycans",
+     "year": 2018
+    },
+    {
+     "id": "PMID:29087468",
+     "title": "NMR interaction studies of Neu5Ac-α-(2,6)-Gal-β-(1-4)-GlcNAc with influenza-virus hemagglutinin expressed in transfected human cells",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "pn_gut_ae",
+   "field": "notes",
+   "from": "Oral Neu5Ac in mice reduced villus length and goblet-cell number and shifted microbiota; EFSA NOAEL 493 mg/kg/d, non-genotoxic; safety not established for supplements in children <10 y.",
+   "to": "Oral Neu5Ac shows dose/context-dependent intestinal effects: high-dose reduced villus length and goblet-cell number and shifted microbiota, but dietary Neu5Ac protected against aging/inflammation-associated colonic dysfunction (pn_colitis, PMID:41880677). EFSA NOAEL 493 mg/kg/d, non-genotoxic; safety not established for supplements in children <10 y.",
+   "reason": "PMID:41880677 shows a beneficial intestinal effect that must be balanced against the prior injury finding.",
+   "citations": [
+    {
+     "id": "PMID:41880677",
+     "title": "Dietary N-acetylneuraminic acid maintains intestinal homeostasis and protects against aging- and inflammation-associated colonic dysfunction",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:40413313",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "CHO bioprocess/cell-line engineering. Confirms ManNAc -> higher CMP-Neu5Ac (already captured by overflow edge oe3 and the GNE feedback e5); adds no new biopharmacology mechanism. Growth cost is a bioprocess, not pharmacological, observation."
+  },
+  {
+   "pmid": "PMID:37771765",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct Neu5Ac, in vivo (E3): defines a new mechanistic chain — Neu5Ac -> SLC3A2 degradation -> endothelial ferroptosis -> atherosclerosis (even without HFD). Added as pn_slc3a2/pn_ferroptosis/pn_athero with edges p41-p43; also defines the previously-orphan pn_athero node."
+  },
+  {
+   "pmid": "PMID:34192335",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Cell-based (E4): de-N-acetylated (deacetylated) sialic acid — i.e., neuraminic-acid residues — modulates immune-mediated cytotoxicity via the Sia-Siglec pathway. Gives the vendor-named n_neuraminic node a real mechanistic edge (p47) into Siglec-7/cancer escape."
+  },
+  {
+   "pmid": "PMID:30670592",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Primarily about a drug combination (Sia + HDAC inhibitor) up-regulating the GD2 antigen; the Sia-dependence is only of the 14G2a epitope. No new mechanism attributable to Neu5Ac itself; does not transfer."
+  },
+  {
+   "pmid": "PMID:36673429",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Descriptive compositional survey of Neu5Ac content in animal tissues (dietary-source guideline). No mechanistic or interventional data; functional claims are review-style and not primary evidence."
+  },
+  {
+   "pmid": "PMID:6776822",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Cultured cardiac cells (E4): neuraminidase removal of up to ~50% Sia hyperpolarizes maximum diastolic potential and slows diastolic depolarization, extending the VGIC surface-charge mechanism to cardiac electrogenesis. Added pn_cardiac/pn_arrhythmia with edges p44-p45."
+  },
+  {
+   "pmid": "PMID:31197190",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns the enzyme SIAE (Sia O-acetyl esterase) and its effect on etoposide sensitivity, not administration/action of Neu5Ac. Different entity; does not transfer to the compound."
+  },
+  {
+   "pmid": "PMID:2613703",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Biophysical salivary-mucin rheology; the reported result is largely negative (desialylation does not change the pH-optimum). No actionable edge for Neu5Ac mechanism."
+  },
+  {
+   "pmid": "PMID:29944882",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Cell/biophysical (E4): host α2,6-Neu5Ac (not Neu5Gc) is a high-affinity receptor for the NTHi HMW2 bacterial adhesin. Broadens the sialophilic-pathogen branch beyond influenza (edge p48) and corroborates α2,6-linkage specificity."
+  },
+  {
+   "pmid": "PMID:41510988",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sialic acid used only as a kidney-targeting ligand on pinocembrin liposomes; the therapeutic agent is pinocembrin. SA is a formulation/excipient, not the acting compound — does not transfer."
+  },
+  {
+   "pmid": "PMID:29087468",
+   "used": true,
+   "access": "title_only",
+   "reason": "Biophysical NMR (E4) confirming Neu5Ac-α2,6 trisaccharide : influenza hemagglutinin interaction. No new edge, but added as a corroborating citation to the existing HA binding edge (p18 revise)."
+  },
+  {
+   "pmid": "PMID:41880677",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Dietary Neu5Ac, in vivo (E3): maintains intestinal homeostasis and protects against aging/inflammation-associated colonic dysfunction. Added pn_colitis + edge p46 and nuanced the high-dose gut-injury node (pn_gut_ae) into a dose/context-dependent paradox."
+  },
+  {
+   "pmid": "PMID:40963238",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "mAb glycoengineering bioprocess: ManNAc channels UDP-GlcNAc to CMP-Neu5Ac to reduce Man5. Confirms the known biosynthetic pathway (oe3/e5) in a CHO production context; no new biopharmacology mechanism."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Direct human cardiac arrhythmia outcome from Neu5Ac exposure",
+   "detail": "PMID:6776822 supplies embryonic-cardiomyocyte electrogenesis data (now pn_cardiac), but no clinical arrhythmia study of Neu5Ac/ManNAc administration was found; pn_arrhythmia remains E6/inferred."
+  },
+  {
+   "topic": "Free neuraminic acid (unsubstituted, de-N-acetylated) as a discrete pharmacological agent",
+   "detail": "PMID:34192335 shows de-N-acetylated Sia residues modulate Siglec cytotoxicity (edge p47), but no study administers free neuraminic acid as a compound; the vendor identity remains biologically marginal as previously warned."
+  },
+  {
+   "topic": "Correction to prior negative on extrapyramidal/cardiac safety",
+   "detail": "None of the supplied papers contradict earlier searched_not_found entries. The cardiac electrogenesis paper (PMID:6776822) adds mechanism but no clinical motor/EPS or overdose/withdrawal signal, so those negatives stand."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

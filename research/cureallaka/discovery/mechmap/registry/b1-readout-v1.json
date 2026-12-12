@@ -1,0 +1,116 @@
+{
+  "schema": "mechmap/b1-readout/v1",
+  "brief": "discovery/mechmap/HANDOFF-2026-10-20c.md §4 P5 and §5 T2 (written before any request)",
+  "plan": "<work>/audits/b1-plan/PLAN.md §4 (P5 as proposed)",
+  "decisions": "D-081 (box B1), D-096 (RSI-10 done, rsi-10-final), D-110 (B3 done), D-111 (this plan approved, rulings 1-3)",
+  "status": "REGISTERED in registry/REGISTRATION-B1.json before any request (P4); never edited, only superseded by a new version",
+  "tool": "tools/b1_readout.py (--check holds this file to P5 and its run block to the disk)",
+  "run": {
+    "run_dir": "runs/B1",
+    "phase": "judging",
+    "driver": "tools/panel/panel-b1.mjs, run from the cureallaka root with MM_RUN unset (B3's brief correction B5, carried)",
+    "preflight": "tools/panel/preflight_b1.mjs (two free GETs; credits and the key limit, when not null, at least C)",
+    "task": "statement-check-v5",
+    "prompt": "registry/prompts/statement-check-v5.txt",
+    "gate": "registry/gate-v2.json clearance R3, unchanged (P1): CLEARED only if J1 and J2, or seat S standing in for J2's content-filter abstention, both say SUPPORTED; any other answer, an abstention included, is NOT_CLEARED; no arbiter",
+    "rule": "both-judges-s",
+    "seats": {
+      "j1": "z-ai/glm-5.3-flash",
+      "j2": "anthropic/claude-opus-5.5",
+      "s": "google/gemini-3.8-flash"
+    },
+    "seat_sources": {
+      "j1": "registry/seats-v1.json seats.j1",
+      "j2": "registry/seats-v1.json seats.j2",
+      "s": "registry/seats-v2.json substitute; the candidate runs/P3B/seat-gate.json selected"
+    },
+    "batch": {
+      "items_file": "runs/B1/judging/items.jsonl",
+      "batches": 1,
+      "tracked": 230,
+      "judged": 168,
+      "not_judged": {
+        "JUDGED_IN_B3": 59,
+        "PROPOSAL": 3
+      },
+      "tracked_by_origin": {
+        "RSI-1": 61,
+        "RSI-10": 47,
+        "RSI-3": 42,
+        "RSI-4": 62,
+        "RSI-6": 18
+      },
+      "judged_by_origin": {
+        "RSI-1": 36,
+        "RSI-10": 46,
+        "RSI-3": 30,
+        "RSI-4": 39,
+        "RSI-6": 17
+      },
+      "judged_in_b3_guard": {
+        "compared": 59,
+        "identical": 59,
+        "differs": 0
+      },
+      "order": "P3: origin RSI-1, RSI-3, RSI-4, RSI-6, RSI-10, each by stmt_id; all 168 in one batch (D-081), judged in this file order, so a cap stop cuts the RSI-10 tail",
+      "first_item": "B1-ff1ab439e38e",
+      "last_item": "B1-78a0bfb1a58b"
+    },
+    "box": "B1",
+    "box_usd": 5,
+    "cap_usd": 4.40,
+    "cap_why": "C (ruling 2, P7): ceil(168 x $0.022189 + 4 x w) to $0.05 with w = $0.1597 (PLAN.md §3) = $4.40; panel-b1.mjs's dry run prints the fit from the items' own worst case (w = their summed worst case / N, brief correction BC2) and the run refuses a fit above C",
+    "fit": {
+      "high_rate_usd_per_item": 0.022189,
+      "in_flight": 4,
+      "round_up_to_usd": 0.05
+    },
+    "cap_measured_by": "runs/B1/ledger.json at seat prices (registry/seats-v1.json rates); the item-level check reserves each item's worst case before it starts",
+    "concurrency": 4,
+    "never": "a retry of an abstention, a re-run of any item (B3's 59 included), a resume after a stop, a Fable model, any spend over C, a top-up or a key-limit change"
+  },
+  "readout": {
+    "output": "runs/B1/readout.json",
+    "inputs": "runs/B1/judging/items.jsonl (origin = group, judged, not_judged, b3_item_id, b3_guard), runs/B1/judging/verdicts.jsonl, runs/B1/judging/run.json, runs/B1/ledger.json; and, read-only, runs/B3/judging/verdicts.jsonl (b3_join)",
+    "origins": [
+      "RSI-1",
+      "RSI-3",
+      "RSI-4",
+      "RSI-6",
+      "RSI-10"
+    ],
+    "origin": "the tracked row's group: store membership in rsi1, rsi3, rsi4 or rsi6, else RSI-10 (tools/panel/items_b1.py)",
+    "columns": {
+      "b1": "B1's own verdict rows (runs/B1/judging/verdicts.jsonl), over the items judged in B1",
+      "b3": "B3's verdict rows for the JUDGED_IN_B3 items, joined read-only by stmt_id (b3_join); reported in their own column, never added to b1's"
+    },
+    "states": "CLEARED and NOT_CLEARED are the row's final_state as the gate wrote it (P1); the readout re-decides nothing",
+    "abstained": "a NOT_CLEARED row whose NOT_CLEARED rests on an abstention alone: a deciding seat (J1; S when J2's answer was a content-filter abstention, else J2) abstained, i.e. its answer was filtered or unparseable (as p3blib.mjs abstainedS and panel-v2.mjs judgeSeat mark it; a transport failure after the retry is unparseable) or S was not called, and no deciding seat gave a parsed answer other than SUPPORTED. A parsed CANNOT_DETERMINE is an answer, not an abstention",
+    "abstained_why": "R3 has no abstained state (an abstention is NOT_CLEARED, P1), so abstained is a sub-count of NOT_CLEARED, reported beside it and never subtracted from it; each seat's answers are also reported, so another reading can be recomputed",
+    "no_verdict": "an item judged in B1 with no verdict row (not reached after a stop, or dropped by the stop-only 400 guard); counted beside the states, in neither",
+    "not_judged": [
+      "PROPOSAL",
+      "LABEL_EMPTY",
+      "DEFINITION_EMPTY",
+      "TEXT_EMPTY",
+      "JUDGED_IN_B3"
+    ],
+    "not_judged_why": "P5 names PROPOSAL, LABEL_EMPTY, TEXT_EMPTY and JUDGED_IN_B3; DEFINITION_EMPTY (a construct with no bridge-v1 definition) is items_b1.py's, carried from items_b3.py, and is counted beside them; every reason is counted per origin, zero included",
+    "b3_join": {
+      "file": "runs/B3/judging/verdicts.jsonl",
+      "sha256_lf": "514c4e50d3b62ad6311175271a83e96265db23fe83f041f02a899f3aaa18884b",
+      "committed": "723ead7 (mechmap b3: readout), under registry/REGISTRATION-B3.json",
+      "key": "stmt_id",
+      "requires": "the file as pinned; exactly one B3 row per JUDGED_IN_B3 item, its item_id the tracked row's b3_item_id and its guard IDENTICAL; no B3 row for any other tracked stmt_id; else the readout refuses"
+    },
+    "test": "none (P5): no share, no rate, no threshold, no outcome, no ranking of origins; counts only",
+    "also_reported": "the totals over origins; each seat's answers by origin and column (FILTERED for a content-filter abstention, UNPARSEABLE, else the verdict), S calls by origin and column, problems of NOT_CLEARED rows by origin and column, the rows whose final_state is not R3 recomputed from their seats (expected 0; counted, never corrected), the run's status, and spend at seat prices and billed against C"
+  },
+  "never": [
+    "re-deciding or correcting any verdict, B3's included",
+    "pooling B3's column into B1's, or either into one score",
+    "a test, a threshold, a share read as a signal, or a ranking of origins",
+    "writing or correcting any store (P6)",
+    "tuning this rule, the gate, the prompt or the seats to the verdicts"
+  ]
+}

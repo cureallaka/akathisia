@@ -1,0 +1,41 @@
+{
+  "schema": "mechmap/thresholds/v1",
+  "spec": "SPEC.md §5.3, §5.4, §7.2, §7.3, §8",
+  "status": "DRAFT (P0)",
+  "shortlist": {
+    "min_trigger_classes": 2,
+    "null_percentile_min": 95,
+    "nulls_required": ["N1", "N2"],
+    "e_neg_allowance": 0,
+    "gates_no_fail": ["G1", "G2", "G3", "G4", "G5", "G6", "G8", "G9", "G10", "G11"],
+    "gate_weight_zero": ["G7"],
+    "bridge_stable_required": true,
+    "listing": "alphabetical; never ranked"
+  },
+  "expansion": {
+    "family_quota_per_round": 5,
+    "saturation_new_entities": 3,
+    "saturation_rounds": 2,
+    "max_rounds": 6,
+    "hop_cap": 8
+  },
+  "panel": {
+    "on_path_statements": "all judged",
+    "off_path_audit_rate": 0.10,
+    "abstention_rule": "content_filter replies are abstentions, never retried (G0 v2 amendment 2)"
+  },
+  "precision_floors": {
+    "R1": 0.90,
+    "R2": 0.70,
+    "R3": 0.80,
+    "R5": 0.70,
+    "rule": "a route below its floor stops being traversed until re-registered (SPEC §8 V-A)"
+  },
+  "engagement": {
+    "pet_occupancy_min": 0.50,
+    "affinity_rule": "predicted occupancy = C_free / (C_free + Ki) at the dose class's typical steady-state unbound concentration >= 0.50",
+    "else": "ENGAGEMENT_UNKNOWN",
+    "dose_classes": "OPEN: low / standard / high per seed drug, from its labelled range (engagement-sources-v1.json)"
+  },
+  "depth_floor": "OPEN: an admitted entity gets an R3 dossier when it has fewer than 3 V1-V3 statements in the pilot's cell populations"
+}

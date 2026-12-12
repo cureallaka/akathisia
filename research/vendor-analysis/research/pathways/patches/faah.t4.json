@@ -1,0 +1,124 @@
+{
+ "patch_version": "1.0",
+ "compound": "Peripheral (brain-excluded) FAAH inhibitor",
+ "revise": [
+  {
+   "target": "e48",
+   "field": "evidence.grade",
+   "from": "E1",
+   "to": "E6",
+   "reason": "The patch-2 revision upgraded e48 (source n_urb937 → n_clinfail) to E1 citing the PF-04457845 osteoarthritis RCT. That is invalid: e48 is a URB937-SPECIFIC edge, and URB937 has no human trials, so a trial of a different compound cannot support an E1 grade on it. The E1 human evidence properly lives on the class-level edge p32 (n_class → n_clinfail). e48 is reverted to E6/inferred translational-risk, resolving the same-compound-rule violation.",
+   "citations": []
+  },
+  {
+   "target": "e48",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Consistency with the E6 regrade: e48 is an inference of translational risk for URB937 from class behavior, not a direct study of URB937; E6 edges must carry inferred:true with an explanatory note (already present).",
+   "citations": []
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e3",
+   "e5",
+   "e6",
+   "e8",
+   "e12",
+   "e23",
+   "e27",
+   "e29",
+   "e35",
+   "e39",
+   "e42",
+   "e43",
+   "e44",
+   "e45",
+   "e46",
+   "e50",
+   "p32"
+  ],
+  "secondary": [
+   "e4",
+   "e7",
+   "e9",
+   "e10",
+   "e11",
+   "e13",
+   "e15",
+   "e16",
+   "e18",
+   "e19",
+   "e24",
+   "e25",
+   "e30",
+   "e36",
+   "e40",
+   "e41",
+   "e47",
+   "p1",
+   "p27",
+   "p28",
+   "p29",
+   "p31",
+   "p33"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e3",
+    "p27"
+   ],
+   "resolution": "FAAH inhibition is peripheral-only at therapeutic exposure (e3, liver ED50 0.3-0.9 vs brain 20.5 mg/kg) but central FAAH is also inhibited at supramaximal dose (p27, ≥100 mg/kg PO). Not a true contradiction: kept as two edges separated by condition.dose_threshold (e3 therapeutic range; p27 ≥100 mg/kg). e3 remains primary; p27 secondary, flagging dose-dependent loss of brain exclusion."
+  },
+  {
+   "edges": [
+    "p25",
+    "p26"
+   ],
+   "resolution": "The class slows GI transit via enteric CB1 (p25, +1), but URB937 specifically did NOT impair colonic transit and did not enhance morphine's GI effect (p26, net 0). Separated by condition.applies_when (p25 = class/enteric CB1 effect; p26 = URB937 with/without morphine). Both retained; both minor. No sign change needed."
+  },
+  {
+   "edges": [
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "resolution": "OEA/PPARα is anorexigenic (p9, +1) while AEA/CB1 is orexigenic (p10, -1); the two substrate branches oppose, and URB937's measured net effect on food intake/body weight is null even at 1000 mg/kg (p11, sign 0). Reconciled by keeping both mechanistic branches minor and treating p11 as the documented net-null resultant rather than an untested gap."
+  },
+  {
+   "edges": [
+    "e11",
+    "e14",
+    "e33",
+    "e34",
+    "e50"
+   ],
+   "resolution": "TRPV1 is bidirectional. AEA/OEA directly agonize/sensitize TRPV1 (e11, e14, e33; pro-nociceptive) chiefly at high local substrate concentration in sensitized nociceptors, whereas CB1 signaling (e34) and PPARα-driven TRPV1 desensitization/anti-inflammatory transcription (e50) are anti-nociceptive. Kept as opposing edges disambiguated by condition.applies_when (concentration/sensitization state); e50 is primary (E3), the pro-nociceptive TRPV1 branch stays minor (E4, low confidence)."
+  },
+  {
+   "edges": [
+    "e8",
+    "p28",
+    "p29"
+   ],
+   "resolution": "Central endocannabinoid effects (anxiolysis/fear-extinction, antidepressant/neurogenic) require brain CB1 engagement (p29, brain-penetrant congeners; E2) — URB937 is excluded from brain by ABCG2 (e8) and therefore produces NO antidepressant/neurogenic effect (p28, sign 0, documented negative). Reconciled by condition: p29 applies_when brain-penetrant; e8/p28 encode the brain-excluded phenotype for URB937. No sign conflict once conditions are explicit."
+  },
+  {
+   "edges": [
+    "e48",
+    "p32",
+    "p37"
+   ],
+   "resolution": "Three edges converge on n_clinfail. Separated by scope and grade: p32 (class → clinfail) carries the definitive E1 human analgesia failure (PF-04457845 OA RCT) and is primary; e48 (URB937 → clinfail) is a URB937-specific E6 inferred translational-risk edge (no human URB937 data); p37 (BIA 10-2474 neurotox → clinfail) is an E6 development-headwind inference. e48 regraded E6 (see revise) to remove the invalid E1; all three retained with distinct, non-overlapping evidence bases."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

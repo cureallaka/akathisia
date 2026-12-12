@@ -1,0 +1,32 @@
+name: site
+
+# Builds akathisia.ai from site/ and runs its checks (contrast, word budgets, every number against
+# site/data/community, no count under 10). The built site is kept as a workflow artifact.
+on:
+  push:
+    paths: ["site/**", ".github/workflows/site.yml"]
+  pull_request:
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node tools/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akathisia-site
+          path: site/dist
+          retention-days: 30

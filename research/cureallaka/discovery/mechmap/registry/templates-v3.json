@@ -1,0 +1,91 @@
+{
+  "schema": "mechmap/path-templates/v3",
+  "spec": "SPEC.md §7.1 and §17 (v1.2)",
+  "status": "DRAFT (P2b)",
+  "levels": {
+    "L0": {
+      "name": "perturbation",
+      "entity_kinds": [
+        "chembl:"
+      ],
+      "note": "withdrawal paths start from adaptation statements instead (SPEC §4.3)"
+    },
+    "L1": {
+      "name": "molecular target",
+      "entity_kinds": [
+        "uniprot:",
+        "cx:",
+        "fam:"
+      ]
+    },
+    "L2": {
+      "name": "intracellular signalling",
+      "entity_kinds": [
+        "uniprot:",
+        "cx:",
+        "chebi:",
+        "GO:",
+        "fam:"
+      ],
+      "repeatable": true
+    },
+    "L3": {
+      "name": "cell-population variable",
+      "entity_kinds": [
+        "var:"
+      ],
+      "place_kinds": [
+        "CL:",
+        "pop:"
+      ]
+    },
+    "L4": {
+      "name": "circuit variable",
+      "entity_kinds": [
+        "var:",
+        "proj:"
+      ],
+      "place_kinds": [
+        "UBERON:",
+        "proj:"
+      ]
+    },
+    "L5": {
+      "name": "system variable",
+      "entity_kinds": [
+        "var:"
+      ],
+      "place_kinds": [
+        "UBERON:",
+        "whole-organism"
+      ],
+      "note": "e.g. whole-brain transmitter tone, locomotor output"
+    },
+    "L6": {
+      "name": "construct",
+      "entity_kinds": [
+        "construct:"
+      ]
+    }
+  },
+  "order": "levels are non-decreasing along a path; L2 may repeat; L1 may be skipped only by a drug acting on a non-protein target, which is recorded",
+  "hop_cap": 8,
+  "place_rule": "a path changes cell population or region only through a PROJECTS_TO, RELEASES, EXCITES or INHIBITS_FIRING statement",
+  "state_rule": "every statement on a path holds in the path's state, or is GENERIC",
+  "species_rule": "mixing allowed; the path's provenance is its weakest statement's provenance; species are listed per path",
+  "verification_rule": "only V1, V2, V3 statements are traversed (vocab-v1 verification_traversed_default)",
+  "sign_rule": "a path's sign is the product of statement signs; any UNKNOWN gives UNKNOWN; STATE_DEPENDENT resolves only against a registered tone variable for that state, else UNKNOWN",
+  "feedback_templates": [
+    {
+      "id": "FB1",
+      "for_gate": "G2",
+      "shape": "L5 motor-output variable -> sensory-feedback variable (L3/L4/L5) -> L6 construct",
+      "status": "OPEN: the sensory-feedback variables are named in P0 with the bridge table"
+    }
+  ],
+  "bridge": "L6 constructs reach C-terms only through the registered bridge table (bridge-v1.json), never through a statement",
+  "supersedes": "templates-v2.json",
+  "family_rule": "a path may step from a protein to a family or complex that contains it, or from a family or complex to one of its members or parts (vocab-v2 family_ids); the step has sign +1, is recorded on the path and does not count toward the hop cap; a path never steps member -> family -> a different member",
+  "scope_rule": "a statement whose context.scope is OUT_OF_SCOPE is traversed only when its relation is in vocab-v2 context_generic_relations",
+  "state_rule_v12": "PHOSPHORYLATES(E, X, site s) gives the step E -> X@s:p with sign +1, DEPHOSPHORYLATES gives it with sign -1; ACTIVE_FORM(X@s:p, X) gives the step X@s:p -> X with its own sign. The two steps count as one hop. A state is never inferred: a path enters X@s:p only through a statement that names site s"
+}

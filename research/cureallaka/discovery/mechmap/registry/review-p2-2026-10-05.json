@@ -1,0 +1,157 @@
+{
+ "schema": "mechmap/p2-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P2 brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P2 outputs, which are unchanged (constraint 12). Every re-measurement they call for is registered before its first call, on items no earlier P2 panel judged",
+ "sources_read": [
+  "runs/P2/REPORT.md",
+  "runs/P2/metrics.json",
+  "runs/P2/vb-v1-result.json",
+  "runs/P2/va/verdicts.jsonl",
+  "HANDOFF-2026-10-05.md (Brief corrections C1-C9, LOG-017)",
+  "work/items/va.jsonl (gitignored)",
+  "work/store/quarantine.jsonl (gitignored)",
+  "UniProt Q9Y233 and O95622 catalytic activity (live, 2026-10-05)"
+ ],
+ "owner_instruction_2026_10_05": {
+  "indra_requests": "at most 1,000 per UTC day, not a fixed per-brief cap; act only on an HTTP 429 (stop for that day, log it, then consider the key)"
+ },
+ "error_analysis": {
+  "note": "read by the deciding session after the panels; it shaped the redesigns below, so every redesign is tested on fresh items",
+  "R1_SIGNOR_rejections_read": 21,
+  "R1_SIGNOR_patterns": {
+   "SITE_NUMBERED_FOR_ANOTHER_SPECIES_OR_ISOFORM": 8,
+   "SCREEN_PAPER_SENTENCE_NAMES_NEITHER_ENTITY": 5,
+   "SENTENCE_PART_ABOUT_SOMETHING_ELSE": 3,
+   "HEDGED_SENTENCE": 2,
+   "GENUINE_OR_DISPUTED": 3
+  },
+  "R1_SIGNOR_example_codes": [
+   "GRIN2B_Y1474_HUMAN_VS_TYR1472_RODENT",
+   "PDE10A_T15_CANONICAL_VS_THR16_PDE10A2"
+  ],
+  "R1_SIGNOR_reading": "without the first two patterns the sample would sit near 0.8, still below the 0.90 floor; the floor is not lowered after the fact",
+  "R2_V1_rejections_read": 14,
+  "R2_V1_patterns": {
+   "ACRONYM_GROUNDED_TO_THE_WRONG_ENTITY": 9,
+   "SIGN_INVERTED": 2,
+   "HEDGED_SENTENCE": 1,
+   "GENE_INTERACTION_READ_AS_COMPLEX": 1,
+   "DISPUTED": 1
+  },
+  "R2_V1_note": "4 of the 9 misgroundings land on small molecules (sodium atom, diphosphate, isocitric acid, an indole amine); hub family queries (PKA@FPLX) supply most sampled statements",
+  "VB6_finding": "reader statements of phosphorylated DARPP-32 inhibiting PP1 exist but state no site, so the protein-state rule quarantined them (UNRESOLVED); DARPP-32's T34 and T75 states act in opposite directions, so no site may be assumed",
+  "VB10_finding": "reader evidence for PDE10A hydrolysing cGMP was misread (as a phosphorylation, or with cAMP and cGMP grounded as one entity); UniProt carries it as a curated catalytic activity (Rhea:16957) with PubMed evidence"
+ },
+ "decision_codes": {
+  "NOT_TRAVERSED_UNTIL_REREGISTERED": "the registered V-A consequence stands; nothing is lost because no engine run exists yet",
+  "REREGISTER_FILTER": "a narrower admission rule, fixed before any new judging, then a fresh sample",
+  "REREGISTER_MEASUREMENT": "the route's statements are kept; the judging design is corrected, then a fresh sample",
+  "ADD_SOURCE": "a curated source added under a new registration",
+  "ADD_REPRESENTATION": "a vocabulary change under SPEC v1.2 and a new registration",
+  "YES_NARROWED": "accepted with a registered narrowing rule",
+  "NO_KEY_NOW": "no key request unless the maintainer's 429 condition occurs",
+  "PUSH": "push after the checks named"
+ },
+ "decisions": [
+  {
+   "id": "P2-D1",
+   "question": "every judged V-A frame is below its floor",
+   "decision": "NOT_TRAVERSED_UNTIL_REREGISTERED",
+   "per_route": [
+    {
+     "frame": "R2-V1 and R2-V2",
+     "decision": "REREGISTER_FILTER",
+     "rule": [
+      "admit an INDRA statement only when its reader evidence comes from at least 2 distinct PMIDs",
+      "a small-molecule endpoint must be on a registered list of signalling molecules (second messengers, transmitters, signalling ions and lipids), each id checked live",
+      "frames hold only statements a path may traverse (templates-v2 scope rule)"
+     ],
+     "test": "fresh samples (new seed; no earlier P2 item); the earlier sample re-scored under the rule is reported as a sensitivity, never used",
+     "if_still_below_floor": "R2 stays untraversed; P5 runs on R1 and R3"
+    },
+    {
+     "frame": "R1-SIGNOR",
+     "decision": "REREGISTER_MEASUREMENT",
+     "design": [
+      "show every part of SIGNOR's sentence field",
+      "show a site with its residue type and say it is numbered on the human protein; a residue of that type named for the same protein counts",
+      "when no part of the sentence names both entities (screen and dataset papers), judge the title and abstract instead; an undeterminable item is INSUFFICIENT, reported apart from precision"
+     ],
+     "floor": "0.90 unchanged"
+    },
+    {
+     "frame": "R1-CHEMBL",
+     "decision": "KEEP",
+     "reason": "V3 curated records with no sentence; P2b adds a deterministic check that each statement keeps its record's action type, target and reference"
+    }
+   ]
+  },
+  {
+   "id": "P2-D2",
+   "question": "calibration design",
+   "decision": "REREGISTER_MEASUREMENT",
+   "design": [
+    "frame: SIGNOR's full human dataset, one download",
+    "positives: rows from low-throughput papers (at most 3 SIGNOR rows per PMID) whose sentence names both entities and, for a site row, a residue of that type for that protein; one per PMID",
+    "negatives: corrupted copies of further such rows, distinct PMIDs, DIR, ENT, SIGN and SITE 6 each",
+    "bars unchanged (TF1 0.80, TF2 0.90, each type two thirds)",
+    "same prompt version as V-A, registered before any call"
+   ]
+  },
+  {
+   "id": "P2-D3",
+   "question": "V-B gaps",
+   "VB10": {
+    "decision": "ADD_SOURCE",
+    "source": "UniProt catalytic-activity annotations (Rhea) with PubMed evidence, for seed enzymes: CATALYZES_CONVERSION per substrate and INCREASES_AMOUNT per product, water and H+ dropped, ChEBI microspecies mapped to their neutral parent",
+    "not": "Reactome (box stays unticked)"
+   },
+   "VB6": {
+    "decision": "ADD_REPRESENTATION",
+    "change": "a state-activity relation (a protein-state entity makes its protein more or less active), from SIGNOR's effect on a phosphorylated substrate and INDRA's ActiveForm; VB6 is re-tested as the composition PKA -> DARPP-32@T34:p -> more active DARPP-32 -| PP1",
+    "never": "assigning a site to a sentence that states none"
+   }
+  },
+  {
+   "id": "P2-D4",
+   "question": "23,071 STATE_UNRESOLVED drug-agent reader statements as the R3 regimen pool",
+   "decision": "YES_NARROWED",
+   "rule": [
+    "unit is the (PMID, drug) pair: the regimen is read once per paper and its statements inherit it",
+    "drug is one of the 56 A-seed drugs; partner is a seed entity; evidence is abstract-locus and passes the quote rule",
+    "read: state (ACUTE, ADAPTED, EARLY_WITHDRAWAL, LATE_WITHDRAWAL), dose class, duration, route, and reversal timing where stated; UNKNOWN is a value"
+   ],
+   "when": "P3, after P2b gives the statement-check panel a passing calibration",
+   "why": "these are the adaptation statements persistence reasoning needs (SPEC 4.3)"
+  },
+  {
+   "id": "P2-D5",
+   "question": "INDRA DB key",
+   "decision": "NO_KEY_NOW",
+   "rule": "owner_instruction_2026_10_05; P2b finishes the 18 truncated queries under it (cached pages cost nothing)"
+  },
+  {
+   "id": "P2-D6",
+   "question": "Europe PMC retry box",
+   "decision": "YES_NARROWED",
+   "rule": [
+    "only for statements that pass the P2-D1 R2 rule",
+    "NCBI PMC full text first (efetch db=pmc on the allowed eutils host, open-access articles), Europe PMC as fallback",
+    "www.ebi.ac.uk at most 2,000 requests per UTC day, backoff on 5xx; an article that fails twice is V4 (could not be checked)"
+   ]
+  },
+  {
+   "id": "P2-D7",
+   "question": "push",
+   "decision": "PUSH",
+   "conditions": [
+    "origin is private (unauthenticated GitHub API answers 404)",
+    "no key-like strings in the outgoing diff"
+   ]
+  }
+ ],
+ "also_noted": {
+  "C_side_coverage": "after the P4 freeze 7 cause facts remain; metoclopramide, clozapine and raclopride left with their only supporting edges. An R4(c) addition from the P0 incidence panel's placebo-controlled aggregates is proposed for its own registration before P5",
+  "known_defect": "the generated V-B table escapes no pipes in its route column (registered generator unchanged); metrics.json holds the values"
+ }
+}

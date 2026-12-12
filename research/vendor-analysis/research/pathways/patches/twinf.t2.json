@@ -1,0 +1,606 @@
+{
+ "patch_version": "1.0",
+ "compound": "FP802 (TwinF interface inhibitor / NMDAR–TRPM4 interaction-interface inhibitor)",
+ "add_nodes": [
+  {
+   "id": "pn_abeta",
+   "label": "Amyloid-β plaque burden (Aβ42 aggregation/deposition)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0034205",
+   "xrefs": {
+    "HP": "HP:0033714"
+   },
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "Oral FP802 reduces hippocampal/cortical Aβ plaque load by 25–40% in 7-month 5xFAD mice (Congo Red + anti-Aβ IHC); does not fully prevent plaques. Aβ is both upstream (drives complex formation) and downstream (feed-forward loop) of the NMDAR/TRPM4 complex."
+  },
+  {
+   "id": "pn_ros",
+   "label": "Reactive oxygen species (oxidative stress)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "CHEBI:26523",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Proposed mediator linking complex-driven mitochondrial dysfunction and antioxidant-gene repression to Aβ aggregation/impaired clearance (feed-forward loop). Framed by Yan 2026 as a plausible—not directly demonstrated—mechanism for FP802's plaque reduction."
+  },
+  {
+   "id": "pn_homer1",
+   "label": "Homer1 (incl. Homer1a)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:Q86YM7",
+   "xrefs": {
+    "HGNC": "HGNC:17512"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Activity/CREB–MAPK-dependent immediate-early gene; named alongside Inhba and BDNF as a major transcript dysregulated by excitotoxic NMDAR signaling and restored by TI inhibition. Homer1a is independently neuroprotective (disassembles NR2B–PSD95–nNOS)."
+  },
+  {
+   "id": "pn_darpp32",
+   "label": "DARPP-32 (Ppp1r1b) — striatal marker",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:Q9UD71",
+   "xrefs": {
+    "HGNC": "HGNC:9287"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Medium spiny neuron marker; its disease-associated decrease in an HD model is attenuated by FP802. Expression-level readout, not a mechanistic target."
+  },
+  {
+   "id": "pn_antidepressant",
+   "label": "Hypothesized antidepressant/mood effect",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Purely inferred branch. Extrasynaptic GluN2B-NMDAR blockade (ketamine, memantine, CP-101,606) produces antidepressant effects, but those depend on blocking NMDAR ion flux/tonic signaling. FP802 disrupts only the TRPM4 coupling and leaves NMDAR current/Ca2+ intact, so the ketamine-type mTOR/BDNF-translation mechanism may NOT transfer. No direct study."
+  },
+  {
+   "id": "pn_ltd",
+   "label": "Extrasynaptic-NMDAR–dependent LTD / metaplasticity",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0060292",
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Inferred paradoxical-effect branch. Extrasynaptic GluN2B-NMDARs set LTP threshold and mediate LTD/neurodevelopmental signaling; chronic complex disruption could in principle perturb plasticity. However FP802 spares synaptic NMDARs and does not change NMDAR current/Ca2+, and 5xFAD open-field/cognition data show no functional impairment—so the predicted liability is likely minimal. No direct study."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "fp802",
+   "target": "pn_abeta",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "plaque load reduction",
+    "value": "25–40",
+    "unit": "%",
+    "assay": "Congo Red + anti-Aβ IHC, hippocampus/cortex",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic oral treatment, 7-month 5xFAD",
+    "route": "oral",
+    "dose_threshold": "low and high dose"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "5xFAD",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.8,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Concrete quantified expression/pathology-level effect missed in first pass."
+  },
+  {
+   "id": "p2",
+   "source": "pn_abeta",
+   "target": "complex",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "5xFAD cortex co-IP",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Aβ increases NMDAR/TRPM4 complex formation; the complex then amplifies Aβ-initiated pathology — a self-perpetuating feed-forward loop (feedback edge, L7→L2)."
+  },
+  {
+   "id": "p3",
+   "source": "complex",
+   "target": "pn_abeta",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "mitochondrial dysfunction/ROS",
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "5xFAD (mechanistic inference)",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Proposed (not proven) arm of the loop: complex→mitochondrial/ROS damage→promotes Aβ aggregation and impairs clearance."
+  },
+  {
+   "id": "p4",
+   "source": "mito",
+   "target": "pn_ros",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "5xFAD (mechanistic inference)",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Mitochondrial damage (and antioxidant-gene repression) proposed as ROS source; L7→L4 so marked feedback."
+  },
+  {
+   "id": "p5",
+   "source": "pn_ros",
+   "target": "pn_abeta",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "mechanistic inference",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "ROS promote Aβ aggregation and impair clearance (hypothesized feed-forward)."
+  },
+  {
+   "id": "p6",
+   "source": "fp802",
+   "target": "pn_ros",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "5xFAD (mechanistic inference)",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "FP802 proposed to lower ROS by restoring mitochondrial function and gene expression; explicitly framed as 'likely'/'possibly', hence E6."
+  },
+  {
+   "id": "p7",
+   "source": "pn_abeta",
+   "target": "corticohippo",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "5xFAD",
+    "citations": [
+     {
+      "id": "PMID:40858778",
+      "title": "The NMDAR/TRPM4 Death Complex Is a Major Promoter of Disease Progression in the 5xFAD Mouse Model of Alzheimer's Disease",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Aβ pathology drives cortical/hippocampal dendrite and synapse loss."
+  },
+  {
+   "id": "p8",
+   "source": "creb",
+   "target": "pn_homer1",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "MAPK/ERK cascade",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat/mouse",
+    "system": "cerebellar granule/cortical neurons",
+    "citations": [
+     {
+      "id": "PMID:11356868",
+      "title": "NMDA Receptor Stimulation and Brain-Derived Neurotrophic Factor Upregulate Homer 1a mRNA via the Mitogen-Activated Protein Kinase Cascade in Cultured Cerebellar Granule Cells",
+      "year": 2001
+     },
+     {
+      "id": null,
+      "title": "Inhba, Homer1 and BDNF Are Major Targets of Transcriptomic Dysregulation by Neurodegenerative Disease-Associated Excitotoxic NMDA Receptor Signaling",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Homer1a is activity/CREB–MAPK-induced; suppressed by esNMDAR signaling and among transcripts restored by TI inhibition."
+  },
+  {
+   "id": "p9",
+   "source": "pn_homer1",
+   "target": "celldeath",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "cortical neurons in vitro/in vivo",
+    "citations": [
+     {
+      "id": "PMID:26247728",
+      "title": "Scaffolding Protein Homer1a Protects Against NMDA-induced Neuronal Injury",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Homer1a disassembles NR2B–PSD95–nNOS and reduces NMDAR membrane distribution, protecting against NMDA injury; loss removes an endogenous brake on excitotoxicity."
+  },
+  {
+   "id": "p10",
+   "source": "bdnf",
+   "target": "inhba",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": "synaptic NMDAR / nuclear-calcium signaling",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "hippocampal neurons",
+    "citations": [
+     {
+      "id": "PMID:26279570",
+      "title": "BDNF Reduces Toxic Extrasynaptic NMDA Receptor Signaling via Synaptic NMDA Receptors and Nuclear-Calcium-Induced Transcription of Inhba/Activin A",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic link between two nodes already in the graph: BDNF drives Inhba/activin A via synaptic-NMDAR nuclear calcium."
+  },
+  {
+   "id": "p11",
+   "source": "inhba",
+   "target": "esnmdar",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "hippocampal neurons; mouse stroke",
+    "citations": [
+     {
+      "id": "PMID:26279570",
+      "title": "BDNF Reduces Toxic Extrasynaptic NMDA Receptor Signaling via Synaptic NMDA Receptors and Nuclear-Calcium-Induced Transcription of Inhba/Activin A",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Inhibin β-A/activin A reduces neurotoxic extrasynaptic-NMDAR-mediated calcium influx — a protective feedback arm restored when FP802 relieves CREB shut-off (L6→L2 feedback)."
+  },
+  {
+   "id": "p12",
+   "source": "fp802",
+   "target": "pn_darpp32",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "HD model striatum",
+    "citations": [
+     {
+      "id": null,
+      "title": "Inhba, Homer1 and BDNF Are Major Targets of Transcriptomic Dysregulation by Neurodegenerative Disease-Associated Excitotoxic NMDA Receptor Signaling",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "FP802 attenuates the disease-associated decrease of DARPP-32/Ppp1r1b; expression-level readout of striatal protection."
+  },
+  {
+   "id": "p13",
+   "source": "fp802",
+   "target": "pn_antidepressant",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "cross-mechanism inference from extrasynaptic-GluN2B antagonists",
+    "citations": [
+     {
+      "id": null,
+      "title": "Mechanisms of ketamine action as an antidepressant",
+      "year": 2018
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Speculative. GluN2B/extrasynaptic-NMDAR antagonists (ketamine, memantine, CP-101,606) are antidepressant, but that depends on blocking NMDAR ion flux/tonic signaling. FP802 preserves NMDAR current and Ca2+, so the mTOR/BDNF-translation antidepressant mechanism likely does not apply; included as an honestly-graded hypothesis."
+  },
+  {
+   "id": "p14",
+   "source": "fp802",
+   "target": "pn_ltd",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inference from extrasynaptic-NMDAR plasticity literature",
+    "citations": [
+     {
+      "id": null,
+      "title": "Extrasynaptic NMDA receptor dependent long-term potentiation of hippocampal CA1 pyramidal neurons",
+      "year": 2017
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical-liability hypothesis: extrasynaptic GluN2B-NMDARs modulate LTP threshold/LTD and development; complex disruption could perturb metaplasticity. Countered by the fact that FP802 spares synaptic NMDAR and NMDAR ion flux; 5xFAD open-field and cognition data show no impairment. Graded E6."
+  }
+ ],
+ "revise": [
+  {
+   "target": "safety",
+   "field": "notes",
+   "from": "Selective elimination of extrasynaptic NMDAR toxicity while preserving synaptic NMDAR function; 'safe pharmacology profile' reported. No specific adverse effects quantified; all data preclinical.",
+   "to": "Selective elimination of extrasynaptic NMDAR toxicity while preserving synaptic NMDAR function; 'safe pharmacology profile' reported. Because TI inhibitors act on the NMDAR/TRPM4 interface and are NOT direct TRPM4 channel blockers, they are considered unlikely to affect TRPM4 in non-neuronal cells lacking NMDARs (heart conduction, vascular smooth muscle, immune/mast cells), limiting predicted cardiac/immune off-target liability. No specific adverse events, toxicology, or human safety data retrieved; all data preclinical.",
+   "reason": "Add explicit off-target-negative rationale distinguishing FP802 from direct TRPM4 pore blockers (9-phenanthrol, NBA/CBA), which do carry cardiac/immune liabilities.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Targeting the TRPM4 Channel for Neurologic Diseases: Opportunity and Challenge",
+     "year": 2025
+    },
+    {
+     "id": "PMID:35056097",
+     "title": "Pharmacological Modulation and (Patho)Physiological Roles of TRPM4 Channel-Part 2: TRPM4 in Health and Disease",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e12",
+   "field": "evidence.citations",
+   "from": "single citation (PMID:41339520 null)",
+   "to": "add corroboration that TRPM4/NMDAR uncoupling blocks ERK dephosphorylation",
+   "reason": "Existing ERK-dephosphorylation edge is independently corroborated: a 2025 review states uncoupling TRPM4/NMDAR blocks dephosphorylation of both CREB and ERK, and selective extrasynaptic-NMDAR activation fails to activate ERK. Sign/direction confirmed correct; no change to grade.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Targeting the TRPM4 Channel for Neurologic Diseases: Opportunity and Challenge",
+     "year": 2025
+    },
+    {
+     "id": "PMID:18711223",
+     "title": "Neuronal Viability Is Controlled by a Functional Relation Between Synaptic and Extrasynaptic NMDA Receptors",
+     "year": 2008
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Human clinical trials / investigational use",
+   "detail": "Searched for clinical trials or human studies of FP802, compound 8, HZS60, or any NMDAR/TRPM4 TwinF interface inhibitor, including psychiatric augmentation/adjunctive use. None found — evidence is entirely in vitro, ex vivo (ALS patient-derived forebrain organoids), and mouse models. Status remains preclinical; vendor 'Funding' stage consistent."
+  },
+  {
+   "topic": "FP802-specific toxicology / adverse events",
+   "detail": "Searched trials, case reports, pharmacovigilance, and repeated-dose toxicology for FP802/TwinF inhibitors. No FP802 tox dataset found. A retrieved 28-day rat toxicology record belongs to 'FV-082,' an unrelated investigational antiepileptic (Eilat conference), NOT this compound — not applicable. No E0 vendor/forum adverse-effect claims located either."
+  },
+  {
+   "topic": "Ki/IC50/EC50/occupancy for the TwinF interface",
+   "detail": "Searched for binding affinity/potency of FP802 or compound 8 at the TRPM4 TwinF domain or NMDAR I4 domain. No quantitative interface-binding constant published; original hits came from structure-based docking. Quant fields remain null (not estimated)."
+  },
+  {
+   "topic": "Russian / Eastern-European (peptide bioregulator) literature",
+   "detail": "Searched Bulletin of Experimental Biology and Medicine / Advances in Gerontology / Neuroscience and Behavioral Physiology-type sources for NMDAR–TRPM4 interface inhibitors or peptide bioregulators with this mechanism. None found; FP802 is a Heidelberg/Bading-lab (FundaMental Pharma) small molecule, not a peptide bioregulator — this literature does not appear to cover it."
+  },
+  {
+   "topic": "'Compound 8' naming ambiguity / off-target receptor panel",
+   "detail": "Searched off-target receptor/channel/enzyme activity for the TwinF 'compound 8.' No secondary-pharmacology panel found. Caution: 'compound 8' is a generic label used for unrelated molecules — a CaV1.3 L-type calcium channel blocker (IC50 ~24 µM) and others — which are NOT the TwinF inhibitor; their CaV1.3/CaV1.2 data must not be attributed to FP802. No verified off-target target added."
+  },
+  {
+   "topic": "Neurotransmitter synthesis/degradation enzymes and hormone levels",
+   "detail": "Searched for effects of FP802 on monoamine/GABA/glutamate synthesizing or degrading enzymes, transporter expression (e.g., EAAT2/GLT-1), and hormone levels. No direct FP802 data found; documented expression effects are limited to activity-dependent neuroprotective transcripts (Inhba, Homer1, Bdnf, Npas4) and Aβ/DARPP-32 readouts."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

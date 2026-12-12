@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "multi-agent-deprescribing-sequencing",
+  "canonical_name": "Sequencing the order of removal across stacked causative and contributory agents",
+  "aliases": [
+    "deprescribing order logic",
+    "polypharmacy removal sequence",
+    "stepwise deprescribing plan",
+    "single-stream deprescribing",
+    "cascade avoidance scheduling"
+  ],
+  "one_line": "When akathisia arises on a stack (D2 antagonist plus serotonergic agent plus hypnotic plus anticholinergic), the order and spacing of removals determine which counter-adaptations unmask when; deliberate single-stream sequencing avoids overlapping withdrawal syndromes and preserves attribution clarity.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic",
+    "serotonergic",
+    "gabaergic",
+    "noradrenergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "locus_coeruleus",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.8,
+      "note": "Primary occupier stream, tapered hyperbolically."
+    },
+    {
+      "symbol": "SLC6A4",
+      "kind": "transporter",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.7,
+      "note": "Serotonergic stream sequenced away from GABAergic stress windows given its negative withdrawal rating."
+    },
+    {
+      "symbol": "GABRA1",
+      "kind": "receptor",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.7,
+      "note": "GABAergic brake stream deliberately held until catecholaminergic and glutamatergic streams have settled."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each chronically co-administered ligand class installs its own counter-adaptation (D2 upregulation, 5-HT receptor retuning, GABA-A subunit shifts, locus coeruleus adenylyl-cyclase sensitisation); simultaneous or badly ordered removals superimpose multiple unmasking cascades whose symptoms are indistinguishable at the bedside.",
+    "cellular": "Sequential single-stream decrements let each receptor system renormalise under stable conditions of the others; simultaneous decrements leave renormalising systems interacting unpredictably, for example a GABA deficit amplifying glutamate rebound onto supersensitive D2 receptors.",
+    "circuit": "The ordering heuristic runs: first remove pure aggravators that add occupancy or arousal load without installing counter-adaptation debt (occult D2 blockers, anticholinergics in tardive-risk states, stimulants); then taper the least-necessary primary stream while holding all others constant; keep GABAergic brakes intact until excitatory storms have passed.",
+    "symptom": "Well-sequenced deprescribing keeps the restlessness signal interpretable, so emergence can be assigned to one specific decrement and rescue stays precise; bad sequencing blends withdrawal pictures and invites reinstating everything, restarting the dependency cycle.",
+    "chain": [
+      "Map the full stack: occupiers (D2 blockers, partial agonists), modulators (SSRI/SNRI, mirtazapine), brakes (benzodiazepines, beta-blockers), aggravators (anticholinergics, stimulants)",
+      "Remove pure aggravators first - they contribute no counter-adaptation debt",
+      "Open one primary decrement stream and taper it hyperbolically while holding other streams constant",
+      "Do not open a second stream until the first has been stable for an interval exceeding its own counter-adaptation time constant",
+      "Attribute any emergence within the current stream before touching any other"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "plan executes over weeks to months depending on stack depth",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Real-world pressure (patient distress, appointment scarcity) often forces faster, messier changes than ideal sequences permit; evidence for specific ordering rules is expert consensus rather than trial-grade, and the framework can become an excuse to defer obviously beneficial single changes."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.6,
+      "rationale": "In acute presentations the highest-yield moves are subtractive and low-risk - drop aggravators, trim the newest agent - and sequencing formalises exactly that triage while preventing chaotic simultaneous changes that obscure the driver."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Sequencing protects tardive patients chiefly by evicting anticholinergic aggravators early and blocking the dose-escalation trap, but the entrenched substrate itself is untouched by ordering logic.",
+      "caveat": "Ordering prevents harm amplification; repair requires plasticity-directed pathways running in parallel."
+    },
+    "withdrawal": {
+      "effect": 4,
+      "confidence": 0.65,
+      "rationale": "Multi-stream withdrawal is where sequencing is decisive: opening GABAergic and catecholaminergic streams together compounds locus coeruleus surges and glutamate rebound, whereas single-stream discipline with adequate inter-stream intervals is the core prophylaxis against blended, treatment-refractory withdrawal akathisia."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "For chronic states still carrying any residue of the original stack, ordered cleanup removes maintaining inputs one at a time; for truly drug-free chronic akathisia the pathway contributes only by preventing the re-stacking that perpetuates the state."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Written single-stream deprescribing contract naming the active stream, held streams and observation interval",
+      "kind": "procedural",
+      "availability": "not_applicable",
+      "notes": "Descriptive: makes the sequence auditable and prevents accidental stream collisions."
+    },
+    {
+      "name": "Aggravator-first sweep checklist (occult D2 antagonists, anticholinergics, stimulants, sympathomimetics)",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Descriptive: consumes outputs of the coprescription and burden audits."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Counter-adaptation systems have distinct time constants - days for locus coeruleus and GABA shifts, weeks to months for D2 density - implying superposition problems when multiple streams open simultaneously.",
+      "phenotypes": [
+        "withdrawal",
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "neuropharmacology textbook synthesis of neuroadaptation kinetics",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.049Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Structured polypharmacy deprescribing programmes report fewer adverse emergence events when changes are made one stream at a time with defined observation intervals.",
+      "phenotypes": [
+        "withdrawal",
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Single-change-at-a-time deprescribing outcomes",
+          "year": null,
+          "source_note": "deprescribing-methods literature, recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.049Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "36920968",
+          "title": "\"Stabilise-reduce, stabilise-reduce\": A survey of the common practices of deprescribing services and recommendations for future services.",
+          "year": 2023,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that Structured polypharmacy deprescribing programmes report fewer adverse emergence events when changes are made one stream at a time with defined observation intervals?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T17:46:33.008Z",
+            "actual_title": "\"Stabilise-reduce, stabilise-reduce\": A survey of the common practices of deprescribing services and recommendations for future services.",
+            "title_similarity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Excessively slow sequencing prolongs suffering when a single obvious culprit could simply be stopped",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Allow a fast-track exit when one agent is clearly the sufficient cause"
+    },
+    {
+      "risk": "Long observation windows entrench interim benzodiazepine rescue dependence",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "mitigation": "Cap rescue quantity and duration in the written contract"
+    }
+  ],
+  "contraindications": [
+    "Do not apply rigid sequencing in emergencies where a single agent is plainly the cause and immediate cessation is indicated."
+  ],
+  "interactions": [
+    {
+      "slug": "dose-reduction-of-causative-agent",
+      "type": "upstream_of",
+      "note": "The baseline deprescribing pathway supplies the mechanics each stream uses.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "dopaminergic-polypharmacy-burden-audit",
+      "type": "upstream_of",
+      "note": "Audit output is the map the sequence is drawn on.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "occult-d2-antagonist-coprescription-audit",
+      "type": "upstream_of",
+      "note": "The aggravator-first sweep consumes its results.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "anticholinergic-burden-deprescribing",
+      "type": "upstream_of",
+      "note": "Anticholinergic eviction is the first wave of the sequence in tardive-risk states.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "prerequisite_for",
+      "note": "Each opened stream should taper hyperbolically; linear cuts defeat the sequencing logic.",
+      "confidence": 0.75
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "prerequisite_for",
+      "note": "Stream-local attribution is what makes the next sequencing decision sound.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "brief-reinstatement-with-controlled-retaper",
+      "type": "downstream_of",
+      "note": "Failed streams hand off to the rescue protocol rather than collapsing the whole plan.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "synergy",
+      "note": "The serotonergic stream carries a negative withdrawal rating, so sequencing places it away from GABAergic stress windows.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "synergy",
+      "note": "The GABAergic brake stream is deliberately sequenced last.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "liquid-compounded-microtapering",
+      "type": "synergy",
+      "note": "Liquid tools enable the fine-grained single-stream control the sequence demands.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "upstream_of",
+      "note": "the induction-decay calendar legally constrains the order of removals",
+      "confidence": 0.6
+    },
+    {
+      "slug": "cytokine-cyp-suppression-transient-exposure-spike",
+      "type": "upstream_of",
+      "note": "intercurrent illness freezes planned steps; sequencing needs explicit illness-hold rules",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "per-stream symptom diary keyed to each decrement",
+    "serial trough levels for each tapered agent",
+    "actigraphy restlessness index between streams"
+  ],
+  "testable_predictions": [
+    "Single-stream protocols show lower incidence of unattributable emergence than multi-stream deprescribing in matched polypharmacy cohorts",
+    "Inter-stream interval length correlates inversely with withdrawal-akathisia severity",
+    "Aggravator-first sweeps alone resolve a measurable fraction of acute cases without ever touching primary agents",
+    "Sequences that reduce substrates before removing enzyme inducers produce fewer mid-programme exposure spikes",
+    "Programmes incorporating an enzyme-status calendar show lower unplanned hold frequency than class-first sequences"
+  ],
+  "open_questions": [
+    "What is the minimum informative inter-stream interval for each drug class?",
+    "Can the sequence be personalised from counter-adaptation biomarkers rather than fixed rules?",
+    "Joint optimisation of half-lives, enzyme states and depot tails in a single ordering algorithm"
+  ],
+  "differential_notes": "Withdrawal benefits most because stacked unmasking is uniquely a multi-stream problem; acute benefits come from triage clarity; tardive benefits are protective (aggravator eviction); chronic benefits are confined to de-stacking residual maintaining inputs.",
+  "provenance": {
+    "created_at": "2026-08-26T23:34:57.672Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "pharmacokinetic-deprescribing",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T06:54:23.824Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p9:pharmacokinetic-deprescribing",
+      "cite-oe"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_multi_agent_deprescribing_sequencing",
+  "scores": {
+    "breadth_score": 62.3,
+    "confidence": 0.57,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 51.7,
+    "translational_readiness": 2.6,
+    "discovery_value": 49.1,
+    "breadth": 4,
+    "harm_penalty": 0,
+    "signature": "A+3 T+2 W+4 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+2 W+4 C+2 | POS=11 NEG=0 breadth=4 raw=11x1.54+6=22.94 breadth_score=62.3 conf=0.57 evid=0.05(mechanistic_inference) contra=0 => composite=51.7 translational=2.6 discovery=49.1"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-oe] attached PMID 36920968 to evidence[1] (case_series_human, sim 1) from OE ask <id> - pending promotion to verified",
+    "[falsify-2026-09-23] INSUFFICIENT: 6 queries, 5 abstracts screened; see runs/falsify-2026-09-23/verdicts.json"
+  ]
+}

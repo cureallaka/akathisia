@@ -1,0 +1,441 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dicaffeine malate",
+ "add_nodes": [
+  {
+   "id": "pn_sirt3",
+   "label": "SIRT3 (mitochondrial NAD+-dependent deacetylase)",
+   "layer": 2,
+   "kind": "enzyme",
+   "primary_id": "UniProt:Q9NTG7",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Direct caffeine target: caffeine binds SIRT3 and promotes SIRT3–substrate binding, enhancing its deacetylase activity; links caffeine to mitochondrial antioxidant defense independent of adenosine receptors."
+  },
+  {
+   "id": "pn_sod2",
+   "label": "SOD2 / MnSOD (mitochondrial superoxide dismutase)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P04179",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "SIRT3 deacetylates and activates SOD2; caffeine-enhanced SIRT3 raises SOD2 activity, reducing mitochondrial superoxide (shown protecting skin cells from UV oxidative stress)."
+  },
+  {
+   "id": "pn_withdrawal_mood",
+   "label": "Caffeine withdrawal dysphoria / low mood",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0100754",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Distinct from withdrawal headache (pn_withdrawal_headache); deprivation in habitual users worsens mood/affect, part of the DSM-5 caffeine withdrawal syndrome."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p56",
+   "source": "caffeine",
+   "target": "pn_sirt3",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oxidative stress (UV-irradiated skin cells)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "keratinocyte/skin cell culture + binding",
+    "citations": [
+     {
+      "id": "PMID:33015038",
+      "title": "Caffeine Targets SIRT3 to Enhance SOD2 Activity in Mitochondria",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific direct target: caffeine promotes SIRT3–substrate binding and enhances deacetylase activity."
+  },
+  {
+   "id": "p57",
+   "source": "pn_sirt3",
+   "target": "pn_sod2",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "mitochondria",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "SIRT3-mediated deacetylation of SOD2",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "skin cell culture",
+    "citations": [
+     {
+      "id": "PMID:33015038",
+      "title": "Caffeine Targets SIRT3 to Enhance SOD2 Activity in Mitochondria",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p58",
+   "source": "pn_sod2",
+   "target": "pn_oxidative_stress",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "mitochondrial superoxide",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "skin cell culture, UV oxidative stress",
+    "citations": [
+     {
+      "id": "PMID:33015038",
+      "title": "Caffeine Targets SIRT3 to Enhance SOD2 Activity in Mitochondria",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "SIRT3→SOD2 route feeds the existing oxidative-stress hub, giving caffeine an adenosine-independent antioxidant mechanism."
+  },
+  {
+   "id": "p59",
+   "source": "caffeine",
+   "target": "pn_reward",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "free-living humans; flavor/beverage reinforcement",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "caffeine reinforcement conditions increased intake",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomised controlled trial",
+    "citations": [
+     {
+      "id": "PMID:25567475",
+      "title": "Caffeine increases sugar-sweetened beverage consumption in a free-living population: a randomised controlled trial",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human RCT evidence that caffeine acts as a dietary reinforcer (increased caffeinated-beverage consumption), complementing the animal CPP/accumbens reward edges (p25/p27) and feeding pn_dependence."
+  },
+  {
+   "id": "p60",
+   "source": "pn_a1_sensitization",
+   "target": "pn_withdrawal_mood",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "deprivation after habitual use",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "unmasked adenosine tone on withdrawal",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "caffeine-deprivation crossover",
+    "citations": [
+     {
+      "id": "PMID:11224258",
+      "title": "Effects of caffeine deprivation on taste and mood",
+      "year": 1994
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Withdrawal mood disturbance distinct from rebound headache; mechanistic attribution to the chronic-adaptation limb is inferred, phenotype is human-supported."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p43",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:28281876",
+     "title": "Caffeine intake decreases oxidative stress and inflammatory biomarkers in experimental liver diseases induced by thioacetamide: Biochemical and histological study",
+     "year": 2017
+    },
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    },
+    {
+     "id": "PMID:42611362",
+     "title": "Potential of intranasal caffeine as a delivery route for treating glutamate-linked hippocampal neurodegeneration by activating endogenous antioxidant defenses",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:28281876",
+     "title": "Caffeine intake decreases oxidative stress and inflammatory biomarkers in experimental liver diseases induced by thioacetamide: Biochemical and histological study",
+     "year": 2017
+    },
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    },
+    {
+     "id": "PMID:42611362",
+     "title": "Potential of intranasal caffeine as a delivery route for treating glutamate-linked hippocampal neurodegeneration by activating endogenous antioxidant defenses",
+     "year": 2026
+    },
+    {
+     "id": "PMID:33178433",
+     "title": "Effects of caffeine on brain antioxidant status and mitochondrial respiration in acetaminophen-intoxicated mice",
+     "year": 2020
+    }
+   ],
+   "reason": "Additional in-vivo mouse support that caffeine improves brain antioxidant status (and mitochondrial respiration) during APAP intoxication; note the dose-/time-dependence described there.",
+   "citations": [
+    {
+     "id": "PMID:33178433",
+     "title": "Effects of caffeine on brain antioxidant status and mitochondrial respiration in acetaminophen-intoxicated mice",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p44",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    },
+    {
+     "id": "PMID:42611362",
+     "title": "Potential of intranasal caffeine as a delivery route for treating glutamate-linked hippocampal neurodegeneration by activating endogenous antioxidant defenses",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    },
+    {
+     "id": "PMID:42611362",
+     "title": "Potential of intranasal caffeine as a delivery route for treating glutamate-linked hippocampal neurodegeneration by activating endogenous antioxidant defenses",
+     "year": 2026
+    },
+    {
+     "id": "PMID:26510314",
+     "title": "Mechanism of Nanotization-Mediated Improvement in the Efficacy of Caffeine Against 1-Methyl-4-Phenyl-1,2,3,6-Tetrahydropyridine-Induced Parkinsonism",
+     "year": 2015
+    }
+   ],
+   "reason": "Additional MPTP-model in-vivo/in-vitro support that caffeine neuroprotection proceeds via reduced oxidative stress (here potentiated by PLGA nanoencapsulation, an improved-PK formulation of the same active).",
+   "citations": [
+    {
+     "id": "PMID:26510314",
+     "title": "Mechanism of Nanotization-Mediated Improvement in the Efficacy of Caffeine Against 1-Methyl-4-Phenyl-1,2,3,6-Tetrahydropyridine-Induced Parkinsonism",
+     "year": 2015
+    }
+   ]
+  },
+  {
+   "target": "p48",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:42414465",
+     "title": "Caffeine treatment modulates neuronal density and oxidative stress pathway to preserve mood state and memory function in sleep-deprived rats",
+     "year": 2026
+    },
+    {
+     "id": "PMID:25474697",
+     "title": "Chronic caffeine treatment enhances the resilience to social defeat stress in mice",
+     "year": 2015
+    }
+   ],
+   "reason": "Second independent animal model of antidepressant-like effect (enhanced resilience to social defeat via increased dopamine), strengthening the caffeine→mood edge and the preclinical basis for pn_depression.",
+   "citations": [
+    {
+     "id": "PMID:25474697",
+     "title": "Chronic caffeine treatment enhances the resilience to social defeat stress in mice",
+     "year": 2015
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:33015038",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human cell-culture study (E4) identifying a direct caffeine target, SIRT3, whose activation raises SOD2 activity and cuts mitochondrial oxidative stress; added as new SIRT3→SOD2→oxidative-stress branch (p56–p58)."
+  },
+  {
+   "pmid": "PMID:33178433",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse APAP-intoxication study (E3) showing caffeine improves brain antioxidant status and mitochondrial respiration (dose-/time-dependent); added as corroborating citation to the oxidative-stress edge p43."
+  },
+  {
+   "pmid": "PMID:25474697",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse chronic social-defeat study (E3) demonstrating antidepressant-like resilience via increased dopamine; added as corroborating citation to the caffeine→mood edge p48."
+  },
+  {
+   "pmid": "PMID:35056759",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Food-science study of reduced-caffeine coffee blends' antioxidant/sensory properties; antioxidant activity is attributable to whole-coffee matrix, not isolated caffeine, so it does not support a caffeine-specific edge."
+  },
+  {
+   "pmid": "PMID:35574653",
+   "used": false,
+   "access": "title_only",
+   "reason": "Narrative review of dietary caffeine; reviews are not primary evidence."
+  },
+  {
+   "pmid": "PMID:1528521",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of caffeine stimulus/dependence functions; not primary evidence (dependence/reinforcement already covered by p28/p59)."
+  },
+  {
+   "pmid": "PMID:26510314",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "MPTP mouse + in-vitro study (E3/E4) of caffeine (nanoencapsulated) neuroprotection via oxidative-stress reduction; added as corroborating citation to the oxidative-stress→neuroprotection edge p44."
+  },
+  {
+   "pmid": "PMID:27823571",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review; although it reports caffeine binding α-synuclein to prevent aggregation, a review cannot be graded E1–E4 and no primary source was retrievable to anchor the edge."
+  },
+  {
+   "pmid": "PMID:12836498",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Critical review of drugs and bruxism with only a passing mention of caffeine; review, not primary evidence, and too weak to support a bruxism adverse-effect edge."
+  },
+  {
+   "pmid": "PMID:19860644",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review/network analysis of the caffeine–zolpidem interaction; not primary evidence."
+  },
+  {
+   "pmid": "PMID:25567475",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human RCT (E1) showing caffeine increases caffeinated-beverage consumption, direct human evidence of caffeine's reinforcing property; added as edge p59 into pn_reward."
+  },
+  {
+   "pmid": "PMID:18848402",
+   "used": false,
+   "access": "title_only",
+   "reason": "Medical Hypotheses conceptual model (self-treatment of depression subtypes); hypothesis paper, not primary data."
+  },
+  {
+   "pmid": "PMID:11224258",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human caffeine-deprivation study (E2) showing worsened mood on withdrawal; added as new node pn_withdrawal_mood and edge p60, distinct from withdrawal headache."
+  },
+  {
+   "pmid": "PMID:35458223",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cross-sectional survey of undergraduate caffeine intake with self-reported sleep quality; observational survey, not mechanistic, and insomnia is already represented in the graph."
+  },
+  {
+   "pmid": "PMID:23899750",
+   "used": false,
+   "access": "title_only",
+   "reason": "Workshop/review chapter on caffeine, exercise and the brain; not primary evidence."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

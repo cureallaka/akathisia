@@ -1,0 +1,130 @@
+{
+  "id": "xanthine-oxidase-superoxide-source-limitation#c6#c1",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "xanthine-oxidase-superoxide-source-limitation#c6#c1",
+    "slug": "xanthine-oxidase-superoxide-source-limitation#c6",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "10.1073/pnas.78.11.6858",
+    "experiment_needed": "Compare placebo, selective XO inhibition, and a urate-lowering intervention that does not inhibit XO, accounting for each intervention's off-target effects. Measure purine flux, urate handling, and redox endpoints separately rather than treating serum urate as superoxide exposure.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Venice",
+      "prompt_tokens": 1595,
+      "completion_tokens": 4430,
+      "reasoning_tokens": 2747,
+      "billed_usd": 0.00245425,
+      "router_estimate_usd": 0.00245425,
+      "content_chars": 7895,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.002454,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Akathisia arises when xanthine oxidase in peripheral sites (vascular endothelium, gut, liver) converts the purine load generated under dopaminergic blockade into superoxide; circulating oxidative products signal across or at the blood-brain interface and sensitise striatal motor output. The relevant variable is XO catalytic activity, not serum urate, which is merely the readout.",
+        "level": "non-neural",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "The dose-related onset and dechallenge behaviour, because XO flux tracks substrate load from antipsychotic-induced purine turnover; also why the motor component (restless movement) is the most visible feature, since striatal output is the downstream target.",
+        "fails_to_explain": "The subjective urge component — a circulating oxidative burden has no obvious route to the specific inner-restlessness quality rather than general agitation. Also partial on temporal signature: it predicts onset should track purine load closely, which the delayed onset of akathisia does not obviously show.",
+        "kills": "Selective XO inhibition improves akathisia without any measurable change in non-urate redox endpoints, or a urate-lowering intervention that does not inhibit XO improves symptoms as much as XO inhibition does.",
+        "experiment_prediction": "The XO-inhibition arm shows reduced redox endpoints and reduced symptoms; the non-XO urate-lowering arm shows lowered serum urate but unchanged redox endpoints and unchanged symptoms; purine flux markers accumulate upstream in the XO arm.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Urate itself is the active agent: extracellular urate in the striatum acts as a neuromodulator (via purinergic/adenosinergic receptors or by buffering the redox state of receptor proteins), and akathisia emerges when urate is depleted. Both intervention classes lower serum urate, so both should worsen or shift the phenotype.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "The subjective urge, if urate depletion disinhibits the striatal receptor assemblies that generate inner restlessness; and it explains why serum urate has appeared associated with the phenotype in observational work, which a pure-superoxide story treats as confounding.",
+        "fails_to_explain": "Temporal signature: urate depletion should produce symptoms on the timescale of urate equilibration (hours to days), not the delayed and sometimes persistent course akathisia shows. It also does not explain why the phenotype is drug-specific rather than universal across urate-lowering conditions.",
+        "kills": "Symptoms improve in an arm in which serum urate has demonstrably fallen — i.e., any symptom improvement tracking a urate reduction refutes the depletion story.",
+        "experiment_prediction": "Both active arms lower serum urate and both worsen (or shift) akathisia severity in proportion to the urate drop, while redox endpoints dissociate from symptoms entirely.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Any benefit of XO inhibition is a homeostatic substrate effect, not a redox effect: blocking XO raises upstream hypoxanthine and xanthine, which are salvaged toward ATP or deaminated toward adenosine, and the resulting adenosinergic shift in striatal excitability is what changes the phenotype. XO activity and urate are both bystanders.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Why an intervention at a peripheral enzyme could touch a central motor phenotype at all, without needing a ROS-to-brain route; and it predicts symptom change should follow the slow accumulation of upstream purines, matching a delayed-onset component of the temporal signature better than M1 does.",
+        "fails_to_explain": "Why the phenotype would persist after dechallenge if it depends on a reversible substrate pool, and it says nothing about urate-associated epidemiology except to dismiss it.",
+        "kills": "XO inhibition improves symptoms without a preceding or concurrent rise in upstream purine flux markers (hypoxanthine, xanthine, adenosine), or symptoms change while purine flux stays flat.",
+        "experiment_prediction": "The XO-inhibition arm shows rising hypoxanthine/xanthine and adenosine-side flux preceding symptom change, with redox endpoints flat throughout; the non-XO urate-lowering arm shows no upstream accumulation and no symptom benefit.",
+        "incompatible_with": [
+          "M1",
+          "M2"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The operative purine/redox compartment is intracerebral: akathisia reflects redox-sensitive imbalance in basal ganglia microcircuits (astrocytic urate and adenosine handling feeding into indirect-pathway overactivity under D2 blockade), and peripheral serum measurements are a poor proxy for that compartment.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "The coupling of urge and movement as one circuit phenomenon rather than two parallel outputs, and it explains why serum urate associations in the literature are weak and inconsistent — the causal compartment is not the sampled one.",
+        "fails_to_explain": "Temporal signature: a local circuit imbalance should resolve on circuit timescales, and the persistence of akathisia after drug withdrawal needs an additional story. It also predicts the three-arm design may fail to dissociate anything if none of the interventions reach the intracerebral compartment adequately.",
+        "kills": "Symptom change tracks serum purine/urate/redox endpoints faithfully across all three arms, with no dissociation between peripheral and any available central measure — that would collapse the compartment distinction.",
+        "experiment_prediction": "Peripheral endpoints dissociate from symptoms in at least one arm; symptom change follows only interventions or measures plausibly reporting on the central compartment, and serum urate handling predicts nothing once off-target effects are accounted for.",
+        "incompatible_with": [
+          "M1",
+          "M2"
+        ]
+      },
+      {
+        "id": "M5",
+        "statement": "The purine system's contribution to akathisia is a timing phenomenon: circadian variation in purine catabolic flux and renal urate handling phase-locks the diurnal waxing of restlessness, and the delayed onset reflects slow entrainment of this flux rhythm by the drug rather than any steady-state concentration.",
+        "level": "network-timing",
+        "components": [
+          "temporal signature"
+        ],
+        "explains": "The component the others treat worst: delayed onset, diurnal worsening (typically evening), and persistence, if purine flux rhythms re-entrain slowly and hold their phase after dechallenge.",
+        "fails_to_explain": "It is explicitly partial: it accounts for when symptoms occur, not why the subjective urge has its particular quality or why the motor output takes the form of restlessness rather than another rhythm-locked movement.",
+        "kills": "Repeated diurnal sampling shows no phase relationship between symptom severity curves and purine flux markers, while symptoms still vary diurnally — the timing claim dies if the rhythms are not phase-locked.",
+        "experiment_prediction": "Steady-state serum urate and redox endpoints predict little; time-resolved purine flux measures show a phase relationship to symptom diurnal pattern, and the XO-inhibition and uricosuric arms shift the symptom timing differently (flattening versus re-phasing of flux).",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Akathisia arises when xanthine oxidase in peripheral sites (vascular endothelium, gut, liver) converts the purine load generated under dopaminergic blockade into superoxide; circulating oxidative products signal across or at the blood-brain interface and sensitise striatal motor output. The relevant variable is XO catalytic activity, not serum urate, which is merely the readout.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"The dose-related onset and dechallenge behaviour, because XO flux tracks substrate load from antipsychotic-induced purine turnover; also why the motor component (restless movement) is the most visible feature, since striatal output is the downstream target.\",\n      \"fails_to_explain\": \"The subjective urge component — a circulating oxidative burden has no obvious route to the specific inner-restlessness quality rather than general agitation. Also partial on temporal signature: it predicts onset should track purine load closely, which the delayed onset of akathisia does not obviously show.\",\n      \"kills\": \"Selective XO inhibition improves akathisia without any measurable change in non-urate redox endpoints, or a urate-lowering intervention that does not inhibit XO improves symptoms as much as XO inhibition does.\",\n      \"experiment_prediction\": \"The XO-inhibition arm shows reduced redox endpoints and reduced symptoms; the non-XO urate-lowering arm shows lowered serum urate but unchanged redox endpoints and unchanged symptoms; purine flux markers accumulate upstream in the XO arm.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Urate itself is the active agent: extracellular urate in the striatum acts as a neuromodulator (via purinergic/adenosinergic receptors or by buffering the redox state of receptor proteins), and akathisia emerges when urate is depleted. Both intervention classes lower serum urate, so both should worsen or shift the phenotype.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"The subjective urge, if urate depletion disinhibits the striatal receptor assemblies that generate inner restlessness; and it explains why serum urate has appeared associated with the phenotype in observational work, which a pure-superoxide story treats as confounding.\",\n      \"fails_to_explain\": \"Temporal signature: urate depletion should produce symptoms on the timescale of urate equilibration (hours to days), not the delayed and sometimes persistent course akathisia shows. It also does not explain why the phenotype is drug-specific rather than universal across urate-lowering conditions.\",\n      \"kills\": \"Symptoms improve in an arm in which serum urate has demonstrably fallen — i.e., any symptom improvement tracking a urate reduction refutes the depletion story.\",\n      \"experiment_prediction\": \"Both active arms lower serum urate and both worsen (or shift) akathisia severity in proportion to the urate drop, while redox endpoints dissociate from symptoms entirely.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Any benefit of XO inhibition is a homeostatic substrate effect, not a redox effect: blocking XO raises upstream hypoxanthine and xanthine, which are salvaged toward ATP or deaminated toward adenosine, and the resulting adenosinergic shift in striatal excitability is what changes the phenotype. XO activity and urate are both bystanders.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Why an intervention at a peripheral enzyme could touch a central motor phenotype at all, without needing a ROS-to-brain route; and it predicts symptom change should follow the slow accumulation of upstream purines, matching a delayed-onset component of the temporal signature better than M1 does.\",\n      \"fails_to_explain\": \"Why the phenotype would persist after dechallenge if it depends on a reversible substrate pool, and it says nothing about urate-associated epidemiology except to dismiss it.\",\n      \"kills\": \"XO inhibition improves symptoms without a preceding or concurrent rise in upstream purine flux markers (hypoxanthine, xanthine, adenosine), or symptoms change while purine flux stays flat.\",\n      \"experiment_prediction\": \"The XO-inhibition arm shows rising hypoxanthine/xanthine and adenosine-side flux preceding symptom change, with redox endpoints flat throughout; the non-XO urate-lowering arm shows no upstream accumulation and no symptom benefit.\",\n      \"incompatible_with\": [\"M1\", \"M2\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The operative purine/redox compartment is intracerebral: akathisia reflects redox-sensitive imbalance in basal ganglia microcircuits (astrocytic urate and adenosine handling feeding into indirect-pathway overactivity under D2 blockade), and peripheral serum measurements are a poor proxy for that compartment.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"The coupling of urge and movement as one circuit phenomenon rather than two parallel outputs, and it explains why serum urate associations in the literature are weak and inconsistent — the causal compartment is not the sampled one.\",\n      \"fails_to_explain\": \"Temporal signature: a local circuit imbalance should resolve on circuit timescales, and the persistence of akathisia after drug withdrawal needs an additional story. It also predicts the three-arm design may fail to dissociate anything if none of the interventions reach the intracerebral compartment adequately.\",\n      \"kills\": \"Symptom change tracks serum purine/urate/redox endpoints faithfully across all three arms, with no dissociation between peripheral and any available central measure — that would collapse the compartment distinction.\",\n      \"experiment_prediction\": \"Peripheral endpoints dissociate from symptoms in at least one arm; symptom change follows only interventions or measures plausibly reporting on the central compartment, and serum urate handling predicts nothing once off-target effects are accounted for.\",\n      \"incompatible_with\": [\"M1\", \"M2\"]\n    },\n    {\n      \"id\": \"M5\",\n      \"statement\": \"The purine system's contribution to akathisia is a timing phenomenon: circadian variation in purine catabolic flux and renal urate handling phase-locks the diurnal waxing of restlessness, and the delayed onset reflects slow entrainment of this flux rhythm by the drug rather than any steady-state concentration.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"temporal signature\"],\n      \"explains\": \"The component the others treat worst: delayed onset, diurnal worsening (typically evening), and persistence, if purine flux rhythms re-entrain slowly and hold their phase after dechallenge.\",\n      \"fails_to_explain\": \"It is explicitly partial: it accounts for when symptoms occur, not why the subjective urge has its particular quality or why the motor output takes the form of restlessness rather than another rhythm-locked movement.\",\n      \"kills\": \"Repeated diurnal sampling shows no phase relationship between symptom severity curves and purine flux markers, while symptoms still vary diurnally — the timing claim dies if the rhythms are not phase-locked.\",\n      \"experiment_prediction\": \"Steady-state serum urate and redox endpoints predict little; time-resolved purine flux measures show a phase relationship to symptom diurnal pattern, and the XO-inhibition and uricosuric arms shift the symptom timing differently (flattening versus re-phasing of flux).\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:05:50.688Z"
+}

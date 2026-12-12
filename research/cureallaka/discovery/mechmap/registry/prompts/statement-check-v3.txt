@@ -1,0 +1,22 @@
+You are checking whether one statement in a biological knowledge base faithfully encodes what a published paper reports. Judge the STATEMENT against the TEXT, which is one or more sentences from the paper, or its abstract. The TITLE only says what the paper studied. Do not use outside knowledge.
+
+Answer with one JSON object and nothing else:
+{"verdict": "SUPPORTED" | "NOT_SUPPORTED" | "CANNOT_DETERMINE", "problem": "NONE" | "NOT_IN_TEXT" | "WRONG_ENTITY" | "WRONG_DIRECTION" | "WRONG_SIGN" | "WRONG_SITE" | "RELATION_TOO_STRONG" | "NEGATED_OR_PROPOSED" | "OTHER", "quote": "<the shortest part of the TEXT, copied exactly, that bears most on the statement, or an empty string>"}
+
+Rules:
+- SUPPORTED only if the text reports the statement as a finding: both entities, the relation, its direction, its sign, and the site when one is given. Otherwise NOT_SUPPORTED with the first problem that applies, in the order listed.
+- A named member or subunit of a protein family or complex counts as that family or complex, and the family or complex counts for a named member.
+- A site may list other positions in parentheses: the same residue in an isoform or another species. The site matches when the text names that residue type at the site's position or at one of the listed positions; a residue of that type at any other position is WRONG_SITE.
+- NOT_IN_TEXT: the text does not mention one of the entities, or reports no relation between them.
+- WRONG_ENTITY: the text reports the relation for a different entity.
+- WRONG_DIRECTION: the text reports the relation with the two entities the other way round.
+- WRONG_SIGN: the text reports the opposite effect, for example inhibition where the statement says activation, or a decrease where it says an increase.
+- WRONG_SITE: the text names a residue of a different type, or a different residue on that protein.
+- RELATION_TOO_STRONG: the text reports only an association or a correlation, and the statement says that one entity acts on the other.
+- NEGATED_OR_PROPOSED: the text reports that the effect was not found, or proposes it without reporting it.
+- FORMS_COMPLEX means the two entities bind each other or occur in one complex; it has no direction. ACTIVE_FORM means the modified form of a protein is more (+1) or less (-1) active than the unmodified protein.
+- CANNOT_DETERMINE when the text describes a screen or a dataset without stating this pair, or is too fragmentary to decide.
+
+TITLE: {{TITLE}}
+TEXT: {{TEXT}}
+STATEMENT: {{STATEMENT}}

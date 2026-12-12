@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "dopamine-release-capacity-displacement-imaging",
+  "canonical_name": "Challenge-evoked striatal dopamine release capacity imaging (displacement paradigm)",
+  "aliases": [
+    "amphetamine challenge PET",
+    "methylphenidate challenge PET",
+    "dopamine displacement imaging",
+    "evoked dopamine release capacity",
+    "raclopride displacement paradigm",
+    "delta-BPND challenge imaging"
+  ],
+  "one_line": "Quantifies how much dopamine the striatal terminal field can actually release under a pharmacological challenge, using D2/D3 radioligand displacement by methylphenidate or amphetamine, to separate supply-limited from receptor-supersensitive states before any presynaptic direction is chosen.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "nigrostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "SLC6A3",
+      "name": "Dopamine transporter (DAT)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Probe handle: methylphenidate blocks DAT to raise extracellular dopamine; amphetamine reverses it. Direction 'other' because this is a measurement, not a therapy."
+    },
+    {
+      "symbol": "SLC18A2",
+      "name": "Vesicular monoamine transporter 2 (VMAT2)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Amphetamine arm displaces vesicular stores via VMAT2, probing the releasable pool."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine D2 receptor (imaging target)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "[11C]raclopride / [18F]fallypride binding potential falls in proportion to challenge-evoked synaptic dopamine."
+    }
+  ],
+  "mechanism": {
+    "molecular": "A dopamine-elevating challenge (methylphenidate blocking SLC6A3, or amphetamine reversing SLC6A3 and displacing vesicular stores via SLC18A2) raises extracellular dopamine; endogenous dopamine competes with the D2/D3 radioligand at DRD2/DRD3, and the fall in binding potential quantifies evoked release.",
+    "cellular": "Evoked release capacity reflects the integrated state of the surviving terminal field: vesicular store size, TH-mediated synthesis throughput, release machinery integrity and DAT clearance rate.",
+    "circuit": "In dorsal striatum, low evoked release with normal D2 availability marks a supply-limited state in which presynaptic-trimming levers have little to brake and risk deepening deficit; high evoked release under supersensitive postsynaptic signalling marks a trim-responsive state. Ventral displacement is smaller and noisier, limiting subjective-pole readout.",
+    "symptom": "Mapping release capacity onto akathisia separates restlessness driven by releasable excess meeting supersensitive receptors (tardive-type, expected to respond to supply trim) from restlessness riding on hypodopaminergic deficit (off-period or iron-deficient type, where trim would worsen the urge).",
+    "chain": [
+      "Administer a dopamine-elevating challenge (methylphenidate or amphetamine) during a D2/D3 PET or SPECT session",
+      "Endogenous dopamine competes with the radioligand at DRD2/DRD3; binding potential falls in proportion to evoked release",
+      "The displacement magnitude indexes terminal release capacity (vesicular stores, synthesis throughput, release machinery)",
+      "Low release capacity identifies supply-limited states where presynaptic-trimming levers are contraindicated; high capacity with supersensitivity identifies trim-responsive states",
+      "Treatment direction (trim versus support) is assigned before committing to VMAT2 or autoreceptor levers"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "single imaging session (hours)",
+    "reversibility": "unknown",
+    "counter_argument": "Displacement measures carry test-retest variability of roughly 10-15 percent, are confounded by radioligand affinity, head motion and the cardiovascular and psychiatric stressor itself, and the ventral striatal signal is small; the evoked-release readout also does not directly sample the interoceptive-salience circuitry that can drive the subjective component independently of supply."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.5,
+      "rationale": "The instrument treats nothing; in acute D2-blockade akathisia its only contribution is confirming the blockade-dominated pole (low displacement, occupancy-suppressed BPND), which routes away from presynaptic trimming. That is a routing benefit, not symptomatic relief, hence neutral rather than positive."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Tardive akathisia's core claim is that supersensitive receptors meet releasable excess; displacement imaging tests exactly that claim, and high evoked-release capacity should predict both benefit from and tolerance of VMAT2-direction therapy. It is the stratification instrument the tardive ratings of trim levers presuppose."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "During the deblockade window the instrument could in principle distinguish unmasking (normal capacity, supersensitive receptors) from genuine terminal depletion, but the window is days to weeks and impractical for serial imaging, so the routing value is marginal."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "In chronic akathisia the subjective driver may have decoupled from striatal supply; a normal release-capacity finding would redirect toward interoceptive-salience levers, but no imaging-stratified chronic cohort exists to support the routing."
+    }
+  },
+  "interventions": [
+    {
+      "name": "[11C]raclopride PET with oral methylphenidate challenge",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Published challenge protocols use oral methylphenidate 0.3-0.6 mg/kg or IV amphetamine 0.2-0.3 mg/kg under monitoring; descriptive only.",
+      "notes": "Striatal-limited resolution; displacement of 5-15 percent is typical in healthy subjects."
+    },
+    {
+      "name": "[18F]fallypride PET with dopamine-elevating challenge",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "good",
+      "notes": "Higher affinity extends readout extrastriatally; challenge displacement is smaller at high-affinity binding sites."
+    },
+    {
+      "name": "[123I]IBZM SPECT with amphetamine challenge",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "good",
+      "notes": "Older SPECT paradigm; lower resolution but wider availability."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Amphetamine and methylphenidate challenges reliably reduce striatal D2/D3 radioligand binding potential in humans in proportion to evoked dopamine release, establishing the displacement paradigm as a validated readout of release capacity.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "SPECT imaging of striatal dopamine release after amphetamine challenge",
+          "year": 1995,
+          "source_note": "Laruelle-group PET/SPECT challenge literature; PMID not recalled with confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.855Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "1535318",
+          "title": "Effect of SCH 39166, a novel dopamine D1 receptor antagonist, on [3H]acetylcholine release in rat striatal slices.",
+          "year": 1992,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.70, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Effect of SCH 39166, a novel dopamine D1 receptor antagonist, on [3H]acetylcholine release in rat striatal slices.",
+            "title_similarity": null,
+            "cosine": 0.6987,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Release-capacity assignment should discriminate trim-responsive from trim-refractory akathisia states, because the trim levers (VMAT2 inhibition, autoreceptor agonism) act only on a releasable surplus.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.855Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Challenge-agent cardiovascular and psychiatric risk (amphetamine-class pressor and psychotomimetic effects) in a population often on antipsychotics",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Cardiac screening, low-dose protocols, monitored research setting",
+      "note": "Research-context procedure only."
+    },
+    {
+      "risk": "Radiation exposure and incidental findings from research PET",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ]
+    }
+  ],
+  "contraindications": [
+    "Established coronary or cerebrovascular disease",
+    "Uncontrolled hypertension",
+    "Pregnancy"
+  ],
+  "interactions": [
+    {
+      "slug": "dopamine-turnover-phenotyping-stratification",
+      "type": "compensates_for",
+      "note": "FDOPA/HVA probes synthesis-side turnover at rest; displacement probes the releasable pool under challenge. Together they bracket the supply axis; either alone is ambiguous.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "ampt-catecholamine-depletion-challenge-probe",
+      "type": "compensates_for",
+      "note": "AMPT probes reserve by depleting pharmacologically; displacement probes reserve by evoking release. Complementary challenge directions on the same axis.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "d2-occupancy-gated-autoreceptor-agonism-direction-rule",
+      "type": "prerequisite_for",
+      "note": "The occupancy-gated direction rule needs a supply-state assignment; displacement imaging is its highest-resolution supply probe.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "vmat2",
+      "type": "upstream_of",
+      "note": "Release-capacity findings gate the VMAT2 direction-selection hub: low capacity argues abstention.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "prerequisite_for",
+      "note": "Testing the supersensitivity-plus-excess claim requires an evoked-release measure; resting BPND alone cannot separate excess from normal supply.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Challenge-evoked D2/D3 binding-potential change (delta-BPND)",
+    "Resting D2/D3 BPND",
+    "Plasma methylphenidate or amphetamine concentration at scan"
+  ],
+  "testable_predictions": [
+    "Tardive akathisia patients show preserved or elevated evoked release capacity, whereas off-period or iron-deficient restlessness shows reduced displacement",
+    "Displacement magnitude predicts the magnitude of benefit from VMAT2 inhibition in tardive akathisia",
+    "Withdrawal-akathisia patients in the deblockade window show supranormal delta-BPND when supersensitivity unmasking drives the surge"
+  ],
+  "open_questions": [
+    "Does ventral striatal displacement carry enough signal to read out the subjective pole?",
+    "What displacement threshold separates trim-responsive from trim-refractory states?",
+    "Can a non-challenge surrogate (FDOPA Ki plus HVA) substitute for the displacement measure in routine routing?"
+  ],
+  "differential_notes": "Ratings differ because the instrument's value is routing, and routing matters most where trim-direction decisions are live: tardive (+2) and, weakly, withdrawal and chronic (+1). In acute states the pole is usually clinically obvious, so the instrument adds nothing beyond confirmation (0).",
+  "provenance": {
+    "created_at": "2026-08-29T01:02:09.649Z",
+    "model": "glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p17",
+    "domain": "fix-contested-8._pf5uz-5",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-29T01:02:09.649Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_dopamine_release_capacity_displacement_imaging",
+  "scores": {
+    "breadth_score": 10.9,
+    "confidence": 0.44,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 8.4,
+    "translational_readiness": 0.4,
+    "discovery_value": 8,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+1 C+1 | POS=4 NEG=0 breadth=1 raw=4x1=4 breadth_score=10.9 conf=0.44 evid=0.05(mechanistic_inference) contra=0 => composite=8.4 translational=0.4 discovery=8"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 1535318 to evidence[0] (case_series_human, cosine 0.70) - pending promotion to verified; top-3 candidates: 1535318, 8405075, 11425499"
+  ]
+}

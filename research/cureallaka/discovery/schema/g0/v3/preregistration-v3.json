@@ -1,0 +1,180 @@
+{
+  "amendments": [
+    {
+      "before_any_panel_call": true,
+      "change": "tools/panel-tf.mjs: the driver writes work/g0/v3/panel.pid only when it takes its turn (Mechanism Map panel not alive, re-checked after writing) and removes it while it waits; before, it wrote the file at start-up and then waited",
+      "first_registered_commit": "3f4c7c8",
+      "id": 1,
+      "reason": "the Mechanism Map P1/P2 brief waits on work/g0/v3/panel.pid before each of its passes; two drivers that each hold a pid file while waiting on the other's would deadlock",
+      "unchanged": "prompts, calibration, items, seats, seeds, cap, P4-P6 rules and every other tool"
+    }
+  ],
+  "brief": {
+    "commit": "8b140e5",
+    "note": "the brief as committed at T0 s2; the rules below are by reference to it",
+    "path": "discovery/schema/HANDOFF-2026-10-04.md"
+  },
+  "calibration": {
+    "counts": {
+      "KNOWN": 7,
+      "NEG": 24,
+      "POS": 24
+    },
+    "expected_sha256": "8ba862cdb2f0b971ba4653f3a22243a6ec25a544f712db68d1337f9ce8bb5f0e",
+    "neg_by_type": {
+      "DIR": 6,
+      "ENT": 6,
+      "POL": 6,
+      "REL": 6
+    },
+    "path": "discovery/schema/g0/v3/calibration-tf-v1.jsonl",
+    "seed": 20261005,
+    "sha256": "8ba862cdb2f0b971ba4653f3a22243a6ec25a544f712db68d1337f9ce8bb5f0e",
+    "unscored": [
+      "X-dd887b0c00",
+      "X-36d46b0618"
+    ],
+    "unscored_source": "discovery/mechmap/runs/P0/seatcal/audit-v1.jsonl (amendment 2)"
+  },
+  "cap_usd": 25,
+  "decision_rule": {
+    "expected_direction": "POS items TF_CLEARED; NEG items not TF_CLEARED",
+    "reported_only": [
+      "TF3",
+      "TF4 J2",
+      "TF5",
+      "TF7",
+      "TF8"
+    ],
+    "scored": "TF1-TF3 leave out the two unscored items (23 POS, 23 NEG; TF3 DIR 6, ENT 5, REL 6, POL 6)",
+    "sensitivity": "TF1 and TF2 over all 48 items are reported beside them and never decide the verdict",
+    "thresholds": {
+      "TF1_min": 0.8,
+      "TF2_min": 0.9,
+      "TF3_named_below_fraction": "2/3",
+      "TF4_kappa_j1_min": 0.7,
+      "TF6_max_usd": 25
+    },
+    "verdict": "PASS only if TF1, TF2, TF4 (J1) and TF6 pass; otherwise FAIL naming each failing metric"
+  },
+  "implementation_choices": [
+    "quote rule: a missing or empty quote is valid; a non-string quote is invalid; matching is case-sensitive after collapsing whitespace, against the title and against the abstract separately; an invalid quote makes that seat CANNOT_DETERMINE with problem null",
+    "a verdict outside FAITHFUL/NOT_FAITHFUL/CANNOT_DETERMINE is a parse failure; a problem code outside the Appendix A list is kept as null",
+    "finish_reason content_filter is an abstention (CANNOT_DETERMINE, filtered: true) whatever the content; never retried",
+    "an empty reply (no content, no usage) is a transport failure: one retry, then CANNOT_DETERMINE (transport_failed)",
+    "a parse failure: one retry, then CANNOT_DETERMINE (unparseable)",
+    "a chat() exception (including a 10-minute call timeout): one retry after 15 s; a second exception stops the run with the item unjudged (no verdict row), and a resumed run judges it afresh; swarm/router.mjs's own 429/5xx retries sit below this rule",
+    "seat check: the router tier must report the seat's model, and OpenRouter's served model, when given, must be that slug or a dated or variant form of it; otherwise the run stops",
+    "arbiter prompt: JUDGE 1 is J1's sanitized {verdict, problem, quote} as JSON (quote blank when invalid); JUDGE 2 is the same for J2, or ABSTAINED when J2 was filtered",
+    "four items in flight; before each call a worst-case cost (maxTokens x price out + 8,000 x price in) is reserved against the $25 cap, and the cap stops the run",
+    "TF4: annotation/qa_panel/kappa.py over the seat verdicts, CANNOT_DETERMINE (including abstentions) counted as a category; an undefined kappa fails J1's gate",
+    "TF8 persistence: labels.clinical_form or oe_form PERSISTENT_POST_WITHDRAWAL, or oe_stage PERSISTENCE (each criterion also reported); wing 7: wings contains 7",
+    "tf_problem is null for every state except TF_REJECTED",
+    "one panel at a time: work/g0/v3/panel.pid; before each pass the driver waits while discovery/mechmap/work/panel-p2.pid names a live process, holding no pid file of its own while it waits (amendment 1)"
+  ],
+  "inputs": {
+    "abstracts_f7_gitignored": {
+      "path": "discovery/schema/work/g0/v2/panel/items-first.jsonl",
+      "sha256": "c4211cf8d7cf6922cf2bfef9ef804849f205091c582178655eb99065ed300f20"
+    },
+    "items_first_gitignored": {
+      "path": "discovery/schema/work/g0/v3/panel/items-first.jsonl",
+      "sha256": "f6a35125868d9eac991f43e9cb7f813632e70c4e07e31431c1847f0ea7fc170b"
+    },
+    "items_repeat_gitignored": {
+      "path": "discovery/schema/work/g0/v3/panel/items-repeat.jsonl",
+      "sha256": "92913810180bb2a5b4b61f5a8eda2d9e88e54a5b33bcd7757eb47b3634929559"
+    },
+    "review_sample": {
+      "path": "discovery/schema/g0/review/sample-v1.jsonl",
+      "sha256": "b7fcfff8eb6a38abf2bff8f9c7eacc06161858f833a51a5927f2d43baf6d1660"
+    },
+    "staged_edges": {
+      "path": "discovery/schema/g0/v2/staged/edges.jsonl",
+      "sha256": "850e2aa620735088ee7fbd149ac6aff3c5c0281de09b7aae36178d1d45276d45"
+    },
+    "staged_nodes": {
+      "path": "discovery/schema/g0/v2/staged/nodes.jsonl",
+      "sha256": "0947364fd84e7d905606b0846b3ea5e3e223a75dfe2d23ce3ababfd678a44ede"
+    }
+  },
+  "no_fable": "no model call uses Fable; J2 is anthropic/claude-opus-5.5",
+  "passes": {
+    "first": "J1 and J2 on all 208 items (184 staged + 24 NEG); the arbiter on every item the judges did not both answer FAITHFUL or both NOT_FAITHFUL",
+    "repeat": "J1 and J2 again, fresh calls, on the 48 POS and NEG items; no arbiter, no final state"
+  },
+  "prompts": {
+    "arbiter": {
+      "path": "discovery/schema/g0/v3/panel-tf-arbiter-v1.txt",
+      "sha256": "221aa0b24584bc92e1cd2a4c88062efd8e53b0c50f2e30f73afd5034f1aabb3f"
+    },
+    "judge": {
+      "path": "discovery/schema/g0/v3/panel-tf-judge-v1.txt",
+      "sha256": "a99379d38ab6090bafb9af5546262c5c0a24f26c3e4085b6909b74fed3ec4fa3"
+    },
+    "source": "Appendix A and Appendix A + B of discovery/schema/HANDOFF-2026-10-04.md at 8b140e5, extracted by tools/make-prompts.mjs"
+  },
+  "registration": "schema-g0-v3",
+  "rules_by_reference": {
+    "P1": "§6 P1 edge rendering (clinical_form DISAGREE shown as UNCLASSIFIABLE, amendment 2)",
+    "P2": "§6 P2 items (one per staged edge plus the 24 NEG edges; TF_NO_ABSTRACT without a model call)",
+    "P3": "§6 P3 calibration set (POS 24, NEG 24, KNOWN 7; reuse of the mechmap file; two items not scored)",
+    "P4": "§6 P4 panel procedure",
+    "P5": "§6 P5 combination rule",
+    "P6": "§6 P6 metrics and verdict",
+    "P7": "§6 P7 promotable edges (deferred with T4 by maintainer decision D5; not used in this run)"
+  },
+  "schema": "schema-g0-registration/v3",
+  "seats": {
+    "arbiter": {
+      "max_tokens": 4096,
+      "model": "openai/gpt-6-astra",
+      "price_in_per_mtok": 10,
+      "price_out_per_mtok": 50,
+      "tier": "frontier",
+      "vendor": "OpenAI"
+    },
+    "j1": {
+      "max_tokens": 16384,
+      "model": "z-ai/glm-5.3-flash",
+      "price_in_per_mtok": 0.15,
+      "price_out_per_mtok": 0.5,
+      "tier": "cheap",
+      "vendor": "Zhipu"
+    },
+    "j2": {
+      "max_tokens": 4096,
+      "model": "anthropic/claude-opus-5.5",
+      "price_in_per_mtok": 4,
+      "price_out_per_mtok": 20,
+      "tier": "mid",
+      "vendor": "Anthropic"
+    }
+  },
+  "seeds": {
+    "calibration": 20261005,
+    "first_pass_shuffle": 20261005,
+    "repeat_pass_shuffle": 20261006
+  },
+  "spend_measure": "the v3 panel ledger (V3/runs/panel/ledger.json) at the F5 prices",
+  "temperature": {
+    "note": "openai/gpt-6-astra (arbiter) does not accept temperature and ignores it: sent, not honoured (P4)",
+    "sent": 0
+  },
+  "tools": {
+    "dir": "discovery/schema/g0/v3/tools",
+    "sha256": {
+      "build-tf-items.mjs": "41be553455c547e09934c24e96a3dd5b39f369621be6e7bc9470c33432a66b44",
+      "lib.mjs": "238411ddc88244c068b24f0bc69e58a741193c45bfbb66051852a4a2a544ddaa",
+      "make-prereg.mjs": "c2e877ed802954f62689ba9a278198c39c3355eb433e7ddc92901bb0df03d7a7",
+      "make-prompts.mjs": "2b90e3c0e7c06c487f220bc9905ef4f954a171438922226bcb633e4b32de9432",
+      "make-tf-calibration.mjs": "1bc09052b26b139a34f37830007fa1aa836d913ede9e02a96dbf25c09841ba0e",
+      "metrics-tf.mjs": "e47e1d443fbba27dbf2e41b509ed84d41be64c5c997a5aefd18d311723d39ae7",
+      "panel-tf.mjs": "f851f06eba53fdcc77489937f369476dfba3fd43a9a18a2eab0637828b1479a8",
+      "quote-check.mjs": "f22611b43ab6e63a5549e4951d1e66314df3f2eb052cdde1479a305b8b596b9c",
+      "render-tf.mjs": "443b64f0231c546c700d1db310c286f53f526a9612db663be55ce80b9def712e",
+      "selftest-tf.mjs": "0850284ce7051b4fe3aeeab22073d5ea879146e7591f89103d8f14da5fb17397",
+      "v2lib.mjs": "e8d5764aaf055689ee84f55adc34a5dab6f29af80fa7dc17b27cb305e8855629"
+    }
+  }
+}

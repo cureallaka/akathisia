@@ -1,0 +1,85 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-SF-D-02",
+  "title": "benzodiazepine-family intervention (benzodiazepine-withdrawal cohort excluded)",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "pipeline/oracle/queries/2026-10-16-side-fold/REGISTRATION.md#D",
+    "sha": "a11f6fb"
+  },
+  "hypothesis_under_test": "Side-folder HB-13 (benzodiazepine rescue masks rather than treats): benzodiazepine-rescued users are not under-represented among the persistent. Prevalence of any benzodiazepine-family intervention, PPW-strict not less than RES; only a significantly lower PPW-strict share contradicts it. Cohorts: benzodiazepine-withdrawal cohort excluded. Hypothesis-lane; not an effect estimate; not a risk factor; UNDERPOWERED rows carry no signal language.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "cohort_family": [
+            "benzodiazepine (withdrawal cohort)"
+          ]
+        }
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "intervention.any": {
+        "family": "benzodiazepine"
+      }
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      },
+      {
+        "not": {
+          "cohort_family": [
+            "benzodiazepine (withdrawal cohort)"
+          ]
+        }
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25,
+    "expected_direction": "not_less"
+  }
+}

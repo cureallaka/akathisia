@@ -1,0 +1,131 @@
+{
+  "id": "switch-window-occupancy-transients#c0#c7",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "switch-window-occupancy-transients#c0#c7",
+    "slug": "switch-window-occupancy-transients#c0",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "PMID:19525685",
+    "experiment_needed": "Use blinded raters and a prespecified rescue algorithm, with symptom ratings before rescue whenever feasible. Estimate the intention-to-treat schedule effect first. Separately adjudicate withdrawal and akathisia, and use an explicit longitudinal causal model rather than ordinary adjustment for contemporaneous rescue use.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "BaseTen",
+      "prompt_tokens": 1592,
+      "completion_tokens": 1430,
+      "reasoning_tokens": 88,
+      "billed_usd": 0.0009538,
+      "router_estimate_usd": 0.0009538000000000001,
+      "content_chars": 6512,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000954,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Akathisia arises when transient occupancy transients during dose switching briefly over-activate the indirect striatal pathway, producing an inner-restlessness signal that drives both the subjective urge and the observable motor restlessness.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Ties akathisia to a specific pharmacological event (the switch-window occupancy transient) rather than to withdrawal or to slow adaptation, and predicts symptom onset should track the transient window rather than the washout schedule.",
+        "fails_to_explain": "Why symptoms sometimes persist or worsen after the transient has passed, and the delayed-onset temporal signature some patients show; it is a partial mechanism for temporal signature.",
+        "kills": "Symptom severity that is uncorrelated with estimated occupancy at the switch window, or akathisia appearing only in arms with no occupancy transient.",
+        "experiment_prediction": "Under the longitudinal ITT model, akathisia adjudication would show symptom trajectories peaking during the switch window and independent of rescue use and withdrawal ratings; schedule effect on akathisia would be large, on withdrawal small.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Akathisia is a homeostatic rebound: receptor upregulation or sensitization following the pre-switch regimen produces dysphoric restlessness that is a property of the withdrawal period, not of the transient itself.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Accounts for delayed and persistent symptoms and for dechallenge behaviour, which an occupancy-transient account cannot.",
+        "fails_to_explain": "Cases of akathisia occurring without any dose reduction or switch, and the immediate motor restlessness seen during the transient window.",
+        "kills": "Akathisia severity that does not increase with longer washout or larger dose reductions, or symptoms that begin before any reduction occurs.",
+        "experiment_prediction": "The prespecified causal model would attribute most schedule effect to withdrawal-mediated paths: akathisia ratings would lag withdrawal ratings, rescue use would mediate apparent symptom relief, and ITT schedule effects would concentrate in arms with longer washouts.",
+        "incompatible_with": [
+          "M1"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "The restlessness is generated at the circuit level: the switch perturbs the balance between direct and indirect pathway output in striato-thalamo-cortical loops, and the subjective urge is the cortical readout of a motor-loop prediction error, with the two components only loosely coupled.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Why subjective urge and observable motor restlessness can dissociate (one adjudicated separately from the other in some patients), and why the syndrome outlasts the pharmacological transient.",
+        "fails_to_explain": "Dose-response specificity to the switching schedule itself; the same circuit account would predict similar akathisia from any dopaminergic perturbation, not specifically from switch windows.",
+        "kills": "Ratings in which urge and motor components track each other tightly and both track the pharmacological transient, with no dissociation across patients or timepoints.",
+        "experiment_prediction": "Blinded adjudication would find urge and motor subscores diverging within patients and over time, and the longitudinal model would show urge leading motor output (or vice versa) rather than moving together; schedule effects would be diffuse across arms.",
+        "incompatible_with": [
+          "M1",
+          "M5"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "What is scored as akathisia is largely misclassified withdrawal-related dysphoric agitation; the syndrome label conflates two processes, and rescue medication use confounds the observed association between switching schedules and 'akathisia'.",
+        "level": "non-neural",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Why the apparent schedule effect may be an artefact of rescue use and contemporaneous adjustment, and why separate adjudication of withdrawal and akathisia is needed at all.",
+        "fails_to_explain": "Motor-objective signs of akathisia observed in patients with no withdrawal symptoms, and why the syndrome responds differentially to specific agents in some reports.",
+        "kills": "Adjudicated akathisia that remains strongly schedule-dependent after withdrawal is separated out and rescue use is modelled longitudinally rather than adjusted away.",
+        "experiment_prediction": "The ITT schedule effect on adjudicated akathisia would shrink toward null once withdrawal is adjudicated separately and rescue use is handled with an explicit longitudinal causal model; withdrawal and akathisia ratings would be nearly collinear.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M5",
+        "statement": "Akathisia timing is governed by network-timing properties of the switching schedule itself: the interval structure between dose changes entrains oscillatory dynamics in cortico-striatal loops, so symptom periodicity follows the schedule calendar rather than drug levels.",
+        "level": "network-timing",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Predicts symptom timing locked to the schedule's interval structure (e.g., symptom flares at fixed days post-switch) regardless of occupancy levels, which no receptor or homeostatic account predicts.",
+        "fails_to_explain": "The subjective urge component, and akathisia under constant dosing with no schedule structure.",
+        "kills": "Symptom timing that correlates with estimated occupancy or washout duration rather than with days-since-switch or interval length.",
+        "experiment_prediction": "The longitudinal model would show a periodic component in akathisia ratings aligned to schedule events across all arms, with rescue use clustering at those same phase points; withdrawal ratings would not share the periodicity.",
+        "incompatible_with": [
+          "M1",
+          "M2"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Akathisia arises when transient occupancy transients during dose switching briefly over-activate the indirect striatal pathway, producing an inner-restlessness signal that drives both the subjective urge and the observable motor restlessness.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Ties akathisia to a specific pharmacological event (the switch-window occupancy transient) rather than to withdrawal or to slow adaptation, and predicts symptom onset should track the transient window rather than the washout schedule.\",\n      \"fails_to_explain\": \"Why symptoms sometimes persist or worsen after the transient has passed, and the delayed-onset temporal signature some patients show; it is a partial mechanism for temporal signature.\",\n      \"kills\": \"Symptom severity that is uncorrelated with estimated occupancy at the switch window, or akathisia appearing only in arms with no occupancy transient.\",\n      \"experiment_prediction\": \"Under the longitudinal ITT model, akathisia adjudication would show symptom trajectories peaking during the switch window and independent of rescue use and withdrawal ratings; schedule effect on akathisia would be large, on withdrawal small.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Akathisia is a homeostatic rebound: receptor upregulation or sensitization following the pre-switch regimen produces dysphoric restlessness that is a property of the withdrawal period, not of the transient itself.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Accounts for delayed and persistent symptoms and for dechallenge behaviour, which an occupancy-transient account cannot.\",\n      \"fails_to_explain\": \"Cases of akathisia occurring without any dose reduction or switch, and the immediate motor restlessness seen during the transient window.\",\n      \"kills\": \"Akathisia severity that does not increase with longer washout or larger dose reductions, or symptoms that begin before any reduction occurs.\",\n      \"experiment_prediction\": \"The prespecified causal model would attribute most schedule effect to withdrawal-mediated paths: akathisia ratings would lag withdrawal ratings, rescue use would mediate apparent symptom relief, and ITT schedule effects would concentrate in arms with longer washouts.\",\n      \"incompatible_with\": [\"M1\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"The restlessness is generated at the circuit level: the switch perturbs the balance between direct and indirect pathway output in striato-thalamo-cortical loops, and the subjective urge is the cortical readout of a motor-loop prediction error, with the two components only loosely coupled.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Why subjective urge and observable motor restlessness can dissociate (one adjudicated separately from the other in some patients), and why the syndrome outlasts the pharmacological transient.\",\n      \"fails_to_explain\": \"Dose-response specificity to the switching schedule itself; the same circuit account would predict similar akathisia from any dopaminergic perturbation, not specifically from switch windows.\",\n      \"kills\": \"Ratings in which urge and motor components track each other tightly and both track the pharmacological transient, with no dissociation across patients or timepoints.\",\n      \"experiment_prediction\": \"Blinded adjudication would find urge and motor subscores diverging within patients and over time, and the longitudinal model would show urge leading motor output (or vice versa) rather than moving together; schedule effects would be diffuse across arms.\",\n      \"incompatible_with\": [\"M1\", \"M5\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"What is scored as akathisia is largely misclassified withdrawal-related dysphoric agitation; the syndrome label conflates two processes, and rescue medication use confounds the observed association between switching schedules and 'akathisia'.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Why the apparent schedule effect may be an artefact of rescue use and contemporaneous adjustment, and why separate adjudication of withdrawal and akathisia is needed at all.\",\n      \"fails_to_explain\": \"Motor-objective signs of akathisia observed in patients with no withdrawal symptoms, and why the syndrome responds differentially to specific agents in some reports.\",\n      \"kills\": \"Adjudicated akathisia that remains strongly schedule-dependent after withdrawal is separated out and rescue use is modelled longitudinally rather than adjusted away.\",\n      \"experiment_prediction\": \"The ITT schedule effect on adjudicated akathisia would shrink toward null once withdrawal is adjudicated separately and rescue use is handled with an explicit longitudinal causal model; withdrawal and akathisia ratings would be nearly collinear.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M5\",\n      \"statement\": \"Akathisia timing is governed by network-timing properties of the switching schedule itself: the interval structure between dose changes entrains oscillatory dynamics in cortico-striatal loops, so symptom periodicity follows the schedule calendar rather than drug levels.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Predicts symptom timing locked to the schedule's interval structure (e.g., symptom flares at fixed days post-switch) regardless of occupancy levels, which no receptor or homeostatic account predicts.\",\n      \"fails_to_explain\": \"The subjective urge component, and akathisia under constant dosing with no schedule structure.\",\n      \"kills\": \"Symptom timing that correlates with estimated occupancy or washout duration rather than with days-since-switch or interval length.\",\n      \"experiment_prediction\": \"The longitudinal model would show a periodic component in akathisia ratings aligned to schedule events across all arms, with rescue use clustering at those same phase points; withdrawal ratings would not share the periodicity.\",\n      \"incompatible_with\": [\"M1\", \"M2\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:05:27.705Z"
+}

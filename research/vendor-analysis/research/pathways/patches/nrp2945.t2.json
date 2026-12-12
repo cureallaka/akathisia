@@ -1,0 +1,978 @@
+{
+ "patch_version": "1.0",
+ "compound": "NRP2945",
+ "add_nodes": [
+  {
+   "id": "pn_ackr3",
+   "label": "ACKR3 / CXCR7 (atypical chemokine receptor 3)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P25106",
+   "xrefs": {
+    "HGNC": "23692",
+    "note": "second SDF-1/CXCL12 receptor"
+   },
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Candidate off-target: the endogenous ligand SDF-1/CXCL12 that NRP mimics binds ACKR3 with ~10-fold higher affinity than CXCR4; ACKR3 is a beta-arrestin-biased scavenger that shapes CXCL12 gradients and heteromerizes with CXCR4. Never tested with NRP2945. A plausible identity for the catalog's unnamed 'second chemokine receptor subunit' (more plausible than CCR3)."
+  },
+  {
+   "id": "pn_barr",
+   "label": "GRK6 / beta-arrestin-2",
+   "layer": 3,
+   "kind": "transducer",
+   "primary_id": "UniProt:P32121",
+   "xrefs": {
+    "note": "ARRB2; GRK6 phosphorylation of CXCR4 C-tail"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Desensitization transducer recruited to agonist-occupied CXCR4; extrapolated from generic CXCR4 regulation, not shown for NRP2945."
+  },
+  {
+   "id": "pn_desens",
+   "label": "CXCR4 desensitization / internalization / lysosomal downregulation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0002029",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Agonist-promoted PKC/GRK6 phosphorylation, AIP4 ubiquitination, endocytosis and lysosomal degradation of CXCR4; basis for possible tachyphylaxis with sustained agonism."
+  },
+  {
+   "id": "pn_tolerance",
+   "label": "Potential tolerance / tachyphylaxis (chronic dosing)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Theoretical only. Opposed by GAERS chronic data (PMID:28508994) where anti-seizure effect was SUSTAINED >=10 days after cessation, i.e., no tolerance observed."
+  },
+  {
+   "id": "pn_nmdar",
+   "label": "NMDA receptor (GluN1/GluN2) + L-type Ca2+ channel",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q05586",
+   "xrefs": {
+    "HGNC": "4584",
+    "note": "GRIN1; engaged indirectly via astrocytic glutamate"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Not a direct NRP2945 target; CXCR4 overactivation drives astrocytic glutamate release and NMDAR/L-type Ca2+ channel-dependent excitotoxicity at high ligand concentrations."
+  },
+  {
+   "id": "pn_ca_exc",
+   "label": "Excess intracellular Ca2+ influx (excitotoxic)",
+   "layer": 4,
+   "kind": "ion",
+   "primary_id": "ChEBI:29108",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Pathological Ca2+ overload, distinct from the transient survival-associated Ca2+ (n_ca)."
+  },
+  {
+   "id": "pn_p38",
+   "label": "p38 MAPK (MAPK14)",
+   "layer": 5,
+   "kind": "kinase",
+   "primary_id": "UniProt:Q16539",
+   "xrefs": {
+    "HGNC": "6876"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Stress kinase activated by neurotoxic/prolonged CXCR4 signaling; contrasts with the pro-survival ERK/Akt arm."
+  },
+  {
+   "id": "pn_excitotox",
+   "label": "Excitotoxicity / caspase-mediated apoptosis",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0097468",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Dose-/time-dependent OPPOSITE of the neuroprotection branch (n_survival/n_neuroprot)."
+  },
+  {
+   "id": "pn_neurotox",
+   "label": "Neurotoxicity / neuronal loss (high-concentration/prolonged)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Theoretical ceiling-of-dose harm. Mitigated by the fact NRP2945 reaches only picomolar brain levels, far below the nanomolar CXCL12 needed for neurotoxicity; rodent studies reported it 'devoid of adverse effects'."
+  },
+  {
+   "id": "pn_da",
+   "label": "Mesostriatal dopamine release ↑",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18243",
+   "xrefs": {
+    "note": "dopamine as transmitter level, L4"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "CXCR4 is expressed on substantia nigra/VTA dopaminergic neurons; its activation raises extracellular striatal dopamine."
+  },
+  {
+   "id": "pn_reward",
+   "label": "Reward / locomotor activation (abuse-related circuitry)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Implied neuropsychiatric consequence: CXCR4 activation facilitates psychostimulant reward/locomotion; CXCR4 antagonism (AMD3100) blocks cocaine/MDPV conditioned place preference. Untested for NRP2945; relevance uncertain given poor BBB penetration."
+  },
+  {
+   "id": "pn_amygdala",
+   "label": "Amygdala (central/basolateral) circuit",
+   "layer": 8,
+   "kind": "circuit",
+   "primary_id": "UBERON:0001876",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Site of CXCR4-mediated increases in neuronal excitability and glutamatergic transmission linked to anxiety."
+  },
+  {
+   "id": "pn_anxiety",
+   "label": "Anxiogenic potential (paradoxical)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0000739",
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Directional CONFLICT: CXCR4 activation in amygdala is anxiogenic in class studies, yet NRP2945 REDUCED anxiety-like behavior in the pilocarpine model (n_behav). Net effect likely context/dose/circuit-dependent."
+  },
+  {
+   "id": "pn_neurogenesis",
+   "label": "Adult hippocampal (dentate gyrus) neurogenesis",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0021542",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Tonic CXCR4 activation supports survival, migration and positioning of new granule neurons; dual-edged, as aberrant neurogenesis can be pro-epileptogenic."
+  },
+  {
+   "id": "pn_hormones",
+   "label": "Neuroendocrine modulation (AVP, HPG axis, pituitary GH/PRL/ACTH)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hypothalamic CXCR4 persists postnatally and modulates arginine-vasopressin release, GnRH-neuron biology and anterior-pituitary secretion; a possible off-target endocrine axis for a CXCR4 agonist, untested for NRP2945."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_nrp2945",
+   "target": "pn_ackr3",
+   "type": "agonist",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "CXCR4",
+    "note": "SDF-1 binds ACKR3 ~10x tighter than CXCR4"
+   },
+   "condition": {
+    "applies_when": "hypothesized off-target (SDF-1 mimicry)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "class inference from SDF-1/CXCL12 pharmacology",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No direct NRP2945 study. Basis: since NRP mimics SDF-1/CXCL12 (PMID:16860792), ACKR3/CXCR7 engagement is plausible; ACKR3 is beta-arrestin-biased and heteromerizes with CXCR4 (PMID:42026661; PMID:31092552). Possible identity of the catalog's unnamed 'second chemokine receptor subunit'."
+  },
+  {
+   "id": "p2",
+   "source": "n_cxcr4",
+   "target": "pn_barr",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sustained/repeated agonist occupancy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GRK6/PKC phosphorylation of CXCR4 C-tail",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293/leukocyte CXCR4 regulation",
+    "citations": [
+     {
+      "id": "PMID:30936203",
+      "title": "Heterologous Regulation of CXCR4 Lysosomal Trafficking",
+      "year": 2019
+     },
+     {
+      "id": null,
+      "title": "Characterization of a new WHIM syndrome mutant reveals mechanistic differences in regulation of the chemokine receptor CXCR4",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class pharmacology of CXCR4; applicability to NRP2945 extrapolated."
+  },
+  {
+   "id": "p3",
+   "source": "pn_barr",
+   "target": "pn_desens",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "prolonged agonism",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "AIP4 ubiquitination, clathrin endocytosis, lysosomal sorting",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "CXCR4-expressing cell lines",
+    "citations": [
+     {
+      "id": "PMID:9353342",
+      "title": "Regulation of Human Chemokine Receptors CXCR4. Role of Phosphorylation in Desensitization and Internalization",
+      "year": 1997
+     },
+     {
+      "id": "PMID:9348282",
+      "title": "Phorbol Esters and SDF-1 Induce Rapid Endocytosis and Down Modulation of the Chemokine Receptor CXCR4",
+      "year": 1997
+     },
+     {
+      "id": "PMID:30936203",
+      "title": "Heterologous Regulation of CXCR4 Lysosomal Trafficking",
+      "year": 2019
+     },
+     {
+      "id": null,
+      "title": "Discovery and characterization of novel small-molecule CXCR4 receptor agonists and antagonists",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Synthetic CXCR4 agonists (e.g., NUCC-390) also internalize the receptor, supporting that agonist peptides can trigger downregulation."
+  },
+  {
+   "id": "p4",
+   "source": "pn_desens",
+   "target": "n_cxcr4",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "tonic/chronic agonism",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "hippocampal/DG neurons; cell lines",
+    "citations": [
+     {
+      "id": "PMID:18434527",
+      "title": "Tonic Activation of CXC Chemokine Receptor 4 in Immature Granule Cells Supports Neurogenesis in the Adult Dentate Gyrus",
+      "year": 2008
+     },
+     {
+      "id": "PMID:9348282",
+      "title": "Phorbol Esters and SDF-1 Induce Rapid Endocytosis and Down Modulation of the Chemokine Receptor CXCR4",
+      "year": 1997
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Negative feedback: tonic endogenous SDF-1 downregulates CXCR4 protein in adult DG neurons; sustained agonist exposure can reduce available surface receptor."
+  },
+  {
+   "id": "p5",
+   "source": "pn_desens",
+   "target": "pn_tolerance",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No direct study. Basis: receptor downregulation could, in principle, blunt chronic efficacy; however this is NOT observed empirically — GAERS chronic dosing produced sustained, disease-modifying anti-seizure effects (PMID:28508994), arguing against clinically meaningful tolerance."
+  },
+  {
+   "id": "p6",
+   "source": "n_cxcr4",
+   "target": "pn_nmdar",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "neurotoxic CXCL12",
+    "value": "nanomolar",
+    "unit": "mol/L",
+    "assay": "cerebrocortical neuron toxicity",
+    "species": "rat/mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "HIGH (nanomolar) concentration / prolonged exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "astrocytic/microglial glutamate release (TNFalpha, prostaglandins)",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "cerebrocortical neuron-glia cultures",
+    "citations": [
+     {
+      "id": null,
+      "title": "CXCL12-induced neurotoxicity critically depends on NMDA receptor-gated and l-type Ca2+ channels upstream of p38 MAPK",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dose-switching: at physiologic/low concentrations CXCR4 is neuroprotective (n_survival); at high concentrations it is excitotoxic. NRP2945 brain exposure is picomolar, so this branch is likely not reached clinically."
+  },
+  {
+   "id": "p7",
+   "source": "pn_nmdar",
+   "target": "pn_ca_exc",
+   "type": "channel_open",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excitotoxic",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "cerebrocortical neurons",
+    "citations": [
+     {
+      "id": null,
+      "title": "CXCL12-induced neurotoxicity critically depends on NMDA receptor-gated and l-type Ca2+ channels upstream of p38 MAPK",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Blockade of NMDAR and L-type Ca2+ channels each prevent CXCL12 toxicity."
+  },
+  {
+   "id": "p8",
+   "source": "pn_ca_exc",
+   "target": "pn_p38",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excitotoxic",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "cerebrocortical neurons",
+    "citations": [
+     {
+      "id": null,
+      "title": "CXCL12-induced neurotoxicity critically depends on NMDA receptor-gated and l-type Ca2+ channels upstream of p38 MAPK",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": null
+  },
+  {
+   "id": "p9",
+   "source": "pn_p38",
+   "target": "pn_excitotox",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excitotoxic",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "cerebrocortical/hippocampal neurons",
+    "citations": [
+     {
+      "id": null,
+      "title": "CXCL12-induced neurotoxicity critically depends on NMDA receptor-gated and l-type Ca2+ channels upstream of p38 MAPK",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct p38 blockade abrogates CXCL12 neurotoxicity. A parallel prolonged-CXCR4 route modifies Kv2.1 to enhance apoptotic K+ efflux."
+  },
+  {
+   "id": "p10",
+   "source": "pn_excitotox",
+   "target": "pn_neurotox",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high-concentration/prolonged exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "neuronal cultures",
+    "citations": [
+     {
+      "id": null,
+      "title": "CXCL12-induced neurotoxicity critically depends on NMDA receptor-gated and l-type Ca2+ channels upstream of p38 MAPK",
+      "year": 2016
+     },
+     {
+      "id": "PMID:23223293",
+      "title": "Distinct Modifications in Kv2.1 Channel via Chemokine Receptor CXCR4 Regulate Neuronal Survival-Death Dynamics",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Theoretical adverse ceiling effect; not observed for NRP2945 at studied doses."
+  },
+  {
+   "id": "p11",
+   "source": "n_cxcr4",
+   "target": "pn_da",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "SDF-1",
+    "value": "10-50",
+    "unit": "nM (slice) / ng (in vivo)",
+    "assay": "patch clamp + striatal microdialysis",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "CXCR4 on nigral/VTA dopamine neurons",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "DA neuron depolarization and tonic-to-burst firing switch",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "substantia nigra slices + freely moving rats",
+    "citations": [
+     {
+      "id": "PMID:17509088",
+      "title": "The Chemokine Stromal Cell-Derived Factor-1/Cxcl12 Activates the Nigrostriatal Dopamine System",
+      "year": 2007
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Demonstrated for CXCR4/SDF-1; NRP2945 engagement extrapolated. Intranigral SDF-1 also induced contralateral circling (a motor output)."
+  },
+  {
+   "id": "p12",
+   "source": "pn_da",
+   "target": "pn_reward",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "mesolimbic dopamine elevation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "conditioned place preference, locomotor, 50-kHz USV assays",
+    "citations": [
+     {
+      "id": "PMID:27575003",
+      "title": "Chemokines and Cocaine: CXCR4 Receptor Antagonist AMD3100 Attenuates Cocaine Place Preference and Locomotor Stimulation in Rats",
+      "year": 2017
+     },
+     {
+      "id": "PMID:29550625",
+      "title": "Chemokines and 'Bath Salts': CXCR4 Receptor Antagonist Reduces Rewarding and Locomotor-Stimulant Effects of the Designer Cathinone MDPV in Rats",
+      "year": 2018
+     },
+     {
+      "id": null,
+      "title": "Interactions of neuroimmune signaling and glutamate plasticity in addiction",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "CXCR4 antagonism reduces psychostimulant reward; therefore CXCR4 agonism is a theoretical pro-reward/abuse-liability signal. Not studied for NRP2945; clinical relevance uncertain given low CNS exposure."
+  },
+  {
+   "id": "p13",
+   "source": "n_cxcr4",
+   "target": "pn_amygdala",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "CXCL12",
+    "value": "2",
+    "unit": "nM (active); 5 nM inactive",
+    "assay": "ex vivo amygdala slice excitability",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "central/basolateral amygdala",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "increased excitability of Late-Firing CeL and BLA neurons; enhanced glutamatergic sEPSC frequency",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "amygdala slice electrophysiology + in vivo microinjection",
+    "citations": [
+     {
+      "id": "PMID:38430337",
+      "title": "Activation of the CXCR4 Receptor by Chemokine CXCL12 Increases the Excitability of Neurons in the Rat Central Amygdala",
+      "year": 2024
+     },
+     {
+      "id": "PMID:26952745",
+      "title": "Systemic Inflammation Induces Anxiety Disorder Through CXCL12/CXCR4 Pathway",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Note concentration-dependence (2 nM active, 5 nM not)."
+  },
+  {
+   "id": "p14",
+   "source": "pn_amygdala",
+   "target": "pn_anxiety",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "amygdalar CXCR4 activation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "elevated plus maze / open field after intra-amygdala CXCL12",
+    "citations": [
+     {
+      "id": "PMID:26952745",
+      "title": "Systemic Inflammation Induces Anxiety Disorder Through CXCL12/CXCR4 Pathway",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Directional conflict with n_behav (NRP2945 reduced anxiety-like behavior in pilocarpine model); net effect likely context/dose-dependent (anxiogenic via amygdala glutamate vs. anxiolytic via enhanced GABAergic tone)."
+  },
+  {
+   "id": "p15",
+   "source": "n_cxcr4",
+   "target": "pn_neurogenesis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "tonic CXCR4 in subgranular-zone progenitors/immature granule neurons",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "adult dentate gyrus; AMD3100 infusion loss-of-function",
+    "citations": [
+     {
+      "id": "PMID:18434527",
+      "title": "Tonic Activation of CXC Chemokine Receptor 4 in Immature Granule Cells Supports Neurogenesis in the Adult Dentate Gyrus",
+      "year": 2008
+     },
+     {
+      "id": null,
+      "title": "CXCL12-mediated feedback from granule neurons regulates generation and positioning of new neurons in the dentate gyrus",
+      "year": 2018
+     },
+     {
+      "id": null,
+      "title": "Dynamics and function of CXCR4 in formation of the granule cell layer during hippocampal development",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Consistent with NRP's documented pro-proliferation/pro-differentiation activity (n_diff); dual-edged because aberrant DG neurogenesis can promote epileptogenesis."
+  },
+  {
+   "id": "p16",
+   "source": "pn_neurogenesis",
+   "target": "n_behav",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neurogenesis-dependent memory",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "novel-object recognition after AMD3100",
+    "citations": [
+     {
+      "id": "PMID:18434527",
+      "title": "Tonic Activation of CXC Chemokine Receptor 4 in Immature Granule Cells Supports Neurogenesis in the Adult Dentate Gyrus",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Chronic CXCR4 blockade impairs neurogenesis-dependent long-term memory; CXCR4 agonism is a plausible pro-cognitive route, aligning with NRP2945's attenuation of cognitive impairment in the pilocarpine model."
+  },
+  {
+   "id": "p17",
+   "source": "n_cxcr4",
+   "target": "pn_hormones",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "hypothalamic-pituitary CXCR4",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "hypothalamic AVP neurons, GnRH-neuron system, anterior pituitary (GH/PRL/ACTH cells)",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "hypothalamo-neurohypophyseal and pituitary expression/function studies",
+    "citations": [
+     {
+      "id": null,
+      "title": "Emerging Targets in Pituitary Adenomas: Role of the CXCL12/CXCR4-R7 System",
+      "year": 2014
+     },
+     {
+      "id": "PMID:16793890",
+      "title": "Stromal Cell-Derived Factor-1 (Chemokine C-X-C Motif Ligand 12) and Chemokine C-X-C Motif Receptor 4 Are Required for Migration of Gonadotropin-Releasing Hormone Neurons to the Forebrain",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": true,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Collapsed hypothalamic->pituitary cascade. A theoretical off-target neuroendocrine axis for a CXCR4 agonist (e.g., AVP release, HPG modulation); no hormone-level data exist for NRP2945, and low CNS exposure may limit relevance."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e4",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "CXCL12/CXCR4/CXCR7 Chemokine Axis in the Central Nervous System: Therapeutic Targets for Remyelination in Demyelinating Diseases",
+     "year": 2017
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "CXCL12/CXCR4/CXCR7 Chemokine Axis in the Central Nervous System: Therapeutic Targets for Remyelination in Demyelinating Diseases",
+     "year": 2017
+    },
+    {
+     "id": "PMID:10651866",
+     "title": "Differential Signalling of the Chemokine Receptor CXCR4 by Stromal Cell-Derived Factor 1 and the HIV Glycoprotein in Rat Neurons and Astrocytes",
+     "year": 2000
+    }
+   ],
+   "reason": "Gi/o coupling is now directly supported in rat neurons/astrocytes: SDF-1/CXCR4 chemotaxis and ERK activation are Pertussis-toxin-sensitive (Gi) and AMD3100-blocked.",
+   "citations": [
+    {
+     "id": "PMID:10651866",
+     "title": "Differential Signalling of the Chemokine Receptor CXCR4 by Stromal Cell-Derived Factor 1 and the HIV Glycoprotein in Rat Neurons and Astrocytes",
+     "year": 2000
+    }
+   ]
+  },
+  {
+   "target": "e3",
+   "field": "notes",
+   "from": "Unverified: literature names only CXCR4 and an unspecified 'second chemokine receptor subunit'. CCR3 is plausible by analogy (CCR3 activation also modulates neural progenitors) but not demonstrated for NRP2945.",
+   "to": "Still unverified (E0). CXCR4 is documented to heteromerize with CCR2, CCR5, CXCR3, alpha1-adrenergic, opioid receptors and ACKR3 (PMID:31092552), but NOT specifically with CCR3; ACKR3/CXCR7 is a more plausible 'second chemokine receptor subunit'. CCR3 remains an unconfirmed vendor claim.",
+   "reason": "New evidence characterizes CXCR4 heteromer partners; none is CCR3, weakening the catalog's specific CCR3 claim.",
+   "citations": [
+    {
+     "id": "PMID:31092552",
+     "title": "Context-Dependent Signaling of CXC Chemokine Receptor 4 and Atypical Chemokine Receptor 3",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "e13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:25481799",
+     "title": "Anticonvulsant Effect of Neural Regeneration Peptide 2945 on Pentylenetetrazol-Induced Seizures in Rats",
+     "year": 2015
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:25481799",
+     "title": "Anticonvulsant Effect of Neural Regeneration Peptide 2945 on Pentylenetetrazol-Induced Seizures in Rats",
+     "year": 2015
+    },
+    {
+     "id": "PMID:42069167",
+     "title": "CXCL12/CXCR4 Axis as a Modulator of Neurotransmission in Depression: A Neuroimmune Perspective",
+     "year": 2026
+    }
+   ],
+   "reason": "Adds class-level mechanistic support that CXCL12/CXCR4 signaling can enhance GABA synthesis, strengthening the (still inferred) receptor attribution of the GAD65 up-regulation.",
+   "citations": [
+    {
+     "id": "PMID:42069167",
+     "title": "CXCL12/CXCR4 Axis as a Modulator of Neurotransmission in Depression: A Neuroimmune Perspective",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Eastern-European peptide-bioregulator literature on NRP2945",
+   "detail": "Searched for NRP2945 / neural regeneration peptide in the context of Bulletin of Experimental Biology and Medicine, Advances in Gerontology and Neuroscience and Behavioral Physiology (Khavinson-type peptide bioregulators). Nothing found. NRP2945 is a Curonz (New Zealand/Australia) CAPS2-derived peptidomimetic, not an Eastern-bloc bioregulator; no translated Russian literature located."
+  },
+  {
+   "topic": "In-silico / molecular-docking of NRP2945 to CXCR4",
+   "detail": "Searched for computational docking of NRP2945 at CXCR4. None found. The only CendR-peptide/receptor docking retrieved (PMID:23462097) concerns NEUROPILIN-1, a different protein also abbreviated 'NRP'."
+  },
+  {
+   "topic": "'NRP' disambiguation",
+   "detail": "Multiple retrieved 'NRP' sources (neuropilin-1/2: semaphorin/VEGF co-receptors, CendR peptides, MS/ALS roles) are a DIFFERENT molecule and must not be conflated with the neural regeneration peptide NRP2945. No neuropilin edges were added to this graph."
+  },
+  {
+   "topic": "Identity of the 'second chemokine receptor subunit' / CCR3",
+   "detail": "Searched clinical-development reviews and chemokine-receptor literature; the second NRP2945 receptor is named only generically. No source confirms CCR3; ACKR3/CXCR7 added instead as the more plausible candidate (E6)."
+  },
+  {
+   "topic": "Pharmacovigilance, case reports, toxicology and vendor/forum adverse-effect reports for NRP2945",
+   "detail": "Searched for human adverse events, overdose, abuse and tox data. None found beyond 'well tolerated up to 25 ug/kg over 28 days' (Phase 1, sponsor-reported) and 'devoid of adverse effects' in rodents. No E0 vendor/forum adverse-effect claims were located to add."
+  },
+  {
+   "topic": "Human neurotransmitter / hormone-level and in-vivo expression data for NRP2945",
+   "detail": "Searched for human biomarker, neurotransmitter and endocrine data. Only an 'unspecified blood-based biomarker indicated target engagement' is reported; no measured GABA, glutamate, dopamine or pituitary-hormone levels in humans exist."
+  },
+  {
+   "topic": "Sleep / circadian and motor (akathisia, EPS, dyskinesia) effects",
+   "detail": "Searched CXCR4/CXCL12 and NRP2945 for sleep, circadian and extrapyramidal/motor effects. For NRP2945: none. For the class: only immune-cell circadian CXCR4 rhythms and fish diurnal CXCR4/CXCL12 (not CNS-behavioral); the nearest motor signal is SDF-1-induced contralateral circling via nigrostriatal dopamine (PMID:17509088), noted on edge p11."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

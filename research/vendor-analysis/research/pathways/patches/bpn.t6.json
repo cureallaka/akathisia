@@ -1,0 +1,287 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_sd_memory",
+   "label": "Protection against sleep-deprivation-induced memory impairment (pattern separation, object location)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Two independent mouse studies show zatolmilast (PDE4D) — like the PDE4B inhibitor A-33 — prevents sleep-deprivation-induced deficits in spatial pattern separation and object location memory. Distinct from the turn-2 'increased sleep duration' node; this is a cognitive-protection phenotype."
+  },
+  {
+   "id": "pn_serca2a",
+   "label": "SERCA2a Ca2+-ATPase function (restored, via PKA-phospholamban)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P16615",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "In diabetic cardiomyopathy PDE4D isoforms are upregulated; BPN14770 restores PKA phosphorylation of phospholamban (PLB), relieving SERCA2a inhibition. PLB collapsed into this node (not drawn separately)."
+  },
+  {
+   "id": "pn_cardiac_contractility",
+   "label": "Cardiac contractile function (improved)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "BPN14770 improved cardiac contractile function in a diabetic cardiomyopathy model, phenocopying genetic PDE4D deletion."
+  },
+  {
+   "id": "pn_diabetic_cm",
+   "label": "Diabetic cardiomyopathy (investigational indication)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Novel peripheral/cardiac therapeutic arm distinct from the CNS cognition/FXS program; animal proof-of-concept only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p17",
+   "source": "n_pka",
+   "target": "pn_serca2a",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cardiomyocyte, diabetic cardiomyopathy (upregulated PDE4D)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "PKA phosphorylation of phospholamban (PLB), relieving SERCA2a inhibition",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "diabetic cardiomyopathy model; PDE4D-deletion comparator",
+    "citations": [
+     {
+      "id": "PMID:39662482",
+      "title": "Inhibition of the upregulated phosphodiesterase 4D isoforms improves SERCA2a function in diabetic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": true,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct BPN14770 study. Collapses PDE4D inhibition -> cAMP -> PKA -> PLB-Ser16 phosphorylation -> SERCA2a disinhibition in cardiomyocytes."
+  },
+  {
+   "id": "p18",
+   "source": "pn_serca2a",
+   "target": "pn_cardiac_contractility",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic cardiomyopathy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "diabetic cardiomyopathy model",
+    "citations": [
+     {
+      "id": "PMID:39662482",
+      "title": "Inhibition of the upregulated phosphodiesterase 4D isoforms improves SERCA2a function in diabetic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restored SERCA2a Ca2+ reuptake improves cardiomyocyte contractile function."
+  },
+  {
+   "id": "p19",
+   "source": "pn_cardiac_contractility",
+   "target": "pn_diabetic_cm",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic cardiomyopathy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "diabetic cardiomyopathy model",
+    "citations": [
+     {
+      "id": "PMID:39662482",
+      "title": "Inhibition of the upregulated phosphodiesterase 4D isoforms improves SERCA2a function in diabetic cardiomyopathy",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Investigational cardiac indication based on animal proof-of-concept."
+  },
+  {
+   "id": "p20",
+   "source": "n_bdnf",
+   "target": "pn_sd_memory",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sleep deprivation; drug given at start/middle of SD period",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "sleep-deprivation + spatial pattern separation / object location memory tasks",
+    "citations": [
+     {
+      "id": "PMID:38056709",
+      "title": "Treatment with the selective PDE4B inhibitor A-33 or PDE4D inhibitor zatolmilast prevents sleep deprivation-induced deficits in spatial pattern separation",
+      "year": 2024
+     },
+     {
+      "id": "PMID:40490297",
+      "title": "Individual contribution of PDE4B and PDE4D subfamilies to the prevention of object location memory impairments induced by sleep deprivation",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": true,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Two direct zatolmilast studies. Collapses cAMP/PKA/CREB-BDNF -> hippocampal plasticity -> protection of SD-sensitive memory. Compound-specific confirmation of pro-cognitive effect under a stressor."
+  }
+ ],
+ "revise": [],
+ "retract": [
+  {
+   "target": "p10",
+   "reason": "Directly contradicted for the compound: a head-to-head mouse study found zatolmilast (PDE4D) had NO anti-neuroinflammatory effect against LPS in vitro or in vivo, unlike roflumilast. The turn-2 class-level inferred edge (cAMP -> reduced neuroinflammation) does not hold for BPN14770.",
+   "citations": [
+    {
+     "id": "PMID:37525115",
+     "title": "Differential effects of two phosphodiesterase 4 inhibitors against lipopolysaccharide-induced neuroinflammation in mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p11",
+   "reason": "Downstream of the retracted p10 (reduced neuroinflammation -> survival). With no anti-neuroinflammatory effect demonstrated for BPN14770, the inferred survival link via this route is unsupported.",
+   "citations": [
+    {
+     "id": "PMID:37525115",
+     "title": "Differential effects of two phosphodiesterase 4 inhibitors against lipopolysaccharide-induced neuroinflammation in mice",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "pn_neuroinflam",
+   "reason": "Node is orphaned once p10/p11 are retracted, and the direct compound-specific study shows zatolmilast lacks the anti-neuroinflammatory class effect; removing it prevents a misleading dangling branch. Negative finding recorded in verdicts and searched_not_found. Also keeps total at the 40-node cap after adding the cardiac and SD-memory nodes.",
+   "citations": [
+    {
+     "id": "PMID:37525115",
+     "title": "Differential effects of two phosphodiesterase 4 inhibitors against lipopolysaccharide-induced neuroinflammation in mice",
+     "year": 2023
+    }
+   ]
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Anti-neuroinflammatory activity of BPN14770 (correction to prior class-level assumption)",
+   "detail": "Turn-2 added a class-inferred edge (p10) suggesting cAMP elevation reduces microglial neuroinflammation. A direct head-to-head mouse LPS study (PMID:37525115) shows zatolmilast, unlike roflumilast, has NO anti-neuroinflammatory effect in vitro or in vivo. This is now a documented negative for the compound; p10/p11 and the pn_neuroinflam node retracted."
+  },
+  {
+   "topic": "BPN14770 CNS PDE4D target engagement in primate (confirmatory, no new edge)",
+   "detail": "PMID:32212718 uses BPN14770 only as a selective-PDE4D pharmacological challenge to validate PET radioligands ([11C]T1660/[11C]T1650) in monkey brain. Confirms CNS PDE4D engagement already represented by the primary target edge; no new or revised edge warranted."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "37525115",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct compound study: zatolmilast showed NO anti-neuroinflammatory effect against LPS in vitro/in vivo (contrast with roflumilast). Contradicts the turn-2 class-inferred neuroinflammation branch; retracted p10, p11 and the pn_neuroinflam node."
+  },
+  {
+   "pmid": "38056709",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct zatolmilast animal study — prevents sleep-deprivation-induced deficits in spatial pattern separation. Supports new E3 cognitive-protection phenotype node (pn_sd_memory, edge p20)."
+  },
+  {
+   "pmid": "41155624",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review, not primary evidence. FXS efficacy of BPN14770 is already represented; reviews do not create or upgrade edges."
+  },
+  {
+   "pmid": "32212718",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "BPN14770 used only as a selective-PDE4D pharmacological challenge to validate PET radioligands in monkey brain. Confirms existing CNS PDE4D target engagement; adds no new mechanism, and existing primary edge's citation list cannot be safely revised without its exact current value."
+  },
+  {
+   "pmid": "40490297",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct zatolmilast animal study — protects against sleep-deprivation-induced object location memory impairment. Co-cited with PMID:38056709 on the new pn_sd_memory edge (p20)."
+  },
+  {
+   "pmid": "39662482",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct compound study: BPN14770 restores PKA-phospholamban phosphorylation and SERCA2a function, improving contractility in diabetic cardiomyopathy. Supports a new peripheral/cardiac branch (pn_serca2a, pn_cardiac_contractility, pn_diabetic_cm; edges p17–p19)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

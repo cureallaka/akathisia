@@ -1,0 +1,179 @@
+{
+ "patch_version": "1.0",
+ "compound": "2-BFI (2-(2-benzofuranyl)-2-imidazoline)",
+ "revise": [
+  {
+   "target": "e19",
+   "field": "target",
+   "from": "ho1",
+   "to": "pn_ho1",
+   "reason": "Validator flagged unknown node 'ho1'. HO-1 was referenced as an edge endpoint but never declared as a node; adding pn_ho1 (see add_nodes) and repointing this edge to it.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Treatment With 2-BFI Attenuated Spinal Cord Injury by Inhibiting Oxidative Stress and Neuronal Apoptosis via the Nrf2 Signaling Pathway",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "source",
+   "from": "ho1",
+   "to": "pn_ho1",
+   "reason": "Same schema fix: repoint e20's source to the newly declared pn_ho1 node.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Treatment With 2-BFI Attenuated Spinal Cord Injury by Inhibiting Oxidative Stress and Neuronal Apoptosis via the Nrf2 Signaling Pathway",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p30",
+   "field": "condition.applies_when",
+   "from": "ACUTE single dose",
+   "to": "ACUTE single dose (hours); transient pro-apoptotic Fas/FADD rise attributed to acute dopamine release — opposite of the chronic/injury net anti-apoptotic effect (e16/e24/p31)",
+   "reason": "Sharpen the time-course condition so the acute pro-apoptotic FADD edge no longer reads as contradicting the chronic anti-apoptotic edges on the same pathway.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Chronic treatment with selective I2-imidazoline receptor ligands decreases the content of pro-apoptotic markers in rat brain",
+     "year": 2013
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [
+  {
+   "id": "pn_ho1",
+   "label": "Heme oxygenase-1 (HO-1 / HMOX1)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P09601",
+   "xrefs": {
+    "HGNC": "HMOX1"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Nrf2 target induced by 2-BFI in SCI; antioxidant effector upstream of reduced oxidative stress. Added to resolve the dangling 'ho1' endpoint flagged by the validator."
+  }
+ ],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e8",
+   "e9",
+   "e16",
+   "e24",
+   "e33",
+   "e36",
+   "e40",
+   "e41",
+   "e44",
+   "e49",
+   "e50",
+   "e52",
+   "p35",
+   "p37"
+  ],
+  "secondary": [
+   "e2",
+   "e3",
+   "e5",
+   "e7",
+   "e10",
+   "e13",
+   "e14",
+   "e15",
+   "e17",
+   "e18",
+   "e19",
+   "e20",
+   "e22",
+   "e23",
+   "e25",
+   "e27",
+   "e28",
+   "e29",
+   "e30",
+   "e32",
+   "e35",
+   "e37",
+   "e38",
+   "e39",
+   "e42",
+   "e43",
+   "e45",
+   "e48",
+   "e53",
+   "p17",
+   "p32",
+   "p33",
+   "p34",
+   "p36",
+   "p38",
+   "p39"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p11",
+    "p12",
+    "e31"
+   ],
+   "resolution": "GFAP direction paradox is genuine and context-dependent, not an error: chronic I2 ligand dosing UPregulates astrocyte GFAP in NAIVE brain (p11; correlated with I2 density, a direct physiological glial role), whereas 2-BFI DOWNregulates GFAP/astrogliosis in INJURY/pain models where astrocyte activation is pathological (p12, e31). Kept all three edges, separated by condition.applies_when (naive-chronic vs injury); both demoted to minor for legibility. Citations: PMID:29366977 (injury) and the 1994/1995 chronic-naive GFAP studies.",
+   "citations": [
+    {
+     "id": "PMID:29366977",
+     "title": "The Imidazoline I2 Receptor Agonist 2-BFI Attenuates Hypersensitivity and Spinal Neuroinflammation in a Rat Model of Neuropathic Pain",
+     "year": 2018
+    },
+    {
+     "id": null,
+     "title": "The Effects of Chronic Imidazoline Drug Treatment on Glial Fibrillary Acidic Protein Concentrations in Rat Brain",
+     "year": 1994
+    }
+   ]
+  },
+  {
+   "edges": [
+    "p30",
+    "p31",
+    "e16",
+    "e24"
+   ],
+   "resolution": "FADD/apoptosis time-course paradox reconciled by condition separation: a single ACUTE 2-BFI dose transiently INCREASES Fas/FADD (p30, pro-apoptotic, attributed to acute dopamine release), while CHRONIC dosing DECREASES FADD/caspase-8 and increases Bcl-2 (p31, e16, e24), yielding a net anti-apoptotic effect in injury models. Sharpened p30's condition; no sign changes. All remain, with the anti-apoptotic chronic edges in the primary/secondary core and the acute pro-apoptotic edge as minor.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Chronic treatment with selective I2-imidazoline receptor ligands decreases the content of pro-apoptotic markers in rat brain",
+     "year": 2013
+    }
+   ]
+  },
+  {
+   "edges": [
+    "e12",
+    "p14",
+    "p15"
+   ],
+   "resolution": "No true contradiction on ROS: MAO-A inhibition lowers amine-oxidation-derived H2O2 (e12) and 2-BFI also suppresses microglial NOX2 (p14), which independently lowers ROS (p15). Both arms act in the same (ROS-lowering) direction for 2-BFI; retained with e12/p15 as minor and p14 as secondary.",
+   "citations": [
+    {
+     "id": "PMID:34175385",
+     "title": "The 2-(2-Benzofuranyl)-2-Imidazoline Provides Neuroprotection Against Focal Cerebral Ischemia-Reperfusion Injury in Diabetic Rats: Influence of Microglia and Possible Mechanisms of Action",
+     "year": 2021
+    }
+   ]
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

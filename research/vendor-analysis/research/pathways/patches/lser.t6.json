@@ -1,0 +1,502 @@
+{
+ "patch_version": "1.0",
+ "compound": "L-Serine",
+ "add_nodes": [
+  {
+   "id": "pn_noncanonical_nmdar",
+   "label": "Non-canonical / hyperpolarization-active NMDARs (HA-NMDARs), NAcore",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "A functionally distinct NMDAR population active at hyperpolarized potentials in nucleus accumbens core that drives aversion-resistant (compulsion-like) alcohol drinking. D-serine paradoxically INHIBITS these receptors even though it activates canonical NMDARs — opposite sign to its co-agonist action. Related non-ionotropic NMDAR signaling is also inhibited by saturating D-serine."
+  },
+  {
+   "id": "pn_pyruvate",
+   "label": "Pyruvate (serine β-elimination product)",
+   "layer": 1,
+   "kind": "metabolite",
+   "primary_id": "ChEBI:15361",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Serine racemase (SRR) catalyzes β-elimination of L-serine to pyruvate + ammonia MORE efficiently than racemization (kcat/Km β-elim:rac ~3.6-4:1). Distinct metabolic fate of L-serine, separate from the PKM2/one-carbon route already in the graph."
+  },
+  {
+   "id": "pn_compulsive_alcohol",
+   "label": "Alcohol use disorder — reduction of compulsion-like (aversion-resistant) drinking",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0007079",
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "D-serine (and D-cycloserine) selectively reduce quinine-resistant alcohol intake without affecting normal alcohol-only or saccharin consumption; sodium benzoate co-dosing lets subthreshold D-serine achieve the effect. Preclinical (rat) only; L-serine itself untested for AUD."
+  },
+  {
+   "id": "pn_reward",
+   "label": "Reward / motivation / psychostimulant sensitivity",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "D-serine availability is permissive for the rewarding (ICSS threshold-lowering) and stimulant effects of cocaine; SR-KO mice (no D-serine) show blunted cocaine reward and blunted cocaine-evoked NAc dopamine/glutamate release. Bears on comorbid schizophrenia-substance abuse."
+  },
+  {
+   "id": "pn_corpus_cavernosum",
+   "label": "Corpus cavernosum / cavernosal (NANC) nerves",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0002334",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "SRR and D-serine expressed in cavernosal nerve membranes (RT-PCR, western blot, immunogold EM); peripheral NMDAR-bearing tissue."
+  },
+  {
+   "id": "pn_erectile",
+   "label": "Penile erection / neurogenic (NANC) cavernosal relaxation",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "D-serine enhances non-adrenergic non-cholinergic neurogenic relaxation of isolated rat corpus cavernosum; blocked by NMDAR antagonists (ketamine, MK-801, ifenprodil). Proposed as a potential target for erectile dysfunction; ex vivo only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p60",
+   "source": "n_dser",
+   "target": "pn_noncanonical_nmdar",
+   "type": "antagonist",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "canonical synaptic NMDARs (which D-serine activates)",
+    "note": "D-serine inhibits NMDARs active at hyperpolarized potentials / non-ionotropic signaling while acting as co-agonist at canonical NMDARs"
+   },
+   "condition": {
+    "applies_when": "nucleus accumbens core; hyperpolarized potentials; compulsion-like alcohol drinking",
+    "route": "systemic or intra-NAcore",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "NAcore slice optogenetic EPSCs + in vivo behavior",
+    "citations": [
+     {
+      "id": "PMID:25801502",
+      "title": "D-Serine and D-Cycloserine Reduce Compulsive Alcohol Intake in Rats",
+      "year": 2015
+     },
+     {
+      "id": "PMID:31251994",
+      "title": "A Novel NMDA Receptor-Based Intervention to Suppress Compulsion-Like Alcohol Drinking",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical opposite-sign action to the canonical D-serine->NMDAR co-agonism already in the graph; separated by site/voltage condition."
+  },
+  {
+   "id": "p61",
+   "source": "pn_noncanonical_nmdar",
+   "target": "pn_compulsive_alcohol",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "quinine-free alcohol / saccharin (unaffected)",
+    "note": "selective for aversion-resistant intake"
+   },
+   "condition": {
+    "applies_when": "aversion-resistant (quinine-adulterated) alcohol drinking",
+    "route": "systemic; subthreshold D-serine + sodium benzoate",
+    "dose_threshold": null
+   },
+   "via": "inhibition of HA-NMDARs reduces mPFC-NAcore drive",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "two-bottle / quinine-adulteration compulsion model",
+    "citations": [
+     {
+      "id": "PMID:25801502",
+      "title": "D-Serine and D-Cycloserine Reduce Compulsive Alcohol Intake in Rats",
+      "year": 2015
+     },
+     {
+      "id": "PMID:31251994",
+      "title": "A Novel NMDA Receptor-Based Intervention to Suppress Compulsion-Like Alcohol Drinking",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Addresses the compulsivity gap flagged in the turn-2 searched_not_found; compound is the D-serine metabolite, not L-serine directly."
+  },
+  {
+   "id": "p62",
+   "source": "n_dser",
+   "target": "pn_reward",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cocaine reward/motivation; NMDAR co-agonist sufficiency",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NAc dopamine and glutamate release (NMDAR co-agonism)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "SR-KO; intracranial self-stimulation + in vivo microdialysis",
+    "citations": [
+     {
+      "id": "PMID:29168271",
+      "title": "N-Methyl-D-Aspartate Receptor Co-Agonist Availability Affects Behavioral and Neurochemical Responses to Cocaine: Insights Into Comorbid Schizophrenia and Substance Abuse",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "SR-KO (no D-serine) blunts cocaine reward and cocaine-evoked NAc DA/glutamate; implies D-serine sufficiency is permissive for psychostimulant reward. Links to existing pn_nac node (reward circuit)."
+  },
+  {
+   "id": "p63",
+   "source": "n_dser",
+   "target": "pn_corpus_cavernosum",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "peripheral cavernosal nerves",
+    "route": "ex vivo organ bath",
+    "dose_threshold": null
+   },
+   "via": "NMDAR activation (blocked by ketamine, MK-801, ifenprodil)",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "isolated corpus cavernosum organ bath + expression (RT-PCR/WB/immunogold)",
+    "citations": [
+     {
+      "id": "PMID:20170643",
+      "title": "D-Serine Modulates Neurogenic Relaxation in Rat Corpus Cavernosum",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "First peripheral (non-CNS) NMDAR-mediated action added; expands beyond the kidney/gut peripheral roles."
+  },
+  {
+   "id": "p64",
+   "source": "pn_corpus_cavernosum",
+   "target": "pn_erectile",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "NANC neurogenic stimulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "enhanced non-adrenergic non-cholinergic relaxation",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "cavernosal strip relaxation",
+    "citations": [
+     {
+      "id": "PMID:20170643",
+      "title": "D-Serine Modulates Neurogenic Relaxation in Rat Corpus Cavernosum",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Authors propose a potential therapeutic avenue for impotence; ex vivo evidence only."
+  },
+  {
+   "id": "p65",
+   "source": "n_lser",
+   "target": "pn_pyruvate",
+   "type": "metabolized_to",
+   "sign": 1,
+   "quant": {
+    "metric": "kcat/Km ratio (β-elimination : racemization)",
+    "value": "~3.6-4 : 1",
+    "unit": "ratio",
+    "assay": "human SRR enzymology (13C/2H NMR)",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "racemization to D-serine",
+    "note": "SRR β-eliminates L-serine to pyruvate more efficiently than it racemizes it"
+   },
+   "condition": {
+    "applies_when": "colorectal cancer cells (high SRR)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "serine racemase (SRR) β-elimination",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "recombinant hSR enzymology + CRC cells",
+    "citations": [
+     {
+      "id": "PMID:32694681",
+      "title": "Serine racemase enhances growth of colorectal cancer by producing pyruvate from serine",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Metabolic route distinct from the PKM2/one-carbon branch; same enzyme (SRR) that makes D-serine also diverts L-serine to pyruvate."
+  },
+  {
+   "id": "p66",
+   "source": "pn_pyruvate",
+   "target": "pn_tumor",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "colorectal cancer",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "acetyl-CoA -> TCA flux + histone H3K27 acetylation -> anti-apoptosis; maintained mitochondrial mass/ROS",
+   "evidence": {
+    "grade": "E3",
+    "species": "human/mouse",
+    "system": "CRC cell lines + xenograft",
+    "citations": [
+     {
+      "id": "PMID:32694681",
+      "title": "Serine racemase enhances growth of colorectal cancer by producing pyruvate from serine",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a serine->pyruvate->acetyl-CoA/histone-acetylation anti-apoptotic arm to the existing tumor-growth ('serine addiction') node."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_srr",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Accelerated identification of serine racemase inhibitor from Centella asiatica",
+     "year": 2020
+    },
+    {
+     "id": null,
+     "title": "Information-Rich, Dual Function 13C/2H-Isotopic Crosstalk NMR Assay for Human Serine Racemase (hSR)...",
+     "year": 2023
+    },
+    {
+     "id": "PMID:20966073",
+     "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+     "year": 2010
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:11054547",
+     "title": "Human serine racemase: moleular cloning, genomic organization and functional analysis",
+     "year": 2000
+    },
+    {
+     "id": null,
+     "title": "Accelerated identification of serine racemase inhibitor from Centella asiatica",
+     "year": 2020
+    },
+    {
+     "id": null,
+     "title": "Information-Rich, Dual Function 13C/2H-Isotopic Crosstalk NMR Assay for Human Serine Racemase (hSR) Provides a PLP Enzyme 'Partitioning Fingerprint' and Reveals Disparate Chemotypes for hSR Inhibition",
+     "year": 2023
+    },
+    {
+     "id": "PMID:20966073",
+     "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+     "year": 2010
+    }
+   ],
+   "reason": "Adds the foundational human serine racemase cloning/functional-expression paper directly demonstrating that hSR converts L-serine to D-serine, and completes the previously truncated JACS title.",
+   "citations": [
+    {
+     "id": "PMID:11054547",
+     "title": "Human serine racemase: moleular cloning, genomic organization and functional analysis",
+     "year": 2000
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Compulsivity for L-serine (correction of turn-2 negative)",
+   "detail": "The turn-2 searched_not_found stated no compulsivity data exist for the compound. This is now partially corrected: the active metabolite D-serine selectively reduces compulsion-like (aversion-resistant) alcohol drinking in rats via inhibition of non-canonical HA-NMDARs (PMID:25801502, PMID:31251994). Still no data for L-serine itself and none in classic OCD paradigms; akathisia/EPS/dyskinesia remain unreported."
+  },
+  {
+   "topic": "L-serine and monoamine/glutamate set-shifting in anorexia nervosa",
+   "detail": "PMID:20576166 measures serum L-serine/D-serine as correlates of set-shifting in anorexia nervosa; observational association with no L-serine administration, so no directional edge is supportable."
+  },
+  {
+   "topic": "L-serine regulation of serine-synthesis enzymes (PHGDH/PRMT1/FBXO7)",
+   "detail": "PMID:38839752 concerns FBXO7-PRMT1-PHGDH control of endogenous serine SYNTHESIS in hepatocellular carcinoma, not an effect of exogenous L-serine; no compound edge added."
+  },
+  {
+   "topic": "GluR1 serine-845 phosphorylation as an L-serine effect",
+   "detail": "PMID:24520403 (Radix Polygalae) refers to the GluA1 Ser845 phosphosite, not the compound L-serine; rejected as off-compound."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:25801502",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat (E3): systemic and intra-NAcore D-serine (and D-cycloserine) selectively reduce aversion-resistant alcohol drinking by inhibiting hyperpolarization-active NMDARs (slice ephys confirmed). Supports new nodes pn_noncanonical_nmdar/pn_compulsive_alcohol and edges p60-p61."
+  },
+  {
+   "pmid": "PMID:32694681",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Compound-specific metabolic route (E3/E4): serine racemase β-eliminates L-serine to pyruvate, fueling colorectal-cancer growth (corroborated by retrieved hSR enzymology [JACS] and serine-metabolism reviews). Supports pn_pyruvate node and edges p65-p66."
+  },
+  {
+   "pmid": "PMID:31251994",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat (E3): subthreshold D-serine + sodium benzoate suppresses compulsion-like alcohol drinking via non-canonical NMDAR inhibition. Co-supports p60-p61."
+  },
+  {
+   "pmid": "PMID:29168271",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Mouse (E3): SR-KO (no D-serine) blunts cocaine reward (ICSS) and cocaine-evoked NAc dopamine/glutamate release, showing D-serine availability modulates reward/motivation. Supports pn_reward node and edge p62."
+  },
+  {
+   "pmid": "PMID:20576166",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Observational serum amino-acid association with set-shifting in anorexia nervosa; L-serine measured, not administered. No supportable edge."
+  },
+  {
+   "pmid": "PMID:29413527",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of serine racemase in brain disorders; reviews are not primary evidence per grading rules."
+  },
+  {
+   "pmid": "PMID:38839752",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns FBXO7/PRMT1/PHGDH regulation of endogenous serine synthesis in HCC, not an effect of exogenous L-serine. Off-topic for the compound."
+  },
+  {
+   "pmid": "PMID:24520403",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Serine' here is the GluA1 Ser845 phosphorylation site; the intervention is Radix Polygalae extract, not L-serine. Results do not transfer."
+  },
+  {
+   "pmid": "PMID:20170643",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat ex vivo (E4): D-serine enhances NANC neurogenic relaxation of corpus cavernosum via NMDARs (antagonist-blocked), with SRR/D-serine expression demonstrated. Supports peripheral nodes pn_corpus_cavernosum/pn_erectile and edges p63-p64."
+  },
+  {
+   "pmid": "PMID:11054547",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Foundational cloning/functional analysis of human serine racemase converting L-serine to D-serine; added as a citation strengthening existing edge e_srr."
+  },
+  {
+   "pmid": "PMID:29481900",
+   "used": false,
+   "access": "title_only",
+   "reason": "Striatal desensitization markers in TS/OCD-like transgenic mice; no L-serine administration and compound role unclear from title. Rejected."
+  },
+  {
+   "pmid": "PMID:40680136",
+   "used": false,
+   "access": "title_only",
+   "reason": "Labeled a review (Sci Adv) on D-serine and intestinal ROS after sleep deprivation; reviews are not primary evidence, and the role described is endogenous, not exogenous L-serine. Rejected."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

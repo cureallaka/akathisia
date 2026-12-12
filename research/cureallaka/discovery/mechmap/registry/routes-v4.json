@@ -1,0 +1,128 @@
+{
+ "gate": {
+  "basis_file": "runs/P3A/gate.json",
+  "basis_sha256": {
+   "registry/gate-v2.json": "d3140d4b83f1cf45feb6f7c37f09049d71150b91afce44d11bbf0e830848e8de",
+   "registry/routes-v3.json": "395055e2645b6b7392da43710012504412f3bfc78b17e49134ee3aa9aef2761b",
+   "registry/va-v5.json": "65ac42b8b2a775802d916c062ef1e1cffaebb1dc7c53b2fb7c83bcd30bcf7a0c",
+   "runs/P3A/calibration-frame-v5.json": "380005a3b0f425a6d797c9d6e15635e246641293473902e338fb53bab60a4fa6",
+   "runs/P3A/calibration-sc-v5.jsonl": "fcc701af264a0af270c602cd79e7bc8d60c028a38664c904397eab29efb8d703",
+   "runs/P3A/sc-calibration-v5/verdicts.jsonl": "c4dd5f2153ee00052fc0e799e9d8ebd2e05d075874ce38dbac95289dc3500e3f"
+  },
+  "basis_value": {
+   "TF1": 0.8611,
+   "TF2": 1.0,
+   "catch_per_type": {
+    "DIR": 1.0,
+    "ENT": 1.0,
+    "SIGN": 1.0,
+    "SITE": 1.0
+   },
+   "checks": {
+    "TF1": true,
+    "TF2": true,
+    "complete": true,
+    "drawn_as_registered": true,
+    "per_type": true
+   }
+  },
+  "previous": {
+   "basis_file": "runs/P2D/metrics.json",
+   "basis_value": {
+    "TF1": 0.6667,
+    "TF2": 1.0,
+    "calibration_v4": "FAIL",
+    "catch_per_type": {
+     "DIR": 1.0,
+     "ENT": 1.0,
+     "SIGN": 1.0,
+     "SITE": 1.0
+    }
+   },
+   "state": "CLOSED"
+  },
+  "rule": "registry/gate-v2.json",
+  "state": "OPEN"
+ },
+ "next_version": "P5 reads the latest version",
+ "routes": [
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2B/chembl-check.json",
+    "basis_value": {
+     "all_confirmed": true,
+     "statements_checked": 353
+    },
+    "state": "TRAVERSE"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R1-ChEMBL",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2C/uniprot-ca-check.json",
+    "basis_value": {
+     "mismatch_count": 0,
+     "statements_checked": 18
+    },
+    "state": "TRAVERSE"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R1-UniProt-CA",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "runs/P2D/metrics.json",
+   "basis_value": {
+    "floor": 0.9,
+    "gate": "CLOSED",
+    "precision": 0.433,
+    "state": "COMPLETE",
+    "wilson95": [
+     0.3388,
+     0.5323
+    ]
+   },
+   "route": "R1-SIGNOR",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "runs/P2B/metrics.json",
+    "basis_value": {
+     "R2-V1": 0.4733,
+     "R2-V2": 0.3
+    },
+    "state": "GATED"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R2",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "registry/routes-v2.json",
+   "basis_value": {
+    "basis_file": "registry/routes-v1.json",
+    "basis_value": null,
+    "state": "GATED"
+   },
+   "note": "P6: as routes-v2.json (not re-measured in P2d)",
+   "route": "R3",
+   "state": "GATED"
+  }
+ ],
+ "routes_note": "copied from routes-v3.json (P3a measures no route)",
+ "rule": {
+  "GATED": "a statement of the route enters a path only after the statement-check panel, under a passing calibration, has cleared it",
+  "PENDING": "not traversed until its measurement is registered and run",
+  "TRAVERSE": "statements of the route are traversed in bulk (verification V1-V3 and templates-v3 rules still apply)"
+ },
+ "schema": "mechmap/routes/v4",
+ "spec": "SPEC.md §8 V-A and §17 (v1.5); HANDOFF-2026-10-06b P2",
+ "status": "GENERATED (P3a; tools/p3a_report.py from runs/P3A/gate.json)",
+ "supersedes": "routes-v3.json"
+}

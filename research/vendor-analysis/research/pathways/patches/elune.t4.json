@@ -1,0 +1,151 @@
+{
+ "patch_version": "1.0",
+ "compound": "Elunetirom",
+ "revise": [
+  {
+   "target": "e_tx_hcn2",
+   "field": "evidence.grade",
+   "from": "E3",
+   "to": "E6",
+   "reason": "The cited title 'Resistance to thyroid hormone induced tachycardia in RTHα syndrome' cannot be confirmed in PubMed/Crossref by ID or exact title, and no substitute primary source for TRE-driven HCN2/HCN4/Myh7 induction could be verified. Downgraded rather than left on an unverifiable E3 citation.",
+   "citations": []
+  },
+  {
+   "target": "e_tx_hcn2",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Converted to an inferred edge consistent with the E6 downgrade.",
+   "citations": []
+  },
+  {
+   "target": "e_tx_hcn2",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Resistance to thyroid hormone induced tachycardia in RTHα syndrome",
+     "year": 2023
+    }
+   ],
+   "to": [],
+   "reason": "Removed unverifiable citation; E6/inferred edge is valid with empty citations when notes explain the basis.",
+   "citations": []
+  },
+  {
+   "target": "e_tx_hcn2",
+   "field": "notes",
+   "from": "",
+   "to": "Inferred: cardiac pacemaker (HCN2/HCN4) and Myh7 genes are classically TRα-dependent positive T3 targets, so a TRβ-selective agonist is expected to induce them minimally; retained as an E6 mechanistic inference because no verifiable primary citation for the specific HCN2 induction edge was found.",
+   "reason": "E6/inferred edges must name the mechanistic basis in notes.",
+   "citations": []
+  },
+  {
+   "target": "e_tra_cardiac",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Resistance to thyroid hormone induced tachycardia in RTHα syndrome",
+     "year": 2023
+    },
+    {
+     "id": "PMID:10965874",
+     "title": "The Thyroid Hormone Receptor-Beta-Selective Agonist GC-1 Differentially Affects Plasma Lipids and Cardiac Activity",
+     "year": 2000
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:10965874",
+     "title": "The Thyroid Hormone Receptor-Beta-Selective Agonist GC-1 Differentially Affects Plasma Lipids and Cardiac Activity",
+     "year": 2000
+    }
+   ],
+   "reason": "Dropped the same unverifiable RTHα-tachycardia title that was flagged on e_tx_hcn2; the edge remains validly E3 on the verified GC-1 cardiac-activity source.",
+   "citations": []
+  }
+ ],
+ "retract": [
+  {
+   "target": "p11",
+   "reason": "Confusing non-causal placeholder: an edge from n_thyrotox to pn_ft4_decrease with sign 0 implies thyrotoxicosis 'causes' a free-T4 fall, which is incorrect. The intended point — that the free-T4 decrease is a peripheral/central pharmacodynamic marker and NOT equivalent to thyrotoxicosis — is handled in the reconciled list and node notes instead.",
+   "citations": []
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_tx_bdnf",
+   "e_bdnf_plast",
+   "e_plast_cortex",
+   "e_cortex_mood",
+   "e_plast_antidep",
+   "p5",
+   "p7",
+   "e_diff_oligo",
+   "e_oligo_remyel",
+   "e_tx_mito",
+   "e_mito_bioe",
+   "e_bioe_cortex",
+   "e_hep_ldl",
+   "e_ldl_dyslip",
+   "e_sel_hr",
+   "e_tra_cardiac",
+   "e_tra_thyrotox",
+   "e_tx_tsh",
+   "p9",
+   "p10"
+  ],
+  "secondary": [
+   "e_ag_trb",
+   "e_offt_tra",
+   "e_trb_rxr",
+   "e_trb_coact",
+   "e_coact_tx",
+   "e_rxr_tx",
+   "e_tx_myelin",
+   "e_myelin_diff",
+   "e_tx_ieg",
+   "e_ieg_plast",
+   "e_tx_lipid",
+   "e_mood_bipolar",
+   "e_exemplar",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p6",
+   "p8",
+   "e_class_bone",
+   "e_class_gi"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_mood_bipolar",
+    "p7"
+   ],
+   "resolution": "Double-edged mood effect split by dose/context: therapeutic mood elevation treating bipolar depression (e_mood_bipolar, applies_when 'adjunctive to mood stabilizer/antidepressant', sign -1 treats) versus excessive/unopposed mood elevation causing a treatment-emergent manic switch (p7, applies_when 'excess mood elevation / bipolar substrate', sign +1 worsens). Conditions are disjoint; both retained as primary."
+  },
+  {
+   "edges": [
+    "e_tra_cardiac",
+    "e_sel_hr",
+    "e_tra_thyrotox"
+   ],
+   "resolution": "Cardiac tension resolved by exposure/selectivity condition: residual TRα engagement at the SA node drives chronotropy and peripheral thyrotoxic risk (e_tra_cardiac / e_tra_thyrotox, applies_when 'TRα engagement / residual-high exposure', sign +1), whereas TRβ-selective dosing spares heart rate (e_sel_hr, applies_when 'TRβ-selective dosing', sign -1 ameliorates). Conditions are disjoint, no sign change needed."
+  },
+  {
+   "edges": [
+    "p9"
+   ],
+   "resolution": "Free-T4 decrease (p9) is retained as an on-target peripheral pharmacodynamic marker distinct from thyrotoxicosis (n_thyrotox); the erroneous linking edge p11 that conflated the two was retracted, so there is no longer a sign conflict around pn_ft4_decrease."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

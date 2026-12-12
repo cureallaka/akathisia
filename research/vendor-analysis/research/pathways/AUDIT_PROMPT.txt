@@ -1,0 +1,28 @@
+SECOND PASS — gap audit of the graph you produced above for {{NAME}}. Do not reprint the graph. Output only a PATCH against it.
+
+Search deeper than the first pass. Specifically hunt for what first passes tend to miss:
+1. Expression-level and synthesis-level effects: primary studies (cell culture, animal, human, and in-silico docking) of this compound on gene/protein expression, neurotransmitter synthesis or degradation enzymes, receptor or transporter expression, and hormone levels. Include translated Russian-language and Eastern European journals (e.g. Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology), which hold much of the literature on peptide bioregulators and Eastern-bloc drugs.
+2. Consequences the mechanism implies but the graph does not draw, especially neuropsychiatric: reward, motivation and anhedonia; compulsivity; mood and anxiety; sleep; motor effects (akathisia, EPS, dyskinesia). Also paradoxical, dose-dependent or time-dependent effects (presynaptic vs postsynaptic sites, receptor heteromers, desensitization or downregulation with chronic dosing, rebound or withdrawal). With no direct study, add the edge at E6 with inferred:true and name the mechanistic basis in notes.
+3. Off-target receptors, enzymes, transporters or channels with reported affinity or activity.
+4. Clinical and investigational uses not in the graph, including small, open-label or adjunctive trials (e.g. psychiatric augmentation), for this compound or, where it has none, its mechanism class.
+5. Adverse effects from trials, case reports, pharmacovigilance, and toxicology. Claims found only in vendor, forum or anecdotal sources may be added as E0 with the source type stated in notes; never grade them above E0.
+6. Re-verify every existing edge: retract or downgrade any edge whose support you cannot find, and correct wrong signs, directions, types or grades.
+
+Rules (same as schema 1.2 above):
+- New nodes and edges use the full schema 1.2 object shape, the same layer rules (L0–L10), the closed edge-type vocabulary and E0–E6 grading.
+- Every citation is {"id": "PMID:n" | "DOI:..." | null, "title": exact title, "year": n}. Use id null if you are not certain of the identifier; the exact title is mandatory. E1–E4 need at least one citation.
+- New ids: nodes "pn_<name>", edges "p1", "p2", ... Connect new edges to existing node ids wherever the entity already exists.
+- New items of minor importance get tier "minor". Do not re-add anything already present.
+- Report what you searched for and did not find, so a negative is distinguishable from not looking.
+
+Output exactly one fenced ```json block with this shape, then at most five plain lines summarizing the most important changes:
+{
+  "patch_version": "1.0",
+  "compound": "<name>",
+  "add_nodes": [ <schema 1.2 node objects> ],
+  "add_edges": [ <schema 1.2 edge objects> ],
+  "revise": [ {"target": "<existing node or edge id>", "field": "<field path, e.g. evidence.grade>", "from": <old value>, "to": <new value>, "reason": "...", "citations": [ ... ]} ],
+  "retract": [ {"target": "<existing node or edge id>", "reason": "...", "citations": [ ... ]} ],
+  "searched_not_found": [ {"topic": "...", "detail": "what was searched and where"} ]
+}
+Use empty arrays where there is nothing to report. Mechanism research only; no dosing guidance.

@@ -1,0 +1,17 @@
+{
+  "schema": "mechmap/engagement-sources/v1",
+  "spec": "SPEC.md §7.2; thresholds-v1.json engagement",
+  "status": "DRAFT (P0). Seed entries verified against PubMed 2026-10-04; per-drug affinity and PET-source lists recorded by HANDOFF-2026-10-04 T6 (p0_sources); label sources OPEN unless p0_sources says otherwise",
+  "rule": "for each seed drug and target: PET occupancy at a dose class if published; else an affinity (Ki) from ChEMBL/GtoPdb plus a typical steady-state unbound concentration for that dose class; else ENGAGEMENT_UNKNOWN. Every number carries its PMID or database record",
+  "p0_sources": {"affinity":{"chembl_release":"ChEMBL_37","file":"registry/affinity-v1.jsonl","rule":"P11.1: ChEMBL Ki/Kd, human targets, pchembl not null; one line per drug x target","sha256":"d2d501fc9add42cd3142ba904d9c36a2a2b72f60b61a93b05cad50eb8b3c18e9"},"drugs":{"file":"runs/P0/engagement/drugs.json","sha256":"b4dff820945315990297bdbb3c7600aae1581bd5505303806f79c95ef672a0b8"},"label_sources":{"file":"registry/label-sources-v1.jsonl","sha256":"19d05b1169571702c2c4f3f479f836a87122b20161a09194e2e5e3ead0307a0e"},"occupancy_sources":{"file":"registry/occupancy-sources-v1.jsonl","rule":"P11.2: PET/SPECT occupancy papers routed B, judged with prompts/occupancy-v1.txt; values are extracted in phase P2","sha256":"ce5467dabbab2b5d9257628105bd8a5f2633b37c81fbabfe390e5d87d55f182f"}},
+  "entries": [
+    {"drug_class": "SSRIs", "target": "SLC6A4 (SERT)", "measure": "PET occupancy, five SSRIs, several doses", "pmid": "15121647", "ref": "Meyer 2004, Am J Psychiatry"},
+    {"drug": "aripiprazole", "chembl": "CHEMBL1112", "target": "DRD2, HTR2A, HTR1A", "measure": "PET occupancy", "pmid": "17728427", "ref": "Mamo 2007, Am J Psychiatry"},
+    {"drug": "risperidone", "target": "DRD2", "measure": "PET occupancy vs extrapyramidal symptoms", "pmid": "7543969", "ref": "Kapur 1995, Life Sci"}
+  ],
+  "open": [
+    "dose classes per seed drug (labelled ranges)",
+    "PET occupancy for the remaining seed drugs and their secondary targets",
+    "unbound concentrations for the affinity tier"
+  ]
+}

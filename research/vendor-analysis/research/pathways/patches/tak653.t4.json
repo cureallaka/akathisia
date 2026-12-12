@@ -1,0 +1,159 @@
+{
+ "patch_version": "1.0",
+ "compound": "TAK-653 (osavampator / NBI-1065845)",
+ "revise": [
+  {
+   "target": "p3",
+   "field": "condition.applies_when",
+   "from": "physiological AMPA-R activation; high-dose hippocampal AMPA can paradoxically decrease DA",
+   "to": "physiological/phasic AMPA-R potentiation (facilitates DA release); DISJOINT from the high-concentration hippocampal case handled by p15",
+   "reason": "Split the paradoxical bidirectional dopamine effect into two edges with disjoint conditions rather than burying the opposite sign in a note.",
+   "citations": [
+    {
+     "id": "PMID:8627297",
+     "title": "Characterization of excitatory amino acid modulation of dopamine release in the prefrontal cortex of conscious rats",
+     "year": 1996
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "notes",
+   "from": "Mechanism-class reinforcement signal; however AMPA-PAMs are also studied AS anti-addiction adjuncts, and TAK-653 showed no human euphoria.",
+   "to": "Mechanism-class reinforcement signal (amygdala GluA1/CaMKII) inferred only. Directly COUNTERED by TAK-653 human data: no euphoria and no subjective drug effect (Bowdle/Bond-Lader VAS). Abuse-liability link (former p11) retracted as unsupported; kept minor and inferred.",
+   "reason": "Reconcile the class reward signal against human counter-evidence after retracting the downstream abuse edge.",
+   "citations": [
+    {
+     "id": "PMID:36153330",
+     "title": "Central Nervous System Effects of TAK-653, an Investigational Alpha-Amino-3-Hydroxy-5-Methyl-4-Isoxazole Receptor (AMPAR) Positive Allosteric Modulator in Healthy Volunteers",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [
+  {
+   "target": "p11",
+   "reason": "Schema error: target node pn_abuse was never defined. The edge was an E6 hypothesized abuse-liability link with direct human counter-evidence (no euphoria/subjective effect), so it is retracted rather than repaired with a new node.",
+   "citations": []
+  },
+  {
+   "target": "pn_abuse_note",
+   "reason": "Malformed object: an edge given a node-style id (pn_) acting as an empty E0 structural placeholder with no mechanistic claim. Removed to clean the schema.",
+   "citations": []
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [
+  {
+   "id": "p15",
+   "source": "n_ampar",
+   "target": "pn_dopamine",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "DA efflux",
+    "value": null,
+    "unit": "decrease (high intra-hippocampal AMPA)",
+    "assay": "in vivo microdialysis",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Region- and concentration-specific reversal of the facilitatory effect seen in p3."
+   },
+   "condition": {
+    "applies_when": "high local AMPA-R activation in hippocampus (supraphysiological)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "local circuit / excitotoxic-range AMPA-R activation",
+   "evidence": {
+    "grade": "E6",
+    "species": "rat (class) / inferred for TAK-653",
+    "system": "AMPA microdialysis studies, not TAK-653",
+    "citations": [
+     {
+      "id": "PMID:9041565",
+      "title": "AMPA receptors modulate dopamine release in the striatum, as measured by brain microdialysis",
+      "year": 1997
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical opposite-sign counterpart to p3; disjoint condition (supraphysiological hippocampal AMPA-R activation). Not demonstrated for TAK-653, which is strictly glutamate-dependent and sub-agonistic."
+  }
+ ],
+ "retier": {
+  "primary": [
+   "e1",
+   "e3",
+   "e5",
+   "e6",
+   "e14",
+   "e16",
+   "e19",
+   "e18",
+   "e22",
+   "e23",
+   "e12",
+   "e17"
+  ],
+  "secondary": [
+   "e2",
+   "e4",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e13",
+   "e15",
+   "e20",
+   "e21",
+   "e24",
+   "e25",
+   "e27",
+   "p1",
+   "p2",
+   "p6",
+   "p7",
+   "p8",
+   "p13",
+   "p14"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p3",
+    "p15"
+   ],
+   "resolution": "Bidirectional dopamine effect split by condition: p3 (sign +1) = facilitation of phasic DA release under physiological AMPA-R potentiation; p15 (sign -1) = paradoxical DA decrease under supraphysiological hippocampal AMPA-R activation. Disjoint condition.applies_when; both E6-inferred (class data, not TAK-653)."
+  },
+  {
+   "edges": [
+    "p10",
+    "e20"
+   ],
+   "resolution": "Mechanism-class reward/reinforcement facilitation (p10, E6) vs human NeuroCart data showing a stimulant-like but NON-euphoric, non-reinforcing profile (e20). Resolved by retracting the downstream abuse edge (p11), keeping p10 minor/inferred, and annotating the human counter-evidence; no sign change needed since the human signal is absence of subjective reward."
+  },
+  {
+   "edges": [
+    "e24",
+    "e26"
+   ],
+   "resolution": "Opposite CNS arousal effects — somnolence (e24, secondary) vs insomnia (e26, minor). Not contradictory: both are infrequent TEAEs with substantial placebo overlap, consistent with mixed sedative/stimulant signals across doses. e26 already downgraded to E2 and now tiered minor; e24 retained secondary."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

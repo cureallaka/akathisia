@@ -1,0 +1,72 @@
+name: Gate 0 — graph schema
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # saved-build provenance may precede the current commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Validate graph
+        run: python evaluation/gates/gate0_schema.py --graph graph
+
+      # Hash integrity alone accepts an intact export of an obsolete graph.
+      # Rebuild in memory/temp and compare the shared index and saved public build.
+      - name: Shared outputs match their sources
+        run: python -B tools/check_outputs.py
+
+      - name: Output freshness regression checks
+        run: python -B tools/test_check_outputs.py
+
+      - name: Final claim validation and output propagation regressions
+        run: |
+          python -B tools/test_final_claims.py
+          python -B tools/test_review_registry.py
+          python -B tools/test_program_loop.py
+          python -B tools/test_final_review_preregistration.py
+
+      # Observatory v0: the public build must always succeed and must always pass
+      # the privacy gate (product/observatory/README.md). No --corpus here: data/raw
+      # is not in the CI checkout, mirroring the tracked-repo step below.
+      - name: Build Observatory (public lane)
+        run: python product/observatory/build.py --lane public --out ci-build
+
+      - name: Privacy gate over the Observatory build
+        run: python evaluation/gates/gate_privacy.py --target ci-build --strict
+
+      # Invoked via `bash`, not `./`, because files pushed through the GitHub
+      # API land as mode 100644 and would otherwise fail with permission denied.
+      - name: Self-test (rules still fire)
+        run: bash evaluation/gates/test_gate0.sh
+
+      # The privacy gate runs on fixtures here (data/raw is gitignored, so the
+      # verbatim-overlap check has no corpus in CI). Its real invocation is
+      # against a build directory before publication — see evaluation/gates/README.md.
+      - name: Privacy gate self-test
+        run: bash evaluation/gates/test_gate_privacy.sh
+
+      # Nothing patient-derived should ever be committed. This asserts the
+      # tracked tree itself is clean, independent of what .gitignore claims.
+      #
+      # 2026-09-21: swarm/runs/synthesis/synthesis.json is excluded. The gate's
+      # structural check treats the JSON key `name` as a raw-scrape identity field, and
+      # that file's 16 `result.clusters[].name` values are mechanism labels ("Adenosine-D2-
+      # cAMP integration"), not people. Every one was read and adjudicated on 2026-09-21.
+      # The exclusion is one file, not the tree, and the key list was deliberately NOT
+      # narrowed: whether a generic `name` key should keep blocking is a maintainer decision.
+      # See docs/IMPROVEMENT-2026-09-21.md (T1, open question OQ-1).
+      - name: Privacy gate over the tracked repo
+        run: |
+          python evaluation/gates/gate_privacy.py --target . --corpus data/raw \
+            --exclude evaluation/gates/fixtures \
+            --exclude swarm/runs/synthesis/synthesis.json

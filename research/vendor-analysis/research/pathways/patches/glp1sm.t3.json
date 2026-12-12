@@ -1,0 +1,595 @@
+{
+ "patch_version": "1.0",
+ "compound": "Semaglutide",
+ "add_nodes": [
+  {
+   "id": "pn_cx43",
+   "label": "Connexin-43 (GJA1) gap-junction expression",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:4274",
+   "xrefs": {
+    "UniProt": "P17302"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Cardiac Cx43 is downregulated in STZ/HFD-diabetic myocardium; semaglutide largely restores Cx43 protein expression, normalizing gap-junction conduction. Regulated via AMPK/oxidative-stress (ROS) axis."
+  },
+  {
+   "id": "pn_cardiomyocyte",
+   "label": "Cardiomyocyte / myocardium",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000746",
+   "xrefs": {
+    "UBERON": "0002349"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Effector tissue for direct cardiac actions; cardiomyocyte GLP-1R expression is reported but debated (effects may be partly indirect/GLP-1(9-36)- or endothelial-mediated)."
+  },
+  {
+   "id": "pn_cardioprotect",
+   "label": "Cardioprotection (↓myocardial fibrosis/remodeling, ↓electrophysiological remodeling, ↑mitochondrial function)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Preclinical: ↓hypertrophy/fibrosis, normalized RR/QRS/QT/QTc, preserved mitochondrial biogenesis (PGC-1α/Mfn2) and redox (SOD/GPX), ↓apoptosis. Mechanistic correlate of the human MACE benefit, not a directly measured clinical endpoint."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p46",
+   "source": "n_glp1r",
+   "target": "pn_cx43",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic cardiomyopathy (STZ/HFD)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "AMPK activation + reduced oxidative stress (ROS)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo diabetic heart (immunofluorescence/Western blot/ECG)",
+    "citations": [
+     {
+      "id": "PMID:38647981",
+      "title": "Semaglutide attenuates pathological electrophysiological remodeling in diabetic cardiomyopathy via restoring Cx43 expression",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sirt1/AMPK pathway activated after treatment; Cx43 restoration reversed prolonged RR/QRS/QT/QTc intervals."
+  },
+  {
+   "id": "p47",
+   "source": "pn_cx43",
+   "target": "pn_cardioprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic myocardium",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "restored gap-junction conduction velocity / normalized action-potential duration",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo ECG",
+    "citations": [
+     {
+      "id": "PMID:38647981",
+      "title": "Semaglutide attenuates pathological electrophysiological remodeling in diabetic cardiomyopathy via restoring Cx43 expression",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [
+    "pn_cardiomyocyte"
+   ],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Loss of Cx43 drives conduction slowing, afterdepolarizations and ventricular-arrhythmia susceptibility; restoration is anti-arrhythmic in this model."
+  },
+  {
+   "id": "p48",
+   "source": "n_sema",
+   "target": "pn_cardioprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cisplatin-induced cardiotoxicity",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "mitochondrial biogenesis (↑PGC-1α, ↑Mfn2), ↑complex I/citrate synthase/ΔΨm/ATP, ↑SOD/GPX, suppressed mitophagy (PINK1/Parkin) and apoptosis (P53/caspase-3)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo cardiotoxicity model",
+    "citations": [
+     {
+      "id": "PMID:37051656",
+      "title": "The cardioprotective effect of human glucagon-like peptide-1 receptor agonist (semaglutide) on cisplatin-induced cardiotoxicity in rats: Targeting mitochondrial functions, dynamics, biogenesis, and redox status pathways",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Parallel preclinical mechanisms (Sirt3/RKIP/TBK1-NF-κB; Creb5/NR4a1 energy-substrate axis) converge on the same cardioprotective phenotype."
+  },
+  {
+   "id": "p49",
+   "source": "n_glp1r",
+   "target": "pn_cardiomyocyte",
+   "type": "agonist",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cardiac tissue",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "in vivo/ex vivo myocardium",
+    "citations": [
+     {
+      "id": "PMID:38647981",
+      "title": "Semaglutide attenuates pathological electrophysiological remodeling in diabetic cardiomyopathy via restoring Cx43 expression",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Cardiomyocyte as effector tissue; direct vs indirect (endothelial/metabolite) contribution unresolved."
+  },
+  {
+   "id": "p50",
+   "source": "pn_cardioprotect",
+   "target": "n_mace",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "mechanistic correlate",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "preclinical",
+    "citations": [
+     {
+      "id": "PMID:37051656",
+      "title": "The cardioprotective effect of human glucagon-like peptide-1 receptor agonist (semaglutide) on cisplatin-induced cardiotoxicity in rats: Targeting mitochondrial functions, dynamics, biogenesis, and redox status pathways",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Plausible mechanistic contributor to the ~69% of MACE benefit not explained by measured risk factors; direct mediation of human MACE not demonstrated."
+  },
+  {
+   "id": "p51",
+   "source": "n_sema",
+   "target": "pn_mood",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "PHQ-9 treatment difference (STEP 1/2/3, 68 wk)",
+    "value": -0.56,
+    "unit": "points (95% CI -0.81 to -0.32)",
+    "assay": "post-hoc RCT analysis",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "weight-management populations; signal is mixed",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "partly weight-independent (dose-dependent lower neuropsychiatric events reported independent of weight loss)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "post-hoc RCT + propensity-matched cohorts",
+    "citations": [
+     {
+      "id": null,
+      "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+      "year": 2024
+     },
+     {
+      "id": null,
+      "title": "Higher semaglutide dose is associated with lower neuropsychiatric event incidence independent of weight loss",
+      "year": 2026
+     },
+     {
+      "id": null,
+      "title": "Neuropsychiatric association of tirzepatide and semaglutide in obesity with and without type 2 diabetes",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direction is net-favorable/reassuring in RCT post-hoc and most large cohorts, but CONFLICTING: a Taiwan cohort (Kornelius 2024) found higher incident depression/anxiety/SI even at 1 mg, and STEP-2/STEP-6 showed numerically more psychiatric AEs at 2.4 mg. Low confidence; causality unresolved."
+  },
+  {
+   "id": "p52",
+   "source": "n_glp1r",
+   "target": "pn_neuroprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "human AD brain organoids / APP/PS1 mice",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "↓Aβ, ↓phospho-tau, ↓GFAP; oxytocin restoration reported",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "human AD brain organoid (corroborated by APP/PS1 mouse)",
+    "citations": [
+     {
+      "id": "PMID:39405916",
+      "title": "Semaglutide ameliorates Alzheimer's disease and restores oxytocin in APP/PS1 mice and human brain organoid models",
+      "year": 2024
+     },
+     {
+      "id": null,
+      "title": "The promise of GLP-1 receptor agonists for neurodegenerative diseases",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds human-tissue (organoid) grade to the neuroprotection branch; organoids showed reduced Aβ, p-tau and GFAP. Note: EVOKE/EVOKE+ phase 3 nonetheless negative for clinical AD endpoint (pn_ad, p24)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p1",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Semaglutide Reduces Alcohol Intake and Relapse-Like Drinking in Male and Female Rats",
+     "year": 2023
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Semaglutide Reduces Alcohol Intake and Relapse-Like Drinking in Male and Female Rats",
+     "year": 2023
+    },
+    {
+     "id": "PMID:40644799",
+     "title": "Semaglutide Suppresses Cocaine Taking, Seeking, and Cocaine-Evoked Dopamine Levels in the Nucleus Accumbens",
+     "year": 2025
+    }
+   ],
+   "reason": "New primary animal study shows semaglutide attenuates cocaine-evoked NAc dopamine in mice and rats, directly corroborating the GLP-1R→↓mesolimbic dopamine edge beyond the alcohol data.",
+   "citations": [
+    {
+     "id": "PMID:40644799",
+     "title": "Semaglutide Suppresses Cocaine Taking, Seeking, and Cocaine-Evoked Dopamine Levels in the Nucleus Accumbens",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p6",
+   "field": "notes",
+   "from": "Investigational; DPP-4 inhibitors do not replicate, implying supraphysiologic GLP-1R agonism is required. Register study AUD-hospitalization aHR 0.64.",
+   "to": "Investigational; DPP-4 inhibitors do not replicate, implying supraphysiologic GLP-1R agonism is required. Register study AUD-hospitalization aHR 0.64. Extends to STIMULANT/cocaine use disorder: semaglutide reduced cocaine self-administration, motivation, reinstatement and cocaine-vs-food choice in rats; dedicated RCTs ongoing (NCT06691243, NCT07227948).",
+   "reason": "Two new primary rat studies extend the anti-craving effect to cocaine/stimulants, strengthening the 'other SUD' scope of this node.",
+   "citations": [
+    {
+     "id": "PMID:40644799",
+     "title": "Semaglutide Suppresses Cocaine Taking, Seeking, and Cocaine-Evoked Dopamine Levels in the Nucleus Accumbens",
+     "year": 2025
+    },
+    {
+     "id": "PMID:41986468",
+     "title": "Repeated Semaglutide Treatment Attenuates Cocaine-vs-Food Choice in Male and Female Rats",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p10",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "DOI:10.1038/s41591-023-02691-z",
+     "title": "Semaglutide and Risk of Suicidal Ideations",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "FDA Requests Removal of Suicidal Ideation Warning From GLP-1 RA Medications",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Disproportionality Analysis From World Health Organization Data on Semaglutide, Liraglutide, and Suicidality",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "DOI:10.1038/s41591-023-02691-z",
+     "title": "Semaglutide and Risk of Suicidal Ideations",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "FDA Requests Removal of Suicidal Ideation Warning From GLP-1 RA Medications",
+     "year": 2026
+    },
+    {
+     "id": null,
+     "title": "Disproportionality Analysis From World Health Organization Data on Semaglutide, Liraglutide, and Suicidality",
+     "year": 2024
+    },
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    }
+   ],
+   "reason": "STEP 1/2/3/5 post-hoc (C-SSRS) found ≤1% suicidal ideation with no semaglutide-vs-placebo imbalance, and a 52,783-patient EHR study found a 73% lower SI risk — reinforcing sign 0 (no causal increase).",
+   "citations": [
+    {
+     "id": null,
+     "title": "Psychiatric Safety of Semaglutide for Weight Management in People Without Known Major Psychopathology: Post Hoc Analysis of the STEP 1, 2, 3, and 5 Trials",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "eo3",
+   "field": "evidence",
+   "from": null,
+   "to": {
+    "grade": "E2",
+    "species": "human",
+    "system": "pooled observational cohorts / target-trial emulations + original single-center cohort",
+    "citations": [
+     {
+      "id": "PMID:38958939",
+      "title": "Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide",
+      "year": 2024
+     },
+     {
+      "id": "PMID:42166479",
+      "title": "Semaglutide-Associated Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients With Type 2 Diabetes: A Systematic Review and Meta-Analysis of Observational Studies",
+      "year": 2026
+     },
+     {
+      "id": null,
+      "title": "Glucagon-Like Peptide-1 Receptor Agonists and Risk of Nonarteritic Anterior Ischemic Optic Neuropathy: Systematic Review and Meta-Analysis",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "reason": "The originating signal paper (Hathaway, JAMA Ophthalmol 2024) and subsequent pooled observational analyses now provide direct evidence; the previously evidence-less overflow edge must carry citations. Graded E2 because all underlying data are observational (pooled, not RCT), with low/very-low GRADE certainty.",
+   "citations": [
+    {
+     "id": "PMID:38958939",
+     "title": "Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide",
+     "year": 2024
+    },
+    {
+     "id": "PMID:42166479",
+     "title": "Semaglutide-Associated Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients With Type 2 Diabetes: A Systematic Review and Meta-Analysis of Observational Studies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "n_naion",
+   "field": "notes",
+   "from": "Emerging observational signal (HR ~2.17-2.52 in neuro-ophthalmology cohorts), absolute risk very low; causality unestablished; EMA/pharmacovigilance treat as very rare. Remains overflow/minor pending prospective confirmation.",
+   "to": "Pooled HR ~2.17 (95% CI 1.73-2.74) vs non-GLP-1RA regimens (PLoS Med) and ~152% higher risk (Neurology), concentrated in first ~12 months and in T2D (aHR ~1.70) more than obesity; absolute risk very low (~0.014%, ≈1 extra case/7,000 treated-years; ~118/100,000 pooled incidence). CONFLICTING: a certainty-of-evidence meta-analysis (Ophthalmology 2026) found pooled OR 2.44 NON-significant (95% CI 0.59-10.15, I²99%) and estimate fragility. Proposed mechanism: optic-nerve-head hypoperfusion ± rapid glycemic correction, not a defined retinal toxicity. EMA lists as very rare; NANOS/AAO advise shared decision-making. Low/very-low GRADE certainty.",
+   "reason": "Dedicated retrieval added quantitative pooled estimates and the conflicting null meta-analysis, which the turn-2 placeholder note lacked.",
+   "citations": [
+    {
+     "id": "PMID:42166479",
+     "title": "Semaglutide-Associated Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients With Type 2 Diabetes: A Systematic Review and Meta-Analysis of Observational Studies",
+     "year": 2026
+    },
+    {
+     "id": "PMID:41692115",
+     "title": "Semaglutide and the Risk of Nonarteritic Ischemic Optic Neuropathy: A Systematic Review and Certainty of Evidence Meta-Analysis",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "pn_mood",
+   "field": "mechanism_confidence",
+   "from": "low",
+   "to": "low",
+   "reason": "Confidence remains low but the evidence base is now explicitly mixed: reassuring/favorable RCT post-hoc and most cohorts vs a higher-risk Taiwan cohort; retained as low rather than upgraded.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The risk of depression, anxiety, and suicidal behavior in patients with obesity on glucagon like peptide-1 receptor agonist therapy",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "40706081",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Facebook infodemiology time-series of adverse-event MENTIONS tracking media/approval events; social-media surveillance is not primary mechanistic or causal evidence and supports no edge."
+  },
+  {
+   "pmid": "42680805",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Propensity-matched cohort showing dose-dependent LOWER neuropsychiatric event incidence independent of weight loss; supports the net-favorable (weight-independent) mood edge p51. Graded E2 (observational)."
+  },
+  {
+   "pmid": "42507673",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "REST trial is a study PROTOCOL with no results; cannot ground a withdrawal/rebound edge. Noted in searched_not_found as pending."
+  },
+  {
+   "pmid": "38958939",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Originating Hathaway cohort for the NAION signal; used to add citations/evidence to the previously evidence-less NAION edge (eo3) and update node n_naion. Observational → E2."
+  },
+  {
+   "pmid": "39405916",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "APP/PS1 mice + human AD brain ORGANOID showing reduced Aβ/p-tau and restored oxytocin; adds a human-tissue (E4) edge p52 to the neuroprotection branch, corroborated by the retrieved JCI review."
+  },
+  {
+   "pmid": "40644799",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat study showing semaglutide suppresses cocaine taking/seeking/reinstatement and attenuates cocaine-evoked NAc dopamine; strengthens p1 and extends the SUD scope of p6. E3."
+  },
+  {
+   "pmid": "42741750",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cureus retrospective cohort with no results in the excerpt, a nonstandard disease label ('polyendocrine metabolic ovarian syndrome'), and low journal rigor; mood question is better served by higher-grade sources already added."
+  },
+  {
+   "pmid": "42086462",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Descriptive case-control of weight-loss-drug USER characteristics (demographics/prescribing), not a mechanism, exposure-outcome or adverse-effect study."
+  },
+  {
+   "pmid": "42373755",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Large observational analysis of incident neuropsychiatric diagnoses after semaglutide/tirzepatide initiation; contributes human cohort evidence to the mood edge p51. E2."
+  },
+  {
+   "pmid": "42020128",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "LEAN-PREP is a PROTOCOL for an RCT with no results; the lean-mass-loss concern it addresses is already represented (eo4). Noted in searched_not_found."
+  },
+  {
+   "pmid": "38647981",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Diabetic-cardiomyopathy mouse study showing semaglutide RESTORES Cx43 gap-junction expression (via AMPK/ROS) and normalizes ECG intervals; grounds new expression-level nodes pn_cx43/pn_cardiomyocyte and edges p46/p47/p49. E3."
+  },
+  {
+   "pmid": "37051656",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Rat cisplatin-cardiotoxicity study showing semaglutide normalizes mitochondrial biogenesis (PGC-1α/Mfn2), redox and apoptosis; grounds the cardioprotection phenotype node and edge p48. E3."
+  },
+  {
+   "pmid": "42414609",
+   "used": false,
+   "access": "title_only",
+   "reason": "Survey/review of GLP-1 medication use and interest among Finns; not primary mechanistic evidence for this compound."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Semaglutide discontinuation rebound/withdrawal physiology (direct results)",
+   "detail": "The REST trial (PMID:42507673) and related work are protocols without outcome data; no primary results yet confirm a discrete receptor-rebound withdrawal syndrome beyond the pharmacokinetic/appetite-mediated weight regain already noted in turn 2. Negative remains a 'no mature data' negative, not contradicted."
+  },
+  {
+   "topic": "Resistance-exercise/protein preservation of lean mass during semaglutide (results)",
+   "detail": "LEAN-PREP (PMID:42020128) is a protocol; no efficacy results available to add a mitigation edge. Lean-mass loss itself is already represented (eo4, revised in turn 2)."
+  },
+  {
+   "topic": "Causal semaglutide-specific suicidality mechanism",
+   "detail": "Re-checked against STEP post-hoc (C-SSRS) and large EHR/EMA/FDA reviews; no causal increase supported (reinforces sign 0 on p10). The one discordant cohort (Kornelius 2024) is observational and confounded by inclusion of prior psychiatric history."
+  },
+  {
+   "topic": "Dedicated sleep-architecture/insomnia mechanism for semaglutide",
+   "detail": "Insomnia appears only as a nonspecific psychiatric AE descriptor in a liraglutide-containing cohort (Kornelius); no semaglutide-specific polysomnographic or circadian mechanism retrieved. Not added (consistent with turn-2 negative)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

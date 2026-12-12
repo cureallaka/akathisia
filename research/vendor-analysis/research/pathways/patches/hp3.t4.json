@@ -1,0 +1,124 @@
+{
+ "patch_version": "1.0",
+ "compound": "3HP",
+ "revise": [
+  {
+   "target": "p13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Paradoxical Neuronal Hyperexcitability in a Mouse Model of Mitochondrial Pyruvate Import Deficiency",
+     "year": 2022
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:35188099",
+     "title": "Paradoxical neuronal hyperexcitability in a mouse model of mitochondrial pyruvate import deficiency",
+     "year": 2022
+    }
+   ],
+   "reason": "Flagged citation verified as a real paper: De La Rossa A, Laporte MH, Astori S, et al., eLife 2022, PMID 35188099. The prior entry had a truncated title and null id; both are now corrected and the id is confirmed. Edge keeps E3.",
+   "citations": [
+    {
+     "id": "PMID:35188099",
+     "title": "Paradoxical neuronal hyperexcitability in a mouse model of mitochondrial pyruvate import deficiency",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "evidence.system",
+   "from": "in vivo conditional KO",
+   "to": "in vivo conditional MPC1 KO in adult glutamatergic neurons",
+   "reason": "Precision from the verified source: deletion was restricted to adult glutamatergic neurons; seizures were unmasked by mild GABAergic disinhibition and reversed by ketogenic diet via restored M-channel (Kv7) activity.",
+   "citations": [
+    {
+     "id": "PMID:35188099",
+     "title": "Paradoxical neuronal hyperexcitability in a mouse model of mitochondrial pyruvate import deficiency",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [
+  {
+   "target": "e21",
+   "reason": "Superseded and now duplicative. The second patch inserted an explicit intermediate apoptosis node (CHOP -> pn_apoptosis via p9, pn_apoptosis -> n_dystrophic via p10), making the direct CHOP -> n_dystrophic shortcut (e21) redundant. The last patch had set e21.type to an invalid placeholder value ('superseded_by_p9_p10'), which is not in the closed edge-type vocabulary, so the edge is removed rather than kept in an invalid state.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Activation of the integrated stress response in human hair follicles",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12"
+  ],
+  "secondary": [
+   "e2",
+   "e5",
+   "e6",
+   "e13",
+   "e14",
+   "e15",
+   "e17",
+   "e18",
+   "p6",
+   "p8",
+   "p11",
+   "p12",
+   "p13",
+   "p15"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e9",
+    "e10",
+    "e11",
+    "e12",
+    "e14",
+    "e15",
+    "e17",
+    "e18"
+   ],
+   "resolution": "Core species/system contradiction, retained as two conditioned branches rather than collapsed. Mouse in vivo arm (e9-e12): MPC inhibition/lactate accumulation ACTIVATES eHFSCs and drives telogen->anagen entry and regrowth (condition.applies_when = 'mouse telogen follicle, in vivo'; E3). Human ex vivo arm (e14,e15,e17,e18): the same MPC inhibition (UK-5099, anagen VI scalp follicles) instead triggers the ISR (ATF4/CHOP) and proliferative ARREST (condition.applies_when = 'human anagen VI follicle ex vivo'; E4). Opposite phenotypic signs are legitimately separated by species, hair-cycle stage and model; neither is retracted. The mouse arm is tiered primary (defining E3 causal path to the intended regrowth phenotype); the human arm is secondary (E4, cautionary/clinically-relevant counter-direction)."
+  },
+  {
+   "edges": [
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "resolution": "Directional Wnt/growth-signaling conflict reconciled by tissue context. In cancer/dermal-papilla contexts MPC inhibition raises HIF-1alpha and pro-trichogenic/Wnt-linked transcription (p3-p5, pro-growth), whereas in human anagen scalp follicles ex vivo MPC inhibition DOWNregulates WNT/FZD, FGF, IGF2 and TGFbeta signaling (p6-p7, pro-arrest). Separated by condition (cell/tissue context); both retained as parallel branches. The HIF-1alpha/trichogenic arm (p3-p5) is demoted to minor because it is extrapolated from non-follicle (cancer) or isolated dermal-papilla systems and was not measured in MPC-inhibited follicles; the human follicle Wnt-down arm (p6) is kept secondary."
+  },
+  {
+   "edges": [
+    "e21",
+    "p9",
+    "p10",
+    "e16"
+   ],
+   "resolution": "Pro-apoptotic/dystrophic path de-duplicated. The direct CHOP -> n_dystrophic edge (e21) is retracted in favor of the mechanistically explicit chain CHOP -> pn_apoptosis (p9) -> n_dystrophic (p10), with e16 (ATF4 -> CHOP) feeding it. Note the human study showed ISRIB rescued proliferation but NOT apoptosis (p8: MPC -> apoptosis directly), so apoptosis is retained as a partly ISR-independent parallel route; no sign changes needed."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

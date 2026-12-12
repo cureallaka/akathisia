@@ -1,0 +1,152 @@
+{
+ "patch_version": "1.0",
+ "compound": "Retatrutide",
+ "revise": [
+  {
+   "target": "e28",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "rodent DIO model only; species-discordant because in humans retatrutide LOWERS circulating FGF21 (edge p28), so this FGF21->energy-expenditure arm likely does not translate",
+   "reason": "Make the rodent FGF21 mediator edge explicitly conditional so it no longer silently contradicts the human FGF21 data.",
+   "citations": [
+    {
+     "id": "PMID:29925501",
+     "title": "Glucagon Receptor Signaling Regulates Energy Metabolism via Hepatic Farnesoid X Receptor and Fibroblast Growth Factor 21",
+     "year": 2018
+    },
+    {
+     "id": null,
+     "title": "Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e13",
+   "field": "condition.applies_when",
+   "from": "chronic GCGR agonism",
+   "to": "chronic GCGR agonism, rodent model (human FGF21 mediation not supported; see e28/p28)",
+   "reason": "Scope the upstream PKA->FXR step to the rodent arm consistent with the FGF21 reconciliation.",
+   "citations": [
+    {
+     "id": "PMID:29925501",
+     "title": "Glucagon Receptor Signaling Regulates Energy Metabolism via Hepatic Farnesoid X Receptor and Fibroblast Growth Factor 21",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "p38",
+   "field": "condition.applies_when",
+   "from": "diet-induced steatohepatitis; effect clearest in female mice",
+   "to": "diet-induced (fructose-binge) steatohepatitis, female mice; hepatic inflammatory-marker reduction is model/sex-dependent and was NOT seen in Mc4r-KO mouse liver (edge p13 note)",
+   "reason": "Resolve the hepatic-inflammation contradiction between models by making the condition explicit rather than leaving two opposing notes.",
+   "citations": [
+    {
+     "id": "PMID:41056349",
+     "title": "Retatrutide improves steatohepatitis in an accelerated mouse model of diet-induced steatohepatitis with a fructose binge",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "eo1",
+   "field": "condition.applies_when",
+   "from": "GCGR agonism unopposed",
+   "to": "GCGR agonism considered in isolation (unopposed); net clinical glycemic effect is IMPROVEMENT because concurrent GLP-1R/GIPR insulinotropy overrides it (edges e30/e34)",
+   "reason": "Reconcile the glucagon diabetogenic edge with the net HbA1c-lowering phenotype so the sign conflict is condition-separated, not contradictory.",
+   "citations": [
+    {
+     "id": "PMID:37385280",
+     "title": "Retatrutide, a GIP, GLP-1 and Glucagon Receptor Agonist, for People With Type 2 Diabetes: A Randomised, Double-Blind, Placebo and Active-Controlled, Parallel-Group, Phase 2 Trial Conducted in the USA",
+     "year": 2023
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e10",
+   "e12",
+   "e17",
+   "e21",
+   "e30",
+   "e34",
+   "e23",
+   "e24",
+   "e26",
+   "e31",
+   "e15",
+   "e35",
+   "e38"
+  ],
+  "secondary": [
+   "e1",
+   "e19",
+   "e29",
+   "e32",
+   "e36",
+   "e37",
+   "e39",
+   "e40",
+   "e27",
+   "e16",
+   "e20",
+   "e18",
+   "e22",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p15",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p29"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e13",
+    "e14",
+    "e28",
+    "p28"
+   ],
+   "resolution": "FGF21 sign conflict. Rodent GCGR pathway (PKA->FXR->FGF21-up as a partial mediator of energy expenditure; e13/e14/e28, E3 mouse) is contradicted by human data where retatrutide LOWERS circulating FGF21 (p28, E1 human). Resolved by condition-separating: the rodent arm is scoped to 'rodent DIO model only' and demoted to minor; the human FGF21 decrease (p28) is retained as the translatable finding. FGF21 is therefore unlikely to mediate retatrutide's human energy-expenditure/MASLD benefit."
+  },
+  {
+   "edges": [
+    "p13",
+    "p38",
+    "p11"
+   ],
+   "resolution": "Hepatic/tissue inflammation discrepancy. In Mc4r-KO mouse liver retatrutide downregulated lipogenic genes (Fasn/Scd1, p13) but did NOT reduce pro-inflammatory genes (Tnf/Il1b/Ccl2), whereas in the fructose-binge MASH model hepatic inflammatory markers DID fall (p38), and in rat hippocampus neuroinflammation was suppressed (p11). Resolved as model/sex/tissue-dependent via condition.applies_when on p38; no edge retracted because the systems differ (genetic obesity vs dietary MASH vs CNS)."
+  },
+  {
+   "edges": [
+    "eo1",
+    "e30",
+    "e34"
+   ],
+   "resolution": "Glycemia sign conflict. GCGR agonism in isolation is diabetogenic (hepatic gluconeogenesis/glycogenolysis; eo1, worsens), but the net clinical effect is improved glycemia (e30 beta-cell insulin secretion -> ph_gly -> e34 HbA1c reduction) because concurrent GLP-1R/GIPR glucose-dependent insulinotropy dominates. Resolved by condition-separating eo1 as the unopposed-GCGR component; net phenotype remains improvement with no severe hypoglycemia."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,273 @@
+{
+ "patch_version": "1.1",
+ "compound": "Non-peptidic oxytocin receptor (OXTR) agonists",
+ "add_nodes": [
+  {
+   "id": "pn_skin",
+   "label": "Human epidermal keratinocytes / dermal fibroblasts (OXTR+)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000312",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Human skin cells express functional OXTR; identified via oxytocin (a named class member/peptide precedent), so admissible. Peripheral OXTR site outside the CNS/reproductive axes already mapped."
+  },
+  {
+   "id": "pn_skin_redox",
+   "label": "↓ Reactive oxygen species / modulated proliferation (cutaneous stress response)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0072593",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Oxytocin lowered H2O2-induced ROS and altered proliferation in keratinocytes/dermal fibroblasts in culture; OXTR-dependent cytoprotective/anti-inflammatory action."
+  },
+  {
+   "id": "pn_derm",
+   "label": "Atopic dermatitis / cutaneous inflammation",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0004980",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed ('implications for atopic dermatitis') from a single in-vitro study; no clinical or in-vivo confirmation. Whether a non-peptide agonist reaches skin OXTR is untested."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p59",
+   "source": "OXTR",
+   "target": "pn_skin",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": null,
+    "value": null,
+    "unit": null,
+    "assay": "OXTR expression + functional Ca2+/ROS response in primary skin cells",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cutaneous tissue",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "primary keratinocyte + dermal fibroblast culture",
+    "citations": [
+     {
+      "id": "PMID:23711064",
+      "title": "Oxytocin modulates proliferation and stress responses of human skin cells: implications for atopic dermatitis",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Establishes a peripheral (dermal) OXTR site; expands the cell/tissue layer beyond CNS/uterine/gonadal."
+  },
+  {
+   "id": "p60",
+   "source": "pn_skin",
+   "target": "pn_skin_redox",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": null,
+    "value": null,
+    "unit": null,
+    "assay": "H2O2-stimulated ROS reduction; proliferation modulation",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "primary skin cell culture",
+    "citations": [
+     {
+      "id": "PMID:23711064",
+      "title": "Oxytocin modulates proliferation and stress responses of human skin cells: implications for atopic dermatitis",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "OXTR-dependent anti-oxidant/anti-inflammatory action; OXTR knockdown abolished the redox response in the source study."
+  },
+  {
+   "id": "p61",
+   "source": "pn_skin_redox",
+   "target": "pn_derm",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": null,
+    "value": null,
+    "unit": null,
+    "assay": null,
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "inferred clinical extrapolation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "extrapolation from in-vitro finding",
+    "citations": [],
+    "inferred": true,
+    "notes": "No clinical or in-vivo data; the 'atopic dermatitis' link is the authors' implication from reduced ROS/altered proliferation in cultured cells only. Graded E6/inferred accordingly."
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Speculative dermatologic axis; retained at lowest confidence."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "9224827",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Muscarinic acetylcholine receptor allosteric cooperativity; not oxytocin/OXTR and not a class member. General GPCR allostery does not transfer to the oxytocin agonist. (My patch's Mg2+/cholesterol allosteric edges rest on OXTR-specific structural studies, not this paper.)"
+  },
+  {
+   "pmid": "2539465",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Hippocampal M1 muscarinic high/low-affinity agonist states; different receptor, no oxytocin data. Does not transfer."
+  },
+  {
+   "pmid": "2879554",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Theoretical ternary-complex model for neurohumoral GPCRs generally; no oxytocin/OXTR result and not a class member. Not primary evidence for this compound."
+  },
+  {
+   "pmid": "25080126",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Pediatric asthma trial of inhaled anticholinergics + β2-agonists; unrelated to oxytocin. 'Agonist' term overlap only."
+  },
+  {
+   "pmid": "28343138",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "OXTR rs53576 polymorphism–empathy association/meta-analysis. Observational human genetics with no administered compound; per the rules only compound/class-member results count, so it cannot support an agonist mechanism edge. The OXTR→social-cognition link is already in the graph via pharmacological evidence."
+  },
+  {
+   "pmid": "35133644",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cannabinoid pharmacology review; not oxytocin, and a review is not primary evidence. (The endocannabinoid/CB1R arm in my patch rests on OXTR-specific animal studies, not this.)"
+  },
+  {
+   "pmid": "11741488",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Synthesis of nicotinic acetylcholine agonists (chromans); different target and compound class. Does not transfer."
+  },
+  {
+   "pmid": "16717181",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Nicotinic agonists suppressing methamphetamine-seeking; different compounds. Although my patch has an OT→SUD/reward arm, it is supported by oxytocin-specific studies, not this nicotinic paper."
+  },
+  {
+   "pmid": "20347913",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "OXTR polymorphism/social cognition in ADHD plus amygdala OXTR mRNA expression. Observational genetics/expression with no administered agonist; not a compound result, so no supportable mechanism edge."
+  },
+  {
+   "pmid": "17383819",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "OXTR gene association with autism (linkage/genetics). No compound administered; does not support an agonist edge and the OXTR–autism relevance is already represented."
+  },
+  {
+   "pmid": "25264479",
+   "used": false,
+   "access": "title_only",
+   "reason": "OXTR genetic variation associated with Asperger syndrome. Observational genetics, no compound; not transferable to agonist mechanism."
+  },
+  {
+   "pmid": "24756517",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of Parkinson disease pharmacotherapy; unrelated to oxytocin and a review, not primary evidence."
+  },
+  {
+   "pmid": "30257007",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "OXTR DNA methylation associated with autonomic activity/amygdala morphology. Human epigenetic-observational, no administered agonist; not a compound result. (Epigenetic OXTR silencing appears in my patch only as a mechanistic caveat, not as a cited edge.)"
+  },
+  {
+   "pmid": "27860243",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Canine Oxtr gene variants/population genetics; no compound and non-human observational genetics. Does not support an agonist mechanism edge."
+  },
+  {
+   "pmid": "23711064",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Oxytocin (a named class member/peptide precedent) acts on functional OXTR in human keratinocytes/dermal fibroblasts, reducing ROS and modulating proliferation — a genuine peripheral (dermal) OXTR mechanism absent from the graph. Cell culture → graded E4; the atopic-dermatitis clinical link is only an authors' implication, so drawn separately at E6/inferred."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior searched_not_found on peripheral/non-reproductive OXTR tissue sites",
+   "detail": "The previous passes did not map cutaneous OXTR; PMID:23711064 adds a human skin (keratinocyte/dermal fibroblast) OXTR site with an anti-oxidant/anti-proliferative action. Now captured via pn_skin/pn_skin_redox. No other listed paper altered a prior negative."
+  },
+  {
+   "topic": "OXTR-agonist (LIT-001/WAY-267464/TC OT 39) effects on skin or peripheral non-reproductive tissue",
+   "detail": "The skin finding is with the oxytocin peptide only; searched for non-peptide-agonist dermatologic/peripheral data among these papers and found none — the dermal axis is peptide-derived and extrapolated to the class at low confidence."
+  },
+  {
+   "topic": "Interventional (compound-administration) evidence among the OXTR genetic/epigenetic papers",
+   "detail": "PMIDs 28343138, 20347913, 17383819, 25264479, 30257007, 27860243 are all observational genetics/methylation with no administered agonist; searched each for a pharmacological manipulation and found none, so none support a mechanism edge for the compound/class."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

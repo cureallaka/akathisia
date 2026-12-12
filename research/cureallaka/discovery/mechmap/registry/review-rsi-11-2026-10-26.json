@@ -1,0 +1,891 @@
+{
+ "authority": {
+  "conditions": {
+   "M1": {
+    "condition": "M1 improves",
+    "met": true,
+    "value": "statements 2185 -> 2527 (+342), entities 831 -> 860 (+29), DRUG entities 165 -> 178 (+13); VALIDATION_M05 393 -> 0 (metrics.json M1)"
+   },
+   "M2": {
+    "condition": "M2 for the newly admitted not more than 10 points below the baseline share",
+    "met": true,
+    "value": "42 of 342 with an R1 record (EXACT 22, FAMILY_LEVEL 20; share 0.1228, exact 0.0643) beside the baseline's 26 of 2185 (0.0119, exact 0.0055): +11.09 points, exact +5.88 (metrics.json M2)"
+   },
+   "M3": {
+    "condition": "M3 fully explained",
+    "met": true,
+    "value": "0 lost, 0 changed; the 342 gained are the rsi11 block (metrics.json M3)"
+   },
+   "M5": {
+    "condition": "any WRONG pair that is not held blocks adoption (brief section 1 ruling 5; D-155 ruling 5)",
+    "met": true,
+    "value": "0 WRONG on admitted lines: 174 admitted pairs read (101 new pairs blind, 44 flagged, 30 random); the one WRONG pair ('alpha 1' -> uniprot:P60900) is held SUBUNIT_HOLD (D-228, D-232, D-236)"
+   },
+   "gate": "rsi-v1: newly admitted statements still pass the unchanged gate (judging) before any path may traverse them; the 342 lines carry RSI11_CANDIDATE and quant_status QUANTLESS, and no engine loads store/rsi11 (brief section 1 ruling 8; the rule file's engine_note)"
+  },
+  "owner": {
+   "id": "D-212",
+   "verbatim": "[…]."
+  },
+  "recorded_by": "Claude Opus 5.5 (claude-opus-5-5), a loop worker session (R11-R2, loop run <id>; the record script by R11-R, loop run <id>), a model and not a human; the decision is the orchestrator's (D-236)",
+  "rule": {
+   "key": "registry/rsi-v1.json adoption_rule",
+   "sha256": "c2a6edbbabdfc9cfb2ee6653afbd21587c0cc0a589a0d1bbf87bfbeac033deb7",
+   "value": "a cycle's change is adopted when M1 improves, M2 for the newly admitted is not more than 10 points below the baseline share, and M3 is fully explained; otherwise it is rejected or revised. Newly admitted statements still pass the unchanged gate (judging) before any path may traverse them, and judging spends only under an owner box"
+  },
+  "rule_file": {
+   "file": "registry/m05-r3-quantless-v1.json",
+   "rule": "m05-r3-quantless-v1",
+   "schema": "mechmap/m05-r3-quantless/v1",
+   "sha256": "5c330ef93b5d5bfd5e13d927da7790598f27ccbf4fc6277f6a5d330bafbc9036"
+  },
+  "ruling": "D-236 (the orchestrator): RSI-11 ADOPTED under rsi-v1's adoption rule and D-212 (M1 2185 -> 2527 statements, 831 -> 860 entities, 165 -> 178 DRUG; VALIDATION_M05 393 -> 0, no row newly held by another code; M2 42/342 = 0.123 vs baseline 0.0119 (+11.1 points); M3 0 lost, 0 changed; M4 $0; M5 0 WRONG on admitted lines; relation sense 20/20 on the redrawn sample after D-232)",
+  "rulings_on_the_build": "D-213 (rulings 1-8 on the plan), D-214 (F2_HOLD (c) containment), D-220 (rsi10-carrying new lines, drops.extra), D-222 (GROUP entity lines), D-228 (SUBUNIT_HOLD, compose --replace), D-232 (TARGET_SHAPE_HOLD, metrics --replace); on the checks: D-229 (rsi10_report --check STALE = K5), D-235 (the list script)"
+ },
+ "brief": "discovery/mechmap/HANDOFF-2026-10-25.md (T0-T6; sessions R11-T, R11-S to R11-S9, R11-B to R11-B5, R11-C, R11-M, R11-M2, R11-R, R11-R2; commits d7ddbff, 59a8d1d, 9883763, 9ec8605, eda18e8, 9f945e5, 381893d, 77a0db6, 5cfc3d7, 824cdf6, b41afb9, 8d3ce3c, 4967401, 965bff8, 699e9df, d80d7d0, c77ae10, af1e224, 04dc4cf, 3d5884a, 74f7e43, 2dc522f, 0c10b2b and this record's); the plan <work>/audits/rsi11-plan/PLAN.md (read at fffff73), the yield audit audits/m05-yield/AUDIT.md (D-210)",
+ "cycle": "RSI-11",
+ "decisions": [
+  {
+   "decision": "ADOPTED: R3 binding/agonism/antagonism statements without a quant are admitted, labelled QUANTLESS (rule m05-r3-quantless-v1, M05 option a), in store/rsi11 (rsi11-store/v1): store/rsi2's 2185 lines byte for byte plus 342 RSI11_CANDIDATE statements, inert until the unchanged gate; later cycles compose on store/rsi11 (D-236 addendum, as D-191 for store/rsi2)",
+   "id": "R11A-1",
+   "reason": "D-236, under registry/rsi-v1.json adoption_rule and D-212: M1 statements 2185 -> 2527 (+342); M2 42 of 342 (0.1228) vs 0.0119, +11.09 points; M3 0 lost and 0 changed (the 342 gained are the rsi11 block); M5 0 WRONG on admitted lines (174 pairs; the one WRONG pair held); relation sense 20 of 20 after D-232"
+  },
+  {
+   "decision": "ruling 1: RSI-2's route C by import of rsi2_store, validate.check swapped around build_chain only, M05 only dropped (route R3, a vocab-v3 quant relation, quant None); ruling 2: quant stays null, block key rsi11 {label RSI11_CANDIDATE, quant_status QUANTLESS, rule, row}; ruling 3: a row newly held by another code stays quarantined; ruling 4: F2_HOLD in the compose, new lines only; ruling 7: the projection check; ruling 8: the engine preconditions are recorded, not acted on",
+   "id": "R11A-2",
+   "reason": "D-213 (the orchestrator's rulings on rsi11-plan, brief section 1 rulings 1-8)"
+  },
+  {
+   "decision": "F2_HOLD (c) is containment: a line is held unless every content word of the long form is in the key of the id's label; no definition found holds it",
+   "id": "R11A-3",
+   "reason": "D-214: test (c) as \"shares no content word\" would admit the 2 CCPA rows (CCPA -> CHEMBL68738 WRONG) and block adoption at M5; containment holds them, and ACEA's"
+  },
+  {
+   "decision": "a new line whose only block is rsi10, labelled RSI10_CANDIDATE with the rules_version store/rsi2's RSI10_CANDIDATE lines carry (read at build time), is admitted with its rsi10 block kept and the rsi11 block added; any other block, label or rules version stops; drops.extra lists the dropped stmt_ids that are not new lines (never a stop); 393 new lines expected (one per row), not 389",
+   "id": "R11A-4",
+   "reason": "D-220: 32 of the 393 rows are on RSI-10's pair list; 29 are admitted with both blocks (store/rsi11/manifest.json counts.both_blocks); drops 405 = 393 + 12 extra"
+  },
+  {
+   "decision": "a new entity line may differ from the new shape4's line for its id only when it is RSI-10's pair-list line for the id as rsi10_store.entity_lines gives it, the shape4's line is exactly the placeholder {id, kind null, label null}, and only both-block lines (D-220) use the id; every other mismatch stops; build.json and the manifest list them (group_lines: id, kind, label)",
+   "id": "R11A-5",
+   "reason": "D-222: 3 GROUP entity lines used only by both-block lines (manifest group_lines 3)"
+  },
+  {
+   "decision": "(1) SUBUNIT_HOLD, new lines only, in the compose beside F2_HOLD: a line is held when an end whose entity kind is PROTEIN, PROTEIN_FAMILY_OR_COMPLEX or PROTEIN_STATE (or whose extraction kind is PROTEIN or PROTEIN_FAMILY_OR_COMPLEX) has a mention whose name key is a bare Greek-letter subunit designation (SUBUNIT_RE); its qkey keeps reason SUBUNIT_HOLD, as F2_HOLD; base lines are never touched. (2) compose --replace removes the three committed store/rsi11 files only when statements and entities hash (LF) to the sha256 the existing manifest records and the manifest equals HEAD's; otherwise it refuses; then it composes as compose",
+   "id": "R11A-6",
+   "reason": "D-228: the blind M5's one WRONG pair (\"alpha 1\" -> uniprot:P60900); SUBUNIT_HOLD holds exactly that line (1 line, 1 row)"
+  },
+  {
+   "decision": "(1) TARGET_SHAPE_HOLD, new lines only, in the compose beside F2_HOLD and SUBUNIT_HOLD (base lines never touched): TS-1 holds a new line whose object's entity (a var: id read as the entity before its first |) is not of kind PROTEIN, FAMILY, GROUP or COMPLEX in the entities the compose uses; TS-2 also holds a MODULATES_POSITIVELY or MODULATES_NEGATIVELY line whose object is a var: id; the held reason is TARGET_SHAPE_HOLD with the sub-rule per line, counted like the other holds (SPEC App. B lines 1112-1122). (2) metrics --replace rewrites runs/RSI-11/metrics.json and REPORT.md only when each equals git show HEAD:<path>; otherwise it refuses; plain metrics still refuses existing files",
+   "id": "R11A-7",
+   "reason": "D-232: relation sense 3 WRONG + 1 UNSURE of 20, all MODULATES_* with a non-target object; TARGET_SHAPE_HOLD holds 42 lines (TS-1 25, TS-1+TS-2 6, TS-2 11), 33 rows alone and 9 with F2_HOLD"
+  }
+ ],
+ "known_limits": [
+  {
+   "by_code": {},
+   "id": "R11K-1",
+   "limit": "ruling 3: a row newly held by another code stays quarantined under that code's reason; none in this cycle",
+   "n": 0,
+   "source": "metrics.json drops.with_other_codes, drops.other_codes; M1 quarantine (every other reason delta 0)"
+  },
+  {
+   "count_check": "R11-R: base lines 1-2185 of store/rsi11 with subject id CHEMBL137 1, CHEMBL2105747 1, CHEMBL3833333 1, CHEMBL68738 3; new lines with any of the four ids 0 (the new ACEA row P3A:27506997:0 and the 2 new CCPA rows are held F2_HOLD)",
+   "id": "R11K-2",
+   "limit": "the base's WRONG pairs stay as they are (base lines are never touched, M3 0): ACEA, \"A2A\", \"Cannabinoids\" (D-210) and CCPA (D-214)",
+   "n": 6,
+   "pairs": [
+    {
+     "base_ends": 1,
+     "by": "D-210",
+     "id": "chembl:CHEMBL137",
+     "label": "METRONIDAZOLE",
+     "line": "S-6079b7f5ed9c16e9",
+     "mention": "ACEA"
+    },
+    {
+     "base_ends": 1,
+     "by": "D-210",
+     "id": "chembl:CHEMBL2105747",
+     "label": "TOZADENANT",
+     "mention": "A2A"
+    },
+    {
+     "base_ends": 1,
+     "by": "D-210",
+     "id": "chembl:CHEMBL3833333",
+     "label": "NABIXIMOLS",
+     "mention": "Cannabinoids"
+    },
+    {
+     "base_ends": 3,
+     "by": "D-214",
+     "id": "chembl:CHEMBL68738",
+     "label": "N6-CYCLOPENTYLADENOSINE",
+     "mention": "CCPA"
+    }
+   ],
+   "source": "D-210, D-214; store/rsi11/statements-b.jsonl (ids only)"
+  },
+  {
+   "distinct_pairs_held": 12,
+   "ends": {
+    "abbreviation_ends": 20,
+    "held": 17,
+    "not_held": 3,
+    "not_held_primary": [
+     "AM251",
+     "NECA"
+    ]
+   },
+   "id": "R11K-3",
+   "known_wrong": [
+    {
+     "by": "D-210",
+     "id": "chembl:CHEMBL137",
+     "label": "METRONIDAZOLE",
+     "lines": [
+      "S-a471e370e70157e6"
+     ],
+     "mention": "ACEA",
+     "rows": [
+      "P3A:27506997:0"
+     ]
+    },
+    {
+     "by": "D-214",
+     "id": "chembl:CHEMBL68738",
+     "label": "N6-CYCLOPENTYLADENOSINE",
+     "lines": [
+      "S-370e1874434a3f2b",
+      "S-657e621c8bb42774"
+     ],
+     "mention": "CCPA",
+     "rows": [
+      "P5N:16818375:11",
+      "P5N:16818375:19"
+     ]
+    }
+   ],
+   "limit": "F2_HOLD's no-definition branch holds correct pairs: every one of the 17 held ends found no \"<long form> (<ABBR>)\" definition in its quote (definitions 0) and was held by that branch",
+   "n": 17,
+   "named_correct": [
+    {
+     "by": "D-236",
+     "id": "chebi:18243",
+     "label": "dopamine",
+     "lines": [
+      "S-4aeee1da995e9534",
+      "S-5d6a37e0fc956909"
+     ],
+     "mention": "DA",
+     "rows": [
+      "P3A:11516413:2",
+      "P3C:19298327:2"
+     ]
+    },
+    {
+     "by": "D-214",
+     "id": "chembl:CHEMBL263881",
+     "label": "LYSERGIDE",
+     "lines": [
+      "S-3b4a9b0b55673b18"
+     ],
+     "mention": "LSD",
+     "rows": [
+      "P3C:7514873:11"
+     ]
+    },
+    {
+     "by": "D-236",
+     "id": "chembl:CHEMBL1201201",
+     "label": "METHAMPHETAMINE",
+     "lines": [
+      "S-0d1824ff01a7dcee"
+     ],
+     "mention": "METH",
+     "rows": [
+      "P3C:40991929:0"
+     ]
+    },
+    {
+     "by": "D-236",
+     "id": "chembl:CHEMBL562318",
+     "label": "MARDEPODECT",
+     "lines": [
+      "S-46eec76b81a59f84",
+      "S-49529bf59420435b",
+      "S-7d9c37b234f3b88b"
+     ],
+     "mention": "MP-10",
+     "rows": [
+      "P3C:19236563:6",
+      "P3C:19236563:7",
+      "P3C:26256420:0"
+     ]
+    },
+    {
+     "by": "D-236",
+     "id": "chembl:CHEMBL507974",
+     "label": "TETRODOTOXIN",
+     "lines": [
+      "S-c4f574dd01b2beca"
+     ],
+     "mention": "TTX",
+     "rows": [
+      "P5N:12064480:7"
+     ]
+    }
+   ],
+   "named_correct_lines": 8,
+   "no_verdict": {
+    "lines": 6,
+    "mentions": [
+     "CNQX",
+     "GABA",
+     "MK801",
+     "QP"
+    ],
+    "pairs": 5
+   },
+   "source": "store/rsi11/manifest.json f2_hold.ends; the orchestrator's D-236 (DA, TTX, METH, MP-10) and D-214 (LSD -> LYSERGIDE) for the correct pairs; the remaining pairs carry no verdict in its records"
+  },
+  {
+   "id": "R11K-4",
+   "limit": "TARGET_SHAPE_HOLD holds some correct lines: cocaine and nomifensine -> dopamine uptake (INHIBITS_TRANSPORT on the substrate, D-236)",
+   "lines": [
+    {
+     "held": [
+      "TARGET_SHAPE_HOLD"
+     ],
+     "object": "chebi:18243",
+     "relation": "INHIBITS_TRANSPORT",
+     "row": "P3C:11268215:0",
+     "stmt_id": "S-0297c31d5143346d",
+     "sub_rules": [
+      "TS-1"
+     ],
+     "subject": "chembl:CHEMBL370805",
+     "subject_label": "COCAINE"
+    },
+    {
+     "held": [
+      "F2_HOLD",
+      "TARGET_SHAPE_HOLD"
+     ],
+     "object": "chebi:18243",
+     "relation": "INHIBITS_TRANSPORT",
+     "row": "P3A:11516413:2",
+     "stmt_id": "S-5d6a37e0fc956909",
+     "sub_rules": [
+      "TS-1"
+     ],
+     "subject": "chembl:CHEMBL273575",
+     "subject_label": "NOMIFENSINE"
+    },
+    {
+     "held": [
+      "TARGET_SHAPE_HOLD"
+     ],
+     "object": "chebi:18243",
+     "relation": "INHIBITS_TRANSPORT",
+     "row": "P3A:21128941:4",
+     "stmt_id": "S-cb129bb462807477",
+     "sub_rules": [
+      "TS-1"
+     ],
+     "subject": "chembl:CHEMBL273575",
+     "subject_label": "NOMIFENSINE"
+    }
+   ],
+   "n": 3,
+   "note": "in the orchestrator's class read of the 375 lines (before D-232) 2 of them (cocaine 1, nomifensine 1); the third, S-5d6a37e0fc956909, was already held F2_HOLD (DA)",
+   "of": {
+    "inhibits_transport_held": 9,
+    "target_shape_held_lines": 42
+   },
+   "source": "store/rsi11/manifest.json target_shape_hold.lines and rows; runs/RSI-11/m5-pairs.json subject ids"
+  },
+  {
+   "id": "R11K-5",
+   "limit": "haloperidol AGONIZES DRD2: an extraction relation, the ids right (D-210 sample #18), admitted",
+   "line": "S-25b90351afe5f6bf",
+   "n": 1,
+   "object": "uniprot:P14416",
+   "relation": "AGONIZES",
+   "row": "P3A:8938742:1",
+   "source": "the orchestrator's direction scan (D-236); store/rsi11/manifest.json rows",
+   "store_line": 2242,
+   "subject": "chembl:CHEMBL54"
+  },
+  {
+   "block_lines_differing": 19,
+   "id": "R11K-6",
+   "limit": "K5: rsi10_report.py --check prints REPORT.md STALE (prose lines 18), pre-existing since 7b8c64f (D-192's targets.json write-back); RSI-11 never edits either; regenerated with the next targets write-back",
+   "n": 1,
+   "source": "D-229; HANDOFF-2026-10-25.md:160"
+  },
+  {
+   "fact": "an engine reads every quant relation as a drug-target step (engine/levels.py:33, 37-38) and never reads a record's quant or any block key; store/rsi11 is inert",
+   "id": "R11K-7",
+   "limit": "ruling 8's engine preconditions, recorded and not acted on: store/rsi11 is inert",
+   "n": 2,
+   "preconditions": [
+    "before any engine loads store/rsi11, the quant_status label must be shown to survive rsi10_store's STRIP of block keys (rsi10_store.py:54; rsi2_store.py:56)",
+    "before any engine loads store/rsi11, quant-less R3 lines must be date-gated"
+   ],
+   "source": "registry/m05-r3-quantless-v1.json engine_note; brief section 1 ruling 8"
+  },
+  {
+   "by_relation": {
+    "AGONIZES": 4,
+    "BINDS": 5,
+    "INHIBITS_TRANSPORT": 1,
+    "MODULATES_NEGATIVELY": 2
+   },
+   "id": "R11K-8",
+   "limit": "drops.extra: the wrapper dropped M05 from 12 stmt_ids that are not new lines (no row in the 393; listed, never a stop, D-220)",
+   "n": 12,
+   "source": "metrics.json drops.extra; store/rsi11/manifest.json drops.extra"
+  }
+ ],
+ "metrics": {
+  "M1": {
+   "drug_entities": {
+    "key": "metrics.json M1.drug_entities",
+    "value": [
+     165,
+     178,
+     13
+    ]
+   },
+   "entities": {
+    "key": "metrics.json M1.entities",
+    "value": [
+     831,
+     860,
+     29
+    ]
+   },
+   "f2_held_lines": {
+    "key": "metrics.json M1.f2_held_lines",
+    "value": 17
+   },
+   "quarantine_r3e_changed": {
+    "key": "metrics.json M1.quarantine.parts.r3e.by_reason (the reasons whose delta is not 0)",
+    "value": {
+     "VALIDATION_M05": [
+      372,
+      0,
+      -372
+     ]
+    }
+   },
+   "quarantine_r3e_total": {
+    "key": "metrics.json M1.quarantine.parts.r3e.total",
+    "value": [
+     5490,
+     5118,
+     -372
+    ]
+   },
+   "quarantine_r3f_changed": {
+    "key": "metrics.json M1.quarantine.parts.r3f.by_reason (the reasons whose delta is not 0)",
+    "value": {
+     "VALIDATION_M05": [
+      21,
+      0,
+      -21
+     ]
+    }
+   },
+   "quarantine_r3f_total": {
+    "key": "metrics.json M1.quarantine.parts.r3f.total",
+    "value": [
+     293,
+     272,
+     -21
+    ]
+   },
+   "quarantine_unchanged_reasons": {
+    "key": "metrics.json M1.quarantine.parts.<part>.by_reason (delta 0)",
+    "value": {
+     "r3e": 17,
+     "r3f": 12
+    }
+   },
+   "reading": "[before, after, delta] against store/rsi2: statements 2185 -> 2527 (+342), entities 831 -> 860 (+29), DRUG entities 165 -> 178 (+13). M1 improves, so rsi-v1's M1 condition is met. Quarantine (statement lines): VALIDATION_M05 r3e 372 -> 0, r3f 21 -> 0 (393 -> 0, expected 0); every other reason unchanged (delta 0: r3e 17, r3f 12 reasons), so no row is newly held by another code (ruling 3: 0). The 51 rows held over new lines in the compose (F2_HOLD 8, F2_HOLD+TARGET_SHAPE_HOLD 9, SUBUNIT_HOLD 1, TARGET_SHAPE_HOLD 33) are not quarantine lines; a line counted under each rule that holds it: F2_HOLD 17, SUBUNIT_HOLD 1, TARGET_SHAPE_HOLD 42 (TS-1 25, TS-1+TS-2 6, TS-2 11)",
+   "rows_held_by_reason": {
+    "key": "metrics.json M1.rows_held_by_reason",
+    "value": {
+     "F2_HOLD": 8,
+     "F2_HOLD+TARGET_SHAPE_HOLD": 9,
+     "SUBUNIT_HOLD": 1,
+     "TARGET_SHAPE_HOLD": 33
+    }
+   },
+   "rsi_v1_rule": {
+    "condition": "M1 improves",
+    "key": "registry/rsi-v1.json adoption_rule",
+    "met": true
+   },
+   "statements": {
+    "key": "metrics.json M1.statements",
+    "value": [
+     2185,
+     2527,
+     342
+    ]
+   },
+   "subunit_held_lines": {
+    "key": "metrics.json M1.subunit_held_lines",
+    "value": 1
+   },
+   "target_shape_by_sub_rule": {
+    "key": "metrics.json M1.target_shape_by_sub_rule",
+    "value": {
+     "TS-1": 25,
+     "TS-1+TS-2": 6,
+     "TS-2": 11
+    }
+   },
+   "target_shape_held_lines": {
+    "key": "metrics.json M1.target_shape_held_lines",
+    "value": 42
+   },
+   "validation_m05": {
+    "key": "metrics.json M1.validation_m05",
+    "value": {
+     "after": 0,
+     "before": 393,
+     "expected_after": 0
+    }
+   }
+  },
+  "M2": {
+   "baseline": {
+    "key": "metrics.json M2.baseline",
+    "value": {
+     "by_grade": {
+      "EXACT": 12,
+      "FAMILY_LEVEL": 14,
+      "NONE": 2159
+     },
+     "exact_or_family_share": 0.0119,
+     "exact_share": 0.0055,
+     "statements": 2185
+    }
+   },
+   "new": {
+    "key": "metrics.json M2.new",
+    "value": {
+     "by_grade": {
+      "EXACT": 22,
+      "FAMILY_LEVEL": 20,
+      "NONE": 300
+     },
+     "exact_or_family_share": 0.1228,
+     "exact_share": 0.0643,
+     "statements": 342
+    }
+   },
+   "points": {
+    "key": "metrics.json M2.points",
+    "value": {
+     "exact_or_family_share": 11.09,
+     "exact_share": 5.88
+    }
+   },
+   "reading": "42 of the 342 new statements have an R1 record (EXACT 22, FAMILY_LEVEL 20; share 0.1228, exact 0.0643) beside the baseline's 26 of 2185 (0.0119, exact 0.0055): +11.09 points (exact +5.88), above the baseline, so inside rsi-v1's 10-point bound",
+   "rule": {
+    "key": "metrics.json M2.rule",
+    "value": "tools/rsi1_store.py m2(): (subject, object, sign) against store/v3 R1 records; reported, not a gate"
+   },
+   "within_10_points": true
+  },
+  "M3": {
+   "changed": {
+    "key": "metrics.json M3.changed",
+    "value": 0
+   },
+   "changed_ids": {
+    "key": "metrics.json M3.changed_ids",
+    "value": []
+   },
+   "gained": {
+    "key": "metrics.json M3.gained",
+    "value": 342
+   },
+   "gained_is_block": {
+    "key": "metrics.json M3.gained_is_block",
+    "value": true
+   },
+   "lost": {
+    "key": "metrics.json M3.lost",
+    "value": 0
+   },
+   "lost_ids": {
+    "key": "metrics.json M3.lost_ids",
+    "value": []
+   },
+   "reading": "0 lost and 0 changed: store/rsi11's first 2185 statement lines and 831 entity lines are store/rsi2's byte for byte; the 342 gained are the rsi11 block (RSI11_CANDIDATE, quant_status QUANTLESS), so M3 is fully explained"
+  },
+  "M4": {
+   "model_calls": {
+    "key": "metrics.json M4.model_calls",
+    "value": 0
+   },
+   "points": {
+    "key": "metrics.json M4.points",
+    "value": "the orchestrator's, from the loop ledger"
+   },
+   "reading": "$0: no model call and no request in any RSI-11 session; the loop points are the orchestrator's, from the ledger",
+   "requests": {
+    "key": "metrics.json M4.requests",
+    "value": 0
+   },
+   "usd": {
+    "key": "metrics.json M4.usd",
+    "value": 0
+   }
+  },
+  "drops": {
+   "key": "metrics.json drops",
+   "reading": "the wrapper dropped M05 from 405 distinct stmt_ids: the 393 new lines (expected 393) and 12 extra that are not new lines (D-220: listed, never a stop); 0 with another code",
+   "value": {
+    "expected_new_lines": 393,
+    "extra": 12,
+    "new_lines": 393,
+    "other_codes": {},
+    "stmt_ids": 405,
+    "with_other_codes": 0
+   }
+  },
+  "rows": {
+   "admitted_statements": {
+    "key": "metrics.json rows.admitted_statements",
+    "value": 342
+   },
+   "by_outcome": {
+    "key": "metrics.json rows.by_outcome",
+    "value": {
+     "ADMITTED": 342,
+     "HELD": 51
+    }
+   },
+   "candidates": {
+    "key": "metrics.json rows.candidates",
+    "value": 393
+   },
+   "held": {
+    "key": "metrics.json rows.held",
+    "value": {
+     "by_reason": {
+      "F2_HOLD": 8,
+      "F2_HOLD+TARGET_SHAPE_HOLD": 9,
+      "SUBUNIT_HOLD": 1,
+      "TARGET_SHAPE_HOLD": 33
+     },
+     "n": 51
+    }
+   },
+   "held_lines": {
+    "key": "metrics.json rows.held_lines",
+    "value": 51
+   },
+   "in_scope": {
+    "key": "metrics.json rows.in_scope",
+    "value": 393
+   },
+   "listed": {
+    "key": "metrics.json rows.listed",
+    "value": {}
+   },
+   "reading": "393 rows in scope (the VALIDATION_M05 rows of rsi2 run1: r3e 372, r3f 21), one new line each: 342 admitted -> 342 statements (29 with both blocks, D-220), 51 held over new lines, 0 listed"
+  },
+  "source": {
+   "against": "store/rsi2",
+   "check": "py -B discovery/mechmap/tools/rsi11_store.py metrics --check",
+   "file": "runs/RSI-11/metrics.json",
+   "measured": "store/rsi11",
+   "report": "runs/RSI-11/REPORT.md",
+   "report_sha256": "13fc87bec3ab6b9141f81faea5615324954861513ebfc3acff026358c4c6a23f",
+   "rule": "registry/rsi-v1.json dev_metrics against store/rsi2 (brief P6)",
+   "schema": "mechmap/rsi11-metrics/v1",
+   "sha256": "962295322873870d78514441896d80e7b6d4e18c78060e45eab3fdf6dc7ca9cf",
+   "store_manifest_sha256": "35cb551aa8fcead275678e7253fa86eec10c434011070dc32134127cf51fffdb",
+   "tool": "rsi11-store/v1"
+  }
+ },
+ "schema": "mechmap/rsi-review/v1",
+ "verification": [
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py build --run 1",
+   "log": "HANDOFF-2026-10-25.md:186",
+   "output": "exit 0 (tool 18740f77..., HEAD 04dc4cf): \"work/rsi11/run1 status OK; 393 rows: {'ADMITTED': 393}; new statements 393 (32 with both blocks), entity lines 35 (3 group_lines, D-222); listed {}; held by reason {}; drops 405 stmt_ids in 549 calls: 393 new lines (expected 393), 12 extra, 0 with another code\"; identity \"quarantine_r3e OK [5490, 5118]; quarantine_r3f OK [293, 272]; statements OK [2322, 2715]; entities OK [834, 869]\""
+  },
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py build --run 2",
+   "log": "HANDOFF-2026-10-25.md:186",
+   "output": "exit 0, the same two lines with run2"
+  },
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "P4 compare: every output file's sha256 (find | sort | sha256sum from each run's root), run1 vs run2",
+   "log": "HANDOFF-2026-10-25.md:186",
+   "output": "46 files each, lists byte-identical (cmp; list sha256 357fbb21799a959f0bce0c87f31265ac94c7707213afd01496f89685ed07ddc2); rsi11/build.json 5eddb855ebd6d842aacc4d9f7383a30529aaa90c6e0913bc389da726e3e106fa, new-entities.jsonl 36bd4e572743cf53f7221a233ed6bf61dc4915faccf79d92d0b7225dfe41bedd, new-statements.jsonl 70a023142894480b893684fa1a4fb5dab5a733f632cb3513629edf0c85bebcaa"
+  },
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py compose --replace",
+   "log": "HANDOFF-2026-10-25.md:187",
+   "output": "exit 0: removed store/rsi11's three files (manifest == HEAD's); \"store/rsi11 entities.jsonl 860 lines sha256 674e2145761196157e6fb7f883ca73cbe4af04c6668e653f97c1c52566418212; statements-b.jsonl 2527 lines sha256 eed5f10ca08c5fc2f7f94f53504216d3d8c46412a53c79fb9cf8596307d8836f\"; counts {drug_entities 178, entities 860, statements 2527} (baseline 165, 831, 2185); candidates 393, admitted 342 (29 with both blocks), F2_HOLD lines 17, SUBUNIT_HOLD lines 1, TARGET_SHAPE_HOLD lines 42 {TS-1 25, TS-1+TS-2 6, TS-2 11} (held lines 51); rows {ADMITTED 342, HELD 51}, held by reason {F2_HOLD 8, F2_HOLD+TARGET_SHAPE_HOLD 9, SUBUNIT_HOLD 1, TARGET_SHAPE_HOLD 33}; p4 46 files run1 == run2; manifest sha256 35cb551aa8fcead275678e7253fa86eec10c434011070dc32134127cf51fffdb; committed 3d5884a"
+  },
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "head -n 2185 store/rsi11/statements-b.jsonl | cmp - store/rsi2/statements-b.jsonl; head -n 831 store/rsi11/entities.jsonl | cmp - store/rsi2/entities.jsonl",
+   "log": "HANDOFF-2026-10-25.md:187",
+   "output": "identical; identical (M3 0 lost, 0 changed)"
+  },
+  {
+   "by": "R11-B5 (T3r2)",
+   "command": "py -B discovery/mechmap/tools/firewall.py check over store/rsi11's three files; identity keys (IDENTITY_KEYS by ast, 11)",
+   "log": "HANDOFF-2026-10-25.md:187",
+   "output": "clean (exit 0); identity keys 0 in each (statements-b.jsonl 95 distinct keys, entities.jsonl 9, manifest.json 674); CR 0 and final newline in all three"
+  },
+  {
+   "by": "R11-B5 (T4 on 3d5884a)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py --check --run 3",
+   "log": "HANDOFF-2026-10-25.md:188",
+   "output": "exit 0: \"run3 vs run1 identical (46 files); compose vs store/rsi11 statements-b.jsonl identical; entities.jsonl identical; manifest.json identical\"; \"projection (validate_v3.check, projection=True): 2185 base lines no code; 342 new lines M05 only, no other code; failing 0\""
+  },
+  {
+   "by": "R11-B5 (T4 on 3d5884a)",
+   "command": "py -B discovery/mechmap/tools/validate.py --projection discovery/mechmap/store/rsi11/statements-b.jsonl",
+   "log": "HANDOFF-2026-10-25.md:188",
+   "output": "exit 1 by design, \"342 error(s)\": 342 M05, no other code, on lines 2186-2527 (every new line, none of the base): ruling 7's \"342 new lines M05 only, no other code\""
+  },
+  {
+   "by": "R11-C (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi6_store.py --check",
+   "log": "HANDOFF-2026-10-25.md:160",
+   "output": "exit 0, \"rsi6_store --check: identical\" (reads no store/rsi11 file)"
+  },
+  {
+   "by": "R11-C (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi10_store.py --check",
+   "log": "HANDOFF-2026-10-25.md:160",
+   "output": "exit 0, \"rsi10_store --check: identical\""
+  },
+  {
+   "by": "R11-C (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi8b_store.py --report --check",
+   "log": "HANDOFF-2026-10-25.md:160",
+   "output": "exit 0, \"rsi8b_store --report --check: identical\""
+  },
+  {
+   "by": "R11-C (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi9_labels.py --check",
+   "log": "HANDOFF-2026-10-25.md:160",
+   "output": "exit 0, 18 lines, last \"rsi9_labels --check: identical\""
+  },
+  {
+   "by": "R11-C (T4); ruled by the orchestrator (D-229)",
+   "command": "py -B discovery/mechmap/tools/rsi10_report.py --check",
+   "log": "HANDOFF-2026-10-25.md:160, :121 (D-229)",
+   "output": "exit 1, \"rsi10_report --check: REPORT.md STALE (prose lines 18)\": STALE, pre-existing known state K5 (D-229): the block reads registry/targets.json, last changed at 7b8c64f (D-192, 2026-10-24) after RSI-10's REPORT.md; rebuilt in-process with targets.json at 7b8c64f^ the block is identical (0 of 188 lines differ), with it on disk 19 lines differ; no commit since fffff73 touches either; not rerun"
+  },
+  {
+   "by": "R11-B4 (T4)",
+   "command": "py -B discovery/mechmap/tools/a3_adopt.py --check",
+   "log": "HANDOFF-2026-10-25.md:169",
+   "output": "exit 0: \"a3_adopt --check committed store/a3: identical (15 files + manifest.json) []\"; rebuild work/a3/a3-1/run5 \"identical on the 19 P4 hashes []\"; last \"a3_adopt --check: OK\""
+  },
+  {
+   "by": "R11-B4 (T4)",
+   "command": "py -B discovery/mechmap/tools/a3_adopt.py metrics --check",
+   "log": "HANDOFF-2026-10-25.md:169",
+   "output": "exit 0, \"a3_adopt metrics --check: identical []\""
+  },
+  {
+   "by": "R11-B4 (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi2_table.py --check",
+   "log": "HANDOFF-2026-10-25.md:169",
+   "output": "exit 0, \"rsi2_table --check: OK runs/RSI-2/readouts-rsi2-cleared.json sha256 (LF) 4132affb2242bec06d1265275cd13a391fafb2738ee55c29b9d156f937431825\""
+  },
+  {
+   "by": "R11-B4 (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py --check --run 5",
+   "log": "HANDOFF-2026-10-25.md:169",
+   "output": "exit 0: \"work/rsi2/run5 status OK; 267 rows: {'ADMITTED': 40, 'HELD': 223, 'LISTED': 4}; new statements 45, entity lines 7\"; \"run5 vs run1 identical (46 files); compose vs store/rsi2 statements-b.jsonl identical; entities.jsonl identical; manifest.json identical\""
+  },
+  {
+   "by": "R11-B4 (T4)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py metrics --check",
+   "log": "HANDOFF-2026-10-25.md:169",
+   "output": "exit 0, \"rsi2_store metrics --check: OK runs/RSI-2/metrics.json sha256 (LF) bdd30083bf721271301c0cee797090c54c8fb8dfca9109f6184beca898040646; OK runs/RSI-2/REPORT.md sha256 (LF) f05a3a5c0f2ebadf21f2e5a25c825c86fdca96e961748eea9c71d07d5ff35661\""
+  },
+  {
+   "by": "R11-B4 (T4, the tools at 965bff8)",
+   "command": "py -B discovery/mechmap/tools/a3_selftest.py; a3_adopt_selftest.py; rsi2_store_selftest.py; rsi11_store_selftest.py (clean tree)",
+   "log": "HANDOFF-2026-10-25.md:170",
+   "output": "exit 0 each: \"a3_selftest: 44 of 44 checks pass\"; \"a3_adopt_selftest: 8 of 8 checks pass; check 4 on store/a3\" (check 3 sees rsi11_store.py and rsi11_store_selftest.py: chain imports after the hook, patch_chain called); \"rsi2_store_selftest: 9 of 9 checks pass\"; \"rsi11_store_selftest: 14 of 14 checks pass\""
+  },
+  {
+   "by": "R11-S9 (T2f close, the tools at 04dc4cf)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store_selftest.py; a3_adopt_selftest.py; rsi2_store_selftest.py; firewall.py check and identity keys on the rule file",
+   "log": "HANDOFF-2026-10-25.md:183",
+   "output": "exit 0 each: \"rsi11_store_selftest: 15 of 15 checks pass; temp folder removed\" (check 15: TARGET_SHAPE_HOLD); \"a3_adopt_selftest: 8 of 8 checks pass; check 4 on store/a3\"; \"rsi2_store_selftest: 9 of 9 checks pass\"; rule file clean, identity keys 0 of 86 JSON keys. 04dc4cf changed only the brief, the rule file, rsi11_store.py and its selftest"
+  },
+  {
+   "by": "R11-B5 (T5 again)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py metrics --replace",
+   "log": "HANDOFF-2026-10-25.md:189",
+   "output": "exit 0: removed runs/RSI-11/metrics.json and REPORT.md (each == HEAD's); \"runs/RSI-11/metrics.json sha256 962295322873870d78514441896d80e7b6d4e18c78060e45eab3fdf6dc7ca9cf; runs/RSI-11/REPORT.md sha256 13fc87bec3ab6b9141f81faea5615324954861513ebfc3acff026358c4c6a23f\"; \"M1 [[2185, 2527, 342], [831, 860, 29], [165, 178, 13]]; VALIDATION_M05 {'before': 393, 'after': 0, 'expected_after': 0}; M3 lost 0 changed 0 gained 342\""
+  },
+  {
+   "by": "R11-B5 (T5 again)",
+   "command": "py -B discovery/mechmap/tools/rsi11_store.py metrics --check",
+   "log": "HANDOFF-2026-10-25.md:189",
+   "output": "exit 0, \"OK runs/RSI-11/metrics.json sha256 (LF) 96229532...ca9cf; OK runs/RSI-11/REPORT.md sha256 (LF) 13fc87be...c6a23f\""
+  },
+  {
+   "by": "R11-M2 (T5r2, D-235)",
+   "command": "py -B discovery/mechmap/work/rsi11/m5_lists.py write --replace; --check",
+   "log": "HANDOFF-2026-10-25.md:193",
+   "output": "exit 0: replaced both lists (each == HEAD's); m5-pairs.json 229,528 bytes sha256 c66d4f36f9d0153d44f6b762bac0c64847f6e64b86bfaf7979930f3152dda1b9, relation-check.json 8,067 bytes sha256 9389fe0dfe9d724f5db3b313e5423ad31f300b76bf0962cc20e31f943bf8a65f; --check \"identical\"; pairs 279 (subject 131, object 148): admitted 229, held 50; relation-check 20 of the 342 admitted rows (Random(\"2026-10-25\")); the script (gitignored, sha256 61e5d670f7be6a530026b6f0dec483fb9134ec5314017ed1e08256b8d23ecdd4) edited under D-235; committed 2dc522f"
+  },
+  {
+   "by": "R11-M2 (T5r2)",
+   "command": "py -B discovery/mechmap/tools/firewall.py check on runs/RSI-11/{m5-pairs.json, relation-check.json, metrics.json, REPORT.md}; identity keys (by ast, 11)",
+   "log": "HANDOFF-2026-10-25.md:193",
+   "output": "clean (rc 0) x4; identity keys 0 in each; CR 0 and final newline in all four"
+  },
+  {
+   "by": "R11-R (T6)",
+   "command": "git diff --name-only fffff73 HEAD (HEAD 2dc522f)",
+   "log": "HANDOFF-2026-10-25.md:196",
+   "output": "11 paths: the brief, registry/m05-r3-quantless-v1.json, runs/RSI-11/{REPORT.md, m5-pairs.json, metrics.json, relation-check.json}, store/rsi11/{entities.jsonl, manifest.json, statements-b.jsonl}, tools/rsi11_store.py, tools/rsi11_store_selftest.py = brief P1's new paths (this record aside) plus the brief"
+  },
+  {
+   "by": "earlier runs, superseded",
+   "command": "T3 / T3r / T4 / T5 before D-228 and D-232",
+   "log": "HANDOFF-2026-10-25.md:154-157, :159, :166-168, :173-175",
+   "output": "T3 (b41afb9): 376 new lines admitted; rsi11 --check OK, projection 376 new M05 only (D-229). T3r (965bff8, D-228 SUBUNIT_HOLD): 375 admitted; rsi11 --check --run 3 OK, validate.py --projection \"375 error(s)\", all M05. T5 (d80d7d0): M1 2185 -> 2560, lists over 375 rows. Each superseded by the recompose under D-232 (3d5884a) and T5r2 (2dc522f) above"
+  }
+ ],
+ "verification_by_the_orchestrator": [
+  {
+   "by": "the orchestrator",
+   "check": "M5, blind, before the worker list existed (store/rsi11 at b41afb9, the 376 new lines; reviews/blind-m5-rsi11.md)",
+   "counts": {
+    "OK": 100,
+    "UNSURE": 0,
+    "WRONG": 1
+   },
+   "decision": "D-228",
+   "pairs": 101,
+   "wrong": [
+    {
+     "id": "uniprot:P60900",
+     "label": "PSMA6",
+     "line": "S-1ede498d7dbf9046",
+     "mention": "alpha 1",
+     "resolution": "now held SUBUNIT_HOLD (D-228)",
+     "row": "P3A:8474620:4"
+    }
+   ]
+  },
+  {
+   "by": "the orchestrator",
+   "by_draw": {
+    "flagged": 44,
+    "random": 30
+   },
+   "check": "M5 under R6-3 against runs/RSI-11/m5-pairs.json (d80d7d0): every F1-F3-flagged admitted pair outside the 101, and 30 random of the other 158 (Random(\"2026-10-26\"))",
+   "counts": {
+    "OK": 74,
+    "UNSURE": 0,
+    "WRONG": 0
+   },
+   "decision": "D-232, D-236",
+   "pairs": 74,
+   "total": "174 pairs read, 0 WRONG on admitted lines"
+  },
+  {
+   "as_given": "WRONG 3, UNSURE 1, all MODULATES_* (#3 SR48692 MODULATES_NEGATIVELY DARPP-32 pT34, #6 6-OHDA MODULATES_POSITIVELY D2 activity in LGP, #7 levocabastine MODULATES_NEGATIVELY DARPP-32 pT34; UNSURE #5 adenosine MODULATES_NEGATIVELY dopamine activity in striatum)",
+   "by": "the orchestrator",
+   "check": "relation sense, blind, on runs/RSI-11/relation-check.json (d80d7d0, 20 of 375 rows), against SPEC App. B",
+   "counts": {
+    "OK": 16,
+    "UNSURE": 1,
+    "WRONG": 3
+   },
+   "decision": "D-232",
+   "resolution": "D-232 TARGET_SHAPE_HOLD; each of the 4 rows (P5N:12064480:4, P3A:32399024:0, P3C:11906523:5, P5N:12064480:5) is HELD TARGET_SHAPE_HOLD in store/rsi11 (manifest rows; R11-R's count)",
+   "rows": 20
+  },
+  {
+   "by": "the orchestrator",
+   "check": "relation sense, blind, on the redrawn runs/RSI-11/relation-check.json (2dc522f, 20 of 342 rows, Random(\"2026-10-25\"))",
+   "counts": {
+    "OK": 20,
+    "UNSURE": 0,
+    "WRONG": 0
+   },
+   "decision": "D-236",
+   "rows": 20
+  },
+  {
+   "as_given": "admitted set 342 rows (229 admitted pairs, a subset of the 258 read under R6-3): M5 stands, 0 WRONG on admitted lines; the one WRONG pair (\"alpha 1\" -> PSMA6) is held (SUBUNIT_HOLD)",
+   "by": "the orchestrator",
+   "check": "M5 after D-232 (store/rsi11 at 3d5884a, lists at 2dc522f)",
+   "decision": "D-236"
+  },
+  {
+   "by": "the orchestrator",
+   "check": "direction scan by label (classic antagonists with AGONIZES, classic agonists with ANTAGONIZES)",
+   "decision": "D-236",
+   "found": [
+    {
+     "as_given": "haloperidol AGONIZES DRD2, the m05-yield sample's #18: a known limit",
+     "line": "S-25b90351afe5f6bf",
+     "object": "uniprot:P14416",
+     "relation": "AGONIZES",
+     "row": "P3A:8938742:1",
+     "subject": "chembl:CHEMBL54"
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "by": "the orchestrator",
+   "check": "label lookups for D-210's two UNSURE pairs (ChEMBL records, ids only sent)",
+   "decision": "D-214",
+   "verdicts": [
+    {
+     "id": "chembl:CHEMBL506981",
+     "mention": "SR48692",
+     "verdict": "OK"
+    },
+    {
+     "id": "chembl:CHEMBL68738",
+     "mention": "CCPA",
+     "resolution": "held F2_HOLD in RSI-11 (2 new rows); 3 base ends remain",
+     "verdict": "WRONG"
+    }
+   ]
+  },
+  {
+   "by": "the orchestrator",
+   "decision": "D-236",
+   "ruling": "ADOPTED under rsi-v1's adoption rule (M1 improves, M2 not below baseline, M3 fully explained) and M5",
+   "source": {
+    "file": "<work>/reviews/blind-m5-rsi11.md",
+    "sha256": "e69729407fd433daa17374828883a1ccb9e727d19a1d9eec20f8273fc42fabb2"
+   }
+  }
+ ]
+}

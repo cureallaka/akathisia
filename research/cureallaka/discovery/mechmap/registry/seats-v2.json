@@ -1,0 +1,49 @@
+{
+ "schema": "mechmap/seats/v2",
+ "spec": "SPEC.md §17 (v1.6); registry/review-p3a-2026-10-06.json P3A-D6",
+ "status": "DRAFT (P3b): seat S is chosen by the gate below, registered in P3B-SEAT before any candidate call",
+ "keeps": "seats-v1.json's j1 (z-ai/glm-5.3-flash), j2 (anthropic/claude-opus-5.5) and arbiter (openai/gpt-6.1-sol), with their prices, providers and served checks, unchanged",
+ "substitute": {
+  "role": "S judges an item only when J2's answer for that item is a content-filter abstention (finish_reason content_filter with empty content, recorded filtered: true). S never judges an item J2 answered, J2's call is never retried, and the item is never reworded: S receives the same prompt and slots J2 received",
+  "clearance": "S is used only under the both-judges rule (R3 statements, the R3 diagnostic, readout review v2): J1 and S both SUPPORTED (or the same direction verdict) clear an item on which J2 abstained. G0's combine() (R1-SIGNOR, R2, P5x's on-demand judging) already sends a J2 abstention to the arbiter and is unchanged",
+  "why": "G0V3-D2's revisit trigger (more than 5% of a task's items J2-filtered) fired in P3a: R3 judging 28 of 115, calibration v5 13 of 60, the R3 diagnostic 3 of 24. G0 v2 showed the filter repeats on retry, so abstentions remove a fixed, non-random part of the literature",
+  "family_rule": "a family other than z-ai (J1), anthropic (J2) and openai (the arbiter and the R3 extractor)",
+  "candidates": [
+   {
+    "order": 1,
+    "model": "google/gemini-3.8-flash",
+    "family": "google",
+    "provider": {"only": ["google-ai-studio"], "allow_fallbacks": false, "require_parameters": true},
+    "excluded_endpoints": ["google-ai-studio/flex", "google-ai-studio/priority", "google-vertex/global", "google-vertex/global/flex", "google-vertex/global/priority"],
+    "listed_prices_usd_per_mtok": {"in": 0.75, "out": 3.75, "cache_read": 0.075},
+    "params": {"temperature": 0, "seed": 20261061, "max_tokens": 16384, "reasoning": {"effort": "medium"}},
+    "listed_2026_10_06": "standard google-ai-studio endpoint; supported parameters include reasoning_effort, seed, temperature and structured_outputs; max output 65536"
+   },
+   {
+    "order": 2,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "family": "deepseek",
+    "provider": {"only": ["deepseek"], "allow_fallbacks": false, "require_parameters": true},
+    "listed_prices_usd_per_mtok": {"in": 0.66, "out": 1.98, "cache_read": 0.022},
+    "params": {"temperature": 0, "max_tokens": 16384, "reasoning": {"effort": "medium"}},
+    "listed_2026_10_06": "first-party deepseek endpoint; supported parameters include reasoning_effort and temperature, not seed (so none is sent)"
+   }
+  ],
+  "considered_not_chosen": {"x-ai/grok-4.7": "its standard xAI endpoints were listed as degraded on 2026-10-06", "qwen and moonshotai models": "no reason against them; two candidates keep the gate cheap"},
+  "t0_check": "re-read https://openrouter.ai/api/v1/models/<id>/endpoints for both candidates; a listed price or parameter that differs is a brief correction, and a missing endpoint drops that candidate",
+  "served_check": "every S call: servedProvider the pinned provider; servedModel the registered id or a dated version of it; usage.cost within 5% of (uncached prompt tokens x in + cache-read tokens x cache_read + completion tokens x out) per Mtok at the listed prices (amendment-1 form). Anything else voids the call and stops that candidate's run (BLOCKED routing). An HTTP 400 naming a parameter stops that candidate (BLOCKED parameter); nothing is substituted",
+  "abstention": "an S answer that is a content-filter refusal, empty, or unparseable after the panel's registered second attempt is an abstention; the item stays NOT_CLEARED",
+  "gate": {
+   "items": "the 60 calibration v5 items and the 24 R3 diagnostic v1 items of P3a, with the prompts and slots P3a used (MM/work/items/sc-calibration-v5.jsonl and r3-diagnostic.jsonl)",
+   "combination": "per item, J1's recorded P3a verdict and the candidate's verdict under the both-judges rule (CLEARED only when both are SUPPORTED)",
+   "passes_when": {
+    "calibration_v5": "gate-v2.json opens_when under the combination: TF2 at least 0.90, each corruption type caught at least 4 of 6, TF1 at least 0.50",
+    "r3_diagnostic_v1": "not cleared at least 4 of 6 for PLACE, STATE and ENT; SIGN is reported only (its null-result defect, P3A-D7)",
+    "abstentions": "at most 4 of the candidate's 84 items (5%)"
+   },
+   "select": "among passing candidates: fewest abstentions, then higher TF1 under the combination, then lower spend. If none passes, there is no seat S and J2's abstentions stay NOT_CLEARED",
+   "record": "runs/P3B/seat-gate.json (per candidate: the checks, TF1, TF2, per-type catches, abstentions, spend; the selected model or NONE)",
+   "cap_usd": 4
+  }
+ }
+}

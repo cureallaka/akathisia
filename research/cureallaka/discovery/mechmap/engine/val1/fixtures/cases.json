@@ -1,0 +1,102 @@
+{
+ "_about": "SYNTHETIC worlds for the P5p validation layer's self-test (engine/val1/selftest.py). Statement rows use engine v2's fixture format (engine/v2/selftest.py record()); 'onset' and 'pub' are added by the val1 self-test (timescale.onset, evidence.published). No real entity, statement or result.",
+ "_bridge": {"c_terms": [
+   {"c_term": "c:subjective-restlessness", "mappings": {"M1": {"construct": "construct:T-S1"}, "M2": {"construct": "construct:T-S2"}}},
+   {"c_term": "c:objective-restless-movement", "mappings": {"M1": {"construct": "construct:T-O1"}, "M2": {"construct": "construct:T-O2"}}},
+   {"c_term": "c:relief-by-movement", "mappings": {"M1": {"construct": "construct:T-RL1"}, "M2": {"construct": "construct:T-RL2"}}}],
+  "separability_endpoints": [{"construct": "construct:orofacial-dyskinesia"}, {"construct": "construct:urge-to-move-at-rest-circadian"}]},
+ "val_g": {
+  "_case": "Gates world. Two CAUSE drugs (C1 at D2, C2 at R2) converge on hub H; H reaches population M (subjective and objective M1, urge) and, through H3, population N (objective M1, subjective M2, orofacial dyskinesia, urge). EARLY_WITHDRAWAL first steps: C1 activates D2 (so H's causal sign flips), C2 activates Q (Q keeps it). H's NECESSARY_FOR step to P is UNSIGNED (relief M1). A TREAT drug through R2, a TREAT drug with only the causal sign (TR3), a CONTROL_CAUSE through KR, an anticholinergic CONTROL_TREAT at D2, an iron node feeding H. Onsets: H->M HOURS, H3->N MONTHS_PLUS.",
+  "statements": [
+   {"id": "S-g01", "s": "chembl:T-C1", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL", "pub": "2001-02-03"},
+   {"id": "S-g02", "s": "chembl:T-C2", "r": "ANTAGONIZES", "o": "uniprot:T-R2", "route": "CHEMBL", "pub": "2012-05-01"},
+   {"id": "S-g03", "s": "uniprot:P14416", "r": "INHIBITS", "o": "uniprot:T-H", "route": "UCA", "pub": "1999-01-01"},
+   {"id": "S-g04", "s": "uniprot:T-R2", "r": "INHIBITS", "o": "uniprot:T-H", "route": "UCA", "pub": "2005-06-07"},
+   {"id": "S-g05", "s": "uniprot:T-H", "r": "ACTIVATES", "o": "var:CL:T-M|CL:T-M|activity", "route": "UCA", "cell": "CL:T-M", "onset": "HOURS", "pub": "2003-03-03"},
+   {"id": "S-g06", "s": "var:CL:T-M|CL:T-M|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S1", "route": "UCA", "pub": "2004-04-04"},
+   {"id": "S-g07", "s": "var:CL:T-M|CL:T-M|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-O1", "route": "UCA", "pub": "2004-04-05"},
+   {"id": "S-g08", "s": "uniprot:T-H", "r": "ACTIVATES", "o": "uniprot:T-H3", "route": "UCA", "pub": "2006-01-01"},
+   {"id": "S-g09", "s": "uniprot:T-H3", "r": "ACTIVATES", "o": "var:CL:T-N|CL:T-N|activity", "route": "UCA", "cell": "CL:T-N", "onset": "MONTHS_PLUS", "pub": "2007-07-07"},
+   {"id": "S-g10", "s": "var:CL:T-N|CL:T-N|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-O1", "route": "UCA", "pub": "2008-08-08"},
+   {"id": "S-g11", "s": "chembl:T-C1", "r": "ACTIVATES", "o": "uniprot:P14416", "route": "CHEMBL", "state": "EARLY_WITHDRAWAL", "pub": "2015-01-01"},
+   {"id": "S-g12", "s": "var:CL:T-N|CL:T-N|activity", "r": "CONTRIBUTES_TO", "o": "construct:orofacial-dyskinesia", "route": "UCA"},
+   {"id": "S-g13", "s": "var:CL:T-M|CL:T-M|activity", "r": "CONTRIBUTES_TO", "o": "construct:urge-to-move-at-rest-circadian", "route": "UCA", "pub": "2002-02-02"},
+   {"id": "S-g14", "s": "var:CL:T-N|CL:T-N|activity", "r": "CONTRIBUTES_TO", "o": "construct:urge-to-move-at-rest-circadian", "route": "UCA", "pub": "2002-02-03"},
+   {"id": "S-g15", "s": "uniprot:T-H", "r": "NECESSARY_FOR", "o": "var:CL:T-P|CL:T-P|activity", "route": "UCA", "cell": "CL:T-P", "pub": "2009-09-09"},
+   {"id": "S-g16", "s": "var:CL:T-P|CL:T-P|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-RL1", "route": "UCA", "pub": "2009-09-10"},
+   {"id": "S-g17", "s": "var:CL:T-N|CL:T-N|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S2", "route": "UCA", "pub": "2010-10-10"},
+   {"id": "S-g20", "s": "chembl:T-C2", "r": "ACTIVATES", "o": "uniprot:T-Q", "route": "CHEMBL", "state": "EARLY_WITHDRAWAL", "pub": "2013-01-01"},
+   {"id": "S-g21", "s": "uniprot:T-R2", "r": "INHIBITS", "o": "uniprot:T-Q", "route": "UCA", "pub": "2000-01-01"},
+   {"id": "S-g22", "s": "uniprot:T-Q", "r": "ACTIVATES", "o": "var:CL:T-M|CL:T-M|activity", "route": "UCA", "cell": "CL:T-M", "pub": "2000-01-02"},
+   {"id": "S-g23", "s": "chembl:T-TR", "r": "AGONIZES", "o": "uniprot:T-R2", "route": "CHEMBL", "pub": "2000-01-03"},
+   {"id": "S-g24", "s": "chembl:T-TR3", "r": "AGONIZES", "o": "uniprot:T-Q", "route": "CHEMBL", "pub": "2000-01-04"},
+   {"id": "S-g25", "s": "chembl:T-K", "r": "ANTAGONIZES", "o": "uniprot:T-KR", "route": "CHEMBL", "pub": "2000-01-05"},
+   {"id": "S-g26", "s": "uniprot:T-KR", "r": "INHIBITS", "o": "uniprot:T-H", "route": "UCA", "pub": "2000-01-06"},
+   {"id": "S-g27", "s": "chembl:T-A", "r": "AGONIZES", "o": "uniprot:P14416", "route": "CHEMBL", "pub": "2000-01-07"},
+   {"id": "S-g30", "s": "chebi:18248", "r": "INCREASES_AMOUNT", "o": "uniprot:T-H", "route": "UCA", "pub": "2000-01-08"}
+  ],
+  "starts": [["chembl:T-C1", "Q1", "ACUTE"], ["chembl:T-C1", "Q2", "EARLY_WITHDRAWAL"], ["chembl:T-C2", "Q1", "ACUTE"],
+             ["chembl:T-C2", "Q2", "EARLY_WITHDRAWAL"], ["chembl:T-TR", "Q1", "ACUTE"], ["chembl:T-TR3", "Q1", "ACUTE"],
+             ["chembl:T-K", "Q1", "ACUTE"], ["chembl:T-A", "Q1", "ACUTE"]],
+  "labels": {"chembl:T-C1": ["CAUSE"], "chembl:T-C2": ["CAUSE"], "chembl:T-TR": ["CONTROL_TREAT", "TREAT"], "chembl:T-TR2": ["TREAT"],
+             "chembl:T-TR3": ["TREAT"], "chembl:T-K": ["CONTROL_CAUSE"], "chembl:T-A": ["CONTROL_TREAT"]},
+  "trig": {"chembl:T-C1": {"ACUTE": ["X1"], "ADAPTED": ["X1"], "EARLY_WITHDRAWAL": ["WE"], "LATE_WITHDRAWAL": ["WE"]},
+           "chembl:T-C2": {"ACUTE": ["X2"], "ADAPTED": ["X2"], "EARLY_WITHDRAWAL": ["NONE"], "LATE_WITHDRAWAL": ["NONE"]}},
+  "class_members": {"CHEBI:48873": ["chembl:T-A"]}
+ },
+ "val_g2": {
+  "_case": "No iron, no anticholinergic member, no orofacial path: one CAUSE drug whose only route to the urge endpoint runs through Z and M9.",
+  "statements": [
+   {"id": "S-h01", "s": "chembl:T-C9", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-h02", "s": "uniprot:P14416", "r": "INHIBITS", "o": "uniprot:T-Z", "route": "UCA"},
+   {"id": "S-h03", "s": "uniprot:T-Z", "r": "ACTIVATES", "o": "var:CL:T-M9|CL:T-M9|activity", "route": "UCA", "cell": "CL:T-M9"},
+   {"id": "S-h04", "s": "var:CL:T-M9|CL:T-M9|activity", "r": "CONTRIBUTES_TO", "o": "construct:urge-to-move-at-rest-circadian", "route": "UCA"},
+   {"id": "S-h05", "s": "var:CL:T-M9|CL:T-M9|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S1", "route": "UCA"}
+  ],
+  "starts": [["chembl:T-C9", "Q1", "ACUTE"]],
+  "labels": {"chembl:T-C9": ["CAUSE"]},
+  "trig": {"chembl:T-C9": {"ACUTE": ["X1"]}},
+  "class_members": {}
+ },
+ "val_cycle": {
+  "_case": "A cycle P1 -> P2 -> P1 between the target and the population, and a second population reached from P1 directly: the shortest walk through P2 may return through P1.",
+  "statements": [
+   {"id": "S-c01", "s": "chembl:T-CY", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-c02", "s": "uniprot:P14416", "r": "INHIBITS", "o": "uniprot:T-P1", "route": "UCA"},
+   {"id": "S-c03", "s": "uniprot:T-P1", "r": "ACTIVATES", "o": "uniprot:T-P2", "route": "UCA"},
+   {"id": "S-c04", "s": "uniprot:T-P2", "r": "ACTIVATES", "o": "uniprot:T-P1", "route": "UCA"},
+   {"id": "S-c05", "s": "uniprot:T-P2", "r": "INHIBITS", "o": "var:CL:T-MC|CL:T-MC|activity", "route": "UCA", "cell": "CL:T-MC"},
+   {"id": "S-c06", "s": "uniprot:T-P1", "r": "ACTIVATES", "o": "var:CL:T-MD|CL:T-MD|activity", "route": "UCA", "cell": "CL:T-MD"},
+   {"id": "S-c07", "s": "var:CL:T-MC|CL:T-MC|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S1", "route": "UCA"},
+   {"id": "S-c08", "s": "var:CL:T-MD|CL:T-MD|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-O1", "route": "UCA"},
+   {"id": "S-c09", "s": "var:CL:T-MC|CL:T-MC|activity", "r": "EXCITES", "o": "var:CL:T-MD|CL:T-MD|activity", "route": "UCA"},
+   {"id": "S-c10", "s": "var:CL:T-MD|CL:T-MD|activity", "r": "EXCITES", "o": "var:CL:T-MC|CL:T-MC|activity", "route": "UCA"}
+  ],
+  "starts": [["chembl:T-CY", "Q1", "ACUTE"]],
+  "labels": {"chembl:T-CY": ["CAUSE"]},
+  "trig": {"chembl:T-CY": {"ACUTE": ["X1"]}},
+  "class_members": {}
+ },
+ "val_long": {
+  "_case": "A chain of nine proteins after D2 (beyond the hop cap of 8) beside a two-step branch: no node of the chain beyond the cap is a candidate.",
+  "statements": [
+   {"id": "S-l01", "s": "chembl:T-LO", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-l02", "s": "uniprot:P14416", "r": "INHIBITS", "o": "uniprot:T-L1", "route": "UCA"},
+   {"id": "S-l03", "s": "uniprot:T-L1", "r": "ACTIVATES", "o": "uniprot:T-L2", "route": "UCA"},
+   {"id": "S-l04", "s": "uniprot:T-L2", "r": "ACTIVATES", "o": "uniprot:T-L3", "route": "UCA"},
+   {"id": "S-l05", "s": "uniprot:T-L3", "r": "ACTIVATES", "o": "uniprot:T-L4", "route": "UCA"},
+   {"id": "S-l06", "s": "uniprot:T-L4", "r": "ACTIVATES", "o": "uniprot:T-L5", "route": "UCA"},
+   {"id": "S-l07", "s": "uniprot:T-L5", "r": "ACTIVATES", "o": "uniprot:T-L6", "route": "UCA"},
+   {"id": "S-l08", "s": "uniprot:T-L6", "r": "ACTIVATES", "o": "uniprot:T-L7", "route": "UCA"},
+   {"id": "S-l09", "s": "uniprot:T-L7", "r": "ACTIVATES", "o": "var:CL:T-ML|CL:T-ML|activity", "route": "UCA", "cell": "CL:T-ML"},
+   {"id": "S-l10", "s": "var:CL:T-ML|CL:T-ML|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S1", "route": "UCA"},
+   {"id": "S-l11", "s": "uniprot:P14416", "r": "INHIBITS", "o": "var:CL:T-MS|CL:T-MS|activity", "route": "UCA", "cell": "CL:T-MS"},
+   {"id": "S-l12", "s": "var:CL:T-MS|CL:T-MS|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-S1", "route": "UCA"},
+   {"id": "S-l13", "s": "uniprot:T-L2", "r": "ACTIVATES", "o": "var:CL:T-MS|CL:T-MS|activity", "route": "UCA", "cell": "CL:T-MS"}
+  ],
+  "starts": [["chembl:T-LO", "Q1", "ACUTE"]],
+  "labels": {"chembl:T-LO": ["CAUSE"]},
+  "trig": {"chembl:T-LO": {"ACUTE": ["X1"]}},
+  "class_members": {}
+ }
+}

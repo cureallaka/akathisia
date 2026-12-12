@@ -1,0 +1,149 @@
+{
+ "patch_version": "1.0",
+ "compound": "PRL-8-53",
+ "add_nodes": [
+  {
+   "id": "pn_chronic_unknown",
+   "label": "Chronic/repeated-dosing effects unknown (tolerance, desensitization, withdrawal, rebound)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unknown",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "No repeat-dose, chronic, or discontinuation data exist for this compound. Flagged because the only (speculative) proposed mechanism is biogenic-amine neuromodulation, and aminergic modulators as a class can show receptor desensitization/downregulation and rebound with chronic dosing — but this is a doubly-speculative inference, not observed for PRL-8-53."
+  },
+  {
+   "id": "pn_anecdotal_cns",
+   "label": "Anecdotal subjective CNS effects (nootropic-community/vendor reports)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Unstructured self-report effects (e.g., altered visual perception, mild stimulation, headache) are circulated in online nootropic-community and vendor sources. No such report was retrievable in the peer-reviewed/pharmacovigilance literature available to this search; included only as an E0 placeholder to mark the category, not as a documented effect."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_amine_hyp",
+   "target": "pn_chronic_unknown",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "repeated/chronic dosing — hypothesis only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "class-level inference (aminergic neuromodulators)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.1,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis named: IF PRL-8-53 acts through biogenic-amine neuromodulation (itself only an E6 structural conjecture), then tolerance/desensitization/rebound would be plausible by analogy to monoaminergic agents. No direct PRL-8-53 data of any kind; retained at minimum grade to flag the gap, not to assert an effect."
+  },
+  {
+   "id": "p2",
+   "source": "n_prl",
+   "target": "pn_anecdotal_cns",
+   "type": "adverse_effect",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "self-administration (unverified)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E0",
+    "species": "human (self-report)",
+    "system": "online nootropic-community / vendor anecdote",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.1,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Source type is explicitly anecdotal/vendor, not a case report or pharmacovigilance signal. No such report was actually retrieved in this search; edge marks the category at the lowest grade and must not be read as evidence of harm or of safety."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n_nomech",
+   "field": "notes",
+   "from": "No receptor/enzyme/transporter/channel target identified in retrievable literature.",
+   "to": "No receptor/enzyme/transporter/channel target identified in retrievable literature. Deep second-pass searching (mechanism, neurotransmitter synthesis/degradation enzymes, receptor/transporter expression, gene/protein expression, hormone levels, docking, off-target affinity, PK/ADME, adverse effects) returned only the single 1978 Hansl & Mead human trial (PMID 418433). CAUTION: database searches for the token 'PRL' retrieve unrelated homonyms — the hormone prolactin (PRL) and the phosphatase-of-regenerating-liver family (PRL-1/-2/-3, PTP4A1-3); none of these pertain to the compound PRL-8-53 and none were used to support any edge.",
+   "reason": "Record that a deliberate deep search was performed and found nothing new, and warn against the prolactin / PRL-phosphatase homonym trap that contaminates literal 'PRL' searches.",
+   "citations": [
+    {
+     "id": "PMID:418433",
+     "title": "PRL-8-53: Enhanced Learning and Subsequent Retention in Humans as a Result of Low Oral Doses of New Psychotropic Agent",
+     "year": 1978
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Molecular mechanism / neurotransmitter systems",
+   "detail": "Searched mechanism of action, effects on dopamine/acetylcholine/serotonin synthesis, release and degradation (incl. MAO inhibition). No primary data; only PMID 418433. Widely repeated dopaminergic/cholinergic claims remain unsourced."
+  },
+  {
+   "topic": "Expression-/synthesis-level effects",
+   "detail": "Searched gene/protein expression, receptor/transporter expression, synthesis enzymes and hormone levels (cell culture, animal, human, in-silico docking). No hits for the compound; all 'PRL' expression hits were prolactin or PRL-phosphatase (PTP4A) homonyms and were excluded."
+  },
+  {
+   "topic": "Russian / Eastern-European literature",
+   "detail": "Searched for antihypoxic/bioregulator and Eastern-bloc nootropic framing (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology style). No PRL-8-53 record retrievable in this database."
+  },
+  {
+   "topic": "Off-target receptors/enzymes/transporters/channels",
+   "detail": "Searched binding affinity / activity for methyl 3-[2-[benzyl(methyl)amino]ethyl]benzoate. No Ki/IC50/EC50/occupancy values found anywhere; no radioligand or functional panel data exist."
+  },
+  {
+   "topic": "Pharmacokinetics / metabolism",
+   "detail": "Searched PK, ADME, bioavailability, half-life, metabolite identity and activity. None found; the free-carboxylic-acid hydrolysis product remains an unmeasured cheminformatic prediction (existing E6 edge e_metab)."
+  },
+  {
+   "topic": "Neuropsychiatric consequences (reward, motivation, anhedonia, compulsivity, mood, anxiety, sleep, motor/EPS/akathisia/dyskinesia) and paradoxical/time-dependent effects",
+   "detail": "Searched directly; no study reports any of these for PRL-8-53. Not added as discrete phenotype edges because there is no verified mechanism from which to derive them; only the generic chronic-dosing/tolerance gap (p1) was added at E6."
+  },
+  {
+   "topic": "Clinical / investigational uses beyond the index trial",
+   "detail": "Searched for additional, open-label, adjunctive or psychiatric-augmentation trials for the compound or its (undefined) mechanism class. None found beyond PMID 418433; the compound has no identified mechanism class to borrow trials from."
+  },
+  {
+   "topic": "Adverse effects / toxicology / pharmacovigilance",
+   "detail": "Searched trials, case reports, pharmacovigilance and toxicology. No acute, chronic, overdose, or tox data located; the single trial reported no change in reaction time/motor control but was not a safety study. Anecdotal community effects captured only as E0 placeholder (pn_anecdotal_cns)."
+  },
+  {
+   "topic": "Structural-analog / scaffold pharmacology",
+   "detail": "Searched the benzoic-acid methyl ester / N-benzyl-N-methyl aminoethyl scaffold for read-across pharmacology. No usable analog target data retrieved that could justify upgrading the E6 structural hypothesis."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

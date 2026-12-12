@@ -1,0 +1,208 @@
+{
+ "schema": "bias-probes/v1",
+ "lane": "HYPOTHESIS - aggregate self-check; counts only; not evidence; no ranking; no treatment guidance",
+ "source_atlas": "data/processed/atlas/atlas_v1.json",
+ "atlas_meta": {
+  "atlas_version": "atlas/1.0.0",
+  "generated_at_utc": "2026-10-13T08:04:40Z"
+ },
+ "findings": [
+  {
+   "id": "P1-four-class-conservation",
+   "status": "ok",
+   "detail": "four_class cells sum to interventions.entries",
+   "numbers": {
+    "sum": 14211,
+    "entries": 14211
+   }
+  },
+  {
+   "id": "P2-dechallenge-conservation",
+   "status": "ok",
+   "detail": "type and direction cells each sum to dechallenge entries",
+   "numbers": {
+    "type_sum": 6431,
+    "direction_sum": 6431,
+    "entries": 6431
+   }
+  },
+  {
+   "id": "P3-rechallenge-tally-gap",
+   "status": "info",
+   "detail": "distinct-user rechallenge tallies vs per-agent carried sums; the gap quantifies multi-agent carrying and must be explained, not ignored",
+   "numbers": {
+    "distinct_positive_rechallenge": 49,
+    "per_agent_carried_positive": 36,
+    "distinct_mirror": 99,
+    "carried_mirror": 81,
+    "distinct_repeat_removal": 401,
+    "carried_repeat_removal": 384
+   }
+  },
+  {
+   "id": "P7-rechallenge-per-agent-reconciliation",
+   "status": "info",
+   "detail": "per-agent *_users sums vs the totals layer's carried sums and distinct-user tallies; the carried-vs-distinct gap decomposes into multi-agent users (deflates distinct) and non-carried small agents (deflates carried sums)",
+   "numbers": {
+    "agents_counted": 39,
+    "positive_rechallenge_users": {
+     "sum_over_agents": 36,
+     "carried_totals": 36,
+     "distinct_users_totals": 49,
+     "agents_contributing": 19,
+     "top_agents": [
+      [
+       "unspecified_polydrug",
+       4
+      ],
+      [
+       "lurasidone",
+       4
+      ],
+      [
+       "fluoxetine",
+       4
+      ],
+      [
+       "venlafaxine",
+       3
+      ],
+      [
+       "antipsychotic_class",
+       3
+      ],
+      [
+       "aripiprazole",
+       2
+      ]
+     ]
+    },
+    "mirror_rechallenge_users": {
+     "sum_over_agents": 81,
+     "carried_totals": 81,
+     "distinct_users_totals": 99,
+     "agents_contributing": 26,
+     "top_agents": [
+      [
+       "escitalopram",
+       9
+      ],
+      [
+       "clonazepam",
+       7
+      ],
+      [
+       "venlafaxine",
+       7
+      ],
+      [
+       "olanzapine",
+       6
+      ],
+      [
+       "diazepam",
+       6
+      ],
+      [
+       "mirtazapine",
+       5
+      ]
+     ]
+    },
+    "repeat_removal_users": {
+     "sum_over_agents": 384,
+     "carried_totals": 384,
+     "distinct_users_totals": 401,
+     "agents_contributing": 35,
+     "top_agents": [
+      [
+       "clonazepam",
+       38
+      ],
+      [
+       "mirtazapine",
+       27
+      ],
+      [
+       "escitalopram",
+       25
+      ],
+      [
+       "sertraline",
+       23
+      ],
+      [
+       "venlafaxine",
+       22
+      ],
+      [
+       "unspecified_polydrug",
+       21
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "P4-tipping-point-not-stated",
+   "status": "info",
+   "detail": "strongly-positive share under base (stated only), worst case (all not_stated non-positive), best case (all not_stated strongly positive); if the conclusion depends on this span, the number is not trustworthy",
+   "numbers": {
+    "entries": 14211,
+    "not_stated": 3033,
+    "strongly_positive_stated": 1935,
+    "share_base_stated_only": 0.1731,
+    "share_worst_case_all_ns_negative": 0.1362,
+    "share_best_case_all_ns_positive": 0.3496
+   }
+  },
+  {
+   "id": "P5-platform-reporter-stratification",
+   "status": "info",
+   "detail": "platform split of dechallenge direction + population/reporter composition; intervention-outcome stratification now available via matrix runs platform:facebook / platform:reddit (derive.py, 2026-10-13)",
+   "numbers": {
+    "population_by_platform": {
+     "facebook": 8257,
+     "reddit": 3538
+    },
+    "reporter_type": {
+     "self": 11449,
+     "caregiver": 342,
+     "mixed": null,
+     "not_stated": null
+    },
+    "dechallenge_direction_by_platform": {
+     "facebook": {
+      "not_stated": 1283,
+      "unchanged": 290,
+      "worsened": 1226,
+      "improved": 684,
+      "mixed": 168
+     },
+     "reddit": {
+      "improved": 821,
+      "not_stated": 808,
+      "worsened": 760,
+      "mixed": 115,
+      "unchanged": 276
+     }
+    },
+    "notes": [
+     "dechallenge direction by platform is the only platform-split distribution the base atlas publishes; intervention outcomes are NOT split by platform in the base atlas - extending the split is a derive.py change (landed 2026-10-13: matrix platform runs)",
+     "facebook dechallenge direction is documented as a low-agreement field in the atlas case-series description; treat facebook splits as the weaker arm"
+    ]
+   }
+  },
+  {
+   "id": "P6-missingness-concentration",
+   "status": "info",
+   "detail": "the large not_stated cells any proportion must be re-computed against (MNAR suspected, not testable from aggregates)",
+   "numbers": {
+    "outcome_class_not_stated": 3033,
+    "status_at_time_not_stated": 6593,
+    "dechallenge_direction_not_stated": 2091,
+    "empty_profiles_share": 0.3149
+   }
+  }
+ ]
+}

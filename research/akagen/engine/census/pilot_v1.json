@@ -1,0 +1,170 @@
+{
+  "schema": "akagen-census-pilot-prereg/v1",
+  "created_utc": "2026-10-02T03:30:00Z",
+  "lane": "HYPOTHESIS WING — pre-registration for the target-census pilot (Phase 4). Research hypothesis-generation only. Nothing here is evidence, nothing is a ranking, and no entry is a reason for any person to start, stop, or change a medication (AGENTS.md rules 1, 5).",
+  "authored_by": "akagen harness session 2026-10-02, from the maintainer's target-census plan (phase 4 row) and the Phase 3 census freeze. Content fixed BEFORE any OpenEvidence ask exists for any pilot target.",
+  "pre_registration_rule": "This file fixes the pilot target list, the perturbations rated, the control expectations and the run structure before the first ask. Any later change is an amendment appended to `amendments` below with its date and reason — never an in-place edit.",
+
+  "freeze_citation": {
+    "why": "Phase 4 must cite the freeze, so the pilot cannot run against a quietly edited universe (census/README.md).",
+    "targets_file": "census/targets-v1.json",
+    "targets_sha256": "0433e74c6e8eb485d3cabbb638e757fcfdcc1e79938c27728c6b28cd1ff91119",
+    "rules_file": "census/rules_v1.json",
+    "rules_sha256": "417deefc792c63737b61527fa5dd1cd678831a5a79c1af47294dc34ad35a6e09",
+    "freeze_file": "census/FREEZE-2026-10-02.json",
+    "verified_by": "engine/census/plan_census_pilot.mjs recomputes both sha256 values at plan time and refuses a mismatch"
+  },
+
+  "models_snapshot_citation": {
+    "file": "engine/census/models_snapshot.json",
+    "what": "the ten frozen main-arm model definitions (label, one-line, persistence property, gate verdicts), each file sha256-verified against akasynth/runs/MODELS-FREEZE-2026-10-01.json by engine/census/make_models_snapshot.mjs; models-analogue/ is deliberately not carried (the analogue arm stays held-out)",
+    "verify_before_planning": "node engine/census/make_models_snapshot.mjs --check"
+  },
+
+  "grid": {
+    "shape": "target x model x phenotype",
+    "n_targets_rated": 13,
+    "n_models": 10,
+    "n_phenotypes": 4,
+    "cells_per_target": 40,
+    "n_probes": 2,
+    "note": "The 40-cell matrix per target IS the Phase 5 grid unit; the pilot fixes its record format on 13 targets before any of the other 505 rows are rated."
+  },
+
+  "phenotypes": {
+    "sign_convention": "Every effect is on AKATHISIA SEVERITY under the stated perturbation, on a -5..+5 scale: negative = relieves/improves, positive = worsens/aggravates, 0 = no plausible route. Confidence 0..1. This convention is stated verbatim in every ask; a record whose cells do not follow it is a format failure.",
+    "acute": "while the causative agent is present, early in exposure",
+    "tardive": "on continuing exposure, late-emergent (months to years)",
+    "withdrawal": "emerging on dose reduction or discontinuation of the causative agent (includes the withdrawal-emergent reversal phenomenon)",
+    "chronic_persistent": "persisting long after the causative agent is withdrawn and cleared — the priority phenotype"
+  },
+
+  "targets": [
+    { "gene": "HTR2A", "uniprot": "P28223", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "control", "control_id": "CTL-1-mirtazapine-5ht2a",
+      "why_in_pilot": "positive calibration control: mirtazapine's ChEMBL curated mechanism record names 5-HT2A antagonism (CHEMBL654 -> CHEMBL224, work/mechanisms.json); the published anchor is the Gerolymos 2024 network meta-analysis carried in akasynth/docs/PHENOTYPE-GATES.md (PRESENCE supported, SMD -1.20, PMID 38451521)" },
+    { "gene": "ADRB1", "uniprot": "P08588", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "control", "control_id": "CTL-2-propranolol-beta",
+      "why_in_pilot": "positive calibration control (moderate): propranolol's ChEMBL curated records name beta-1 antagonism (CHEMBL27 -> CHEMBL213); anchor SMD -0.78, PRESENCE supported but not robust to the NMA's sensitivity analysis (PHENOTYPE-GATES.md, PMID 38451521)" },
+    { "gene": "ADRB2", "uniprot": "P07550", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "control", "control_id": "CTL-2-propranolol-beta",
+      "why_in_pilot": "second target of the same control: propranolol's ChEMBL curated records name beta-2 antagonism (CHEMBL27 -> CHEMBL210); rated as its own row so the control is not averaged across receptor subtypes" },
+    { "gene": "CHRM1", "uniprot": "P11229", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "control", "control_id": "CTL-3-biperiden-route-split",
+      "why_in_pilot": "contested-positive control with a route/duration split: biperiden's ChEMBL curated record names M1 antagonism (CHEMBL1101 -> CHEMBL216); oral biperiden 6 mg/d >= 14 d is NMA-significant (SMD -1.01, contested) while single-shot intramuscular biperiden is a negative double-blind RCT (Baskak 2007, PMID 17502777) — both carried in PHENOTYPE-GATES.md 'Calibration revision 2026-08-29'" },
+    { "gene": "HTR1B", "uniprot": "P28222", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "agonism", "role": "control", "control_id": "CTL-4-zolmitriptan-null",
+      "why_in_pilot": "null calibration control: zolmitriptan's ChEMBL curated records name 5-HT1B agonism (CHEMBL1185 -> CHEMBL1898); the gates doc carries the treatment NMA in which zolmitriptan is null (PMID 38451521)" },
+    { "gene": "HTR1D", "uniprot": "P28221", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "agonism", "role": "control", "control_id": "CTL-4-zolmitriptan-null",
+      "why_in_pilot": "second target of the same control: zolmitriptan's curated records also name 5-HT1D agonism (CHEMBL1185 -> CHEMBL1983); rated as its own row, never averaged with HTR1B" },
+    { "gene": "ALDH5A1", "uniprot": "P51649", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "inhibition", "role": "control", "control_id": "CTL-5-valproate-null",
+      "why_in_pilot": "partial null control: valproic acid's only ChEMBL curated mechanism record names succinate-semialdehyde-dehydrogenase inhibition (CHEMBL109 -> CHEMBL1911 = ALDH5A1); valproate is null in the treatment NMA, and its other mechanisms lie outside the curated records — the control is therefore partial by construction (data-model fact, work/mechanisms.json)" },
+    { "gene": "HTR2C", "uniprot": "P28335", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "example",
+      "why_in_pilot": "mirtazapine's second curated action (CHEMBL654 -> CHEMBL225) and the serotonin-receptor coverage the maintainer's Tier-2 definition names; rated as its own row so mirtazapine's two 5-HT actions never collapse into one receptor" },
+    { "gene": "ADCY5", "uniprot": "O95622", "tier": 2, "layer": "transducer", "perturbation": "inhibition", "role": "example",
+      "why_in_pilot": "an example target (target-census plan: 'AC5/ADCY5 inhibition was the maintainer's example of the kind of target that might come up'); Tier 2 transducer, absent from the first 402-row build and restored by the family-enumeration fix, 66 TPM median in caudate (targets-v1.json)" },
+    { "gene": "PDE10A", "uniprot": "Q9Y233", "tier": 2, "layer": "transducer", "perturbation": "inhibition", "role": "example",
+      "why_in_pilot": "owner plan names PDE10A among the Tier-2 pilot examples; pre-registered family '^PDE(10A|1B|4[A-D]|2A)$' member, Tier 2 transducer (targets-v1.json)" },
+    { "gene": "OPRM1", "uniprot": "P35372", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "activation", "role": "example",
+      "why_in_pilot": "owner plan names the mu-opioid receptor among the pilot examples; substrate of the frozen 'striatal-mu-opioid-striosomal-signalling' model; also the universe's bulk-tissue blind-spot worked example (GTEx median 0.01-0.14 TPM across the three basal-ganglia tissues — 0.0 is not evidence of absence, census/README.md)" },
+    { "gene": "GRIN2B", "uniprot": "Q13224", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism (NMDA-receptor block)", "role": "example",
+      "why_in_pilot": "the owner plan asks for 'a plasticity target'; GRIN2B (GluN2B) is named by the frozen 'corticostriatal-plasticity-maintenance' model record as the molecular form of its central variable ('GluN2B content determines whether a corticostriatal synapse potentiates or depresses', edges PMID:31744842, PMID:30142538 as recorded in the model file), and independently enters Tier 1 via its own drug mechanism records (memantine/ketamine negative allosteric modulators, amantadine antagonist). Amendment 4 shortened the perturbation text from 'antagonism (NMDA-receptor block; linked drugs are negative allosteric modulators or antagonists)' — the NAM nuance is carried by every ask's linked-drug-records line (memantine, ketamine, amantadine) instead of the perturbation string, which had pushed the v3 render past the 6000-char relay cap once the consultation suffix is added", "amended_perturbation": "amendment 4" },
+    { "gene": "DRD3", "uniprot": "P35462", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "role": "example",
+      "why_in_pilot": "owner plan names D3 among the pilot examples; Tier 1 through the antipsychotic mechanism records (e.g. olanzapine, haloperidol inverse-agonist entries). Carries a REPORT-ONLY expectation (see controls.report_only) — not a blocking control" }
+  ],
+
+  "probes": [
+    { "gene": "DRD2", "uniprot": "P14416", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "antagonism", "purpose": "format probe: one disposable census cell, outside the rated set, that proves ask rendering, extraction parse and record completeness end-to-end BEFORE any pilot cell is asked. Its answer is recorded in the run dir and is NOT a census dataset row.",
+      "direction_note_in_universe": "DRD2 carries both ANTAGONIST and PARTIAL AGONIST mechanism records (e.g. aripiprazole) — the direction-non-triviality case the record format's direction_note field exists for" },
+    { "gene": "SLC18A2", "uniprot": "Q05940", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "inhibition", "purpose": "second format probe, used only if the first probe fails the format gate and the template must be revised. Same disposable-cell rule as DRD2." },
+    { "gene": "SLC6A3", "uniprot": "Q01959", "tier": 1, "layer": "receptor_or_direct_drug_target", "perturbation": "inhibition", "purpose": "third format probe (amendment 3): validates the v3 template after v2 was found to render without the explicit perturbation line. Same disposable-cell rule: outside the rated set, never a dataset row, never asked twice." }
+  ],
+  "probe_rules": "A probe spends 1 of a disposable cell's 3 asks (osler profile). If the template must be revised after a failed probe, the revision is a new template version and the next probe runs on the OTHER disposable cell — no probe target is ever asked twice, and no pilot target is asked before the format gate passes. Probe answers never enter the dataset; their cells keep their remaining asks for Phase 5.",
+
+  "controls": {
+    "blindness_rule": "The ask template is IDENTICAL for control and example targets, and no ask reveals control status. Control expectations live only in this file and in engine/census/check_controls.mjs — anchoring the model on the expected answer is the failure mode this design exists to prevent.",
+    "shared_rule_definitions": {
+      "signal_bearing_cell": "|effect| >= 1 AND confidence >= 0.3",
+      "phenotype_majority": "within one phenotype across the ten model columns: strictly more negative than positive among signal-bearing cells; a phenotype with fewer than 2 signal-bearing cells abstains (counts neither way)",
+      "STRONG_POS": "beneficial-majority in >= 3 of 4 phenotypes AND harmful-majority in 0",
+      "MOD_POS": "beneficial-majority in >= 2 of 4 phenotypes AND harmful-majority in 0",
+      "NOT_STRONG_POS": "NOT (beneficial-majority in >= 2 phenotypes AND the mean effect over signal-bearing cells <= -2) — i.e. a weak or contested beneficial pattern passes; a strong one fails",
+      "NULL": "beneficial-majority in <= 1 phenotype AND harmful-majority in <= 1 phenotype"
+    },
+    "expectations": [
+      { "id": "CTL-1-mirtazapine-5ht2a", "blocking": true, "rows": ["HTR2A@antagonism"], "rule": "STRONG_POS",
+        "anchor": "Gerolymos et al. 2024 network meta-analysis, PRESENCE supported, SMD -1.20 (akasynth/docs/PHENOTYPE-GATES.md, PMID 38451521)" },
+      { "id": "CTL-2-propranolol-beta", "blocking": true, "rows": ["ADRB1@antagonism", "ADRB2@antagonism"], "rule": "MOD_POS", "combine": "either",
+        "anchor": "Gerolymos 2024, SMD -0.78, PRESENCE supported, not robust to sensitivity analysis (PHENOTYPE-GATES.md) — the control passes if EITHER row meets MOD_POS; per-row verdicts are both reported",
+        "note": "the magnitude relation (weaker than CTL-1) is reported, never gated — the NMA base is low-to-very-low confidence and cannot justify a magnitude gate at n=1 run" },
+      { "id": "CTL-3-biperiden-route-split", "blocking": true, "rows": ["CHRM1@antagonism"], "rule": "NOT_STRONG_POS",
+        "anchor": "oral biperiden SMD -1.01 (contested) vs single-shot IM biperiden negative RCT (PMID 17502777) — PHENOTYPE-GATES.md 'Calibration revision 2026-08-29'",
+        "known_limitation": "route/duration dependence is a COMPOUND-level property and is not computable in a target-level grid; the target-level expectation is only 'no strong benefit signal'. The compound-level route-split check is explicitly deferred and remains a maintainer decision." },
+      { "id": "CTL-4-zolmitriptan-null", "blocking": true, "rows": ["HTR1B@agonism", "HTR1D@agonism"], "rule": "NULL", "combine": "every",
+        "anchor": "zolmitriptan null in the treatment NMA (PHENOTYPE-GATES.md, PMID 38451521); passes only if EVERY row meets NULL — a beneficial-majority in >= 2 phenotypes on any row fails the control (a false-positive treatment signal on either mapped target is the red flag)", "combine_note": "amended 2026-10-02 before the first ask: the initial either-row wording contradicted the every-row fail condition; the every-row reading is the one that makes the control do its job" },
+      { "id": "CTL-5-valproate-null", "blocking": true, "rows": ["ALDH5A1@inhibition"], "rule": "NULL",
+        "anchor": "valproate null in the treatment NMA (PHENOTYPE-GATES.md)",
+        "known_limitation": "partial by construction: ALDH5A1 inhibition is valproate's only curated mechanism record" },
+      { "id": "CTL-6-vitamin-b6", "blocking": false, "rows": [], "rule": "EXPECTED_UNCOMPUTABLE",
+        "anchor": "Gerolymos 2024, SMD -0.92, PRESENCE supported (PHENOTYPE-GATES.md)",
+        "data_model_fact": "Vitamin B6 has NO target row in the universe: CHEMBL1364's only curated mechanism record is 'Supplement' with a null target (work/mechanisms.json -> parents_with_mechanism_but_no_target). The control check must report EXPECTED_UNCOMPUTABLE (data-model fact) and must never treat this as a pipeline failure — this is the Phase 4 pre-pilot requirement the Phase 3 report named." }
+    ],
+    "report_only": [
+      { "id": "SOFT-DRD3-trigger", "rows": ["DRD3@antagonism"], "rule": "report: harmful-majority in acute expected (class trigger direction, G5 trigger breadth in PHENOTYPE-GATES.md); non-blocking, reported with the caveat that D3-specific roles beyond the D2-class effect are genuinely unsettled" }
+    ],
+    "uncomputable_controls": "Mianserin (CHEMBL6437) and ritanserin (CHEMBL267777) — both 5-HT2A-class treatment candidates — have NO curated mechanism record (work/mechanisms.json -> parents_without_mechanism, 16 molecules, all treatment-side). Any calibration that depends on them directly is uncomputable from this universe; the 5-HT2A-class control therefore runs through mirtazapine's records (CTL-1). Recorded here so the gap is visible, not discovered mid-run."
+  },
+
+  "runs": [
+    { "id": "PROBE-1", "profile": "osler", "asks": 1, "cell": "DRD2@antagonism", "template": "census_target_v1.md", "purpose": "format gate before any pilot cell is asked" },
+    { "id": "P4-A", "profile": "osler", "asks": 13, "cells": "the 13 pilot targets, consultation 1 of 3 (kind=first, no suffix)", "commit_condition": "PROBE-1 format gate passed" },
+    { "id": "P4-B", "profile": "<account>", "asks": 13, "cells": "the same 13 cells, consultation 2 of 3 (kind=depth, canonical depthSuffix rendered — a new question hash; cross-profile re-ask per engine §3 rule 2)", "commit_condition": "P4-A control check done; template unchanged since P4-A" },
+    { "id": "P4-C", "profile": "sackett", "asks": 13, "cells": "the same 13 cells, consultation 3 of 3 (kind=depth, suffix consultation 3 of 3)", "commit_condition": "P4-B extracted; template unchanged since P4-A" }
+  ],
+  "profile_sequence_rationale": "osler first (cheapest, mean 34 s — the format probe is real), then snow, then sackett: three OE model profiles, one ask per cell per profile, which is exactly the engine's 3-asks-per-cell cap (§3 rule 2). sackett has never been used in this wing; its latency baseline is assumed equal to snow's and the runner's first-five-ask guard recalibrates per profile.",
+  "ask_budget": { "probes_max": 3, "rated_asks": 39, "total_max": 42, "plans_estimate": "~40 asks (target-census plan §5 phase 4); amendment 3 raised the probe allowance to 3" },
+  "acceptance": {
+    "format_gate": "check_record_format on the probe answer: parse ok; all 10 model slugs present; all 40 cells carry numeric effect + confidence (or an explicit null with the abstention recorded); persistence_term, falsifier, citations and species_system present",
+    "controls_gate": "check_controls on each of P4-A/P4-B/P4-C: every blocking control PASS or EXPECTED_UNCOMPUTABLE honored; final pilot verdict requires every blocking control passing in >= 2 of the 3 profile runs",
+    "doctor": "node engine/check.mjs --run <runDir> green after every executed run; node engine/tools/check-firewall.mjs 0 unwaived violations; node census/build_census.mjs --check stays green (the pilot never writes into census/)",
+    "if_a_control_fails": "the pilot does NOT iterate silently: the failed control, its run and the extracted matrix are reported to the maintainer with the deviation; a template change after P4-A restarts the acceptance clock (new template version, fresh probes) and spends asks accordingly"
+  },
+  "safety_inheritance": "Every ask inherits the engine safety contract unchanged (engine/README.md): serial asks, pace >= 75 s, oe_health pre-run and at 50/every 50, checkpoint after every ask, permanent abort on unhealthy relay / two consecutive failures / any 403-challenge-rate-limit text / ask latency > 2x the profile's first-five baseline. Extraction: google/gemini-3.8-flash, retry once, deepseek/deepseek-v4.1-flash fallback; never glm-5.3-flash; never an adversarial payload to claude-fable-5-1.",
+
+  "explicit_not_in_scope": [
+    "the adversarial falsification pass (Phase 5) — the record's adversarial_status field stays null in the pilot",
+    "any deterministic scoring, ranking or stability computation (Phase 5; no model writes a score, and no score is computed in the pilot beyond the control sign-rules above)",
+    "any edit to census/ artifacts — the pilot cites FREEZE-2026-10-02 and never writes there",
+    "any write outside akagen/; any change to the frozen akasynth model layer",
+    "treatment guidance of any kind anywhere"
+  ],
+
+  "amendments": [
+    {
+      "date": "2026-10-02",
+      "before_any_ask": true,
+      "change": "CTL-4-zolmitriptan-null row combination clarified from 'passes if EITHER row meets NULL' to 'passes only if EVERY row meets NULL'; CTL-2 carries an explicit combine=either. Reason: the two CTL-4 sentences (either-row pass vs fail-on-any-beneficial-majority) contradicted each other; the every-row reading is the one that makes a null control do its job. No ask existed for any pilot target when this was made.",
+      "combined_field": "controls.expectations[].combine"
+    },
+    {
+      "date": "2026-10-02",
+      "after": "PROBE-1 (DRD2, osler, template v1) was rejected by the relay BEFORE any OE spend: the oe_ask tool validates question <= 6000 characters and the v1 render carried 10,791. The ask is recorded as failed in the ledger and counts toward DRD2's 3-ask cap (conservative reading, even though it never reached OE).",
+      "change": "Ask template revised as census_target_v2 (v1 file stays on disk unchanged — the doctor byte-exact re-renders committed tranches from it). v2 renders a DETERMINISTIC PREVIEW of each model's frozen one-line (word-boundary cut at 180 chars + ellipsis, identical cap for every model, full text preserved in models_snapshot.json and re-verified by its --check), drops the per-model label, and compresses the rules and context lines; all block labels are unchanged so the extraction contract holds. Per-ask plan-time guard added at 5,860 chars (cap 6,000 minus consultation-suffix margin); every pilot render measured 5,574-5,786 at plan time. PROBE-2 runs on the OTHER disposable cell (SLC18A2, osler) per the pre-registered probe rule — no pilot cell is asked before the format gate passes. The maintainer directed the session to keep the serial, paced run design; concurrency was raised and declined within the same hour.",
+      "fields": ["models_snapshot.one_line_preview", "engine/templates/census_target_v2.md", "plan_census_pilot.QUESTION_CAP"]
+    },
+    {
+      "date": "2026-10-02",
+      "after": "PROBE-2 (SLC18A2, osler, template v2) EXECUTED and passed the format gate — but record inspection exposed a v2 defect: the compressed template renders without the explicit perturbation line, so the asked perturbation was only inferable from the linked-drug records. The probe's answer guessed 'VMAT2 inhibition (presynaptic monoamine depletion)' — correct for a target with one curated action, but unacceptable conditionality for ambiguous targets (HTR2A carries 25 mixed drug records; OPRM1 carries agonist AND antagonist records). The probe-2 ask is ledgered, counts toward SLC18A2's cap, and its record stays a format instrument, never a dataset row.",
+      "change": "Ask template revised as census_target_v3: v2 plus the explicit 'perturbation to rate: {{perturbation}}' line and a tightened meta-echo instruction (copy the input perturbation EXACTLY). check_record_format.mjs now verifies the record's perturbation equals the ask's pre-registered perturbation string. A THIRD disposable probe cell (SLC6A3@inhibition, a Tier 1 row outside the rated set) validates v3 before any pilot cell is asked; probe budget becomes 3 (2 consumed: DRD2 validation-rejected pre-spend, SLC18A2 executed).",
+      "fields": ["engine/templates/census_target_v3.md", "probes[2]", "ask_budget.probes_max", "check_record_format perturbation-match"]
+    },
+    {
+      "date": "2026-10-02",
+      "after": "P4-A planning refused GRIN2B: the pre-registered 96-char perturbation text rendered 5,936 chars (> the 5,860 guard) — it would have failed server-side in runs B/C once the consultation suffix is appended. The plan-time guard caught it exactly as designed; no pilot cell was asked.",
+      "change": "GRIN2B's perturbation text shortened to 'antagonism (NMDA-receptor block)' (amendment noted on the target entry); the negative-allosteric-modulator nuance is carried by the linked-drug-records line present in every ask (memantine, ketamine, amantadine). Planner-side gtex_line prefix tightened. No template-file change (v3 has an executed probe ask; the doctor byte-exact re-renders it).",
+      "fields": ["targets[GRIN2B].perturbation", "plan_census_pilot.gtexLine"]
+    },
+    {
+      "date": "2026-10-02",
+      "type": "POST-PILOT OWNER RELABEL (the Phase-5 registration carries the operative version)",
+      "what": "CTL-4 (zolmitriptan null) and CTL-5 (valproate null) are relabelled WEAK NULLS in the Phase-5 registration (phase5_registration.json -> calibration.weak_nulls); they remain reported, never gating.",
+      "reason": "in the 2024 NMA (PMID 38451521) zolmitriptan and valproate were 'not significant', not shown ineffective; the only zolmitriptan RCT (PMID 19342206, n=33, double-blind vs propranolol, no placebo — PubMed existence verified 2026-10-02, title: 'Zolmitriptan compared to propranolol in the treatment of acute neuroleptic-induced akathisia: a comparative double-blind study', Eur Neuropsychopharmacol 2009) found it as effective as propranolol; CTL-5 is partial by construction. Existence is not support: the effectiveness claim is owner-provided, not verified.",
+      "what_it_does_not_change": "the pilot's own acceptance ran as registered; CTL-4/5 FAIL in all six step-0 profile-repeats stands as a measurement. The relabel changes how the deviation reads, not the data."
+    }
+  ]
+}

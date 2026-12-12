@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile Atlas</title>
+<meta name="description" content="What 11,795 akathisia support-community profiles can and cannot support: a plain-language start page, an archetype map, treatment denominators, and a within-person stop/restart ledger. Hypothesis lane, aggregates only.">
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#fff; --ink:#1a1a18; --muted:#66665f; --line:#e2e2dd;
+  --accent:#6b4fe0; --chip:#f0f0ec; --hatch:#8a8a84;
+  --pos:#009E73; --neg:#D55E00; --neu:#56B4E9; --ind:#b5b5b0;
+  --imp:#009E73; --wor:#D55E00; --unc:#0072B2; --mix:#CC79A7; --ns:#b5b5b0;
+  --loud:#fff3d6; --loudink:#6e4300;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14140f; --panel:#1d1d18; --ink:#ecece6; --muted:#a3a39b; --line:#2f2f28;
+  --accent:#a894ff; --chip:#26261f; --hatch:#6e6e66; --ind:#55554f; --ns:#55554f;
+  --loud:#3a2e10; --loudink:#ffd27a;
+}}
+:root[data-theme="dark"]{
+  --bg:#14140f; --panel:#1d1d18; --ink:#ecece6; --muted:#a3a39b; --line:#2f2f28;
+  --accent:#a894ff; --chip:#26261f; --hatch:#6e6e66; --ind:#55554f; --ns:#55554f;
+  --loud:#3a2e10; --loudink:#ffd27a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:var(--panel)}
+h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
+h2{font-size:20px;margin:6px 0 10px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:15.5px;margin:18px 0 8px;font-weight:650}
+.q{font-size:17px;color:var(--ink);margin:0 0 4px;font-weight:600}
+.sub{color:var(--muted);font-size:13px}
+.lane{font-size:11.5px;background:var(--loud);color:var(--loudink);border-radius:6px;padding:2px 8px;font-weight:600;letter-spacing:.02em}
+nav{display:flex;gap:4px;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap;align-items:center;position:relative}
+nav button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:7px;padding:5px 12px;cursor:pointer}
+nav button.on{background:var(--chip);border-color:var(--line);font-weight:600}
+nav .sp{flex:1}
+#adv{position:relative}
+#advmenu{display:none;position:absolute;top:110%;left:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;z-index:20;min-width:230px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#advmenu.open{display:flex;flex-direction:column;gap:2px}
+#advmenu button{text-align:left}
+.hint{font-size:12.5px;color:var(--muted)}
+input,select,button.ctl{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+#q{width:230px}
+main{flex:1;min-height:0;overflow:auto;padding:16px 18px 60px}
+.wrap{max-width:1280px;margin:0 auto}
+p{margin:6px 0 10px}
+.lead{font-size:16.5px;line-height:1.6;margin:10px 0 14px}
+.lead b{font-weight:700}
+.lead a,.linkish{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0 14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .v{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.tile .k{font-size:13px;color:var(--muted);margin-top:4px}
+.tile.loud{background:var(--loud);color:var(--loudink);border-color:transparent}
+.tile.loud .k{color:var(--loudink)}
+.loudbox{background:var(--loud);color:var(--loudink);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.loudbox b{font-weight:700}
+.note{font-size:14px;color:var(--muted);margin:6px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;min-height:32px}
+tr:last-child td{border-bottom:none}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--chip);position:sticky;top:0;z-index:1}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--chip)}
+tr.sel td{box-shadow:inset 3px 0 0 var(--accent)}
+.bar{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--chip);min-width:160px;border:1px solid var(--line)}
+.bar span{display:block;height:100%}
+.bar .pos{background:var(--pos)}.bar .neg{background:var(--neg)}.bar .neu{background:var(--neu)}
+.bar .ind,.bar .ns,.hatch{background:repeating-linear-gradient(45deg,var(--hatch) 0 3px,transparent 3px 6px)}
+.bar .imp{background:var(--imp)}.bar .wor{background:var(--wor)}.bar .unc{background:var(--unc)}.bar .mix{background:var(--mix)}
+.bar .tol{background:var(--neu)}.bar .unclear{background:var(--mix)}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;font-weight:600;border:1px solid var(--line);white-space:nowrap;line-height:1.4}
+.badge.pow{background:var(--pos);color:#fff;border-color:transparent}
+.badge.und{background:var(--chip);color:var(--muted)}
+.badge.ins{background:repeating-linear-gradient(45deg,var(--hatch) 0 3px,var(--chip) 3px 6px);color:var(--ink)}
+.badge.flag{background:var(--loud);color:var(--loudink);border-color:transparent}
+.tok{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px;margin:2px 4px 2px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0;align-items:center}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.dot.hatch{background:repeating-linear-gradient(45deg,var(--hatch) 0 2px,transparent 2px 4px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.hbar{display:grid;grid-template-columns:260px 1fr 90px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.hbar .t{height:14px;border-radius:4px;background:var(--accent);min-width:1px}
+.hbar .t.hatch{background:repeating-linear-gradient(45deg,var(--hatch) 0 3px,var(--chip) 3px 6px)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;min-height:0}
+@media(max-width:900px){.cv{grid-template-columns:1fr}}
+canvas.map{width:100%;height:580px;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:grab}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:620px;overflow:auto;font-size:14px}
+.band{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:10px;background:repeating-linear-gradient(45deg,var(--loud) 0 6px,var(--panel) 6px 12px);border:1px dashed var(--loudink);color:var(--loudink);font-weight:600;font-size:14.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+svg text{fill:var(--ink);font-size:12px}
+.ctlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.ctlrow label{font-size:13.5px;color:var(--muted)}
+kbd{font:12px ui-monospace,monospace;background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.cellheat{width:100%;font-size:13.5px}
+.cellheat td{padding:6px 7px;text-align:right;font-variant-numeric:tabular-nums}
+.cellheat td.fdr{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+.cellheat td.ins{background:repeating-linear-gradient(45deg,var(--chip) 0 3px,transparent 3px 6px);color:var(--muted)}
+.cellheat td.lbl,.cellheat th.lbl{text-align:left;white-space:nowrap}
+.help{display:inline-block;width:17px;height:17px;line-height:15px;text-align:center;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--muted);font-size:11.5px;cursor:help;position:relative;margin-left:5px;vertical-align:1px;font-weight:600}
+.help::after{content:attr(data-tip);position:absolute;left:50%;bottom:135%;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px;width:300px;font-size:13.5px;line-height:1.45;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .1s;z-index:30;white-space:normal;font-weight:400}
+.help:hover::after,.help:focus::after{opacity:1}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:8px}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;user-select:none}
+.dl{font-size:13.5px;color:var(--muted);margin:2px 0}
+.startgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.startgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Profile Atlas</h1>
+  <span class="lane">HYPOTHESIS LANE: not evidence, not publishable, nothing is ranked</span>
+  <span class="sub" id="buildinfo"></span>
+</header>
+<nav id="nav">
+  <span id="adv"><button id="advbtn">Advanced &#9662;</button><div id="advmenu"></div></span>
+  <span class="sp"></span>
+  <span class="hint"><kbd>1</kbd>&ndash;<kbd>9</kbd> tabs &middot; <kbd>/</kbd> find &middot; <kbd>Esc</kbd> clear</span>
+  <input id="q" placeholder="find in tables" autocomplete="off">
+</nav>
+<main><div class="wrap" id="view"></div></main>
+<script>
+const A = /*__ATLAS_JSON__*/null;
+const BUILD = /*__BUILD__*/null;
+const PUBLIC = BUILD && BUILD.build === 'public';
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const fmt = n => n == null ? '—' : (typeof n === 'number' ? n.toLocaleString('en-US') : String(n));
+const pct = (x, d=1) => x == null ? '—' : (100*x).toFixed(d) + '%';
+const fix = (x, d=2) => x == null ? '—' : Number(x).toFixed(d);
+let FILTER = [];
+function matches(text){ const t = text.toLowerCase(); return FILTER.every(tok => t.includes(tok)); }
+const P = () => A.meta.params;
+
+// ---------- R2: display dictionary. Human wording first, formal token kept as a badge ----------
+const DICT = {
+  positive:['helped','resolved, significantly improved or partially improved'],
+  negative:['made it worse','worsened, or stopped because of a side effect'],
+  neutral:['did nothing','no effect'],
+  indeterminate:['can’t tell','unclear or mixed, not stated, or the person said both'],
+  improved:['better'], worsened:['worse'], unchanged:['no change'], mixed:['mixed'], not_stated:['not stated','the person never said'],
+  tolerated:['no problem'], unclear:['unclear'],
+  UNCLASSIFIABLE:['no usable timing info','the person never described, in a way the rules accept, what happened to symptoms when the blamed drug was stopped or restarted'],
+  CHRONIC:['chronic: still there 6+ months after stopping'], ACUTE:['acute: began as the drug started, eased when it stopped'],
+  WITHDRAWAL:['withdrawal: began on stopping, then time-limited'], TARDIVE:['tardive: began during long use, worse on stopping'],
+  'TARDIVE+CHRONIC':['tardive and chronic'], THREAD_SCOPED:['anonymous, one thread only'], ALL_NAMED:['everyone with a stable identity'],
+  NO_ANCHOR:['never described stopping or restarting the blamed drug'], ACUTE_PATTERN:['better after stopping, or worse after restarting'],
+  REMOVAL_WORSENED_PATTERN:['worse after stopping, or better after restarting'], PERSISTENT_PATTERN:['no change after stopping'], CONFLICTING:['contradictory accounts'],
+  POWERED_BOUNDED:['enough people (500+)','clears constraint 7’s 500-named-user bar for a bounded subset'],
+  POWERED_POOLED:['enough for a pooled claim (5,000+)'], UNDERPOWERED:['too few people to say anything (under 500)','counts are shown in full; nothing is ranked or claimed'],
+  ongoing:['still taking the blamed drug'], tapering:['tapering the blamed drug'], stopped:['had stopped the blamed drug'],
+  on_initiation_or_increase:['began right as the drug started or increased'], during_ongoing_use:['began during established use'], on_or_after_discontinuation:['began on or after stopping'],
+  within_days:['within days'], within_4_weeks:['within 4 weeks'], one_to_6_months:['1 to 6 months'], over_6_months:['over 6 months'],
+  resolved_within_4_weeks:['gone within 4 weeks of stopping'], resolved_1_to_6_months:['gone 1 to 6 months after stopping'], persisted_over_6_months:['still there 6+ months after stopping'], ongoing_at_last_report:['still there at last report'],
+  durable:['stable identity across threads'], thread:['anonymous, one thread only'],
+  self:['about themselves'], caregiver:['about someone they care for'],
+  stop:['stopped'], taper:['tapered'], dose_reduction:['reduced the dose'], switch:['switched drugs'], reinstatement:['restarted'],
+  'stealth_ox-alpha':['parser: Ox Alpha (GLM preview)'], 'z-ai_glm-5.3-flash':['parser: GLM-5.3-flash'],
+  facebook:['Facebook group'], reddit:['Reddit'],
+  no_interventions_reported:['reported no treatment trials'], interventions_with_confounded_flag:['some trials while also coming off the blamed drug'], interventions_none_confounded:['trials, none while coming off the blamed drug'],
+  'true':['yes'], 'false':['no'],
+  cold_turkey:['stopped abruptly'], unknown:['unknown'],
+};
+function label(tok){ const d = DICT[tok]; return d ? d[0] : String(tok).replace(/_/g,' '); }
+function H(tok, opts={}){
+  const d = DICT[tok];
+  const s = el('span', {title: d && d[1] ? d[1] : undefined}, d ? d[0] : String(tok).replace(/_/g,' '));
+  if (!opts.notok) s.append(el('code', {class:'tok'}, tok));
+  return s;
+}
+// ---------- R5: glossary, one line each ----------
+const GLOSS = {
+  fourclass:'Every treatment count is split four ways: helped / made it worse / did nothing / can’t tell. A “helped” number is never shown without the other three (constraint 2).',
+  named:'A person whose posts could be linked across threads under one pseudonym. Only named people count toward the 500 / 5,000 bars; anonymous one-thread identities are shown separately and never count.',
+  underpowered:'Fewer than 500 named people reported this. The full counts are shown; nothing is ranked or claimed (constraint 7).',
+  insufficient:'Below the floor of ' + (A ? A.meta.params.min_stated_per_cell : 25) + ' people with a stated outcome in this cell. The shortfall is printed so the distance is visible (constraint 8).',
+  confounded:'The person was also stopping or tapering the drug they blame at the time of this trial, so any improvement cannot be credited to the treatment (constraint 4).',
+  posterior:'“Best guess and range”: a partial-pooling estimate that shrinks small cells toward the corpus base rate, with the 95% range honesty allows. Never a raw proportion.',
+  kappa:'How strongly small cells are pulled toward the base rate; fitted from the spread between treatments, then clipped.',
+  pmi:'Pointwise mutual information: how much more often two things are mentioned together than chance would give (in bits).',
+  logodds:'How much more common a feature is inside a group than outside it, on a log scale. 0 = no difference.',
+  elasso:'A network where an edge means two things still go together after accounting for everything else in the set (L1 logistic regression per node, edges kept only if both directions agree).',
+  mnar:'Missing-ness follows what people choose to tell: absent values are not random gaps, so counts describe what was written, not what happened.',
+  dualarm:'1,956 people have two extractions (a current one and an older one). How often the two agree is a check on the parser, not on the people.',
+  label:'A timing label assigned only from what the person said happened to symptoms on stopping or restarting the blamed drug. Never inferred from sentiment or from what usually happens (constraint 3).',
+  pattern:'The layer beneath the timing label: which direction(s) the person described, before any label rule is applied. It says why a label could or could not be given.',
+  map:'Distance between profiles = how little they share (Jaccard over yes/no features). UMAP reduces that to 10 dimensions for grouping (HDBSCAN) and, separately, to 2 for drawing. Groups are never formed on the drawing.',
+  noise:'Profiles too different from everything else to be placed in a group. A first-class outcome, not an error.',
+  lift:'How much more often two treatments are tried by the same person than chance would give. 1 = chance.',
+  wilson:'A plain confidence interval for a proportion, shown next to the partial-pooling estimate as the frequentist companion.',
+  band:'Profiles with no usable feature at all are not drawn as points; they are counted here so the map and the corpus total reconcile.',
+  rechallenge:'Better after stopping the blamed drug AND worse again after restarting it, in the same person. The strongest single within-person signal that the drug is the cause.',
+  mirror:'Worse after stopping AND better after restarting: the withdrawal-type pattern.',
+};
+function G(key){ return el('span', {class:'help', tabindex:'0', 'data-tip': GLOSS[key] || key}, '?'); }
+
+// ---------- shared widgets ----------
+const FOUR = ['positive','negative','neutral','indeterminate'];
+const FOURCLS = {positive:'pos',negative:'neg',neutral:'neu',indeterminate:'ind'};
+const DIRS = ['improved','worsened','unchanged','mixed','not_stated'];
+const DIRCLS = {improved:'imp',worsened:'wor',unchanged:'unc',mixed:'mix',not_stated:'ns'};
+const RESP = ['improved','worsened','tolerated','unclear','not_stated'];
+const RESPCLS = {improved:'imp',worsened:'wor',tolerated:'tol',unclear:'unclear',not_stated:'ns'};
+function stacked(counts, order, clsmap, total){
+  const n = total || order.reduce((s,k)=>s+(counts[k]||0),0);
+  const b = el('div',{class:'bar', title: order.map(k=>label(k)+' '+(counts[k]||0)).join(' · ')});
+  for (const k of order){ const v = counts[k]||0; if (!v) continue; b.append(el('span',{class:clsmap[k], style:'width:'+(100*v/Math.max(1,n))+'%'})); }
+  return b;
+}
+function legend4(){ return el('div',{class:'legend'},
+  el('span',{},el('i',{class:'dot',style:'background:var(--pos)'}),'helped'),
+  el('span',{},el('i',{class:'dot',style:'background:var(--neg)'}),'made it worse'),
+  el('span',{},el('i',{class:'dot',style:'background:var(--neu)'}),'did nothing'),
+  el('span',{},el('i',{class:'dot hatch'}),'can’t tell (striped on purpose: it is the honest state)'), G('fourclass')); }
+function legendDir(){ return el('div',{class:'legend'},
+  el('span',{},el('i',{class:'dot',style:'background:var(--imp)'}),'better'),
+  el('span',{},el('i',{class:'dot',style:'background:var(--wor)'}),'worse'),
+  el('span',{},el('i',{class:'dot',style:'background:var(--unc)'}),'no change'),
+  el('span',{},el('i',{class:'dot',style:'background:var(--mix)'}),'mixed'),
+  el('span',{},el('i',{class:'dot hatch'}),'not stated')); }
+function tile(k, v, loud){ return el('div',{class:'tile'+(loud?' loud':'')}, el('div',{class:'v'}, v), el('div',{class:'k'}, k)); }
+function hbars(obj, total, opts={}){
+  const box = el('div');
+  const entries = Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(...entries.map(e=>e[1]),1);
+  for (const [k,v] of entries){
+    const hatch = /not_stated|UNCLASSIFIABLE|NO_ANCHOR|indeterminate|unclear|THREAD|unknown|none|mixed/.test(k) && !opts.nohatch;
+    box.append(el('div',{class:'hbar'}, opts.raw ? el('span',{}, k) : H(k), el('div',{class:'t'+(hatch?' hatch':''), style:'width:'+(100*v/max)+'%'}), el('span',{class:'n small'}, fmt(v)+(total?' ('+pct(v/total,0)+')':''))));
+  }
+  return box;
+}
+function table(cols, rows, opts={}){
+  const t = el('table');
+  const thead = el('thead', {}, el('tr', {}, ...cols.map(c => el('th', {class: c.n ? 'n' : ''}, c.h))));
+  const tb = el('tbody');
+  for (const r of rows){
+    const tr = el('tr', {class: opts.onclick ? 'click' : ''});
+    if (opts.onclick) tr.addEventListener('click', () => opts.onclick(r, tr));
+    for (const c of cols){ const v = c.f(r); tr.append(el('td', {class: c.n ? 'n' : ''}, v)); }
+    tb.append(tr);
+  }
+  t.append(thead, tb);
+  return t;
+}
+function powerBadge(p, named){
+  const b = el('span',{class:'badge '+(p.startsWith('POWERED')?'pow':'und'), title:p}, label(p));
+  const pooled = el('span',{class:'badge und', title:'constraint 7: the pooled/unbounded bar is 5,000 named people; whether all-comers tables must meet it is an open maintainer call'}, named >= P().power_bar_pooled_named_users ? 'also clears the 5,000 pooled bar' : '5,000 pooled bar not met');
+  return el('span',{}, b, ' ', pooled);
+}
+function loud(html){ return el('div',{class:'loudbox', html}); }
+function detailsBox(title, ...kids){ return el('details',{}, el('summary',{}, title), ...kids); }
+function question(text){ return el('p',{class:'q'}, text); }
+function link(tabId, text){ return el('a',{class:'linkish', href:'#'+tabId, onclick:(e)=>{e.preventDefault(); show(tabId);}}, text); }
+
+// ---------- tabs (R4): order = keyboard 1..9; advanced ones live in the menu ----------
+const TABS = [];
+function tab(id, label, advanced, render){ TABS.push({id,label,advanced,render}); }
+let ACTIVE = null;
+function show(id){
+  ACTIVE = id; location.hash = id;
+  for (const b of document.querySelectorAll('#nav button[data-id]')) b.classList.toggle('on', b.dataset.id === id);
+  const t = TABS.find(t => t.id === id);
+  const advbtn = $('#advbtn'); advbtn.classList.toggle('on', !!(t && t.advanced));
+  advbtn.innerHTML = (t && t.advanced) ? 'Advanced: '+t.label+' &#9662;' : 'Advanced &#9662;';
+  $('#advmenu').classList.remove('open');
+  const v = $('#view'); v.innerHTML = '';
+  if (t) t.render(v);
+  $('main').scrollTop = 0;
+}
+function rerender(){ if (ACTIVE) { const s = $('main').scrollTop; show(ACTIVE); $('main').scrollTop = s; } }
+
+// ===================== 1. START HERE (R1) =====================
+tab('start', '1 Start here', false, v => {
+  const c = A.coverage, P0 = c.population, K = c.completeness, M = A.matrix, CS = A.case_series, C = A.constellation;
+  const allRun = M.runs.all.cells;
+  const poweredFamilies = M.row_order.filter(k => k.startsWith('family:') && allRun[k].ALL_NAMED.power.startsWith('POWERED')).map(k => k.slice(7));
+  const poweredKeys = M.row_order.filter(k => !k.startsWith('family:') && allRun[k].ALL_NAMED.power.startsWith('POWERED'));
+  v.append(el('h2',{},'What this atlas can tell you'));
+  v.append(el('div',{class:'note'},'Every number below is a count of what people wrote in two online akathisia communities, parsed by a language model into one profile per person. Nothing here is evidence of what works; it is a map of what has been said, with its gaps kept visible.'));
+  const lead = el('div');
+  lead.append(el('p',{class:'lead'}, el('b',{}, 'About 1 in 3 profiles is empty. '), fmt(K.empty_profiles)+' of '+fmt(P0.profiles)+' profiles ('+pct(K.empty_share,0)+') contain nothing the parser could use, and '+fmt(C ? C.not_embedded_zero_features : 0)+' carry no feature at all. ', link('map','The map'), ' shows them as a striped band rather than as points. The band is real data, not an error.'));
+  lead.append(el('p',{class:'lead'}, el('b',{}, 'Only one treatment and four drug families were reported by 500 or more named people: '), poweredKeys.join(', ')+', and the '+poweredFamilies.join(', ')+' families. Every other row in ', link('treatments','Treatments'), ' shows its full counts but is marked “too few people to say anything”. Nothing at all reaches the 5,000-person pooled bar.'));
+  lead.append(el('p',{class:'lead'}, el('b',{}, pct(c.phenotype.unclassifiable_share_named)+' of named people cannot be timed. '), 'They never said, in a way the rules accept, what happened to their symptoms when they stopped or restarted the drug they blame, so they carry no timing label (acute, tardive, withdrawal, chronic). That is why most timing strata in ', link('treatments','Treatments'), ' are greyed or striped on purpose.'));
+  lead.append(el('p',{class:'lead'}, el('b',{}, fmt(CS.totals.distinct_users_positive_rechallenge)+' people describe the pattern that points most strongly at the drug as the cause: '), 'better after stopping it and worse again after restarting it. '+fmt(CS.totals.distinct_users_mirror_rechallenge)+' describe the opposite, worse after stopping and better after restarting, which is the withdrawal-type pattern. Both live in the ', link('ledger','Case ledger'), '. They are small numbers for a corpus this size, and that is the finding.'));
+  lead.append(el('p',{class:'lead'}, el('b',{}, 'Two decisions are the maintainer’s, not the software’s. '), 'Whether all-comers tables must reach 5,000 people rather than 500, and whether a per-person point map counts as “aggregates only” for anything public. Both are printed wherever they matter, starting with ', link('coverage','Coverage'), '.'));
+  const MF = M.runs['platform:facebook'] ? M.runs['platform:facebook'].base_rate_four_class : null;
+  const MR = M.runs['platform:reddit'] ? M.runs['platform:reddit'].base_rate_four_class : null;
+  const MS = M.runs['reporter:self'] ? M.runs['reporter:self'].base_rate_four_class : null;
+  const MC = M.runs['reporter:caregiver'] ? M.runs['reporter:caregiver'].base_rate_four_class : null;
+  if (MF && MR && MS && MC){
+    lead.append(el('p',{class:'lead'}, el('b',{}, 'The two communities and the two vantage points do not blend. '), 'As shares of all named reports in each run, Facebook reports read “helped” less often than Reddit ('+pct(MF.positive,0)+' vs '+pct(MR.positive,0)+'), and people writing about themselves read “helped” more often than people writing about someone they care for ('+pct(MS.positive,0)+' vs '+pct(MC.positive,0)+'). '+link('treatments','Treatments')+' therefore keeps each platform and each vantage point in its own run — these are description-of-corpus differences, not claims about any treatment.'));
+  }
+  v.append(lead);
+  const pk = poweredKeys[0] || 'propranolol';
+  const cell = allRun[pk] && allRun[pk].ALL_NAMED;
+  if (cell){
+    const card = el('div',{class:'card'});
+    card.append(el('h3',{style:'margin-top:0'}, 'The one treatment with enough people: '+pk));
+    card.append(stacked(cell, FOUR, FOURCLS, cell.named_users), legend4());
+    card.append(el('p',{}, 'Of '+fmt(cell.named_users)+' named people who said they tried '+pk+', '+fmt(cell.positive)+' said it helped, '+fmt(cell.negative)+' said it made things worse, '+fmt(cell.neutral)+' said it did nothing, and for '+fmt(cell.indeterminate)+' it cannot be told. Roughly '+Math.round(10*cell.positive/cell.named_users)+' in 10 said it helped. That is a description of what people wrote, not a response rate: '+fmt(cell.confounded_reports)+' of these reports came from people who were also coming off the drug they blame at the time, and people who recovered tend to stop posting.'));
+    card.append(el('p',{class:'small'}, 'Best guess and range for “helped”, after shrinking toward the corpus average: '+pct(cell.posterior.positive.mean)+' ['+pct(cell.posterior.positive.cri[0])+' to '+pct(cell.posterior.positive.cri[1])+']. ', G('posterior')));
+    v.append(card);
+  }
+  v.append(el('h3',{},'Where to go next'));
+  v.append(el('div',{class:'startgrid'},
+    el('div',{class:'card'}, el('b',{}, link('map','2 Map')), el('p',{},'Which kinds of profile exist, and how many of each. Eight groups plus a noise group; colour by platform or completeness to see what the groups are really made of.')),
+    el('div',{class:'card'}, el('b',{}, link('treatments','3 Treatments')), el('p',{},'What people report trying, with all four outcomes shown every time, inside each timing stratum, with and without the confounded reports.')),
+    el('div',{class:'card'}, el('b',{}, link('ledger','4 Case ledger')), el('p',{},'What happened when people stopped, tapered, or restarted the drug they blame, one line per drug, one count per person.')),
+    el('div',{class:'card'}, el('b',{}, 'Advanced'), el('p',{},'Coverage (what is and is not stated, field by field, plus the run record), Descriptors, Predispositions, Temporal and Itemsets, for the researcher reader. Keys 5 to 9.'))));
+});
+
+// ===================== 2. MAP (R6) =====================
+const CSTATE = {colorBy:'c', hover:null, tx:0, ty:0, k:1, cluster:null, labels:true};
+const PAL = ['#E69F00','#56B4E9','#009E73','#F0E442','#0072B2','#D55E00','#CC79A7','#8c6bb1','#66c2a5','#fc8d62','#e78ac3','#a6d854','#ffd92f','#e5c494','#1b9e77','#7570b3','#e7298a','#a6761d','#666666','#1f78b4','#33a02c','#fb9a99','#b15928','#cab2d6'];
+const CAT = {
+  c: {label:'group (cluster)', f:p=>p.c, color:v=>v===-1?'#8a8a84':PAL[v%PAL.length], name:v=>v===-1?'noise (no group)':'group '+v},
+  p: {label:'platform', f:p=>p.p==='f'?'Facebook group':'Reddit', color:v=>v==='Facebook group'?'#0072B2':'#E69F00', name:v=>v},
+  s: {label:'identity', f:p=>p.s==='d'?'stable identity':'anonymous, one thread', color:v=>v==='stable identity'?'#009E73':'#8a8a84', name:v=>v},
+  r: {label:'who the profile is about', f:p=>({s:'themselves',c:'someone they care for',m:'mixed',n:'not stated'})[p.r]||p.r, color:v=>({themselves:'#56B4E9','someone they care for':'#D55E00',mixed:'#CC79A7','not stated':'#8a8a84'})[v], name:v=>v},
+  e: {label:'which parser produced it', f:p=>p.e==='g'?'GLM-5.3-flash':'Ox Alpha', color:v=>v.startsWith('GLM')?'#CC79A7':'#009E73', name:v=>v},
+  k: {label:'how complete the profile is (fields filled, of 7)', f:p=>p.k, color:v=>['#8a8a84','#f7e1b5','#f0c36d','#e69f00','#c47d00','#9a6100','#6e4500','#3f2700'][v], name:v=>v+' of 7'},
+  l: {label:'timing label', f:p=>p.l, color:v=>({UNCLASSIFIABLE:'#8a8a84',CHRONIC:'#0072B2',ACUTE:'#009E73',WITHDRAWAL:'#E69F00',TARDIVE:'#D55E00','TARDIVE+CHRONIC':'#CC79A7',THREAD_SCOPED:'#c9c9c4'})[v]||'#8a8a84', name:v=>label(v)},
+  t: {label:'what they said about stopping the drug', f:p=>p.t, color:v=>({NO_ANCHOR:'#8a8a84',ACUTE_PATTERN:'#009E73',REMOVAL_WORSENED_PATTERN:'#D55E00',PERSISTENT_PATTERN:'#0072B2',CONFLICTING:'#CC79A7',THREAD_SCOPED:'#c9c9c4'})[v]||'#8a8a84', name:v=>label(v)},
+  f: {label:'how much is on the row (features, binned)', f:p=>p.f<3?'1-2':p.f<6?'3-5':p.f<11?'6-10':p.f<21?'11-20':'21+', color:v=>({'1-2':'#f7e1b5','3-5':'#f0c36d','6-10':'#e69f00','11-20':'#9a6100','21+':'#3f2700'})[v], name:v=>v+' features'},
+};
+const TL_WORDS = {'any':'a timeline of the illness','has_months':'dated timeline entries','horizon>=12mo':'a course longer than a year','horizon>=36mo':'a course longer than three years','wave':'waves','window':'windows','broke_it_stated':'what broke a bad spell','severity_stated':'numeric severity','onset_to_first_post_stated':'when they joined relative to onset'};
+function phrase(feature){
+  const i = feature.indexOf(':'); const pre = feature.slice(0,i), rest = feature.slice(i+1);
+  const kv = rest.split('=');
+  switch(pre){
+    case 'tl': return TL_WORDS[rest] || rest;
+    case 'sym': return 'symptoms: '+rest;
+    case 'pred': return 'history of '+rest;
+    case 'cause': return rest==='any_stated' ? 'names a drug they blame' : rest==='polydrug_cascade' ? 'several drugs in sequence' : rest.startsWith('unspecified') ? 'blames an unnamed medication' : 'blames '+rest;
+    case 'cause_family': return 'blames a drug in the '+rest+' family';
+    case 'anchor': return kv[1]==='not_stated' ? 'timing of onset not stated' : 'onset '+label(kv[1]);
+    case 'tried': return 'tried '+rest;
+    case 'tried_family': return 'tried a '+rest;
+    case 'outcome_family': return kv[0]+': '+label(kv[1]);
+    case 'dech_key': return 'stopped or changed '+rest;
+    case 'dech': case 'dech_linked': return label(kv[0])+' the drug → '+label(kv[1]);
+    case 'exposure': return kv[0]+' (not for akathisia): '+label(kv[1]);
+  }
+  return feature;
+}
+function shortPhrase(feature){
+  const i = feature.indexOf(':'); const pre = feature.slice(0,i), rest = feature.slice(i+1); const kv = rest.split('=');
+  switch(pre){
+    case 'tl': return rest==='any' ? 'timeline only' : 'timeline';
+    case 'sym': return 'symptoms';
+    case 'pred': return 'health history';
+    case 'cause': return rest.startsWith('unspecified') ? 'unnamed drug blamed' : rest==='any_stated' ? 'drug blamed' : 'blames '+rest;
+    case 'cause_family': return 'blames '+rest;
+    case 'anchor': return kv[1]==='not_stated' ? 'cause, no timing' : 'onset '+label(kv[1]).slice(0,18);
+    case 'tried': return 'tried '+rest;
+    case 'tried_family': return 'tried '+rest;
+    case 'outcome_family': return kv[0];
+    case 'dech_key': return 'stopped '+rest.replace('unspecified_','unnamed ').replace('_class','');
+    case 'dech': case 'dech_linked': return label(kv[0])+' → '+label(kv[1]);
+    case 'exposure': return kv[0];
+  }
+  return feature;
+}
+// Log-odds alone favours rare features (a 10-person drug can top a 322-person
+// group); for wording, prefer features at least a quarter of the group shares.
+function topDesc(c){ const strong = c.descriptors.filter(d => d.prevalence_in >= 0.25); return strong.length ? strong : c.descriptors; }
+function describe(c){
+  if (c.is_noise) return 'Profiles too different from everything else to be placed in a group. A first-class result, not an error.';
+  const d = topDesc(c);
+  if (!d.length) return 'No feature stands out for this group.';
+  let s = 'Mostly: '+phrase(d[0].feature);
+  if (d[1]) s += '; also '+phrase(d[1].feature);
+  s += '. ';
+  s += c.mean_completeness < 2.5 ? 'Thin profiles (about '+fix(c.mean_completeness,1)+' of 7 fields filled).' : c.mean_completeness < 4 ? 'Medium profiles ('+fix(c.mean_completeness,1)+' of 7 fields filled).' : 'Rich profiles ('+fix(c.mean_completeness,1)+' of 7 fields filled).';
+  return s;
+}
+tab('map', '2 Map', false, v => {
+  const C = A.constellation;
+  v.append(question('Which kinds of profile are there, and how many of each?'));
+  if (!C){ v.append(loud('<b>Not built in this run.</b> The derivation ran with --quick; rerun pipeline/atlas/derive.py without it.')); return; }
+  v.append(el('div',{class:'note'}, 'Each dot is one profile. Dots that share many of the same facts (the drugs blamed, what was tried, the symptoms and history mentioned, what happened on stopping) sit close together. Groups were found in a 10-dimensional version of this space, never on the picture itself. ', G('map')));
+  const R = C.reconciliation || {};
+  const plotted = C.plotted != null ? C.plotted : C.embedded;
+  v.append(el('div',{class:'band'}, el('span',{}, 'NOT ON THE MAP: '+fmt(C.not_embedded_zero_features)+' profiles have no usable feature at all ('+fmt(C.not_embedded_empty_profiles)+' completely empty, '+fmt(C.not_embedded_content_without_features)+' with content that matched no bucket or drug key)'+(C.disconnected_vertices ? ', plus '+fmt(C.disconnected_vertices)+' that shared nothing with any neighbour and could not be placed' : '')+'. With the '+fmt(plotted)+' dots drawn, that is all '+fmt(R.profiles || A.coverage.population.profiles)+' profiles'+(R.sums_to_profiles === false ? ' (does NOT reconcile: check the run)' : '')+'.'), G('band')));
+  v.append(el('div',{class:'tiles'},
+    tile('profiles drawn', fmt(plotted)), tile('groups found', fmt(C.n_clusters)), tile('in no group (noise)', pct(C.noise_share), true),
+    tile('not drawn: nothing to place', fmt(C.not_embedded_zero_features + (C.disconnected_vertices||0)), true),
+    tile('same groups on re-run (0 to 1)', C.stability.length ? C.stability.map(s=>fix(s.ari_vs_primary,2)).join(' / ') : '—'),
+    tile('older extraction lands in the same group', C.dual_arm_replicate.same_cluster_rate==null ? '—' : pct(C.dual_arm_replicate.same_cluster_rate)+' of '+fmt(C.dual_arm_replicate.tested))));
+  const ctl = el('div',{class:'ctlrow'});
+  const sel = el('select',{onchange:e=>{CSTATE.colorBy=e.target.value; CSTATE.cluster=null; draw(); legendBox(); showClusters();}}, ...Object.entries(CAT).map(([k,c])=>el('option',{value:k,selected:CSTATE.colorBy===k?'':null}, c.label)));
+  const lab = el('label',{class:'toggle'}, el('input',{type:'checkbox', checked: CSTATE.labels?'':null, onchange:e=>{CSTATE.labels=e.target.checked; draw();}}), 'labels on map');
+  ctl.append(el('label',{},'colour by '), sel, lab, el('button',{class:'ctl',onclick:()=>{CSTATE.tx=0;CSTATE.ty=0;CSTATE.k=1;draw();}},'reset view'), el('span',{class:'small'},'drag to pan, wheel to zoom, hover a dot, click a group on the right to isolate it'));
+  v.append(ctl);
+  const lg = el('div',{class:'legend'}); v.append(lg);
+  const grid = el('div',{class:'cv'});
+  const cv = el('canvas',{class:'map'});
+  const side = el('div',{class:'side'});
+  grid.append(cv, side); v.append(grid);
+  const pts = C.points;
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+  const minx=Math.min(...xs), maxx=Math.max(...xs), miny=Math.min(...ys), maxy=Math.max(...ys);
+  const CENT = {};
+  for (const c of C.clusters){ if (c.is_noise) continue; const m = pts.filter(p=>p.c===c.cluster); if (!m.length) continue; const sx = m.map(p=>p.x).sort((a,b)=>a-b), sy = m.map(p=>p.y).sort((a,b)=>a-b); const td = topDesc(c); CENT[c.cluster] = {x: sx[sx.length>>1], y: sy[sy.length>>1], text: (td[0] ? shortPhrase(td[0].feature) : 'group '+c.cluster), n: c.size}; }
+  function legendBox(){
+    lg.innerHTML='';
+    const cat = CAT[CSTATE.colorBy]; const counts = {};
+    for (const p of pts){ const val = cat.f(p); counts[val]=(counts[val]||0)+1; }
+    const keys = Object.keys(counts).sort((a,b)=> (CSTATE.colorBy==='c'||CSTATE.colorBy==='k') ? (Number(a)-Number(b)) : (counts[b]-counts[a]));
+    for (const kx of keys){ const val = (CSTATE.colorBy==='c'||CSTATE.colorBy==='k') ? Number(kx) : kx; lg.append(el('span',{}, el('i',{class:'dot',style:'background:'+cat.color(val)}), cat.name(val)+' ('+fmt(counts[kx])+')')); }
+  }
+  function toScreen(p, W, H){
+    const pad=24; const sx=(W-2*pad)/(maxx-minx||1), sy=(H-2*pad)/(maxy-miny||1); const s=Math.min(sx,sy);
+    return [ (pad + (p.x-minx)*s + (W - (maxx-minx)*s - 2*pad)/2)*CSTATE.k + CSTATE.tx, (pad + (maxy-p.y)*s + (H - (maxy-miny)*s - 2*pad)/2)*CSTATE.k + CSTATE.ty ];
+  }
+  let W=0,H=0;
+  function draw(){
+    const dpr = window.devicePixelRatio||1; W = cv.clientWidth; H = cv.clientHeight;
+    if (!W || !H) return;
+    if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const cat = CAT[CSTATE.colorBy];
+    const r = Math.max(1.6, Math.min(3.6, 2.2*CSTATE.k));
+    ctx.globalAlpha = 0.6;
+    for (const p of pts){
+      const iso = CSTATE.cluster!=null && p.c!==CSTATE.cluster;
+      const [x,y] = toScreen(p,W,H);
+      if (x<-5||y<-5||x>W+5||y>H+5) continue;
+      ctx.fillStyle = iso ? 'rgba(128,128,128,0.15)' : cat.color(cat.f(p));
+      ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (CSTATE.labels){
+      const css = getComputedStyle(document.documentElement);
+      const ink = css.getPropertyValue('--ink').trim(), bg = css.getPropertyValue('--panel').trim();
+      ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const placed = [];
+      for (const [cid, c] of Object.entries(CENT).sort((a,b)=>b[1].n-a[1].n)){
+        if (CSTATE.cluster!=null && Number(cid)!==CSTATE.cluster) continue;
+        let [x,y] = toScreen(c,W,H); y -= 14;
+        for (const q of placed){ if (Math.abs(q[0]-x)<120 && Math.abs(q[1]-y)<18) y = q[1]+18; }
+        placed.push([x,y]);
+        const text = c.text+' · '+fmt(c.n);
+        ctx.lineWidth = 4; ctx.strokeStyle = bg; ctx.strokeText(text, x, y);
+        ctx.fillStyle = ink; ctx.fillText(text, x, y);
+      }
+    }
+    if (CSTATE.hover){ const [x,y]=toScreen(CSTATE.hover,W,H); ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink'); ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(x,y,r+3,0,6.283); ctx.stroke(); }
+  }
+  let dragging=false, lx=0, ly=0;
+  cv.addEventListener('mousedown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener('mouseup',()=>{dragging=false;});
+  cv.addEventListener('mousemove',e=>{
+    if (dragging){ CSTATE.tx+=e.clientX-lx; CSTATE.ty+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); return; }
+    const rect=cv.getBoundingClientRect(); const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    let best=null, bd=64;
+    for (const p of pts){ const [x,y]=toScreen(p,W,H); const d=(x-mx)*(x-mx)+(y-my)*(y-my); if (d<bd){bd=d;best=p;} }
+    if (best!==CSTATE.hover){ CSTATE.hover=best; draw(); if (best) showPoint(best); else showClusters(); }
+  });
+  cv.addEventListener('mouseleave',()=>{ if (CSTATE.hover){ CSTATE.hover=null; draw(); showClusters(); } });
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); const rect=cv.getBoundingClientRect(); const mx=e.clientX-rect.left, my=e.clientY-rect.top; const f=e.deltaY<0?1.15:1/1.15; CSTATE.tx = mx - (mx-CSTATE.tx)*f; CSTATE.ty = my - (my-CSTATE.ty)*f; CSTATE.k*=f; draw(); },{passive:false});
+  function showPoint(p){
+    side.innerHTML='';
+    side.append(el('h3',{style:'margin-top:0'},'one profile'));
+    const kv = el('div',{class:'kv'});
+    const add=(k,vv)=>kv.append(el('div',{},k),el('div',{},vv));
+    if (!PUBLIC && p.h) add('pseudonym', el('span',{class:'mono'},p.h)); else add('identity','not carried in this build');
+    add('group', p.c===-1?'noise (no group)':'group '+p.c); add('platform', CAT.p.f(p)); add('identity', CAT.s.f(p)); add('about', CAT.r.f(p)); add('parser', CAT.e.f(p));
+    add('fields filled', p.k+' of 7'); add('features', String(p.f)); add('timing label', label(p.l)); add('said about stopping', label(p.t));
+    if (!PUBLIC){ add('posts + comments', fmt(p.n)); add('parser confidence', fix(p.q,2)); }
+    side.append(kv, el('div',{class:'small',style:'margin-top:8px'},'No text is carried for any dot; every value above is a category or a count.'));
+  }
+  function showClusters(){
+    side.innerHTML='';
+    side.append(el('h3',{style:'margin-top:0'},'the groups (click one to isolate it)'));
+    for (const c of C.clusters){
+      const box = el('div',{class:'tile',style:'margin:6px 0;cursor:pointer;padding:10px 12px'+(CSTATE.cluster===c.cluster?';outline:2px solid var(--accent)':'')});
+      box.addEventListener('click',(e)=>{ if (e.target.closest('details')) return; CSTATE.cluster = CSTATE.cluster===c.cluster?null:c.cluster; draw(); showClusters();});
+      box.append(el('div',{}, el('i',{class:'dot',style:'background:'+CAT.c.color(c.cluster)}), el('b',{}, c.is_noise?'noise (no group)':'group '+c.cluster+(topDesc(c)[0]?': '+shortPhrase(topDesc(c)[0].feature):'')), ' · '+fmt(c.size)+' profiles ('+pct(c.share_of_embedded,0)+')'));
+      box.append(el('div',{style:'margin:4px 0'}, describe(c)));
+      box.append(el('div',{class:'dl'}, Object.entries(c.platform).map(([k,n])=>label(k)+' '+fmt(n)).join(', ')+' · '+Object.entries(c.identity_scope).map(([k,n])=>label(k)+' '+fmt(n)).join(', ')));
+      const det = el('details',{}, el('summary',{},'numbers behind this'));
+      det.append(el('div',{class:'small'}, 'timing labels: '+Object.entries(c.label).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>label(k)+' '+fmt(n)).join('; ')+'. Median posts+comments '+fmt(c.median_n_items)+'.'));
+      det.append(el('div',{class:'small',style:'margin-top:4px'}, 'What is over-represented here (log-odds inside vs outside ', G('logodds'), '):'));
+      for (const d of c.descriptors.slice(0,10)) det.append(el('div',{class:'dl'}, phrase(d.feature)+' · '+fix(d.log_odds,1)+' · '+fmt(d.in_cluster)+' here ('+pct(d.prevalence_in,0)+' vs '+pct(d.prevalence_out,0)+' elsewhere)', el('code',{class:'tok'}, d.feature)));
+      box.append(det);
+      side.append(box);
+    }
+    side.append(el('h3',{},'how stable is this picture?'));
+    side.append(el('div',{class:'small'}, 'Re-running with different random seeds gives '+(C.stability.length ? C.stability.map(s=>s.n_clusters+' groups (agreement '+fix(s.ari_vs_primary,2)+')').join(' and ') : 'no comparison')+'. When the older extraction of the same person is placed on this map, '+fmt(C.dual_arm_replicate.same_cluster)+' of '+fmt(C.dual_arm_replicate.tested)+' land in the same group'+(C.dual_arm_replicate.untransformable?' ('+C.dual_arm_replicate.untransformable+' could not be placed)':'')+'. ', G('dualarm')));
+  }
+  legendBox(); showClusters();
+  requestAnimationFrame(()=>{draw();});
+  new ResizeObserver(()=>draw()).observe(cv);
+});
+
+// ===================== 3. TREATMENTS (matrix, R3) =====================
+const MSTATE = {run:'all', axis:'label', stratum:'ALL_NAMED', details:false};
+const RUN_NAMES = {
+  all:'all reports',
+  unconfounded:'only reports where the person was NOT also coming off the blamed drug',
+  confounded:'only the confounded reports (cannot be read as a response)',
+  'platform:facebook':'facebook reports only',
+  'platform:reddit':'reddit reports only',
+  'reporter:self':'people writing about themselves only',
+  'reporter:caregiver':'people writing about someone they care for only',
+  'platform:facebook:unconfounded':'facebook only, confounded reports removed',
+  'platform:reddit:unconfounded':'reddit only, confounded reports removed',
+};
+tab('treatments', '3 Treatments', false, v => {
+  const M = A.matrix;
+  v.append(question('What do people report trying, and with what outcome?'));
+  v.append(el('div',{class:'note'}, 'One count per named person per treatment. Every row shows all four outcomes; rows are ordered by how many people reported the treatment and by nothing else. ', G('fourclass'), ' Rows are chosen in the “all reports” run (at least '+P().matrix_min_named_users_row+' named people there, plus every drug family), so a treatment that only reaches the table through confounded reports cannot appear with a different row set in the other runs.'));
+  v.append(loud('<b>Nothing here is ranked.</b> There is no control that sorts by outcome. A row marked “too few people” shows its full counts and nothing more. A striped cell is below the floor of '+P().min_stated_per_cell+' people with a stated outcome and says by how much.'));
+  const ctl = el('div',{class:'ctlrow'});
+  const runSel = el('select',{onchange:e=>{MSTATE.run=e.target.value;rerender();}}, ...Object.entries(RUN_NAMES).map(([r,n])=>el('option',{value:r,selected:MSTATE.run===r?'':null}, n)));
+  const axisSel = el('select',{onchange:e=>{MSTATE.axis=e.target.value;MSTATE.stratum=e.target.value==='label'?'ALL_NAMED':'NO_ANCHOR';rerender();}}, el('option',{value:'label',selected:MSTATE.axis==='label'?'':null},'timing label'), el('option',{value:'pattern',selected:MSTATE.axis==='pattern'?'':null},'what they said about stopping the drug'));
+  const strata = M.strata.filter(s=>s.axis===MSTATE.axis);
+  const strSel = el('select',{onchange:e=>{MSTATE.stratum=e.target.value;rerender();}}, ...strata.map(s=>el('option',{value:s.id,selected:MSTATE.stratum===s.id?'':null}, label(s.id)+' ('+fmt(s.named_users)+')')));
+  const det = el('label',{class:'toggle'}, el('input',{type:'checkbox', checked:MSTATE.details?'':null, onchange:e=>{MSTATE.details=e.target.checked; rerender();}}), 'show details (researcher columns)');
+  ctl.append(el('label',{},'which reports '), runSel, el('label',{},'split people by '), axisSel, strSel, det);
+  v.append(ctl);
+  const R = M.runs[MSTATE.run];
+  if (MSTATE.run==='confounded') v.append(loud('<b>Confounded reports only.</b> Everyone here was also stopping or tapering the drug they blame at the time, so an improvement cannot be credited to the treatment. Shown so the count is visible, never to be read as a response rate.'));
+  if (MSTATE.run==='platform:facebook' || MSTATE.run==='platform:reddit' || MSTATE.run==='reporter:self' || MSTATE.run==='reporter:caregiver') v.append(loud('<b>One slice of the corpus only.</b> This run describes how that slice reports, not which slice is right. Across this corpus the platform slices differ consistently in direction but rarely separate row by row once intervals are honest — read the slice, do not rank it.'));
+  if (MSTATE.run.endsWith(':unconfounded') && MSTATE.run.startsWith('platform:')) v.append(loud('<b>Platform run, confounded reports removed.</b> Compare it against the same platform’s “reports only” run: a difference that disappears here was dechallenge confounding, not platform.'));
+  v.append(el('div',{class:'note'}, 'Corpus-wide split in this run: '+FOUR.map(k=>label(k)+' '+pct(R.base_rate_four_class[k],0)).join(', ')+'. Small cells are pulled toward this split before a “best guess” is shown (strength '+R.dirichlet_kappa+'). ', G('posterior'), G('kappa')));
+  v.append(legend4());
+  const stratum = MSTATE.stratum;
+  const rows = M.row_order.filter(k => matches(k)).map(k => ({key:k, cell:R.cells[k][stratum]}));
+  const detail = el('div',{class:'side', style:'margin:12px 0;max-height:none'}, el('span',{class:'small'},'click a row to see it across every stratum, and a family’s members'));
+  const cols = [
+    {h:'treatment',f:r=>r.key.startsWith('family:') ? el('span',{}, r.key.slice(7), el('span',{class:'tok'},'drug family')) : el('span',{class:'mono'}, r.key)},
+    {h:'named people',n:1,f:r=>fmt(r.cell.named_users)},
+    {h:'helped / worse / nothing / can’t tell',f:r=>r.cell.named_users?stacked(r.cell,FOUR,FOURCLS,r.cell.named_users):el('span',{class:'badge ins'},'no reports')},
+    {h:'status',f:r=>el('span',{}, r.cell.suppressed?el('span',{class:'badge ins',title:'below the stated-outcome floor of '+P().min_stated_per_cell}, 'too few stated outcomes: short by '+r.cell.short_by):null, ' ', powerBadge(r.cell.power,r.cell.named_users))},
+  ];
+  if (MSTATE.details) cols.push(
+    {h:'helped',n:1,f:r=>fmt(r.cell.positive)},{h:'worse',n:1,f:r=>fmt(r.cell.negative)},{h:'nothing',n:1,f:r=>fmt(r.cell.neutral)},{h:'can’t tell',n:1,f:r=>fmt(r.cell.indeterminate)},
+    {h:'with a stated outcome',n:1,f:r=>fmt(r.cell.stated)},{h:'said both',n:1,f:r=>fmt(r.cell.conflicting)},
+    {h:'best guess and range: helped',f:r=>r.cell.posterior?el('span',{class:'mono'}, pct(r.cell.posterior.positive.mean)+' ['+pct(r.cell.posterior.positive.cri[0])+' to '+pct(r.cell.posterior.positive.cri[1])+']'):'—'},
+    {h:'best guess and range: worse',f:r=>r.cell.posterior?el('span',{class:'mono'}, pct(r.cell.posterior.negative.mean)+' ['+pct(r.cell.posterior.negative.cri[0])+' to '+pct(r.cell.posterior.negative.cri[1])+']'):'—'},
+    {h:'plain interval: helped',f:r=>r.cell.wilson_positive_of_named?el('span',{class:'mono'}, pct(r.cell.wilson_positive_of_named[0])+' to '+pct(r.cell.wilson_positive_of_named[1])):'—'},
+    {h:'anonymous people',n:1,f:r=>stratum==='ALL_NAMED'?fmt(r.cell.anon_users):el('span',{class:'small'},'n/a')},
+    {h:'confounded reports',n:1,f:r=>stratum==='ALL_NAMED'?fmt(r.cell.confounded_reports):el('span',{class:'small'},'n/a')});
+  if (MSTATE.details) v.append(el('div',{class:'note'}, 'Columns: with a stated outcome ', G('fourclass'), ' · best guess and range ', G('posterior'), ' · plain interval ', G('wilson'), ' · confounded ', G('confounded'), ' · anonymous ', G('named')));
+  v.append(table(cols, rows, {onclick:(r,tr)=>{
+    for (const x of tr.parentNode.children) x.classList.remove('sel'); tr.classList.add('sel');
+    detail.innerHTML=''; detail.append(el('h3',{style:'margin-top:0'}, (r.key.startsWith('family:')?r.key.slice(7)+' (family)':r.key)+' across every '+(MSTATE.axis==='label'?'timing label':'stopping pattern')+', '+RUN_NAMES[MSTATE.run]));
+    detail.append(table([{h:'people split by',f:s=>H(s.id)},{h:'named people',n:1,f:s=>fmt(R.cells[r.key][s.id].named_users)},{h:'helped / worse / nothing / can’t tell',f:s=>{const c=R.cells[r.key][s.id]; return c.named_users?stacked(c,FOUR,FOURCLS,c.named_users):el('span',{class:'badge ins'},'none');}},
+      {h:'counts',f:s=>{const c=R.cells[r.key][s.id]; return el('span',{class:'mono'},[c.positive,c.negative,c.neutral,c.indeterminate].join(' / '));}},
+      {h:'best guess and range: helped',f:s=>{const c=R.cells[r.key][s.id]; return c.posterior?el('span',{class:'mono'},pct(c.posterior.positive.mean)+' ['+pct(c.posterior.positive.cri[0])+' to '+pct(c.posterior.positive.cri[1])+']'):'—';}},
+      {h:'status',f:s=>{const c=R.cells[r.key][s.id]; return el('span',{}, c.suppressed?el('span',{class:'badge ins'},'too few stated outcomes: short by '+c.short_by):null, ' ', el('span',{class:'badge '+(c.power.startsWith('POWERED')?'pow':'und')}, label(c.power)));}}], strata));
+    if (r.key.startsWith('family:')) detail.append(el('h3',{},'members of this family'), el('div',{}, ...M.family_members[r.key].map(m=>el('span',{class:'chip mono'},m))), M.family_notes[r.key.slice(7)]?el('div',{class:'small'},M.family_notes[r.key.slice(7)]):null);
+    detail.scrollIntoView({block:'nearest'});
+  }}));
+  v.append(detail);
+  v.append(loud('<b>Open maintainer call:</b> '+A.coverage.power.open_owner_call));
+});
+
+// ===================== 4. CASE LEDGER (R3) =====================
+const LSTATE = {details:false};
+tab('ledger', '4 Case ledger', false, v => {
+  const C = A.case_series, T = C.totals;
+  v.append(question('What happens when people stop, taper, or restart the drug they blame?'));
+  v.append(el('div',{class:'note'}, 'One line per drug, one count per named person. Only what the person explicitly said about their akathisia after the change counts; “I hate this drug” is not a direction. This is the closest thing the corpus has to a within-person experiment. ', G('rechallenge'), G('mirror')));
+  v.append(el('div',{class:'tiles'},
+    tile('named people who described stopping or changing a drug', fmt(T.named_users_with_any_dechallenge)),
+    tile('who described restarting one', fmt(T.named_users_with_reinstatement)),
+    tile('better after stopping AND worse after restarting (distinct people)', fmt(T.distinct_users_positive_rechallenge), true),
+    tile('worse after stopping AND better after restarting (distinct people)', fmt(T.distinct_users_mirror_rechallenge), true),
+    tile('stopped the same drug two or more times', fmt(T.distinct_users_repeat_removal))));
+  v.append(el('div',{class:'note'}, 'The two striped tiles are distinct people across every drug, floor or not. Column totals in the table below are per-drug sums and can count one person twice if they showed the pattern on two drugs ('+fmt(T.per_agent_sums_over_carried_agents.positive_rechallenge)+' / '+fmt(T.per_agent_sums_over_carried_agents.mirror_rechallenge)+' / '+fmt(T.per_agent_sums_over_carried_agents.repeat_removal)+' over the drugs shown).'));
+  for (const [k,txt] of Object.entries(C.insufficient)) v.append(loud('<b>'+k.replace(/_/g,' ')+':</b> '+txt));
+  v.append(loud('<b>Facebook caution:</b> '+C.facebook_flag));
+  v.append(el('h3',{},'what people said, before any label rule'), hbars(T.pattern_layer_named, A.coverage.population.durable), el('div',{class:'note'}, G('pattern')));
+  v.append(legendDir());
+  v.append(el('label',{class:'toggle', style:'margin:6px 0 10px'}, el('input',{type:'checkbox', checked:LSTATE.details?'':null, onchange:e=>{LSTATE.details=e.target.checked; rerender();}}), 'show details (researcher columns)'));
+  const detail = el('div',{class:'side', style:'margin:12px 0;max-height:none'}, el('span',{class:'small'},'click a drug for the full breakdown: by kind of change, by platform, and by whether the person was also trying treatments'));
+  const rows = C.agents.filter(a => matches(a.key+' '+a.families.join(' ')));
+  const cols = [
+    {h:'drug',f:a=>el('span',{}, el('span',{class:'mono'},a.key.replace('unspecified_polydrug','several unnamed drugs').replace('unspecified_medication','an unnamed drug')), a.families.length?el('div',{class:'small'},a.families.join(', ')):null)},
+    {h:'named people',n:1,f:a=>fmt(a.named_users)},
+    {h:'after stopping or reducing it',f:a=>stacked(a.removal_direction,DIRS,DIRCLS)},
+    {h:'not stated',n:1,f:a=>pct(a.removal_direction_not_stated_share,0)},
+    {h:'restarted it',n:1,f:a=>fmt(a.reinstatement_users)},
+    {h:'after restarting',f:a=>a.reinstatement_users?stacked(a.reinstatement_direction,DIRS,DIRCLS):el('span',{class:'badge ins'},'nobody')},
+    {h:'status',f:a=>powerBadge(a.power,a.named_users)},
+  ];
+  if (LSTATE.details) cols.splice(6, 0,
+    {h:'better after stopping AND worse after restarting',n:1,f:a=>fmt(a.positive_rechallenge_users)},
+    {h:'worse after stopping AND better after restarting',n:1,f:a=>fmt(a.mirror_rechallenge_users)},
+    {h:'stopped it 2+ times',n:1,f:a=>fmt(a.repeat_removal_users)},
+    {h:'events on a drug the person blames',n:1,f:a=>pct(a.causative_linked_event_share,0)},
+    {h:'anonymous people',n:1,f:a=>fmt(a.anon_users)});
+  v.append(table(cols, rows, {onclick:(a,tr)=>{
+    for (const x of tr.parentNode.children) x.classList.remove('sel'); tr.classList.add('sel');
+    detail.innerHTML=''; detail.append(el('h3',{style:'margin-top:0'},a.key+': by kind of change (one count per person per kind)'));
+    const types = Object.keys(a.type_x_direction);
+    detail.append(table([{h:'kind of change',f:r=>H(r)},...DIRS.map(d=>({h:label(d),n:1,f:r=>fmt(a.type_x_direction[r][d])})),{h:'mixed (said both)',n:1,f:r=>fmt(a.type_x_direction[r].mixed)}], types));
+    detail.append(el('h3',{},'after stopping or reducing, by platform'));
+    detail.append(table([{h:'platform',f:r=>H(r)},{h:'',f:r=>stacked(a.removal_direction_by_platform[r],DIRS,DIRCLS)},...DIRS.map(d=>({h:label(d),n:1,f:r=>fmt(a.removal_direction_by_platform[r][d])}))], Object.keys(a.removal_direction_by_platform)));
+    detail.append(el('h3',{},'after stopping or reducing, by whether they were also trying treatments'));
+    detail.append(table([{h:'people who…',f:r=>H(r)},{h:'',f:r=>stacked(a.removal_direction_by_cointervention_proxy[r],DIRS,DIRCLS)},...DIRS.map(d=>({h:label(d),n:1,f:r=>fmt(a.removal_direction_by_cointervention_proxy[r][d])}))], Object.keys(a.removal_direction_by_cointervention_proxy)));
+    detail.scrollIntoView({block:'nearest'});
+  }}));
+  v.append(detail);
+});
+
+// ===================== 5. COVERAGE (advanced) =====================
+tab('coverage', '5 Coverage', true, v => {
+  const c = A.coverage, P0 = c.population, K = c.completeness, F = c.fields;
+  v.append(question('What can this dataset support right now?'));
+  v.append(el('div',{class:'note'}, 'Built first; every other view rests on it. Missing information is the majority state of this corpus and is drawn louder, not quieter.'));
+  v.append(el('div',{class:'tiles'},
+    tile('profiles', fmt(P0.profiles)), tile('named people (stable identity)', fmt(P0.durable)), tile('anonymous, one thread only', fmt(P0.thread_scoped)),
+    tile('empty profiles', fmt(K.empty_profiles)+' ('+pct(K.empty_share)+')', true),
+    tile('named people with no usable timing info', pct(c.phenotype.unclassifiable_share_named), true),
+    tile('treatments reported by 500+ named people', fmt(c.power.keys_at_bounded_bar)+' of '+fmt(c.power.intervention_keys), true),
+    tile('drug families reported by 500+ named people', fmt(c.power.families_at_bounded_bar)+' of '+fmt(c.power.families)),
+    tile('anything reaching the 5,000 pooled bar', fmt(c.power.keys_at_pooled_bar + c.power.families_at_pooled_bar), true),
+    tile('share of treatment reports inside the 500+ rows', pct(c.power.share_of_user_reports_in_bounded_powered_keys)),
+    tile('profiles that name a drug they blame (all carry timing anchors)', fmt(P0.profiles_with_causative_agents))));
+  v.append(loud('<b>Open maintainer call (constraint 7):</b> '+c.power.open_owner_call));
+  v.append(loud('<b>Why the gaps are not random:</b> '+c.missingness.mechanism_statement));
+  const g = el('div',{class:'grid2'});
+  g.append(el('div',{}, el('h3',{},'how much of each profile is filled (of 7 kinds of content)'), hbars(K.histogram, P0.profiles, {nohatch:true, raw:true}),
+                       el('h3',{},'profiles with each kind of content'), hbars(K.array_populated, P0.profiles, {nohatch:true, raw:true})),
+           el('div',{}, el('h3',{},'who is in the corpus'), hbars(P0.platform_x_scope, P0.profiles, {nohatch:true, raw:true}), el('h3',{},'timing labels (named people)'), hbars(c.phenotype.label_distribution_named, P0.durable), el('div',{class:'note'}, G('label'))));
+  v.append(g);
+  const fields = detailsBox('Field by field: what is stated and what is not');
+  const g2 = el('div',{class:'grid2'}); const l = el('div'), r = el('div');
+  l.append(el('h3',{},'treatment trials: outcome ('+fmt(F.interventions.entries)+' entries)'), hbars(F.interventions.outcome_class, F.interventions.entries, {raw:true}));
+  l.append(el('h3',{},'treatment trials: was the blamed drug still being taken?'), hbars(F.interventions.status_at_time, F.interventions.entries));
+  l.append(el('h3',{},'treatment trials: confounded by coming off the blamed drug'), hbars(F.interventions.confounded_by_dechallenge, F.interventions.entries, {nohatch:true}), el('div',{class:'note'}, G('confounded')));
+  l.append(el('h3',{},'stopping/changing a drug: what happened ('+fmt(F.dechallenge_events.entries)+' events)'), hbars(F.dechallenge_events.direction, F.dechallenge_events.entries));
+  l.append(el('h3',{},'stopping/changing a drug: kind of change'), hbars(F.dechallenge_events.type, F.dechallenge_events.entries, {nohatch:true}));
+  l.append(el('h3',{},'was the changed drug one the person blames?'), hbars(F.dechallenge_events.causative_linked, F.dechallenge_events.entries, {nohatch:true}));
+  r.append(el('h3',{},'blamed drugs: when the akathisia began ('+fmt(F.causative_anchors.entries)+' drugs)'), hbars(F.causative_anchors.onset_context, F.causative_anchors.entries));
+  r.append(el('h3',{},'blamed drugs: how long after'), hbars(F.causative_anchors.onset_latency_class, F.causative_anchors.entries));
+  r.append(el('h3',{},'blamed drugs: what happened after fully stopping'), hbars(F.causative_anchors.course_after_stopping, F.causative_anchors.entries));
+  r.append(el('h3',{},'other substances (not taken for akathisia): effect'), hbars(F.exposure_reports.akathisia_response, F.exposure_reports.entries));
+  r.append(el('h3',{},'who wrote it, and which parser read it'), hbars(P0.reporter_type, P0.profiles), hbars(P0.extractor, P0.profiles, {nohatch:true}));
+  g2.append(l, r); fields.append(g2);
+  const T = F.timeline;
+  fields.append(el('div',{class:'tiles'},
+    tile('profiles with timeline entries', fmt(T.profiles_with_entries)), tile('with dated (month) entries', fmt(T.profiles_with_month_integers)),
+    tile('with a numeric severity', fmt(T.profiles_with_severity_numbers), true), tile('using waves / windows', fmt(T.profiles_with_wave_or_window)),
+    tile('saying what broke a bad spell', fmt(T.profiles_with_broke_it_stated)), tile('saying when they joined relative to onset', fmt(T.onset_to_first_post_stated), true),
+    tile('symptom phrases', fmt(F.symptoms.strings)), tile('symptom phrases matching no bucket', fmt(F.symptoms.unbucketed_strings)+' ('+pct(F.symptoms.unbucketed_strings/F.symptoms.strings)+')', true),
+    tile('history phrases', fmt(F.predispositions.strings)), tile('history phrases matching no bucket', fmt(F.predispositions.unbucketed_strings)+' ('+pct(F.predispositions.unbucketed_strings/F.predispositions.strings)+')', true)));
+  v.append(fields);
+  const conf = detailsBox('Parser confidence and how much people wrote');
+  const g3 = el('div',{class:'grid2'});
+  g3.append(el('div',{}, el('h3',{},'parser self-reported confidence (tenths)'), hbars(c.confidence.histogram_tenths, c.confidence.n, {nohatch:true, raw:true})),
+            el('div',{}, el('h3',{},'posts + comments per person'),
+              table([{h:'identity',f:r=>r.s},{h:'10%',n:1,f:r=>fmt(r.q&&r.q['0.1'])},{h:'25%',n:1,f:r=>fmt(r.q&&r.q['0.25'])},{h:'median',n:1,f:r=>fmt(r.q&&r.q['0.5'])},{h:'75%',n:1,f:r=>fmt(r.q&&r.q['0.75'])},{h:'90%',n:1,f:r=>fmt(r.q&&r.q['0.9'])}],
+                [{s:'stable identity',q:c.n_items.durable},{s:'anonymous',q:c.n_items.thread_scoped}]),
+              el('h3',{},'does writing more mean stating more? (named people with at least one trial)'), el('div',{class:'note'}, G('mnar')),
+              table([{h:'fifth',f:r=>r.quintile},{h:'people',n:1,f:r=>fmt(r.users)},{h:'posts + comments',f:r=>r.n_items_range.join(' to ')},{h:'outcome not stated',n:1,f:r=>pct(r.outcome_not_stated_share)},{h:'drug status not stated',n:1,f:r=>pct(r.status_not_stated_share)},{h:'fields filled (mean)',n:1,f:r=>fix(r.mean_completeness,2)},{h:'trials per person',n:1,f:r=>fix(r.interventions_per_user,2)}], c.missingness.verbosity_probe_named_users_with_interventions)));
+  conf.append(g3); v.append(conf);
+  const D = c.dual_arm_agreement;
+  const dual = detailsBox('Does a second extraction of the same person agree with the first?');
+  dual.append(el('div',{class:'note'}, D.what+' ', G('dualarm')));
+  dual.append(el('div',{class:'tiles'},
+    tile('people with two extractions', fmt(D.pairs)), tile('feature overlap (mean Jaccard)', fix(D.feature_jaccard.mean)), tile('treatment list overlap (mean Jaccard)', fix(D.intervention_key_jaccard.mean)),
+    tile('same four-way outcome on shared treatments', pct(D.four_class_agreement)+' of '+fmt(D.shared_intervention_keys)), tile('same exact outcome class', pct(D.outcome_class_exact_agreement)),
+    tile('same direction on shared stop/restart events', pct(D.direction_agreement)+' of '+fmt(D.shared_dechallenge_events)), tile('blamed-drug overlap (mean Jaccard)', fix(D.causative_key_jaccard.mean)),
+    tile('symptom-bucket overlap (mean Jaccard)', fix(D.symptom_bucket_jaccard.mean)), tile('same number of fields filled', pct(D.completeness_equal.mean))));
+  v.append(dual);
+  const N = c.negative_control_exposures;
+  const neg = detailsBox('Reporting-bias calibration: substances people did NOT take for akathisia');
+  neg.append(el('div',{class:'note'}, N.what));
+  neg.append(el('div',{class:'tiles'}, tile('named-person responses', fmt(Object.values(N.named_user_responses_total).reduce((a,b)=>a+b,0))), tile('said “no problem”', pct(N.tolerated_share_of_stated)), tile('said it made things worse', pct(N.worsened_share_of_stated), true)));
+  neg.append(table([{h:'substance',f:r=>el('span',{class:'mono'},r.key)},{h:'named people',n:1,f:r=>fmt(r.named_users)},{h:'better / worse / no problem / unclear / not stated',f:r=>stacked(r,RESP,RESPCLS)},...RESP.map(k=>({h:label(k),n:1,f:r=>fmt(r[k])})),{h:'anonymous',n:1,f:r=>fmt(r.anon_users)}], N.rows.filter(r=>matches(r.key))));
+  v.append(neg);
+  const L = c.documented_defects;
+  const led = detailsBox('Known parser defects (measured)');
+  led.append(el('div',{class:'note'}, 'Source: '+L.source+'. '+L.reading));
+  led.append(table([{h:'measure',f:r=>r.k},{h:'Reddit',n:1,f:r=>r.r},{h:'Facebook',n:1,f:r=>r.f}],
+    [{k:'profiles with a 5+ word verbatim overlap with the source', r:L.verbatim_overlap_profiles.reddit, f:L.verbatim_overlap_profiles.facebook},
+     ...Object.entries(L.cross_model_agreement_v050).map(([k,v])=>({k:k.replace(/_/g,' ')+' (two parsers, prompt v0.5.0)', r:pct(v.reddit), f:pct(v.facebook)}))]));
+  led.append(el('h3',{},'loader counters'), el('div',{class:'mono small'}, JSON.stringify(P0.loader_counters)));
+  v.append(led);
+  const m = A.meta;
+  const run = detailsBox('Run record: parameters and versions (constraint 6)');
+  run.append(el('div',{class:'note'}, m.lane));
+  const kv = el('div',{class:'kv'});
+  for (const [k,val] of Object.entries(m)) if (k!=='params' && k!=='lane') kv.append(el('div',{},k), el('div',{class:'mono'}, typeof val==='object'?JSON.stringify(val):String(val)));
+  kv.append(el('div',{},'viewer build'), el('div',{class:'mono'}, JSON.stringify(BUILD)));
+  run.append(kv, el('h3',{},'parameters'), table([{h:'parameter',f:r=>el('span',{class:'mono'},r[0])},{h:'value',f:r=>el('span',{class:'mono'},JSON.stringify(r[1]))}], Object.entries(m.params)));
+  run.append(el('h3',{},'rules this viewer enforces (plan §5)'));
+  run.append(el('ul',{}, ...['all four outcomes on every treatment cell; never a bare “helped” count','too-few-people rows are their own regime: counts shown, ranking disabled; there is no sort-by-outcome control anywhere','timing labels come only from what was said about stopping or restarting; no-timing-info and too-few states are striped and loud','the confounded flag is carried on every cell that has it (the confounded run and the per-row count)','source strength (tier) and community frequency are never one number; no tier column exists because graph/ carries no grounded treatment edges yet','parameters are logged per build (PARAMS.md); nothing moves silently','the 500 and 5,000 bars are applied exactly as in the aggregates; the open pooled-vs-bounded call is printed on every row','aggregates only; no corpus text; pseudonyms only in the owner-local build'].map(s=>el('li',{},s))));
+  v.append(run);
+});
+
+// ===================== 6. DESCRIPTORS (advanced) =====================
+function network(block, names, title){
+  const box = el('div');
+  box.append(el('h3',{}, title+': which go together after accounting for the rest ('+fmt(block.universe_size)+' profiles, '+fmt(block.universe_named)+' named)'), el('div',{class:'note'}, G('elasso')));
+  const edges = block.elasso_edges;
+  if (!edges.length){ box.append(el('div',{class:'badge ins'},'no edges / not computed')); return box; }
+  const W=640, H=640, R=250, cx=W/2, cy=H/2;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.style.width='100%'; svg.style.maxWidth='660px';
+  const pos = {}; names.forEach((n,i)=>{ const a = 2*Math.PI*i/names.length - Math.PI/2; pos[n]=[cx+R*Math.cos(a), cy+R*Math.sin(a)]; });
+  const maxw = Math.max(...edges.map(e=>Math.abs(e.weight)));
+  for (const e of edges){
+    const [x1,y1]=pos[e.a], [x2,y2]=pos[e.b];
+    const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    const stable = e.stable !== false;
+    l.setAttribute('stroke', e.weight>0 ? (stable?'#009E73':'#8a8a84') : (stable?'#D55E00':'#8a8a84'));
+    l.setAttribute('stroke-width', (0.5+4*Math.abs(e.weight)/maxw).toFixed(2));
+    if (!stable) l.setAttribute('stroke-dasharray','4 4');
+    l.setAttribute('opacity', stable?0.8:0.5);
+    const t = document.createElementNS('http://www.w3.org/2000/svg','title'); t.textContent = e.a+' — '+e.b+' weight '+e.weight+(e.stability!=null?' stability '+e.stability:''); l.append(t);
+    svg.append(l);
+  }
+  names.forEach(n=>{ const [x,y]=pos[n]; const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',5);c.setAttribute('fill','#7a5cff'); svg.append(c);
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text'); const dx = x>cx?8:-8; t.setAttribute('x',x+dx); t.setAttribute('y',y+4); t.setAttribute('text-anchor', x>cx?'start':'end'); t.textContent=n+' ('+fmt(block.users_per_bucket[n]||0)+')'; svg.append(t); });
+  box.append(svg);
+  box.append(el('div',{class:'legend'}, el('span',{},el('i',{class:'dot',style:'background:#009E73'}),'go together'), el('span',{},el('i',{class:'dot',style:'background:#D55E00'}),'avoid each other'), el('span',{},'dashed grey = not stable across re-samples (under '+P().elasso_stable_threshold+')')));
+  box.append(detailsBox('edge table', table([{h:'a',f:e=>e.a},{h:'b',f:e=>e.b},{h:'strength',n:1,f:e=>fix(e.weight,3)},{h:'stability',n:1,f:e=>e.stability==null?'—':fix(e.stability,2)},{h:'',f:e=>{ const b = e.stable===false?el('span',{class:'badge ins'},'unstable'):e.stable===true?el('span',{class:'badge und'},'stable'):el('span',{class:'badge ins'},'no bootstrap'); return e.knife_edge ? el('span',{}, b, ' ', el('span',{class:'badge ins',title:'stability within '+P().elasso_knife_edge_margin+' of the '+P().elasso_stable_threshold+' cut; this edge flips across re-runs'},'knife-edge')) : b; }}], edges.filter(e=>matches(e.a+' '+e.b)))));
+  return box;
+}
+tab('descriptors', '6 Descriptors', true, v => {
+  const D = A.descriptors;
+  v.append(question('Which symptoms and which bits of health history are mentioned, and which go together?'));
+  v.append(el('div',{class:'note'}, 'Phrases were sorted into fixed keyword buckets; no phrase itself is shown anywhere. '+pct(A.coverage.fields.symptoms.unbucketed_strings/A.coverage.fields.symptoms.strings)+' of symptom phrases and '+pct(A.coverage.fields.predispositions.unbucketed_strings/A.coverage.fields.predispositions.strings)+' of history phrases matched no bucket and are counted, not dropped. Re-samples used for stability: '+D.bootstrap_reps+'.'));
+  for (const [key, title] of [['symptoms','Symptoms'],['predispositions','Health history']]){
+    const B = D[key];
+    v.append(el('h2',{}, title));
+    const g = el('div',{class:'grid2'});
+    const left = el('div');
+    left.append(el('h3',{},'people mentioning each (named in parentheses)'));
+    const ub = {}; for (const [k,n] of Object.entries(B.users_per_bucket)) ub[k+' ('+fmt(B.named_users_per_bucket[k]||0)+')'] = n;
+    left.append(hbars(ub, B.universe_size, {nohatch:true, raw:true}));
+    left.append(el('h3',{},'mentioned together most often'), el('div',{class:'note'}, 'PMI ', G('pmi')));
+    left.append(table([{h:'a',f:p=>p.a},{h:'b',f:p=>p.b},{h:'people',n:1,f:p=>fmt(p.users)},{h:'PMI (bits)',n:1,f:p=>fix(p.pmi,2)}], B.pairs.filter(p=>matches(p.a+' '+p.b)).slice(0,20)));
+    left.append(detailsBox('the bucket definitions (versioned in features.py)', table([{h:'bucket',f:r=>r[0]},{h:'keyword pattern',f:r=>el('span',{class:'mono'},r[1])}], Object.entries(B.buckets))));
+    g.append(left, network(B, Object.keys(B.buckets), title));
+    v.append(g);
+  }
+});
+
+// ===================== 7. PREDISPOSITIONS (advanced) =====================
+const DSTATE = {axis:'causative_family'};
+tab('differential', '7 Predispositions', true, v => {
+  const D = A.differential;
+  v.append(question('Among people who mention a health history, which histories travel with which blamed drugs?'));
+  v.append(el('div',{class:'note'}, D.what));
+  v.append(loud('<b>Words that are banned on this page:</b> risk, enrichment, cause. Read every cell as “among people with akathisia who mention some history, this history is mentioned together with this group more (or less) than with the rest.” '+fmt(D.universe)+' named people with at least one history mention.'));
+  const ctl = el('div',{class:'ctlrow'});
+  ctl.append(el('label',{},'compare across '), el('select',{onchange:e=>{DSTATE.axis=e.target.value;rerender();}}, ...Object.keys(D.axes).map(a=>el('option',{value:a,selected:DSTATE.axis===a?'':null}, ({causative_family:'family of the blamed drug', phenotype_label:'timing label', pattern:'what they said about stopping'})[a]||a))));
+  v.append(ctl);
+  const ax = D.axes[DSTATE.axis];
+  const groups = Object.keys(ax.groups).filter(g=>ax.cells.some(c=>c.group===g));
+  const buckets = Object.keys(D.buckets).filter(b=>matches(b));
+  const cellmap = {}; for (const c of ax.cells) cellmap[c.group+'|'+c.bucket]=c;
+  const t = el('table',{class:'cellheat'});
+  t.append(el('thead',{}, el('tr',{}, el('th',{class:'lbl'},'history \\ group'), ...groups.map(g=>el('th',{class:'n', title:label(g)}, label(g).length>22?label(g).slice(0,21)+'…':label(g), el('div',{class:'small'},'n='+fmt(ax.groups[g])))))));
+  const tb = el('tbody');
+  for (const b of buckets){
+    const tr = el('tr'); tr.append(el('td',{class:'lbl'}, b, el('span',{class:'small'},' ('+fmt(D.buckets[b])+')')));
+    for (const g of groups){
+      const c = cellmap[g+'|'+b];
+      if (!c){ tr.append(el('td',{class:'ins'},'—')); continue; }
+      const td = el('td',{class:(c.insufficient?'ins ':'')+(c.fdr_flag?'fdr':''), title:'mentioned together by '+c.co_reports+' · odds ratio '+c.odds_ratio+' · p '+c.p+' · q '+c.q+(c.insufficient?' · too few (under '+P().differential_min_co_reports+')':'')});
+      td.append(fmt(c.co_reports), el('div',{class:'small'}, c.insufficient?'too few':('OR '+fix(c.odds_ratio,1)+(c.fdr_flag?' ✓':''))));
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  t.append(tb); v.append(t);
+  v.append(el('div',{class:'legend'}, el('span',{},'cell = people mentioning both; outlined ✓ = survives multiple-testing correction (q ≤ '+P().fdr_q+') on this axis; striped = too few'), el('span',{},'OR above 1: mentioned together more than with the rest; below 1: less')));
+});
+
+// ===================== 8. TEMPORAL (advanced) =====================
+tab('temporal', '8 Temporal', true, v => {
+  const T = A.temporal;
+  v.append(question('How long do the accounts run, and how many people are still describing month m?'));
+  v.append(el('div',{class:'note'}, T.what));
+  for (const [k,txt] of Object.entries(T.insufficient)) v.append(loud('<b>'+k.replace(/_/g,' ')+':</b> '+txt));
+  v.append(el('div',{class:'tiles'}, tile('named people with dated timeline entries', fmt(T.named_users_with_month_data)), tile('with three or more', fmt(T.users_with_3_or_more_month_entries))));
+  const grid = P().temporal_months_grid;
+  const cohorts = Object.entries(T.by_cohort);
+  const W=760,H=300,pad=40;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.style.width='100%'; svg.style.maxWidth='820px';
+  const maxm = grid[grid.length-1];
+  const cols = ['#0072B2','#E69F00','#009E73','#8a8a84'];
+  cohorts.forEach(([name,c],i)=>{
+    const n0 = c.at_risk_by_month['0']||1;
+    const pts = grid.map(m=>[pad+(W-2*pad)*m/maxm, H-pad-(H-2*pad)*(c.at_risk_by_month[String(m)]/n0)]);
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d', pts.map((q,j)=>(j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ')); p.setAttribute('fill','none'); p.setAttribute('stroke',cols[i%cols.length]); p.setAttribute('stroke-width','2'); svg.append(p);
+    pts.forEach((q,j)=>{ const cc=document.createElementNS('http://www.w3.org/2000/svg','circle'); cc.setAttribute('cx',q[0]);cc.setAttribute('cy',q[1]);cc.setAttribute('r',3);cc.setAttribute('fill',cols[i%cols.length]); const tt=document.createElementNS('http://www.w3.org/2000/svg','title'); tt.textContent=name+' month '+grid[j]+': '+c.at_risk_by_month[String(grid[j])]+' people'; cc.append(tt); svg.append(cc); });
+  });
+  [0,0.5,1].forEach(f=>{ const y=H-pad-(H-2*pad)*f; const l=document.createElementNS('http://www.w3.org/2000/svg','line'); l.setAttribute('x1',pad);l.setAttribute('x2',W-pad);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('stroke','#8a8a84');l.setAttribute('stroke-dasharray','2 4'); svg.append(l); const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',4);t.setAttribute('y',y+4); t.textContent=pct(f,0); svg.append(t); });
+  grid.forEach(m=>{ const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',pad+(W-2*pad)*m/maxm); t.setAttribute('y',H-pad+14); t.setAttribute('text-anchor','middle'); t.textContent=m; svg.append(t); });
+  v.append(el('h3',{},'share of people whose account still reaches month m (people who recovered tend to stop posting, so this is not a survival curve)'));
+  v.append(svg);
+  v.append(el('div',{class:'legend'}, ...cohorts.map(([name],i)=>el('span',{}, el('i',{class:'dot',style:'background:'+cols[i%cols.length]}), name))));
+  v.append(table([{h:'blamed-drug group',f:r=>r[0]},{h:'named people',n:1,f:r=>fmt(r[1].named_users_in_cohort)},{h:'with dated entries',n:1,f:r=>fmt(r[1].with_month_data)},{h:'account length, months (25% / median / 75%)',f:r=>r[1].horizon_quantiles?[fix(r[1].horizon_quantiles['0.25'],0),fix(r[1].horizon_quantiles['0.5'],0),fix(r[1].horizon_quantiles['0.75'],0)].join(' / '):'—'},{h:'mention waves',n:1,f:r=>fmt(r[1].wave_users)},{h:'mention windows',n:1,f:r=>fmt(r[1].window_users)},{h:'say what broke a spell',n:1,f:r=>fmt(r[1].broke_it_stated_users)},{h:'give a severity number',n:1,f:r=>fmt(r[1].severity_users)}], cohorts));
+  v.append(detailsBox('people still describing month m, by group', table([{h:'group',f:r=>r[0]}, ...grid.map(m=>({h:'m'+m,n:1,f:r=>fmt(r[1].at_risk_by_month[String(m)])}))], cohorts)));
+});
+
+// ===================== 9. ITEMSETS (advanced) =====================
+tab('itemsets', '9 Itemsets', true, v => {
+  const I = A.itemsets;
+  v.append(question('Which treatments do the same people report trying?'));
+  v.append(el('div',{class:'note'}, I.what+' '+fmt(I.universe_named_users_with_trials)+' named people with at least one trial. ', G('lift')));
+  for (const [k,txt] of Object.entries(I.insufficient)) v.append(loud('<b>'+k+':</b> '+txt));
+  const g = el('div',{class:'grid2'});
+  g.append(el('div',{}, el('h3',{},'drug families tried by the same person'), table([{h:'a',f:p=>p.a},{h:'b',f:p=>p.b},{h:'people',n:1,f:p=>fmt(p.users)},{h:'vs chance',n:1,f:p=>fix(p.lift,2)}], I.family_pairs.filter(p=>matches(p.a+' '+p.b)))),
+           el('div',{}, el('h3',{},'individual treatments tried by the same person (top '+P().itemset_top_keys+')'), table([{h:'a',f:p=>el('span',{class:'mono'},p.a)},{h:'b',f:p=>el('span',{class:'mono'},p.b)},{h:'people',n:1,f:p=>fmt(p.users)},{h:'vs chance',n:1,f:p=>fix(p.lift,2)}], I.key_pairs.filter(p=>matches(p.a+' '+p.b)).slice(0,60))));
+  v.append(g);
+});
+
+// ---------- boot ----------
+(function(){
+  if (!A){ $('#view').append(loud('<b>No atlas data folded in.</b> Run pipeline/atlas/build_viewer.py.')); return; }
+  const nav = $('#nav'); const adv = $('#adv'); const menu = $('#advmenu');
+  for (const t of TABS){
+    const b = el('button',{'data-id':t.id, onclick:()=>show(t.id)}, t.label);
+    if (t.advanced) menu.append(b); else nav.insertBefore(b, adv);
+  }
+  $('#advbtn').addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('open'); });
+  document.addEventListener('click', () => menu.classList.remove('open'));
+  $('#buildinfo').textContent = (BUILD?BUILD.build+' build · ':'')+'atlas '+A.meta.atlas_version+' · params '+A.meta.params_hash+' · '+A.meta.generated_at_utc+' · commit '+(A.meta.git_commit||'').slice(0,8);
+  $('#q').addEventListener('input', e => { FILTER = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); rerender(); });
+  addEventListener('keydown', ev => {
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT'){ if (ev.key==='Escape'){ ev.target.blur(); } return; }
+    if (ev.key === '/'){ ev.preventDefault(); $('#q').focus(); return; }
+    if (ev.key === 'Escape'){ $('#q').value=''; FILTER=[]; CSTATE.cluster=null; menu.classList.remove('open'); rerender(); return; }
+    const n = parseInt(ev.key, 10); if (n >= 1 && n <= TABS.length){ show(TABS[n-1].id); }
+  });
+  const start = location.hash.replace('#','');
+  show(TABS.some(t=>t.id===start) ? start : 'start');
+})();
+</script>
+</body>
+</html>

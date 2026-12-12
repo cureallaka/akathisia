@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "long-half-life-occupancy-tail",
+  "canonical_name": "Ultra-long elimination half-life extending the occupancy tail after discontinuation",
+  "aliases": [
+    "self-tapering drug kinetics",
+    "intrinsic elimination tail",
+    "aripiprazole occupancy persistence",
+    "cariprazine long washout",
+    "norfluoxetine carryover",
+    "built-in taper"
+  ],
+  "one_line": "Agents such as aripiprazole (t1/2 about 75 h, active metabolite about 94 h), cariprazine (about 1-3 weeks) and fluoxetine/norfluoxetine (about 1-2 weeks) keep occupying receptors for weeks after the last dose, so withdrawal timing, rescue decisions and taper arithmetic must follow endogenous decay rather than prescriber-imposed steps.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic",
+    "serotonergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "mesocortical_projection",
+    "nigrostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Tail occupancy of D2 by aripiprazole-class partial agonists and by long-lived antagonists governs post-discontinuation phenomenology."
+    },
+    {
+      "symbol": "SLC6A4",
+      "name": "serotonin transporter",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Norfluoxetine's multi-week SERT occupancy tail shapes SSRI discontinuation restlessness timing."
+    },
+    {
+      "symbol": "Elimination half-life (parent plus active metabolite)",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.85,
+      "note": "The controlling parameter: occupancy decays exponentially on the drug's own clock."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Slow systemic clearance of parent and active metabolites sustains near-therapeutic receptor occupancy for multiples of the dosing half-life; occupancy decays exponentially (roughly five half-lives to under 5 percent residual) independent of the discontinuation schedule chosen.",
+    "cellular": "Striatal and cortical receptors remain substantially occupied during the tail, so counter-adaptations such as D2 upregulation develop against a slowly falling, never abruptly vanishing, antagonist field.",
+    "circuit": "Nigrostriatal and mesocortical occupancy declines smoothly over weeks; symptom trajectories - emergent akathisia, supersensitivity unmasking - phase-lock to that decay curve rather than to the calendar date of the last tablet.",
+    "symptom": "Akathisia emerging one to four weeks after stopping a long-half-life agent is easily misattributed to a newly started replacement drug, provoking a futile switch cascade; conversely the tail partially protects against abrupt-withdrawal spikes seen with short-half-life agents.",
+    "chain": [
+      "Last dose of an ultra-long-half-life agent is taken",
+      "Plasma level and effective receptor occupancy decay exponentially over weeks",
+      "Counter-adapted receptor systems meet a slowly waning antagonist field rather than a cliff",
+      "Akathisia or rebound phenomena emerge when occupancy crosses the individual threshold somewhere along the tail",
+      "Attribution errors arise because calendar time since discontinuation and symptom onset diverge by weeks"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "phenomenology spans one to four weeks post-last-dose; management horizon one to three months",
+    "reversibility": "partly_reversible",
+    "counter_argument": "PET data suggest occupancy tracks plasma reasonably closely for many agents, weakening dramatic brain/plasma divergence claims; and tail reasoning can degenerate into diagnostic inertia ('just wait') while true tardive conversion or new-drug akathisia needs active treatment."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Correct tail accounting prevents stacking a fresh agent onto an unwaning old one - the additive-occupancy error behind many severe acute presentations - and correctly explains dose-independent persistence after stopping aripiprazole-class agents."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "For partial agonists the tail delivers continued functional antagonism that can feed supersensitisation if ignored; scheduling receptor renormalisation around the tail without adding new blockade supports slow reversal.",
+      "caveat": "No direct repair of entrenched plasticity; value is exposure bookkeeping during the renormalisation window."
+    },
+    "withdrawal": {
+      "effect": 4,
+      "confidence": 0.6,
+      "rationale": "Withdrawal akathisia after long-half-life agents is largely a tail-timing problem: recognising that the drug is still leaving explains delayed onset, prevents premature rescue switching, and reframes some 'treatment-resistant' withdrawal as uncompleted washout.",
+      "caveat": "Applies to long-half-life culprits specifically; short-half-life agents need active taper architectures instead."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Once the agent is long gone the tail is finished; remaining value is retrospective attribution hygiene - reclassifying some apparent chronic cases as still-washing-out - and preventing tail-overlapping switches that seed new chronicity."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Calendar-to-occupancy conversion before any switch or rescue decision on a long-half-life agent",
+      "kind": "procedural",
+      "availability": "not_applicable",
+      "notes": "Descriptive: compute elapsed half-lives of parent and active metabolite since last dose; estimate residual occupancy fraction."
+    },
+    {
+      "name": "Delayed-initiation scheduling: withhold the replacement D2-active agent until the outgoing tail drops below the additive-risk band",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Descriptive: cross-taper designs in the literature commonly wait two to four weeks for aripiprazole-class outgoing agents."
+    },
+    {
+      "name": "Serial parent/metabolite trough levels to fit the actual decay curve in ambiguous cases",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Descriptive: turns exponential assumption into measured trajectory."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "PET occupancy studies demonstrate near-saturated striatal D2 occupancy from aripiprazole at standard doses, with occupancy persisting broadly in proportion to its multi-week elimination half-life.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Striatal D2 occupancy during aripiprazole treatment measured by PET",
+          "year": null,
+          "source_note": "aripiprazole PET occupancy literature; recalled without verified identifier",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.011Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "12093598",
+          "title": "Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride.",
+          "year": 2002,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that PET occupancy studies demonstrate near-saturated striatal D2 occupancy from aripiprazole at standard doses, with occupancy persisting broadly in proportion to its multi-week elimination half-life?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T17:55:21.170Z",
+            "actual_title": "Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride.",
+            "title_similarity": 1
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Case series document akathisia and extrapyramidal symptoms appearing or persisting weeks after aripiprazole or cariprazine discontinuation, consistent with occupancy-tail timing.",
+      "phenotypes": [
+        "withdrawal",
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Delayed-onset movement disorders after aripiprazole discontinuation",
+          "year": null,
+          "source_note": "recalled pharmacovigilance case literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.011Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "16816781",
+          "title": "Aripiprazole-related tardive dyskinesia.",
+          "year": 2006,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.77, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Aripiprazole-related tardive dyskinesia.",
+            "title_similarity": null,
+            "cosine": 0.7661,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-24-ext",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "ON_TOPIC_NOT_SUPPORTING"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Exponential decay arithmetic predicts that symptom emergence thresholds are crossed at characteristic multiples of the half-life, generating testable onset distributions.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "pharmacokinetic first-principles inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.011Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Diagnostic inertia: waiting out a tail while true tardive conversion or new-drug akathisia progresses untreated",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Set explicit review milestones and assign emergence using the attribution taxonomy rather than open-ended waiting"
+    },
+    {
+      "risk": "Assuming immediate clearance and reloading replacement agents too early, creating additive occupancy toxicity",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Compute residual tail occupancy before initiating any cross-taper"
+    }
+  ],
+  "contraindications": [
+    "Do not use tail patience as a substitute for evaluating red-flag emergence (severe suicidality, catatonic features) that warrants immediate intervention."
+  ],
+  "interactions": [
+    {
+      "slug": "switch-window-occupancy-transients",
+      "type": "upstream_of",
+      "note": "Outgoing tail length defines the minimum safe gap before the incoming agent reaches a meaningful occupancy share.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "brief-reinstatement-with-controlled-retaper",
+      "type": "compensates_for",
+      "note": "For failed washouts, rescue must count residual tail occupancy before reloading, or the reinstatement overshoots.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "depot-release-tail-occupancy-persistence",
+      "type": "same_final_common_path",
+      "note": "Exogenous depot release and endogenous elimination converge on identical occupancy-decay mathematics governing withdrawal timing.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "adherence-volatility-occupancy-oscillation",
+      "type": "compensates_for",
+      "note": "Long half-lives buffer missed-dose oscillations - a rare protective property relevant to agent selection.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "cross-taper-to-low-affinity-d2-agent",
+      "type": "upstream_of",
+      "note": "Start of the low-affinity agent should be staggered against the outgoing tail.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "prerequisite_for",
+      "note": "Tail arithmetic is a mandatory input to distinguishing washout-pending from new-pathology emergence.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "dose-reduction-of-causative-agent",
+      "type": "synergy",
+      "note": "Tail math sets realistic expectations for how fast dose cuts translate into occupancy cuts.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "serial trough levels of parent and active metabolite",
+    "estimated percent residual occupancy from exponential decay fit",
+    "prolactin recovery trajectory for D2-blocking agents",
+    "time-stamped symptom diary anchored to last-dose date"
+  ],
+  "testable_predictions": [
+    "Among discontinuations of aripiprazole-class agents, akathisia onset clusters at one to four weeks post-last-dose regardless of the indication for stopping",
+    "Initiating a replacement D2-active agent before roughly three half-lives of the outgoing tail doubles acute akathisia incidence versus delayed initiation",
+    "Norfluoxetine-level decay predicts SSRI-withdrawal restlessness timing better than calendar weeks since discontinuation"
+  ],
+  "open_questions": [
+    "What residual occupancy fraction is safe before initiating a cross-taper?",
+    "Does cariprazine's multi-week tail produce a recognisable delayed-withdrawal signature in humans?"
+  ],
+  "differential_notes": "Withdrawal gains most because delayed emergence after long-half-life agents is precisely a tail phenomenon; acute gains come from avoiding additive stacking; tardive and chronic ratings fall off because the tail neither repairs plasticity nor operates after washout completes.",
+  "provenance": {
+    "created_at": "2026-08-26T23:34:57.663Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "pharmacokinetic-deprescribing",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T23:34:57.663Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "cite-oe"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_long_half_life_occupancy_tail",
+  "scores": {
+    "breadth_score": 33.3,
+    "confidence": 0.53,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 27,
+    "translational_readiness": 1.3,
+    "discovery_value": 25.6,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+4 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+4 C+1 | POS=9 NEG=0 breadth=3 raw=9x1.36=12.24 breadth_score=33.3 conf=0.53 evid=0.05(mechanistic_inference) contra=0 => composite=27 translational=1.3 discovery=25.6"
+  },
+  "review_notes": [
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (2 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-oe] attached PMID 12093598 to evidence[0] (rct_human_adjacent, sim 1) from OE ask <id> - pending promotion to verified",
+    "[akagrid backfill] attached PMID 16816781 to evidence[1] (case_series_human, cosine 0.77) - pending promotion to verified; top-3 candidates: 16816781, 12106521, 28009769"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+ "patch_version": "1.0",
+ "compound": "Fenfluramine",
+ "revise": [
+  {
+   "target": "e_erk_vic",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E6",
+   "reason": "The cited paper 'Drugs and Valvular Heart Disease' could not be verified as a primary in vitro source by ID or exact title, and the only real candidate matching that title (Roth, N Engl J Med 2007) is a perspective/review, which cannot support an E4 edge. No retrievable primary study was found demonstrating the specific ERK-mediated step of VIC proliferation for fenfluramine/norfenfluramine; the proliferation endpoint itself is instead evidenced by e_vic_valve (E3) and p49 (human VIC, E4). The ERK cascade step is therefore an inference from the canonical Gq/MAPK pathway.",
+   "citations": []
+  },
+  {
+   "target": "e_erk_vic",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Downgraded with no verifiable primary citation; step inferred from Gq->PLC->PKC->ERK mitogenic cascade.",
+   "citations": []
+  },
+  {
+   "target": "e_erk_vic",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Drugs and Valvular Heart Disease",
+     "year": 2007
+    }
+   ],
+   "to": [],
+   "reason": "Removed the unverifiable citation; E6+inferred:true requires empty citations under the XOR rule.",
+   "citations": []
+  },
+  {
+   "target": "e_erk_vic",
+   "field": "notes",
+   "from": null,
+   "to": "Specific ERK-mediated mitogenesis step inferred from the canonical Gq/MAPK cascade; the originally cited 'Drugs and Valvular Heart Disease' (a review, not primary) could not be verified as a primary source. VIC proliferation as an endpoint remains directly supported by p49 (human VIC, E4) and e_vic_valve (E3).",
+   "reason": "Explain the E6/inferred downgrade as required for a citation-empty inferred edge.",
+   "citations": []
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_deliver",
+   "e_metab",
+   "e_neuron_seiz",
+   "e_seiz_dravet",
+   "e_seiz_lgs",
+   "e_2c_hypo",
+   "e_hypo_appetite",
+   "e_appetite_ae",
+   "e_vic_valve",
+   "e_valve_fib",
+   "e_fib_vhd",
+   "e_2b_pasmc",
+   "e_pasmc_pulm",
+   "e_pulm_pvr",
+   "e_pvr_pah",
+   "e_nor_1d",
+   "e_1d_neuron",
+   "e_2a_neuron",
+   "e_glu_neuron",
+   "e_5ht_2c_fb"
+  ],
+  "secondary": [
+   "e_ffa_sert",
+   "e_sert_5ht",
+   "e_nor_2b",
+   "e_nor_2c",
+   "e_nor_2a",
+   "p49",
+   "e_5ht_1d_fb",
+   "e_ffa_sig1",
+   "e_sig1_nmda",
+   "e_nmda_glu",
+   "p1",
+   "p3",
+   "p13",
+   "p14",
+   "e_gaba_neuron",
+   "p5",
+   "p6",
+   "p40",
+   "p41",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p28",
+   "p29",
+   "e_5ht_ss",
+   "p18",
+   "p19",
+   "e_5ht_pasmc"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p29",
+    "p46"
+   ],
+   "resolution": "Aggression is bidirectional and time-dependent. ACUTE single-dose d-fenfluramine REDUCES impulsive aggression/escape responses in humans (p46, E2, applies_when='acute challenge'), whereas CHRONIC dosing is associated with irritability/aggression/agitation adverse signals (p29, E2, applies_when='chronic dosing'). Conditions are already disjoint by time course; both retained, no sign change. p46 is minor (acute experimental model), p29 secondary (clinically relevant chronic adverse signal)."
+  },
+  {
+   "edges": [
+    "p31",
+    "p32"
+   ],
+   "resolution": "Anxiety effect is population/model-dependent, not contradictory. d-Fenfluramine is ANXIOGENIC in panic disorder and vulnerable psychiatric populations (p31, applies_when='panic disorder / vulnerable psychiatric populations') but reduces UNCONDITIONED/generalized anxiety in healthy subjects (p32, applies_when='acute, healthy subjects, unconditioned anxiety'). Disjoint applies_when retained; both minor. Reflects serotonergic hyperresponsivity in panic vs the dual conditioned/unconditioned-fear dissociation."
+  },
+  {
+   "edges": [
+    "e_hypo_appetite",
+    "e_appetite_ae",
+    "of_e_appetite_obesity"
+   ],
+   "resolution": "The same anorexigenic phenotype carries opposite clinical valence by indication/dose. Appetite suppression is THERAPEUTIC in the historical obesity indication (of_e_appetite_obesity, treats, high anorexiant doses, minor) and ADVERSE in the epilepsy indications (e_appetite_ae, adverse_effect, low antiseizure doses, primary). No sign error; disjoint by indication/dose context. e_hypo_appetite (mechanism) is primary; the two valenced outcomes are tiered by current clinical relevance."
+  },
+  {
+   "edges": [
+    "e_ffa_sert",
+    "e_nor_sert",
+    "p23"
+   ],
+   "resolution": "SERT engagement differs by time course and endpoint, not a true sign conflict. ACUTE: fenfluramine/norfenfluramine are SERT substrates driving 5-HT efflux (e_ffa_sert/e_nor_sert, transporter_substrate, +1). CHRONIC/high-dose: SERT binding-site density falls (p23, expression_down, -1) alongside terminal loss, while SERT protein by Western blot is reportedly unchanged. Resolved by applies_when (acute transport/release vs chronic/high-dose binding-site reduction); both retained."
+  },
+  {
+   "edges": [
+    "e_nor_2a",
+    "p22"
+   ],
+   "resolution": "5-HT2A shows acute activation vs chronic downregulation. ACUTE: norfenfluramine is a 5-HT2A agonist (e_nor_2a, +1, applies_when='systemic norfenfluramine exposure'). CHRONIC: repeated fenfluramine produces adaptive 5-HT2A downregulation (p22, expression_down, -1, ~61% Bmax reduction, applies_when='chronic dosing'). Disjoint by time course; both retained, both minor."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

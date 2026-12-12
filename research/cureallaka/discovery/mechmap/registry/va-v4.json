@@ -1,0 +1,175 @@
+{
+  "schema": "mechmap/va/v4",
+  "spec": "SPEC.md §8 V-A and §17 (v1.4); registry/review-p2c-2026-10-06.json P2C-D2, P2C-D3",
+  "status": "DRAFT (P2d)",
+  "supersedes": "va-v3.json for calibration, R1-SIGNOR and every later panel judging",
+  "prompt": "prompts/statement-check-v4.txt",
+  "arbiter_addendum": "prompts/arbiter-addendum-v1.txt",
+  "seats": "seats-v1.json as registered",
+  "load_bearing": false,
+  "fresh_papers_only": "no PMID judged by any earlier statement-check panel (calibration v1-v3, V-A v1-v3) enters calibration v4 or the R1-SIGNOR v4 frame",
+  "rendering": {
+    "names": "each protein, family or small molecule is shown by its id label and, when one of its registered names occurs in the text (case-insensitive, whole word), followed by that name in quotes as the text writes it",
+    "registered_names": "proteins: UniProt gene name and synonyms, recommended, alternative and short protein names; families: the FamPlex or SIGNOR family name and its members' gene names; small molecules: ChEBI name and synonyms (OLS4)",
+    "active_form_from_signor": "an ACTIVE_FORM statement derived from a SIGNOR row is shown as that row's claim: '<enzyme> modifies <substrate> at <site>, making <substrate> more active' (or 'less active')",
+    "site": "as va-v3.json site_equivalents",
+    "text_slot": [
+      "1: the curator sentence parts that name both entities (by any registered name)",
+      "2: else up to 3 sentences of the paper's open-access full text that name both entities, in document order (NCBI PMC through efetch; the PMCID read from the PubMed record)",
+      "3: else the title and abstract"
+    ],
+    "name_guard": "a registered name is shown only if it has at least 3 characters and is not the primary gene name of a different reviewed human UniProt entry (checked live per name, cached); checked 2026-10-06: UniProt lists TRAF2 among TANK's names, and TRAF2 is its own gene, so it is never shown for TANK",
+    "checked_2026_10_06": [
+      "SUN2 (Q9UH99) lists Rab5IP; TANK (Q92844) lists I-TRAF; PRKAR1A (P10644) does not list KAP0"
+    ]
+  },
+  "calibration": {
+    "seed": 20261039,
+    "frame": "SIGNOR full human dataset rows from papers with at most 3 rows, admitted in store v3 as side B V3 statements, fresh papers only, whose text slot is kind 1 and whose sentence parts contain a verb of the statement's relation family and no hedge word",
+    "relation_verbs": {
+      "ACTIVATES": [
+        "activat",
+        "stimulat",
+        "induc",
+        "enhanc",
+        "increas",
+        "promot",
+        "potentiat",
+        "upregulat",
+        "up-regulat"
+      ],
+      "INHIBITS": [
+        "inhibit",
+        "suppress",
+        "block",
+        "reduc",
+        "decreas",
+        "attenuat",
+        "abolish",
+        "prevent",
+        "antagoni",
+        "inactivat",
+        "downregulat",
+        "down-regulat"
+      ],
+      "PHOSPHORYLATES": [
+        "phosphorylat (not preceded by de)"
+      ],
+      "DEPHOSPHORYLATES": [
+        "dephosphorylat"
+      ],
+      "INCREASES_AMOUNT": [
+        "increas",
+        "elevat",
+        "upregulat",
+        "up-regulat",
+        "induc",
+        "stabiliz",
+        "accumulat"
+      ],
+      "DECREASES_AMOUNT": [
+        "decreas",
+        "reduc",
+        "degrad",
+        "downregulat",
+        "down-regulat",
+        "destabiliz",
+        "deplet",
+        "ubiquitinat"
+      ],
+      "EXPRESSION_UP": [
+        "a word of INCREASES_AMOUNT together with express, transcri or mRNA"
+      ],
+      "EXPRESSION_DOWN": [
+        "a word of DECREASES_AMOUNT together with express, transcri or mRNA"
+      ],
+      "FORMS_COMPLEX": [
+        "bind",
+        "bound",
+        "complex",
+        "interact",
+        "associat",
+        "co-immunoprecipitat",
+        "coimmunoprecipitat",
+        "heterodimer",
+        "heteromer"
+      ],
+      "CATALYZES_CONVERSION": [
+        "hydroly",
+        "convert",
+        "conversion",
+        "catalyz",
+        "metaboliz",
+        "synthes"
+      ],
+      "TRANSLOCATES": [
+        "transloc",
+        "recruit",
+        "relocali",
+        "internaliz"
+      ],
+      "ACTIVE_FORM": [
+        "phosphorylat or dephosphorylat, together with a word of ACTIVATES or INHIBITS"
+      ]
+    },
+    "hedge_words": [
+      "may",
+      "might",
+      "could",
+      "possibl",
+      "potential",
+      "putative",
+      "suggest",
+      "suspect",
+      "propos",
+      "hypothes",
+      "presumab",
+      "likely",
+      "unclear",
+      "whether",
+      "appear to",
+      "appears to",
+      "seem"
+    ],
+    "word_rule": "case-insensitive; a verb stem matches at a word start; a hedge word matches as a whole word",
+    "pos": 36,
+    "neg_per_type": 6,
+    "types": [
+      "DIR",
+      "ENT",
+      "SIGN",
+      "SITE"
+    ],
+    "corruptions": "as va-v3.json",
+    "pos_rule": "one row per PMID",
+    "neg_rule": "further rows from the same frame, distinct PMIDs, never a POS PMID",
+    "minimum_distinct_pmids": 60,
+    "on_shortfall": "UNDERPOWERED, reported; never filled from another source",
+    "bars": {
+      "TF1_pos_cleared_min": 0.8,
+      "TF2_neg_not_cleared_min": 0.9,
+      "per_type_min_fraction": 0.6667
+    }
+  },
+  "frames": [
+    {
+      "id": "R1-SIGNOR",
+      "route": "R1",
+      "population": "admitted SIGNOR statements of store v3, minus fresh_papers_only and calibration v4's PMIDs, rendered as above",
+      "n": 100
+    }
+  ],
+  "draw": {
+    "seed": 20261041,
+    "method": "as va-v2.json"
+  },
+  "panel_shuffle_seed": 20261040,
+  "precision": "as va-v2.json",
+  "interval": "Wilson 95%",
+  "floor": "thresholds-v1.json R1 0.90, unchanged",
+  "outcome": {
+    "gate": "OPEN when calibration v4 passes, else CLOSED",
+    "R1-SIGNOR": "TRAVERSE when calibration v4 passes and its precision is at or above 0.90; else GATED"
+  },
+  "cap_usd": 5
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "mechmap/p5q-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P5q outputs, which are unchanged; option B (NEXT-D2 of review-next-phase-2026-10-08.json) is next, and its brief is written from these decisions",
+ "sources_read": ["HANDOFF-2026-10-08h.md section 10 (STATUS BOARD, brief corrections, LOG, final report)", "PILOT-SYNTHESIS-2026-10-08.md", "review-next-phase-2026-10-08.json", "SPEC.md §7.4, §8, §9", "registry/nulls-v1.json, cutoffs-v1.json, heldout-rule-v1.json, vb-v2.json, licences-v4.json"],
+ "measured": {
+  "surviving_chains": "HEADLINE: the aversive internal state through neurons and dopaminergic neurons; locomotor hyperactivity through neurons, dopaminergic neurons and direct-pathway MSNs, from the D2 receptor directly and through 5-HT2A, ERK, MAPK and PKA cascades into the glucocorticoid receptor, neurotensin or PP2A and then D2. Bridged lanes keep every construct's cell populations; some lose prefrontal, medial prefrontal, prelimbic or accumbens-core regions. The three chains of PILOT-SYNTHESIS §4 survive; the aripiprazole-prolactin chain (F5) is excluded at prolactin in basal ganglia",
+  "rule_limit": "the rule tests bulk-tissue averages: it keeps cascades of proteins expressed throughout the brain even when measured in another cell, and can drop proteins made by small cell groups (the serotonin transporter, excluded in pass 1)",
+  "engine_coverage_for_B": "engines v1 to v8 enumerate and classify paths only. No engine implements the nulls N1 to N3 (SPEC §7.4), the candidate table and explanation vectors (§7.3), the gates as queries (V-C, Appendix C) or the time-slice rebuild (V-D, cutoffs-v1.json, heldout-rule-v1.json). V-B passed on the stores at P2b (runs/P2B/vb-v2-result.json)",
+  "runtime": "engine v8 pass 1 takes about 23 min and pass 2 about 2 min on this machine (P5q LOG); N1 and N2 as drafted in nulls-v1.json ask for 1,000 networks or permutations each",
+  "queue": "77 of P5q's 300 queued statements are unjudged (cap stop at $2.69 of $3)",
+  "spend": "pilot $103.76 of $120 at seat prices"
+ },
+ "decisions": [
+  {
+   "id": "P5Q-D1",
+   "question": "which chains survive, and whether cascades of broadly expressed proteins need a further rule before option B",
+   "decision": "NO_FURTHER_RULE_BEFORE_B; ENGINE_V8_IS_FROZEN_FOR_B",
+   "reason": "a bulk-tissue table cannot place a protein in a cell type, so a sharper rule needs a single-cell source, a new host, a new licence and its own exploratory run. Adding a rule now, after reading which chains survive, would tune the engine to its own outputs just before the registered run. Whether long cascades through widely expressed hub proteins reflect connectivity alone is what the registered nulls test (N1 keeps hubs as hubs; N3 matches study volume). HEADLINE paths stay candidates to read, not mechanisms, and B's report states the bulk-tissue limit",
+   "recorded_for_after_B": "a cell-type context rule from a single-cell expression source, registered and run exploratorily before it is used in any registered run"
+  },
+  {
+   "id": "P5Q-D2",
+   "question": "whether the slice is ready for option B, and what B registers",
+   "decision": "READY_TO_BRIEF; B_BUILDS_ITS_VALIDATION_CODE_BEFORE_REGISTERING",
+   "reason": "engine v8 is deterministic and its --check reproduces it, but the nulls, the candidate table, the gate queries and the time-slice rebuild do not exist yet (measured.engine_coverage_for_B). B is a build on top of engine v8 followed by one registered run, not a re-run",
+   "B_registers": [
+    "engine v8 (engine/**) at its file hashes, unchanged, and the new validation code on top of it, with offline self-tests on synthetic graphs, committed before registration",
+    "runs/P5Q/expression.json at its sha256 and the HPA source file at sha256 b001903da23f802c8dfbd1b6b3a8c20b831fedd4932f4bb721b06622d83ae60b (Last-Modified 2025-11-06), read from the cache; no new download",
+    "the P5q readings I8-1 to I8-7 as registered rules: protein states tested through their base, places not in the table read as ANY_BRAIN, unmapped or ambiguous genes passing as UNKNOWN_EXPRESSION and counted, counts of merge groups, rule-on equal to rule-off on every exact stratum",
+    "the statement pool frozen at every verdict through P5q: the 77 unjudged P5q queue statements and every other gated statement stay GATED, are not traversed and are counted in B's report; B makes no on-demand judging call on paths",
+    "licences-v5.json (P5Q-D3) in place of licences-v4.json",
+    "nulls N1 to N3 with nulls-v1.json's methods and seeds (20261004, 20261005, 20261006); the repetition counts, and the statistic each null recomputes, are fixed in B's brief from measured runtimes before any null network is built. A null may use a cheaper statistic than full path enumeration only if B's self-test shows it equals the full enumeration on the synthetic graphs. No count changes after a null result exists",
+    "the time slice of cutoffs-v1.json (primary 2011-01-01; sensitivity 2006-01-01 and 2016-01-01; undated statements excluded and counted) and the held-out sets of heldout-rule-v1.json and newdrugs-v1.jsonl, at their hashes; corroborating only (SPEC §8 V-D, V-F)",
+    "V-A precision samples per route, drawn by a registered seed before any judging call; this is where B's model spend goes",
+    "V-C as presence queries (Appendix C), never order",
+    "the stop-line criteria of SPEC §8 V-F, stated in the registration before any result"
+   ],
+   "budget": "at most $20 in all (NEXT-D2), set per box in B's brief"
+  },
+  {
+   "id": "P5Q-D3",
+   "question": "the licence row for the Human Protein Atlas",
+   "decision": "UPDATED in licences-v5.json: CC BY 4.0, VERIFIED (read at P5q T0, brief correction C2); attribution only, no share-alike; third-party data on that page keep their own terms. licences-v4.json stays as registered by P5Q",
+   "effect": "no tracked content changes: the repo still holds only per-gene flags and the file's sha256"
+  },
+  {
+   "id": "P5Q-D4",
+   "question": "push",
+   "decision": "PUSHED (after the privacy check, the secret scan and the 20 MB check)",
+   "checks": "repository private (unauthenticated API 404); secret scan of the 8 outgoing commits found nothing; no outgoing file over 20 MB (largest runs/P5Q/strata-q1-acute.jsonl, 10,593,912 B); tools/check_no_user_hashes.py on the 25 outgoing data files: 0 of 11,795 user hashes; evaluation/gates/gate_privacy.py on runs/P5Q: 64 blockers, all the key entities[].dropped[].name in judging/items.jsonl holding three molecule names (GS, PRKACA, cAMP), the same false positive as the already pushed runs/P5R (55); no patient text is in any mechmap run"
+  },
+  {
+   "id": "P5Q-D5",
+   "question": "what next",
+   "decision": "WRITE_THE_OPTION_B_BRIEF; C_AND_D_STAY_OPTIONAL; E_NOT_ADOPTED",
+   "reason": "the owner chose A then B (NEXT-D2) and left C and D optional. B's brief follows P5Q-D2. The two owner items NEXT-D2 lists before unsealing are still open and stay the maintainer's"
+  }
+ ]
+}

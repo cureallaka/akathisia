@@ -1,0 +1,213 @@
+{
+ "patch_version": "1.0",
+ "compound": "Nicotinamide adenine dinucleotide (NAD⁺)",
+ "add_nodes": [
+  {
+   "id": "pn_ivdd",
+   "label": "Intervertebral disc degeneration (nucleus pulposus)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0004819",
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Cell-model (nucleus pulposus) evidence: NAMPT/NAD⁺/SIRT1 pathway sustains protective autophagy; NAD⁺ decline accelerates degeneration. Tissue-specific extension of the existing SIRT1→autophagy branch."
+  },
+  {
+   "id": "pn_myocardial_infarction",
+   "label": "Myocardial infarction — post-MI remodeling/survival (investigational)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0005068",
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Animal data: NR restores myocardial NAD⁺, improves survival and creates a protective (less inflammatory) environment post-MI. Complements the existing HFrEF cardiac node; no human efficacy data."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p41",
+   "source": "mitophagy",
+   "target": "pn_ivdd",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "NAMPT/NAD⁺/SIRT1-dependent autophagy in nucleus pulposus cells",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "SIRT1-dependent autophagy of nucleus pulposus cells",
+   "evidence": {
+    "grade": "E4",
+    "species": "human/rat",
+    "system": "nucleus pulposus cell culture",
+    "citations": [
+     {
+      "id": "PMID:35251333",
+      "title": "Sirtuin 1 participates in intervertebral disc degeneration via the nicotinamide phosphoribosyl transferase/nicotinamide adenine dinucleotide/sirtuin 1 pathway responsible for regulating autophagy of nucleus pulposus cells",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Supports the existing SIRT1→autophagy edge (e30) in a new tissue context."
+  },
+  {
+   "id": "p42",
+   "source": "nad_plus",
+   "target": "pn_myocardial_infarction",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "outcome",
+    "value": null,
+    "unit": "improved survival + reduced inflammation post-MI",
+    "assay": "in vivo MI model + NR supplementation",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "NR supplementation restoring myocardial NAD⁺ post-MI",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "NR→NAD⁺; sirtuin/PARP-dependent remodeling, anti-inflammatory environment",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "myocardial infarction model",
+    "citations": [
+     {
+      "id": "PMID:37999834",
+      "title": "Nicotinamide Riboside Supplementation Restores Myocardial Nicotinamide Adenine Dinucleotide Levels, Improves Survival, and Promotes Protective Environment Post Myocardial Infarction",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Animal efficacy; extends the cardiac branch (pn_heart_failure/p33). No human MI outcome data."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e11",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Regulation of and challenges in targeting NAD + metabolism",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:12186850",
+     "title": "The human silent information regulator (Sir)2 homologue hSIRT3 is a mitochondrial nicotinamide adenine dinucleotide-dependent deacetylase",
+     "year": 2002
+    },
+    {
+     "id": null,
+     "title": "Regulation of and challenges in targeting NAD + metabolism",
+     "year": 2024
+    }
+   ],
+   "reason": "Add the primary paper that first characterized hSIRT3 as a mitochondrial NAD⁺-dependent deacetylase, replacing sole reliance on a review for the NAD⁺→SIRT3 substrate edge.",
+   "citations": [
+    {
+     "id": "PMID:12186850",
+     "title": "The human silent information regulator (Sir)2 homologue hSIRT3 is a mitochondrial nicotinamide adenine dinucleotide-dependent deacetylase",
+     "year": 2002
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Compulsivity / OCD-type phenotypes (re-check vs PMID:36328442)",
+   "detail": "PMID:36328442 concerns NOX1 (NADPH oxidase) driving D2-mediated repetitive behavior — it is a superoxide-producing enzyme that merely contains 'nicotinamide adenine dinucleotide phosphate' in its name, not the NAD⁺/NADP⁺ compound administered or tested. It does NOT establish an NAD⁺-compound mechanism for compulsivity, so the prior negative stands uncorrected."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "35251333",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine NAD⁺ mechanism in nucleus pulposus cells (NAMPT/NAD⁺/SIRT1→autophagy); supports the existing SIRT1→autophagy branch and justifies a minor IVDD tissue/clinical node. Graded E4 (cell culture)."
+  },
+  {
+   "pmid": "167147",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study of substituted 4-thiazolidone drugs that inhibit NAD-dependent oxidations; the pharmacological agent is the thiazolidone, not NAD⁺. Results for another compound do not transfer."
+  },
+  {
+   "pmid": "7016178",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "E. coli NADP-specific malic enzyme allosteric regulation; bacterial enzymology with NADH as an inhibitor, no relevance to mammalian NAD⁺ pharmacology mapped in this graph."
+  },
+  {
+   "pmid": "34471251",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Mitochondrial protein biomarkers (NRF2/CYPD/MFN2) in neuronal EVs in MDD; does not measure NAD⁺ or test an NAD⁺ intervention. No edge supported."
+  },
+  {
+   "pmid": "36328442",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "About NOX1 NADPH oxidase (a superoxide-producing enzyme), not the NAD⁺/NADP⁺ compound. False hit on the search string; does not support an NAD⁺ compulsivity edge."
+  },
+  {
+   "pmid": "25215759",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Electrochemistry of P450 reductase conformation at a gold electrode with NADP⁺; biophysical artifact study, no pharmacological target relationship for NAD⁺."
+  },
+  {
+   "pmid": "12186850",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Foundational characterization of hSIRT3 as a mitochondrial NAD⁺-dependent deacetylase; strengthens existing NAD⁺→SIRT3 edge (e11) with a primary citation (E4)."
+  },
+  {
+   "pmid": "37999834",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study: NR restores myocardial NAD⁺ and improves post-MI survival/remodeling; supports a new cardiac (post-MI) application node/edge (E3)."
+  },
+  {
+   "pmid": "32656779",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Garlic phenolics phytochemistry; NAD appears only as a phenazine-methosulfate assay reagent. Irrelevant to NAD⁺ pharmacology."
+  },
+  {
+   "pmid": "33805250",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Kvβ2 (AKR6) deletion and cardiac injury; NAD is referenced as a cofactor bound by the aldo-keto reductase and in 'NAD-dependent gene responses,' but no NAD⁺ compound was administered or tested as the intervention."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

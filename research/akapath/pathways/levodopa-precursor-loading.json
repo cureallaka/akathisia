@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "levodopa-precursor-loading",
+  "canonical_name": "Levodopa-driven dopamine synthesis augmentation",
+  "aliases": [
+    "L-DOPA administration",
+    "levodopa therapy",
+    "dopamine precursor loading",
+    "DDC substrate loading"
+  ],
+  "one_line": "Supplying levodopa bypasses the rate-limiting tyrosine hydroxylase step and floods surviving nigrostriatal terminals with synthesizable dopamine - augmentation that is inert under full D2 blockade and actively harmful against supersensitive receptors.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "nigrostriatal_projection",
+    "dorsal_striatum",
+    "vta",
+    "mesocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DDC",
+      "name": "aromatic L-amino acid decarboxylase (DOPA decarboxylase)",
+      "kind": "enzyme",
+      "direction": "precursor_supplementation",
+      "uniprot": "P20711",
+      "confidence": 0.8,
+      "note": "Handle is increased substrate flux through DDC; peripheral carbidopa confines decarboxylation centrally."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Oral levodopa crosses the blood-brain barrier and is decarboxylated by DDC to dopamine inside surviving terminals, with peripheral carbidopa preventing premature conversion, bypassing tyrosine hydroxylase rate limitation and expanding the releasable pool wherever terminal machinery survives.",
+    "cellular": "Vesicular refill accelerates; cytosolic and vesicular dopamine rise, and at higher exposures impulse-independent overflow appears.",
+    "circuit": "More agonist delivered to whatever D2 receptor state exists: negligible effect under near-complete antagonist occupancy, amplified drive on supersensitive receptors in tardive states.",
+    "symptom": "No expected benefit to either akathisia component in the blocked state; predictable worsening of motor and subjective components in tardive states, matching levodopa dyskinesia-priming experience.",
+    "chain": [
+      "Levodopa bypasses TH rate limitation",
+      "DDC converts it to dopamine within surviving terminals",
+      "Releasable dopamine pool expands",
+      "Blocked state shows no added signalling; supersensitive state shows intensified overdrive",
+      "Akathisia unchanged acutely, worsened in tardive"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "minutes to hours",
+    "reversibility": "fully_reversible",
+    "counter_argument": "No scenario in this corpus exists where flooding dopamine helps: blocked receptors cannot respond and supersensitive receptors over-respond. Even the parkinsonism-overlap argument fails, because drug-induced parkinsonism reflects receptor blockade rather than cell loss. The record documents a wrong-direction control."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.45,
+      "rationale": "With antagonist occupying receptors, added precursor cannot create signalling; any perceived change would come from off-target arousal or plasma fluctuations. Zero reflects pharmacological deadlock rather than ignorance, though coexisting parkinsonian rigidity might soften marginally.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": -2,
+      "confidence": 0.65,
+      "rationale": "Supersensitive D2 populations over-respond to exactly this manipulation; levodopa established capacity to provoke dyskinesia and the rubric warning against feeding supersensitive receptors fix the sign firmly negative.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 0,
+      "confidence": 0.3,
+      "rationale": "During withdrawal receptors are progressively unblocking; adding precursor mid-renormalisation risks exaggerating the overshoot the phenotype is trying to extinguish, with no reparative content of its own.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 0,
+      "confidence": 0.3,
+      "rationale": "Drug-induced syndromes typically lack nigrostriatal cell loss, so there is no denervation for precursor loading to compensate; it adds nothing restorative and carries sensitisation risk in a phenotype defined by entrenched plasticity.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "levodopa/carbidopa",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "100/25 mg upward titration in Parkinson protocols (descriptive only)",
+      "selectivity_note": "Carbidopa limits peripheral decarboxylation; central effect preserved.",
+      "half_life": "~1.5-2 h",
+      "notes": "Included as the canonical precursor; not proposed therapeutically here."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_report_human",
+      "claim": "Case reports describe akathisia emerging or worsening during levodopa therapy in Parkinson disease, indicating the harm direction in receptor-intact states.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "direction": "refutes",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Levodopa-associated akathisia case reports",
+          "year": null,
+          "source_note": "recalled literature; PMID not reliably retrievable",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.005Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "3495642",
+          "title": "Levodopa-induced dyskinesia and response fluctuations in primates rendered parkinsonian with 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP).",
+          "year": 1987,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.70, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Levodopa-induced dyskinesia and response fluctuations in primates rendered parkinsonian with 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP).",
+            "title_similarity": null,
+            "cosine": 0.6997,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Exogenous levodopa bypasses TH rate limitation and expands dopamine synthesis wherever DDC and terminals survive.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.006Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Dyskinesia priming and sensitisation with repeated exposure",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ]
+    },
+    {
+      "risk": "Psychiatric activation and impulse-control phenomena",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ]
+    },
+    {
+      "risk": "Nausea and orthostatic hypotension",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ]
+    }
+  ],
+  "contraindications": [
+    "narrow-angle glaucoma per levodopa class labelling",
+    "concurrent non-selective MAO inhibitors",
+    "active psychosis"
+  ],
+  "interactions": [
+    {
+      "slug": "vmat2-inhibition",
+      "type": "opposes_in_phenotype",
+      "note": "Refilling the pool opposes vesicular depletion directly.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "dat-inhibition-synaptic-dopamine-elevation",
+      "type": "redundant_with",
+      "note": "Both increase dopamine availability via different steps.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "tyrosine-hydroxylase-inhibition",
+      "type": "opposes_in_phenotype",
+      "note": "Direct biochemical antagonism at the rate-limiting step.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "iron-repletion-ferritin-deficiency",
+      "type": "compensates_for",
+      "note": "Levodopa bypasses TH, so TH-cofactor limitation (iron, BH4) does not limit L-DOPA conversion; response is relatively preserved where TH capacity is the bottleneck",
+      "confidence": 0.6
+    },
+    {
+      "slug": "levodopa-challenge-pole-discrimination-probe",
+      "type": "shares_target",
+      "note": "Same substrate used diagnostically as a pole probe versus therapeutically as a guard-railed precursor",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "Plasma levodopa area under curve",
+    "[11C]raclopride displacement after standardised challenge",
+    "Dyskinesia rating scales as sensitisation sentinels"
+  ],
+  "testable_predictions": [
+    "Levodopa challenge in tardive akathisia will worsen BARS proportionally to baseline supersensitivity measured by raclopride binding potential, while producing no change in fully blocked acute patients - a two-cell dissociation test.",
+    "Repeated low-dose levodopa exposure will accelerate rather than relieve dyskinesia emergence in chronic akathisia cohorts.",
+    "Levodopa response magnitude is preserved in iron-deficient versus iron-sufficient states at equal DDC capacity",
+    "In supersensitivity-pole states, low-dose levodopa worsens restlessness monotonically with dose"
+  ],
+  "open_questions": [
+    "Does any akathisia subgroup exist with a hypodopaminergic rather than blocked or supersensitive signature that would flip this sign?"
+  ],
+  "differential_notes": "One input variable - receptor availability - determines all four numbers: occupied receptors make the intervention inert (acute 0), supersensitive receptors make it toxic (tardive -2), transitional receptors make it destabilising but unquantifiable (withdrawal 0), and remodelled circuits without cell loss give it nothing to restore (chronic 0). The record functions as the domain directional anchor.",
+  "provenance": {
+    "created_at": "2026-08-26T10:29:55.705Z",
+    "updated_at": "2026-08-27T17:14:43.670Z",
+    "model": "stealth/ox-alpha",
+    "run_id": "run_20260826100454._pkxis_p1",
+    "domain": "dopamine-presynaptic",
+    "revision": 2,
+    "grounding": "parametric_recall",
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p11:dopamine-presynaptic"
+    ]
+  },
+  "status": "contested",
+  "id": "pw_levodopa_precursor_loading",
+  "scores": {
+    "breadth_score": 0,
+    "confidence": 0.65,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0.05,
+    "best_contradiction_tier": "mechanistic_inference",
+    "composite": 0,
+    "translational_readiness": 0,
+    "discovery_value": 0,
+    "breadth": 0,
+    "harm_penalty": 6,
+    "signature": "A+0 T-2 W+0 C+0",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T-2 W+0 C+0 | POS=0 NEG=2 breadth=0 raw=0x1-6=-6 breadth_score=0 conf=0.65 evid=0.05(mechanistic_inference) contra=0.05(mechanistic_inference) => composite=0 translational=0 discovery=0"
+  },
+  "review_notes": [
+    "[run_20260826133046._rik3y] CONTRADICTION (high): KOR antagonism disinhibits terminal dopamine release, yet is rated tardive +2 while every other dopamine-elevating mechanism in the corpus is tardive-negative (levodopa −2, DAT inhibition −2, MAO-B −1, DBH −1). Its own interaction note to vmat2-inhibition states the directions are opposite, then claims tardive convergence — the note inverts its own pharmacology. -> Either downgrade kappa-opioid-receptor-antagonism tardive to ≤0 with the dysphoria/p38-MAPK arm stated as the sole remaining rationale, or provide receptor-state-specific reasoning for why lifted dynorphin braking differs from precursor loading in tardive tissue.",
+    "[run_20260826200650._sqsus] CONTRADICTION (medium): All three raise effective dopamine at supersensitive receptors, but tardive ratings split: direct-dopamine-agonist-therapy T=+1 while levodopa-precursor-loading and dat-inhibition-synaptic-dopamine-elevation are T=-2. Same functional direction, opposite signs. -> Harmonise to T-1/-2 for all three unless the agonist record can cite specific supersensitivity-substitution evidence; its own text ('full agonist efficacy on an amplified receptor population over-drives signalling') argues for the negative rating.",
+    "[run_20260826214337._6w47s] CONTRADICTION (low): Both raise dopamine synthetic flux through the same pathway step, yet levodopa is tardive -2 while BH4 is tardive 0. -> Align BH4 tardive toward -1/-2 or document why cofactor saturation (feedback-regulated) differs categorically from precursor flooding.",
+    "[run_20260827072930._7ae6y] contest cleared: not re-flagged by latest review",
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[run_20260829182601._tev6d] CONTRADICTION (medium): One record calls levodopa augmentation 'inert under full D2 blockade'; the other argues endogenous dopamine competition is 'the only coherent route by which raising dopamine gain could relieve acute akathisia'. Both cannot hold: competition either does or does not offset occupancy under blockade. -> Reconcile as a state-gated note (competition matters at partial occupancy; inert at saturation) and cross-reference the guard rail so neither record's acute rating is read unconditionally.",
+    "[akagrid backfill] attached PMID 3495642 to evidence[0] (case_report_human, cosine 0.70) - pending promotion to verified; top-3 candidates: 3495642, 8889913, 11080934"
+  ]
+}

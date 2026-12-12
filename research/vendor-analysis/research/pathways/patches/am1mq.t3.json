@@ -1,0 +1,331 @@
+{
+ "patch_version": "1.0",
+ "compound": "5-Amino-1-methylquinolinium (5-Amino-1MQ)",
+ "add_nodes": [
+  {
+   "id": "pn_microbiome",
+   "label": "Gut microbiome (composition shift)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0001988",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "5-AMQ + low-fat diet established a distinct cecal/fecal microbiome in DIO mice concurrent with normalization of adiposity (Dimet-Wiley/Sampson 2022, PMID:35013352). Direct compound data. Causal contribution to weight loss not isolated from the diet switch."
+  },
+  {
+   "id": "pn_endothelial_injury",
+   "label": "Oxidant-stress-induced endothelial injury",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0034599",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "In EA.hy926 endothelial cells, NNMT is protective against oxidant stress; pharmacologic inhibition with 5MQ (5-amino-1-methylquinoline) or shRNA silencing increased oxidant-stress-induced injury (PMID:34153425). Direct in vitro compound evidence."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p24",
+   "source": "n_compound",
+   "target": "pn_microbiome",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "combined with low-fat/reduced-calorie diet switch in DIO mice",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": "NNMT inhibition",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "DIO mouse, 16S microbiome profiling",
+    "citations": [
+     {
+      "id": "PMID:35013352",
+      "title": "Reduced calorie diet combined with NNMT inhibition establishes a distinct microbiome in DIO mice",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct 5-AMQ data: distinct microbiome established alongside rapid normalization of adiposity/weight to lean controls. Direction-neutral compositional shift (sign 0)."
+  },
+  {
+   "id": "p25",
+   "source": "pn_microbiome",
+   "target": "n_obesity_tx",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "DIO mouse",
+    "citations": [
+     {
+      "id": "PMID:35013352",
+      "title": "Reduced calorie diet combined with NNMT inhibition establishes a distinct microbiome in DIO mice",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Association only: microbiome normalization co-occurred with metabolic benefit; the study does not establish the microbiome shift as causal for weight loss."
+  },
+  {
+   "id": "p26",
+   "source": "n_compound",
+   "target": "n_tumor",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "NNMT-expressing cervical cancer (HeLa)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NNMT inhibition",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HeLa cervical carcinoma cells",
+    "citations": [
+     {
+      "id": "PMID:33645410",
+      "title": "Small molecule inhibitor of nicotinamide N-methyltransferase shows anti-proliferative activity in HeLa cells",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct 5-AMQ (5MQ) antiproliferative activity in a cancer cell line, independent of the OS/MCC (e26-e28) and CAF/immune (p17-p20) branches; broadens tumor-intrinsic evidence."
+  },
+  {
+   "id": "p27",
+   "source": "n_compound",
+   "target": "pn_endothelial_injury",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "endothelial cells under oxidant stress",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NNMT inhibition (loss of endothelial NNMT protection)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "EA.hy926 endothelial cells",
+    "citations": [
+     {
+      "id": "PMID:34153425",
+      "title": "Nicotinamide N-methyltransferase in endothelium protects against oxidant stress-induced endothelial injury",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pharmacologic 5MQ inhibition (and shRNA silencing) increased oxidant-stress endothelial injury; NNMT is protective in endothelium. Converts the previously theoretical vascular-adverse branch into one with direct in vitro support."
+  },
+  {
+   "id": "p28",
+   "source": "pn_endothelial_injury",
+   "target": "pn_vascular_adverse",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oxidant stress context (e.g., cardiometabolic disease)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "EA.hy926 endothelial cells",
+    "citations": [
+     {
+      "id": "PMID:34153425",
+      "title": "Nicotinamide N-methyltransferase in endothelium protects against oxidant stress-induced endothelial injury",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistically distinct from MNA-loss branch (p5-p7): here endothelial NNMT itself is cytoprotective against oxidant stress, so inhibition is directly injurious in vitro."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n_compound",
+   "field": "notes",
+   "from": "Charged quaternary methylquinolinium; oral bioavailability F~38% in rat, oral t1/2 ~6.9h; dosed PO/SC/IP/IV in studies [18][21]",
+   "to": "Charged quaternary methylquinolinium; rat oral PK/bioavailability characterized by validated LC-MS/MS (PMID:34304009), confirming 5-AMQ as a potent NNMT inhibitor; dosed PO/SC/IP/IV in studies",
+   "reason": "The compound-level PK/oral-bioavailability claim now has its primary bioanalytical source identified.",
+   "citations": [
+    {
+     "id": "PMID:34304009",
+     "title": "Development & validation of LC-MS/MS assay for 5-amino-1-methyl quinolinium in rat plasma: Application to pharmacokinetic and oral bioavailability studies",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "pn_vascular_adverse",
+   "field": "mechanism_confidence",
+   "from": "low",
+   "to": "medium",
+   "reason": "Previously supported only by E6 inference from MNA pharmacology; now has direct E4 evidence that 5MQ inhibition injures endothelium under oxidant stress.",
+   "citations": [
+    {
+     "id": "PMID:34153425",
+     "title": "Nicotinamide N-methyltransferase in endothelium protects against oxidant stress-induced endothelial injury",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "pn_vascular_adverse",
+   "field": "identity_status",
+   "from": "tentative",
+   "to": "verified",
+   "reason": "A direct, compound-specific in vitro mechanism (loss of endothelial NNMT cytoprotection) now underlies the vascular-adverse node, in addition to the MNA-loss inference.",
+   "citations": [
+    {
+     "id": "PMID:34153425",
+     "title": "Nicotinamide N-methyltransferase in endothelium protects against oxidant stress-induced endothelial injury",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e30",
+   "field": "notes",
+   "from": "No observable adverse effects reported in rodent studies; no human safety data",
+   "to": "No observable adverse effects reported in whole-animal rodent studies; no human safety data. Caveat: in vitro, 5MQ increases oxidant-stress-induced endothelial injury (PMID:34153425), a context-specific liability not captured by in vivo whole-body endpoints.",
+   "reason": "Direct in vitro endothelial-injury finding qualifies the in vivo 'no adverse effects' statement.",
+   "citations": [
+    {
+     "id": "PMID:34153425",
+     "title": "Nicotinamide N-methyltransferase in endothelium protects against oxidant stress-induced endothelial injury",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "n_weight",
+   "field": "evidence",
+   "from": "(supported by e20 citations only)",
+   "to": "add corroborating citation PMID:35013352 for direct 5-AMQ weight/adiposity normalization in DIO mice",
+   "reason": "Independent direct-compound confirmation of the weight-loss phenotype (diet-combination study).",
+   "citations": [
+    {
+     "id": "PMID:35013352",
+     "title": "Reduced calorie diet combined with NNMT inhibition establishes a distinct microbiome in DIO mice",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Compound-specific PK of 5-AMQ (prior note had an unattributed source)",
+   "detail": "CORRECTION to prior passes: the rat oral PK/bioavailability characterization is now attributable to a primary validated LC-MS/MS study (PMID:34304009), not an unspecified reference."
+  },
+  {
+   "topic": "Microbiome effects of 5-AMQ",
+   "detail": "CORRECTION/addition: not previously represented; PMID:35013352 provides direct DIO-mouse data that 5-AMQ (with diet switch) establishes a distinct microbiome. Causal contribution to weight loss remains unestablished."
+  },
+  {
+   "topic": "Direct human / clinical / pharmacovigilance data for 5-AMQ",
+   "detail": "Still none. All four papers are rat PK, DIO mouse, HeLa cells, or endothelial cell lines; prior negative stands."
+  },
+  {
+   "topic": "GPCR / transporter / ion-channel binding panel for 5-AMQ",
+   "detail": "None of the four papers report receptor, transporter, or ion-channel affinity; prior negative stands."
+  },
+  {
+   "topic": "Neuropsychiatric / behavioral studies of 5-AMQ",
+   "detail": "None of the four papers address reward, mood, sleep, or motor endpoints; the E6 neuropsychiatric inferences remain untested rather than confirmed."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "34304009",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat PK/oral-bioavailability validation (E3-level design, used here to attribute the compound-level PK note, not to assert a new mechanism). Confirms 5-AMQ as a potent NNMT inhibitor. Used to revise n_compound citation."
+  },
+  {
+   "pmid": "35013352",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct DIO-mouse data (E3) for 5-AMQ: distinct microbiome established with marked adiposity/weight normalization. Added microbiome node + edges and corroborated the weight-loss phenotype."
+  },
+  {
+   "pmid": "33645410",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct 5MQ antiproliferative activity in HeLa cells (E4). Added a tumor-intrinsic antiproliferative edge, broadening the cancer branch beyond OS/MCC and CAF/immune mechanisms."
+  },
+  {
+   "pmid": "34153425",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct 5MQ inhibition (and shRNA) in EA.hy926 endothelium (E4) showing NNMT is cytoprotective against oxidant stress; inhibition is injurious. Converts the theoretical vascular-adverse branch to verified/E4 and qualifies the 'no adverse effects' edge."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

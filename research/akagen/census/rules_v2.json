@@ -1,0 +1,188 @@
+{
+  "schema": "akagen-census-rules",
+  "version": "1.0",
+  "pre_registered": "2026-10-01",
+  "purpose": "Phase 3 of the target census: build the target universe from public structured databases ONLY, before any model or OpenEvidence ask sees it. This file is the pre-registration: every inclusion rule below is fixed BEFORE the run so no row can be added post hoc to make a result look better.",
+  "hard_rules": [
+    "No model, LLM or OpenEvidence ask contributes any row, any field or any ordering. Every row traces to a database id.",
+    "This builder never reads ../akapath. The census is built blind so that 'targets surfaced on their own' is not circular; akapath stays a held-out comparator for a later phase.",
+    "No row carries a score, rank or priority. Literature volume is recorded as an annotation only and must never be used to order rows.",
+    "Every target gets equal entry regardless of how well studied it is. Under-study is not evidence of implausibility.",
+    "Writes only inside akagen/census/ (AGENTS.md rule 2). Reads only the public APIs declared in `sources`.",
+    "A failed request is a tool failure: record it in the row's provenance and move on. Never silently drop a target."
+  ],
+  "sources": {
+    "openfda_labels": {
+      "role": "trigger candidates",
+      "api": "https://api.fda.gov/drug/label.json",
+      "query": "search=adverse_reactions:akathisia&count=openfda.generic_name.exact&limit=200",
+      "what_it_is": "generic names whose US product labels mention akathisia anywhere in the adverse-reactions section",
+      "what_it_is_not": "NOT a causal or incidence claim. A label mention may be class labelling, a trial artefact, or a single report. This is a candidate list for target extraction, nothing more.",
+      "normalization": "salt and ester forms resolve to the ChEMBL parent molecule via molecule_hierarchy.parent_chembl_id, so e.g. a hydrochloride and its base collapse to one row"
+    },
+    "pubmed_mesh_substances": {
+      "role": "treatment candidates",
+      "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "esearch_term": "\"Akathisia, Drug-Induced/therapy\"[MeSH] OR \"Akathisia, Drug-Induced/drug therapy\"[MeSH]",
+      "retmax": 500,
+      "what_it_is": "substances NLM indexers attached to the akathisia-therapy literature (ChemicalList/NameOfSubstance)",
+      "why_this_route": "it derives the treatment arm from NLM's own indexing rather than from model recall, so the calibration controls arrive from a database. ClinicalTrials.gov was tested first and rejected: too few registered akathisia studies to anchor the list.",
+      "class_headings": "headings that name a drug class rather than a molecule (e.g. 'Antipsychotic Agents') cannot resolve to one ChEMBL molecule. They are kept in the input record, marked unresolved with reason 'class_heading', and contribute no Tier 1 target."
+    },
+    "chembl": {
+      "role": "drug to molecular target",
+      "api": "https://www.ebi.ac.uk/chembl/api/data/",
+      "endpoints": ["molecule", "mechanism", "target"],
+      "rule": "Tier 1 targets come from CURATED MECHANISM records only (mechanism.json), never from bulk activity tables. A mechanism row carries ChEMBL's own action_type, which gives the perturbation direction the census needs.",
+      "why_not_activities": "the activity table is dominated by whatever was assayed most; using it would reintroduce exactly the volume bias this phase exists to avoid"
+    },
+    "omnipath": {
+      "role": "one-step signalling neighbours (Tier 2)",
+      "api": "https://omnipathdb.org/interactions",
+      "params": "directed=yes, genesymbols=yes, fields=sources,references,curation_effort",
+      "rule": "an edge enters only if it is directed, has consensus_direction true, and has curation_effort >= 1 (at least one curated reference). Sign is taken from consensus_stimulation / consensus_inhibition."
+    },
+    "gtex": {
+      "role": "annotation only",
+      "api": "https://gtexportal.org/api/v2/",
+      "dataset_id": "gtex_v8",
+      "gencode_version": "v26",
+      "tissues": ["Brain_Caudate_basal_ganglia", "Brain_Putamen_basal_ganglia", "Brain_Nucleus_accumbens_basal_ganglia"],
+      "tissues_not_included": "Brain_Substantia_nigra is available in GTEx and was NOT pre-registered here. Phase 4 may add it as a fourth annotation tissue; it was left out rather than added mid-run.",
+      "rule": "median TPM in the three human basal-ganglia tissues is recorded as an annotation. It is NOT an inclusion filter and NOT a score: a target absent from bulk striatal tissue may still act on a sparse interneuron population or outside the striatum."
+    }
+  },
+  "tier2_preregistered_families": {
+    "what_this_is": "gene-symbol patterns for the one-step signalling neighbourhood of the Tier 1 receptors. They are TOPICS TO ENUMERATE, not findings, and no claim about akathisia is asserted by listing them here.",
+    "why_guaranteed_entry": "OmniPath's coverage is itself study-biased, so an under-studied member of a relevant family can have no curated edge and would be missed. Guaranteed entry makes the universe independent of curation volume. Every such row is stamped entry_route=preregistered_family so the maintainer can see exactly which rows arrived this way.",
+    "enumeration_source": {
+      "api": "https://rest.uniprot.org/uniprotkb/search",
+      "query_template": "(<genes>) AND (organism_id:9606) AND (reviewed:true)",
+      "how": "each family declares `genes` (exact symbols, or a prefix with *) which UniProt enumerates. The `pattern` regex is then applied to the returned primary gene symbols and is the final authority, so a near-miss UniProt returns for a prefix (e.g. ADCYAP1 for ADCY*) is filtered out.",
+      "why_a_database": "the family members must come from gene nomenclature, not from a list typed from memory. UniProt reviewed human entries supply the symbol and the accession together."
+    },
+    "patterns": [
+      { "pattern": "^ADCY[0-9]+$", "genes": ["ADCY*"], "layer": "transducer", "note": "adenylyl cyclases" },
+      { "pattern": "^PDE(10A|1B|4[A-D]|2A)$", "genes": ["PDE*"], "layer": "transducer", "note": "striatal phosphodiesterases" },
+      { "pattern": "^(RGS9|RGS4|RGS2)$", "genes": ["RGS9", "RGS4", "RGS2"], "layer": "transducer", "note": "G-protein signalling regulators" },
+      { "pattern": "^(PPP1R1B|GNAL|GNAI[1-3]|GNAS|PRKACA|PRKACB)$", "genes": ["PPP1R1B", "GNAL", "GNAI1", "GNAI2", "GNAI3", "GNAS", "PRKACA", "PRKACB"], "layer": "transducer", "note": "cAMP cascade" },
+      { "pattern": "^KCNJ[0-9]+$", "genes": ["KCNJ*"], "layer": "effector_channel", "note": "inward-rectifier potassium channels incl. GIRK" },
+      { "pattern": "^CACNA1[A-Z]$", "genes": ["CACNA1*"], "layer": "effector_channel", "note": "voltage-gated calcium channel alpha subunits" },
+      { "pattern": "^CACN[AB][0-9].*$", "genes": ["CACNA2*", "CACNB*"], "layer": "effector_channel", "note": "calcium channel auxiliary subunits incl. alpha2delta" },
+      { "pattern": "^GABR[A-Z][0-9]?$", "genes": ["GABR*"], "layer": "receptor", "note": "GABA-A subunits" },
+      { "pattern": "^ADORA[0-9A-Z]+$", "genes": ["ADORA*"], "layer": "receptor", "note": "adenosine receptors" },
+      { "pattern": "^OPR[MDK]1$", "genes": ["OPRM1", "OPRD1", "OPRK1"], "layer": "receptor", "note": "opioid receptors" },
+      { "pattern": "^HTR[0-9][A-Z]?$", "genes": ["HTR*"], "layer": "receptor", "note": "serotonin receptors" },
+      { "pattern": "^DRD[1-5]$", "genes": ["DRD1", "DRD2", "DRD3", "DRD4", "DRD5"], "layer": "receptor", "note": "dopamine receptors" },
+      { "pattern": "^CHRM[1-5]$", "genes": ["CHRM*"], "layer": "receptor", "note": "muscarinic receptors" },
+      { "pattern": "^CHRN[AB][0-9]+$", "genes": ["CHRNA*", "CHRNB*"], "layer": "receptor", "note": "nicotinic subunits" },
+      { "pattern": "^ADRB[1-3]$", "genes": ["ADRB1", "ADRB2", "ADRB3"], "layer": "receptor", "note": "beta-adrenergic receptors" },
+      { "pattern": "^ADRA[12][A-D]$", "genes": ["ADRA1*", "ADRA2*"], "layer": "receptor", "note": "alpha-adrenergic receptors" },
+      { "pattern": "^SLC6A[0-9]+$", "genes": ["SLC6A*"], "layer": "transporter", "note": "monoamine and neurotransmitter transporters" },
+      { "pattern": "^SLC18A[0-9]$", "genes": ["SLC18A*"], "layer": "transporter", "note": "vesicular monoamine transporters" },
+      { "pattern": "^(TH|DDC|COMT|MAOA|MAOB|DBH)$", "genes": ["TH", "DDC", "COMT", "MAOA", "MAOB", "DBH"], "layer": "enzyme", "note": "monoamine synthesis and degradation" },
+      { "pattern": "^(FTH1|FTL|TF|TFRC|SLC11A2|SLC40A1|ACO1|IREB2|HFE)$", "genes": ["FTH1", "FTL", "TF", "TFRC", "SLC11A2", "SLC40A1", "ACO1", "IREB2", "HFE"], "layer": "iron_axis", "note": "iron handling" },
+      { "pattern": "^GRIN[0-9][A-Z]?$", "genes": ["GRIN*"], "layer": "plasticity", "note": "NMDA receptor subunits" },
+      { "pattern": "^GRIA[1-4]$", "genes": ["GRIA*"], "layer": "plasticity", "note": "AMPA receptor subunits" },
+      { "pattern": "^GRM[0-9]+$", "genes": ["GRM*"], "layer": "plasticity", "note": "metabotropic glutamate receptors" },
+      { "pattern": "^CAMK2[ABDG]$", "genes": ["CAMK2*"], "layer": "plasticity", "note": "CaMKII subunits" },
+      { "pattern": "^(BDNF|NTRK2|ARC|HOMER1|DLG4|SHANK3)$", "genes": ["BDNF", "NTRK2", "ARC", "HOMER1", "DLG4", "SHANK3"], "layer": "plasticity", "note": "plasticity effectors" },
+      { "pattern": "^HAMP$", "genes": ["HAMP"], "layer": "iron_axis", "note": "hepcidin: the hepatic iron-regulation hormone — the iron axis's endocrine arm (maintainer directive 2026-10-02, universe v2)" },
+      { "pattern": "^CRH(R1)?$", "genes": ["CRH", "CRHR1"], "layer": "receptor", "note": "corticotropin-releasing hormone axis: CRH ligand + CRHR1 receptor, deliberately NOT CRHR2 (maintainer directive 2026-10-02, universe v2)" }
+    ]
+  },
+  "amendments": [
+    {
+      "date": "2026-10-01",
+      "stage_not_yet_run": "resolve",
+      "what": "Added `class_heading_patterns` below, and raised max_requests_total from 600 to 1200.",
+      "why": "The input stages measured the actual universe for the first time: 112 openFDA terms + 300 NLM substances = 354 distinct names after salt collapse, of which roughly 54 are MeSH class headings. At 2 lookups per name the original 600 cap could not finish the resolve stage, and class headings would each burn two requests only to fail. Excluding them by a declared pattern is deterministic and costs nothing.",
+      "what_it_does_not_change": "No target inclusion rule, no tier definition and no source changed. A class heading contributes no target either way; this only stops it costing requests, and the exclusion is recorded per row as unresolved_reason=class_heading. Molecules indexed individually are unaffected, so e.g. a class heading being dropped does not drop the member molecules that NLM indexed in their own right.",
+      "honesty_note": "Recorded here rather than edited silently, because a pre-registration that can be quietly rewritten is not one."
+    },
+    {
+      "date": "2026-10-01",
+      "stage_rerun": "resolve",
+      "what": "Strip formulation, route and DEA-schedule suffixes from input names before ChEMBL lookup (FORM_WORDS in build_census.mjs).",
+      "why": "The first resolve pass left 114 names unresolved, and inspection showed most were openFDA label spellings of molecules that had ALREADY resolved under their clean name: 'QUETIAPINE ER', 'ARIPIPRAZOLE ORALLY DISINTEGRATING', 'FLUOXETINE HCL', 'ALPRAZOLAM C-IV'. Leaving them unresolved would not have lost a target, but it would have misreported the resolution rate and hidden any molecule that appears ONLY in a suffixed spelling.",
+      "what_it_does_not_change": "Name matching only. Given a molecule, nothing about which targets it contributes changed. No inclusion rule, tier or source changed.",
+      "residue_note": "see also the implementation-bug entry below",
+      "known_residue": "Label typos cannot be normalised away (e.g. a misspelled generic name, 'HYDROCHLOIDE'). They stay unresolved and are listed with reason no_chembl_match. In every case checked, the correctly spelled name resolved separately, so no molecule was lost."
+    },
+    {
+      "date": "2026-10-01",
+      "type": "IMPLEMENTATION BUG, not a rule change",
+      "what": "`why_guaranteed_entry` below was not actually implemented. The first build only FLAGGED family membership on rows OmniPath had already returned; no code path ADDED a family member that had no curated edge. Fixed by enumerating each family from UniProt (reviewed, human) and adding the missing members with entry_route=[\"preregistered_family\"].",
+      "how_it_was_caught": "checking the first build for the transducer the maintainer had given as their own example. It was absent, and so were the phosphodiesterases, the G-protein signalling regulators, the GIRK channels, the whole iron axis, the AMPA subunits, the metabotropic glutamate receptors, CaMKII and the plasticity effectors — 9 of 25 pre-registered families had zero members.",
+      "why_it_mattered": "the universe had come out shaped by curation volume: well-studied receptors entered through drug mechanism records, and the under-studied downstream machinery was silently missing. That is the exact bias this phase exists to remove, so the first build would have handed Phase 4 a universe that could not surface a transducer no matter how it was rated.",
+      "recorded_because": "a near-miss that is fixed and not written down looks, later, like it never happened."
+    },
+    {
+      "date": "2026-10-02",
+      "type": "UNIVERSE V2 (maintainer directive, Phase 5 draft v2 item 5)",
+      "what": "Two new pre-registered families: hepcidin (HAMP, iron_axis) and the corticotropin-releasing hormone axis (CRH + CRHR1, receptor; deliberately not CRHR2). The 263 unclassified_neighbour rows become a NULL RESERVOIR: they stay in the universe file under universe_role=\"null_reservoir\" and are NOT part of the rated universe; each generation rates a deterministic random sample of 30 (fixed, pre-registered seed) as embedded negative controls.",
+      "why": "Tier-2 generic neighbours are a signalling neighbourhood, most of it expected irrelevant (census/README.md) — rating all 263 every generation would spend asks on rows whose purpose is calibration, not hypothesis generation. The reservoir keeps them in the study as embedded negative controls at a fixed cost. HAMP and the CRH axis enter as guaranteed-entry family rows because the iron axis and the stress axis are mechanistic claims the maintainer wants rated, and pre-registration (not recall) is the only route that fits this phase.",
+      "what_it_does_not_change": "Tier 1 unchanged. No existing pre-registered family changed. Reservoir rows keep every provenance field; the sample is deterministic (fixed seed) and registered before any Phase 5 ask. GTEx stays annotation-only.",
+      "counts_note": "every total is recomputed by the builder from the files; the freeze records the role split"
+    }
+  ],
+  "combination_split": {
+    "what_this_is": "An input name joining two molecules (' AND ', ' / ', ' + ') is split into its components and each is resolved separately.",
+    "separators": ["\\s+and\\s+", "\\s*/\\s*", "\\s*\\+\\s*"],
+    "why": "Fixed-dose combinations appear in both sources under a joined name. Without splitting, each one's component molecules — and so their targets — are lost entirely.",
+    "guard": "Splitting only ever produces names that were already present inside the joined input string. It cannot introduce a molecule no source produced."
+  },
+  "spelling_map": {
+    "what_this_is": "Maps a source's spelling of a substance ALREADY in the input list to the name ChEMBL indexes it under. Normalisation only.",
+    "hard_limit": "An entry may only be added for a name a source actually produced, and may only point at the same chemical entity. It may NEVER introduce a molecule that no source produced — that would be recall entering through the back door, which is the one thing this phase exists to prevent.",
+    "map": {
+      "Vitamin B 6": {
+        "to": "pyridoxine",
+        "why": "the MeSH descriptor is spelled 'Vitamin B 6' and ChEMBL indexes the molecule as PYRIDOXINE (CHEMBL1364). Same entity, different index spelling.",
+        "note": "this substance is one of the census calibration controls, so losing it to a spelling difference would have gone on to corrupt the Phase 4 control check."
+      }
+    },
+    "deliberately_not_mapped": {
+      "Iron": "no ChEMBL molecule is indexed under this name, and the element is not a drug molecule. The iron axis enters the census through the Tier 2 pre-registered family instead, which is the correct route.",
+      "Milsaperidone": "genuinely absent from ChEMBL at build time. Recorded unresolved rather than substituted with a related molecule."
+    }
+  },
+  "protein_heading_patterns": {
+    "what_this_is": "NLM files receptor and protein headings in the same ChemicalList field as drug substances (e.g. a dopamine-receptor heading, or a species-specific protein heading). These are targets, not drugs.",
+    "patterns": [
+      "^receptors?\\b", "\\bprotein,? (mouse|rat|human)\\b", "\\b(proteins|channels|transcription factors|antigens?)\\b",
+      "\\b(o-acetyltransferase|-ase)\\b", "^(clock|drd[0-9]|kcnc[0-9]|fosl[0-9])\\b"
+    ],
+    "handling": "excluded at resolve with unresolved_reason=protein_or_receptor_heading, so they are not reported as lookup failures. They contribute no Tier 1 target: Tier 1 comes from curated drug-target mechanism records, never from an index heading."
+  },
+  "class_heading_patterns": {
+    "what_this_is": "MeSH class and chemical-group headings. They name a class, not one molecule, so they cannot resolve to a single ChEMBL parent. Matching names are excluded at the resolve stage with unresolved_reason=class_heading and never contribute a Tier 1 target.",
+    "patterns": [
+      "\\b(agents|antagonists|agonists|inhibitors|blockers|compounds|derivatives|drugs|substances|preparations|solutions|placebos|vitamins)\\b",
+      "\\b(benzodiazepines|dibenzocycloheptenes|butyrophenones|phenothiazines|thioxanthenes|piperazines|piperidines|indoles|azepines|imidazoles|anesthetics|analgesics|antidepressive|antipsychotic|antiemetics|anticonvulsants|sympathomimetics|parasympatholytics)\\b",
+      "heterocyclic|^receptors?,|,\\s*(cyclic|tricyclic|second-generation|first-generation)"
+    ]
+  },
+  "request_budget": {
+    "max_requests_total": 1200,
+    "min_gap_ms_per_host": 1100,
+    "eutils_min_gap_ms": 2500,
+    "note": "every response is cached under census/.cache/ (gitignored) and logged to census/QUERIES.tsv, so a re-run is offline and the whole build is reproducible without the network"
+  },
+  "universe_v2": {
+    "what_this_is": "Owner directive 2026-10-02 (Phase 5 draft v2 item 5): the rated universe excludes the generic Tier-2 neighbours.",
+    "rule": "A Tier-2 row whose layer is unclassified_neighbour carries universe_role=\"null_reservoir\"; every other row carries universe_role=\"rated\". The rated universe = rows with role \"rated\". The null reservoir = rows with role \"null_reservoir\"; each generation rates a deterministic random sample of 30 reservoir rows (fixed, pre-registered seed) as embedded negative controls — the sample never removes a row from the reservoir, and unsampled rows are rated in no generation unless sampled.",
+    "why_null_reservoir": "embedded negative controls: a mechanism model that makes these generic signalling neighbours look akathisia-relevant as often as it makes real candidates look relevant is exposing its prior, not a signal (same logic as the engine's Phase-N controls)."
+  },
+  "outputs": {
+    "targets": "census/targets-v2.json",
+    "human_readable": "census/TARGETS-v2.md",
+    "freeze": "census/FREEZE-<date>[.<stamp>].json",
+    "freeze_rule": "the freeze records the sha256 of targets-v2.json and of this rules file (rules_v2.json). Universe v2 is a separate lineage: the pilot cites rules_v1.json + targets-v1.json + FREEZE-2026-10-02.json, which a v2 build never touches. Stamped freezes never overwrite an existing freeze."
+  },
+  "not_in_scope": [
+    "No phenotype ratings, no model-conditional effects, no persistence terms. Those are Phase 4 fields and no part of them is decided here.",
+    "No evidence grading. Phase 3 produces the row list and its database provenance only.",
+    "No treatment implication of any kind. A row in this file means a database links a molecule to a protein, nothing else."
+  ]
+}

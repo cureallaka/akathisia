@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "state-gated-direction-selection-family-rule",
+  "canonical_name": "State-gated direction-selection family rule for bidirectional receptor levers",
+  "aliases": [
+    "direction-selection governance rule",
+    "bidirectional lever state-gating rule",
+    "pole-selection family rule",
+    "state-gated lever routing rule"
+  ],
+  "one_line": "Governance rule: a receptor lever whose two poles have opposite signs across D2-occupancy states must be rated per-pole and routed by assigned state, and a straight single-direction record that omits the gating is invalid for cross-phenotype use.",
+  "system": "other",
+  "secondary_systems": [
+    "dopaminergic",
+    "serotonergic",
+    "adenosinergic",
+    "cholinergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "State-gated bidirectional receptor lever set (A2A, 5-HT2A, 5-HT2C, muscarinic, glycine-site, VMAT2-direction levers)",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Governance target: the family of levers whose helpful direction inverts with D2 occupancy/sensitivity state."
+    }
+  ],
+  "mechanism": {
+    "molecular": "The rule operates on record semantics rather than molecules: any lever with mutually antagonistic poles at a D2-coupled or D2-opposing receptor (A2A, the 5-HT2A supply arm, 5-HT2C, the 5-HT1B terminal lever, M1/M4, the glycine site, VMAT2 direction) must have each pole rated in the state where it applies.",
+    "cellular": "Not applicable at cellular level; the rule prevents state-incongruent lever deployment that would push an adapting neuron population in the wrong direction.",
+    "circuit": "In blockade-dominated states the rule selects poles that lift D2-opposing tone; in supersensitivity-dominated states it selects poles that restore counterweights or trim supply; misrouting inverts the sign of the intervention.",
+    "symptom": "Correct routing preserves symptom relief across phenotype transitions; misrouting converts a helpful lever into an aggravator exactly when the patient's state changes at a taper, switch or chronification milestone.",
+    "chain": [
+      "Assign the D2 occupancy/sensitivity state (blockade-dominated, supersensitivity-dominated, abruptly unblocked, remodelled)",
+      "Identify every pole of every lever in the programme and its sign in the assigned state",
+      "Route each lever to the pole whose sign is favourable in that state, using the state-specific direction-selection records",
+      "Re-assign state at every exposure transition (dose change, switch, taper milestone) and re-route",
+      "Flag any straight single-direction record that lacks the gating as invalid for cross-phenotype citation"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate (decision rule)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "State assignment is the weak link: D2 occupancy state is not directly measurable in routine care, surrogate probes are imperfect, and patients sit between idealised states, so the rule can manufacture false confidence in routing decisions that rest on a guess."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "In blockade-dominated acute states the rule prevents deploying counterweight-restoring or supply-trimming poles that belong to later states; the value is real but modest because acute routing is the least ambiguous case.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Tardive is where ungated records do the most damage: the 5-HT2A and A2A antagonism poles that help acutely are directionally wrong against supersensitive receptors, and the rule converts those potential -2 deployments into correctly routed ones, the same protection the union-rating rule provides for multi-arm burden.",
+      "caveat": "The rule's tardive value depends entirely on valid state assignment.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Withdrawal is the state-transition event the rule exists for: supersensitivity is revealed mid-taper while the record set built for the chronic-blockade state still points the old way; mandatory re-routing at taper milestones prevents sign-inverted deployments during the highest-lability window."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Chronic states are mixed and often subjective-dominant, where compartment-level gating (dorsal versus ventral) matters more than occupancy state; the rule helps but must be extended with compartment screens to bind here."
+    }
+  },
+  "interventions": [
+    {
+      "name": "State-assignment and pole-routing checklist applied at every exposure transition",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Corpus governance instrument, not a clinical device."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Records in this corpus with bidirectional poles (A2A, 5-HT2A, 5-HT2C, muscarinic, glycine-site) carry opposite-sign ratings across phenotypes, demonstrating that ungated straight records mislead in at least one state.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "internal corpus consistency analysis; mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.196Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "False confidence in state assignment: routing decisions inherit the error of the state probe, and a wrong assignment inverts every downstream pole choice.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Pair the rule with the pharmacodynamic challenge probes (A2A agonist probe, levodopa challenge, apomorphine GH test) rather than relying on exposure history alone."
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "a2a-direction-selection-by-d2-occupancy-state",
+      "type": "upstream_of",
+      "note": "A2A instance of the family rule.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "htr2a-direction-selection-by-tardive-substrate-state",
+      "type": "upstream_of",
+      "note": "5-HT2A instance of the family rule.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "htr2c-direction-selection-by-d2-occupancy-state",
+      "type": "upstream_of",
+      "note": "5-HT2C instance.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "cholinergic-direction-selection-by-phenotype-state",
+      "type": "upstream_of",
+      "note": "Muscarinic instance.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "nmda-glycine-site-direction-selection-by-state-and-window",
+      "type": "upstream_of",
+      "note": "Glycine-site instance.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "vmat2",
+      "type": "upstream_of",
+      "note": "VMAT2 state-gated direction selection is the supply-side instance.",
+      "confidence": 0.75
+    },
+    {
+      "slug": "multi-arm-worst-case-union-rating-rule",
+      "type": "compensates_for",
+      "note": "Complementary governance rules: the union rule bounds multi-arm burden, this rule bounds pole direction.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "serotonergic-da-disinhibition-supply-enlargement-arm",
+      "type": "upstream_of",
+      "note": "5-HT1B instance of the family rule (routing added per review contradiction #9): the supply-enlargement arm now covers the 1B terminal pole via its same_final_common_path edge to serotonin-ht1b-receptor-antagonism, and both 1B pole records cross-reference this rule; a dedicated htr1b-direction-selection-by-d2-occupancy-state record remains an open gap.",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "Assigned D2-state label with its evidentiary basis (occupancy estimate, challenge-probe response, exposure timeline)"
+  ],
+  "testable_predictions": [
+    "Records re-rated under the rule show reduced cross-phenotype sign contradictions versus their ungated versions",
+    "Challenge-probe-informed state assignment changes the routed pole in a measurable fraction of cases where exposure history alone was ambiguous"
+  ],
+  "open_questions": [
+    "What is the minimum sufficient state-assignment evidence package before the rule may be applied?",
+    "Should the rule extend to compartment-level gating (dorsal versus ventral) as a second axis?"
+  ],
+  "differential_notes": "Ratings rise where state transitions concentrate (tardive, withdrawal) because that is where ungated records invert sign; acute is least ambiguous (+1) and chronic needs compartment gating beyond occupancy state (+1). This record is the structural fix for the contested straight-record problem: it makes the gating that serotonin-ht2a-receptor-antagonism lacked an explicit, citable requirement.",
+  "provenance": {
+    "created_at": "2026-08-28T23:59:33.496Z",
+    "model": "glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p17",
+    "domain": "fix-contested-8._pf5uz-2",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-29T18:08:34.000Z",
+    "revision": 4,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "overnight-2-d2-direction-rule"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_state_gated_direction_selection_family_rule",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.52,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 15.5,
+    "translational_readiness": 0.8,
+    "discovery_value": 14.7,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+1 T+2 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+2 W+2 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.52 evid=0.05(mechanistic_inference) contra=0 => composite=15.5 translational=0.8 discovery=14.7"
+  },
+  "review_notes": [
+    "[run_20260829013538._dubpc] CONTRADICTION (medium): Three records give the 5-HT2A lever irreconcilable global signs without a shared gating record: `htr2a-gain-amplifier-family-rule` says antagonism relieves the amplified component across phenotypes; `htr2a-dependent-plasticity-permission` says continuous antagonism obstructs the plasticity repair tardive and chronic recovery depends on; `serotonergic-psychoplastogenic-5ht2a-agonism` proposes agonism for chronic entrenchment. The corpus's own family rule states that a bidirectional lever must be rated per-pole with a routing rule — the D2-state dimension has one (`htr2a-direction-selection-by-tardive-substrate-state`) but the gain-versus-plasticity dimension does not. -> Write a windowed-engagement direction rule for 5-HT2A (see gaps) that reconciles gain relief, plasticity permission and psychoplastogenic agonism on a state-by-window grid, and subordinate the three records to it.",
+    "[run_20260829013538._dubpc] CONTRADICTION (medium): The 5-HT1B lever has two opposite-pole records with no direction-selection rule: `ht1b-ht1d-terminal-autoreceptor-agonism` brakes serotonergic overflow (acute serotonergic akathisia), while `serotonin-ht1b-receptor-antagonism` lifts a serotonergic brake on dopamine terminals — a supply-enlargement direction. `serotonergic-da-disinhibition-supply-enlargement-arm` flags exactly this direction as tardive-hazardous for 5-HT2A/2C/3 but does not cover 1B, and the antagonism record carries no such gating. -> Extend `serotonergic-da-disinhibition-supply-enlargement-arm` to include the 5-HT1B terminal arm, or add an `htr1b-direction-selection-by-d2-occupancy-state` rule mirroring the 5-HT2C pattern.",
+    "[fix-contradictions-20260829] RESOLVED FOR 5-HT2A (review contradiction #6): the ungated gain-versus-plasticity dimension flagged for the 5-HT2A lever is now encoded in its instance record — htr2a-direction-selection-by-tardive-substrate-state was extended additively to carry the engagement-window × optimisation-target grid (gain relief / plasticity-permission preservation / psychoplastogenic agonism), and the three previously floating records (htr2a-gain-amplifier-family-rule, htr2a-dependent-plasticity-permission, serotonergic-psychoplastogenic-5ht2a-agonism) now carry downstream_of edges to it. The tension between gain relief and plasticity permission was adjudicated AS REAL and routed, not averaged. The 5-HT1B gap in the second note above remains open and was NOT touched by this pass (different contradiction, different owner). Provenance revision bumped 1 -> 2.",
+    "[overnight-2-d2-direction-rule] D2 partial agonism instance written: pathways/d2-partial-agonist-state-gated-direction-rule.json resolves the corpus's highest-severity straight-record contradiction (d2-partial-agonism-low-efficacy A+2/T+2/W+2 versus d2-partial-agonist-emergent-akathisia A-3/T-1/W-1) by routing both as poles of one state-gated lever (blockade-reference, tone-reference and reserve-amplified regimes plus a removal regime), with receptor-reserve-amplified-partial-agonist-efficacy as the inversion mechanism. The 5-HT1B gap in the second note above remains open and was NOT touched by this pass. Revision 2 -> 3.",
+    "[genfix_20260829180601] CONTRADICTION #9 RESOLVED FOR 5-HT1B (the gap the two notes above left open for this pass): fixed-as-inconsistency per the reviewer's first suggested fix - the supply-enlargement arm (serotonergic-da-disinhibition-supply-enlargement-arm) was extended to cover the 5-HT1B terminal instance (one_line, mechanism, targets, testable_predictions, same_final_common_path edge), and the antagonism pole (serotonin-ht1b-receptor-antagonism) now carries the tardive state-gating caveat naming this rule, with effect/confidence/rationale unchanged because its -1 already argued the hazard. The braking pole (ht1b-ht1d-terminal-autoreceptor-agonism) carries upstream_of/opposes_in_phenotype edges declaring the routing. This rule's lever list now names the 5-HT1B terminal lever. A dedicated htr1b-direction-selection-by-d2-occupancy-state record remains on the gap list (record creation was outside this pass's scope). No ratings changed on any of the four records; the per-pole ratings were already state-appropriate.",
+    "[run_20260829182601._tev6d] contest cleared: not re-flagged by latest review"
+  ]
+}

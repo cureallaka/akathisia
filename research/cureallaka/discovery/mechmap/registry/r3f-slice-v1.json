@@ -1,0 +1,102 @@
+{
+ "schema": "mechmap/r3-slice/v5",
+ "spec": "SPEC.md v1.16 §8 V-F; registry/review-p5o-2026-10-12.json P5O-D1 (repair part b); HANDOFF-2026-10-12.md P2",
+ "status": "REGISTERED (P5n T2 s1): written and committed before any request for these queries; `fetched` is added after the esearch",
+ "purpose": "a targeted R3 reading for the V-B links judging cannot repair: VB7 (adenosine A2A receptor to G-olf) and VB6's active-form step (DARPP-32 phosphorylated at Thr34 inhibits PP1). The text, not the target, decides: a link is repaired only when a cleared statement matches it under vb-v2",
+ "keeps": "r3-slice-v4.json's pipeline, unchanged in its rules: P3e's extractor (tools/panel/r3e_extract.mjs's configuration: openai/gpt-6.1-sol, reasoning effort medium, seed 20261081, prompt r3-extract-v1, maxTokens 16000), the firewall routing (side C, NO_RECORD, NO_ABSTRACT dropped, counted, never read), r3-resolution as store r3e resolves, readout table v5 and the place rules (tools/r3e_store.py Builder5), P3e's rendering (tools/r3e_gate.py Render3) and gate-v2's R3 clearance",
+ "selection": {
+  "queries": {
+   "Q-VB7": {
+    "link": "VB7",
+    "term": "(\"ADORA2A\"[tiab] OR \"adenosine A2A receptor\"[tiab] OR \"adenosine A2A receptors\"[tiab]) AND (\"Golf\"[tiab] OR \"G(olf)\"[tiab] OR \"GNAL\"[tiab] OR \"Galphaolf\"[tiab] OR \"Galpha(olf)\"[tiab])"
+   },
+   "Q-VB6": {
+    "link": "VB6",
+    "term": "(\"DARPP-32\"[tiab] OR \"PPP1R1B\"[tiab]) AND (\"Thr34\"[tiab] OR \"Thr-34\"[tiab] OR \"threonine 34\"[tiab] OR \"threonine-34\"[tiab]) AND (\"protein phosphatase-1\"[tiab] OR \"protein phosphatase 1\"[tiab] OR \"PP-1\"[tiab] OR \"PP1\"[tiab])"
+   }
+  },
+  "order": [
+   "Q-VB7",
+   "Q-VB6"
+  ],
+  "esearch": {
+   "db": "pubmed",
+   "retmax": 25,
+   "sort": "relevance",
+   "retmode": "json",
+   "url": "tools/r3_select.py esearch_url(term, 25)"
+  },
+  "take": "each query's first 25 PMIDs in relevance order; a PMID an earlier R3 store read is skipped and counted (read = sent to extraction by P3a, P3c or P3e: runs/P3{A,C,E}/selection.json, or holding a statement in store/r3, r3b, r3c, r3d or r3e); a PMID Q-VB7 already took is skipped in Q-VB6 and counted; then the kept PMIDs' PubMed records are fetched and routed as P3e routes them; the B-routed papers are extracted in query order, then relevance order",
+  "record": "runs/P5N/r3f/selection.json (ids, counts, routing, the esearch date; no text)",
+  "fetched": {
+   "Q-VB7": {
+    "retrieved": "2026-10-12",
+    "count": 15,
+    "pmids": [
+     "19666609",
+     "16818375",
+     "31559390",
+     "19245791",
+     "30336179",
+     "40909808",
+     "23303063",
+     "40902679",
+     "20639202",
+     "40943492",
+     "33714876",
+     "17869311",
+     "19158668",
+     "16750892",
+     "42059020"
+    ],
+    "pmids_sha256": "3f07d7e73b7ec7b8d16b20ee74e6185bd01693d255b052c7904f45f8ecdfd386"
+   },
+   "Q-VB6": {
+    "retrieved": "2026-10-12",
+    "count": 57,
+    "pmids": [
+     "33706939",
+     "26872373",
+     "14529709",
+     "14744247",
+     "22342812",
+     "30043390",
+     "15464122",
+     "10604473",
+     "16353915",
+     "10383649",
+     "19651774",
+     "21927600",
+     "16029214",
+     "12665799",
+     "12064480",
+     "19348873",
+     "19818513",
+     "19759531",
+     "21811441",
+     "15657149",
+     "25724082",
+     "18985320",
+     "2557337",
+     "18954090",
+     "12956723"
+    ],
+    "pmids_sha256": "ffdc22c993348e515770d41a5f262b608e6eac6659eec955c03b9b3049c4e9c3"
+   }
+  }
+ },
+ "store": {
+  "name": "store/r3f",
+  "inputs": "store/r3e carried over unchanged (every statement, entity and gate row) plus P5n's extractions built by store r3e's builder; a new statement whose stmt_id store r3e already holds is dropped (DUPLICATE) and store r3e's record kept"
+ },
+ "gate": {
+  "items": "every FINDING statement store r3f holds and store r3e does not, in stmt_id order",
+  "rule": "gate-v2.json R3: CLEARED only when J1 and J2, or J1 and seat S in J2's place on a J2 content-filter abstention, return SUPPORTED; no arbiter; abstentions never retried",
+  "driver": "tools/panel/panel-p5n.mjs --phase r3f"
+ },
+ "caps": {
+  "usd": "box A16: $5 for the whole V-B repair (T1 judging, this extraction and this judging), measured by runs/P5N/ledger.json plus runs/P5N/extractor-ledger.json",
+  "requests": "profile P5N (tools/panel/net_p5n.py): eutils.ncbi.nlm.nih.gov at most 200, www.ebi.ac.uk at most 100, rest.uniprot.org at most 50"
+ },
+ "never": "reading beyond these two queries; re-judging a statement that has a verdict; changing any rule of store r3e's pipeline"
+}

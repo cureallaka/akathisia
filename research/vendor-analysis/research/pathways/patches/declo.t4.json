@@ -1,0 +1,157 @@
+{
+ "patch_version": "1.0",
+ "compound": "Declozindol",
+ "revise": [
+  {
+   "target": "p13",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E6",
+   "reason": "The intended source was the TAK-994 phase 2 narcolepsy-type-1 trial (Dauvilliers et al., NEJM 2023), but the citation could not be verified by ID or exact title, so an E2 (human mechanistic) grade cannot be supported. Downgraded to inferred class-level hazard rather than retained as verified human evidence.",
+   "citations": []
+  },
+  {
+   "target": "p13",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Source unverifiable; edge now stands as an inferred chemotype-specific hepatic hazard for the OX2R-agonist class, not a cited finding.",
+   "citations": []
+  },
+  {
+   "target": "p13",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Oral Orexin Receptor 2 Agonist in Narcolepsy Type 1",
+     "year": 2023
+    }
+   ],
+   "to": [],
+   "reason": "No verifiable identifier or exact title match found; E6 + inferred:true permits empty citations with explanatory notes.",
+   "citations": []
+  },
+  {
+   "target": "p17",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E6",
+   "reason": "Same unverifiable TAK-994 NEJM 2023 source; the measured heart-rate finding cannot be asserted as E2 human mechanistic data without a verifiable citation. Downgraded to inferred OX2R-mediated cardiovascular effect.",
+   "citations": []
+  },
+  {
+   "target": "p17",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Source unverifiable; retained as an inferred class-level cardiovascular signal only.",
+   "citations": []
+  },
+  {
+   "target": "p17",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Oral Orexin Receptor 2 Agonist in Narcolepsy Type 1",
+     "year": 2023
+    }
+   ],
+   "to": [],
+   "reason": "No verifiable identifier or exact title match found; E6 + inferred:true permits empty citations with explanatory notes.",
+   "citations": []
+  },
+  {
+   "target": "p17",
+   "field": "quant",
+   "from": {
+    "metric": "mean 24h HR increase",
+    "value": 4.21,
+    "unit": "bpm",
+    "assay": "ambulatory monitoring (TAK-994 90 mg, day 5)",
+    "species": "human"
+   },
+   "to": null,
+   "reason": "A precise measured value cannot be carried on an inferred (E6) edge whose source is unverifiable; the quantitative claim is withdrawn while the directional OX2R→cardio signal is kept as inferred.",
+   "citations": []
+  },
+  {
+   "target": "e_net_ne",
+   "field": "condition.applies_when",
+   "from": "NET blockade",
+   "to": "acute NET blockade (single or short-term dosing)",
+   "reason": "Reconciles the opposite-sign conflict with p15 (chronic NET down-regulation lowering NE): acute blockade raises synaptic NE, chronic dosing partially reverses it via transporter down-regulation. Separating by time course resolves the contradiction.",
+   "citations": [
+    {
+     "id": "PMID:14744474",
+     "title": "Regulation of the Norepinephrine Transporter by Chronic Administration of Antidepressants",
+     "year": 2004
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_excite_tmn",
+   "e_net_ne",
+   "e_net_dapfc",
+   "e_tmn_wake",
+   "e_wake_eds",
+   "p2"
+  ],
+  "secondary": [
+   "e_placeholder",
+   "e_dec_net",
+   "e_dec_ox2r",
+   "e_ox2r_gq",
+   "e_gq_ca",
+   "e_ca_excite",
+   "p1",
+   "e_wake_insomnia",
+   "e_ox2r_urinary",
+   "p3",
+   "p4",
+   "p7",
+   "p9",
+   "p11",
+   "p14"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_net_ne",
+    "p15"
+   ],
+   "resolution": "Opposite signs on ne_syn separated by time course: acute NET blockade raises synaptic NE (e_net_ne, E3); chronic dosing down-regulates NET protein (p14/p15, feedback) partially lowering NE, i.e. pharmacodynamic tolerance. e_net_ne.condition.applies_when narrowed to 'acute'."
+  },
+  {
+   "edges": [
+    "e_net_dapfc",
+    "p7"
+   ],
+   "resolution": "Not a true contradiction: NET inhibition raises dopamine in prefrontal cortex (e_net_dapfc, +1, da_pfc node) while OX2R agonism inhibits dopamine-neuron firing in the VTA (p7, -1, pn_vta_da node). Different circuits, targets and nodes; region is specified in each edge, no sign change needed."
+  },
+  {
+   "edges": [
+    "e_ne_cardio",
+    "p17"
+   ],
+   "resolution": "Same cardio node, same direction (not opposed): a NET/NE-driven sympathomimetic pathway (e_ne_cardio, E6 inferred) and an OX2R-mediated effect (p17, now E6 inferred after citation could not be verified). Treated as two additive but currently unverified mechanisms converging on the same adverse node."
+  },
+  {
+   "edges": [
+    "e_wake_eds",
+    "e_wake_insomnia"
+   ],
+   "resolution": "Therapeutic-window duality on the wakefulness node, not a contradiction: the same wake-promoting action treats daytime EDS (e_wake_eds, E1) and, in excess/at night, manifests as insomnia (e_wake_insomnia, E1). Distinguished by applies_when (therapeutic daytime arousal vs excess/nocturnal arousal)."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

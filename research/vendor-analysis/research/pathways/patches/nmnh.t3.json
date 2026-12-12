@@ -1,0 +1,339 @@
+{
+ "patch_version": "1.0",
+ "compound": "Reduced nicotinamide mononucleotide (NMNH)",
+ "add_nodes": [
+  {
+   "id": "pn_oxidized_nmnh",
+   "label": "Oxidatively destroyed NMNH (pyridine chlorohydrins Py/X; ring-cleaved products)",
+   "layer": 1,
+   "kind": "metabolite",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "Irreversible degradation products of NMNH formed when the reduced pyridine ring is attacked by neutrophil-derived hypohalous acids or superoxide chains. First-pass miss: NMNH is chemically far MORE oxidant-labile than oxidized NMN+, a pharmacokinetic/efficacy liability especially in inflamed, neutrophil-rich, ischemic tissue (the AKI setting it is proposed to treat)."
+  },
+  {
+   "id": "pn_nmnhx",
+   "label": "NMNHX (hydrated NMNH)",
+   "layer": 1,
+   "kind": "metabolite",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hydration product analogous to NAD(P)HX/NRHX; detrimental to cofactor function. Asserted for NMNH only in a review (Migaud 2024, Nat Rev Mol Cell Biol); no primary NMNH-specific study, so added as inferred."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p15",
+   "source": "nmnh",
+   "target": "pn_oxidized_nmnh",
+   "type": "metabolized_to",
+   "sign": -1,
+   "quant": {
+    "metric": "rate constant of primary HOX reaction (pH 7.2)",
+    "value": "4.2e5 (HOCl); ~4e6 (HOBr); ~6.5e7 (HOI/I2)",
+    "unit": "M^-1 s^-1",
+    "assay": "stopped-flow / UV spectrophotometry, NMR of products",
+    "species": "chemical (cell-free)"
+   },
+   "selectivity": {
+    "fold": "many orders of magnitude",
+    "vs": "oxidized NMN+",
+    "note": "halogenation of the amide group of NMN+ is many orders of magnitude slower than oxidation of NMNH — the reduced form is the preferential oxidant target"
+   },
+   "condition": {
+    "applies_when": "presence of hypohalous acids / myeloperoxidase activity (inflammation, neutrophils)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "hypohalous acids HOCl/HOBr/HOI from the myeloperoxidase-H2O2-halide system; nonstereospecific electrophilic addition to the C5=C6 bond of the pyridine ring",
+   "evidence": {
+    "grade": "E4",
+    "species": "chemical/human-enzyme",
+    "system": "cell-free HOX and MPO/H2O2/Cl- systems",
+    "citations": [
+     {
+      "id": "PMID:10900148",
+      "title": "On the Irreversible Destruction of Reduced Nicotinamide Nucleotides by Hypohalous Acids",
+      "year": 2000
+     },
+     {
+      "id": "PMID:11358505",
+      "title": "Purification and structure of the major product obtained by reaction of NADPH and NMNH with the myeloperoxidase/hydrogen peroxide/chloride system",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Products (Py/X) are stable and inert to ascorbate/GSH, proposed as markers of hypohalous-acid inflammatory injury. Mechanistically important caveat for NMNH stability in oxidative/inflammatory environments."
+  },
+  {
+   "id": "p16",
+   "source": "nmnh",
+   "target": "pn_oxidized_nmnh",
+   "type": "metabolized_to",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "superoxide generation present (e.g., vanadate + NADPH, biomembranes)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "superoxide-initiated free-radical chain co-oxidation (SOD-inhibitable); requires a chain-initiating co-substrate such as NADPH",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat/chemical",
+    "system": "microsomes and biological membranes",
+    "citations": [
+     {
+      "id": "PMID:3021060",
+      "title": "The vanadate-stimulated oxidation of NAD(P)H by biomembranes is a superoxide-initiated free radical chain reaction",
+      "year": 1986
+     },
+     {
+      "id": "PMID:2837149",
+      "title": "Superoxide is responsible for the vanadate stimulation of NAD(P)H oxidation by biological membranes",
+      "year": 1988
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Microsomes did not oxidize NMNH alone but did so when NADPH was present; NMNH is co-oxidized in superoxide chains. A second oxidative-lability route distinct from the hypohalous-acid route (p15); links conceptually to the ROS node (pn_ros)."
+  },
+  {
+   "id": "p17",
+   "source": "nmnh",
+   "target": "pn_nmnhx",
+   "type": "metabolized_to",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "nonenzymatic hydration",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "nonenzymatic hydration of the dihydronicotinamide ring (analogous to NAD(P)HX; normally repaired by NAXD/NAXE)",
+   "evidence": {
+    "grade": "E6",
+    "species": "none (inferred)",
+    "system": "structural analogy to NAD(P)HX/NRHX; review assertion",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Migaud 2024 (Nat Rev Mol Cell Biol, review — not primary) states NMNH, like NADH/NADPH/NRH, can become hydrated to a detrimental derivative; no primary NMNH study, so graded E6/inferred per rule."
+  },
+  {
+   "id": "p18",
+   "source": "nadh",
+   "target": "nmnh",
+   "type": "metabolized_to",
+   "sign": 1,
+   "quant": {
+    "metric": "Km (NADH) for NUDT12",
+    "value": "11",
+    "unit": "µM",
+    "assay": "recombinant enzyme hydrolysis",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": "~20",
+    "vs": "NAD+",
+    "note": "NUDT12 hydrolyzes reduced NAD(P)H ~20-fold more efficiently than oxidized NAD+; NUDT13 is mitochondrial, NUDT12 peroxisomal"
+   },
+   "condition": {
+    "applies_when": "endogenous Nudix-mediated NAD(P)H turnover",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Nudix NADH diphosphatases NUDT12 (peroxisomal) and NUDT13 (mitochondrial): NAD(P)H -> NMNH + AMP/2',5'-ADP",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "recombinant NUDT12 (insect-cell expressed)",
+    "citations": [
+     {
+      "id": "PMID:12790796",
+      "title": "Mammalian NADH Diphosphatases of the Nudix Family: Cloning and Characterization of the Human Peroxisomal NUDT12 Protein",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Establishes NMNH as a genuine ENDOGENOUS metabolite (not merely a synthetic xenobiotic): mammalian Nudix hydrolases cleave NADH to NMNH + AMP, so exogenous NMNH plugs into a pre-existing pool. Marked feedback:true because the source (NADH, L4) is downstream of the compound node (L0)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "nmnh",
+   "field": "notes",
+   "from": "Reduced form of NMN; chemically synthesized in Zapata-Pérez 2021 and Liu 2021; acid-labile in vitro.",
+   "to": "Reduced form of NMN; chemically synthesized in Zapata-Pérez 2021 and Liu 2021; acid-labile AND oxidation-labile in vitro (destroyed by hypohalous acids/MPO and superoxide chains, far faster than oxidized NMN+). Also an endogenous metabolite: mammalian Nudix hydrolases NUDT12/NUDT13 cleave NAD(P)H to NMNH + AMP.",
+   "reason": "Third-pass papers establish both marked oxidative lability and an endogenous enzymatic source of NMNH.",
+   "citations": [
+    {
+     "id": "PMID:10900148",
+     "title": "On the Irreversible Destruction of Reduced Nicotinamide Nucleotides by Hypohalous Acids",
+     "year": 2000
+    },
+    {
+     "id": "PMID:12790796",
+     "title": "Mammalian NADH Diphosphatases of the Nudix Family: Cloning and Characterization of the Human Peroxisomal NUDT12 Protein",
+     "year": 2003
+    }
+   ]
+  },
+  {
+   "target": "nmnh",
+   "field": "identity_status",
+   "from": "verified",
+   "to": "verified",
+   "reason": "No change to status, but identity is reinforced: ab initio conformer analysis (PMID:36524597) and electrochemical characterization (PMID:237038) confirm NMNH is the reduced β-nicotinamide ribonucleotide (dihydropyridine). Recorded for completeness.",
+   "citations": [
+    {
+     "id": "PMID:36524597",
+     "title": "Ab Initio Studies of NMNH(2-) Conformers in Water-Methanol Solutions: Comparative Analysis of the Biexponential Fluorescence Signals for NMNH(2-) and NADH",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior 'no in-silico/docking studies of NMNH' negative",
+   "detail": "That earlier negative is partially WRONG. Computational studies of NMNH do exist: ab initio conformer/fluorescence modeling (PMID:36524597) and binding-conformation refinement of NMNH as a biomimetic cofactor for cytochrome P450 BM3 (PMID:35423749). However, NONE is a docking study against a human pharmacological/receptor target — they are biophysical/enzyme-engineering, so the substantive negative (no target-pharmacology docking) still holds."
+  },
+  {
+   "topic": "Neurotransmitter synthesis/degradation enzymes, hormones, receptor/channel pharmacology",
+   "detail": "None of the 14 third-pass papers touch tyrosine hydroxylase, MAO, COMT, ChAT, GAD, transmitter or hormone levels, or any receptor/channel/transporter affinity for NMNH. Prior negatives stand — these papers are redox chemistry, industrial biocatalysis, and Nudix-enzyme characterization."
+  },
+  {
+   "topic": "Human trials / neuropsychiatric endpoints",
+   "detail": "No human studies, and no reward/anhedonia, mood, sleep, compulsivity, or EPS/akathisia/dyskinesia data for NMNH in any of the 14 papers. Prior negatives stand."
+  },
+  {
+   "topic": "Papers rejected as off-compound",
+   "detail": "PMID:10527939 (MPO chlorinating activity of NADPH), PMID:9355754 (15-lipoxygenase co-oxidation of NADH/NADPH), and PMID:8882715 (NADPH-dependent ubiquinone reductase) concern NADH/NADPH, not NMNH, and do not transfer. PMID:9099558 is an abbreviation collision ('NMNH' = noise-masked normal-hearing, audiology) and is irrelevant."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "10900148",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct NMNH data: HOCl/HOBr/HOI irreversibly destroy NMNH via C5=C6 addition, far faster than NMN+ amide halogenation. Supports new oxidative-degradation edge p15 (E4)."
+  },
+  {
+   "pmid": "36524597",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Ab initio conformer/fluorescence study — confirms identity/structure of NMNH only; no biological mechanism edge. Used to correct the prior in-silico negative."
+  },
+  {
+   "pmid": "35423749",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Industrial engineering of NMNH as a biomimetic P450 BM3 electron-donor cofactor plus computational binding refinement; not human/biological pharmacology and not transferable. Used only to correct the in-silico negative."
+  },
+  {
+   "pmid": "37082214",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Protein engineering of (microbial) NADH pyrophosphatase to PRODUCE NMNH industrially; corroborates the NADH->NMNH reaction but is not biological mechanism. Endogenous mammalian version is captured via PMID:12790796 instead."
+  },
+  {
+   "pmid": "3021060",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Shows NMNH is co-oxidized in superoxide-initiated free-radical chains (not oxidized alone without NADPH). Supports new edge p16 (E4)."
+  },
+  {
+   "pmid": "11358505",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "MPO/H2O2/Cl- system modifies the nicotinamide ring of NMNH, not yielding the oxidized nucleotide. Supports hypohalous-acid degradation edge p15 (E4)."
+  },
+  {
+   "pmid": "2837149",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Superoxide (SOD-inhibitable) drives co-oxidation of NMNH. Supports superoxide-chain degradation edge p16 (E4)."
+  },
+  {
+   "pmid": "237038",
+   "used": false,
+   "access": "title_only",
+   "reason": "1975 electrochemical oxidation of dihydropyridine nucleotides including NMNH — pure redox/identity property, no biological mechanism; noted only as identity support."
+  },
+  {
+   "pmid": "9099558",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Abbreviation collision: 'NMNH' here means noise-masked normal-hearing (audiology/cochlear implants). Entirely irrelevant to the compound."
+  },
+  {
+   "pmid": "39384939",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "In vitro synthetic enzymatic regeneration of NMNH from NMN+ for biocatalysis; industrial chemistry, no biological mechanism."
+  },
+  {
+   "pmid": "10527939",
+   "used": false,
+   "access": "title_only",
+   "reason": "Concerns NADPH (a different compound) as co-substrate for MPO chlorinating activity; does not establish an NMNH result."
+  },
+  {
+   "pmid": "9355754",
+   "used": false,
+   "access": "title_only",
+   "reason": "Co-oxidation of NADH/NADPH by 15-lipoxygenase — other compounds, not NMNH; results do not transfer."
+  },
+  {
+   "pmid": "8882715",
+   "used": false,
+   "access": "title_only",
+   "reason": "NADPH-dependent ubiquinone reductase characterization — other compound (NADPH), not NMNH."
+  },
+  {
+   "pmid": "12790796",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Human peroxisomal NUDT12 efficiently hydrolyzes NAD(P)H to NMNH + AMP (Km NADH 11 µM, ~20x preference over NAD+), establishing an endogenous enzymatic source of NMNH. Supports new edge p18 (E4)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

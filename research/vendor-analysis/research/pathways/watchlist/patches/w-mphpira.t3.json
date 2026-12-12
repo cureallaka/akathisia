@@ -1,0 +1,200 @@
+{
+ "patch_version": "1.0",
+ "compound": "Methylphenylpiracetam",
+ "add_nodes": [
+  {
+   "id": "pn_mbp_protein_expression",
+   "label": "Myelin basic protein (MBP) expression",
+   "layer": 6,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Protein-expression endpoint measured by flow cytometry in human skin mesenchymal stem cell-derived Schwann cell-like cells. E1R increased this endpoint. This node does not represent MBP binding, proven transcriptional activation, increased synthesis rate, or functional myelin formation.[19]"
+  },
+  {
+   "id": "pn_skin_msc_derived_sc_lcs",
+   "label": "Human skin mesenchymal stem cell-derived Schwann cell-like cells",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Cultured human skin MSC-derived Schwann cell-like cells, abbreviated SC-lcs in the paper. They must not be equated with demonstrated functionally myelinating Schwann cells or CNS oligodendrocytes.[19]"
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p9",
+   "source": "compound",
+   "target": "pn_mbp_protein_expression",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": {
+    "metric": "Change in MBP protein expression",
+    "value": null,
+    "unit": null,
+    "assay": "MBP flow cytometry",
+    "species": "Homo sapiens"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "E1R exposure in cultured human skin MSC-derived Schwann cell-like cells under the study's differentiation conditions; treatment concentration, duration, and complete treatment matrix were not recovered.",
+    "route": "in vitro culture exposure",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "Homo sapiens",
+    "system": "Human skin MSC-derived Schwann cell-like cells; MBP protein-expression assessment by flow cytometry",
+    "citations": [
+     {
+      "id": "PMID:28455697",
+      "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.8,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "The independently retrieved abstract explicitly attributes increased MBP expression to E1R as well as PRE-084 and specifies flow cytometry for the ligand-associated MBP endpoint. E1R-specific magnitude, statistical significance, concentration, treatment duration, and flow-cytometric reporting metric were not recoverable. The reported 3 μM concentration belongs to NE-100, not E1R. Human-derived cell culture warrants E4, not E2. The direct compound-to-expression edge leaves the intervening mechanism unresolved rather than asserting proven SIGMAR1 mediation.[19]"
+  },
+  {
+   "id": "p10",
+   "source": "pn_mbp_protein_expression",
+   "target": "pn_skin_msc_derived_sc_lcs",
+   "type": "component_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Localization of the E1R-associated MBP protein-expression endpoint to the cultured SC-lc population.",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "Homo sapiens",
+    "system": "Human skin MSC-derived Schwann cell-like cells",
+    "citations": [
+     {
+      "id": "PMID:28455697",
+      "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Contextual localization edge, not evidence that MBP elevation causes lineage conversion, axon ensheathment, functional myelination, nerve regeneration, or clinical benefit.[19]"
+  }
+ ],
+ "revise": [
+  {
+   "target": "searched_not_found",
+   "field": "[0].detail",
+   "from": "Searched the medical-literature database using E1R, methylphenylpiracetam, methyl phenylpiracetam, the stereochemical chemical name, and expression/transcript/protein/BDNF/CREB/ERK/AKT/GABA-receptor terms. No E1R-induced expression result was verified. The new molecular edges are explicitly E6 hypotheses based on another modulator, not newly discovered E1R measurements.",
+   "to": "Correction: the earlier search missed a direct E1R-associated protein-expression result. PMID:28455697 reports increased MBP expression measured by flow cytometry in human skin MSC-derived Schwann cell-like cells. This supports the new E4 edge p9. It does not establish E1R-induced MBP transcript changes or validate the earlier BDNF/GSK3β hypotheses. BDNF secretion was also assessed, but the retrieved abstract provides only an aggregate tendency for the tested sigma-1 ligands, without a resolved E1R-specific effect.[19]",
+   "reason": "The previous blanket negative for E1R expression effects is contradicted by an independently retrieved primary-study abstract.[19]",
+   "citations": [
+    {
+     "id": "PMID:28455697",
+     "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "searched_not_found",
+   "field": "[1].detail",
+   "from": "Searches included translated-journal names Bulletin of Experimental Biology and Medicine, Advances in Gerontology, and Neuroscience and Behavioral Physiology, together with Latvian/Russian pharmacology terms and compound aliases. No additional compound-specific expression, endocrine, docking, or human-treatment report was retrieved. This was an indexed-literature search, not an exhaustive manual search of Russian-language archives or eLIBRARY.",
+   "to": "The earlier regional-literature search was incomplete: a compound-specific E1R protein-expression study was missed and is now retrieved as PMID:28455697 in Molecular Neurobiology. This paper does not supply an endocrine, docking, or human-treatment result and is not a publication in the three named translated journals. The earlier search was an indexed-literature search, not an exhaustive manual search of Russian-language archives or eLIBRARY.[19]",
+   "reason": "Correct the broad negative without incorrectly claiming that this paper appeared in one of the specifically named translated journals.[19]",
+   "citations": [
+    {
+     "id": "PMID:28455697",
+     "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "p4",
+   "field": "condition.applies_when",
+   "from": "Hypothesized E1R response during sustained sigma-1 positive modulation in a stress-associated state; no E1R expression experiment verified.",
+   "to": "Hypothesized E1R-associated increase in BDNF protein abundance during sustained sigma-1 positive modulation in a stress-associated state. PMID:28455697 establishes an E1R-associated MBP expression result, but its aggregate BDNF-secretion statement does not establish this BDNF-abundance hypothesis.[19]",
+   "reason": "Remove the now-incorrect blanket statement that no E1R expression experiment was verified. The BDNF hypothesis remains E6; a different protein endpoint and an unresolved secretion tendency do not upgrade it.[19]",
+   "citations": [
+    {
+     "id": "PMID:28455697",
+     "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "target": "pn_bdnf_expression",
+   "field": "notes",
+   "from": "The identifier denotes the human reference gene; the relevant precedent measured hippocampal BDNF protein in mice treated with SOMCL-668, not E1R. This node does not assert that E1R increases BDNF transcription, translation, secretion, or protein abundance.[191][194]",
+   "to": "This node remains a hypothesis, not a demonstrated E1R-induced BDNF expression effect. PMID:28455697 included E1R among the tested ligands and assessed BDNF secretion by ELISA, but the retrieved abstract reports only an aggregate tendency for sigma-1 ligands. It does not resolve the E1R-specific magnitude, statistical significance, or direction separately. Secretion must not be relabeled transcription, translation, or intracellular protein abundance. The new MBP result does not validate an E1R BDNF/GSK3β cascade.[19]",
+   "reason": "Acknowledge that a relevant E1R-containing cellular experiment exists while distinguishing the measured secretion endpoint from the existing expression hypothesis.[19]",
+   "citations": [
+    {
+     "id": "PMID:28455697",
+     "title": "The Differentiation of Skin Mesenchymal Stem Cells Towards a Schwann Cell Phenotype: Impact of Sigma-1 Receptor Activation",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Full-text experimental detail and E1R-specific quantification",
+   "detail": "Retrieved the indexed primary-study abstract and verified PMID, title, journal year, and DOI 10.1007/s12035-017-0511-9. Targeted retrieval did not provide the full text or recover E1R concentration, exposure duration, controls, donor/sample counts, effect size, statistical significance, or the complete treatment matrix. These remain unknown rather than negative findings.[19]"
+  },
+  {
+   "topic": "E1R-specific transcriptional or synthesis effects",
+   "detail": "The abstract's RT-PCR comparisons characterize MSC-to-SC-lc differentiation. They do not separately attribute MBP/S100b upregulation, p75NTR/Integrin-4α downregulation, or other transcript changes to E1R. The ligand-associated MBP endpoint is flow cytometry. No E1R-specific transcriptional mechanism, synthesis rate, or protein-degradation mechanism was recovered.[19]"
+  },
+  {
+   "topic": "Resolved E1R-specific BDNF effect",
+   "detail": "BDNF secretion was measured by ELISA, so it was investigated rather than unexamined. However, the retrieved abstract describes only a tendency for sigma-1 ligands collectively. It does not justify assigning E1R a definite positive effect, a zero effect, or a statistically nonsignificant effect without ligand-specific results.[19]"
+  },
+  {
+   "topic": "Demonstrated SIGMAR1 mediation of E1R-associated MBP expression",
+   "detail": "The abstract reports MBP inhibition with NE-100 separately. It does not document E1R-plus-NE-100 blockade, SIGMAR1 deletion or knockdown, or a resolved downstream signaling pathway for the E1R MBP response. NE-100's concentration and effects were not transferred to E1R, and no new receptor-to-MBP mechanistic edge was asserted.[19]"
+  },
+  {
+   "topic": "Functional myelination and therapeutic outcomes",
+   "detail": "No E1R-specific axon ensheathment, compact-myelin formation, conduction recovery, in vivo remyelination, nerve-regeneration outcome, or human therapeutic result was documented in the retrieved abstract. Their absence from the accessible abstract does not prove that every possible functional assay was absent from the unavailable full text. The graph therefore stops at the measured protein-expression endpoint and its cell context.[19]"
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "28455697",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Independently retrieved the indexed primary-study abstract; full text was not recovered. It supports a new E4 E1R-to-MBP-protein-expression edge and its human SC-lc context, correcting the earlier blanket expression-search negative. It does not establish E1R-specific transcript changes, a resolved BDNF effect, direct MBP binding, a defined SIGMAR1-to-MBP cascade, functional myelination, or clinical efficacy.[19]"
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

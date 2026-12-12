@@ -1,0 +1,24 @@
+{
+  "schema": "mechmap/nulls/v1",
+  "spec": "SPEC.md §7.4",
+  "status": "DRAFT (P0)",
+  "N1": {
+    "name": "degree-preserving rewiring",
+    "method": "repeated double-edge swaps restricted to edges of the same (source level, target level, relation sign class); each network gets 10 x edges successful swaps",
+    "networks": 1000,
+    "seed": 20261004
+  },
+  "N2": {
+    "name": "label permutation",
+    "method": "shuffle the cause / treatment / control labels among perturbations, within bins of engaged-target count (1, 2-3, 4-7, 8+)",
+    "permutations": 1000,
+    "seed": 20261005
+  },
+  "N3": {
+    "name": "study-volume matching",
+    "method": "for each candidate entity, compare its statistic with entities of the same kind whose PubMed record counts lie within +/-0.25 log10 units (at least 20 comparators, else widen in 0.05 steps and record the width)",
+    "count_source": "PubMed esearch count of the entity's preferred label and registered aliases, fetched once per run and cached",
+    "seed": 20261006
+  },
+  "statistic": "the explanation-vector components of SPEC §7.3 are recomputed on every null network; percentiles are reported per component, never combined"
+}

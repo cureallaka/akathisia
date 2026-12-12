@@ -1,0 +1,27 @@
+{
+ "schema": "mechmap/r3-resolution/v3",
+ "spec": "SPEC.md §5.1 R3 and §17 (v1.8); registry/review-p3c-2026-10-08.json P3C-D1 and P3C-D2",
+ "status": "DRAFT (P3d): registered in P3D-R3 before any model call",
+ "keeps": "r3-resolution-v2.json and r3-slice-v2.json's three fixes, unchanged; v3 adds four place rules, run only on place mentions v2 left UNRESOLVED or AMBIGUOUS",
+ "place_rules": [
+  {
+   "id": "LIST_SPLIT",
+   "rule": "a place naming two or more regions or cell populations, joined by commas, 'and', 'or' or '/', splits into one statement per listed place; each part is resolved by v2's place lookups; a part that does not resolve drops only its own statement (counted). Each split statement keeps the parent's stmt_id with a suffix (:p1, :p2, …) in listed order",
+   "example": "'caudate-putamen, nucleus accumbens, islands of Calleja, and olfactory tubercle' gives four statements"
+  },
+  {
+   "id": "POPULATION_IN_REGION",
+   "rule": "a place naming a cell population together with its region ('NAc MSNs', 'nucleus accumbens medium spiny neurons', 'striatal neurons', 'substantia nigra zona compacta neurones') resolves to the cell population by v2's cell-population lookups (neuron_at_region for a bare 'neurons'), and the region resolves into context.region; if either part fails, the place stays UNRESOLVED"
+  },
+  {
+   "id": "WHOLE_BRAIN",
+   "rule": "'brain', 'whole brain', '<species> brain' and 'brain regions' resolve to brain UBERON:0000955 (a coarse place, L4)"
+  },
+  {
+   "id": "SLICE_OF_REGION",
+   "rule": "'<region> slices', '<region adjective> slices' and 'slices of <region>' resolve to that region; context.system records EX_VIVO when the vocabulary has it, otherwise the statement keeps its system value. Cultures, cell lines, terminals and processes stay UNRESOLVED as v2 classes them"
+  }
+ ],
+ "checks": "every id is read from v2's tables or OLS4 as v2 reads them; a split or a context region never invents an id",
+ "carry_over": "every store r3c statement whose places v2 resolved reappears in store r3d with the same stmt_id and projected record"
+}

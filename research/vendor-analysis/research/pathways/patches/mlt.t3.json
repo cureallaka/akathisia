@@ -1,0 +1,584 @@
+{
+ "patch_version": "1.0",
+ "compound": "Melatonin",
+ "add_nodes": [
+  {
+   "id": "pn_recept_reg",
+   "label": "MT1/MT2 receptor desensitization & differential withdrawal regulation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Prolonged exposure mimicking the nocturnal peak (400 pM, 8 h) and subsequent withdrawal differentially regulate hMT1 vs hMT2 expression and function in CHO cells; mechanistic basis for tolerance/desensitization. No clinical rebound-insomnia or discontinuation syndrome documented in humans."
+  },
+  {
+   "id": "pn_cognition",
+   "label": "Cognitive / memory protection (sleep deprivation, amnesia models)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Preclinical restoration of spatial/encoding memory in sleep-deprivation and scopolamine-amnesia models via redox/autophagy, NF-κB inhibition and cholinergic restoration. Time-dependent: protective when given after, not before, the insult in one model."
+  },
+  {
+   "id": "pn_bdnf",
+   "label": "BDNF (brain-derived neurotrophic factor)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "UniProt:P23560",
+   "xrefs": {
+    "HGNC": "BDNF"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Melatonin upregulates BDNF expression; implicated in withdrawal, mood and neuroprotective effects."
+  },
+  {
+   "id": "pn_cannabis_wd",
+   "label": "Cannabis (THC) withdrawal amelioration",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical only; melatonin attenuated rimonabant-precipitated THC withdrawal behaviors (stereotypy, ambulation, inactivity) in dependent mice, with BDNF/dopamine involvement."
+  },
+  {
+   "id": "pn_cholestasis",
+   "label": "Cholestatic liver disease",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005574",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Preclinical: melatonin reduced inflammation/fibrosis in a cholestatic-liver model, downregulating MMP9 and upregulating EGFR/AKT/p-AKT; network-pharmacology + docking supported. Distinct from NAFLD node."
+  },
+  {
+   "id": "pn_epigenetic",
+   "label": "DNA methylation / epigenetic modulation of gene expression",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Placeholder for epigenetic action: maternal melatonin modulated placental DNA methylation and gene expression in nutrient-restricted cattle. Kind approximated (no 'epigenetic_mark' kind in schema)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p50",
+   "source": "n_mlt",
+   "target": "pn_recept_reg",
+   "type": "causes",
+   "sign": 0,
+   "quant": {
+    "metric": "exposure mimicking nocturnal peak",
+    "value": "400 pM x 8 h",
+    "unit": "concentration x duration",
+    "assay": "CHO-hMT1/hMT2 binding & function after exposure/withdrawal",
+    "species": "human recombinant"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "hMT1 and hMT2 regulated differentially"
+   },
+   "condition": {
+    "applies_when": "prolonged exposure then withdrawal",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "CHO cells",
+    "citations": [
+     {
+      "id": "PMID:12628486",
+      "title": "Melatonin differentially modulates the expression and function of the hMT1 and hMT2 melatonin receptors upon prolonged withdrawal",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Directly supports the chronic-dosing/desensitization gap flagged in the prior searched_not_found."
+  },
+  {
+   "id": "p51",
+   "source": "pn_recept_reg",
+   "target": "n_mt2",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "MT1",
+    "note": "MT2 preferentially desensitized/downregulated; MT1 differentially (can paradoxically recover/upregulate) on withdrawal"
+   },
+   "condition": {
+    "applies_when": "prolonged exposure/withdrawal",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "CHO cells",
+    "citations": [
+     {
+      "id": "PMID:12628486",
+      "title": "Melatonin differentially modulates the expression and function of the hMT1 and hMT2 melatonin receptors upon prolonged withdrawal",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Feedback edge (L7→L2): receptor-level adaptation reduces MT2 responsiveness."
+  },
+  {
+   "id": "p52",
+   "source": "n_antiox",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "administered after sleep-deprivation insult (not pre-treatment)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "mitochondrial redox homeostasis → autophagy-flux normalization → synapse preservation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "chronic sleep-deprivation model",
+    "citations": [
+     {
+      "id": "PMID:39396581",
+      "title": "Melatonin ameliorates chronic sleep deprivation against memory encoding vulnerability: Involvement of synapse regulation via the mitochondrial-dependent redox homeostasis-induced autophagy inhibition",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Timing-dependent (paradoxical): no benefit as pre-treatment — relevant to the time-dependent-effects gap."
+  },
+  {
+   "id": "p53",
+   "source": "pn_nfkb",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute sleep deprivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NF-κB-pathway inhibition + reduced oxidative stress",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "acute sleep-deprivation model (PDTC comparator)",
+    "citations": [
+     {
+      "id": "PMID:41079404",
+      "title": "The role of melatonin in affecting cognitive dysfunction in acute sleep deprivation mice through the nuclear factor kappaB pathway and oxidative stress",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links existing NF-κB node to the cognitive phenotype; dose-dependent (low vs high dose tested)."
+  },
+  {
+   "id": "p54",
+   "source": "n_mlt",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "scopolamine-induced amnesia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "restoration of cholinergic (ACh/ChAT) function",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "scopolamine amnesia model",
+    "citations": [
+     {
+      "id": "PMID:28901737",
+      "title": "Melatonin Improves Cognitive Deficits via Restoration of Cholinergic Dysfunction in a Mouse Model of Scopolamine-Induced Amnesia",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Cholinergic arm of cognitive protection."
+  },
+  {
+   "id": "p55",
+   "source": "n_mlt",
+   "target": "pn_bdnf",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "THC-dependent mice",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "cannabis-withdrawal model",
+    "citations": [
+     {
+      "id": "PMID:38491827",
+      "title": "Attenuation of cannabis withdrawal symptoms by Prosopis farcta extract, its luteolin and melatonin in mice: Involvement of brain-derived neurotrophic factor and dopamine",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Melatonin arm tested separately from the plant extract/luteolin; only melatonin result counted."
+  },
+  {
+   "id": "p56",
+   "source": "n_mlt",
+   "target": "pn_cannabis_wd",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "rimonabant-precipitated THC withdrawal",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "BDNF upregulation + dopaminergic modulation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "THC-dependence model",
+    "citations": [
+     {
+      "id": "PMID:38491827",
+      "title": "Attenuation of cannabis withdrawal symptoms by Prosopis farcta extract, its luteolin and melatonin in mice: Involvement of brain-derived neurotrophic factor and dopamine",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [
+    "pn_bdnf"
+   ],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced stereotypy/ambulation/inactivity; preclinical only, no human data."
+  },
+  {
+   "id": "p57",
+   "source": "n_mlt",
+   "target": "pn_mmp9",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cholestatic liver injury in vivo",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "network-pharmacology/docking-predicted target; in vivo expression downregulation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "cholestatic liver model + molecular docking",
+    "citations": [
+     {
+      "id": "PMID:41758906",
+      "title": "Evaluation of the mechanism underlying melatonin action in cholestatic liver disease treatment via network pharmacology, molecular docking, and in vivo experiments",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Complements the direct active-site MMP9-inhibition edge (p10) with in vivo expression-level evidence."
+  },
+  {
+   "id": "p58",
+   "source": "n_mlt",
+   "target": "pn_cholestasis",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical cholestatic liver disease",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MMP9 downregulation + EGFR/AKT/p-AKT upregulation; anti-inflammatory/anti-fibrotic",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "cholestatic liver model",
+    "citations": [
+     {
+      "id": "PMID:41758906",
+      "title": "Evaluation of the mechanism underlying melatonin action in cholestatic liver disease treatment via network pharmacology, molecular docking, and in vivo experiments",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Animal/in-silico only; no human cholestasis trial."
+  },
+  {
+   "id": "p59",
+   "source": "n_mlt",
+   "target": "pn_epigenetic",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "maternal supplementation, nutrient-restricted pregnancy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "placental DNA methylation remodeling → altered gene expression",
+   "evidence": {
+    "grade": "E3",
+    "species": "cattle (bovine)",
+    "system": "placental tissue",
+    "citations": [
+     {
+      "id": "PMID:41373546",
+      "title": "Maternal Melatonin Supplementation Modulates Placental DNA Methylation and Gene Expression in Nutrient-Restricted Cattle",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Addresses the epigenetic-effect gap; single large-animal study, direction gene-specific."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p30",
+   "field": "evidence.citations",
+   "from": "[{\"id\": null, \"title\": \"Melatonin and anesthesia: a clinical perspective\", \"year\": 2006}]",
+   "to": "[{\"id\": null, \"title\": \"Melatonin and anesthesia: a clinical perspective\", \"year\": 2006}, {\"id\": \"PMID:16376525\", \"title\": \"Effects of melatonin and agomelatine in anxiety-related procedures in rats: interaction with diazepam\", \"year\": 2006}]",
+   "reason": "Adds a primary animal study showing melatonin's anxiolytic effect across four paradigms and its interaction with diazepam, reinforcing the GABA-A-mediated anxiolysis edge. Only the melatonin (not agomelatine) arm counted.",
+   "citations": [
+    {
+     "id": "PMID:16376525",
+     "title": "Effects of melatonin and agomelatine in anxiety-related procedures in rats: interaction with diazepam",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "p31",
+   "field": "notes",
+   "from": "Comparable to benzodiazepines; moderate certainty.",
+   "to": "Comparable to benzodiazepines; moderate certainty. Pediatric RCT evidence added: melatonin premedication in children is anxiolytic without the cognitive/behavioral impairment seen with midazolam.",
+   "reason": "Pediatric double-blind placebo-controlled premedication trial extends the preoperative-anxiety indication to children.",
+   "citations": [
+    {
+     "id": "PMID:15852991",
+     "title": "Melatonin vs. midazolam premedication in children: a double-blind, placebo-controlled study",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "e50",
+   "field": "notes",
+   "from": "Strongest evidence base of the indications.",
+   "to": "Strongest evidence base of the indications. Pediatric long-term effectiveness supported: sustained benefit of melatonin in children with treatment-resistant circadian-rhythm sleep disorders (prospective long-term follow-up, E2).",
+   "reason": "Adds pediatric long-term effectiveness data for circadian-rhythm sleep disorders.",
+   "citations": [
+    {
+     "id": "PMID:17910603",
+     "title": "Long-term effectiveness outcome of melatonin therapy in children with treatment-resistant circadian rhythm sleep disorders",
+     "year": 2007
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Chronic receptor downregulation / withdrawal regulation (prior negative, now CORRECTED)",
+   "detail": "Previously reported no citable primary source was incorporated for chronic desensitization/withdrawal; PMID:12628486 (CHO-hMT1/hMT2, 400 pM x 8 h then withdrawal) is now added as edges p50/p51. A clinical rebound-insomnia or discontinuation syndrome remains undocumented."
+  },
+  {
+   "topic": "Melatonin as diabetes treatment via pineal synthesis (PMID:19695268)",
+   "detail": "Title-only paper reports DECREASED endogenous pineal melatonin synthesis in Goto-Kakizaki type-2-diabetic rats — a disease→hormone association, not an action of exogenous melatonin; no edge added (does not establish a compound-action pathway)."
+  },
+  {
+   "topic": "Melatonin and sleep/inflammation in chronic renal failure (PMID:26271951)",
+   "detail": "Observational analysis of endogenous melatonin rhythm, cytokines and sleep in CRF patients; no melatonin intervention and causal direction unestablished — rejected as mechanism evidence for the compound."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:38491827",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal study (E3) in which melatonin was a discrete treatment arm attenuating THC withdrawal via BDNF upregulation and dopamine; supports new nodes pn_cannabis_wd, pn_bdnf and edges p55/p56. Plant-extract/luteolin arms excluded as non-transferable."
+  },
+  {
+   "pmid": "PMID:12628486",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human recombinant (CHO) mechanistic study (E4) of differential hMT1/hMT2 expression and function after prolonged melatonin exposure and withdrawal; fills the previously unmet desensitization/tolerance gap (edges p50/p51) and corrects a prior searched_not_found entry."
+  },
+  {
+   "pmid": "PMID:15852991",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Pediatric double-blind placebo-controlled premedication trial (E1) extending the preoperative-anxiety indication to children; added as a citation to edge p31."
+  },
+  {
+   "pmid": "PMID:16376525",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat anxiety-paradigm study (E3) confirming melatonin anxiolysis and diazepam interaction, reinforcing the GABA-A→anxiolysis edge p30. Agomelatine data not transferred."
+  },
+  {
+   "pmid": "PMID:17910603",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Prospective long-term pediatric effectiveness study (E2, uncontrolled) supporting melatonin in treatment-resistant circadian-rhythm sleep disorders; added as a citation to edge e50."
+  },
+  {
+   "pmid": "PMID:39396581",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse study (E3) of melatonin protecting memory encoding in chronic sleep deprivation via mitochondrial redox/autophagy; supports new node pn_cognition and edge p52, including the paradoxical timing effect (no benefit as pre-treatment)."
+  },
+  {
+   "pmid": "PMID:41079404",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse study (E3) linking melatonin's cognitive benefit in acute sleep deprivation to NF-κB-pathway inhibition and reduced oxidative stress; connects existing pn_nfkb to pn_cognition (edge p53)."
+  },
+  {
+   "pmid": "PMID:26271951",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Observational study of endogenous melatonin rhythm, cytokines and sleep in chronic renal failure; no exogenous-melatonin intervention and no causal mechanism — does not support a compound-action edge."
+  },
+  {
+   "pmid": "PMID:28901737",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse scopolamine-amnesia study (E3) showing melatonin restores cholinergic function to improve cognition; supports edge p54 into pn_cognition."
+  },
+  {
+   "pmid": "PMID:41758906",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo animal + molecular-docking study (E3 with E5 docking support) showing melatonin downregulates MMP9 and upregulates EGFR/AKT in cholestatic liver disease; strengthens existing pn_mmp9 (edge p57) and adds node pn_cholestasis (edge p58)."
+  },
+  {
+   "pmid": "PMID:19695268",
+   "used": false,
+   "access": "title_only",
+   "reason": "Reports decreased endogenous pineal melatonin synthesis in diabetic rats — a disease-effect-on-melatonin association, not an action of the administered compound; non-transferable to a mechanism edge."
+  },
+  {
+   "pmid": "PMID:41373546",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Large-animal (bovine) study (E3) showing maternal melatonin modulates placental DNA methylation and gene expression; fills the epigenetic-effect gap with new node pn_epigenetic and edge p59."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

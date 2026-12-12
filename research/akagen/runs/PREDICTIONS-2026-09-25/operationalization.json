@@ -1,0 +1,1276 @@
+{
+ "lane": "HYPOTHESIS WING — operationalization table for the 326 corpus-answerable source-stated tests (runs/TEST-TRIAGE-2026-09-23.json). Model judgement, not evidence; every row maps one OE-answer test to a named template + parameters, or to a fixed reason code. Consumed only by engine/tools/operationalize_tests.mjs.",
+ "basis": "model judgement (Claude Opus 5.5) — the tests are OE answers extracted by Gemini; the judge is a different model family (not same-family). One seat, not a panel (maintainer ruling 2026-09-25 #2).",
+ "decision_rules": [
+  "\"X (fails to) relieve S\" with X = a class_map.FAMILIES family or a named key and S = a bucket/label/pattern/cohort -> REL_POOL (four_class X vs pooled key \"*\" in cohort S)",
+  "a dissociation (S1 relieved while S2 unchanged) -> R1",
+  "a disjunction of falsifiers -> operationalize any expressible disjunct; a conjunction -> operationalize the hypothesis-central clause only, flagged partial",
+  "several drugs named for one role -> the first-named key, flagged partial",
+  "a cohort label is added only when the test text names the phenotype, never from the cell",
+  "predicate key = one string (A.2 leaves list-vs-string open; conservative)",
+  "not expressible -> the reason code of the first failing clause (lowest code within that clause)"
+ ],
+ "rows": {
+  "0": "R1",
+  "1": "R1",
+  "2": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@BZW"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "3": "R5",
+  "4": "R10",
+  "5": "R10",
+  "6": "R1",
+  "7": "R1",
+  "8": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@DPDR"
+   ],
+   "x": {
+    "key": "lamotrigine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "9": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@PERSIST"
+   ],
+   "x": {
+    "key": "ceftriaxone"
+   },
+   "dir": "greater"
+  },
+  "10": "R7",
+  "11": "R4",
+  "12": "R7",
+  "13": "R2",
+  "14": "R9",
+  "15": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater"
+  },
+  "16": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "17": {
+   "tpl": "COURSE",
+   "cohort": [
+    {
+     "causative.any": {
+      "onset_context": [
+       "on_initiation_or_increase"
+      ],
+      "latency": [
+       "within_days"
+      ],
+      "status_current": [
+       "stopped"
+      ]
+     }
+    }
+   ]
+  },
+  "18": "R6",
+  "19": "R1",
+  "20": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    {
+     "dechallenge.any": {
+      "causative_linked": true,
+      "type": [
+       "stop",
+       "taper",
+       "dose_reduction",
+       "switch"
+      ]
+     }
+    }
+   ],
+   "cohort_b": [
+    {
+     "not": {
+      "dechallenge.any": {
+       "causative_linked": true
+      }
+     }
+    },
+    {
+     "causative.any": {
+      "status_current": [
+       "ongoing"
+      ]
+     }
+    }
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   },
+   "dir": "greater"
+  },
+  "21": "R1",
+  "22": "R1",
+  "23": "R1",
+  "24": "R1",
+  "25": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@CARDIAC"
+   ],
+   "cohort_b": [
+    {
+     "not": "@CARDIAC"
+    }
+   ],
+   "feature": "@TERROR",
+   "dir": "greater"
+  },
+  "26": "R1",
+  "27": "R7",
+  "28": "R7",
+  "29": {
+   "tpl": "REINST",
+   "cohort": [
+    "@CHRONIC",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "antipsychotic"
+   },
+   "stat": "share_worsened",
+   "dir": "greater"
+  },
+  "30": "R1",
+  "31": "R1",
+  "32": "R1",
+  "33": "R1",
+  "34": "R1",
+  "35": "R1",
+  "36": "R1",
+  "37": "R1",
+  "38": "R1",
+  "39": "R1",
+  "40": "R1",
+  "41": "R1",
+  "42": "R1",
+  "43": "R7",
+  "44": "R1",
+  "45": "R7",
+  "46": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@CARDIAC",
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "47": "R1",
+  "48": "R1",
+  "49": "R11",
+  "50": "R1",
+  "51": "R1",
+  "52": "R1",
+  "53": "R1",
+  "54": "R10",
+  "55": "R10",
+  "56": "R1",
+  "57": "R1",
+  "58": "R10",
+  "59": "R10",
+  "60": "R1",
+  "61": "R5",
+  "62": "R1",
+  "63": "R1",
+  "64": "R6",
+  "65": "R1",
+  "66": "R1",
+  "67": "R6",
+  "68": "R1",
+  "69": "R6",
+  "70": "R1",
+  "71": {
+   "tpl": "REINST",
+   "cohort": [
+    "@BZW",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "72": "R7",
+  "73": {
+   "tpl": "REINST",
+   "cohort": [
+    "@TERROR",
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "antidepressant"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "74": "R1",
+  "75": {
+   "tpl": "WITHIN",
+   "cohort": [],
+   "a": {
+    "family": "benzodiazepine"
+   },
+   "b": {
+    "family": "antihistamine"
+   },
+   "dir": "greater"
+  },
+  "76": "R1",
+  "77": "R7",
+  "78": "R1",
+  "79": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "80": "R1",
+  "81": "R7",
+  "82": "R1",
+  "83": "R5",
+  "84": "R1",
+  "85": "R6",
+  "86": "R6",
+  "87": "R1",
+  "88": "R10",
+  "89": "R1",
+  "90": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ELECTRIC"
+   ],
+   "x": {
+    "key": "mirtazapine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "91": "R1",
+  "92": "R1",
+  "93": {
+   "tpl": "REINST",
+   "cohort": [
+    "@ELECTRIC",
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "antidepressant"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "94": "R1",
+  "95": "R1",
+  "96": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ELECTRIC",
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "97": "R1",
+  "98": "R1",
+  "99": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "cohort_b": [
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "onset_context": [
+       "on_initiation_or_increase"
+      ]
+     }
+    }
+   ],
+   "feature": "@ELECTRIC",
+   "dir": "greater",
+   "partial": true
+  },
+  "100": {
+   "tpl": "REINST",
+   "cohort": [
+    "@BZW",
+    "@ELECTRIC"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "101": {
+   "tpl": "REINST",
+   "cohort": [
+    "@ELECTRIC",
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "antidepressant"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "102": "R1",
+  "103": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    {
+     "causative.any": {
+      "key": "paroxetine",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "cohort_b": [
+    {
+     "causative.any": {
+      "key": "sertraline",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "feature": "@ELECTRIC",
+   "dir": "greater"
+  },
+  "104": "R1",
+  "105": "R5",
+  "106": {
+   "tpl": "REINST",
+   "cohort": [
+    "@BZW",
+    "@TERROR",
+    {
+     "causative.any": {
+      "family": "benzodiazepine",
+      "status_current": [
+       "stopped"
+      ],
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "stat": "share_improved",
+   "dir": "not_greater"
+  },
+  "107": "R1",
+  "108": "R1",
+  "109": "R4",
+  "110": {
+   "tpl": "REINST",
+   "cohort": [
+    "@BZW",
+    "@ELECTRIC"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "stat": "share_improved",
+   "dir": "greater",
+   "partial": true
+  },
+  "111": "R1",
+  "112": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@BZW",
+    "@ELECTRIC"
+   ],
+   "x": {
+    "key": "brexanolone"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "113": "R5",
+  "114": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@BZW"
+   ],
+   "x": {
+    "key": "clonidine"
+   },
+   "dir": "greater"
+  },
+  "115": "R7",
+  "116": "R7",
+  "117": "R5",
+  "118": {
+   "tpl": "COUNT",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "benzodiazepine",
+      "onset_context": [
+       "on_initiation_or_increase"
+      ],
+      "latency": [
+       "within_days"
+      ],
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    }
+   ]
+  },
+  "119": "R8",
+  "120": "R2",
+  "121": "R7",
+  "122": "R7",
+  "123": "R12",
+  "124": "R5",
+  "125": "R1",
+  "126": "R5",
+  "127": "R5",
+  "128": {
+   "tpl": "REINST",
+   "cohort": [
+    "@DAB",
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "key": "*"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "129": "R1",
+  "130": "R5",
+  "131": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@SSRI"
+   ],
+   "cohort_b": [
+    {
+     "causative.any": {
+      "key": "haloperidol"
+     }
+    }
+   ],
+   "feature": "@TERROR",
+   "dir": "greater",
+   "partial": true
+  },
+  "132": "R1",
+  "133": "R1",
+  "134": "R1",
+  "135": "R1",
+  "136": "R1",
+  "137": "R1",
+  "138": "R1",
+  "139": "R1",
+  "140": "R1",
+  "141": "R6",
+  "142": "R1",
+  "143": "R8",
+  "144": "R8",
+  "145": "R3",
+  "146": "R3",
+  "147": "R1",
+  "148": "R1",
+  "149": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@SSRI",
+    "@MOTOR"
+   ],
+   "cohort_b": [
+    "@SSRI",
+    {
+     "not": "@MOTOR"
+    }
+   ],
+   "feature": "@TERROR",
+   "dir": "greater"
+  },
+  "150": "R2",
+  "151": {
+   "tpl": "REINST",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "antidepressant",
+      "status_current": [
+       "stopped"
+      ],
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "antidepressant"
+   },
+   "stat": "share_improved",
+   "dir": "not_greater"
+  },
+  "152": "R1",
+  "153": "R7",
+  "154": "R5",
+  "155": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@BZW",
+    "@MOTOR"
+   ],
+   "x": {
+    "family": "antipsychotic"
+   },
+   "dir": "less"
+  },
+  "156": {
+   "tpl": "COUNT",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "benzodiazepine",
+      "onset_context": [
+       "on_initiation_or_increase"
+      ],
+      "latency": [
+       "within_days"
+      ],
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    }
+   ]
+  },
+  "157": "R7",
+  "158": "R1",
+  "159": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@MOTOR"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "160": "R1",
+  "161": "R1",
+  "162": "R1",
+  "163": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TERROR",
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "164": "R1",
+  "165": "R1",
+  "166": {
+   "tpl": "REINST",
+   "cohort": [
+    "@BZW",
+    "@CARDIAC"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "stat": "share_improved",
+   "dir": "greater"
+  },
+  "167": "R1",
+  "168": "R7",
+  "169": "R10",
+  "170": "R1",
+  "171": "R1",
+  "172": "R6",
+  "173": "R1",
+  "174": "R7",
+  "175": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@SSRI"
+   ],
+   "x": {
+    "key": "trazodone"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "176": "R5",
+  "177": "R10",
+  "178": "R10",
+  "179": "R10",
+  "180": "R10",
+  "181": "R1",
+  "182": "R1",
+  "183": "R9",
+  "184": "R5",
+  "185": {
+   "tpl": "DECH",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "antipsychotic",
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "antipsychotic"
+   },
+   "type": [
+    "stop",
+    "taper",
+    "dose_reduction"
+   ],
+   "stat": "share_worsened",
+   "dir": "greater"
+  },
+  "186": {
+   "tpl": "PREV_DESC",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "benzodiazepine",
+      "cessation_method": [
+       "taper"
+      ]
+     }
+    }
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   }
+  },
+  "187": "R1",
+  "188": "R7",
+  "189": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater"
+  },
+  "190": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TERROR"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "191": "R1",
+  "192": "R1",
+  "193": "R1",
+  "194": "R1",
+  "195": "R1",
+  "196": "R8",
+  "197": "R1",
+  "198": "R5",
+  "199": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TARDIVE",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "200": "R1",
+  "201": "R8",
+  "202": "R1",
+  "203": "R7",
+  "204": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TERROR",
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "key": "agomelatine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "205": "R1",
+  "206": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@DAB"
+   ],
+   "cohort_b": [
+    "@SSRI"
+   ],
+   "feature": "@CARDIAC",
+   "dir": "not_less"
+  },
+  "207": "R5",
+  "208": "R1",
+  "209": "R4",
+  "210": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE",
+    "@DAB"
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "211": "R5",
+  "212": "R7",
+  "213": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE",
+    "@SSRI",
+    "@TERROR"
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater"
+  },
+  "214": "R5",
+  "215": {
+   "tpl": "COURSE",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "ssri",
+      "status_current": [
+       "stopped"
+      ]
+     }
+    }
+   ]
+  },
+  "216": "R5",
+  "217": "R7",
+  "218": "R7",
+  "219": "R5",
+  "220": {
+   "tpl": "DECH",
+   "cohort": [
+    "@EMERGE_OFF"
+   ],
+   "x": {
+    "key": "*"
+   },
+   "type": [
+    "stop",
+    "taper",
+    "dose_reduction"
+   ],
+   "stat": "share_improved",
+   "dir": "less"
+  },
+  "221": "R10",
+  "222": "R1",
+  "223": "R10",
+  "224": "R1",
+  "225": "R10",
+  "226": "R7",
+  "227": "R2",
+  "228": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "opioid",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "cohort_b": [
+    {
+     "not": {
+      "causative.any": {
+       "family": "opioid"
+      }
+     }
+    }
+   ],
+   "feature": "@TERROR",
+   "dir": "greater"
+  },
+  "229": "R4",
+  "230": "R5",
+  "231": "R6",
+  "232": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TERROR",
+    "@CARDIAC",
+    "@MOTOR"
+   ],
+   "x": {
+    "family": "benzodiazepine"
+   },
+   "dir": "greater"
+  },
+  "233": "R5",
+  "234": "R1",
+  "235": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "opioid",
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "opioid"
+   },
+   "dir": "greater"
+  },
+  "236": "R7",
+  "237": "R1",
+  "238": "R7",
+  "239": "R1",
+  "240": "R1",
+  "241": "R7",
+  "242": "R5",
+  "243": "R1",
+  "244": "R5",
+  "245": "R8",
+  "246": "R5",
+  "247": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@TERROR"
+   ],
+   "cohort_b": [
+    {
+     "not": "@TERROR"
+    }
+   ],
+   "feature": "@DPDR",
+   "dir": "greater"
+  },
+  "248": "R5",
+  "249": {
+   "tpl": "COURSE",
+   "cohort": [
+    {
+     "causative.any": {
+      "onset_context": [
+       "on_initiation_or_increase"
+      ],
+      "latency": [
+       "within_days"
+      ],
+      "status_current": [
+       "stopped"
+      ]
+     }
+    }
+   ]
+  },
+  "250": "R1",
+  "251": {
+   "tpl": "COUNT",
+   "cohort": [
+    {
+     "causative.any": {
+      "family": "ssri",
+      "course": [
+       "persisted_over_6_months"
+      ]
+     }
+    },
+    {
+     "dechallenge.any": {
+      "family": "ssri",
+      "causative_linked": true,
+      "type": [
+       "stop",
+       "taper",
+       "dose_reduction"
+      ],
+      "direction": [
+       "worsened"
+      ]
+     }
+    },
+    {
+     "not": {
+      "cohort_family": [
+       "dopamine blocker (antipsychotic/antiemetic)"
+      ]
+     }
+    }
+   ]
+  },
+  "252": "R1",
+  "253": "R1",
+  "254": "R1",
+  "255": "R1",
+  "256": "R6",
+  "257": "R6",
+  "258": "R1",
+  "259": "R4",
+  "260": "R7",
+  "261": "R8",
+  "262": "R1",
+  "263": "R1",
+  "264": "R7",
+  "265": "R1",
+  "266": "R1",
+  "267": "R1",
+  "268": "R10",
+  "269": "R1",
+  "270": "R1",
+  "271": "R1",
+  "272": "R11",
+  "273": "R3",
+  "274": "R1",
+  "275": "R5",
+  "276": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@TERROR"
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater"
+  },
+  "277": "R6",
+  "278": "R1",
+  "279": "R10",
+  "280": "R5",
+  "281": "R1",
+  "282": "R1",
+  "283": "R4",
+  "284": "R1",
+  "285": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@SSRI"
+   ],
+   "cohort_b": [
+    "@DAB",
+    {
+     "not": "@ADW"
+    }
+   ],
+   "feature": "@DPDR",
+   "dir": "greater"
+  },
+  "286": "R1",
+  "287": "R1",
+  "288": "R8",
+  "289": "R3",
+  "290": "R1",
+  "291": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    {
+     "dechallenge.any": {
+      "causative_linked": true,
+      "type": [
+       "stop",
+       "taper",
+       "dose_reduction",
+       "switch"
+      ]
+     }
+    }
+   ],
+   "cohort_b": [
+    {
+     "not": {
+      "dechallenge.any": {
+       "causative_linked": true
+      }
+     }
+    },
+    {
+     "causative.any": {
+      "status_current": [
+       "ongoing"
+      ]
+     }
+    }
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   },
+   "dir": "greater"
+  },
+  "292": "R10",
+  "293": "R10",
+  "294": "R10",
+  "295": "R10",
+  "296": "R1",
+  "297": "R1",
+  "298": "R7",
+  "299": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@EMERGE_OFF"
+   ],
+   "cohort_b": [
+    {
+     "not": "@EMERGE_OFF"
+    }
+   ],
+   "feature": "@DPDR",
+   "dir": "greater"
+  },
+  "300": "R5",
+  "301": "R5",
+  "302": "R5",
+  "303": "R7",
+  "304": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@ACUTE",
+    {
+     "causative.any": {
+      "onset_context": [
+       "on_initiation_or_increase"
+      ],
+      "latency": [
+       "within_days"
+      ]
+     }
+    }
+   ],
+   "x": {
+    "family": "beta blocker"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "305": "R10",
+  "306": "R10",
+  "307": "R10",
+  "308": "R10",
+  "309": "R1",
+  "310": "R5",
+  "311": "R1",
+  "312": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@DAB",
+    "@EMERGE_OFF"
+   ],
+   "cohort_b": [
+    "@BZW",
+    "@EMERGE_OFF"
+   ],
+   "feature": "@DPDR",
+   "dir": "greater"
+  },
+  "313": {
+   "tpl": "COURSE",
+   "cohort": [
+    {
+     "causative.any": {
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ],
+      "status_current": [
+       "stopped"
+      ]
+     }
+    }
+   ]
+  },
+  "314": "R8",
+  "315": "R7",
+  "316": {
+   "tpl": "COURSE",
+   "cohort": [
+    {
+     "causative.any": {
+      "onset_context": [
+       "on_or_after_discontinuation"
+      ],
+      "status_current": [
+       "stopped"
+      ]
+     }
+    }
+   ]
+  },
+  "317": "R5",
+  "318": "R7",
+  "319": {
+   "tpl": "REL_POOL",
+   "cohort": [
+    "@PERSIST",
+    "@TERROR"
+   ],
+   "x": {
+    "key": "clonidine"
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "320": "R7",
+  "321": {
+   "tpl": "PREV_DESC",
+   "cohort": [
+    "@EMERGE_OFF"
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   }
+  },
+  "322": "R1",
+  "323": "R1",
+  "324": {
+   "tpl": "PREV_CONTRAST",
+   "cohort": [
+    "@EMERGE_OFF",
+    {
+     "predisposition_bucket": "benzodiazepine/withdrawal history"
+    }
+   ],
+   "cohort_b": [
+    "@EMERGE_OFF",
+    {
+     "not": {
+      "predisposition_bucket": "benzodiazepine/withdrawal history"
+     }
+    }
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   },
+   "dir": "greater",
+   "partial": true
+  },
+  "325": {
+   "tpl": "PREV_DESC",
+   "cohort": [
+    "@PERSIST"
+   ],
+   "feature": {
+    "timeline": {
+     "waves_min": 1
+    }
+   }
+  }
+ }
+}

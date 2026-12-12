@@ -1,0 +1,32 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-5 (HANDOFF-2026-10-13e.md; commits b0b055c, 23c4ec3, 677f9cd, 51ae3e9, 4b70dc7, f8e5fe0, 1a41f63)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {"fact": "R1 coverage store", "command": "py -B discovery/mechmap/tools/rsi5_store.py --check", "output": "identical"},
+  {"fact": "builder and fetch", "command": "py -B discovery/mechmap/tools/rsi5_r1cov.py --check; py -B discovery/mechmap/tools/rsi5_fetch.py --check; py -B discovery/mechmap/tools/rsi5_coverage.py --check", "output": "identical; identical; r1-coverage-v1.json identical"},
+  {"fact": "R3 candidate store unchanged (M3)", "command": "py -B discovery/mechmap/tools/rsi4_store.py --check", "output": "rsi4_store --check: identical"},
+  {"fact": "self-test", "command": "py -B discovery/mechmap/tools/rsi5_selftest.py", "output": "PASS"},
+  {"fact": "report and yield", "command": "py -B discovery/mechmap/tools/rsi5_report.py --check", "output": "rsi5_report --check: targets.json identical, REPORT.md identical"},
+  {"fact": "statement count", "command": "grep -c R1COV_CANDIDATE store/r1cov/statements*.jsonl", "output": "643"},
+  {"fact": "M5, the orchestrator's blind check at 51ae3e9 (R7-3, before any worker verdict existed)", "command": "runs/RSI-5/pairs-t2.json: SINGLE PROTEIN entity id against 'uniprot:' + the target's single component accession, computed over all 689; the 60 family, complex and selectivity-group pairs read for label against target name; a Random(20261013) 30 single-protein pairs read by eye", "output": "689 of 689 exact; family and complex labels equal target names; 30 of 30 OK; 0 WRONG"},
+  {"fact": "M5, the worker's verdicts at f8e5fe0, compared after", "command": "runs/RSI-5/new-pairs.json", "output": "110 marked (80 non-single-protein, no F1, Random(20261013) 30): 108 OK, 2 UNSURE (selectivity groups phenylephrine -> ADRB1&ADRB3, atropine -> M1&M2), 0 WRONG; it agrees with the orchestrator"}
+ ],
+ "metrics": {
+  "M1": "643 R1 statements (608 BINDS, 35 mechanism: ANTAGONIZES 17, INHIBITS 9, AGONIZES 6, INHIBITS_TRANSPORT 2, INVERSE_AGONIZES 1) for 112 of the 153 coverage drugs; 162 lines quarantined (VALIDATION_M09 126, NON_PROTEIN_TARGET 17, UNMAPPED 13, NO_QUANT 6; runs/RSI-5/metrics.json M1.quarantined_lines_by_reason), plus 2 TARGETLESS_MECHANISM lines counted only; tiers T1 290, T2 1, T3 147, T4 11, None 194 (none invented)",
+  "M2": "no change: R1 BINDS and mechanism triples do not restate the R3 candidates' relations; reported with and without tier None",
+  "M3": "0: store/rsi4 and store/v3 byte-identical",
+  "M4": "$0, 0 model calls; requests: ChEMBL 60 of 250, PubMed E-utilities 2 of 20, UniProt 4 of 10, Complex Portal 5 of 12",
+  "M5": "0 WRONG (above)",
+  "M6": "both-ends-known share of new statements 0.8367 (RSI-4: 0.0606); largest component 5095 -> 5160 (+65; +43 tiered only); 2 merges; new subject-object pairs with 2 or more PMIDs 22; RSI candidate drugs with an R1 edge: RSI-1 2/9 -> 7/9, RSI-3 1/12 -> 10/12, RSI-4 0/19 -> 12/19",
+  "realised_yield": "187 new edges from the 139 frame drugs to existing store/rsi4 entities (audit estimate 126, 95% interval 49-203); 204 edges and 75 drugs gaining one over all 153"
+ },
+ "decisions": [
+  {"id": "RSI5-D1", "decision": "ADOPT the R1 coverage store (store/r1cov) for the RSI method layer", "reason": "M1 +643, M3 0, M5 0 WRONG on independent checks, M6 the largest connectivity gain of any cycle. M2 unchanged by construction. The store stays inert; every record keeps its source document's PMID and publication date, so a milestone registration can time-slice it. The cycle never read an evaluation-layer drug list, drugs.json or affinity-v1.jsonl"},
+  {"id": "RSI5-D2", "decision": "Selectivity-group BINDS stay family-level and are never expanded to members", "reason": "a Ki on a selectivity group is not a Ki on each member"},
+  {"id": "RSI5-D3", "decision": "R1_COMPLEX_GROUP_TARGETS (15 pairs: NMDA receptor, GABA-A, 5-HT3, alpha2-delta, soluble guanylate cyclase) is queued for a reviewed rule in a later cycle", "reason": "resolve.py quarantines PROTEIN COMPLEX GROUP targets under a registered rule; a cycle does not change it silently"},
+  {"id": "RSI5-D4", "decision": "rsi4_yields.py --check is retired as superseded", "reason": "targets.json is now written by rsi5_report.py, whose --check is identical; rsi4_yields rebuilds RSI-4's version and so reports DIFFERENT by design"},
+  {"id": "RSI5-D5", "decision": "NEXT: a counts-only yield audit of R1 coverage for proteins and families (SIGNOR and ChEMBL targets by accession), before any brief (R6-10); VARIABLE_WITHOUT_PLACE's clean yield is about 13 rows (own statement's other end), since the paper-level 57 would guess a place", "reason": "R1 coverage was the best measured lane; the ratification-blocked targets wait on the maintainer's decision sheet"},
+  {"id": "RSI5-D6", "decision": "PUSH after the standing checks", "status": "this commit"}
+ ]
+}

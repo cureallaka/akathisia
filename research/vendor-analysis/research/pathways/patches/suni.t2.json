@@ -1,0 +1,409 @@
+{
+ "patch_version": "1.0",
+ "compound": "Sunifiram (DM-235)",
+ "add_nodes": [
+  {
+   "id": "pn_nr2b",
+   "label": "NMDAR GluN2B/NR2B subunit (Tyr-1472)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": null,
+   "xrefs": {
+    "synonym": "GRIN2B"
+   },
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "moderate",
+   "notes": "Sunifiram potentiates NR2B (Tyr-1472) phosphorylation with the same bell-shaped curve (139.4% at 10 nM); Tyr-1472 is a Src-family/Fyn substrate, so this is a downstream target of the Src node, not an independent primary binding site. Missed in first pass."
+  },
+  {
+   "id": "pn_nodep",
+   "label": "No antidepressant effect (depressive behavior unchanged)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Documented NEGATIVE: sunifiram (0.01-1.0 mg/kg p.o. x7-12d) did NOT improve tail-suspension depressive behavior in OBX mice despite restoring memory/LTP. Dissociates procognitive from antidepressant action."
+  },
+  {
+   "id": "pn_excitotox",
+   "label": "Excitotoxicity / neuronal injury (on-target risk)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unverified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Hypothesized on-target risk of a glycine-site NMDAR potentiator; not studied for sunifiram."
+  },
+  {
+   "id": "pn_seizure",
+   "label": "Hyperexcitability / seizure risk",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hypothesized from NMDAR overactivation; no direct study for sunifiram."
+  },
+  {
+   "id": "pn_desens",
+   "label": "Chronic NMDAR desensitization / downregulation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hypothesized tachyphylaxis/receptor internalization with chronic glycine-site enhancement; not tested for sunifiram."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_src",
+   "target": "pn_nr2b",
+   "type": "phosphorylates",
+   "sign": 1,
+   "quant": {
+    "metric": "pNR2B Tyr-1472",
+    "value": "139.4",
+    "unit": "% of control at 10 nM",
+    "assay": "immunoblot",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "bell-shaped, peak ~10 nM",
+    "route": null,
+    "dose_threshold": "10 nM"
+   },
+   "via": "Src-family/Fyn kinase",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "hippocampal slice",
+    "citations": [
+     {
+      "id": "DOI:10.1002/hipo.22169",
+      "title": "Novel nootropic drug sunifiram enhances hippocampal synaptic efficacy via glycine-binding site of N-methyl-D-aspartate receptor",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NR2B Tyr-1472 is a Fyn/Src site (Nakazawa et al.); phosphorylation upregulates NMDAR function and parallels LTP enhancement."
+  },
+  {
+   "id": "p2",
+   "source": "pn_nr2b",
+   "target": "n_ltp",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "peak ~10 nM",
+    "route": null,
+    "dose_threshold": "10 nM"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "hippocampal slice",
+    "citations": [
+     {
+      "id": "DOI:10.1002/hipo.22169",
+      "title": "Novel nootropic drug sunifiram enhances hippocampal synaptic efficacy via glycine-binding site of N-methyl-D-aspartate receptor",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NR2B Tyr-1472 phosphorylation upregulates NMDAR current and contributes to the bell-shaped LTP enhancement."
+  },
+  {
+   "id": "p3",
+   "source": "n_suni",
+   "target": "pn_nodep",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "7-12 day p.o. dosing, OBX model",
+    "route": "p.o.",
+    "dose_threshold": "0.01-1.0 mg/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo (OBX, tail suspension)",
+    "citations": [
+     {
+      "id": "PMID:23295391",
+      "title": "Novel Nootropic Drug Sunifiram Improves Cognitive Deficits via CaM Kinase II and Protein Kinase C Activation in Olfactory Bulbectomized Mice",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Explicit negative result: depressive behavior NOT ameliorated, distinguishing cognitive from mood effects."
+  },
+  {
+   "id": "p4",
+   "source": "n_nmdar",
+   "target": "pn_excitotox",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "excessive/chronic glycine-site stimulation or high dose",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred from class mechanism",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: glycine-site occupancy is permissive/potentiating for NMDA-mediated Ca2+ excitotoxicity (Patel 1990 PMID:2106010; Newell 1997 PMID:9184125; Barth 2005 PMID:15490133), and glycine-site enhancers carry theoretical on-target excitotoxic risk (Yao & Zhou 2016). No sunifiram-specific toxicity study exists; E6 inferred."
+  },
+  {
+   "id": "p5",
+   "source": "n_nmdar",
+   "target": "pn_seizure",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "NMDAR overactivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred from class mechanism",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: NMDAR hyperactivation and glycine-site-driven CA1 hyperexcitability are proconvulsant (Newell 1997 PMID:9184125; Benarroch 2011). Not observed/tested for sunifiram; E6 inferred."
+  },
+  {
+   "id": "p6",
+   "source": "n_suni",
+   "target": "pn_desens",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic/repeated dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred from class mechanism",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: chronic glycine-site coagonist exposure (D-serine, D-cycloserine) causes NMDAR internalization/desensitization and loss of chronic efficacy (Yao & Zhou 2016). Predicts tolerance/tachyphylaxis with repeated sunifiram; not studied; E6 inferred."
+  },
+  {
+   "id": "p7",
+   "source": "pn_desens",
+   "target": "n_nmdar",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Feedback loop: receptor downregulation would blunt the acute glycine-site potentiation on repeated exposure. Inferred; E6."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e15",
+   "field": "notes",
+   "from": "Reported via secondary reference (Manetti et al.) within the Hippocampus paper; parallel cholinergic branch.",
+   "to": "Cholinergic enhancement (increased ACh release in rat brain) is cited only secondhand (Manetti et al.) within the Moriguchi 2013 Hippocampus paper; the primary report was NOT retrievable, so this edge rests on a single secondary mention and should be treated as low-confidence.",
+   "reason": "Re-verification: primary source for the acetylcholine-release claim could not be located; only a one-line secondary citation supports it.",
+   "citations": [
+    {
+     "id": "DOI:10.1002/hipo.22169",
+     "title": "Novel nootropic drug sunifiram enhances hippocampal synaptic efficacy via glycine-binding site of N-methyl-D-aspartate receptor",
+     "year": 2013
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Downgraded salience given reliance on an unverifiable secondhand citation.",
+   "citations": []
+  },
+  {
+   "target": "e19",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "DOI:10.3109/14756366.2015.1023197",
+     "title": "Unifi nootropics from the lab to the web: a story of academic (and industrial) shortcomings",
+     "year": 2015
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:25831025",
+     "title": "Unifi Nootropics From the Lab to the Web: A Story of Academic (And Industrial) Shortcomings",
+     "year": 2015
+    },
+    {
+     "id": "PMID:35445267",
+     "title": "Reports of Adverse Events Associated With Use of Novel Psychoactive Substances, 2017-2020: A Review",
+     "year": 2022
+    }
+   ],
+   "reason": "Add verified PMID for the Gualtieri source and a toxicovigilance review; sunifiram remains toxicologically unassessed with no case reports identified in NPS surveillance.",
+   "citations": [
+    {
+     "id": "PMID:25831025",
+     "title": "Unifi Nootropics From the Lab to the Web: A Story of Academic (And Industrial) Shortcomings",
+     "year": 2015
+    }
+   ]
+  },
+  {
+   "target": "e10",
+   "field": "notes",
+   "from": "Reverses NBQX amnesia; NBQX abolishes effect in kynurenate test. Direct AMPAR binding not demonstrated; may be functional/indirect.",
+   "to": "Reverses NBQX amnesia; NBQX abolishes effect in kynurenate test (NMDA-mediated [3H]noradrenaline release). Re-verified as FUNCTIONAL/indirect AMPAR enhancement downstream of glycine-site->CaMKII->GluA1(Ser-831); no direct AMPAR binding/PAM data exist, so edge type 'agonist' overstates mechanism and should be read as functional potentiation.",
+   "reason": "Clarify that AMPAR 'agonist' edge is functional, not a demonstrated direct receptor interaction.",
+   "citations": [
+    {
+     "id": "PMID:14600801",
+     "title": "AMPA-receptor Activation Is Involved in the Antiamnesic Effect of DM 232 (Unifiram) and DM 235 (Sunifiram)",
+     "year": 2003
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Gene/protein expression, BDNF, CREB, transcription factors",
+   "detail": "Searched for sunifiram/DM-235 effects on gene or protein expression, BDNF and CREB. No sunifiram-specific expression study found; the only protein-level data show TOTAL CaMKII and GluR1 are UNCHANGED (only phosphorylation rises), and 'gene expression' is mentioned only as a generic nootropic property in the intro of the Hippocampus paper."
+  },
+  {
+   "topic": "Russian / Eastern European journals",
+   "detail": "Specifically sought sunifiram/DM-235 in Bulletin of Experimental Biology and Medicine, Advances in Gerontology, and Neuroscience and Behavioral Physiology. No sunifiram records retrieved; this literature covers peptide bioregulators/racetams but not DM-235 (an Italian-origin compound)."
+  },
+  {
+   "topic": "Off-target receptor/enzyme/transporter binding panel",
+   "detail": "Searched for sunifiram affinity at dopamine, serotonin, GABA-A, adrenergic, histamine receptors and at transporters/channels. No radioligand or GPCRome/PDSP screening data for sunifiram were found; only generic screening-method papers surfaced."
+  },
+  {
+   "topic": "Neurotransmitter synthesis/degradation enzymes and hormones",
+   "detail": "Searched for effects on AChE, ChAT, MAO, tyrosine/tryptophan hydroxylase, and on hormone levels (cortisol, prolactin, thyroid, sex steroids). No sunifiram data identified."
+  },
+  {
+   "topic": "Reward, motivation, anhedonia, abuse/dependence",
+   "detail": "Searched for self-administration, drug-discrimination, conditioned place preference, and abuse potential of sunifiram/unifiram. No behavioral reward or abuse-liability studies exist; sources only note it is 'not toxicologically assessed' and sold online."
+  },
+  {
+   "topic": "Motor adverse effects (akathisia, EPS, dyskinesia)",
+   "detail": "Searched for extrapyramidal/dyskinetic/akathisia signals. None reported; available rodent data show NO motor impairment (rotarod, hole-board, Animex) at effective doses."
+  },
+  {
+   "topic": "Sleep/EEG and anxiety",
+   "detail": "Searched for sleep architecture, EEG, and anxiogenic effects. Beyond reduced pentobarbital hypnosis (already in graph as arousal), no sleep/EEG or anxiety data for sunifiram were found."
+  },
+  {
+   "topic": "Human case reports / poisoning / pharmacovigilance",
+   "detail": "Searched NPS toxicovigilance and poison-centre reviews (2017-2020 adverse-event review; four-European-poison-centre study). Sunifiram/unifiram were not identified in any reported case; human safety remains entirely uncharacterized."
+  },
+  {
+   "topic": "Clinical / investigational trials (compound or class)",
+   "detail": "Searched for any human trial, including open-label or adjunctive psychiatric augmentation, of sunifiram/unifiram. None exist; only a note that the molecules were never patented or clinically developed."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

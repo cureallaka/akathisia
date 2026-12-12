@@ -1,0 +1,535 @@
+{
+ "patch_version": "1.0",
+ "compound": "Flecainide",
+ "add_nodes": [
+  {
+   "id": "pn_tox",
+   "label": "Flecainide toxicity syndrome (wide-QRS/conduction toxicity, AV block, loss of pacemaker capture, cardiac arrest)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10070511",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "Aggregated case-report syndrome distinct from the CAST/reentry and Brugada nodes: extreme use-dependent QRS widening (aberrancy mimicking VT), high-grade/complete AV block, elevated pacing thresholds with loss of capture, and asystole/cardiac arrest. Precipitated by overdose, renal failure (accumulation), high heart rate (use dependence), and CYP2D6-inhibitor co-therapy."
+  },
+  {
+   "id": "pn_wpw",
+   "label": "Rapid pre-excited AF / AVRT in WPW (treatment)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0019049",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Flecainide slows accessory-pathway and atrial conduction; used for pre-excited AF and AVRT in structurally normal hearts (uncontrolled clinical experience)."
+  },
+  {
+   "id": "pn_sleepdep",
+   "label": "Vigilance / cognition during total sleep deprivation (THN102)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "THN102 (modafinil+flecainide) tested vs modafinil/placebo in a 40-h sleep-deprivation crossover model; connexin-targeting rationale. Efficacy signal over modafinil not confirmable from the available excerpt."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p27",
+   "source": "n_flec",
+   "target": "pn_tox",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "overdose, renal failure/accumulation, high heart rate (use dependence), or CYP2D6-inhibitor co-therapy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "case reports / case series",
+    "citations": [
+     {
+      "id": "PMID:39011461",
+      "title": "Flecainide Toxicity in a Patient with a Functioning Pacemaker",
+      "year": 2024
+     },
+     {
+      "id": "PMID:42530184",
+      "title": "Device Interrogation Unmasking Flecainide-Induced Wide Complex Tachycardia",
+      "year": 2026
+     },
+     {
+      "id": "PMID:34317582",
+      "title": "Flecainide Toxicity Leading to Loss of Pacemaker Capture and Cardiac Arrest",
+      "year": 2021
+     },
+     {
+      "id": "PMID:23810074",
+      "title": "Irreversible third-degree heart block and pacemaker implant in a case of flecainide toxicity",
+      "year": 2013
+     },
+     {
+      "id": "PMID:31362853",
+      "title": "An irregular, extremely broad QRS complex rhythm",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Manifestations: use-dependent wide-complex aberrancy (pacemaker diagnostics differentiate from VT), complete heart block requiring pacing, loss of capture, cardiac arrest. Renal failure and amiodarone co-therapy are recurrent precipitants."
+  },
+  {
+   "id": "p28",
+   "source": "n_antiar",
+   "target": "pn_wpw",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "rapid AF complicating WPW / AVRT, structurally normal heart",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "uncontrolled clinical study",
+    "citations": [
+     {
+      "id": "PMID:4006340",
+      "title": "Evaluation of flecainide acetate in rapid atrial fibrillation complicating Wolff-Parkinson-White syndrome",
+      "year": 1985
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Small uncontrolled series; graded E2 by design."
+  },
+  {
+   "id": "p29",
+   "source": "n_wake",
+   "target": "pn_sleepdep",
+   "type": "treats",
+   "sign": 0,
+   "quant": {
+    "metric": "design",
+    "value": "double-blind randomized incomplete-block 3-period crossover, n=20 healthy men, THN102 100/1, 100/3, 100/9 vs modafinil 100 vs placebo",
+    "unit": null,
+    "assay": "40-h total sleep deprivation",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adjunct to modafinil (THN102), sleep-deprivation model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized crossover trial",
+    "citations": [
+     {
+      "id": "PMID:31419329",
+      "title": "Efficacy of THN102 (a combination of modafinil and flecainide) on vigilance and cognition during 40-hour total sleep deprivation in healthy subjects: Glial connexins as a therapeutic target",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Directly tests the glial-connexin (THN102) branch in humans; sign set 0 because superiority over modafinil is not extractable from the available excerpt. Reinforces existing e_awn_wake / e_cx30_coup rationale."
+  },
+  {
+   "id": "p30",
+   "source": "n_flec",
+   "target": "n_nav15",
+   "type": "channel_block",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "normokalemia",
+    "note": "mild hyperkalemia potentiates use-dependent Na+ block, enhancing AF cardioversion (the 'Lankenau approach')"
+   },
+   "condition": {
+    "applies_when": "mild elevation of extracellular K+",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "unspecified",
+    "system": "translational (design not confirmable from title)",
+    "citations": [
+     {
+      "id": "PMID:37169158",
+      "title": "Mild elevation of extracellular potassium greatly potentiates the effect of sodium channel block to cardiovert atrial fibrillation: The Lankenau approach",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Condition-modifier edge (extracellular K+) on the primary NaV1.5 block. Title-only assessment; graded conservatively E4 because study design could not be confirmed."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_kchan",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Block of Delayed Rectifier Potassium Current, IK, by Flecainide and E-4031 in Cat Ventricular Myocytes",
+     "year": 1990
+    },
+    {
+     "id": null,
+     "title": "K+ Channel Blocking Actions of Flecainide Compared With Those of Propafenone and Quinidine in Adult Rat Ventricular Myocytes",
+     "year": 1994
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Block of Delayed Rectifier Potassium Current, IK, by Flecainide and E-4031 in Cat Ventricular Myocytes",
+     "year": 1990
+    },
+    {
+     "id": null,
+     "title": "K+ Channel Blocking Actions of Flecainide Compared With Those of Propafenone and Quinidine in Adult Rat Ventricular Myocytes",
+     "year": 1994
+    },
+    {
+     "id": "PMID:9219622",
+     "title": "Comparison of the effects of restacorin and flecainide on various cardiac transmembrane potassium currents",
+     "year": 1996
+    }
+   ],
+   "reason": "Adds a further primary study of flecainide effects across multiple cardiac transmembrane K+ currents. Restacorin data (the comparator) do not transfer and are excluded.",
+   "citations": [
+    {
+     "id": "PMID:9219622",
+     "title": "Comparison of the effects of restacorin and flecainide on various cardiac transmembrane potassium currents",
+     "year": 1996
+    }
+   ]
+  },
+  {
+   "target": "e_cond_isch",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Reentrant Arrhythmias in the Subacute Infarction Period. The Proarrhythmic Effect of Flecainide Acetate on Functional Reentrant Circuits",
+     "year": 1995
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Reentrant Arrhythmias in the Subacute Infarction Period. The Proarrhythmic Effect of Flecainide Acetate on Functional Reentrant Circuits",
+     "year": 1995
+    },
+    {
+     "id": "PMID:8985806",
+     "title": "Flecainide and the electrophysiologic matrix: the effects of flecainide acetate on the determinants of cardiac excitability in sheep Purkinje fibers",
+     "year": 1996
+    },
+    {
+     "id": "PMID:1527695",
+     "title": "Effects of flecainide on ventricular arrhythmias, abnormal automaticity and activation in a canine model of myocardial infarction",
+     "year": 1992
+    }
+   ],
+   "reason": "Adds ex vivo sheep-Purkinje excitability data (E4, articulating the drug-effect + ischemia intersection underlying the CAST mortality signal) and a canine MI-model in vivo study (E3) of conduction/automaticity/activation in ischemic myocardium.",
+   "citations": [
+    {
+     "id": "PMID:8985806",
+     "title": "Flecainide and the electrophysiologic matrix: the effects of flecainide acetate on the determinants of cardiac excitability in sheep Purkinje fibers",
+     "year": 1996
+    },
+    {
+     "id": "PMID:1527695",
+     "title": "Effects of flecainide on ventricular arrhythmias, abnormal automaticity and activation in a canine model of myocardial infarction",
+     "year": 1992
+    }
+   ]
+  },
+  {
+   "target": "e_atrial_antiar",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "LABEL:flecainide",
+     "title": "Flecainide Acetate (FDA label)",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "LABEL:flecainide",
+     "title": "Flecainide Acetate (FDA label)",
+     "year": 2026
+    },
+    {
+     "id": "PMID:1704167",
+     "title": "Antiarrhythmic treatment with flecainide (Tambocor). Clinical experience from 107 patients",
+     "year": 1990
+    }
+   ],
+   "reason": "Adds uncontrolled 107-patient long-term clinical experience supporting antiarrhythmic efficacy (E2 by design; supportive not confirmatory).",
+   "citations": [
+    {
+     "id": "PMID:1704167",
+     "title": "Antiarrhythmic treatment with flecainide (Tambocor). Clinical experience from 107 patients",
+     "year": 1990
+    }
+   ]
+  },
+  {
+   "target": "e_vcm_antiar",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Efficacy of Flecainide in the Treatment of Catecholaminergic Polymorphic Ventricular Tachycardia: A Randomized Clinical Trial",
+     "year": 2017
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Efficacy of Flecainide in the Treatment of Catecholaminergic Polymorphic Ventricular Tachycardia: A Randomized Clinical Trial",
+     "year": 2017
+    },
+    {
+     "id": "PMID:6397356",
+     "title": "Efficacy and tolerance of intravenous flecainide in patients with chronic high frequency ventricular arrhythmias",
+     "year": 1984
+    }
+   ],
+   "reason": "Adds an uncontrolled IV-flecainide ventricular-arrhythmia efficacy study (E2 by design) as supporting evidence.",
+   "citations": [
+    {
+     "id": "PMID:6397356",
+     "title": "Efficacy and tolerance of intravenous flecainide in patients with chronic high frequency ventricular arrhythmias",
+     "year": 1984
+    }
+   ]
+  },
+  {
+   "target": "e_cav_inotropy",
+   "field": "notes",
+   "from": "Combined Na+/Ca2+ block -> negative inotropy, hypotension, HF.",
+   "to": "Combined Na+/Ca2+ block -> negative inotropy, hypotension, HF. Human mechanistic support: flecainide depressed systolic time intervals (contractility) in healthy subjects at therapeutic exposure, indicating negative inotropy is not confined to toxic/CaV-mediated concentrations.",
+   "reason": "Adds human mechanistic evidence (n=6 STI study) that contractility depression occurs at therapeutic exposure, broadening the inotropy mechanism beyond high-dose L-type block.",
+   "citations": [
+    {
+     "id": "PMID:6617715",
+     "title": "The effect of a new antiarrhythmic agent, flecainide acetate, on systolic time intervals",
+     "year": 1983
+    }
+   ]
+  },
+  {
+   "target": "e_cav_inotropy",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Wide QRS Tachycardia in a Man With a Medical History of Atrial Fibrillation",
+     "year": 2019
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Wide QRS Tachycardia in a Man With a Medical History of Atrial Fibrillation",
+     "year": 2019
+    },
+    {
+     "id": "PMID:6617715",
+     "title": "The effect of a new antiarrhythmic agent, flecainide acetate, on systolic time intervals",
+     "year": 1983
+    }
+   ],
+   "reason": "Attach the human STI mechanistic study (E2) to the negative-inotropy edge.",
+   "citations": [
+    {
+     "id": "PMID:6617715",
+     "title": "The effect of a new antiarrhythmic agent, flecainide acetate, on systolic time intervals",
+     "year": 1983
+    }
+   ]
+  },
+  {
+   "target": "e_modf",
+   "field": "notes",
+   "from": "PMs: reduce dose ~50%; also ~10-50% renal excretion unchanged.",
+   "to": "PMs: reduce dose ~50%; also ~10-50% renal excretion unchanged. CYP2D6 inhibitors (notably amiodarone) reduce flecainide clearance and can precipitate toxicity (wide-complex aberrancy) via this interaction.",
+   "reason": "Documents a clinically important CYP2D6-mediated drug-drug interaction (amiodarone) raising flecainide levels, from a device-interrogation case report.",
+   "citations": [
+    {
+     "id": "PMID:42530184",
+     "title": "Device Interrogation Unmasking Flecainide-Induced Wide Complex Tachycardia",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction check against prior searched_not_found",
+   "detail": "None of the 16 papers contradict the turn-2 negatives (monoaminergic/sigma receptors, hormone levels, reward/EPS/compulsivity, Eastern-European peptide-bioregulator literature, chronic-dosing receptor down-regulation). PMID:9219622 concerns cardiac K+ currents already represented (e_kchan) and does not overturn any negative."
+  },
+  {
+   "topic": "Physical/pharmaceutical compatibility as pharmacodynamics",
+   "detail": "PMID:33128625 (alprostadil compatibility) is a formulation-compatibility study with no pharmacodynamic target/mechanism for flecainide; nothing graphable."
+  },
+  {
+   "topic": "Extracellular-K+ potentiation mechanism detail",
+   "detail": "PMID:37169158 was title-only; the biophysical mechanism (how mild hyperkalemia potentiates use-dependent Na+ block) and study design could not be confirmed, so the added edge is graded conservatively (E4) and flagged."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "33128625",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Physical-compatibility (pharmaceutics) study; no pharmacodynamic target or mechanism for flecainide. Nothing to add."
+  },
+  {
+   "pmid": "31419329",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized crossover trial of THN102 (named members modafinil+flecainide) on vigilance/cognition in sleep deprivation; directly tests the glial-connexin branch. Added pn_sleepdep + edge p29 (sign 0, efficacy not extractable from excerpt)."
+  },
+  {
+   "pmid": "39011461",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case report of flecainide toxicity with use-dependent wide QRS; supports the new toxicity node pn_tox (edge p27)."
+  },
+  {
+   "pmid": "18415535",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review article (not primary evidence); mentions flecainide's local-anaesthetic side effects in cancer pain but adds no primary data. pn_localanes already exists from animal evidence."
+  },
+  {
+   "pmid": "1704167",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uncontrolled 107-patient clinical experience (E2 by design) supporting antiarrhythmic efficacy; added as supporting citation to e_atrial_antiar."
+  },
+  {
+   "pmid": "8985806",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Ex vivo sheep Purkinje-fiber excitability study (E4); supports the drug-effect + ischemia intersection underlying CAST mortality; added citation to e_cond_isch."
+  },
+  {
+   "pmid": "42530184",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case report documenting flecainide-induced wide-complex aberrancy and the amiodarone-flecainide CYP2D6 interaction; added to pn_tox (p27) and to e_modf notes."
+  },
+  {
+   "pmid": "6617715",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human STI study (n=6, E2 by design) showing contractility depression at therapeutic exposure; strengthens the negative-inotropy edge e_cav_inotropy (notes + citation)."
+  },
+  {
+   "pmid": "23810074",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case of irreversible third-degree AV block from flecainide toxicity requiring pacing; supports pn_tox (p27)."
+  },
+  {
+   "pmid": "31362853",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case of extremely broad QRS from flecainide intoxication due to acute renal failure (accumulation); supports pn_tox (p27)."
+  },
+  {
+   "pmid": "37169158",
+   "used": true,
+   "access": "title_only",
+   "reason": "Flecainide-relevant (Lankenau approach): mild hyperkalemia potentiates use-dependent Na+ block for AF cardioversion. Added condition-modifier edge p30; design unconfirmed from title, graded conservatively E4."
+  },
+  {
+   "pmid": "9219622",
+   "used": true,
+   "access": "title_only",
+   "reason": "Primary comparison of flecainide effects on multiple cardiac transmembrane K+ currents; added citation to e_kchan. Restacorin (comparator) data do not transfer."
+  },
+  {
+   "pmid": "6397356",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uncontrolled IV-flecainide ventricular-arrhythmia efficacy trial (E2 by design); added as supporting citation to e_vcm_antiar."
+  },
+  {
+   "pmid": "34317582",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Case of flecainide toxicity causing loss of pacemaker capture and cardiac arrest; supports pn_tox (p27)."
+  },
+  {
+   "pmid": "4006340",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uncontrolled evaluation of flecainide in rapid pre-excited AF complicating WPW (E2 by design); added new clinical node pn_wpw + edge p28."
+  },
+  {
+   "pmid": "1527695",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Canine MI-model in vivo study (E3) of flecainide effects on ventricular arrhythmias, abnormal automaticity, and activation in ischemic myocardium; added citation to e_cond_isch."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

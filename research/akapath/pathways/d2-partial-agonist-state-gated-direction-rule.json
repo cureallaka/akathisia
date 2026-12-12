@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "d2-partial-agonist-state-gated-direction-rule",
+  "canonical_name": "State-gated direction rule for D2 partial agonism",
+  "aliases": [
+    "D2 partial agonist state-gated direction rule",
+    "D2-PA direction rule",
+    "partial agonist pole selection rule",
+    "functional-antagonist versus near-full-agonist routing",
+    "aripiprazole-class state-gated routing",
+    "D2 partial agonism direction selection",
+    "state-gated partial agonism routing"
+  ],
+  "one_line": "Routing rule for low-intrinsic-efficacy D2 partial agonism: the same high-affinity occupancy floor is a functional agonist against competing blockade, a functional antagonist against ambient dopamine tone, and reserve-amplified near-full agonism in supersensitive states; the pole, not the drug class, is the scoring unit.",
+  "system": "dopaminergic",
+  "secondary_systems": [
+    "adenosinergic",
+    "pharmacokinetic",
+    "network_circuit"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "striatopallidal_indirect",
+    "nigrostriatal_projection",
+    "mesocortical_projection",
+    "vta"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine D2 receptor (state-gated lever substrate)",
+      "kind": "receptor",
+      "direction": "other",
+      "uniprot": "P14416",
+      "confidence": 0.75,
+      "note": "The ligand direction is fixed (partial agonist, intrinsic efficacy below dopamine); this rule selects among the state-dependent expressions of that fixed action rather than choosing a direction of modulation."
+    },
+    {
+      "symbol": "DRD3",
+      "name": "Dopamine D3 receptor",
+      "kind": "receptor",
+      "direction": "other",
+      "uniprot": "P35462",
+      "confidence": 0.4,
+      "note": "Ventral, D3-preferring compartment where upregulation preferentially amplifies apparent efficacy; the B-regime routing skews ventral for cariprazine-class members."
+    },
+    {
+      "symbol": "D2 partial-agonist state-gated lever set (competing blockade load, receptor reserve, presynaptic supply, A2A tone)",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Governance target: the observable state variables whose assignment routes pole selection, in the same sense as the family rule's governance target."
+    }
+  ],
+  "mechanism": {
+    "molecular": "The rule operates on record semantics and state variables rather than molecules: a fixed low-intrinsic-efficacy ligand (roughly 20-30 percent of dopamine's efficacy) occupies D2 receptors with high affinity, and the sign of the resulting signalling change is computed against the state's reference point - the blocked zero under competing full-antagonist load, physiological dopaminergic tone in unblocked naive-density states, and the reserve-amplified endogenous effect in supersensitive states.",
+    "cellular": "On indirect-pathway MSNs the same occupancy floor raises D2-mediated inhibition above the blocked zero (functional agonist relative to blockade), lowers it below ambient dopamine-driven levels (functional antagonist relative to tone), or replaces variable dopaminergic signalling with amplified constant drive (near-full agonist under reserve amplification); presynaptic D2S autoreceptor agonism adds a release-suppression term that deepens the antagonist expression and shrinks the endogenous competition term.",
+    "circuit": "Blockade-dominated dorsal striatum: partial signalling relieves indirect-pathway overdrive through GPe and STN. Unblocked naive-density states: the floor reproduces the blockade cascade - dorsal indirect-pathway overdrive plus ventral functional deficiency where constant partial drive undershoots even modest physiological tone. Supersensitivity-dominated states: amplified apparent efficacy either caps the supersensitive signal's peaks (stabilisation) or exceeds endogenous tone and drives tonic overactivation; discontinuation adds the occupancy-tail overshoot of the clamp-removal transient.",
+    "symptom": "Routed correctly, the ligand's net direction lands anti-akathisic in the state that hosts it: easing motor restlessness under blockade substitution, buffering supersensitive peaks, or pacing a taper. Misrouted, the identical ligand action generates the subjective-heavy restlessness of treatment-emergent akathisia, tonic overdrive with dyskinesia in high-reserve states, or the withdrawal overshoot - which is why the pole, not the drug class, is the scoring unit.",
+    "chain": [
+      "Assign the D2 state from the competing-blockade ledger (current full-antagonist load, estimated occupancy, cross-taper phase), the reserve screen (cumulative antagonist exposure, washout interval, dyskinesia inventory, prolactin-suppression magnitude at fixed dose), the presynaptic supply screen (VMAT2 co-exposure, synthesis capacity) and the A2A-tone screen.",
+      "Blockade-dominated state: the occupancy floor sits above the blocked zero, so the ligand is a functional agonist relative to blockade - route to the substitution pole (the regime d2-partial-agonism-low-efficacy rates).",
+      "Unblocked, dopamine-toned, naive-density state: the same floor sits below ambient tone, so the ligand is a functional antagonist - route to the emergence pole (the regime d2-partial-agonist-emergent-akathisia rates); titration slope and ventral tone set the expression.",
+      "Supersensitivity-dominated state: reserve amplification (receptor-reserve-amplified-partial-agonist-efficacy) raises apparent efficacy toward full-agonist equivalence - route B1 where amplified drive sits at or below endogenous effect (peak-buffering, masking-only, cap +1) or B2 where it exceeds endogenous effect (tonic overdrive, de novo akathisia or dyskinesia).",
+      "Removal regime: the decaying occupancy tail lets endogenous dopamine overshoot the calibrated set-point - route to the pacing rules of d2-partial-agonist-clamp-removal-transient.",
+      "Re-assign state at every exposure transition and re-route; a straight single-direction citation of any D2-PA record without this assignment is invalid for cross-phenotype use per state-gated-direction-selection-family-rule."
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate (decision rule); effect latency follows the routed deployment",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Every input the rule routes on is inferred rather than measured: occupancy from dose and agent, reserve from exposure history, dopamine tone and A2A tone from proxies, so a misassignment inverts the sign exactly as the ungated records do while manufacturing more confidence; the two failure modes (hypodopaminergic undershoot and reserve-amplified overshoot) can coexist in one patient across compartments, so a single state label may under-determine the routing; and the rule risks becoming a tautology if every discordant observation is explained post hoc as a further state."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The corpus's sharpest contradiction lives in this phenotype: d2-partial-agonism-low-efficacy rates the lever +2 as a substitution strategy while d2-partial-agonist-emergent-akathisia rates it -3 as a cause, and both are correct inside their own state. The rule's acute value is making the competing-blockade-ledger assignment mandatory before either record is cited, converting a +2-versus-minus-3 contradiction into a routed pair; rated +2 as governance value, below the pole records themselves because acute state assignment is the most readable of the four phenotypes (the ledger is largely prescription history).",
+      "caveat": "Rating reflects the routing value, not either pole; the poles carry A+2 (Regime I) and A-3 (Regime II) respectively and must not be averaged.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "In supersensitivity-dominated states the reserve amplifier converts the ligand's fixed intrinsic efficacy toward full-agonist equivalence, and the rubric caps re-occupancy relief at +1 masking - so the rule forces both the masking cap and the B1-versus-B2 discrimination (peak-buffering versus tonic overdrive) that neither straight record performs. Preventing a B2 misrouting in a high-reserve patient is the highest-value routing in the corpus for this lever; rated +2 mirroring the family rule's tardive value.",
+      "caveat": "Value depends entirely on the reserve screen; when the supersensitivity assignment is uncertain the rule defaults to hazard-side routing (B2 presumed), and without a compartment screen subjective-dominant tardive presentations are unrouteable.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Withdrawal is where the lever's direction inverts for the second time: d2-partial-agonist-clamp-removal-transient is the class's own withdrawal-emergent restlessness generator, and the substitution bridge must itself be exited through that removal regime. The rule makes re-assignment at taper milestones mandatory and paces the exit by the occupancy tail rather than the stop date, which is the highest-lability window for this class because its tails are the longest in the corpus.",
+      "caveat": "Applies to D2-partial-agonist tapers and antagonist-to-partial-agonist cross-tapers; SSRI, gabapentinoid and GABAergic withdrawals have no D2-PA lever to route.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Chronic presentations are mixed and frequently subjective-dominant, where compartment gating matters more than occupancy state, so the rule yields to d2-compartment-attribution-family-rule here; its chronic contribution is to flag indefinite partial-agonist maintenance as masking-only (mirroring the low-efficacy record's own masking flag) and to surface the B2 overshoot hazard in high-reserve chronic substrates rather than to route a pole.",
+      "caveat": "Subjective-dominant chronic cases are not addressable by occupancy-space routing at all; the rule can only bound the harm there.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "D2-state assignment and pole-routing instrument for partial-agonist decisions (competing-blockade ledger, reserve screen, supply screen, A2A-tone screen)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Corpus governance instrument, not a clinical device; borrows the emergence-pattern taxonomy from taper-phase-emergence-attribution and the compartment screen from d2-compartment-attribution-family-rule."
+    },
+    {
+      "name": "Occupancy-tail-paced partial-agonist exit plan",
+      "kind": "deprescribing",
+      "availability": "nonpharmacological",
+      "notes": "Governs the removal regime: pace by estimated occupancy decay from the agent's elimination tail, attribute emergence against the tail rather than the stop date, no escalation. Recorded as the rule's withdrawal-arm output; see d2-partial-agonist-clamp-removal-transient."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The corpus's own ratings embody the inversion this rule encodes: the same lever carries acute +2 (substitution framing, d2-partial-agonism-low-efficacy) and acute -3 (emergence framing, d2-partial-agonist-emergent-akathisia) in two straight records, and receptor-reserve-amplified-partial-agonist-efficacy demonstrates the sign inversion is mechanistic rather than a scoring accident, so ungated single-direction scoring of this lever is invalid by the corpus's own family rule.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "internal corpus consistency analysis; mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.836Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Operational-model receptor theory makes partial-agonist response a function of competing ligand tone and of receptor density and coupling reserve, so the three-regime routing (blockade reference, tone reference, reserve-amplified reference) follows from the same arithmetic the corpus already encodes in its depletion-competition and A2A-suppression records.",
+      "phenotypes": [
+        "tardive",
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misassigned state inverts the routed pole: routing a supersensitivity-dominated patient to the substitution pole loads an amplified ligand onto upregulated receptors, and routing an unblocked dopamine-toned patient to the substitution pole installs the emergence cascade.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "mitigation": "Default to hazard-side routing when the ledger is ambiguous; require the competing-blockade ledger plus exposure timeline before any pole citation.",
+      "note": "The rule inherits the family rule's false-confidence hazard with the added trap that its two failure modes have opposite signs."
+    },
+    {
+      "risk": "B2 overshoot: tonic deployment of the partial agonist in high-reserve supersensitive states drives de novo akathisia or dyskinesia even where the class is labelled better-tolerated than full antagonists.",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Reserve screen before maintenance decisions in tardive-type states; dyskinesia co-occurrence and prolactin-suppression magnitude at fixed dose as overshoot markers."
+    },
+    {
+      "risk": "Masking: the B1 pole's tardive relief is re-occupancy of the supersensitive driver, and indefinite partial-agonist maintenance in chronic states can be mistaken for restorative benefit.",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "masking_only flags on the routed records; time-limited framing with an occupancy-tail-paced exit plan."
+    }
+  ],
+  "contraindications": [
+    "Citing d2-partial-agonism-low-efficacy or d2-partial-agonist-emergent-akathisia across phenotypes without the state assignment this rule requires.",
+    "Escalating a partial agonist to treat its own emergent akathisia before the state assignment is made - the dose-response direction is state-dependent and not monotonic."
+  ],
+  "interactions": [
+    {
+      "slug": "state-gated-direction-selection-family-rule",
+      "type": "downstream_of",
+      "note": "This record is the D2-partial-agonism instance of the family rule; it inherits the per-pole rating and state-routing obligations.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "d2-partial-agonism-low-efficacy",
+      "type": "downstream_of",
+      "note": "Pole record routed by this rule: its ratings are valid inside the blockade-dominated regime (acute substitution, withdrawal bridge) and the B1 masking pole (tardive, chronic); ungated cross-phenotype citation is invalid.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "d2-partial-agonist-emergent-akathisia",
+      "type": "downstream_of",
+      "note": "Pole record routed by this rule: the Regime-II emergence expression plus the B2 overshoot arm; its ratings are pole ratings, not the lever's global sign.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "slug": "receptor-reserve-amplified-partial-agonist-efficacy",
+      "type": "upstream_of",
+      "note": "The reserve amplifier is the mechanism converting the ligand's fixed intrinsic efficacy into the near-full-agonist pole; its state variables are this rule's B-regime inputs.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "d2-partial-agonist-clamp-removal-transient",
+      "type": "downstream_of",
+      "note": "The removal transient is this rule's fourth regime; taper routing defers to its occupancy-tail pacing.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "a2a-tone-suppression-of-d2-partial-agonist-efficacy",
+      "type": "shares_target",
+      "note": "A2A tone is a modulation input: high tone deepens the functional-antagonist expression at constant occupancy, and A2A relief amplifies efficacy toward the B2 pole.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "depletion-partial-agonist-occupancy-interaction",
+      "type": "shares_target",
+      "note": "Vesicular depletion removes endogenous full-agonist competition, shifting net signalling toward intrinsic efficacy - a supply-side input that moves the B1/B2 boundary and deepens the Regime-II expression.",
+      "phenotypes": [
+        "tardive",
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "htr2a-antagonism-under-d2-partial-agonist-clamp",
+      "type": "shares_target",
+      "note": "The clamp record presumes the maintenance regime; this rule supplies the state assignment its unrated tardive direction explicitly asked for (the clamp compresses magnitude, not sign).",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "prerequisite_for",
+      "note": "The supersensitivity assignment switches the ligand into the B regime; without it the rule cannot route the tardive pole.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-blockade-indirect-pathway-overdrive",
+      "type": "same_final_common_path",
+      "note": "Both functional-antagonist expressions (Regime II and the B2 overshoot) converge on the identical downstream cascade as full blockade.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-compartment-attribution-family-rule",
+      "type": "downstream_of",
+      "note": "Compartment attribution precedes routing wherever dorsal and ventral states diverge, and governs unaccompanied in chronic states.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "long-half-life-occupancy-tail",
+      "type": "shares_target",
+      "note": "The occupancy tail is the clock of the removal regime and of the transition between regimes.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "synergy",
+      "note": "Pharmacodynamic challenge refines the reserve and tone assignments this rule consumes.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "cross-taper-to-low-affinity-d2-agent",
+      "type": "synergy",
+      "note": "The cross-taper defines the competing-blockade ledger that selects the acute pole; order effects are the rule's first falsifiable prediction.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "initiation-phase-prophylactic-titration",
+      "type": "synergy",
+      "note": "Slope-sensitive emergence in the unblocked regime makes titration pacing the rule's acute mitigation.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "dose-escalation-masking-of-tardive-akathisia",
+      "type": "opposes_in_phenotype",
+      "note": "The B2 overshoot arm and the escalation trap are the same hazard read from two sides; this rule forbids reading either as licence to escalate.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Competing-blockade ledger: current D2 agents, dose, affinity, estimated occupancy, time-since-change",
+    "Prolactin-suppression magnitude at fixed partial-agonist dose (apparent-efficacy readout)",
+    "Striatal D2 BPND by PET where feasible (reserve proxy)",
+    "Dyskinesia and parkinsonism co-occurrence inventory (B1/B2 discriminators)",
+    "Serial BARS with subjective and motor subscales tracked separately",
+    "Plasma parent and active-metabolite levels as the occupancy-tail clock"
+  ],
+  "testable_predictions": [
+    "At matched dose and occupancy, partial-agonist initiation produces more emergent akathisia in currently unblocked, dopamine-toned patients than in patients carrying residual full-antagonist blockade (cross-taper order effect in switch cohorts): the acute sign flips with the competing-blockade ledger, not with dose.",
+    "At fixed partial-agonist dose, large prolactin-suppression magnitude identifies the B2/overshoot group (emergent akathisia with dyskinesia co-occurrence) and small suppression identifies the Regime-II functional-antagonist group (titration-locked, subjective-heavy emergence): one readout separates the rule's two failure modes, and failure to separate them falsifies the B1/B2 split.",
+    "Adding a VMAT2 inhibitor to stable partial-agonist maintenance shifts net signalling toward intrinsic efficacy: B2-pole events (overshoot akathisia and dyskinesia) attenuate while parkinsonian and undershoot events rise - the competition-removal signature.",
+    "Records re-rated under this rule show fewer cross-phenotype sign contradictions than their ungated versions, instantiating the family rule's corpus-level prediction for the D2-PA family."
+  ],
+  "open_questions": [
+    "What is the minimum sufficient evidence package for each state assignment (blockade ledger, reserve, supply, A2A tone) before the rule may be applied?",
+    "Is the human D2 receptor reserve relevant to antipsychotic signalling large enough for the B2 pole to exist outside tardive substrates?",
+    "Should compartment gating (dorsal versus ventral) be a mandatory second axis, given the two failure modes can coexist across compartments in one patient?",
+    "How should A2A-tone and VMAT2 co-exposures be weighted in the ledger relative to the primary blockade and reserve variables?"
+  ],
+  "differential_notes": "The ratings rise where state transitions concentrate (tardive, withdrawal) because that is where this lever's sign inverts twice - once with competing blockade load, once with receptor reserve - and where ungated use of either straight record does the most damage; acute is +2 because the blockade-ledger assignment is comparatively readable; chronic is +1 because the rule must yield to compartment gating and can only flag masking there. This record is the D2-partial-agonism instance of state-gated-direction-selection-family-rule and resolves the corpus's highest-severity contradiction between d2-partial-agonism-low-efficacy and d2-partial-agonist-emergent-akathisia by subordinating both to state-routed poles rather than by re-rating either side to match the other.",
+  "provenance": {
+    "created_at": "2026-08-29T18:04:39.000Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "overnight-2-d2-direction-rule",
+    "domain": "d2-partial-agonist-direction",
+    "generated_by": "overnight-2-d2-direction-rule",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_d2_partial_agonist_state_gated_direction_rule",
+  "scores": {
+    "breadth_score": 25.9,
+    "confidence": 0.49,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 20.6,
+    "translational_readiness": 1,
+    "discovery_value": 19.6,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+2 C+1 | POS=7 NEG=0 breadth=3 raw=7x1.36=9.52 breadth_score=25.9 conf=0.49 evid=0.05(mechanistic_inference) contra=0 => composite=20.6 translational=1 discovery=19.6"
+  }
+}

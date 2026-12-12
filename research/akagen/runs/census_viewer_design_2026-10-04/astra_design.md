@@ -1,0 +1,33 @@
+<!-- akagen agent | openai/gpt-6-astra | 2026-10-04T05:18:01.379Z | tokens 34988 in / 4170 out | $0.56 | 89.7s | finish stop -->
+
+# HYPOTHESIS WING — design review
+
+## 1. Verdict and “rank without ranking”
+
+**Keep the matrix; revise before integration.** The draft gets the essentials right: persistent-first phenotypes, alphabetical rows, conditional-model heatmap, repeat drill-down, and a prominent control caveat.
+
+Its main failures are interpretive: averaged cells conceal disagreement and single repeats; “Stable: no” conflates missingness, abstention and disagreement; citation abbreviations resemble another score; first-repeat-only narratives suppress conflicting accounts. Draft family structure silently governs the matrix. Phone and keyboard navigation need finishing.
+
+**Resolve “receptor rank” as categorical screening, not an ordered leaderboard.** Registered RELIEF/WORSEN membership earns a clearly labeled badge and a direct filter—not a higher position. Within every view, rows remain alphabetical by gene, then perturbation and cell ID. Fixed-size cells encode effects through colour and numbers only. No score sorting, effect-position plots, proportional bars, or “top targets.” These are hypotheses meeting screening rules, not demonstrated biological winners.
+
+## 2. Exact change list
+
+1. **MUST — Identity and phenotype order.** Keep the title; retain a visible **“HYPOTHESIS · Not evidence or treatment guidance”** banner, followed by “No result is a reason to start, stop, or change medication.” Label `chronic_persistent` **“Persistent after stopping”**, explaining the stored phenotype name in help. Use `D.phen_order` everywhere, including detail tables. Keep dark default and light toggle; name the theme button accessibly.
+
+2. **MUST — Browsing and emphasis.** Default `#fl` to **“All rated rows, including missing”** (`role === "rated"`). Retain screening-list, Relief, Worsen, reservoir and all-row filters; replace “Stable rows” with **“Incomplete repeats”** and **“Abstaining or split”** filters using repeat statuses and `v1/v2`. Include generated counts. Make the two equal-weight summary counts **“RELIEF hypotheses”** and **“WORSEN hypotheses”** activate their filters. Show **“N shown · Gene A–Z”**. Trust `ph.ls`; never reconstruct membership from rounded displayed numbers.
+
+3. **MUST — Diagnostics and calibration.** Keep `#summary` before the matrix: floor `T`, above-floor rated/reservoir counts, stable-repeat rates, and the currently omitted `same_sign_pairs`, labeled **“Both directions listed with the same sign”**. In `#caveat`, lead with: **“RELIEF does not establish that a target beats the relevance prior.”** Always show the zolmitriptan weak-null versus positive-control comparison, both selected-phenotype and all-phenotype. Generate counts from `controls[].above`; do not hard-code them. Keep all seven controls in the disclosure, alphabetical, with verdicts and strict `|M| > T`.
+
+4. **MUST — Matrix structure.** Order columns: Gene, Perturbation, Screening list, **“Mean effect M”**, **“Repeat verdicts”**, ten models, CITES. Keep M numeric and uncoloured. Label the results group **“Screening / model consistency”**; give CITES a separate group heading and substantial ruled gutter. Remove main-table Families and Persistence columns. Keep direction-pair flags, but replace tooltip-only `⇄` with accessible text distinguishing **“Both directions: same sign”** from **“opposite signs.”**
+
+5. **MUST — Show repeats, not averaged heatmap cells.** Replace `modelEff().mean` swatches with two equal-sized numbered chips, left r1/right r2, from `detail[id].repeats[].rec.models[slug].e[pi]`. Preserve blue–grey–red, saturation at ±3. Legend: **“Conditional effects −5…+5; colour saturates at ±3; left/right = repeats.”** Zero is a grey `0`; unavailable repeats show `—`; tolerated null effects in usable records show `A`, explicitly “Abstained.” Display full row verdicts and `st` separately. Mark one usable repeat **“Single repeat”**, neither **“No usable repeats”**; M remains undefined.
+
+6. **MUST — Demote the draft lens.** Use fixed `D.models` order, not `famOrder`; remove board separators. In detail, add **“Exploratory families and boards — DRAFT, never registered”** disclosure using `fam`, `bd`, `bo`, and `D.families`. Explain `k/n`: agreeing families among non-abstaining families, not literature support. Show all family memberships, explicitly marking one-model families and explaining that abstaining families are excluded from the denominator. Do not hide individual models.
+
+7. **MUST — Citation grounding stays separate.** Above the matrix, show a quiet permanent line generated from `citations_note.summary`: **“CITES checks existence, not support; shortlisted rows only; 929 of 1,493 entries unchecked.”** In the monochrome CITES column show strict matches and unchecked counts; null `r.cites` means **“Not checked”**, not zero citations. Detail must expose every supplied count separately, including `title_mismatch` and `inference_markers`. Flag **“No strict match in partial check”** when appropriate, never “unsupported” merely because checking is incomplete. Remove S/W/X/U shorthand.
+
+8. **MUST — Preserve both accounts and provenance.** In `#side`, show persistence relation and species for r1 and r2. Put each repeat’s direction note, falsifier, `why_verbatim`, and citations in labeled disclosures; never silently select the first available account. Retain per-model reasons. Label `c` **“OpenEvidence-stated confidence; not used in screening.”** Provenance must expose run, ask, extractor, selected claims file, source-answer filename, status, superseded records and nested error messages—not `[object Object]`. Remove the unattributed “Spot checks found…” sentence.
+
+9. **MUST — Phone, keyboard and selection.** Wrap phenotype tabs into two columns on phones; implement tab keyboard navigation and `aria-selected`. Give gene buttons keyboard/touch activation. All tables, including sidebar and controls, scroll inside bounded containers; set grid children `min-width:0`. On phones, selecting a row focuses its detail heading with **“Back to results”** returning focus. Clear selection if filtering removes it. Keep definitions available when a row is selected; never make essential information hover-only.
+
+10. **SHOULD — Runtime simplicity.** Keep delegated events and render detail only for the selected row; no virtualization is needed. Guard hash/history operations for `file://`. Remove external navigation anchors; identifiers remain selectable text. Verify offline operation, both themes, 320px width, and all 502 rows. **No new builder fields are required.**

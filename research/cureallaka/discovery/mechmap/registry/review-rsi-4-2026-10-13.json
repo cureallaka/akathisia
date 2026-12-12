@@ -1,0 +1,31 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-4 (HANDOFF-2026-10-13d.md; commits c93a79f, eceeba4, 19a8f94, 51ee1b0, b64b97d, cd65451, f73155a, 6ef3d2a, 5cf5aaf, a97ad66)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {"fact": "store rebuild", "command": "py -B discovery/mechmap/tools/rsi4_store.py --check", "output": "rsi4_store --check: identical"},
+  {"fact": "baseline store unchanged", "command": "py -B discovery/mechmap/tools/rsi3_store.py --check", "output": "rsi3_store --check: identical"},
+  {"fact": "bridge", "command": "py -B discovery/mechmap/tools/rsi4_bridge.py --check", "output": "rsi4_bridge --check: identical"},
+  {"fact": "self-test", "command": "py -B discovery/mechmap/tools/rsi4_selftest.py", "output": "rsi4_selftest: PASS"},
+  {"fact": "report and yields", "command": "py -B discovery/mechmap/tools/rsi4_report.py --check; py -B discovery/mechmap/tools/rsi4_yields.py --check", "output": "rsi4_report --check: OK; rsi4_yields --check: identical"},
+  {"fact": "candidate count", "command": "grep -c RSI4_CANDIDATE store/rsi4/statements-b.jsonl", "output": "63"},
+  {"fact": "M5 at b64b97d (T3a), orchestrator pre-check", "command": "each new statement's chembl: end mapped back to work/rsi4/build/*/work/mentions.jsonl names", "output": "24 pairs judged OK, including 'AMPA' -> CHEMBL41873 judged on the mention's meaning only. WRONG: T3b (cd65451) found CHEMBL41873 comes through chebi:28812, aminomethylphosphonic acid. The orchestrator's error, recorded in the loop's decisions D-020; the practice now requires reading each id's label"},
+  {"fact": "M5 at 6ef3d2a (T3c, after R-STEREO-SHADOW)", "command": "runs/RSI-4/new-pairs.json, every pair with rows read against its id label: the ChEMBL preferred name for 13, and the ChEBI primary name from the cached compounds.tsv for the 10 without one", "output": "23 pairs carry the 63 statements; all OK (MPTP, CNQX, 5-CT, GBR12935, MPEP, SQ22536, AM-251, SL-327, Ro 60-0175, alpha-PVP checked by ChEBI name); 0 WRONG"}
+ ],
+ "metrics": {
+  "M1": "admitted 2164 -> 2227 (+63 RSI4_CANDIDATE, each with a DRUG end resolved chebi -> UniChem -> one ChEMBL parent); bridged outcomes 73 before R-STEREO-SHADOW; SHORT_SYNONYM 6 relabelled of 15 short-key outcomes; AMPA AMBIGUOUS STEREO_SHADOW",
+  "M2": "0 of 63 corroborated by an R1 triple: R1 ran ChEMBL only for the 56 A-seed drugs, and 153 of the store's 169 drugs have no R1 statement",
+  "M3": "0 regressions over store/rsi3's 2164 statements; the 109 RSI1/RSI3 candidates keep their keys",
+  "M4": "$0, 0 model calls, 4 network requests (UniChem file, EMBL-EBI terms, ChEBI compounds.tsv, 1 batched ChEMBL molecule call), 7,536,638 bytes",
+  "M5": "0 WRONG after R-STEREO-SHADOW (above)",
+  "M6": "both-ends-known share of new statements: RSI-1 0.0896, RSI-3 0.5476, RSI-4 0.0606; largest component +12, +10, +17; 0 components merged in any cycle (the store graph has 4 components before and after); new subject-object pairs with 2 or more PMIDs 7, 0, 7"
+ },
+ "decisions": [
+  {"id": "RSI4-D1", "decision": "DO NOT ADOPT resolver v6 as first built (cd65451)", "reason": "M5: 'AMPA' -> CHEMBL41873 (aminomethylphosphonic acid) under 3 statements; the paper means the glutamate agonist"},
+  {"id": "RSI4-D2", "decision": "REJECT the first fix (index ChEBI primary names, T3c attempt 1)", "reason": "its premise was false: no ChEBI primary name is 'AMPA'; the agonist chebi:34018 is named only '(S)-AMPA'. The session checked before building, as ordered, and built nothing"},
+  {"id": "RSI4-D3", "decision": "ADOPT resolver v6 with R-STEREO-SHADOW for the RSI method layer", "reason": "a bridge key that equals another ChEBI id's name once one leading stereo or isomer descriptor is removed is AMBIGUOUS; across the 40 pairs it blocks only AMPA, while an acronym guard would also block the correct CNQX. M1 +63, M2 not below the baseline share, M3 0, M5 0 WRONG. The 63 stay RSI4_CANDIDATE and inert until the unchanged gate judges them"},
+  {"id": "RSI4-D4", "decision": "JUDGE the 63 candidates under an owner box (estimated $0.80 at $0.012652 per item), with RSI-1's 67 and RSI-3's 42", "status": "REQUESTED from the owner"},
+  {"id": "RSI4-D5", "decision": "NEXT CYCLE RSI-5: R1 coverage. Run the registered R1 ChEMBL rules over a new coverage list (the store/rsi4 drugs without an R1 statement), never editing seeds-v1.json, with its own affinity lines built by the engagement filter re-implemented, never via drugs.json or affinity-v1.jsonl (both built over evaluation-layer drug lists)", "reason": "targets.json ranks R1_COVERAGE_DRUGS first by expected rows (about 125; the r1-coverage audit, a Random(20261013) sample of 30 of 140: 27 new edges to store entities, extrapolated 126, 95% interval 49-203, 30-197 requests, no new host). RESOLVED_NOT_ROUTED ranks second but is blocked on the maintainer's ratification (r2-admission-v1)"},
+  {"id": "RSI4-D6", "decision": "PUSH after the standing checks", "status": "this commit"}
+ ]
+}

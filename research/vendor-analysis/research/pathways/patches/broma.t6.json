@@ -1,0 +1,597 @@
+{
+ "patch_version": "1.0",
+ "compound": "Bromantane",
+ "add_nodes": [
+  {
+   "id": "pn_dat",
+   "label": "Dopamine transporter (DAT / SLC6A3)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q01959",
+   "xrefs": {
+    "HGNC": "SLC6A3",
+    "GtoPdb": "DAT"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Directly contradicts the vendor 'synthesis not reuptake' claim: bromantane blocks synaptosomal [3H]dopamine capture at 50 µM, i.e. it DOES inhibit dopamine reuptake, albeit at a high in vitro concentration (PMID:10198757). A second, acute target parallel to the TH/AADC synthesis program; the transcription-initiating proximal target (n_unknown_target) remains separate and unidentified."
+  },
+  {
+   "id": "pn_th_demeth",
+   "label": "TH gene promoter cytosine demethylation (hypothalamus)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": {
+    "HGNC": "TH"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Ladasten increased the frequency of cytosine demethylation at/near transcription-factor binding sites in the TH promoter in rat hypothalamic cells — a DNA-methylation mechanism distinct from the HDAC1/histone-acetylation branch (pn_epigenetic), both converging on TH derepression (PMID:16915929)."
+  },
+  {
+   "id": "pn_cardiovascular",
+   "label": "Hemodynamic effect (↑stroke/minute volume, ↓HR, ↓peripheral resistance)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "In anaesthetized rats bromantane raised stroke and minute blood volume at reduced heart rate and reduced peripheral resistance, with only an insignificant transient rise in systemic arterial pressure — a favorable, non-pressor hemodynamic profile unlike classical sympathomimetic stimulants (PMID:10763107)."
+  },
+  {
+   "id": "pn_sexual_behavior",
+   "label": "Altered sexual/pairing behavior",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Bromantane affected sexual behavior and pairing activity in rats, attributed by the authors to its dopamine-positive action; direction/magnitude only loosely characterized (PMID:15341065)."
+  },
+  {
+   "id": "pn_psychodysleptic",
+   "label": "Chronic high-dose psychodysleptic effect (sex-dependent ↓motor activity)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Two-month oral course produced a sex-dependent psychodysleptic action: effective (30), intermediate (150) and toxic (600 mg/kg) doses reduced motor activity in males while not reducing (or increasing) it otherwise — a chronic-exposure CNS adverse signal complementing the acute cholinergic high-dose toxicity (PMID:11109517)."
+  },
+  {
+   "id": "pn_tcell_apoptosis",
+   "label": "T-lymphocyte apoptosis (anti-apoptotic / Fas-ERK modulation)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0070231",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "In cultured peripheral-blood T-lymphocytes ladasten protected activated cells from camptothecin- and H2O2-induced apoptosis (PMID:12596534) and modulated activation-induced Fas-receptor expression, Fas-induced apoptosis and ERK1/2 (PMID:15559634) — a cellular basis for its immunomodulatory branch."
+  },
+  {
+   "id": "pn_serotonin",
+   "label": "Serotonergic transmission (complex/undefined modulation)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "The same mechanistic study described a 'complex in structure' influence on serotonergic transmission without a defined direction; recorded at sign 0 to flag involvement without asserting up/down (PMID:10198757)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p16",
+   "source": "n_bromantane",
+   "target": "pn_dat",
+   "type": "transporter_inhibition",
+   "sign": -1,
+   "quant": {
+    "metric": "concentration",
+    "value": "50",
+    "unit": "µM",
+    "assay": "synaptosomal [3H]dopamine uptake block",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro, acute",
+    "route": null,
+    "dose_threshold": "50 µM"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "brain synaptosomes",
+    "citations": [
+     {
+      "id": "PMID:10198757",
+      "title": "The mechanisms of the neurotropic action of bromantan",
+      "year": 1999
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Corrects the earlier negative that no bromantane DAT data existed, and the vendor 'not reuptake' claim. High-µM in vitro block — a parallel acute mechanism, not necessarily the dominant clinical one."
+  },
+  {
+   "id": "p17",
+   "source": "pn_dat",
+   "target": "n_da_circuits",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute, reuptake inhibition",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo behavioral (neuroleptic antagonism, 5 mg/kg) + synaptosomes",
+    "citations": [
+     {
+      "id": "PMID:10198757",
+      "title": "The mechanisms of the neurotropic action of bromantan",
+      "year": 1999
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "DAT blockade raises synaptic dopamine, converging with the biosynthetic pathway on elevated dopaminergic tone; the in vivo dopamine-positive action is corroborated by antagonism of neuroleptic effects at 5 mg/kg."
+  },
+  {
+   "id": "p18",
+   "source": "n_bromantane",
+   "target": "pn_th_demeth",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vivo dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo hypothalamic cells",
+    "citations": [
+     {
+      "id": "PMID:16915929",
+      "title": "Cytosine demethylation in the tyrosine hydroxylase gene promoter in the hypothalamus cells of the rat brain under the action of an aminoadamantane derivative Ladasten",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Increased demethylation frequency at TF binding sites in the TH promoter."
+  },
+  {
+   "id": "p19",
+   "source": "pn_th_demeth",
+   "target": "n_th_up",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "promoter derepression",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "CpG demethylation of TH promoter",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo hypothalamus",
+    "citations": [
+     {
+      "id": "PMID:16915929",
+      "title": "Cytosine demethylation in the tyrosine hydroxylase gene promoter in the hypothalamus cells of the rat brain under the action of an aminoadamantane derivative Ladasten",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Provides a demonstrated epigenetic route to the graph's defining TH upregulation, complementing the CREB and HDAC1 branches."
+  },
+  {
+   "id": "p20",
+   "source": "n_bromantane",
+   "target": "pn_serotonin",
+   "type": "increases_level",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vivo",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo neurochemistry",
+    "citations": [
+     {
+      "id": "PMID:10198757",
+      "title": "The mechanisms of the neurotropic action of bromantan",
+      "year": 1999
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign 0: a described but directionally undefined serotonergic influence; corrects the earlier blanket negative that no serotonergic data existed."
+  },
+  {
+   "id": "p21",
+   "source": "n_da_circuits",
+   "target": "pn_cardiovascular",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute, anaesthetized",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo cardiovascular",
+    "citations": [
+     {
+      "id": "PMID:10763107",
+      "title": "The effect of bromantane on the cardiovascular and sympathetic-adrenal systems in animals",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Non-pressor hemodynamic profile (↑cardiac output, ↓HR, ↓peripheral resistance); sign 1 denotes the characterized effect, not uniform increase of each parameter."
+  },
+  {
+   "id": "p22",
+   "source": "n_da_circuits",
+   "target": "pn_sexual_behavior",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vivo dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo behavior",
+    "citations": [
+     {
+      "id": "PMID:15341065",
+      "title": "The effect of bromantan on the sexual behavior and conception in rats",
+      "year": 2004
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Author-attributed to dopamine-positive action."
+  },
+  {
+   "id": "p23",
+   "source": "n_bromantane",
+   "target": "pn_psychodysleptic",
+   "type": "worsens",
+   "sign": 1,
+   "quant": {
+    "metric": "dose",
+    "value": "30/150/600",
+    "unit": "mg/kg",
+    "assay": "neurologic status, 2-month oral course",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic (2-month) dosing, sex-dependent",
+    "route": "oral",
+    "dose_threshold": "≥30 mg/kg chronic"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo chronic toxicology",
+    "citations": [
+     {
+      "id": "PMID:11109517",
+      "title": "Effect of bromantane on the rat neurologic status in two month course",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Chronic-exposure CNS adverse effect (reduced motor activity in males); complements the acute high-dose cholinergic toxicity edge e27."
+  },
+  {
+   "id": "p24",
+   "source": "n_bromantane",
+   "target": "pn_tcell_apoptosis",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro T-lymphocyte culture",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced Fas expression / ERK1/2 modulation",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "peripheral-blood T-lymphocyte culture",
+    "citations": [
+     {
+      "id": "PMID:12596534",
+      "title": "Effect of ladasten on proliferative activity and apoptosis in peripheral blood T-lymphocytes",
+      "year": 2002
+     },
+     {
+      "id": "PMID:15559634",
+      "title": "The effect of ladasten on the activation-induced expression of Fas receptor on T-lymphocytes and their sensitivity to Fas-induced apoptosis",
+      "year": 2004
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Protection of activated T cells from camptothecin/H2O2 apoptosis plus Fas/ERK modulation — cellular substrate of the immunomodulatory branch (n_immunomod)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e24",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:21322821",
+     "title": "Treatment of Asthenic Disorders in Patients With Psychoautonomic Syndrome: Results of a Multicenter Study on Efficacy and Safety of Ladasten",
+     "year": 2010
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:19491814",
+     "title": "Ladasten, the new drug with psychostimulant and anxiolytic actions in treatment of neurasthenia (results of the comparative clinical study with placebo)",
+     "year": 2009
+    },
+    {
+     "id": "PMID:21322821",
+     "title": "Treatment of Asthenic Disorders in Patients With Psychoautonomic Syndrome: Results of a Multicenter Study on Efficacy and Safety of Ladasten",
+     "year": 2010
+    }
+   ],
+   "reason": "Adds an independent randomized, blinded, placebo-controlled trial showing ladasten superior to placebo in rate and degree of asthenic-symptom reduction in neurasthenia, corroborating the E1 clinical efficacy edge.",
+   "citations": [
+    {
+     "id": "PMID:19491814",
+     "title": "Ladasten, the new drug with psychostimulant and anxiolytic actions in treatment of neurasthenia (results of the comparative clinical study with placebo)",
+     "year": 2009
+    }
+   ]
+  },
+  {
+   "target": "p9",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:10998997",
+     "title": "The Neuro- and Psychophysiological Effects of Bromantane",
+     "year": 2000
+    },
+    {
+     "id": "PMID:8312546",
+     "title": "A Quantitative Pharmaco-Electroencephalographic Analysis of the Action of Bromantane",
+     "year": 1993
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:10998997",
+     "title": "The Neuro- and Psychophysiological Effects of Bromantane",
+     "year": 2000
+    },
+    {
+     "id": "PMID:8312546",
+     "title": "A Quantitative Pharmaco-Electroencephalographic Analysis of the Action of Bromantane",
+     "year": 1993
+    },
+    {
+     "id": "PMID:18819436",
+     "title": "Characteristics of ladasten effect in neurasthenia patients with various EEG parameters",
+     "year": 2008
+    }
+   ],
+   "reason": "Adds human clinical EEG evidence that ladasten's effect depends on baseline EEG type (marked vs reduced alpha rhythm), reinforcing the dopaminergic→cortical-vigilance edge with patient-level data.",
+   "citations": [
+    {
+     "id": "PMID:18819436",
+     "title": "Characteristics of ladasten effect in neurasthenia patients with various EEG parameters",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "notes",
+   "from": "No formal abuse-liability study exists; prediction from mechanism (no rapid DAT blockade/phasic NAc DA) plus clinical absence of euphoria/withdrawal (PMID:21322821). Graded E6 to reflect the absence of a direct study.",
+   "to": "No formal abuse-liability study exists. An in vitro DAT block was later found, but only at a high concentration (50 µM) and without evidence of rapid/phasic nucleus-accumbens dopamine release (PMID:10198757); the low-reinforcement prediction therefore still rests on the absence of phasic DA signaling plus the clinical absence of euphoria/withdrawal (PMID:21322821). Graded E6 to reflect the absence of a direct study.",
+   "reason": "Reconcile the low-abuse inference with the newly added high-µM in vitro DAT inhibition so the note is not contradicted by p16.",
+   "citations": [
+    {
+     "id": "PMID:10198757",
+     "title": "The mechanisms of the neurotropic action of bromantan",
+     "year": 1999
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Reproductive/developmental outcome of a bromantane course on progeny",
+   "detail": "PMID:10650526 examined late-term results of an actoprotector course on rat progeny formation/development, but the available excerpt states only the aim and no directional outcome; no edge could be defined. Reproductive signal flagged (cf. PMID:15341065 sexual behavior) but offspring-development direction remains unestablished."
+  },
+  {
+   "topic": "Correction — bromantane DAT/reuptake activity",
+   "detail": "The earlier negative ('no bromantane DAT/NET/SERT data; mechanism purely biosynthetic') is now partially overturned: PMID:10198757 shows 50-µM block of synaptosomal dopamine capture (DAT inhibition, edge p16). NET/SERT functional data still not found."
+  },
+  {
+   "topic": "Correction — serotonergic involvement",
+   "detail": "The earlier negative ('no direct serotonin data') is partially overturned: PMID:10198757 reports a complex, directionally undefined serotonergic influence (edge p20, sign 0). TPH2 expression and specific 5-HT receptor affinities still not found."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:10650526",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Progeny-development study, but excerpt gives only the aim with no directional result; insufficient to define an edge. Logged in searched_not_found."
+  },
+  {
+   "pmid": "PMID:12596534",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct ladasten in vitro result: protects activated T-lymphocytes from camptothecin/H2O2 apoptosis → anti-apoptotic immunomodulation edge p24 (E4), node pn_tcell_apoptosis."
+  },
+  {
+   "pmid": "PMID:10763107",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct bromantane in vivo cardiovascular effect (↑cardiac output, ↓HR, ↓peripheral resistance) → edge p21 (E3), node pn_cardiovascular."
+  },
+  {
+   "pmid": "PMID:15559634",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct ladasten effect on Fas expression, Fas-induced apoptosis and ERK1/2 in T-lymphocytes → co-cited mechanistic support on edge p24 (E4)."
+  },
+  {
+   "pmid": "PMID:16915929",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct ladasten effect: cytosine demethylation of the TH promoter in rat hypothalamus → edges p18/p19 (E3), node pn_th_demeth; a demonstrated epigenetic route to the graph's TH upregulation (previously only CREB/HDAC-level)."
+  },
+  {
+   "pmid": "PMID:19491814",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized, blinded, placebo-controlled trial in neurasthenia showing superiority over placebo → added as E1 citation to clinical efficacy edge e24."
+  },
+  {
+   "pmid": "PMID:11109517",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct bromantane 2-month chronic toxicology: sex-dependent psychodysleptic action/reduced male motor activity → edge p23 (E3), node pn_psychodysleptic."
+  },
+  {
+   "pmid": "PMID:18819436",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human clinical study: ladasten effect varies with baseline EEG (alpha) type → added as E2 citation to the dopaminergic→cortical-vigilance edge p9."
+  },
+  {
+   "pmid": "PMID:10198757",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Core mechanistic paper: dopamine-positive in vivo action (neuroleptic antagonism, 5 mg/kg), 50-µM block of dopamine synaptosomal capture (DAT inhibition), and complex serotonergic influence → edges p16, p17, p20; revises p13 note."
+  },
+  {
+   "pmid": "PMID:15341065",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct bromantane in vivo effect on sexual/pairing behavior, dopamine-attributed → edge p22 (E3), node pn_sexual_behavior."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

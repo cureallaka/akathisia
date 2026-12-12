@@ -1,0 +1,25 @@
+FOURTH TURN — finalize the graph for {{NAME}} as it now stands (your first-pass graph plus your two patches in this thread). Do not reprint the graph. Output one more PATCH.
+
+1. Unverified citations. These E1–E4 edges cite papers that could not be found in PubMed/Crossref by ID or by exact title:
+{{BAD_CITES}}
+For each, give the paper you meant (exact title; id only if certain) by revising evidence.citations; a regulatory label is cited as {"id": "LABEL:<drug>", "title": "<label title>"}. If you cannot identify a real source, downgrade the edge (evidence.grade "E6", evidence.inferred true) or retract it.
+
+2. Revisions from your earlier patches that could not be applied because the value did not fit the field:
+{{UNAPPLIED}}
+Restate each one as a valid revision, or drop it.
+
+3. Schema problems found by the validator:
+{{SCHEMA}}
+
+4. Legibility. The graph now has {{N_NODES}} nodes and {{N_EDGES}} edges. Re-tier every edge so that primary + secondary form a readable core of at most 40 nodes and 60 edges: primary = the causal path from the compound to its defining and clinical effects, with E1–E3 support; secondary = important supporting branches, off-targets and adverse effects; everything else minor. Prefer well-evidenced edges for the core.
+
+5. Contradictions. Where edges from different turns disagree (opposite signs or effects on the same target or phenotype), reconcile them: separate them with condition.applies_when (dose, route, model, time course), correct a sign or grade, or retract the weaker edge. List each in "reconciled".
+
+Rules:
+- Every revise "to" is a JSON value of the field's own type — never prose and never an instruction such as "add PMID:...". To change citations, give the complete new list as JSON objects {"id": "PMID:n" | "DOI:..." | null, "title": exact title, "year": n}.
+- "field" is a dotted path, e.g. evidence.grade, evidence.citations, condition.applies_when, sign.
+- Add nodes or edges only when a reconciliation needs one; new edge ids continue from p{{NEXT_ID}}, new node ids start "pn_".
+
+Output exactly one fenced ```json block:
+{"patch_version": "1.0", "compound": "<name>", "revise": [ {"target", "field", "from", "to", "reason", "citations"} ], "retract": [ {"target", "reason", "citations"} ], "add_nodes": [], "add_edges": [], "retier": {"primary": [edge ids], "secondary": [edge ids]}, "reconciled": [ {"edges": [edge ids], "resolution": "..."} ]}
+Edges not listed in retier become minor. Then at most five plain summary lines. Mechanism research only; no dosing guidance.

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_th_ser40_feedback_phosphorylation_renormalisation",
+  "slug": "th-ser40-feedback-phosphorylation-renormalisation",
+  "canonical_name": "Renormalisation of tyrosine hydroxylase Ser40 phosphorylation state restoring catecholamine end-product feedback",
+  "aliases": [
+    "TH Ser40 dephosphorylation",
+    "TH end-product feedback restoration",
+    "TH phosphorylation-state renormalisation",
+    "catecholamine feedback inhibition of TH"
+  ],
+  "one_line": "Restoring dephosphorylated Ser40 on tyrosine hydroxylase re-engages dopamine end-product feedback inhibition, trimming the synthesis overdrive that feeds supersensitive receptors in tardive-type states.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "nigrostriatal_projection",
+    "snc",
+    "dorsal_striatum",
+    "vta"
+  ],
+  "targets": [
+    {
+      "symbol": "TH",
+      "name": "Tyrosine hydroxylase",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Ser40 dephosphorylation restores catecholamine end-product feedback inhibition"
+    },
+    {
+      "symbol": "PRKACA",
+      "name": "Protein kinase A catalytic subunit",
+      "kind": "enzyme",
+      "direction": "antagonist",
+      "confidence": 0.3,
+      "note": "PKA phosphorylates Ser40; reducing PKA drive lowers TH phosphorylation"
+    },
+    {
+      "symbol": "PPP3CA",
+      "name": "Calcineurin catalytic subunit",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.3,
+      "note": "Calcineurin dephosphorylates Ser40, restoring feedback"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Phosphorylation of TH at Ser40 by PKA abolishes catecholamine end-product inhibition; calcineurin-mediated dephosphorylation restores it. Renormalising the phosphorylation state re-engages feedback so synthesis falls when terminal dopamine is sufficient.",
+    "cellular": "Dopaminergic neurons regain the intracellular brake that couples synthesis rate to terminal dopamine content, reducing futile synthesis and cytosolic dopamine spill.",
+    "circuit": "Lower synthesis drive reduces the dopamine delivered to supersensitive postsynaptic receptors in tardive-type states without adding any receptor blockade.",
+    "symptom": "Trimmed supply lowers the drive onto upregulated D2 receptors, reducing motor restlessness and the mesolimbic dysphoric component, at the cost of hypo-dopaminergic risk if overdone.",
+    "chain": [
+      "Ser40 phosphorylation state is renormalised toward the dephosphorylated feedback-sensitive state",
+      "Catecholamine end-product inhibition of TH is re-engaged",
+      "Dopamine synthesis rate falls toward demand-matched levels",
+      "Delivery to supersensitive postsynaptic receptors declines and restlessness drive falls"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days (phosphorylation turnover is fast; set-point renormalisation slower)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "No pharmacological lever selectively renormalises TH Ser40 phosphorylation exists; the phosphorylation state is upstream of the same supply axis as VMAT2 and TH inhibition, so it adds mechanism without adding a usable intervention, and reducing synthesis in hypo-dopaminergic or acute states is harmful."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": -1,
+      "confidence": 0.4,
+      "rationale": "Acute blockade akathisia already suffers from excessive loss of dopamine signalling; engaging the synthesis brake further lowers supply and is directionally wrong, though the effect is theoretical since no lever exists."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.3,
+      "rationale": "Tardive supersensitivity is fed by normal-to-elevated presynaptic supply; re-engaging end-product feedback trims synthesis in the same direction as VMAT2 inhibition but restoratively, addressing the presynaptic compensatory overdrive that chronic blockade installs."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.25,
+      "rationale": "During taper the same feedback restoration would soften supply-driven unmasking, but the dominant withdrawal mechanisms are receptor-state and non-dopaminergic."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.25,
+      "rationale": "If chronic akathisia retains a supply-overdrive component, feedback restoration is the restorative version of supply-trim; untested and speculative."
+    }
+  },
+  "interventions": [],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Ser40 phosphorylation by PKA abolishes catecholamine feedback inhibition of tyrosine hydroxylase and calcineurin dephosphorylation restores it, making the phosphorylation state the proximal regulator of synthesis drive.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "TH phosphorylation and end-product inhibition biochemistry",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.230Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Excessive feedback re-engagement in hypo-dopaminergic or parkinsonian states deepens deficit",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "presynaptic-compensatory-overdrive-under-chronic-d2-blockade",
+      "type": "downstream_of",
+      "note": "The phosphorylation state is the proximal mechanism of the compensatory overdrive",
+      "confidence": 0.6
+    },
+    {
+      "slug": "tyrosine-hydroxylase-inhibition",
+      "type": "same_final_common_path",
+      "note": "Pharmacological TH inhibition achieves supply-trim upstream of the phosphorylation node",
+      "confidence": 0.6
+    },
+    {
+      "slug": "vmat2-inhibition",
+      "type": "same_final_common_path",
+      "note": "Both reduce dopamine delivery to supersensitive receptors",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "bh4-cofactor-tyrosine-hydroxylase-support",
+      "type": "opposes_in_phenotype",
+      "note": "Cofactor support raises TH throughput while feedback renormalisation lowers it; direction depends on phenotype",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Phospho-Ser40 to total TH ratio (tissue/research)",
+    "Plasma HVA and DOPAC as synthesis-rate surrogates",
+    "FDOPA-PET Ki"
+  ],
+  "testable_predictions": [
+    "Striatal phospho-Ser40 to total TH ratio is elevated in tardive versus drug-naive tissue and normalises with depletion therapy",
+    "Plasma HVA falls in proportion to feedback re-engagement",
+    "Feedback-restoring interventions reduce cytosolic dopamine oxidation burden markers"
+  ],
+  "open_questions": [
+    "Is there any clinically usable lever on TH phosphorylation state?",
+    "Does chronic D2 blockade shift the phosphorylation set-point via D2 autoreceptor Gi suppression of PKA?",
+    "Interventions are empty because no selective lever exists; the record is the mechanistic node."
+  ],
+  "differential_notes": "Negative in acute because synthesis-trim deepens the blockade deficit; positive in tardive where supply-trim is the correct direction; weakly positive in withdrawal and chronic where the supply component is secondary.",
+  "provenance": {
+    "created_at": "2026-08-27T17:14:43.638Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "dopamine-presynaptic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T17:14:43.638Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 2.7,
+    "confidence": 0.3,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 2,
+    "translational_readiness": 0.1,
+    "discovery_value": 1.9,
+    "breadth": 1,
+    "harm_penalty": 3,
+    "signature": "A-1 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A-1 T+2 W+1 C+1 | POS=4 NEG=1 breadth=1 raw=4x1-3=1 breadth_score=2.7 conf=0.3 evid=0.05(mechanistic_inference) contra=0 => composite=2 translational=0.1 discovery=1.9"
+  }
+}

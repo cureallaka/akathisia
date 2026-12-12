@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_acute_akathisia_multichannel_response_sequencing",
+  "slug": "acute-akathisia-multichannel-response-sequencing",
+  "canonical_name": "Sequenced multichannel response package for acute drug-induced akathisia",
+  "aliases": [
+    "acute akathisia response ladder",
+    "multichannel acute protocol",
+    "ordered acute relief sequence",
+    "first-hours akathisia playbook"
+  ],
+  "one_line": "Ordered acute-response sequence that coordinates the four independently supported channels (dose hold, lipophilic beta-blockade, 5-HT2A antagonism, short-course benzodiazepine) with antimuscarinic use gated on parkinsonian signs, replacing ad hoc single-agent escalation.",
+  "system": "network_circuit",
+  "secondary_systems": [
+    "noradrenergic",
+    "serotonergic",
+    "gabaergic",
+    "pharmacokinetic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "locus_coeruleus",
+    "ventral_striatum_nacc",
+    "motor_cortex",
+    "premotor_sma"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Dose-hold axis: fastest lever on the causative occupancy"
+    },
+    {
+      "symbol": "ADRB1",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.6,
+      "note": "Central beta-blockade channel on the LC arm"
+    },
+    {
+      "symbol": "ADRB2",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.6,
+      "note": "Beta-2 arm of lipophilic blockade"
+    },
+    {
+      "symbol": "HTR2A",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.6,
+      "note": "Lifts 5-HT2A restraint on nigrostriatal dopamine release"
+    },
+    {
+      "symbol": "GABRA1",
+      "kind": "receptor",
+      "direction": "positive_allosteric_modulator",
+      "confidence": 0.5,
+      "note": "Short-course benzodiazepine channel for the night and anxiety loop, strictly time-limited"
+    },
+    {
+      "symbol": "CHRM1",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.5,
+      "note": "Conditional channel only where parkinsonian signs coexist"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Acute akathisia arises from simultaneous D2-blockade-driven indirect-pathway overdrive, locus coeruleus noradrenergic hyperactivity and, under serotonergic exposure, 5-HT2A-mediated restraint of dopamine release. Effective relief requires coordinated action on several channels: releasing occupancy (dose hold), braking LC gain (lipophilic beta-blockade), lifting serotonergic restraint (5-HT2A antagonism) and damping the anxiety-amplification loop (time-limited benzodiazepine), with antimuscarinic addition reserved for documented parkinsonian coexistence.",
+    "cellular": "Indirect-pathway MSN drive falls as occupancy drops; LC tonic firing decreases under beta-blockade; striatal dopamine release recovers as 5-HT2A restraint lifts.",
+    "circuit": "Combined reduction of striatal output drive and arousal-system gain restores the threshold margin that the causative exposure erased.",
+    "symptom": "Subjective urgency improves within hours (occupancy and LC channels) with motor pacing following over days as the 5-HT2A and occupancy channels consolidate.",
+    "chain": [
+      "Hold or reduce the offending dose immediately as the fastest lever",
+      "Add a lipophilic beta-blocker for the locus coeruleus arm (hours-scale)",
+      "Add a 5-HT2A antagonist for the dopamine-release arm (days-scale)",
+      "Offer a strictly time-limited benzodiazepine for nights and the anxiety loop with a written exit plan",
+      "Add an antimuscarinic only if parkinsonian signs are present, never presumptively",
+      "Re-audit occult contributors and serotonergic stacking before escalating any channel"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "minutes to days (channel-dependent)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Stacking four agents multiplies the adverse-effect surface beyond any studied regimen; no trial has tested the sequence rather than its components; sedation burdens may impair the very patients it helps; the benzodiazepine channel risks installing dependence exactly when the patient is most distressed."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 4,
+      "confidence": 0.65,
+      "rationale": "The package assembles precisely the channels with human evidence in acute drug-induced akathisia and sequences them to minimise iatrogenic stacking; held below +5 because the composition itself is untested and the dose-hold step depends on prescriber willingness.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Beta-blockade and 5-HT2A antagonism are weak in tardive disease, the benzodiazepine channel is purely symptomatic there, and the antimuscarinic channel is actively harmful, so the package transfers poorly and its tardive relief is symptomatic at best.",
+      "masking_only": true,
+      "caveat": "Any tardive application is bridging comfort while the layered protocol is arranged."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "The noradrenergic and 5-HT2A channels transfer directly to withdrawal surges, substituting reinstatement logic for the dose-hold step; the package covers roughly half the withdrawal problem, which is dominated by GABAergic and glutamatergic arms it does not address.",
+      "caveat": "Most relevant to noradrenergic-heavy withdrawals (benzodiazepine, opioid, stimulant classes)."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "As a suppressive stack the package offers symptomatic damping of chronic restlessness without touching entrenchment, which caps it at the symptomatic-relief ceiling by rule.",
+      "masking_only": true
+    }
+  },
+  "interventions": [
+    {
+      "name": "Immediate causative-dose hold or reduction",
+      "kind": "deprescribing",
+      "availability": "prescription_common",
+      "notes": "Fastest available lever; prescriber-managed"
+    },
+    {
+      "name": "Lipophilic non-selective beta-blocker",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good",
+      "half_life": "agent-dependent",
+      "notes": "Hydrophilic agents excluded by design"
+    },
+    {
+      "name": "5-HT2A antagonist (mirtazapine-class or cyproheptadine-class)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good",
+      "notes": "Days-scale channel"
+    },
+    {
+      "name": "Short-course benzodiazepine with written exit plan",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "bbb_penetration": "good",
+      "notes": "Strictly time-limited; dependence-aware"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "rct_human_akathisia",
+      "claim": "Randomised double-blind trials demonstrate propranolol superiority over placebo for neuroleptic-induced akathisia, validating the beta-blockade channel.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "published double-blind propranolol trials in drug-induced akathisia",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.695Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "38451521",
+          "title": "Drug Efficacy in the Treatment of Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-Analysis.",
+          "year": 2024,
+          "source_note": "[cite-oe] retrieved via OpenEvidence ask <id>; question: \"What is the evidence that Randomised double-blind trials demonstrate propranolol superiority over placebo for neuroleptic-induced akathisia, validating the beta-blockade channel?\"; gate 1 passed (PubMed existence, title similarity 1, crossref validated); NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-08-29T18:01:18.442Z",
+            "actual_title": "Drug Efficacy in the Treatment of Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-Analysis.",
+            "title_similarity": 1
+          }
+        }
+      ]
+    },
+    {
+      "tier": "open_label_human_akathisia",
+      "claim": "Open-label and small controlled studies report mirtazapine reducing antipsychotic-induced akathisia scores, supporting the 5-HT2A channel.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "published mirtazapine akathisia studies",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.695Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "18460588",
+          "title": "Role of mirtazapine in the treatment of antipsychotic-induced akathisia.",
+          "year": 2008,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.85, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-19T13:31:09.814Z",
+            "actual_title": "Role of mirtazapine in the treatment of antipsychotic-induced akathisia.",
+            "title_similarity": null,
+            "cosine": 0.8457,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "SUPPORTS"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Clinical consensus holds benzodiazepines provide short-term symptomatic relief in acute akathisia without mechanistic repair.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.695Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Benzodiazepine channel installs dependence and counter-adaptation in a distressed patient",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Written exit plan and maximum course length agreed at initiation"
+    },
+    {
+      "risk": "Antimuscarinic channel applied presumptively aggravates incipient tardive states",
+      "severity": "high",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "Channel gated on documented parkinsonian signs only"
+    },
+    {
+      "risk": "Multichannel stacking obscures which intervention is responsible, contaminating future attribution",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Sequence with deliberate intervals and record each addition"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "lipophilic-beta-adrenoceptor-antagonism",
+      "type": "downstream_of",
+      "note": "Channel one executable form",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "serotonin-ht2a-receptor-antagonism",
+      "type": "downstream_of",
+      "note": "Channel two executable form",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "gaba-a-subunit-reconfiguration-reversal",
+      "type": "downstream_of",
+      "note": "Channel three executable form with its dependence caveats",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "muscarinic-receptor-antagonism",
+      "type": "opposes_in_phenotype",
+      "note": "Conditional channel that opposes the tardive pole if misapplied",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "dose-reduction-of-causative-agent",
+      "type": "prerequisite_for",
+      "note": "Step one of the sequence",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "alpha2a-adrenoceptor-agonism",
+      "type": "synergy",
+      "note": "Alternative or additive LC-brake channel",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "akathisia-emergent-suicidality-safety-protocol",
+      "type": "synergy",
+      "note": "Surveillance wrapper around the response sequence",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "restlessness-misattribution-escalation-guard",
+      "type": "prerequisite_for",
+      "note": "Attribution guard precedes any channel addition",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "tardive-three-layer-integrated-protocol",
+      "type": "upstream_of",
+      "note": "Acute package stabilises before the tardive layered programme begins",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Barnes global at fixed intervals post-intervention",
+    "Heart-rate and HRV response to beta-blockade as engagement check",
+    "Actigraphic pacing counts"
+  ],
+  "testable_predictions": [
+    "Sequenced introduction achieves symptom control at lower cumulative drug burden than simultaneous initiation",
+    "Omitting the dose-hold step markedly reduces the package's effectiveness, confirming occupancy as the dominant channel",
+    "Antimuscarinic addition in the absence of parkinsonian signs provides no incremental benefit"
+  ],
+  "open_questions": [
+    "Optimal interval between channel introductions",
+    "Whether alpha-2 agonism should replace or accompany beta-blockade",
+    "Maximum safe benzodiazepine course in akathisia-distressed patients"
+  ],
+  "differential_notes": "Acute earns the maximum because the package is purpose-built from that phenotype's responder profile; tardive and chronic are capped as symptomatic with masking flags; withdrawal takes a middle value reflecting partial channel transfer.",
+  "provenance": {
+    "created_at": "2026-08-26T23:21:03.772Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T23:21:03.772Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "cite-oe"
+    ]
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 25.7,
+    "confidence": 0.54,
+    "evidence_strength": 0.7,
+    "best_evidence_tier": "open_label_human_akathisia",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 20.9,
+    "translational_readiness": 14.6,
+    "discovery_value": 6.3,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+4 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+4 T+1 W+2 C+1 | POS=8 NEG=0 breadth=2 raw=8x1.18=9.44 breadth_score=25.7 conf=0.54 evid=0.7(open_label_human_akathisia) contra=0 => composite=20.9 translational=14.6 discovery=6.3"
+  },
+  "review_notes": [
+    "[run_20260828011223._kgc9w] Sequencing record correctly gates antimuscarinic on parkinsonian signs, but does not reference parkinsonism-akathisia-coexistence-direction-conflict, which is the formal decision node for exactly that gate; add the edge.",
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (2 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[run_20260829013538._dubpc] Its antimuscarinic use 'gated on parkinsonian signs' correctly implements the rubric's acute row and the coexistence conflict; this package is the pattern the missing chronic package should replicate.",
+    "[cite-oe] attached PMID 38451521 to evidence[0] (rct_human_akathisia, sim 1) from OE ask <id> - pending promotion to verified",
+    "[akagrid backfill] attached PMID 18460588 to evidence[1] (open_label_human_akathisia, cosine 0.85) - pending promotion to verified; top-3 candidates: 18460588, 16497273, 12826992"
+  ]
+}

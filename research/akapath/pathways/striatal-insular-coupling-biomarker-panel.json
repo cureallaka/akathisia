@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_striatal_insular_coupling_biomarker_panel",
+  "slug": "striatal-insular-coupling-biomarker-panel",
+  "canonical_name": "Joint striatal-D2-availability and insula-ACC-connectivity biomarker panel for treatment-track assignment",
+  "aliases": [
+    "dual-layer akathisia imaging panel",
+    "motor-versus-subjective routing panel",
+    "D2-BPND plus salience-network panel",
+    "striatal-insular quadrotyping"
+  ],
+  "one_line": "Imaging panel that jointly measures striatal D2 availability (receptor layer) and insula-anterior cingulate connectivity (salience layer) to objectively assign patients to motor-dominant versus subjective-dominant treatment tracks, operationalising the routing logic that behavioural BARS phenotyping handles only indirectly.",
+  "system": "network_circuit",
+  "secondary_systems": [
+    "interoceptive_salience",
+    "dopaminergic",
+    "trace_metal_iron"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "insula",
+    "acc",
+    "thalamus",
+    "premotor_sma"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Availability measured by raclopride or fallypride BPND; receptor-layer stratum"
+    },
+    {
+      "symbol": "Insula-anterior cingulate salience-network connectivity",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.45,
+      "note": "rs-fMRI stratum indexing interoceptive-alarm gain"
+    },
+    {
+      "symbol": "Basal ganglia susceptibility (QSM/R2*)",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Optional tissue-iron stratum imported from the QSM phenotyping record"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Two orthogonal measurements decompose the syndrome: striatal D2 BPND distinguishes persistent occupancy, depleted synthesis reserve or supersensitivity states from a normalised receptor bed, while insula-ACC resting connectivity and local amplitude index whether interoceptive-salience gain remains sensitised after the striatal driver fades.",
+    "cellular": "D2 BPND aggregates receptor density and endogenous dopamine competition; salience metrics aggregate synaptic and glial states of the anterior insula and ACC hubs.",
+    "circuit": "Quadrant assignment separates patients whose suffering is generated in cortico-basal ganglia motor loops from those whose suffering persists through insula-ACC alarm circuitry, with a mixed quadrant expected to be common.",
+    "symptom": "Motor-dominant assignments predict responsiveness to occupancy and plasticity interventions; subjective-dominant assignments predict futility of purely motor-directed therapy and justify interoceptive, sleep and salience-directed programmes.",
+    "chain": [
+      "Acquire D2 BPND, rs-fMRI salience metrics and optionally QSM in one session",
+      "Classify patient into receptor-dominant, salience-dominant or mixed quadrant",
+      "Route receptor-dominant cases to occupancy-renormalisation and depotentiation tracks",
+      "Route salience-dominant cases to interoceptive-recalibration, sleep and neuromodulation tracks",
+      "Route mixed cases to the layered protocol with proportional weighting",
+      "Repeat imaging at defined intervals to document which layer is actually normalising"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "single-session acquisition; routing effect immediate",
+    "reversibility": "unknown",
+    "counter_argument": "PET access, cost, radiation and endogenous-dopamine competition artefacts make D2 BPND interpretation treacherous; insula rs-fMRI metrics have mediocre test-retest reliability; the panel could easily cost more than it saves and its quadrant boundaries are wholly unvalidated."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Acute attribution rarely needs imaging since dose-temporal logic suffices, so the panel adds little acutely beyond research characterisation of the occupancy state.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 3,
+      "confidence": 0.45,
+      "rationale": "In tardive akathisia the panel prevents the costliest errors, such as directing an anticholinergic at a receptor-dominant picture or escalating occupancy to mask a salience-dominant one, by making the layer structure visible before irreversible choices.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Mid-taper imaging can reveal whether persistence reflects lingering occupancy or emerging salience gain, sharpening the conversion-prevention decision earlier than behavioural scales allow.",
+      "caveat": "Practical only at selected milestones, not routinely."
+    },
+    "chronic": {
+      "effect": 3,
+      "confidence": 0.4,
+      "rationale": "Chronic akathisia is where inner and outer components fully decouple, and the panel is the only proposed tool that measures both layers directly, converting the decoupling from a clinical impression into a routable finding.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "[11C]raclopride or [18F]fallypride D2 availability PET",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "good",
+      "notes": "Research-grade; descriptive only"
+    },
+    {
+      "name": "Resting-state fMRI salience-network mapping",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "bbb_penetration": "not_applicable",
+      "notes": "Clinically accessible in major centres; analysis pipelines not standardised for this indication"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Displacement studies show raclopride BPND responds to endogenous dopamine state, proving the receptor-layer stratum is state-sensitive rather than static anatomy.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "PET competition methodology literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T11:28:34.672Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Insula-anterior cingulate hyperactivation and hyperconnectivity characterise chronic aversive-interoceptive states across conditions, supporting salience-layer measurability.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "salience-network imaging literature in chronic aversive states",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T11:28:34.672Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Radiation exposure and cost of repeat PET in a benign-monitoring context",
+      "severity": "low",
+      "phenotypes": [
+        "chronic"
+      ],
+      "mitigation": "Limit PET to initial assignment and one follow-up; rely on rs-fMRI between"
+    },
+    {
+      "risk": "Misclassification from dopamine-competition artefacts sends patients down the wrong track",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Require congruence with behavioural phenotyping before routing"
+    },
+    {
+      "risk": "Imaging-based track assignment becomes self-fulfilling if clinicians anchor on it despite discordant clinical course",
+      "severity": "low",
+      "mitigation": "Pre-registered discordance rule: clinical trajectory overrides imaging"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "bars-subjective-motor-dissociation-phenotyping",
+      "type": "compensates_for",
+      "note": "Behavioural dissociation index substitutes where imaging access fails; congruence required for routing",
+      "phenotypes": [
+        "chronic",
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "basal-ganglia-iron-qsm-phenotyping",
+      "type": "shares_target",
+      "note": "QSM module imports as the tissue-iron stratum",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "prerequisite_for",
+      "note": "Panel supplies the measured occupancy that window dosing requires",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "interoceptive-salience-network-sensitisation",
+      "type": "shares_target",
+      "note": "Panel operationalises the sensitisation this record theorises",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "tardive-three-layer-integrated-protocol",
+      "type": "prerequisite_for",
+      "note": "Quadrant assignment weights the layers before the protocol starts",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "insular-neuromodulation-interoceptive-gain",
+      "type": "synergy",
+      "note": "Salience-dominant quadrant routes directly to insular stimulation",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "tspo-pet-neuroinflammatory-stratification",
+      "type": "synergy",
+      "note": "Third stratum detecting the glial consolidation layer",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.45
+    },
+    {
+      "slug": "central-gabaergic-reserve-stratification",
+      "type": "synergy",
+      "note": "MRS GABA complements the receptor stratum for inhibitory-reserve context",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.45
+    },
+    {
+      "slug": "mesocortical-d2-blockade-subjective-driver",
+      "type": "shares_target",
+      "note": "Panel detects the residue of the subjective driver the pathology record names",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "bars-subjective-motor-dissociation-phenotyping",
+      "type": "prerequisite_for",
+      "note": "Behavioural dissociation defines the contrast the imaging panel validates",
+      "confidence": 0.65
+    },
+    {
+      "slug": "multilayer-tardive-response-tracking-panel",
+      "type": "synergy",
+      "note": "This panel assigns the track at baseline; the tracker monitors it longitudinally",
+      "confidence": 0.7
+    },
+    {
+      "slug": "interoceptive-salience-network-sensitisation",
+      "type": "same_final_common_path",
+      "note": "The subjective-dominant track targets the mechanism this record specifies",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "mindfulness-interoceptive-exposure",
+      "type": "downstream_of",
+      "note": "Subjective-dominant routing endpoint",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "ventral-striatal-neuromodulation-subjective-driver",
+      "type": "downstream_of",
+      "note": "Highest-intensity subjective-track option gated by panel evidence",
+      "confidence": 0.5
+    },
+    {
+      "slug": "vmat2-inhibition",
+      "type": "downstream_of",
+      "note": "Motor-dominant routing endpoint",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "basal-ganglia-iron-qsm-phenotyping",
+      "type": "downstream_of",
+      "note": "QSM iron indices slot into the panel as the tissue-layer covariate modifying D2-availability interpretation.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "shares_target",
+      "note": "Challenge probes provide the pharmacodynamic cross-check on the receptor-layer imaging estimate.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "tardive-three-layer-integrated-protocol",
+      "type": "upstream_of",
+      "note": "Panel output assigns patients into and monitors progress through the protocol's layers.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "interoceptive-salience-network-sensitisation",
+      "type": "downstream_of",
+      "note": "The salience-layer readings quantify the sensitisation state that record describes theoretically.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Striatal D2 BPND",
+    "Insula-ACC resting connectivity and regional amplitude",
+    "QSM pallidal-nigral iron index",
+    "TSPO PET signal (optional third stratum)",
+    "Behavioural BARS dissociation index for congruence",
+    "Striatal D2/D3 BPND ([11C]raclopride or [18F]fallypride)",
+    "Resting-state insula-ACC and insula-striatum functional connectivity",
+    "Structural QSM/R2* pallidal and nigral iron",
+    "Interhemispheric putamen D2-binding asymmetry",
+    "[11C]raclopride or [11C]FLB457 D2 availability (avoiding PHNO's D3 bias when ventral readings matter)",
+    "insula subregional segmentation: posterior (interoceptive) versus anterior-mid (salience) thickness and activation asymmetry",
+    "dACC-anterior insula resting-state functional connectivity strength",
+    "QSM/R2* nigral iron index as the tissue-layer covariate",
+    "MEGA-PRESS striatal-region Glx where available"
+  ],
+  "testable_predictions": [
+    "Quadrant assignment at baseline predicts divergent treatment response across track-specific packages",
+    "Insula-ACC coupling normalises in subjective-component responders and stays fixed in non-responders",
+    "Patients classified motor-dominant fail interoceptive-only packages at predictable rates",
+    "Motor-dominant akathisia (high BARS objective, low subjective distress) will show relatively preserved insula-ACC connectivity and greater striatal D2-availability asymmetry than subjective-dominant cases.",
+    "Subjective-dominant profiles will fail to respond to motor-track escalations such as VMAT2 uptitration despite adequate occupancy change, and motor-dominant profiles will respond poorly to purely interoceptive-track therapies.",
+    "Panel-assigned tracks will outperform BARS-alone assignment in predicting three-month response in a registry design.",
+    "Panel-assigned motor-dominant versus subjective-dominant tracks outperform unassigned usual care on component-matched outcomes",
+    "D2 availability and insula-ACC connectivity interact such that low D2 with high salience coupling marks the worst subjective-distress quadrant",
+    "Track assignment from the panel agrees with BARS-derived dissociation indices above chance, validating the cheaper behavioural route",
+    "Longitudinal panel change precedes symptomatic change by weeks, giving lead-time for course correction"
+  ],
+  "open_questions": [
+    "Quadrant boundary calibration against longitudinal outcome",
+    "Correction methods for medication-state effects on both strata",
+    "Whether a drug-free scan window is required for interpretability",
+    "Feasibility given the rarity of paired PET-fMRI in this population",
+    "Whether QSM iron adds routing information beyond D2 BPND",
+    "Within-person stability of salience-network metrics across akathisia state fluctuations",
+    "What cost-performance threshold justifies imaging over BARS-only routing?",
+    "Do insular subregional metrics survive test-retest reliability well enough for longitudinal tracking?"
+  ],
+  "differential_notes": "Tardive and chronic profit most because those are the phenotypes where layer identity changes management; acute barely needs it; withdrawal uses it selectively at milestones, producing the asymmetric rating profile.",
+  "provenance": {
+    "created_at": "2026-08-26T23:21:03.715Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T05:38:31.776Z",
+    "revision": 3,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p7:gap-review-gaps",
+      "run_20260826100454._pkxis_p9:gap-review-gaps"
+    ]
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 33.3,
+    "confidence": 0.42,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 25.5,
+    "translational_readiness": 1.3,
+    "discovery_value": 24.2,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+1 T+3 W+2 C+3",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+3 W+2 C+3 | POS=9 NEG=0 breadth=3 raw=9x1.36=12.24 breadth_score=33.3 conf=0.42 evid=0.05(mechanistic_inference) contra=0 => composite=25.5 translational=1.3 discovery=24.2"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[falsify-2026-09-25] INSUFFICIENT: 6 queries, 2 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

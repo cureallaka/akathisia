@@ -1,0 +1,104 @@
+{
+ "schema": "mechmap/p2d-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P2d brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P2d outputs, which are unchanged (constraint 12); each change is tested on fresh items under a new registration",
+ "sources_read": [
+  "runs/P2D/REPORT.md",
+  "runs/P2D/metrics.json",
+  "runs/P2D/sc-calibration-v4/verdicts.jsonl",
+  "work/items/sc-calibration-v4.jsonl (gitignored)",
+  "two owner conversation summaries (not stored)"
+ ],
+ "error_analysis": {
+  "note": "read by the deciding session after the panel; the changes below are tested on fresh papers",
+  "calibration_v4_positives_not_cleared": 12,
+  "their_causes": {
+   "ROW_STATES_MORE_THAN_ITS_TEXT": 6,
+   "SITE_UNDER_AN_UNLISTED_NUMBERING": 3,
+   "BORDERLINE": 2,
+   "PANEL_MISSED_A_STATED_CLAIM": 1
+  },
+  "numbering_examples": [
+   "EGFR Y1016 (precursor) written Tyr-992 (mature chain, signal peptide removed)",
+   "EGFR Y1125 (precursor) written Y1101 (mature chain)",
+   "SRC Y419 (human) written Tyr-416 (chicken)"
+  ],
+  "corruptions_caught_v3_and_v4": "48 of 48, every type",
+  "reading": "the panel rejects statements their text does not state, which is the gate's job; most positives it did not clear were curated rows claiming more than their quoted text, so TF1 measured the labels as much as the panel"
+ },
+ "decisions": [
+  {
+   "id": "P2D-D1",
+   "question": "the gate's opening rule",
+   "decision": "REREGISTER (gate-v2.json); TEST_ON_FRESH_CALIBRATION_V5",
+   "rule": "the gate opens when TF2 is at least 0.90, every corruption type is caught at least two thirds of the time, and TF1 is at least 0.50; TF1 is reported as the gate's expected recall",
+   "reason": "the gate admits only cleared statements, so its integrity rests on not clearing false ones (specificity); TF1 bounds coverage and is depressed by label noise in curated positives; the 0.50 floor rejects a panel that clears almost nothing",
+   "not_done": "calibration v4 is not re-scored under the new rule; only calibration v5, drawn on fresh papers after this rule is registered, can open the gate"
+  },
+  {
+   "id": "P2D-D2",
+   "question": "should the site rule check the position as well as the residue type",
+   "decision": "YES",
+   "rule": [
+    "the calibration frame applies the prompt's rule: the text names the site's position or a listed equivalent",
+    "equivalents gain the mature-chain position for proteins with a signal peptide (UniProt Signal feature: position minus the signal length)"
+   ],
+   "limit": "other numbering conventions (chicken Src) stay unlisted; such rows fail the frame filter and are not drawn"
+  },
+  {
+   "id": "P2D-D3",
+   "question": "should source claims stay in the rendering",
+   "decision": "RETIRE",
+   "rule": "ACTIVE_FORM statements derived from SIGNOR's effect field are no longer rendered, drawn or traversed; they stay in store v3, labelled DERIVED_FROM_EFFECT_FIELD; ACTIVE_FORM is used only where a text states it (INDRA ActiveForm, R3), and only once cleared",
+   "reason": "they scored worst in every measurement (4 of 8 positives, 0.27 in R1-SIGNOR); SIGNOR's effect field often describes binding or localisation, not activity"
+  },
+  {
+   "id": "P2D-D4",
+   "question": "should SIGNOR only ever be cleared one statement at a time",
+   "decision": "YES (GATED for good)",
+   "reason": "three bulk measurements (0.60, 0.51, 0.43) against a 0.90 floor; many SIGNOR facts are curated from full text that is not open access, so sentence-level checks cannot confirm them in bulk; SIGNOR stays a curated candidate pool"
+  },
+  {
+   "id": "P2D-D5",
+   "question": "push",
+   "decision": "PUSH",
+   "conditions": [
+    "origin is private (unauthenticated GitHub API answers 404)",
+    "no key-like strings in the outgoing diff"
+   ]
+  },
+  {
+   "id": "P2D-D6",
+   "question": "first results (owner conversation summaries)",
+   "decision": "BRIEF P3a AND P5x NOW",
+   "rule": [
+    "P3a: calibration v5 under gate-v2, then an R3 reading pilot on one slice (D2 blockade, the indirect-pathway medium spiny neurons and the circuits they drive, across acute, chronic and withdrawal states), every statement cleared before use",
+    "P5x: build the deterministic engine and run it once, in closed mode, on that slice; every output labelled EXPLORATORY, never reported as validation (V-B to V-D need the registered P5 runs)"
+   ],
+   "corrections_to_the_summaries": [
+    "V-B's ten links came from routes now gated; with the gate closed, the engine could use only three of them (the UniProt reactions)",
+    "the D2-MSN question needs the cell, circuit and construct layers first: store v3 has no such statement, so no engine build alone can answer it",
+    "V-B's links do not all come from quoted sentences: two (VB7, VB10) rest only on curated database records, one (VB4) only on reader sentences, the rest on both (runs/P2B/vb-v2-result.json matching_by_source)",
+    "heteromers already have entity ids (SPEC 4.1, cx:) and the A2A-D2 assembly is a seed; Ferre 2021 already models heteromers in this context (checked 2026-10-04); heteromer pharmacology is an R3 target",
+    "spend so far is $21.99 at seat prices for the pilot panels (P0 to P2d), plus $3.32 for G0 v3 in its own box, not $7.87"
+   ]
+  },
+  {
+   "id": "P2D-D7",
+   "question": "an agent sweep over the patient corpus",
+   "decision": "NOT_ADOPTED",
+   "reason": [
+    "the engine is literature-only (maintainer decision 2026-10-04); the corpus is a separate, later validation study",
+    "no ethics or lawful-basis determination exists for the corpus",
+    "a model sweep would send raw posts to third-party APIs, which CLAUDE.md forbids without the maintainer's explicit check"
+   ],
+   "allowed_later": "FAERS and similar pharmacovigilance data as a C-side comparator for drug-level predictions (the new-drug test), never as B-side input"
+  },
+  {
+   "id": "P2D-D8",
+   "question": "a generative pass (proposing missing links)",
+   "decision": "LATER, AS GAP-DIRECTED READING",
+   "rule": "the engine's gap register names missing links; a model may propose candidate statements for them, tagged SPECULATIVE and never traversed; R3 then searches the literature for each; registered before use"
+  }
+ ]
+}

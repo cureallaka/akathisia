@@ -1,0 +1,228 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_cancer",
+   "label": "Attenuated obesity-associated cancer progression (pancreatic; preclinical)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {
+    "MONDO": "pancreatic cancer"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Animal-only. Retatrutide-induced weight loss reduced pancreatic cancer engraftment, delayed onset and attenuated progression (14-fold tumor-volume reduction vs 4-fold with single-agent-level weight loss), suggesting a partly weight-independent component. No human oncology data."
+  },
+  {
+   "id": "pn_af",
+   "label": "Reduced atrial fibrillation inducibility (preclinical)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {
+    "MONDO": "atrial fibrillation"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Animal-only. Weight-loss intervention with LY3437943 attenuated AF inducibility, acting through reduced epicardial fat and restored lymphatic function (kynurenic acid/VEGFC-lymphangiogenesis axis). No human arrhythmia data."
+  },
+  {
+   "id": "pn_adipolysis",
+   "label": "Subcutaneous adipocyte lipolysis (functional)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {
+    "GO": "lipid catabolic process"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Direct compound-specific: LY3437943 induced measurable lipolytic function in differentiated primary human subcutaneous adipocytes (as did GIP). Supports an adipose-resident contribution to fat loss, complementing hepatic lipid oxidation (n_lipox) and GIPR adipose edges."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p47",
+   "source": "n_wl",
+   "target": "pn_cancer",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "pancreatic tumor volume reduction vs control",
+    "value": 14,
+    "unit": "fold (vs 4-fold with single-agent-level weight loss)",
+    "assay": "xenograft/engraftment model",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "obesity-associated pancreatic cancer model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "weight loss (with possible weight-independent component)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo preclinical cancer models",
+    "citations": [
+     {
+      "id": "PMID:40094000",
+      "title": "Incretin triple agonist retatrutide (LY3437943) alleviates obesity-associated cancer progression",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Greater tumor reduction than matched single-agent weight loss hints at effects beyond weight loss alone; preclinical only."
+  },
+  {
+   "id": "p48",
+   "source": "n_wl",
+   "target": "pn_af",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "epicardial-fat/atrial-fibrillation model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced epicardial adipose; restored lymphatic function (kynurenic acid/VEGFC-lymphangiogenesis axis)",
+   "evidence": {
+    "grade": "E3",
+    "species": "animal",
+    "system": "in vivo AF-inducibility model",
+    "citations": [
+     {
+      "id": "PMID:42156758",
+      "title": "Kynurenic acid mediates epicardial fat-induced lymphatic metabolic dysfunction in atrial fibrillation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "LY3437943 used as a weight-loss tool; AF benefit is downstream of epicardial fat/lymphatic remodeling. Preclinical only."
+  },
+  {
+   "id": "p49",
+   "source": "n_reta",
+   "target": "pn_adipolysis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "differentiated human subcutaneous adipocytes",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "primary subcutaneous adipocyte culture",
+    "citations": [
+     {
+      "id": "PMID:37178114",
+      "title": "Differentiation of human subcutaneous adipocytes and measurement of lipolytic function induced by GIP or LY3437943",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific functional lipolysis in human adipocytes (method/protocol paper); corroborates an adipose-resident mechanism the graph previously carried mainly at GIPR/GCGR class level."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:40094000",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct retatrutide (LY3437943) animal evidence that drug-induced weight loss attenuates obesity-associated pancreatic cancer progression (14-fold vs 4-fold tumor reduction). New node pn_cancer and edge p47 at E3 (minor; preclinical, no human data)."
+  },
+  {
+   "pmid": "PMID:36354040",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Real Phase 1b MAD RCT of LY3437943 in T2D showing glucose lowering — strong E1 primary evidence, but it only corroborates the already compound-specific, E1-graded glycemic-lowering edge (e35) and would not change its grade or sign; no new edge or citation substitution needed, so no graph change."
+  },
+  {
+   "pmid": "PMID:37086147",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Expert Opin Investig Drugs narrative/evaluation article (review). Reviews are not primary evidence per the grading rules; no edge."
+  },
+  {
+   "pmid": "PMID:42156758",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "LY3437943 used directly as a weight-loss intervention that attenuates atrial fibrillation inducibility via epicardial fat/lymphatic remodeling in an animal model. New node pn_af and edge p48 at E3 (minor; preclinical)."
+  },
+  {
+   "pmid": "PMID:42792699",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Biomedicines narrative review / theoretical framework on retatrutide for antipsychotic-associated metabolic dysfunction. Not primary evidence; a hypothesis paper cannot ground an edge. No change (the investigational psychiatric-augmentation concept was already noted at class level)."
+  },
+  {
+   "pmid": "PMID:37178114",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Compound-specific: LY3437943 induces measurable lipolytic function in primary human subcutaneous adipocytes (cell culture, E4). New node pn_adipolysis and edge p49 at E4 (secondary), upgrading an adipose-lipolysis mechanism the graph held mainly at class level."
+  },
+  {
+   "pmid": "PMID:42745421",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "LC-HRMS analytical/antidoping method characterizing retatrutide detection and plasma/urine excretion. Pharmacokinetic/analytical, not a pharmacodynamic mechanism; supports no target, transducer, or phenotype edge. No change."
+  },
+  {
+   "pmid": "PMID:39507873",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "J Pharm Technol commentary on retatrutide for obesity. Commentary/review, not primary evidence; no edge."
+  },
+  {
+   "pmid": "PMID:40604322",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of incretin-based therapies for obesity-related diseases. Not primary evidence; no edge."
+  },
+  {
+   "pmid": "PMID:37947489",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Expert Opin Investig Drugs review ('Retatrutide showing promise in obesity and type 2 diabetes'). Not primary evidence; no edge."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

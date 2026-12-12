@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "dual-occupancy-d2-sert-interaction-model",
+  "canonical_name": "Joint D2-SERT occupancy interaction model for combined antipsychotic-serotonergic exposure",
+  "aliases": [
+    "theta-D2 x theta-SERT interaction surface",
+    "combined transporter occupancy model",
+    "dual-leg occupancy risk model"
+  ],
+  "one_line": "Models simultaneous striatal D2 blockade and SERT occupancy to predict interaction-driven akathisia risk windows - serotonergic braking stacked on dopaminergic blockade, plus shared CYP2D6/CYP2C19 metabolic coupling - that neither single-transporter occupancy model captures.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "serotonergic",
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "nigrostriatal_projection",
+    "corticostriatal_projection",
+    "prefrontal_dlpfc"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine D2 receptor",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.85,
+      "note": "Postsynaptic occupancy leg (theta-D2): the blocked-receptor baseline on which serotonergic braking stacks."
+    },
+    {
+      "symbol": "SLC6A4",
+      "name": "Serotonin transporter (SERT)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.85,
+      "note": "SERT occupancy leg (theta-SERT): determines terminal 5-HT tone driving 5-HT2A/5-HT2C heteroreceptor braking of nigrostriatal dopamine."
+    },
+    {
+      "symbol": "CYP2D6",
+      "name": "Cytochrome P450 2D6",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "Shared metabolic coupling: serotonergic inhibitors phenoconvert the dopaminergic leg; removal of inhibition decouples the legs asynchronously."
+    },
+    {
+      "symbol": "CYP2C19",
+      "name": "Cytochrome P450 2C19",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Secondary coupling arm for escitalopram/citalopram-class legs."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Two occupancy variables interact multiplicatively rather than additively: SERT blockade raises synaptic 5-HT, which via 5-HT2A receptors on nigrostriatal terminals and glutamate afferents inhibits dopamine release, while postsynaptic D2 blockade simultaneously removes the receiving-side inhibition - the same dopamine deficit is hit twice, and 5-HT2C-mediated midbrain braking adds a third converging restraint.",
+    "cellular": "Striatal MSNs receive reduced phasic dopamine against a background of heightened 5-HT-driven terminal braking; cholinergic interneuron disinhibition compounds the indirect-pathway bias.",
+    "circuit": "The joint model predicts four asymmetric risk windows: (1) SSRI initiated onto stable antipsychotic (brake added to blockade), (2) antipsychotic initiated onto stable SSRI (blockade added to brake), (3) dose increments in either leg, and (4) metabolic-coupling transients - CYP2D6 inhibition by paroxetine or fluoxetine silently raising the dopaminergic leg, or washout of such inhibition dropping it late.",
+    "symptom": "Predicts the combined-exposure patient whose restlessness appears days after the second agent starts or after an interacting agent enters or leaves - a pattern invisible to either single-leg model; it also predicts which single leg to reduce first (the one contributing the larger marginal risk gradient).",
+    "chain": [
+      "Estimate both legs: approximate theta-D2 from dose, level and receptor affinity; theta-SERT from SSRI dose and genotype-adjusted level.",
+      "Apply the interaction surface: risk rises supra-additively when both legs exceed their individual subthreshold bands.",
+      "Screen for metabolic coupling (CYP2D6/2C19 inhibitors, phenoconversion) that binds the two legs' exposures together.",
+      "Localise the triggering event (leg addition, leg increment, or coupling change) using onset timing relative to each change.",
+      "Reverse the smallest sufficient leg: prefer reducing the serotonergic leg or substituting a lower-affinity coupling pair before touching the antipsychotic floor."
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "model; predictive horizon days-weeks around exposure changes",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Both occupancy legs are proxies: intrasynaptic compensation, partial agonism and regional 5-HT2A density variation mean the multiplicative interaction is asserted more than measured; the supporting human data are largely observational, and the model may simply recapitulate 'two drugs, more akathisia'."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.65,
+      "rationale": "Most combined-exposure akathisia is acute; the model converts a confusing two-drug picture into a single reversible lever choice, and its risk windows match the documented SSRI-onset and CYP-washout latencies."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Cumulative joint burden plausibly accelerates the supersensitisation substrate, so minimising combined load over years is a tardive-prevention instrument, though no longitudinal data tie the model to tardive conversion."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "caveat": "Strongest for the serotonergic leg's own discontinuation (fluoxetine self-taper, CYP-inhibitor washout ramps) rather than for dopaminergic withdrawal.",
+      "rationale": "The model predicts asymmetric decoupling transients when one leg leaves the other behind - the delayed-exposure-shift pattern already documented for norfluoxetine washouts."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "For persistent akathisia the model functions as a load-accounting instrument guiding which leg to minimise indefinitely; direct evidence for chronic-phase utility is absent."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Dual-leg exposure worksheet (theta-D2 x theta-SERT estimate with coupling screen)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Decision-support instrument, not a therapy."
+    },
+    {
+      "name": "Coupling-aware pair substitution (replacing a CYP2D6-inhibiting SSRI with one lacking that arm)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "notes": "Executes the model's decoupling recommendation."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-reliance on estimated occupancies without measured levels can misattribute the triggering leg and lead to reducing the wrong agent.",
+      "severity": "moderate",
+      "mitigation": "Anchor estimates with TDM where available; verify attribution by single-leg change with an observation interval."
+    },
+    {
+      "risk": "Reducing the serotonergic leg in a patient whose depression is fragile risks relapse of the primary illness.",
+      "severity": "high",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "mitigation": "Apply the same relapse-floor logic as the dopaminergic leg; prefer substitution over subtraction where indicated."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "sert-occupancy-threshold-model",
+      "type": "upstream_of",
+      "note": "Single-leg serotonergic model generalised here; this record inherits its occupancy-band logic.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "upstream_of",
+      "note": "Single-leg dopaminergic model feeding the joint surface.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "cyp2d6-phenoconversion-exposure-amplification",
+      "type": "downstream_of",
+      "note": "Metabolic-coupling arm binding the two legs together.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "slc6a4-sert-inhibition",
+      "type": "upstream_of",
+      "note": "Causative serotonergic exposure whose occupancy forms the second leg.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "d2-blockade-indirect-pathway-overdrive",
+      "type": "upstream_of",
+      "note": "Causative dopaminergic exposure forming the first leg.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "serotonin-ht2a-receptor-antagonism",
+      "type": "compensates_for",
+      "note": "Pharmacodynamic countermeasure to the serotonergic leg that does not require lowering theta-SERT.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "long-half-life-cyp-inhibition-washout-transient",
+      "type": "downstream_of",
+      "note": "Delayed-decoupling transient predicted by the joint model on serotonergic taper.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "mandatory-antipsychotic-maintenance-akathisia-strategy",
+      "type": "prerequisite_for",
+      "note": "Under forced antipsychotic continuation the joint model decides which leg moves first.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "serotonergic-combination-burden-audit",
+      "type": "shares_target",
+      "note": "Audit of aggregate serotonergic load is the input inventory for the theta-SERT leg.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "Plasma levels of both legs (TDM)",
+    "[11C]DASB SERT occupancy PET where available",
+    "[11C]raclopride or PHNO D2 occupancy PET",
+    "CYP2D6/2C19 genotype and phenoconversion markers",
+    "Onset-latency diary keyed to exposure-change dates"
+  ],
+  "testable_predictions": [
+    "Incidence of akathisia after SSRI initiation is significantly higher among patients above roughly 65% estimated striatal D2 occupancy than among matched patients below it (significant interaction term).",
+    "CYP2D6 poor metabolisers or phenoconverted patients on paroxetine plus risperidone show earlier akathisia onset than extensive-metaboliser pairs at equivalent prescribed doses.",
+    "Stopping the CYP2D6-inhibiting SSRI while holding the antipsychotic constant produces a delayed exposure fall and symptom trajectory matching the inhibitor-washout half-life, not the SSRI half-life.",
+    "Reducing only the serotonergic leg resolves combined-exposure akathisia in a majority of attributed cases without any antipsychotic change."
+  ],
+  "open_questions": [
+    "Does the interaction surface saturate, or does risk keep rising linearly with theta-SERT beyond standard doses?",
+    "Are the 5-HT2C-mediated and 5-HT2A-mediated legs separable clinically?",
+    "Would a prospective single-leg-reduction algorithm beat physician judgement in a stepped-wedge trial?"
+  ],
+  "differential_notes": "Acute gains most because combined-exposure events are acute by construction. Tardive and chronic benefit only via load-minimisation logic. Withdrawal relevance concentrates on serotonergic-leg decoupling transients; dopaminergic withdrawal is governed by supersensitivity records instead.",
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Case series and pharmacovigilance analyses document akathisia emerging days after SSRI initiation or dose increase, frequently in patients on concurrent dopaminergic blockade.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "SSRI-associated extrapyramidal syndromes and akathisia (pharmacovigilance review)",
+          "year": 2005,
+          "source_note": "pharmacovigilance review literature, PMID not confidently recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.125Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "24568368",
+          "title": "A case of akathisia induced by escitalopram: case report & review of literature.",
+          "year": 2014,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.74, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.817Z",
+            "actual_title": "A case of akathisia induced by escitalopram: case report & review of literature.",
+            "title_similarity": null,
+            "cosine": 0.7368,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "5-HT2A-mediated inhibition of nigrostriatal dopamine release provides a mechanistic substrate for a supra-additive D2 x SERT interaction.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.125Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "No prospective study has tested the joint occupancy interaction directly; the model is assembled from two validated single-leg frameworks plus interaction pharmacology.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.125Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T08:09:23.967Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T08:09:23.967Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_dual_occupancy_d2_sert_interaction_model",
+  "scores": {
+    "breadth_score": 29.6,
+    "confidence": 0.5,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 23.7,
+    "translational_readiness": 1.2,
+    "discovery_value": 22.5,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+3 T+2 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+2 W+2 C+1 | POS=8 NEG=0 breadth=3 raw=8x1.36=10.88 breadth_score=29.6 conf=0.5 evid=0.05(mechanistic_inference) contra=0 => composite=23.7 translational=1.2 discovery=22.5"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 24568368 to evidence[0] (case_series_human, cosine 0.74) - pending promotion to verified; top-3 candidates: 24568368, 19698610, 9694033"
+  ]
+}

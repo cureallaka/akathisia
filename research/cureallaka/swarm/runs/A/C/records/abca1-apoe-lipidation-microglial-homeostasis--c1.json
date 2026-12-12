@@ -1,0 +1,186 @@
+{
+  "id": "abca1-apoe-lipidation-microglial-homeostasis#c1",
+  "pass": "C",
+  "round": "r3",
+  "registration": "swarm/curriculum/preregistration-passc-r3.json",
+  "registration_commit": "761923e",
+  "target": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanism_count": 5,
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ]
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "openai/gpt-6-astra",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 2955,
+      "completion_tokens": 4254,
+      "reasoning_tokens": 1304,
+      "billed_usd": 0.233162,
+      "router_estimate_usd": 0.24225,
+      "content_chars": 14235,
+      "usable": false
+    },
+    {
+      "attempt": 2,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 2955,
+      "completion_tokens": 4011,
+      "reasoning_tokens": 1034,
+      "billed_usd": 0.203532,
+      "router_estimate_usd": 0.23009999999999997,
+      "content_chars": 14837,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.436694,
+  "response": {
+    "verdict": "WEAKENED",
+    "mechanism_verdicts": [
+      {
+        "id": "M1",
+        "verdict": "WEAKENED",
+        "reason": "Acceptor activity depends on the efflux pathway, and evidence for cholesterol crystallization after myelin overload does not establish this chain in otherwise healthy aged microglia."
+      },
+      {
+        "id": "M2",
+        "verdict": "INSUFFICIENT",
+        "reason": "No identified upstream regulatory change is shown to lower apoE lipidation and independently cause dysfunction; manipulating ABCA1 or LXR would not distinguish those routes."
+      },
+      {
+        "id": "M3",
+        "verdict": "WEAKENED",
+        "reason": "TREM2 signalling directly regulates microglial metabolism and cholesterol handling, contradicting the proposed separation between receptor signalling and cell-autonomous metabolic readouts."
+      },
+      {
+        "id": "M4",
+        "verdict": "INSUFFICIENT",
+        "reason": "The proposed oscillator and phase reference are unspecified, and rescue by constant flux would not falsify a mechanism based on harmful flux oscillations."
+      },
+      {
+        "id": "M5",
+        "verdict": "WEAKENED",
+        "reason": "The strict bystander claim remains untested, while the assertion that local rescue eliminates a systemic causal role confuses an upstream trigger with a downstream therapeutic target."
+      }
+    ],
+    "challenges": [
+      {
+        "attack_surface": "1. Negative and null trials",
+        "claim_targeted": "M1: Failure of restored lipidation to rescue lysosomal function or respiration kills the mechanism.",
+        "polarity": "MIXED",
+        "argument": "This kill condition combines distinct endpoints and assumes reversibility. The statement places lysosomal injury downstream of impaired efflux but does not establish that established injury must reverse when efflux is restored. Persistent crystals, organelle damage or a secondary inflammatory state could outlast the initiating defect. Failure to rescue respiration alone is particularly nondiagnostic because the statement does not specify an obligatory respiratory mechanism. A prevention failure with demonstrated target engagement would be more damaging than a late rescue failure.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Compare lipidation restoration before injury, immediately after impaired efflux and after established lysosomal damage. Verify restored cholesterol export in every arm and distinguish failure to prevent injury from failure to reverse it."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1 and M2: Manipulating ABCA1 or LXR can distinguish a causal apoE-lipidation defect from a shared transcriptional cause.",
+        "polarity": "MIXED",
+        "argument": "ABCA1 directly changes cellular lipid export and membrane lipid organization; LXR changes multiple transport and inflammatory programs. Neither is a selective apoE-particle-lipidation probe. Matching apoE abundance and isoform does not remove these effects. Rescue after ABCA1 or LXR activation therefore cannot by itself kill M2 or establish M1. The necessary selective probe is a characterized series of reconstituted apoE particles, rather than an upstream transcriptional drug. A qualifying experiment in otherwise healthy aged microglia is not established in the supplied record.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Apply defined apoE particles of one isoform spanning lipidation states, with matched apoE exposure. Measure particle size, composition, apoE stoichiometry and uptake; include corresponding apoE-free lipid particles and monitor endogenous ABCA1/LXR activity. Use upstream drugs only as separate mechanistic comparators."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M3: Receptor blockade occluding the lipidation effect identifies a signalling mechanism rather than a cholesterol-flux mechanism.",
+        "polarity": "MIXED",
+        "argument": "Removing TREM2 is not a selective interruption of an isolated signalling branch: it changes microglial lipid handling, energetic state and responses to phagocytic challenge. Occlusion could therefore reflect altered particle uptake, an impaired downstream metabolic apparatus or a floor effect. Conversely, a broad blockade of unspecified 'TREM2/REELIN-type pathways' cannot test a defined receptor mechanism. No selective pharmacological probe for apoE-lipidation-dependent TREM2 engagement is identified here.",
+        "evidence_id": "10.1016/j.neuron.2019.12.007",
+        "severity": "major",
+        "experiment_needed": "Specify one receptor and use inducible perturbation with receptor re-expression and, where validated, separation-of-function constructs. Measure particle binding, uptake, proximal signalling and cholesterol export independently. Establish that the manipulated cells retain enough metabolic and lysosomal capacity to reveal an additional lipidation effect."
+      },
+      {
+        "attack_surface": "4. Anatomical and expression impossibility",
+        "claim_targeted": "M3: Hypolipidated apoE fails to engage 'TREM2/REELIN-type pathways' in aged microglia.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Reelin is a ligand, not a receptor, and a canonical Reelin pathway requires specification of receptors such as ApoER2/VLDLR and downstream machinery such as DAB1. Grouping this with TREM2 does not identify a receptor, adaptor or demonstrated microglial pathway. Neuronal Reelin biology cannot establish functional expression in the aged microglial population being tested. This is an undefined pathway, not evidence that the pathway is anatomically impossible.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Identify the proposed receptor complex and establish cell-surface protein expression and functional proximal signalling in the relevant species and age. Test whether lipidation changes receptor binding at matched extracellular apoE exposure before attributing a phenotype to that pathway."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M1: Poor apoE lipidation causes lysosomal cholesterol crystallization in otherwise healthy aged microglia.",
+        "polarity": "MIXED",
+        "argument": "Defective cholesterol clearance and crystal-associated pathology have been demonstrated in the aged CNS under a substantial myelin-clearance challenge. That establishes a relevant overload mechanism, not the proposed baseline sequence after selectively changing apoE lipidation. The aging lipid-droplet study cited in the question does not itself establish that triglyceride-rich droplets signify lysosomal cholesterol crystals. These are different lipid pools and require separate measurements.",
+        "evidence_id": "10.1126/science.aan4183",
+        "severity": "major",
+        "experiment_needed": "In non-demyelinated aged tissue, quantify free cholesterol, cholesteryl esters and triglycerides separately; localize cholesterol to lysosomes and directly detect crystals. Repeat under a controlled myelin challenge to determine whether overload is required for the proposed phenotype."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M2 and M5: Isolated aged microglia can cleanly distinguish intrinsic transcriptional drift from a requirement for systemic factors.",
+        "polarity": "MIXED",
+        "argument": "Microglial identity is strongly dependent on the tissue environment, and isolation/culture changes the transcriptional state being invoked as the cause. A cultured phenotype could be induced by culture, while disappearance of an aged phenotype could reflect loss of necessary brain signals rather than removal of systemic inflammation. Conversely, a prior systemic exposure can leave a persistent cellular state, so persistence after isolation does not prove a cell-intrinsic initiating cause.",
+        "evidence_id": "10.1126/science.aal3222",
+        "severity": "major",
+        "experiment_needed": "Pair isolated-cell experiments with an in situ, microglia-restricted manipulation. Profile the starting and post-isolation states, and factorially vary prior systemic exposure and the current extracellular environment rather than treating isolation as removal of exposure history."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M5: Microglia-confined rescue means the systemic account has no role left.",
+        "polarity": "CONTRADICTS",
+        "argument": "This causal inference is invalid. A systemic factor can initiate a local lipid-handling defect that remains locally reversible while the systemic factor persists. Local rescue would contradict the strict claim that lipidation is an inert bystander, provided the intervention is selective; it would not show that systemic factors were unimportant upstream. The statement merges these two separable hypotheses.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Cross a controlled systemic perturbation with the selective local lipidation intervention. Test whether systemic exposure changes lipidation and whether fixing local lipidation prevents its downstream effects. Separate systemic initiation, local mediation and continued systemic dependence."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M1: Poorly lipidated apoE necessarily has reduced cholesterol-acceptor capacity and therefore stalls microglial efflux.",
+        "polarity": "MIXED",
+        "argument": "The direction is pathway-dependent. Lipid-free or lipid-poor exchangeable apolipoproteins can act as substrates for ABCA1-mediated nascent particle formation, whereas other efflux routes preferentially use lipidated particles. Low initial particle lipidation is therefore not equivalent to low cholesterol-acceptor capacity. Equal apoE abundance also does not equal equal particle number, accessible acceptor surface or residual cholesterol capacity. The proposed first arrow must be measured rather than assumed.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Measure concentration-response relationships for outward cholesterol transfer, inward transfer and net cellular cholesterol loss using defined particles. Resolve ABCA1-dependent and other efflux routes with orthogonal perturbations, while tracking changes in particle lipidation during the assay."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M3: Respiration and intracellular droplets should be insensitive to receptor signalling, making receptor and cholesterol-flux mechanisms incompatible.",
+        "polarity": "CONTRADICTS",
+        "argument": "TREM2 has a demonstrated role in sustaining microglial metabolic fitness. Receptor-dependent changes in respiration are therefore not intrinsically unexpected or necessarily late. A cell-autonomous metabolic measurement can be downstream of a surface receptor. This directly defeats the stated 'fails_to_explain' premise and the argument that metabolic effects distinguish M3 from M1, although it does not establish that apoE lipidation controls TREM2 in the proposed setting.",
+        "evidence_id": "10.1016/j.cell.2017.07.023",
+        "severity": "major",
+        "experiment_needed": "Measure proximal TREM2 signalling, energetic state and cholesterol handling in the same time course after particle exchange. Use acute, reversible receptor perturbation to distinguish immediate signalling-dependent metabolic effects from changes caused by chronic receptor deficiency."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M4: Abnormally fast turnover generates an entrainment failure, and rescue by constant flux kills that mechanism.",
+        "polarity": "CONTRADICTS",
+        "argument": "Abnormal turnover does not by itself imply an oscillator: a production-clearance system can approach a different steady state without oscillating. No period, phase reference, feedback loop or entraining signal is specified. Moreover, constant-flux rescue is compatible with eliminating harmful oscillations; it does not show that rhythm was irrelevant. Constant-flux dysfunction is also ambiguous unless mean flux, cumulative exposure and delivery-demand balance are controlled.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "First establish reproducible endogenous periodicity using sampling fast enough to resolve it. Then compare aligned, phase-shifted, arrhythmic and constant delivery schedules with matched time-integrated flux and apoE exposure, while measuring both cholesterol delivery and demand."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M1, M2 and M3: Temporal ordering distinguishes mutually incompatible mechanisms.",
+        "polarity": "MIXED",
+        "argument": "The stated incompatibilities do not follow. An age-related regulatory change can reduce lipidation, which can then alter both receptor signalling and cholesterol exchange. Receptor signalling can itself regulate metabolism and lipid transport. Observing lipidation before dysfunction does not exclude a common upstream cause, and observing signalling before flux does not exclude a subsequent flux-mediated injury. Different assay sensitivities can also manufacture an apparent sequence.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Use factorial interventions on particle lipidation, a specified receptor and the proposed upstream regulator, with independent pathway readouts and calibrated temporal resolution. Test mediation and necessity rather than classifying the mechanism solely by the first detectable endpoint."
+      }
+    ],
+    "summary": "None of the five complete mechanisms is established as falsified by a qualifying negative experiment in the supplied record; no live literature or registry search was available here. M1 remains testable, but its acceptor-capacity direction and extension from cholesterol overload to healthy aging are insecure. M3 contains a directly contradicted premise: receptor signalling can control microglial metabolic fitness, so signalling and cholesterol-handling mechanisms cannot be treated as clean alternatives. M2's particular shared transcriptional cause and M4's oscillator remain insufficiently specified and untested. M4's constant-flux kill condition and M5's dismissal of systemic causation after local rescue are invalid discriminators. Existing cholesterol-clearance and TREM2 studies provide relevant biological precedents, but they do not establish the matched-abundance, matched-isoform apoE-lipidation mechanism requested here."
+  },
+  "raw": "{\n  \"verdict\": \"WEAKENED\",\n  \"mechanism_verdicts\": [\n    {\n      \"id\": \"M1\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"Acceptor activity depends on the efflux pathway, and evidence for cholesterol crystallization after myelin overload does not establish this chain in otherwise healthy aged microglia.\"\n    },\n    {\n      \"id\": \"M2\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"No identified upstream regulatory change is shown to lower apoE lipidation and independently cause dysfunction; manipulating ABCA1 or LXR would not distinguish those routes.\"\n    },\n    {\n      \"id\": \"M3\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"TREM2 signalling directly regulates microglial metabolism and cholesterol handling, contradicting the proposed separation between receptor signalling and cell-autonomous metabolic readouts.\"\n    },\n    {\n      \"id\": \"M4\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"The proposed oscillator and phase reference are unspecified, and rescue by constant flux would not falsify a mechanism based on harmful flux oscillations.\"\n    },\n    {\n      \"id\": \"M5\",\n      \"verdict\": \"WEAKENED\",\n      \"reason\": \"The strict bystander claim remains untested, while the assertion that local rescue eliminates a systemic causal role confuses an upstream trigger with a downstream therapeutic target.\"\n    }\n  ],\n  \"challenges\": [\n    {\n      \"attack_surface\": \"1. Negative and null trials\",\n      \"claim_targeted\": \"M1: Failure of restored lipidation to rescue lysosomal function or respiration kills the mechanism.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"This kill condition combines distinct endpoints and assumes reversibility. The statement places lysosomal injury downstream of impaired efflux but does not establish that established injury must reverse when efflux is restored. Persistent crystals, organelle damage or a secondary inflammatory state could outlast the initiating defect. Failure to rescue respiration alone is particularly nondiagnostic because the statement does not specify an obligatory respiratory mechanism. A prevention failure with demonstrated target engagement would be more damaging than a late rescue failure.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Compare lipidation restoration before injury, immediately after impaired efflux and after established lysosomal damage. Verify restored cholesterol export in every arm and distinguish failure to prevent injury from failure to reverse it.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1 and M2: Manipulating ABCA1 or LXR can distinguish a causal apoE-lipidation defect from a shared transcriptional cause.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"ABCA1 directly changes cellular lipid export and membrane lipid organization; LXR changes multiple transport and inflammatory programs. Neither is a selective apoE-particle-lipidation probe. Matching apoE abundance and isoform does not remove these effects. Rescue after ABCA1 or LXR activation therefore cannot by itself kill M2 or establish M1. The necessary selective probe is a characterized series of reconstituted apoE particles, rather than an upstream transcriptional drug. A qualifying experiment in otherwise healthy aged microglia is not established in the supplied record.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Apply defined apoE particles of one isoform spanning lipidation states, with matched apoE exposure. Measure particle size, composition, apoE stoichiometry and uptake; include corresponding apoE-free lipid particles and monitor endogenous ABCA1/LXR activity. Use upstream drugs only as separate mechanistic comparators.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M3: Receptor blockade occluding the lipidation effect identifies a signalling mechanism rather than a cholesterol-flux mechanism.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Removing TREM2 is not a selective interruption of an isolated signalling branch: it changes microglial lipid handling, energetic state and responses to phagocytic challenge. Occlusion could therefore reflect altered particle uptake, an impaired downstream metabolic apparatus or a floor effect. Conversely, a broad blockade of unspecified 'TREM2/REELIN-type pathways' cannot test a defined receptor mechanism. No selective pharmacological probe for apoE-lipidation-dependent TREM2 engagement is identified here.\",\n      \"evidence_id\": \"10.1016/j.neuron.2019.12.007\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Specify one receptor and use inducible perturbation with receptor re-expression and, where validated, separation-of-function constructs. Measure particle binding, uptake, proximal signalling and cholesterol export independently. Establish that the manipulated cells retain enough metabolic and lysosomal capacity to reveal an additional lipidation effect.\"\n    },\n    {\n      \"attack_surface\": \"4. Anatomical and expression impossibility\",\n      \"claim_targeted\": \"M3: Hypolipidated apoE fails to engage 'TREM2/REELIN-type pathways' in aged microglia.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Reelin is a ligand, not a receptor, and a canonical Reelin pathway requires specification of receptors such as ApoER2/VLDLR and downstream machinery such as DAB1. Grouping this with TREM2 does not identify a receptor, adaptor or demonstrated microglial pathway. Neuronal Reelin biology cannot establish functional expression in the aged microglial population being tested. This is an undefined pathway, not evidence that the pathway is anatomically impossible.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Identify the proposed receptor complex and establish cell-surface protein expression and functional proximal signalling in the relevant species and age. Test whether lipidation changes receptor binding at matched extracellular apoE exposure before attributing a phenotype to that pathway.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M1: Poor apoE lipidation causes lysosomal cholesterol crystallization in otherwise healthy aged microglia.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Defective cholesterol clearance and crystal-associated pathology have been demonstrated in the aged CNS under a substantial myelin-clearance challenge. That establishes a relevant overload mechanism, not the proposed baseline sequence after selectively changing apoE lipidation. The aging lipid-droplet study cited in the question does not itself establish that triglyceride-rich droplets signify lysosomal cholesterol crystals. These are different lipid pools and require separate measurements.\",\n      \"evidence_id\": \"10.1126/science.aan4183\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"In non-demyelinated aged tissue, quantify free cholesterol, cholesteryl esters and triglycerides separately; localize cholesterol to lysosomes and directly detect crystals. Repeat under a controlled myelin challenge to determine whether overload is required for the proposed phenotype.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M2 and M5: Isolated aged microglia can cleanly distinguish intrinsic transcriptional drift from a requirement for systemic factors.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Microglial identity is strongly dependent on the tissue environment, and isolation/culture changes the transcriptional state being invoked as the cause. A cultured phenotype could be induced by culture, while disappearance of an aged phenotype could reflect loss of necessary brain signals rather than removal of systemic inflammation. Conversely, a prior systemic exposure can leave a persistent cellular state, so persistence after isolation does not prove a cell-intrinsic initiating cause.\",\n      \"evidence_id\": \"10.1126/science.aal3222\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Pair isolated-cell experiments with an in situ, microglia-restricted manipulation. Profile the starting and post-isolation states, and factorially vary prior systemic exposure and the current extracellular environment rather than treating isolation as removal of exposure history.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M5: Microglia-confined rescue means the systemic account has no role left.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"This causal inference is invalid. A systemic factor can initiate a local lipid-handling defect that remains locally reversible while the systemic factor persists. Local rescue would contradict the strict claim that lipidation is an inert bystander, provided the intervention is selective; it would not show that systemic factors were unimportant upstream. The statement merges these two separable hypotheses.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Cross a controlled systemic perturbation with the selective local lipidation intervention. Test whether systemic exposure changes lipidation and whether fixing local lipidation prevents its downstream effects. Separate systemic initiation, local mediation and continued systemic dependence.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M1: Poorly lipidated apoE necessarily has reduced cholesterol-acceptor capacity and therefore stalls microglial efflux.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The direction is pathway-dependent. Lipid-free or lipid-poor exchangeable apolipoproteins can act as substrates for ABCA1-mediated nascent particle formation, whereas other efflux routes preferentially use lipidated particles. Low initial particle lipidation is therefore not equivalent to low cholesterol-acceptor capacity. Equal apoE abundance also does not equal equal particle number, accessible acceptor surface or residual cholesterol capacity. The proposed first arrow must be measured rather than assumed.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure concentration-response relationships for outward cholesterol transfer, inward transfer and net cellular cholesterol loss using defined particles. Resolve ABCA1-dependent and other efflux routes with orthogonal perturbations, while tracking changes in particle lipidation during the assay.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M3: Respiration and intracellular droplets should be insensitive to receptor signalling, making receptor and cholesterol-flux mechanisms incompatible.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"TREM2 has a demonstrated role in sustaining microglial metabolic fitness. Receptor-dependent changes in respiration are therefore not intrinsically unexpected or necessarily late. A cell-autonomous metabolic measurement can be downstream of a surface receptor. This directly defeats the stated 'fails_to_explain' premise and the argument that metabolic effects distinguish M3 from M1, although it does not establish that apoE lipidation controls TREM2 in the proposed setting.\",\n      \"evidence_id\": \"10.1016/j.cell.2017.07.023\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure proximal TREM2 signalling, energetic state and cholesterol handling in the same time course after particle exchange. Use acute, reversible receptor perturbation to distinguish immediate signalling-dependent metabolic effects from changes caused by chronic receptor deficiency.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M4: Abnormally fast turnover generates an entrainment failure, and rescue by constant flux kills that mechanism.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Abnormal turnover does not by itself imply an oscillator: a production-clearance system can approach a different steady state without oscillating. No period, phase reference, feedback loop or entraining signal is specified. Moreover, constant-flux rescue is compatible with eliminating harmful oscillations; it does not show that rhythm was irrelevant. Constant-flux dysfunction is also ambiguous unless mean flux, cumulative exposure and delivery-demand balance are controlled.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"First establish reproducible endogenous periodicity using sampling fast enough to resolve it. Then compare aligned, phase-shifted, arrhythmic and constant delivery schedules with matched time-integrated flux and apoE exposure, while measuring both cholesterol delivery and demand.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M1, M2 and M3: Temporal ordering distinguishes mutually incompatible mechanisms.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"The stated incompatibilities do not follow. An age-related regulatory change can reduce lipidation, which can then alter both receptor signalling and cholesterol exchange. Receptor signalling can itself regulate metabolism and lipid transport. Observing lipidation before dysfunction does not exclude a common upstream cause, and observing signalling before flux does not exclude a subsequent flux-mediated injury. Different assay sensitivities can also manufacture an apparent sequence.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use factorial interventions on particle lipidation, a specified receptor and the proposed upstream regulator, with independent pathway readouts and calibrated temporal resolution. Test mediation and necessity rather than classifying the mechanism solely by the first detectable endpoint.\"\n    }\n  ],\n  \"summary\": \"None of the five complete mechanisms is established as falsified by a qualifying negative experiment in the supplied record; no live literature or registry search was available here. M1 remains testable, but its acceptor-capacity direction and extension from cholesterol overload to healthy aging are insecure. M3 contains a directly contradicted premise: receptor signalling can control microglial metabolic fitness, so signalling and cholesterol-handling mechanisms cannot be treated as clean alternatives. M2's particular shared transcriptional cause and M4's oscillator remain insufficiently specified and untested. M4's constant-flux kill condition and M5's dismissal of systemic causation after local rescue are invalid discriminators. Existing cholesterol-clearance and TREM2 studies provide relevant biological precedents, but they do not establish the matched-abundance, matched-isoform apoE-lipidation mechanism requested here.\"\n}",
+  "timestamp": "2026-10-14T20:57:16.255Z"
+}

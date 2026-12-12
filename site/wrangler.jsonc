@@ -1,0 +1,26 @@
+// Cloudflare deploy config for akathisia.ai.
+// Static assets only: no Worker script, so dist/_headers applies to every response.
+// www.akathisia.ai, akathisia.co and www.akathisia.co are 301-redirected to https://akathisia.ai
+// by Single Redirect rules on their zones, which run before this Worker.
+// Deploy: node build.mjs && node tools/check.mjs && npx wrangler@4 deploy
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "akathisia-edge",
+  // The account that holds the akathisia.ai and akathisia.co zones. Pinned so a sign-in
+  // to any other Cloudflare account fails instead of deploying a stray copy there.
+  "account_id": "<cloudflare-account>",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "akathisia.ai", "custom_domain": true },
+    { "pattern": "www.akathisia.ai", "custom_domain": true },
+    { "pattern": "akathisia.co", "custom_domain": true },
+    { "pattern": "www.akathisia.co", "custom_domain": true }
+  ]
+}

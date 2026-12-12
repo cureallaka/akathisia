@@ -1,0 +1,70 @@
+# P2d — M1→Gq→PLCβ1b(–Shank3) cholinergic-support decoupler (biperiden-paradox resolution)
+
+**Task:** P2d target drill · akatargets session 2026-11-28 · Agent-Model: z-ai/glm-5.3-flash
+**Anchor problem:** biperiden carries the best drug-level akathisia/EPS SMD (−1.01 [−1.69,−0.34], JAMA Netw Open 2024 NMA) yet belongs to the F1/F3-blacklisted antimuscarinic class (cognitive-M1 blockade, dementia meta, TD aggravation, corpus benztropine worsening n=147). Research question: can the muscarinic M1→Gq→PLCβ→iMSN cholinergic-support branch be interrupted **without the antimuscarinic liability class**? Proposed instrument: an **effector-localization decoupler** — a decoy that displaces PLCβ1b from its scaffold, leaving the M1 receptor, Gq, and PLC catalysis untouched.
+
+---
+
+## 1. Interface/residue-level map
+
+### 1a. The cardiac precedent chain (verified this session — all PMIDs checked)
+- **Splice anatomy.** PLCβ1 exists as PLCβ1a (150 kDa; 64-aa C-tail terminating in a PDZ-interacting motif) and PLCβ1b (140 kDa; 31-aa unique C-tail, **no PDZ motif, proline-rich domain 5 residues from the C-terminus**). Both variants are expressed in rat brain (Bahk, Ryu, Suh; JBC 1994, **PMID 7510682**). Subcellular fate is determined by the extreme C-terminus (Grubb/Vasilevski/Woodcock, FASEB J 2008, **PMID 18390926**).
+- **Localization = function.** β1a is cytosolic; β1b targets the cardiac sarcolemma (caveolae-enriched). A **myristoylated 10-aa peptide from the β1b C-terminus** selectively dissociated GFP-PLCβ1b from the sarcolemma and inhibited PLC responses to α1-adrenergic agonists (**EC50 12 ± 1.6 µM**); the β1a C-tail peptide was inert <100 µM (**PMID 18390926**).
+- **Gq/α1 effector attribution.** β1b overexpression alone reproduces the hypertrophic program; the 32-aa β1b C-tail peptide prevents PLC activation and **eliminates hypertrophic responses initiated by Gq or Gq-coupled α1-AR** (Filtz/Grubb/Woodcock, FASEB J 2009, **PMID 19564249**). Positioning as a cardiac-specific therapeutic: Woodcock/Grubb/Iliades, Curr Drug Targets 2010, **PMID 20426766**.
+- **The anchor protein is Shank3.** β1b (not β1a) co-immunoprecipitates with Shank3 + α-fodrin via the 32-aa splice-specific tail; Shank3 siRNA knockdown reduced PLC activation and downstream hypertrophic responses; sarcolemmal localization is central to Gq-coupled PLC activation (Grubb et al., FASEB J 2011, **PMID 21148417**). Follow-up: PLCβ1b **directly binds the SH3 domain of Shank3** — the *first confirmed protein ligand of the Shank3 SH3 domain*; mutating the β1b C-terminal prolines abolishes binding, sarcolemmal targeting, and downstream signaling (Grubb/Luo/Woodcock, BBRC 2015, **PMID 25911318**).
+- **Mechanism class.** This is **effector-LOCALIZATION decoupling**, not Gq or PLC catalytic blockade: the decoy competes for the β1b↔Shank3/fodrin scaffold contact; the enzyme stays catalytically competent wherever else it localizes; the receptor and Gαq are untouched. This is precisely the "precedent-shaped tool" the biperiden paradox calls for.
+- **Pathological-state selectivity in heart.** PLCβ1b (not β1a) is selectively elevated in chronically dilated human and mouse atria, correlating with chamber size (**PMID 19729020**); AAV6-FLAG-β1b in mouse heart causes rapid PKCα-mediated contractile dysfunction while AAV6-β1a is inert (Grubb et al., JMCC 2015, **PMID 25918049**). The b-variant is a pathologically amplified effector; the a-variant is housekeeping — the natural shape for selective subtraction.
+
+### 1b. Striatal translation map (what transfers, what doesn't)
+- **The M1 support branch in MSNs is real and PLCβ-dependent on both arms.** (i) Endogenous striatal ACh potentiates NMDA responses in spiny neurons via M1-like receptors and PKC — pirenzepine-sensitive, McN-A-343-mimicked, postsynaptic, PKC-inhibitor-blocked (Calabresi et al., EJN 1998, **PMID 9758158**). (ii) Cholinergic/M1 suppression of KCNQ (M-) currents enhances MSN excitability via the PLCβ/PIP₂-depletion leg (Shen et al., J Neurosci 2005, **PMID 16093396**). M1 is expressed on both direct- and indirect-pathway MSNs.
+- **Splice-variant status in striatum: UNKNOWN (stated, not assumed).** PLCβ1a and PLCβ1b are both present in rat brain (**PMID 7510682**), but every functional attribution of the b-variant is cardiac; in C6 glioma cells β1b localizes predominantly to the *nucleus* (Bahk et al., BBA 1998, **PMID 9443606**) whereas in heart it is sarcolemmal — localization is cell-type-dependent, so the cardiac sarcolemma logic does not auto-transfer to the iMSN spine apparatus. **No PLCβ1b-specific antibodies, no splice-resolved study, and no Shank3-SH3-interface study exist in striatal neurons.**
+- **Shank3 in striatum: present and consequential.** Shank3 is a core MSN PSD protein; Shank3 mutants show striatal synaptic and cortico-striatal circuit defects with autistic-like behavioral phenotypes (Peça et al., Nature 2011, **PMID 21423165**). Whether the PLCβ1b↔Shank3-SH3 contact operates at the iMSN PSD: **unverified — no striatal data exist.**
+- **The direction conflict that must not be hidden: PLCβ1 is also the D2 brake.** In enkephalin-expressing (indirect-pathway) MSNs, D2 stimulation suppresses L-type Ca²⁺ currents and excitability via **Gβγ→PLCβ1→IP₃→calcineurin** (Hernández-López/Surmeier et al., J Neurosci 2000, **PMID 11124974**). The same enzyme class therefore carries (a) the M1-Gαq support arm and (b) the D2-Gβγ brake arm *in the same cell type*. Effector-level subtraction removes both; net direction in any given akathisia state is unresolved by current literature and is the central F2 exposure.
+- **The muscarinic-subtype ambiguity (newly verified).** Haloperidol- and risperidone-induced catalepsy is **strongly attenuated but not abolished in M4-knockout mice**, and scopolamine further reduces catalepsy in the M4-KO — i.e., non-M4 receptors (M1 included) participate, but the catalepsy-dominant muscarinic receptor is **M4 (Gi-coupled, not Gq)** (Fink-Jensen/Wess/Woldbye, Eur J Pharmacol 2011, **PMID 21269601**). PLCβ1b-Gαq pharmacology is therefore at most part of the biperiden benefit mechanism; part of the SMD may be parkinsonism relief rather than akathisia-specific relief.
+
+### 1c. What an effector-localization decoupler would spare
+- **Spares:** all muscarinic orthosteric sites (M1/M3/M4/M5) → no xerostomia, tachycardia, urinary retention, cognitive-M1 blockade, TD-aggravating class action; the M4/Gi iMSN branch and ChI autoregulation (Gi, not Gq/PLCβ1b-localized); the **α1B–Gq/11 accumbens-shell amplifier** (different compartment; the parallel tier-1 interface stays intact — dorsal-striatal iMSN-restricted delivery spares ventral shell); all other PLC isoforms (β2/β3/β4, γ, δ — the β1a tail is inert, **PMID 18390926**); PLCβ1b catalysis outside the scaffold compartment.
+- **Does NOT spare:** every other Gq-GPCR in the same dendritic/PSD compartment that recruits the same β1b–Shank3 localization node (mGluR1/5-Gq support of MSN excitability, if it uses the b-variant); and the D2→Gβγ→PLCβ1 brake if it shares the same enzyme/scaffold (**PMID 11124974**) — the F2 crux.
+
+---
+
+## 2. Existing tools and reagents
+- **Decoy peptides:** myristoylated 10-aa β1b C-tail (active, EC50 12 µM; **PMID 18390926**); 32-aa β1b C-tail (competes for sarcolemmal binding; **PMID 19564249**); proline-mutant C-tail constructs (binding-dead negative controls; **PMID 25911318**).
+- **Antibodies:** variant-specific antibodies raised against the β1a/β1b C-terminal peptides (Bahk 1994, **PMID 7510682**) — the raw material for a striatal splice-resolution assay.
+- **Genetic:** AAV6-FLAG-PLCβ1b vs AAV6-FLAG-PLCβ1a expression vectors (heart precedent; **PMID 25918049**); Shank3 siRNA knockdown tooling (**PMID 21148417**); Shank3 SH3 deletion constructs (**PMID 25911318**).
+- **Striatal delivery stack:** AAV9 + Adora2a (iMSN-specific in dorsal striatum) or Drd2 promoters; Drd1a-promoter controls for dMSN specificity.
+- **Positive controls:** FR900359/YM-254890 Gαq/11 inhibitors (slice-level only — program-blacklisted as drugs for F1/F2: low oral bioavailability, poor brain penetration, Schlegel 2021); oxotremorine (pure muscarinic challenge); haloperidol/risperidone chronic protocols.
+- **Strains:** M1–M5 muscarinic receptor KO mice (Wess lab; the M4-KO catalepsy strain, **PMID 21269601**).
+
+---
+
+## 3. Candidate agents
+- **Drug-level: none exists.** No molecule decouples the PLCβ1b–scaffold contact systemically; the decoy is intracellular (myristoylated peptide or AAV-expressed tail), and CNS-penetrant delivery of a 10–32-aa intracellular peptide is unproven. The nearest systemic pharmacology — global Gq inhibition — is already F1+F2-blacklisted in this program. Antimuscarinics (biperiden, benztropine) are the anchor class and are themselves blacklisted.
+- **Tool-level (the realistic deliverable):** (a) AAV-Adora2a decoy-tail vectors for the discriminating experiment; (b) the 10-aa myristoylated β1b C-tail peptide as a slice-level mechanistic control; (c) proline-mutant decoys as inactive controls; (d) splice-resolution instruments (β1a vs β1b qPCR/antibody/ISH on striatal punch-outs) to settle the b-variant question before any behavioral spend.
+
+---
+
+## 4. The ONE discriminating experiment
+**Model:** bilateral dorsal-striatal AAV-Adora2a (iMSN-specific) expression of the **myristoylated PLCβ1b 31-aa C-tail decoy** (active) vs **proline-mutant decoy** (binding-dead control, same construct, per **PMID 25911318**) vs GFP-only; 3-week chronic haloperidol, then acute rechallenge. Including the binding-dead mutant arm is what makes the experiment discriminating rather than merely toxicology: it separates scaffold-displacement from any expression-burden effect.
+**Measurement:** (i) haloperidol-challenge catalepsy (bar test) + akathisia-analog (home-cage activation without ambulation, per Teicher criteria); (ii) oxotremorine challenge — isolates muscarinic drive without D2 blockade; (iii) normal-state sparing arms: baseline rotarod, open field, novel-object recognition; (iv) occlusion arm: residual scopolamine effect on top of decoy expression (occlusion = shared pathway).
+**What kills the target:** if the active decoy does **not** reduce haloperidol-catalepsy/akathisia-analog versus the binding-dead decoy → the iMSN M1-Gq-PLCβ1b-support subtraction thesis is false at the effector level → biperiden's benefit runs through M4-Gi and/or non-striatal sites → the biperiden paradox cannot be resolved through this interface → **target dead**. Secondary kill (F3-fatal): protection achieved but normal-state motor/cognitive deficits appear in the same animals — no therapeutic window. Bonus diagnostic readout: simultaneous β1a/β1b expression profiling of the transduced striatum settles whether the b-variant is even the relevant effector there.
+
+---
+
+## 5. F1–F4 audit
+- **F1 Sides: FLAG (conditional).** Passes *only* with compartment-restricted delivery; an unrestricted effector-Gq/PLCβ decoupler is global Gq inhibition. The genuine F1 win is that the orthosteric-free property removes the entire antimuscarinic class liability (cognition, TD aggravation, autonomic effects) that blacklists the anchor drugs.
+- **F2 Caveats: FLAG (severe).** The entire PLCβ1b–Shank3 functional chain is cardiac-only; striatal b-variant usage and Shank3-SH3 operation are unknown (**PMIDs 7510682, 9443606 vs 18390926/21148417**); the M4-KO shows the catalepsy-dominant receptor is M4 not M1 (**PMID 21269601**); and PLCβ1 is also the D2-brake effector in the same MSNs (**PMID 11124974**) — a live direction-conflict the α1 chat did not carry.
+- **F3 Phenotype trade-offs: FLAG.** Benefit is phenotype-split: predicted relief in the acute D2-blockade iMSN over-drive state, predicted *worsening* of the chronic/tardive state in which dorsal iMSN activation is reduced (Nagaoka direction; program structural finding #1) and of corpus benztropine-type cases — antimuscarinic benefit is not uniform in this population. Valid only for the acute-EPS/acute-akathisia subtype.
+- **F4 Allosteric fragility: PASS.** Competitive localization-decoy with linear, reproducible dose-response (12 µM EC50; proline-mutant cleanly inactive); no allosteric state-stabilization, negative cooperativity, or direction-unstable binding pharmacology. Minor PKC-level caveat (decoy-expression dosing), which is pharmacokinetic, not F4-class.
+
+---
+
+## 6. What would SURPASS this target
+**The G-protein-arm-resolved, state-gated effector.** If M1-Gαq and D2-Gβγ engage *different* contact surfaces on PLCβ1 (Gαq: C-terminal domain; Gβγ: distinct surface), then a tool that subtracts only the Gαq/scaffold arm while preserving the Gβγ/D2-brake arm would dissolve the direction conflict and beat the M4 ambiguity in one molecule — strictly superior to the whole-β1b decoy. Beyond that, the interface's most valuable direction is not support-subtraction but **brake-restoration**: selectively *amplifying* the D2→PLCβ1→IP₃→calcineurin arm in the chronic supersensitivity state (the Kruyer/hM4Di direction), which matches the tardive/withdrawal phenotypes where subtraction is contraindicated. Same interface, opposite direction, phenotype-matched — that is the next-level refinement this target enables rather than the target itself.
+
+---
+
+## 7. Bottom-line verdict (3 lines)
+1. The PLCβ1b–Shank3 effector-localization decoupler is the only precedented (cardiac-verified) interface on record that can separate the M1-benefit branch from the antimuscarinic liability class — mechanistically the exact "biperiden-paradox resolution" shape, but every one of its striatal assumptions is unverified.
+2. It is gated by three unknowns (b-variant usage in iMSNs; Shank3-SH3 operation in neurons; net direction given the shared D2-Gβγ-PLCβ1 brake) plus phenotype-split F3 — and it dies or survives in a single binding-dead-mutant-controlled AAV-decoy experiment.
+3. Verdict: **Tier-2 conditional, single-experiment adjudicable; no drug-level agent exists; its real long-run value is the opposite-direction brake-restoration tool for the persistent axis.**

@@ -1,0 +1,186 @@
+{
+ "patch_version": "1.0",
+ "compound": "NMN + Resveratrol fixed-combination capsule",
+ "revise": [
+  {
+   "target": "p30",
+   "field": "type",
+   "from": "decreases_level",
+   "to": "increases_level",
+   "reason": "An edge from an enzyme to its product must encode the enzyme's intrinsic action. Aromatase synthesizes estradiol, so pn_aromatase -> pn_estradiol is an increase. Resveratrol's suppression of this is already carried by p3 (resv -| aromatase); double-encoding the inhibition on p30 produced an internally inconsistent sign.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The Red Wine Polyphenol Resveratrol Displays Bilevel Inhibition on Aromatase in Breast Cancer Cells",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "p30",
+   "field": "sign",
+   "from": -1,
+   "to": 1,
+   "reason": "Sign corrected to match the enzyme's intrinsic product-forming direction (see type correction).",
+   "citations": [
+    {
+     "id": null,
+     "title": "The Red Wine Polyphenol Resveratrol Displays Bilevel Inhibition on Aromatase in Breast Cancer Cells",
+     "year": 2006
+    }
+   ]
+  },
+  {
+   "target": "p30",
+   "field": "notes",
+   "from": "Aromatase makes estradiol; resveratrol inhibition lowers it (tissue-dependent).",
+   "to": "Aromatase synthesizes estradiol (edge = intrinsic +1 action); resveratrol inhibits aromatase (p3), lowering E2, but simultaneously inhibits SULT1E1 (p4->p31), which raises bioactive E2. Net estradiol change is therefore tissue- and dose-dependent.",
+   "reason": "Clarify that the two estrogen-handling branches oppose one another once the sign is corrected.",
+   "citations": [
+    {
+     "id": null,
+     "title": "The Estrogenic Activity of Resveratrol: A Comprehensive Review of in vitro and in vivo Evidence and the Potential for Endocrine Disruption",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [
+  {
+   "target": "nmnat",
+   "reason": "Validator flagged bad layer (null). Per schema, metabolizing enzymes belong in the metabolized_to edge's 'via' field, not as nodes; NMNAT1/2/3 is already recorded in the 'via' of e4. Removing the stray node.",
+   "citations": []
+  },
+  {
+   "target": "nrk_nampt",
+   "reason": "Validator flagged bad layer (null). Salvage-pathway enzymes (NAMPT/NRK) belong in edge 'via' fields, not as standalone nodes; removing the stray node.",
+   "citations": []
+  }
+ ],
+ "add_nodes": [
+  {
+   "id": "pn_estradiol",
+   "label": "Estradiol (E2) level",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "PubChem:5757",
+   "xrefs": {
+    "ChEBI": "16469"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hormone-level node required by edges p30/p31/p32 (previously referenced but undefined). Net E2 is the balance of aromatase inhibition (lowers E2) and SULT1E1 inhibition (raises bioactive E2); tissue-dependent."
+  },
+  {
+   "id": "pn_androgen",
+   "label": "Androgen (testosterone/DHEA) level",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "PubChem:6013",
+   "xrefs": {
+    "ChEBI": "17347"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Hormone-level node required by edges p33/p34/p35 (previously referenced but undefined). Lowered by CYP17/3β-HSD inhibition and SHBG induction; basis of PCOS androgen-lowering."
+  }
+ ],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e4",
+   "e8",
+   "e9",
+   "e11",
+   "e17",
+   "e18",
+   "e26",
+   "e27",
+   "e31",
+   "e32",
+   "e33",
+   "e34",
+   "e35",
+   "e36",
+   "e37",
+   "e38",
+   "p45"
+  ],
+  "secondary": [
+   "e5",
+   "e10",
+   "e23",
+   "e28",
+   "e29",
+   "e30",
+   "e39",
+   "e40",
+   "e41",
+   "p1",
+   "p2",
+   "p6",
+   "p15",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p22",
+   "p29",
+   "p33",
+   "p35",
+   "p38",
+   "p39",
+   "p42",
+   "p48",
+   "p49",
+   "p58",
+   "p59"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e13",
+    "e14",
+    "e24"
+   ],
+   "resolution": "Resveratrol on mitochondrial Complex I is genuinely biphasic and is already disjoint by dose: low dose (<5 uM, e14/e24) stimulates NADH oxidation and raises the NAD+/NADH ratio (pro-sirtuin, antioxidant), whereas high dose (>=50 uM, e13) inhibits Complex I and is pro-oxidant. No sign change needed; condition.applies_when (dose_threshold) already separates them. This biphasic pro-/antioxidant duality also explains why the antioxidant arms (e28 SIRT3, p47 NQO2, p49 Nrf2) coexist with high-dose pro-oxidant stress."
+  },
+  {
+   "edges": [
+    "p3",
+    "p4",
+    "p30",
+    "p31",
+    "p32"
+   ],
+   "resolution": "Estrogen handling has two opposing arms. After correcting p30 to +1 (aromatase synthesizes E2), resveratrol lowers E2 via aromatase inhibition (p3 -> p30) but raises bioactive E2 via SULT1E1 inhibition (p4 -> p31, which blocks E2 inactivation). The edges are not contradictory once each enzyme carries its intrinsic sign; the net estrogenic effect (feeding pn_estradiol -> estro, p32) is tissue- and dose-dependent and is documented as such rather than retracted."
+  },
+  {
+   "edges": [
+    "e15",
+    "e16"
+   ],
+   "resolution": "ER modulation is separated by chemical species, not contradictory: parent trans-resveratrol (e15) is a non-monotonic mixed agonist/antagonist (ERβ-preferring agonist, ERα antagonist at high dose), while the dominant circulating metabolite resveratrol-3-O-sulfate (e16) is an ERα-preferential antagonist. In vivo the metabolite shifts net ER tone toward antagonism. Both retained with disjoint sources."
+  },
+  {
+   "edges": [
+    "eo1",
+    "p61"
+   ],
+   "resolution": "Oncologic direction is constituent- and context-dependent: sustained NAD+ elevation from NMN (eo1) may be pro-tumor in established cancers (SASP/chemoresistance), whereas resveratrol shows anti-invasive/differentiating and pro-apoptotic effects (p61 glioblastoma; integrin/DNA-polymerase branches). Kept as separate edges to distinct nodes with context recorded in notes; neither retracted, as both rest on primary data and no human combination signal exists."
+  },
+  {
+   "edges": [
+    "p14",
+    "p36"
+   ],
+   "resolution": "Thyroid effect of resveratrol is biphasic by time course and already condition-separated: short-term exposure (6-12 h) transiently increases iodide trapping, whereas chronic exposure (>=48 h, p14) downregulates NIS and the thyroid-gene program, producing the goitrogenic phenotype (p36 -> p37). No sign change required."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

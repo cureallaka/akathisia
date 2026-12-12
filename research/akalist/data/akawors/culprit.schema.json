@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema": "akawors-culprit/v0",
+  "title": "akawors culprit-register record (class-level substrate)",
+  "description": "One ingested culprit-register row. Built by INGESTION, never generation: every field is copied or mechanically derived from a source record; the tool invents nothing. The upstream vendor akathisia-v2.1 batch carries NO role/direction enums (the 2026-10-14 amendment removed them) - so this register is evidence-typed, not role-typed: it records WHAT IS DOCUMENTED per state, never a verdict that a compound causes/worsens akathisia. Signs live only in the seeded worsening_mirror claims of the help register; this substrate never manufactures new ones.",
+  "gates_note": "Ingestion is gated behind the calibration pass (data/anchors.json PENDING-CALIBRATION). Output carries status: gated-substrate-pending-calibration. No new mechanism claims at ingestion; provenance verbatim; indication-confounded flag travels with every D2-antiemetic row (K3); signal!=effect travels with every FAERS row.",
+  "type": "object",
+  "required": ["schema", "status", "sources", "gates", "records"],
+  "properties": {
+    "schema": { "const": "akawors-culprit/v0" },
+    "status": { "const": "gated-substrate-pending-calibration" },
+    "sources": {
+      "type": "array",
+      "description": "Where the ingested records came from; preserved verbatim. Cross-wing: akalist reads sibling wings, never writes them.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "path_or_pointer"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["vendor-akathisia-v2-batch", "akafp-exposure-lane", "faers-ror", "mpr-ladder", "help-register-mirror"] },
+          "path_or_pointer": { "type": "string", "description": "exact file:line or directory pointer as ingested" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": ["calibration", "schema", "provenance", "no_generation", "confound_propagation"],
+      "properties": {
+        "calibration": { "const": "pending", "description": "data/anchors.json PENDING-CALIBRATION; nothing corpus-scale uses this substrate's counts until the gate passes" },
+        "schema": { "const": "pass", "description": "every record validated against the embedded shape; a failing write is reverted, not logged-and-continued" },
+        "provenance": { "const": "pass", "description": "every record carries source id + record id + verbatim pointers; none invented" },
+        "no_generation": { "const": "pass", "description": "zero fields derived by model recall; the tool copies and cross-references only (the 22.5% backfill-precision lesson)" },
+        "confound_propagation": { "const": "pass", "description": "K3 indication-confound attached to every D2-antiemetic-class row; signal!=effect to every FAERS row; A4 ceiling to every exposure-lane row" }
+      }
+    },
+    "mirror_join_note": {
+      "type": "string",
+      "description": "Documents which help-register worsening_mirror claims each joined compound carries; the mirror stays the register's seed and the substrate adds coverage around it, never replaces it."
+    },
+    "records": {
+      "type": "array",
+      "description": "One per compound ingested from the vendor akathisia-v2.1 batch (plus appended rows from the other source kinds).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "source", "states", "provenance", "confound_flags"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9+.-]+$", "description": "the source record's own id (batch slug), preserved" },
+          "name": { "type": "string", "description": "the source record's own compound label, verbatim" },
+          "source": {
+            "type": "object",
+            "required": ["kind", "ref"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["vendor-akathisia-v2-batch", "akafp-exposure-lane", "faers-ror", "mpr-ladder", "help-register-mirror"] },
+              "ref": { "type": "string", "description": "record id / file pointer inside that source" },
+              "oe_article_id": { "type": "string", "description": "for vendor-batch rows: the OE article id the record was answered under" }
+            }
+          },
+          "mirror_join": {
+            "type": ["string", "null"],
+            "description": "help-register entry id whose worsening_mirror this compound's class intersects (e.g. istra -> a2a-antagonism), else null. Declared, never inferred by the tool."
+          },
+          "states": {
+            "type": "object",
+            "required": ["acute", "tardive", "withdrawal", "chronic_persistent"],
+            "description": "Copied verbatim from the v2.1 record: evidence_status + n + findings. No role, no direction, no verdict.",
+            "properties": {
+              "acute": { "$ref": "#/definitions/stateBlock" },
+              "tardive": { "$ref": "#/definitions/stateBlock" },
+              "withdrawal": { "$ref": "#/definitions/stateBlock" },
+              "chronic_persistent": { "$ref": "#/definitions/stateBlock" }
+            }
+          },
+          "confound_flags": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["indication-confounded", "signal-not-effect", "exposure-lane-ceiling", "ascertainment-biased", "co-medication-confounded", "contagion-suspect"] }
+          },
+          "confound_notes": { "type": "array", "items": { "type": "string" }, "description": "verbatim caveat strings copied from the source rows (resolver caveats, label-notoriety notes)" },
+          "provenance": {
+            "type": "object",
+            "required": ["ingested_from", "ingested_at_tool"],
+            "properties": {
+              "ingested_from": { "type": "string", "description": "path:line or record pointer, verbatim" },
+              "ingested_at_tool": { "type": "string", "description": "the deterministic tool + invocation that wrote this row" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "stateBlock": {
+      "type": "object",
+      "required": ["evidence_status", "n", "findings"],
+      "properties": {
+        "evidence_status": { "type": "string", "enum": ["documented", "insufficient", "studied_not_found", "conflicting", "not_studied"], "description": "the v2.1 amendment's epistemic-only status; no direction" },
+        "n": { "type": "integer", "minimum": 0 },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["f"],
+            "properties": {
+              "f": { "type": "string", "description": "the source finding text, verbatim" },
+              "grade": { "type": ["string", "null"], "description": "E1-E6 as graded by the source pass" },
+              "inferred": { "type": ["boolean", "null"] },
+              "citations": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": ["string", "null"] }, "title": { "type": ["string", "null"] }, "year": { "type": ["integer", "null"] } } } },
+              "context": { "type": "object", "description": "the v2.1 per-finding context block, copied when present" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

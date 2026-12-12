@@ -1,0 +1,21 @@
+{
+ "schema": "mechmap/validation-amendment/v1",
+ "amends": "registry/validation-v1.json",
+ "spec": "SPEC.md §17 (v1.15); registry/review-p5p-2026-10-11.json",
+ "status": "DRAFT (P5o registers it with validation-v1.json, before any V-A judging call and before any null network of the real graph)",
+ "written_after": "P5p's blinded build (HANDOFF-2026-10-11.md): roles, starts, candidate list, coverage, sizes and timings only; no vector value, gate verdict, null value or shortlist on real data existed when this file was written",
+ "changes": {
+  "other_classes": "an OTHER:<chembl id> trigger class is reported but never counts toward gate G5 or the shortlist's two-class criterion; only the named classes of validation-v1.json (D2_BLOCKADE, WITHDRAWAL_EMERGENT, SSRI_SNRI, CALCIUM_CHANNEL_BLOCKER, TCA_and_DEPLETER) count. Why: lurasidone and asenapine, both dopamine D2 antagonists (lurasidone is a member of ChEBI's dopaminergic antagonist class), and flunarizine, a calcium channel blocker, fell to OTHER through gaps in the pool's start rule and ChEBI roles; each would otherwise add a one-drug class and widen breadth. Their E_cause contribution is unchanged",
+  "interpretations": "P5p's logged interpretations I9-1 to I9-21 (HANDOFF-2026-10-11.md §10) are rules of this registration, except where this file says otherwise",
+  "counts": {
+   "n_N1": 519,
+   "n_N2": 1000,
+   "source": "runs/P5P/timings.json: t_stat_real 41.579 s + t_rewire_synth 0.017 s = t_network 41.596 s; floor(21600 / 41.596) = 519; t_permutation 0.0335 s gives min(1000, 214925) = 1000",
+   "workers": "the statistic runs with the same 16 worker processes P5p timed",
+   "wall_time_guard": "N1 networks are built and scored in seed order. If the full run's N1 wall time reaches 24 h, N1 stops after the last complete network and uses that many (at least 200, else N1_INFEASIBLE and option B stops at that step); each time-slice build has its own 24 h guard. The guard depends on time only, never on any value, and the count used is reported"
+  },
+  "va_database_routes": "R1-ChEMBL and R1-UniProt-CA statements carry no sentence for the panel (va-v1.json: NOT_JUDGED). Their V-A is the registered database re-check of every statement in the V-A frame (56 and 1 in runs/P5P/va-frame.json): tools/chembl_check.py and tools/uniprot_ca_check.py logic against the live records, match rate against the R1 floor 0.90, $0. The panel samples R1-SIGNOR (all 4), R2 (60) and R3 (60) as validation-v1.json va says",
+  "bound_hits": "I9-20 stands: a (node, end, sign) triple past the witness step bound is UNVERIFIED and never counts, on the real graph and on every null network alike; every network's UNVERIFIED count is reported",
+  "registration_list": "runs/P5P/registration-draft.json's list, plus discovery/mechmap/SPEC.md, this file and registry/review-p5p-2026-10-11.json. The GtoPdb 2026.3 files stay untracked; their sha256 are in runs/P5Q/starts.json and runs/P5P/starts.json, which are registered"
+ }
+}

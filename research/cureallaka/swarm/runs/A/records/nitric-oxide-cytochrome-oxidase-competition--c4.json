@@ -1,0 +1,114 @@
+{
+  "id": "nitric-oxide-cytochrome-oxidase-competition#c4",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "nitric-oxide-cytochrome-oxidase-competition#c4",
+    "slug": "nitric-oxide-cytochrome-oxidase-competition",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "DOI:10.1073/pnas.0506562103",
+    "experiment_needed": "Construct NO-by-oxygen response surfaces at relevant respiratory workloads, simultaneously measuring complex IV redox state, oxygen consumption, and ATP. Determine whether respiratory reserve or compensation decouples enzyme inhibition from ATP loss.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "DigitalOcean",
+      "prompt_tokens": 1530,
+      "completion_tokens": 1182,
+      "reasoning_tokens": 21,
+      "billed_usd": 0.0007179375,
+      "router_estimate_usd": 0.0008205,
+      "content_chars": 5444,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000718,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Physiological NO reversibly competes with O2 at cytochrome c oxidase (complex IV), so inhibition depth is set by the local NO/O2 ratio; ATP loss occurs only when workload pushes flux into the inhibited range, making respiratory reserve the buffering variable.",
+        "level": "receptor-level",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Ties inhibition quantitatively and reversibly to the NO/O2 ratio at the enzyme, predicting graded, workload-dependent ATP effects that track oxygen tension rather than total NO production.",
+        "fails_to_explain": "Subjective urge and the delayed temporal signature of akathisia; a purely competitive, rapidly reversible block gives no obvious account of symptom persistence or dechallenge lag.",
+        "kills": "Observing complex IV redox shifts and ATP decline under hypoxic workloads that are independent of, or inverse to, local NO levels.",
+        "experiment_prediction": "Response surfaces show inhibition (redox shift) scaling with NO/O2 at each workload; ATP stays flat until reserve is exhausted, at which point ATP falls steeply — a mono-exponential competition surface with reserve-mediated thresholding.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "NO does not primarily inhibit complex IV directly; instead it triggers mitochondrial retrograde signalling (e.g. via soluble guanylate cyclase or ROS) that induces compensatory metabolic remodelling, so apparent ATP loss reflects a regulated metabolic state shift rather than enzyme blockade.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Accounts for delayed onset and persistence: a homeostatic remodelling programme can outlast the NO signal itself, and interoceptive urge could arise from misread metabolic-state signals.",
+        "fails_to_explain": "The motor output phenomenology (fidgety, relieved by movement) is only indirectly addressed; also predicts compensation should beAdjustable across tissues, which is not specified here.",
+        "kills": "ATP declining in direct, immediate proportion to complex IV inhibition with no lag and no downstream signalling-marker changes (cGMP, ROS signatures) — i.e. pure reversible competition with no remodelling component.",
+        "experiment_prediction": "Surfaces show hysteresis or dissociation between redox state and ATP: enzyme may be inhibited while ATP is preserved (compensation active) or ATP low with redox partially recovering (state shift), with time-dependent rather than instant ratio-dependence.",
+        "incompatible_with": [
+          "M1"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "The relevant action of NO is on tissue oxygen delivery and microvascular perfusion (vasomotor effects), not on the oxidase itself; complex IV inhibition is secondary to local hypoxia, so any ATP loss is a perfusion-limited phenomenon decoupled from enzyme redox state.",
+        "level": "non-neural",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why symptoms correlate with exertion and regional blood flow demands, and why the phenotype could appear without any direct mitochondrial defect.",
+        "fails_to_explain": "Why the subjective urge arises as a specific, circumscribed experience rather than generic fatigue; and cases where the phenotype occurs at rest or without vascular challenge.",
+        "kills": "ATP loss persisting under conditions where perfusion is clamped or excess oxygen supplied, with redox state tracking NO directly rather than following oxygen tension.",
+        "experiment_prediction": "Response surfaces show ATP falling where oxygen consumption is perfusion-limited, with complex IV redox changes secondary to low O2 and little/no inhibition at high oxygen tension regardless of NO dose.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The mechanistically relevant variable is the timing of energy availability over the behaviour cycle: transient NO-sensitive dips in ATP flux at striatal circuit nodes depolarise-facilitate action selection loops, producing an urge-to-move rhythm even when time-averaged ATP is unchanged.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely addresses the pulsatile, relief-on-movement character of akathisia without requiring net ATP depletion — only millisecond-to-second scale flux oscillations at decision-generating nodes.",
+        "fails_to_explain": "Whether the underlying enzyme-level competition exists at all; it presupposes a magnitude of inhibition but offers no account of how NO reaches those specific nodes.",
+        "kills": "If the experiment shows flat, stable ATP at all workloads with no sub-second or state-dependent fluctuation, and inhibition/reserve fully decouple from any oscillatory ATP behaviour.",
+        "experiment_prediction": "Time-resolved ATP measurement reveals workload-dependent transient dips whose amplitude, but not mean, changes with NO/O2; mean ATP curves look like M1's reserve-buffered surface but variance/spectral content differ and track the urge physiology.",
+        "incompatible_with": [
+          "M1",
+          "M3",
+          "M2"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Physiological NO reversibly competes with O2 at cytochrome c oxidase (complex IV), so inhibition depth is set by the local NO/O2 ratio; ATP loss occurs only when workload pushes flux into the inhibited range, making respiratory reserve the buffering variable.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Ties inhibition quantitatively and reversibly to the NO/O2 ratio at the enzyme, predicting graded, workload-dependent ATP effects that track oxygen tension rather than total NO production.\",\n      \"fails_to_explain\": \"Subjective urge and the delayed temporal signature of akathisia; a purely competitive, rapidly reversible block gives no obvious account of symptom persistence or dechallenge lag.\",\n      \"kills\": \"Observing complex IV redox shifts and ATP decline under hypoxic workloads that are independent of, or inverse to, local NO levels.\",\n      \"experiment_prediction\": \"Response surfaces show inhibition (redox shift) scaling with NO/O2 at each workload; ATP stays flat until reserve is exhausted, at which point ATP falls steeply — a mono-exponential competition surface with reserve-mediated thresholding.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"NO does not primarily inhibit complex IV directly; instead it triggers mitochondrial retrograde signalling (e.g. via soluble guanylate cyclase or ROS) that induces compensatory metabolic remodelling, so apparent ATP loss reflects a regulated metabolic state shift rather than enzyme blockade.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Accounts for delayed onset and persistence: a homeostatic remodelling programme can outlast the NO signal itself, and interoceptive urge could arise from misread metabolic-state signals.\",\n      \"fails_to_explain\": \"The motor output phenomenology (fidgety, relieved by movement) is only indirectly addressed; also predicts compensation should beAdjustable across tissues, which is not specified here.\",\n      \"kills\": \"ATP declining in direct, immediate proportion to complex IV inhibition with no lag and no downstream signalling-marker changes (cGMP, ROS signatures) — i.e. pure reversible competition with no remodelling component.\",\n      \"experiment_prediction\": \"Surfaces show hysteresis or dissociation between redox state and ATP: enzyme may be inhibited while ATP is preserved (compensation active) or ATP low with redox partially recovering (state shift), with time-dependent rather than instant ratio-dependence.\",\n      \"incompatible_with\": [\"M1\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"The relevant action of NO is on tissue oxygen delivery and microvascular perfusion (vasomotor effects), not on the oxidase itself; complex IV inhibition is secondary to local hypoxia, so any ATP loss is a perfusion-limited phenomenon decoupled from enzyme redox state.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why symptoms correlate with exertion and regional blood flow demands, and why the phenotype could appear without any direct mitochondrial defect.\",\n      \"fails_to_explain\": \"Why the subjective urge arises as a specific, circumscribed experience rather than generic fatigue; and cases where the phenotype occurs at rest or without vascular challenge.\",\n      \"kills\": \"ATP loss persisting under conditions where perfusion is clamped or excess oxygen supplied, with redox state tracking NO directly rather than following oxygen tension.\",\n      \"experiment_prediction\": \"Response surfaces show ATP falling where oxygen consumption is perfusion-limited, with complex IV redox changes secondary to low O2 and little/no inhibition at high oxygen tension regardless of NO dose.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The mechanistically relevant variable is the timing of energy availability over the behaviour cycle: transient NO-sensitive dips in ATP flux at striatal circuit nodes depolarise-facilitate action selection loops, producing an urge-to-move rhythm even when time-averaged ATP is unchanged.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely addresses the pulsatile, relief-on-movement character of akathisia without requiring net ATP depletion — only millisecond-to-second scale flux oscillations at decision-generating nodes.\",\n      \"fails_to_explain\": \"Whether the underlying enzyme-level competition exists at all; it presupposes a magnitude of inhibition but offers no account of how NO reaches those specific nodes.\",\n      \"kills\": \"If the experiment shows flat, stable ATP at all workloads with no sub-second or state-dependent fluctuation, and inhibition/reserve fully decouple from any oscillatory ATP behaviour.\",\n      \"experiment_prediction\": \"Time-resolved ATP measurement reveals workload-dependent transient dips whose amplitude, but not mean, changes with NO/O2; mean ATP curves look like M1's reserve-buffered surface but variance/spectral content differ and track the urge physiology.\",\n      \"incompatible_with\": [\"M1\", \"M3\", \"M2\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:09:52.829Z"
+}

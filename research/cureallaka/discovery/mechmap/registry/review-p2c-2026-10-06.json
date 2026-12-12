@@ -1,0 +1,95 @@
+{
+ "schema": "mechmap/p2c-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P2c brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P2c outputs, which are unchanged (constraint 12); each change is carried out under a new registration",
+ "sources_read": [
+  "runs/P2C/REPORT.md",
+  "runs/P2C/metrics.json",
+  "runs/P2C/sc-calibration-v3/verdicts.jsonl",
+  "runs/P2C/va-v3/verdicts.jsonl",
+  "work/items/sc-calibration-v3.jsonl and va-v3.jsonl (gitignored)"
+ ],
+ "error_analysis": {
+  "note": "read by the deciding session after the panels; every change below is tested on fresh papers",
+  "calibration_v3_rejected_positives": 5,
+  "their_causes": {
+   "HEDGED_SENTENCE": 2,
+   "DIRECTION_OR_STRENGTH_NOT_STATED": 2,
+   "SITE_EFFECT_INFERRED_NOT_STATED": 1
+  },
+  "also": "one of them names its protein by a synonym the statement does not show (SUN2 written Rab5ip)",
+  "reading": "each rejection is defensible: the curator's sentence is weaker than the curated row; the positives, not the panel, were wrong",
+  "R1_SIGNOR_rejections": {
+   "total": 49,
+   "abstract_fallback": 27,
+   "sentence": 22
+  },
+  "R1_SIGNOR_patterns": [
+   "ACTIVE_FORM statements derived from SIGNOR's EFFECT field, which texts rarely state as a state-activity claim",
+   "facts curated from full text, judged against the abstract",
+   "proteins named by synonyms the statement does not show (I-TRAF for TANK, KAP0 for PRKAR1A, TCPTP for PTPN2)",
+   "historical residue numbering outside isoform and orthologue offsets"
+  ]
+ },
+ "decisions": [
+  {
+   "id": "P2C-D1",
+   "question": "routes for P5",
+   "decision": "ACCEPT routes-v2.json",
+   "states": {
+    "R1-ChEMBL": "TRAVERSE",
+    "R1-UniProt-CA": "TRAVERSE",
+    "R1-SIGNOR": "GATED",
+    "R2": "GATED",
+    "R3": "GATED"
+   },
+   "note": "the gate opens only under a passing calibration (P2C-D2); until then only the two TRAVERSE routes can be used"
+  },
+  {
+   "id": "P2C-D2",
+   "question": "calibration and P3",
+   "decision": "REREGISTER_POSITIVES_AND_RENDERING; BARS_UNCHANGED",
+   "rule": [
+    "positives: the curator sentence names both entities (symbol or a registered synonym), contains a registered verb of the statement's relation family, and contains no registered hedge word; one per PMID; 36 positives",
+    "negatives: 24, DIR, ENT, SIGN and SITE 6 each, as va-v3",
+    "rendering, shared by calibration and every later judging: each entity shown with the name the text uses when a registered synonym occurs in it; an ACTIVE_FORM statement derived from a SIGNOR row shown as the row's claim (enzyme modifies substrate at site, making it more or less active); the text slot prefers curator sentences naming both entities, then open-access full-text sentences naming both, then the abstract",
+    "fresh papers only; bars TF1 0.80, TF2 0.90, each type two thirds"
+   ],
+   "P3": "unlocks when calibration v4 passes",
+   "not_done": "the bar is not lowered and the v3 positives are not relabelled after the fact"
+  },
+  {
+   "id": "P2C-D3",
+   "question": "R1-SIGNOR",
+   "decision": "REMEASURE_WITH_V4_RENDERING",
+   "reason": "the gate will judge SIGNOR statements with the v4 rendering; a fresh 100-item sample shows whether SIGNOR can be traversed in bulk, and if not, what the gate will clear",
+   "floor": "0.90 unchanged"
+  },
+  {
+   "id": "P2C-D4",
+   "question": "P5 engine",
+   "decision": "BUILD_IN_PARALLEL; FIRST_RUN_AFTER_P3",
+   "reason": "store v3 holds only molecular and signalling statements (no cell, circuit, system, construct or adaptation statement), so no drug can reach a C-term yet; the engine code can be built and tested on fixtures meanwhile"
+  },
+  {
+   "id": "P2C-D5",
+   "question": "push",
+   "decision": "PUSH",
+   "conditions": [
+    "origin is private (unauthenticated GitHub API answers 404)",
+    "no key-like strings in the outgoing diff"
+   ]
+  },
+  {
+   "id": "P2C-D6",
+   "question": "UMLS licence and SemMedDB",
+   "decision": "LICENCE_RECORDED; SEMMEDDB_NOT_NOW",
+   "facts": [
+    "the owner's UMLS licence was accepted (maintainer-delegated); the licence code and API key stay with the maintainer, never in a repository",
+    "SemMedDB's final release: 130,480,195 predications from 37,233,341 citations (SemRep 1.8)"
+   ],
+   "reason": "SemRep's published strict precision (0.55) sits with INDRA's measured reader precision, so SemMedDB would enter GATED like R2; it is not on the critical path, which is the missing cell, circuit and construct layers (P3)",
+   "when": "a later brief asks the maintainer for named CSV files (PREDICATION, CITATIONS, GENERIC_CONCEPT), saved under discovery/mechmap/work/semmeddb/"
+  }
+ ]
+}

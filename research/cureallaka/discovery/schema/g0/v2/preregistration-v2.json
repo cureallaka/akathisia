@@ -1,0 +1,136 @@
+{
+  "caps": {
+    "note": "v2 has its own ledger; G0 total (v1 5.5325 + v2) stays inside box A2's $40",
+    "v2_spend_usd": 15
+  },
+  "concurrency": 4,
+  "inputs_sha256": {
+    "../wing8/calibration-v1.jsonl": "aa52c2ae076bc0f1f9b2a8bccbc5f7af13771730a5abbace0ab6ebf958453ec7",
+    "../wing8/seeds-v1.jsonl": "b2650a8837167e4eaa27ecd3dc7216fda525593adf39f43c2861364b946c2d7c",
+    "v2/aliases-v1.json": "4e6b423443f2d6f2e13cc2a1fcd48002d908f7d2d3788daa40a925f4ea468dc8",
+    "v2/calibration-hard-v1.jsonl": "949c7354a49a4cb1ff8c6cf5f5418f0982fe117814566a4c2db342eba57909fc",
+    "v2/panel-arbiter-v2.txt": "1375ddc2097de8249c5c1744c3464434b2e4fbf3ff563525887c057cdf83af85",
+    "v2/panel-judge-v2.txt": "bf26f1b3ca9b3a6aa37f416fc56bef73d867bd5df21ab8b1bd49b354ad500f78",
+    "v2/runs/nodes.jsonl": "23f1781e98f7c78ac5250120814e7f9ac1149025517e200fc199bdc219afdc06"
+  },
+  "items": {
+    "first_pass": {
+      "by_set": {
+        "calibration": 40,
+        "hard_negative": 13,
+        "hard_positive": 9,
+        "lead": 510,
+        "swapped": 10
+      },
+      "content_sha256": "c4211cf8d7cf6922cf2bfef9ef804849f205091c582178655eb99065ed300f20",
+      "count": 582,
+      "ids_sha256": "546fd4f549834f5ee4e55b7201e3abe35da0bfaaf65126459e03b9bad35227f5"
+    },
+    "repeat_pass": {
+      "by_set": {
+        "calibration": 40,
+        "hard_negative": 13,
+        "hard_positive": 9,
+        "lead": 51
+      },
+      "count": 113,
+      "ids_sha256": "7b23d0ea2b083491abc7714c20829e2ca7bc7764ee1783cab45b74873f7b8aef",
+      "lead_fraction": 0.1
+    }
+  },
+  "labels": {
+    "claim_type": [
+      "FINDING",
+      "PROPOSAL",
+      "BACKGROUND"
+    ],
+    "perturbation": [
+      "BLOCKADE_OR_INHIBITION",
+      "ACTIVATION_OR_AGONISM",
+      "GENETIC_VARIANT",
+      "HIGHER_LEVEL",
+      "LOWER_LEVEL",
+      "DRUG_GIVEN",
+      "LESION_OR_STIMULATION",
+      "NOT_APPLICABLE"
+    ]
+  },
+  "promotion": "none: box B1 stays unticked; v2 stages under g0/v2/staged/ and stops",
+  "purpose": "G0 fix pass after the 2026-10-04 delegated review (g0/REVIEW-2026-10-04.md fixes 1-5). v1 artifacts are unchanged.",
+  "registration": "schema-g0-v2",
+  "rules": {
+    "claim_type": "FINDING only if every seat that labelled the item said FINDING; else BACKGROUND if any said BACKGROUND; else PROPOSAL",
+    "combination": "v1 unchanged (lib.mjs combine): both SUPPORTED -> CLEARED; arbiter on splits; the arbiter cannot clear a load-bearing item (tier cap T1/T2, or either judge labels OTHER_CONDITION)",
+    "judging": "panel-judge-v2.txt / panel-arbiter-v2.txt: v1's rules plus explicit over-reading rules (NOT_SUPPORTED for scope, species, design, causality, significance, subgroup or magnitude overreach; PARTIAL for a proposal stated as established) and the claim_type and perturbation labels",
+    "labels": "the judges' value when they agree, else the arbiter's if called, else DISAGREE",
+    "resolution": "tools/resolve-nodes-v2.mjs header (sha-pinned): reviewed aliases, name variants, ChEMBL synonym fix with parent collapse, OLS4 own-ontology filter with label priority, UniProt -> existing graph receptor, bare connection parts; never picks among several candidates",
+    "staging": "tools/stage-g0-v2.mjs header rules S1-S8 (sha-pinned above): FAILS_TO_TREAT re-expressed as TREATS; one edge per (PMID, from, relation, to, polarity); BACKGROUND excluded; staged only if stageable leads outnumber non-cleared leads; PROPOSAL edges SPECULATIVE with no tier cap"
+  },
+  "schema": "schema-g0-registration/v2",
+  "seats": {
+    "arbiter": {
+      "maxTokens": 4096,
+      "model": "openai/gpt-6-astra",
+      "priceIn": 10,
+      "priceOut": 50,
+      "tier": "frontier",
+      "vendor": "OpenAI"
+    },
+    "j1": {
+      "maxTokens": 16384,
+      "model": "z-ai/glm-5.3-flash",
+      "priceIn": 0.15,
+      "priceOut": 0.5,
+      "tier": "cheap",
+      "vendor": "Zhipu"
+    },
+    "j2": {
+      "maxTokens": 4096,
+      "model": "anthropic/claude-opus-5.5",
+      "priceIn": 4,
+      "priceOut": 20,
+      "tier": "mid",
+      "vendor": "Anthropic"
+    }
+  },
+  "shuffle_seeds": {
+    "first": 20261005,
+    "repeat": 20261006
+  },
+  "temperature": 0,
+  "thresholds": {
+    "M1": 0.7,
+    "M10": 0.85,
+    "M11": 0.75,
+    "M2": 0.9,
+    "M3": 0.85,
+    "M4": 0.9,
+    "M5": 0.9,
+    "M6": {
+      "scope": 0.85,
+      "species": 0.9
+    },
+    "M7": {
+      "kappa": 0.8
+    },
+    "M9": {
+      "spendUsd": 15
+    }
+  },
+  "tools_sha256": {
+    "tools/build-items-v2.mjs": "be116cf36e1881528229dc7d9d294edf8f9cdc417b0bbffd34afc7d9dffc2ce4",
+    "tools/lib.mjs": "8e4f514165c71d1c850239cbcebf2d55966ebdc831f2f89dce261dcd7b746f29",
+    "tools/make-hard-calibration.mjs": "9742e39c7f16ddf23beedf50558ad5ef4301bda3ad7f2a8ece94561cf0fa7e52",
+    "tools/make-prereg-v2.mjs": "116c78803c0836d9d4717829cea108e4828fc699ae8175a966f93508110317fa",
+    "tools/metrics-v2.mjs": "47e1ece1ff64dd037849209d326045f7211f0dad3fb73f8d6c9c68623a7a3d1d",
+    "tools/panel-v2.mjs": "c4379788c9fb93e37eec41de4000629cb4b5e56a6289a3d107a558d9f1116708",
+    "tools/parse-records.mjs": "1cda0594dca3b24eb3778967d56846fd966b06b0ac2d01e744bf480dc79124b6",
+    "tools/quote-check.mjs": "b86e6be0a551635b6b67d052c007b9e5327ce0b010b269f6f0d89ac44ac9d1ed",
+    "tools/resolve-nodes-v2.mjs": "f25e98ae929a51a105dde958814a449bbcc5181611490addf765eba1c4d9163b",
+    "tools/resolve-nodes.mjs": "41af5dcf2e9f44e4b06eb7235569a4c3c5d77a34851d88ef9dac8c3ce83136c1",
+    "tools/selftest-v2.mjs": "1cc38bffa036118090a05e391ec1ff4d19d92c35450257e7519d9150b0d6945e",
+    "tools/stage-g0-v2.mjs": "c7b8c11fceedf73435ce505e949e3a82be601049fe5e08b17e7b42d126da874d",
+    "tools/v2lib.mjs": "ad335848a9ff6e1dac93157a822ac5f2c6d414e3f455272ce85f50dc4305497d"
+  },
+  "verdict_rule": "PASS only if M1-M7, M9, M10 and M11 pass; M8, M12 and the staging summary are reported only"
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "hpa-axis-multimodal-phenotyping-panel",
+  "canonical_name": "Multimodal HPA-axis phenotyping panel for routing endocrine-directed interventions",
+  "aliases": [
+    "HPA phenotyping battery",
+    "cortisol curve routing panel",
+    "DST-guided endocrine stratification",
+    "hypocortisol versus hypercortisol discriminator"
+  ],
+  "one_line": "A structured battery - diurnal salivary cortisol curve, cortisol awakening response, overnight dexamethasone suppression, hair cortisol, plasma ACTH - that separates hypercortisolaemic, hypocortisolaemic and flat-rhythm endophenotypes before any HPA-directed lever is committed.",
+  "system": "hpa_endocrine",
+  "secondary_systems": [
+    "nonpharmacological"
+  ],
+  "circuit_loci": [
+    "hypothalamus",
+    "hippocampus",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "cortisol",
+      "name": "cortisol (curve metrics)",
+      "kind": "hormone",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "sampled as slope, CAR and integrated output rather than absolute level"
+    },
+    {
+      "symbol": "ACTH",
+      "name": "adrenocorticotropic hormone",
+      "kind": "hormone",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "pituitary drive marker distinguishing adrenal from central origin"
+    },
+    {
+      "symbol": "NR3C1",
+      "name": "glucocorticoid receptor",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "functional sensitivity inferred from dexamethasone suppression"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Four measurable properties - total integrated output (hair cortisol), feedback sensitivity (dexamethasone suppression), curve shape (salivary slope and CAR) and drive (ACTH) - jointly identify which endocrine fault is present, since an identical mean cortisol can conceal opposite faults requiring opposite levers.",
+    "cellular": "Ambulatory sampling captures adrenal output and pituitary drive without perturbing them; the overnight dexamethasone probe tests receptor-complex feedback competence at the tissue level.",
+    "circuit": "Routing rule: flat slope with intact feedback points to rhythm repair; hypercortisolaemia with non-suppression points to feedback and drive levers; hypocortisolaemia with enhanced suppression flags the enhanced-feedback phenotype where cortisol-raising rather than suppressive strategies apply.",
+    "symptom": "Prevents the common failure mode of applying an HPA intervention in the wrong direction - further suppressing an already-hypo patient or stimulating an already-hyper one - which in an akathisia population can actively worsen restlessness.",
+    "chain": [
+      "Collect ambulatory endocrine measurements over representative days.",
+      "Classify the patient into hyper-, hypo- or flat-rhythm endophenotypes.",
+      "Route to the matching HPA lever: rhythm repair, feedback closure, receptor-directed modulation, or cautious cortisol support.",
+      "Re-sample at defined intervals to verify directional movement before escalating."
+    ],
+    "mode": "unclear",
+    "acts_on_component": "unclear",
+    "onset_estimate": "days (sampling window)",
+    "reversibility": "unknown",
+    "counter_argument": "Ambulatory cortisol measurement is noisy and costly, and its psychiatric associations explain little variance; building a routing panel risks overfitting to a biomarker whose causal role in akathisia remains undemonstrated."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Identifies the minority of acute presentations riding on steroid exposure or endocrine mimics, sharpening attribution; no direct therapeutic effect, hence an assessment-value rating.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Rules endocrine contributors in or out before layers of tardive-directed therapy are stacked; the value is subtractive - avoiding wrong-lever harm - rather than ameliorative.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "The withdrawal window is exactly where HPA surges, rhythm collapse and prior-steroid histories collide, and the corpus stresses that causal class matters most there; the panel decides between feedback closure, rhythm repair and observation rather than averaging the distinction away.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "In chronic akathisia nothing works reliably, so the honest contribution of a panel is to make the HPA layer legible so that restorative attempts are directed rather than shotgun - the realistic best available in this phenotype.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured salivary cortisol sampling kit (wake, +30 min, midday, evening, bedtime across 2-3 days)",
+      "kind": "procedural",
+      "availability": "prescription_common"
+    },
+    {
+      "name": "Low-dose overnight dexamethasone suppression test",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "typical_dose_note": "Standard 0.5 mg overnight protocol; descriptive only."
+    },
+    {
+      "name": "Hair cortisol segment analysis (proximal three centimetres)",
+      "kind": "procedural",
+      "availability": "prescription_specialist"
+    },
+    {
+      "name": "Paired morning plasma ACTH and cortisol",
+      "kind": "procedural",
+      "availability": "prescription_common"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Panel results may be over-interpreted as causal, driving unwarranted pharmacological HPA manipulation",
+      "severity": "moderate",
+      "mitigation": "explicit rule that classification gates, never mandates, intervention"
+    },
+    {
+      "risk": "Cost and access inequity of full battery",
+      "severity": "low",
+      "mitigation": "define a minimal core panel"
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "glucocorticoid-receptor-feedback-restoration",
+      "type": "prerequisite_for",
+      "confidence": 0.7
+    },
+    {
+      "slug": "withdrawal-hpa-surge-feedback-closure",
+      "type": "prerequisite_for",
+      "confidence": 0.6
+    },
+    {
+      "slug": "glucocorticoid-receptor-antagonism",
+      "type": "prerequisite_for",
+      "note": "GR antagonism is only rational after demonstrating non-suppression with hypercortisolaemia",
+      "confidence": 0.6
+    },
+    {
+      "slug": "hpa-axis-dysregulation",
+      "type": "shares_target",
+      "confidence": 0.6
+    },
+    {
+      "slug": "bars-subjective-motor-dissociation-phenotyping",
+      "type": "synergy",
+      "note": "pairs endocrine classification with symptom-component dissociation for layered routing",
+      "confidence": 0.4
+    },
+    {
+      "slug": "multilayer-tardive-response-tracking-panel",
+      "type": "same_final_common_path",
+      "confidence": 0.4
+    }
+  ],
+  "biomarkers": [
+    "Salivary diurnal cortisol slope",
+    "Cortisol awakening response amplitude",
+    "Post-dexamethasone cortisol",
+    "Hair cortisol",
+    "Plasma ACTH",
+    "FKBP5 expression (optional research layer)"
+  ],
+  "testable_predictions": [
+    "Flat-rhythm classified patients respond preferentially to zeitgeber packages while hypercortisolaemic non-suppressors respond to feedback-directed levers, yielding a significant class-by-intervention interaction.",
+    "Endophenotype assignment is stable across a four-week interval, establishing test-retest reliability before routing use."
+  ],
+  "open_questions": [
+    "Minimal panel version retaining routing validity",
+    "Reference ranges for medicated psychiatric populations"
+  ],
+  "differential_notes": "Uniformly moderate positives reflect assessment value scaled by how much each phenotype needs routing: withdrawal and chronic highest because heterogeneity and uncertainty are greatest there; acute and tardive lower because their dominant drivers are identifiable without endocrine phenotyping.",
+  "evidence": [
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Diurnal cortisol slope and dexamethasone suppression are established, repeatable ambulatory psychoneuroendocrinology tools validated outside akathisia",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "ambulatory psychoneuroendocrinology methods literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.242Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "3363026",
+          "title": "Adrenocortical hyperactivity in depression: effects of agitation, delusions, melancholia, and other illness variables.",
+          "year": 1988,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.67, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.818Z",
+            "actual_title": "Adrenocortical hyperactivity in depression: effects of agitation, delusions, melancholia, and other illness variables.",
+            "title_similarity": null,
+            "cosine": 0.6709,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "No akathisia-specific routing validation exists; the panel is proposed on mechanistic grounds",
+      "phenotypes": [
+        "chronic",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.242Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T10:05:41.832Z",
+    "updated_at": "2026-08-27T10:05:41.832Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "neurosteroid-hpa",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_hpa_axis_multimodal_phenotyping_panel",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.41,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 14.7,
+    "translational_readiness": 0.7,
+    "discovery_value": 14,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+2 C+2 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.41 evid=0.05(mechanistic_inference) contra=0 => composite=14.7 translational=0.7 discovery=14"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 3363026 to evidence[0] (rct_human_adjacent, cosine 0.67) - pending promotion to verified; top-3 candidates: 3363026, 6666375, 40116653",
+    "[falsify-2026-09-25] INSUFFICIENT: 6 queries, 10 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

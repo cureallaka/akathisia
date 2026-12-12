@@ -1,0 +1,115 @@
+{
+  "id": "maob-inhibition-multi-arm-attribution#c5",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "maob-inhibition-multi-arm-attribution#c5",
+    "slug": "maob-inhibition-multi-arm-attribution",
+    "verdict": "FALSIFIED",
+    "severity": "critical",
+    "polarity": "CONTRADICTS",
+    "evidence_id": "10.3390/ijms20030737",
+    "experiment_needed": "Measure extracellular histamine, Nτ-methylhistamine and downstream metabolites during selective MAO-B inhibition, together with histamine-neuron activity. Include HNMT inhibition as a positive control for impaired parent-histamine clearance.",
+    "also_in": [],
+    "stratum": "FALSIFIED"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Near AI",
+      "prompt_tokens": 1531,
+      "completion_tokens": 1286,
+      "reasoning_tokens": 1,
+      "billed_usd": 0.00076548,
+      "router_estimate_usd": 0.00087265,
+      "content_chars": 5866,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000765,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "MAO-B inhibition raises extracellular parent histamine in regions innervated by tuberomammillary neurons; excess histamine at H1/H3 receptors in striatal and limbic circuits directly produces the subjective inner restlessness of akathisia, with motor output as a downstream consequence.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Accounts for the rapid onset and dose-dependence sometimes reported with MAO-B inhibitors, because parent histamine clearance is the rate-limiting step and rises immediately when MAO-B is blocked; alternatives that act through slow compensatory changes cannot explain fast onset.",
+        "fails_to_explain": "Partial: says little about why the motor phenotype is urge-driven pacing rather than chorea or dystonia, and does not address persistence after drug withdrawal.",
+        "kills": "If selective MAO-B inhibition raises Nτ-methylhistamine and metabolites but not extracellular parent histamine (because HNMT alone handles clearance in vivo), the receptor-level excess-histamine story dies.",
+        "experiment_prediction": "Extracellular parent histamine rises during MAO-B inhibition, histamine-neuron firing is unchanged or modestly elevated, and HNMT inhibition produces a larger parent-histamine rise confirming assay sensitivity; the rise should track akathisia severity.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "MAO-B normally catabolises histamine in glia/astrocytes; inhibiting it forces histamine metabolism toward HNMT, and the resulting accumulation of the histamine metabolite (or depletion of methyl-donor capacity) alters H3 autoreceptor signalling, disinhibiting histamine neurons and secondarily destabilising basal ganglia motor circuits.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "Explains why akathisia emerges as a motor-control phenomenon rather than diffuse histamine intoxication: the critical site is H3-mediated regulation of striatal afferents, not histamine concentration per se.",
+        "fails_to_explain": "Partial on temporal signature: H3-dependent disinhibition should build over hours-days with autoreceptor adaptation, so immediate-onset cases are unexplained.",
+        "kills": "If histamine-neuron firing is unchanged during MAO-B inhibition (no disinhibition), or if blocking H3 receptors fails to modify the phenotype, the circuit-level disinhibition mechanism is falsified.",
+        "experiment_prediction": "Histamine-neuron firing increases during MAO-B inhibition even if extracellular parent histamine changes modestly; metabolite ratios shift toward the HNMT pathway; H3 manipulation would modulate the behavioural readout.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Akathisia under MAO-B inhibition is a homeostatic compensation, not a direct histamine effect: chronic reduction of other MAO-B substrates (phenylethylamine, trace amines) triggers compensatory adjustment of dopaminergic tone in the striatum, and the restlessness reflects that compensation; the histamine measurements will be a bystander.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains delayed-onset and persistent akathisia that outlasts histamine pharmacokinetics, and explains why not all histamine-raising conditions produce akathisia.",
+        "fails_to_explain": "Partial: says nothing about the subjective urge component, which it treats as epiphenomenal; cannot explain immediate-onset cases.",
+        "kills": "If akathisia-relevant changes appear within minutes of MAO-B inhibition, too fast for homeostatic compensation, or if blocking trace-amine/Dopamine changes does not dissociate from histamine measures, the compensatory account dies.",
+        "experiment_prediction": "Extracellular histamine, Nτ-methylhistamine and neuron activity are all unchanged during MAO-B inhibition; any histamine signal under HNMT inhibition (positive control) does not correlate with the behavioural phenotype.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "A published-adjacent model retained as an ordinary competitor: MAO-B inhibition shifts the timing/phase relationship between histaminergic arousal rhythms and basal ganglia oscillatory activity; akathisia is a network-timing disorder in which mistimed histaminergic input to striatum disrupts the gating of action selection, producing urge without primary motor drive.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Explains the paradoxical combination of urge with relatively preserved motor capacity, and why akathisia fluctuates with arousal state and time of day — features neither receptor-occupancy nor homeostatic accounts address.",
+        "fails_to_explain": "Partial on dose-relation: a timing/phase mechanism predicts non-linear, state-dependent dose effects rather than monotonic dose-response, which some reported dose-dependence contradicts.",
+        "kills": "If histamine-neuron activity shows no rhythmic or state-dependent modulation during MAO-B inhibition, or if akathisia measures do not fluctuate with arousal/state variables, the timing mechanism is falsified.",
+        "experiment_prediction": "Histamine-neuron firing shows altered rhythmic or state-dependent patterning (not just changed mean rate) during MAO-B inhibition; metabolite levels may change without any parent-histamine excess being necessary.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"MAO-B inhibition raises extracellular parent histamine in regions innervated by tuberomammillary neurons; excess histamine at H1/H3 receptors in striatal and limbic circuits directly produces the subjective inner restlessness of akathisia, with motor output as a downstream consequence.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Accounts for the rapid onset and dose-dependence sometimes reported with MAO-B inhibitors, because parent histamine clearance is the rate-limiting step and rises immediately when MAO-B is blocked; alternatives that act through slow compensatory changes cannot explain fast onset.\",\n      \"fails_to_explain\": \"Partial: says little about why the motor phenotype is urge-driven pacing rather than chorea or dystonia, and does not address persistence after drug withdrawal.\",\n      \"kills\": \"If selective MAO-B inhibition raises Nτ-methylhistamine and metabolites but not extracellular parent histamine (because HNMT alone handles clearance in vivo), the receptor-level excess-histamine story dies.\",\n      \"experiment_prediction\": \"Extracellular parent histamine rises during MAO-B inhibition, histamine-neuron firing is unchanged or modestly elevated, and HNMT inhibition produces a larger parent-histamine rise confirming assay sensitivity; the rise should track akathisia severity.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"MAO-B normally catabolises histamine in glia/astrocytes; inhibiting it forces histamine metabolism toward HNMT, and the resulting accumulation of the histamine metabolite (or depletion of methyl-donor capacity) alters H3 autoreceptor signalling, disinhibiting histamine neurons and secondarily destabilising basal ganglia motor circuits.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"Explains why akathisia emerges as a motor-control phenomenon rather than diffuse histamine intoxication: the critical site is H3-mediated regulation of striatal afferents, not histamine concentration per se.\",\n      \"fails_to_explain\": \"Partial on temporal signature: H3-dependent disinhibition should build over hours-days with autoreceptor adaptation, so immediate-onset cases are unexplained.\",\n      \"kills\": \"If histamine-neuron firing is unchanged during MAO-B inhibition (no disinhibition), or if blocking H3 receptors fails to modify the phenotype, the circuit-level disinhibition mechanism is falsified.\",\n      \"experiment_prediction\": \"Histamine-neuron firing increases during MAO-B inhibition even if extracellular parent histamine changes modestly; metabolite ratios shift toward the HNMT pathway; H3 manipulation would modulate the behavioural readout.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Akathisia under MAO-B inhibition is a homeostatic compensation, not a direct histamine effect: chronic reduction of other MAO-B substrates (phenylethylamine, trace amines) triggers compensatory adjustment of dopaminergic tone in the striatum, and the restlessness reflects that compensation; the histamine measurements will be a bystander.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains delayed-onset and persistent akathisia that outlasts histamine pharmacokinetics, and explains why not all histamine-raising conditions produce akathisia.\",\n      \"fails_to_explain\": \"Partial: says nothing about the subjective urge component, which it treats as epiphenomenal; cannot explain immediate-onset cases.\",\n      \"kills\": \"If akathisia-relevant changes appear within minutes of MAO-B inhibition, too fast for homeostatic compensation, or if blocking trace-amine/Dopamine changes does not dissociate from histamine measures, the compensatory account dies.\",\n      \"experiment_prediction\": \"Extracellular histamine, Nτ-methylhistamine and neuron activity are all unchanged during MAO-B inhibition; any histamine signal under HNMT inhibition (positive control) does not correlate with the behavioural phenotype.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"A published-adjacent model retained as an ordinary competitor: MAO-B inhibition shifts the timing/phase relationship between histaminergic arousal rhythms and basal ganglia oscillatory activity; akathisia is a network-timing disorder in which mistimed histaminergic input to striatum disrupts the gating of action selection, producing urge without primary motor drive.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Explains the paradoxical combination of urge with relatively preserved motor capacity, and why akathisia fluctuates with arousal state and time of day — features neither receptor-occupancy nor homeostatic accounts address.\",\n      \"fails_to_explain\": \"Partial on dose-relation: a timing/phase mechanism predicts non-linear, state-dependent dose effects rather than monotonic dose-response, which some reported dose-dependence contradicts.\",\n      \"kills\": \"If histamine-neuron activity shows no rhythmic or state-dependent modulation during MAO-B inhibition, or if akathisia measures do not fluctuate with arousal/state variables, the timing mechanism is falsified.\",\n      \"experiment_prediction\": \"Histamine-neuron firing shows altered rhythmic or state-dependent patterning (not just changed mean rate) during MAO-B inhibition; metabolite levels may change without any parent-histamine excess being necessary.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:11:16.417Z"
+}

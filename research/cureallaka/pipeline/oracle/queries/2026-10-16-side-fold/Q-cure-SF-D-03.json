@@ -1,0 +1,62 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-SF-D-03",
+  "title": "benzodiazepine family four-class: PPW-strict vs RES (all named users)",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "pipeline/oracle/queries/2026-10-16-side-fold/REGISTRATION.md#D",
+    "sha": "a11f6fb"
+  },
+  "hypothesis_under_test": "Descriptive: full four-class outcome of benzodiazepine-family interventions in each cohort (any causative status at the time). No ranking. Hypothesis-lane; not an effect estimate; not a risk factor; UNDERPOWERED rows carry no signal language.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      }
+    ]
+  },
+  "measure": {
+    "kind": "four_class",
+    "family": "benzodiazepine"
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "prediction": {
+    "test": "none",
+    "min_n": 25,
+    "statistic": "share_positive"
+  }
+}

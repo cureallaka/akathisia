@@ -1,0 +1,574 @@
+{
+ "patch_version": "1.0",
+ "compound": "GLP-1-Sm / BPC-157 blend (vendor)",
+ "add_nodes": [
+  {
+   "id": "pn_oral_sema",
+   "label": "Oral semaglutide (tablet, SNAC-enabled absorption)",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "high",
+   "notes": "Alternative route to the SC formulation already in graph; sodium N-(8-[2-hydroxybenzoyl]amino)caprylate (SNAC) co-formulation enables gastric absorption. Relevant only to the semaglutide constituent."
+  },
+  {
+   "id": "pn_schizo_metab",
+   "label": "Metabolic improvement in antipsychotic-treated schizophrenia (weight/glycemia)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "HISTORI RCT: semaglutide in SGA-treated schizophrenia + prediabetes + obesity. A concrete psychiatric-adjunct clinical use (metabolic, not antipsychotic augmentation) absent from prior graph."
+  },
+  {
+   "id": "pn_gut_microbiota",
+   "label": "Gut microbiota composition (modulated)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Semaglutide alters HFD/diabetes-associated dysbiosis in mice; proposed mediator of cognitive/anti-inflammatory effects. Preclinical only."
+  },
+  {
+   "id": "pn_cognition",
+   "label": "Improved cognition / neuroprotection (preclinical)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Consistent rodent/organoid signal (AD models, diabetic encephalopathy, HFD): improved learning/memory via antioxidant, insulin-signaling, neuroinflammatory and microbiota routes. Did NOT translate to clinical AD benefit (EVOKE negative, pn_ad) — reinforces the translational paradox."
+  },
+  {
+   "id": "pn_oxytocin",
+   "label": "Brain oxytocin level (restored)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:7872",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Neuropeptide hormone placed in the transmitter-level layer (no 'hormone' kind in schema). Semaglutide restored oxytocin in APP/PS1 mice and human brain organoids; proposed cognition mediator. Preclinical."
+  },
+  {
+   "id": "pn_mito",
+   "label": "Preserved mitochondrial function / mitophagy regulation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0000266",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Semaglutide ameliorates BNIP3-mediated mitochondrial dysfunction and improves mitochondrial dynamics/biogenesis/redox status in cardiomyocytes (rodent/in vitro)."
+  },
+  {
+   "id": "pn_cardioprotect_chemo",
+   "label": "Cardioprotection against chemotherapy-induced cardiotoxicity (preclinical)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Attenuation of doxorubicin and cisplatin cardiotoxicity in rats via mitochondrial preservation. Distinct from the SELECT MACE benefit (pn_mace); preclinical, investigational."
+  },
+  {
+   "id": "pn_ache",
+   "label": "Acetylcholinesterase (AChE)",
+   "layer": 2,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P22303",
+   "xrefs": {
+    "HGNC": "108"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reported off-target enzyme for BPC-157 and hybrid analogs. Title-only source; study design (docking vs Ellman assay) unconfirmed — graded conservatively. First proposed DIRECT molecular target for BPC-157 (prior graph had none)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p37",
+   "source": "pn_oral_sema",
+   "target": "c_sema",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral administration",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "SNAC-mediated gastric absorption",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT (PIONEER program)",
+    "citations": [
+     {
+      "id": "PMID:29049653",
+      "title": "Effect of Oral Semaglutide Compared With Placebo and Subcutaneous Semaglutide on Glycemic Control in Patients With Type 2 Diabetes: A Randomized Clinical Trial",
+      "year": 2017
+     },
+     {
+      "id": "PMID:33318068",
+      "title": "Long-term efficacy and safety of oral semaglutide and the effect of switching from sitagliptin to oral semaglutide in patients with type 2 diabetes: a 52-week, randomized, open-label extension of the PIONEER 7 trial",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Oral route maintained HbA1c and weight reductions; establishes a second validated delivery route for the semaglutide constituent."
+  },
+  {
+   "id": "p38",
+   "source": "t_glp1r",
+   "target": "pn_schizo_metab",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "SGA-treated schizophrenia with prediabetes/obesity",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT (HISTORI)",
+    "citations": [
+     {
+      "id": "PMID:40900607",
+      "title": "Semaglutide Treatment of Antipsychotic-Treated Patients With Schizophrenia, Prediabetes, and Obesity: The HISTORI Randomized Clinical Trial",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Metabolic (not antipsychotic) adjunct use; high completion (96% semaglutide arm). Protocol-stage SemaPsychiatry (clozapine/olanzapine) targets the same niche but has no reported results."
+  },
+  {
+   "id": "p39",
+   "source": "c_sema",
+   "target": "pn_gut_microbiota",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "HFD/diabetes-associated dysbiosis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "obese/diabetic models, 16S",
+    "citations": [
+     {
+      "id": "PMID:39148685",
+      "title": "Effects of semaglutide on gut microbiota, cognitive function and inflammation in obese mice",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign 0: compositional remodeling (direction taxon-specific)."
+  },
+  {
+   "id": "p40",
+   "source": "pn_gut_microbiota",
+   "target": "pn_cognition",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetes-associated cognitive decline",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "fecal transplant / mediation",
+    "citations": [
+     {
+      "id": "PMID:40413074",
+      "title": "Gut microbiota mediates semaglutide attenuation of diabetes-associated cognitive decline",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Microbiota identified as a causal mediator of the cognitive benefit."
+  },
+  {
+   "id": "p41",
+   "source": "pn_inflamm_sema",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic encephalopathy / HFD",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "antioxidant + insulin-signaling restoration",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "diabetic encephalopathy / obese models",
+    "citations": [
+     {
+      "id": "PMID:41792420",
+      "title": "Complementary neuroprotective effects of semaglutide and papaya in diabetic encephalopathy via antioxidant and insulin-signaling pathways",
+      "year": 2026
+     },
+     {
+      "id": "PMID:39148685",
+      "title": "Effects of semaglutide on gut microbiota, cognitive function and inflammation in obese mice",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Neuroinflammation/oxidative-stress reduction + insulin signaling as cognition route. PMID:41792420 semaglutide monotherapy arm counts; the papaya co-treatment does not."
+  },
+  {
+   "id": "p42",
+   "source": "c_sema",
+   "target": "pn_oxytocin",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD models",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse + human organoid",
+    "system": "APP/PS1 mice; human brain organoids",
+    "citations": [
+     {
+      "id": "PMID:39405916",
+      "title": "Semaglutide ameliorates Alzheimer's disease and restores oxytocin in APP/PS1 mice and human brain organoid models",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Hormone/transmitter-level effect (organoid arm E4, in vivo arm E3; graded E3)."
+  },
+  {
+   "id": "p43",
+   "source": "pn_oxytocin",
+   "target": "pn_cognition",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD models",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse + human organoid",
+    "system": "APP/PS1; organoid",
+    "citations": [
+     {
+      "id": "PMID:39405916",
+      "title": "Semaglutide ameliorates Alzheimer's disease and restores oxytocin in APP/PS1 mice and human brain organoid models",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Oxytocin restoration proposed as cognition mediator; attribution associative."
+  },
+  {
+   "id": "p44",
+   "source": "c_sema",
+   "target": "pn_mito",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "anthracycline/platinum exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "BNIP3 downregulation; biogenesis/dynamics restoration",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat + cardiomyocyte",
+    "system": "doxorubicin / cisplatin cardiotoxicity",
+    "citations": [
+     {
+      "id": "PMID:38574433",
+      "title": "Semaglutide attenuates doxorubicin-induced cardiotoxicity by ameliorating BNIP3-Mediated mitochondrial dysfunction",
+      "year": 2024
+     },
+     {
+      "id": "PMID:37051656",
+      "title": "The cardioprotective effect of human glucagon-like peptide-1 receptor agonist (semaglutide) on cisplatin-induced cardiotoxicity in rats: Targeting mitochondrial functions, dynamics, biogenesis, and redox status pathways",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Two independent rodent models (doxorubicin, cisplatin) converge on mitochondrial preservation."
+  },
+  {
+   "id": "p45",
+   "source": "pn_mito",
+   "target": "pn_cardioprotect_chemo",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "chemo-cardiotoxicity",
+    "citations": [
+     {
+      "id": "PMID:38574433",
+      "title": "Semaglutide attenuates doxorubicin-induced cardiotoxicity by ameliorating BNIP3-Mediated mitochondrial dysfunction",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical; investigational cardio-oncology use."
+  },
+  {
+   "id": "p46",
+   "source": "c_bpc",
+   "target": "pn_ache",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro/in silico",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "n/a",
+    "system": "unconfirmed (title-only; likely docking and/or enzyme assay)",
+    "citations": [
+     {
+      "id": "PMID:42278509",
+      "title": "BPC-157 and Its Novel Hybrid Analogs as Inhibitors of Acetylcholinesterase",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Graded E5 conservatively because design is unknown from the title (upgrade to E4 if an Ellman/kinetic assay is confirmed). Only the parent BPC-157 result counts; the novel hybrid analogs are different compounds. First proposed direct molecular target for BPC-157; potential pro-cholinergic relevance not yet linked to a phenotype."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior 'no identified molecular target / all BPC-157 receptor-level claims inferred from behavior'",
+   "detail": "PMID:42278509 proposes acetylcholinesterase as a DIRECT enzymatic target of BPC-157 (now edge p46). This partially amends the pass-2 negative: a candidate molecular target now exists, though design is unconfirmed (title-only, graded E5) and no radioligand/kinetic parameters were retrievable. The broader statement — that BPC-157's CNS/receptor claims otherwise rest on behavioral counteraction rather than binding — still stands."
+  },
+  {
+   "topic": "Direct semaglutide + BPC-157 combination data",
+   "detail": "None of the 13 papers studied the blend; all are semaglutide-only or BPC-157-only. The pass-2 negative (no co-formulation, PK/PD interaction, or combination safety study) is unchanged."
+  },
+  {
+   "topic": "Clinical (human) efficacy data for BPC-157 among these papers",
+   "detail": "Only PMID:42278509 concerns BPC-157 and it is in vitro/in silico. No human BPC-157 trial appeared; the pass-2 negative on BPC-157 human evidence stands."
+  },
+  {
+   "topic": "Antipsychotic/psychotic-symptom augmentation by semaglutide (vs metabolic adjunct)",
+   "detail": "HISTORI (PMID:40900607) and the SemaPsychiatry protocol (PMID:36720576) address METABOLIC outcomes in schizophrenia, not psychotic-symptom improvement. No evidence semaglutide augments antipsychotic efficacy; the psychiatric benefit captured is metabolic only."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "41792420",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 rodent diabetic-encephalopathy neuroprotection via antioxidant/insulin-signaling; semaglutide-monotherapy arm supports pn_cognition (edge p41). Papaya co-arm excluded."
+  },
+  {
+   "pmid": "39780249",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "EVOKE/EVOKE+ DESIGN/protocol paper — no outcome data; not primary evidence. Results already captured by pn_ad/p18 (negative EVOKE)."
+  },
+  {
+   "pmid": "40900607",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 RCT (HISTORI): semaglutide improves metabolic disturbances in antipsychotic-treated schizophrenia — new clinical-use node pn_schizo_metab (edge p38)."
+  },
+  {
+   "pmid": "36720576",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SemaPsychiatry is a study PROTOCOL (no results); cited only as context for p38. Not gradable as primary evidence."
+  },
+  {
+   "pmid": "39405916",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 APP/PS1 mice + E4 human organoid: cognition improvement and oxytocin restoration — supports pn_cognition and pn_oxytocin (edges p42, p43)."
+  },
+  {
+   "pmid": "39148685",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 obese-mouse study: microbiota modulation, cognition, inflammation — supports pn_gut_microbiota/pn_cognition (edges p39, p41)."
+  },
+  {
+   "pmid": "38574433",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3/E4 doxorubicin cardiotoxicity via BNIP3-mitochondrial mechanism — supports pn_mito/pn_cardioprotect_chemo (edges p44, p45)."
+  },
+  {
+   "pmid": "29049653",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 RCT establishing oral semaglutide route/glycemic control — supports new formulation node pn_oral_sema (edge p37)."
+  },
+  {
+   "pmid": "33318068",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 PIONEER 7 extension corroborating durable oral semaglutide efficacy/tolerability — second citation on p37."
+  },
+  {
+   "pmid": "42225300",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Indirect (Bucher) treatment comparison of oral vs injectable weight loss; no new mechanism and no head-to-head data — adds nothing beyond existing cl_weight/pn_oral_sema."
+  },
+  {
+   "pmid": "42278509",
+   "used": true,
+   "access": "title_only",
+   "reason": "BPC-157 (named parent) as acetylcholinesterase inhibitor — new off-target enzyme node pn_ache (edge p46), graded E5 since design is unknown from title. Hybrid analogs excluded."
+  },
+  {
+   "pmid": "40413074",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 mediation study: gut microbiota mediates semaglutide's attenuation of cognitive decline — supports edge p40."
+  },
+  {
+   "pmid": "37051656",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 rat cisplatin cardiotoxicity via mitochondrial dynamics/biogenesis/redox — corroborates pn_mito/pn_cardioprotect_chemo (edge p44)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

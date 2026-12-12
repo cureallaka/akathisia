@@ -1,0 +1,692 @@
+{
+ "patch_version": "1.0",
+ "compound": "Acetyl octapeptide-3 (SNAP-8)",
+ "add_nodes": [
+  {
+   "id": "pn_oxsnap8",
+   "label": "Methionine-sulfoxide (oxidized) SNAP-8 / Argireline",
+   "layer": 1,
+   "kind": "metabolite",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Degradation species. The single Met residue (position 3 of the EEMQRR(AD) motif) is the oxidation point; oxidized Argireline is detectable in marketed cosmetics (PMID:33482052). SNAP-8 shares this Met, so analogous sulfoxide formation is expected; Met oxidation generally reduces small-peptide bioactivity (Vogt 1995 PMID:7896176; Li 1995 PMID:7617519)."
+  },
+  {
+   "id": "pn_catechol",
+   "label": "Catecholamine release (noradrenaline + adrenaline, chromaffin cell)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:33567",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "Readout used in the defining mechanistic assays; Ca2+-evoked exocytosis of catecholamines from digitonin-permeabilized chromaffin cells."
+  },
+  {
+   "id": "pn_cns_exo",
+   "label": "Central monoamine/glutamate exocytosis (CNS synapse)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Central SNARE-dependent neurotransmitter release; relevant only if systemic/CNS exposure occurred, which is not supported for a topical peptide."
+  },
+  {
+   "id": "pn_antiprolif",
+   "label": "Anti-proliferation / reduced mitochondrial oxidative activity",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0008285",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Off-target, concentration-dependent; measured by EZ4U formazan assay in HEK-293, IMR-32 neuroblastoma, and human epidermal fibroblasts."
+  },
+  {
+   "id": "pn_hyperhidrosis",
+   "label": "Focal hyperhidrosis / antiperspirant use (mechanism class)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0007089",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Eccrine sweat glands are sympathetic-cholinergic; exocytosis-blocking peptides reduce sweating. Class-level/investigational; SNAP-8 itself not tested for hyperhidrosis."
+  },
+  {
+   "id": "pn_neuropsych",
+   "label": "Theoretical neuropsychiatric effects (mood/anhedonia/ADHD-like, motor)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Mechanistic-plausibility branch only. Altered SNAP-25/SNARE function is linked in humans to mood disorders, ADHD, schizophrenia and seizures; no such effect is demonstrated or expected for a non-penetrating topical peptide."
+  },
+  {
+   "id": "pn_cytotox",
+   "label": "In vitro cytotoxicity at supraphysiologic concentration",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Occurs only at concentrations 18–10,000× higher (by cell type) than the cytotoxic comparator doxorubicin; minimal clinical relevance given negligible dermal penetration."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_snap8",
+   "target": "pn_oxsnap8",
+   "type": "metabolized_to",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oxidative conditions / storage / in-product",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "non-enzymatic methionine oxidation (ROS/H2O2); photo-oxidation",
+   "evidence": {
+    "grade": "E4",
+    "species": "n/a",
+    "system": "LC-MS/MS of cosmetic products",
+    "citations": [
+     {
+      "id": "PMID:33482052",
+      "title": "Argireline: Needle-Free Botox as Analytical Challenge",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Demonstrated for the hexapeptide Argireline (shared Met residue); SNAP-8-specific oxidation inferred by homology."
+  },
+  {
+   "id": "p2",
+   "source": "pn_oxsnap8",
+   "target": "n_cosmetic",
+   "type": "worsens",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "after methionine oxidation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inferred from peptide-stability literature",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Met oxidation to sulfoxide typically lowers bioactivity of small peptides (Vogt 1995 PMID:7896176; Li 1995 PMID:7617519); direct activity loss for oxidized SNAP-8/Argireline not quantified, hence inferred."
+  },
+  {
+   "id": "p3",
+   "source": "n_exo",
+   "target": "pn_catechol",
+   "type": "releases",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Ca2+-evoked secretion",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "bovine/other",
+    "system": "digitonin-permeabilized chromaffin cells",
+    "citations": [
+     {
+      "id": null,
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+      "year": 2025
+     },
+     {
+      "id": "PMID:7556639",
+      "title": "A Peptide That Mimics the Carboxy-Terminal Domain of SNAP-25 Blocks Ca(2+)-Dependent Exocytosis in Chromaffin Cells",
+      "year": 1995
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Exocytosis releases both noradrenaline and adrenaline in the chromaffin-cell model."
+  },
+  {
+   "id": "p4",
+   "source": "n_snap8",
+   "target": "pn_catechol",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "IC50 (catecholamine exocytosis inhibition)",
+    "value": 110,
+    "unit": "µM (Argireline/acetyl hexapeptide-8 amide); 30% inhibition at 100 µM",
+    "assay": "Ca2+-evoked release, digitonin-permeabilized chromaffin cells",
+    "species": "chromaffin cell"
+   },
+   "selectivity": {
+    "fold": 5000,
+    "vs": "botulinum neurotoxin A (and 400× vs C-terminal SNAP-25 26-mer ESUP-E)",
+    "note": "far weaker than BoNT-A and than C-terminal SNARE peptides"
+   },
+   "condition": {
+    "applies_when": "in vitro, hexapeptide analog",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "SNARE-complex assembly interference",
+   "evidence": {
+    "grade": "E4",
+    "species": "chromaffin cell",
+    "system": "permeabilized neurosecretory cells",
+    "citations": [
+     {
+      "id": null,
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Key quantitative potency anchor; value is for the hexapeptide (acetyl hexapeptide-8 amide/Argireline), not SNAP-8 directly."
+  },
+  {
+   "id": "p5",
+   "source": "n_snap8",
+   "target": "n_snare",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": {
+    "metric": "SNARE 75 kDa complex formation",
+    "value": 2,
+    "unit": "mM for complete abrogation (dose-dependent 1–2 mM)",
+    "assay": "recombinant VAMP + syntaxin + in-vitro-translated [35S]SNAP-25, SDS-resistant complex",
+    "species": "recombinant"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "in vitro recombinant SNARE assembly, hexapeptide analog",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "n/a",
+    "system": "cell-free recombinant SNARE assembly",
+    "citations": [
+     {
+      "id": null,
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.75,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct biochemical confirmation that the peptide prevents SNARE ternary-complex assembly (complete abrogation at 2 mM); value is for acetyl hexapeptide-8 amide/Argireline. Strengthens first-pass edges e4–e9, which remain E6 for SNAP-8 specifically."
+  },
+  {
+   "id": "p6",
+   "source": "n_snare",
+   "target": "pn_cns_exo",
+   "type": "releases",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "central synapse",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rodent/human",
+    "system": "central synapse physiology",
+    "citations": [
+     {
+      "id": "PMID:30476527",
+      "title": "The Control of Neuronal Calcium Homeostasis by SNAP-25 and Its Impact on Neurotransmitter Release",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Native biology: SNAP-25/SNARE mediates central vesicle fusion and also controls presynaptic Ca2+."
+  },
+  {
+   "id": "p7",
+   "source": "n_snap8",
+   "target": "pn_cns_exo",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ONLY if systemic/CNS exposure is achieved — negligible with topical use",
+    "route": "systemic (hypothetical)",
+    "dose_threshold": null
+   },
+   "via": "central SNARE-assembly interference",
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Gated inference. Topical SNAP-8 does not reach the dermis/systemic circulation (CIR penetration data; no metabolite or peptide below stratum corneum), so CNS exposure and this branch are not expected to occur clinically."
+  },
+  {
+   "id": "p8",
+   "source": "pn_cns_exo",
+   "target": "pn_neuropsych",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "altered central SNAP-25/SNARE function",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "genetic, postmortem, and animal studies",
+    "citations": [
+     {
+      "id": "PMID:30790667",
+      "title": "SNAP-25 in Major Psychiatric Disorders: A Review",
+      "year": 2019
+     },
+     {
+      "id": null,
+      "title": "SNARE complex in developmental psychiatry: neurotransmitter exocytosis and beyond",
+      "year": 2016
+     },
+     {
+      "id": "PMID:30476527",
+      "title": "The Control of Neuronal Calcium Homeostasis by SNAP-25 and Its Impact on Neurotransmitter Release",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Native-protein biology linking SNAP-25/SNARE dysfunction to bipolar disorder, schizophrenia, major depression, ADHD, autism and seizures; establishes the mechanistic basis only. Not demonstrated for SNAP-8."
+  },
+  {
+   "id": "p9",
+   "source": "n_snap8",
+   "target": "n_glu",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic/partial SNAP-25 reduction in CNS (paradoxical, hypothetical)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "mechanistic inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dose/level-dependent paradox: Pozzi 2019 (PMID:30476527) shows that reduced SNAP-25 can paradoxically ENHANCE glutamate exocytosis and dysregulate presynaptic Ca2+, opposite to the acute release-inhibition seen at the NMJ. Purely hypothetical for SNAP-8; empty citations per E6/inferred rule."
+  },
+  {
+   "id": "p10",
+   "source": "n_class",
+   "target": "pn_hyperhidrosis",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "investigational / mechanism-class; eccrine sympathetic-cholinergic junction",
+    "route": "topical",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "in vitro + in vivo",
+    "system": "designed exocytosis-blocking peptides",
+    "citations": [
+     {
+      "id": null,
+      "title": "Design and Validation of Neuronal Exocytosis Blocking Peptides as Potential Novel Antiperspirants",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class-level/investigational use: rationally designed Snapin-SNARE exocytosis-blocking peptides reduced sweating in vitro and in vivo; SNAP-8 itself has no hyperhidrosis trial."
+  },
+  {
+   "id": "p11",
+   "source": "n_snap8",
+   "target": "pn_antiprolif",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": {
+    "metric": "anti-proliferation threshold",
+    "value": 10,
+    "unit": "µM (significant >10 µM; marked in epidermal fibroblasts at 100 µM)",
+    "assay": "EZ4U formazan proliferation assay",
+    "species": "human cell lines"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "supraphysiologic in vitro concentration",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell",
+    "system": "HEK-293, IMR-32, epidermal fibroblasts",
+    "citations": [
+     {
+      "id": "PMID:24644551",
+      "title": "The Study of Cellular Cytotoxicity of Argireline - An Anti-Aging Peptide",
+      "year": 2014
+     },
+     {
+      "id": null,
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Off-target. Data are for the hexapeptide Argireline; 'inhibits_enzyme' used because readout reflects mitochondrial oxidative/dehydrogenase activity."
+  },
+  {
+   "id": "p12",
+   "source": "pn_antiprolif",
+   "target": "pn_cytotox",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "concentrations far above cosmetic exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human cell",
+    "system": "in vitro cytotoxicity assay",
+    "citations": [
+     {
+      "id": "PMID:24644551",
+      "title": "The Study of Cellular Cytotoxicity of Argireline - An Anti-Aging Peptide",
+      "year": 2014
+     },
+     {
+      "id": null,
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Cytotoxic IC50 reached only at 18–10,000× the doxorubicin comparator concentration; low clinical relevance."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e17",
+   "field": "evidence.grade",
+   "from": "E6",
+   "to": "E3",
+   "reason": "Direct animal data now identified: topical 10% acetyl hexapeptide-8 amide for 6 weeks thickened aged mouse skin with more dense collagen fibers. Conflicting direct data also exist (injectable Argireline produced no tissue-level collagen change in a rat flap model), so the edge is kept but graded on direct in vivo evidence rather than pure inference.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    },
+    {
+     "id": "PMID:42675285",
+     "title": "Effects of Botulinum Toxin Type a and Argireline on Dermal Collagen Remodeling and Skin Biology in a Flap Model",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e17",
+   "field": "evidence.inferred",
+   "from": true,
+   "to": false,
+   "reason": "Now supported by direct (if conflicting) in vivo data rather than extrapolation.",
+   "citations": []
+  },
+  {
+   "target": "e17",
+   "field": "notes",
+   "from": "Type I collagen stimulation reported for acetyl hexapeptide-3 in spheroid/aged-skin models (PMID:40410664); extrapolation to SNAP-8 unverified.",
+   "to": "CONFLICTING direct evidence: topical 10% acetyl hexapeptide-8 amide increased dermal collagen in aged Kunming mice (CIR 2025), whereas injectable Argireline produced a collagen profile indistinguishable from control in a rat flap model (PMID:42675285). Effect is for the hexapeptide, not SNAP-8; a collagen contribution to wrinkle benefit is plausible but unproven.",
+   "citations": []
+  },
+  {
+   "target": "e19",
+   "field": "evidence.grade",
+   "from": "E6",
+   "to": "E2",
+   "reason": "Human biomarker data now available: 10% cream significantly reduced transepidermal water loss at day 20 (p=0.025) and day 40 (p=0.028) vs placebo.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e19",
+   "field": "evidence.inferred",
+   "from": true,
+   "to": false,
+   "reason": "Supported by human TEWL biomarker data.",
+   "citations": []
+  },
+  {
+   "target": "e21",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Enhanced Skin Permeation of Anti-wrinkle Peptides via Molecular Modification",
+     "year": 2018
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Enhanced Skin Permeation of Anti-wrinkle Peptides via Molecular Modification",
+     "year": 2018
+    },
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    }
+   ],
+   "reason": "Independent CIR penetration data confirm poor permeation: peptide remained mostly in stratum corneum (0.22–0.54% of dose), ~0.01% in epidermis, and NONE detected in dermis or receptor fluid, with no metabolite below the stratum corneum.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e23",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:41924746",
+     "title": "Oral and Topical Peptides for Skin Aging: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:41924746",
+     "title": "Oral and Topical Peptides for Skin Aging: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "year": 2025
+    },
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    }
+   ],
+   "reason": "Add class toxicology confirming favorable safety: oral LD50 >2500 mg/kg (rat), non-genotoxic (Ames negative), no sensitization in a 50-subject HRIPT, no erythema/edema in rabbits, non-irritating in the neutral-red ocular test, and no warmth/stinging/redness/itching reported with 10% cream.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "SNAP-8–specific in silico docking / molecular dynamics",
+   "detail": "Searched for acetyl octapeptide-3/SNAP-8 docking to SNARE proteins. Found only generic SNARE-mimetic peptide literature (PMID:36551207; PMID:18459979 on N-terminal SNARE-motif peptides blocking exocytosis), a Snapin-SNARE antiperspirant peptide-design study (Butron 2023), and an unrelated SNAP-25 virtual-screening paper (PMID:... 'SNAP25 is a potential target for early stage Alzheimer's and Parkinson's'). No docking study specific to acetyl octapeptide-3."
+  },
+  {
+   "topic": "SNAP-8 effects on gene/protein expression, neurotransmitter-synthesis/degradation enzymes, or hormone levels",
+   "detail": "Searched cell/animal/human including Russian/Eastern-European peptide-bioregulator literature (Khavinson/Anisimov PMID:19830585; ACTH-like Semax brain transcriptomics PMID:39418522; soy-peptide noradrenaline PMID:28137184; secretin-family tyrosine-hydroxylase activation PMID:2570376). None involve SNAP-8/acetyl octapeptide-3; these are unrelated peptides. No transcriptomic, enzyme-induction, or endocrine data for SNAP-8 itself."
+  },
+  {
+   "topic": "Direct potency comparison SNAP-8 (octapeptide) vs Argireline (hexapeptide)",
+   "detail": "Searched whether the octapeptide is more potent at inhibiting neurotransmitter release. No head-to-head data found. The only elongated-analog data (Lim 2018, PMID-indexed Sci Rep) are for chemically modified Argireline analogs (Arg3 ~43% vs Arg0 ~13% glutamate-release inhibition), not for acetyl octapeptide-3."
+  },
+  {
+   "topic": "Off-target classical receptors/channels/transporters for SNAP-8",
+   "detail": "Searched for reported affinity/activity at GPCRs, ion channels, or transporters. None found; the only characterized molecular action is SNARE-assembly interference. (Related class peptides act elsewhere: Vialox/pentapeptide-3 as nicotinic AChR antagonist, Syn-Ake/tripeptide-3 as reversible muscle nAChR antagonist, Leuphasyl as enkephalin/opioid-receptor agonist — but these are different compounds, not SNAP-8.)"
+  },
+  {
+   "topic": "Clinical/investigational SNAP-8 use beyond wrinkles (incl. psychiatric augmentation)",
+   "detail": "Searched for trials in hyperhidrosis, psychiatric augmentation, or any systemic indication. No SNAP-8 trials found. Only a class-level antiperspirant rationale (hyperhidrosis, Butron 2023) and generic anti-aging peptide RCT meta-analysis were identified; no psychiatric or systemic use for this compound or confirmed for the class."
+  },
+  {
+   "topic": "SNAP-8 pharmacovigilance / case reports / human adverse events",
+   "detail": "Searched trials, case reports, and toxicology. No compound-specific adverse-event reports found. Class/hexapeptide data show no sensitization, irritation, genotoxicity, or systemic toxicity; vendor/forum anecdotal reports were not located in indexed literature, so none were added even at E0."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

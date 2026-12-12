@@ -1,0 +1,136 @@
+{
+ "authority": {
+  "orchestrator_D-213": {
+   "ruling_1_route": "RSI-2's route C, reusing rsi2_store's functions by import (never a copy): its table, base, pins and patched; one T.build_chain per run into MM/work/rsi11/run<k>/chain10, then a compose on MM/store/rsi2/. Around T.build_chain only, validate.check (the v2 function in module validate; validate_v3.check reaches it through v2.check, validate_v3.py:52) is swapped for the wrapper and restored in finally. The wrapper drops the code M05, and only M05, when the record's extraction.route is R3, its relation is one of vocab-v3's eight quant relations and its quant is None; any other code is returned as before, so the callers still raise it; a record with a partly filled quant keeps M05. It asserts validate_v3.check is still the original object and counts its drops in-process (expected 389 distinct stmt_ids).",
+   "ruling_2_label": "quant stays the builder's null (never a sentinel). Each new line carries the block key rsi11 (see label); this file holds the maintainer's words, the rulings, the scope, the label, F2_HOLD, what it does not change and the engine note. No labels key and no derivation value is added.",
+   "ruling_3_known_limit": "A row newly held by another code stays quarantined under that code's reason; the review records the count by code (PLAN §1 estimate 0-7, HYPOTHESIS).",
+   "ruling_4_f2_hold": "F2_HOLD on new lines only, in the compose (see f2_hold).",
+   "ruling_5_m5": "T5 writes MM/runs/RSI-11/m5-pairs.json in D-155 ruling 5's form: every distinct new mention -> id pair (subject and object ends; mentions only), rows and statements, the hop as far as the build shows it, F1-F3, the id's label (a None label looked up offline in the build's entities or pool U, else LABEL_MISSING) and held (null or F2_HOLD). The orchestrator checks it blind before T6; any WRONG pair that is not held blocks adoption.",
+   "ruling_6_relation_sense": "T5 writes MM/runs/RSI-11/relation-check.json: random.Random(\"2026-10-25\").sample of 20 admitted rows from their qkeys sorted; per row rank, qkey, stmt_id, relation, subject and object ids, labels and short mentions; no quote or slot. The orchestrator reads it blind before T6.",
+   "ruling_7_projection": "validate.py --projection reports M05 on every new line by design (see projection).",
+   "ruling_8_engine": "Recorded here and in the review, not acted on (see engine_note)."
+  },
+  "orchestrator_D-214": "Ruling 4 (c) is containment, not 'shares no content word': a line is held unless every content word (3+ letters, case-folded, after the name key) of the long form appears in the key of the id's label; no definition found still fails (held). The orchestrator checked D-210's two UNSURE pairs against the ChEMBL record: SR48692 -> chembl:CHEMBL506981 OK; CCPA -> chembl:CHEMBL68738 WRONG (2 of the 393 rows), which the old test (c) would have admitted. Amends f2_hold (c_no_shared_word replaced by c_not_contained) before RSI-11 T2's tool.",
+  "orchestrator_D-228": "SUBUNIT_HOLD over new lines only, in the compose beside F2_HOLD (see subunit_hold), and compose --replace for the recompose. The orchestrator's blind M5 reading of RSI-11's 101 new mention -> id pairs (store/rsi11 at b41afb9) found 100 OK and 1 WRONG, the pair in subunit_hold.made_for (the alpha1-adrenoceptor is meant); no other bare Greek-letter subunit mention exists in store/rsi11 (base 0). Amends this file after RSI-11 T3's store/rsi11 (b41afb9); base lines are never touched.",
+  "orchestrator_D-232": "TARGET_SHAPE_HOLD over new lines only, in the compose beside F2_HOLD and SUBUNIT_HOLD (see target_shape_hold), and metrics --replace for the rewrite of runs/RSI-11/metrics.json and REPORT.md. SPEC.md Appendix B (lines 1112-1122) defines MODULATES_POSITIVELY/_NEGATIVELY as allosteric and INHIBITS_TRANSPORT as transporter blockade: each of vocab-v3's eight quant relations names a molecular target. The orchestrator's blind relation-sense check of RSI-11's 20 sampled admitted rows (relation-check.json at d80d7d0) found 3 WRONG and 1 UNSURE, all MODULATES_* lines whose object is a downstream variable or phospho-state. Amends this file after RSI-11 T5 (d80d7d0); base lines are never touched.",
+  "owner_D-212": "[…]."
+ },
+ "does_not_change": [
+  "SPEC.md §4.2's quant row (line 205)",
+  "MM/tools/validate.py",
+  "MM/tools/validate_v3.py",
+  "MM/registry/vocab-v3.json",
+  "base lines: store/rsi2's 2185 statement lines and its entity lines stay byte-identical (M3: 0 lost, 0 changed)",
+  "any engine: no engine change and no engine run"
+ ],
+ "engine_note": {
+  "fact": "an engine reads every quant relation as a drug-target step (engine/levels.py:33, 37-38) and never reads a record's quant or any block key; store/rsi11 is inert",
+  "preconditions": [
+   "before any engine loads store/rsi11, the quant_status label must be shown to survive rsi10_store's STRIP of block keys (rsi10_store.py:54; rsi2_store.py:56)",
+   "before any engine loads store/rsi11, quant-less R3 lines must be date-gated"
+  ],
+  "status": "recorded here and in the review, not acted on (ruling 8)"
+ },
+ "f2_hold": {
+  "a_abbreviation": "the end's mention is 2-5 characters, has no space and has at least two capital letters",
+  "applies_to": "new lines only, in rsi11's compose (not the build, so the identity check is untouched); base lines are never touched (M3 0)",
+  "b_not_primary": "the mention's name key differs from the name key of the id's label in the build's entities; the name key is r3_resolve's (docstring lines 5-6; key(), r3_resolve.py:55-62), recomputed (mentions.jsonl carries no hop field: its keys are names, pmid, stmt_id)",
+  "c_not_contained": "containment (D-214): a line is held unless every content word (3+ letters, case-folded, after the name key) of the long form appears in the key of the id's label; the long form is the parenthesised definition \"<long form> (<ABBR>)\" in the line's own quote, read in-process only and never written or printed; no definition found still fails (held)",
+  "held_reason": "F2_HOLD: the held line is not admitted and its qkey keeps reason F2_HOLD in the manifest's held counts; held pairs stay in m5-pairs.json (held F2_HOLD) so the blind check sees them",
+  "held_when": "either end of kind DRUG or SMALL_MOLECULE meets all of a, b and c"
+ },
+ "known_limits": [
+  "ruling 3: a row newly held by another code stays quarantined under that code's reason; the review records the count by code",
+  "the base statement S-6079b7f5ed9c16e9 (ACEA -> chembl:CHEMBL137) is a base line and stays as it is (D-210); F2_HOLD reads new lines only"
+ ],
+ "label": {
+  "block": {
+   "label": "RSI11_CANDIDATE",
+   "quant_status": "QUANTLESS",
+   "row": "<qkey>",
+   "rule": "m05-r3-quantless-v1"
+  },
+  "block_key": "rsi11",
+  "manifest": "store/rsi11's manifest counts quant_status and cites this file",
+  "marker": "RSI11_CANDIDATE",
+  "marker_key": "label (rsi2's marker key: rsi2_store.py:470)",
+  "not_added": "no labels key (SPEC §4.2 line 210: a closed six-key object) and no derivation value (builder output); stmt_id and M15 unchanged, the block sitting outside the hashed content",
+  "quant": "stays the builder's null; never a sentinel",
+  "quant_status": "QUANTLESS",
+  "row": "the line's qkey run:pmid:index (rsi2_store.py:193)",
+  "rule": "m05-r3-quantless-v1"
+ },
+ "projection": {
+  "check": "rsi11_store.py --check runs validate_v3.check(line, projection=True) on every store/rsi11 line: base lines give no code; every new line gives exactly [(\"M05\", <relation>)] and carries quant_status QUANTLESS; any other code, or an unlabelled M05, fails",
+  "cli": "the unchanged validate.py --projection (and validate_v3.py --projection) reports M05 on every new line by design: M05 (validate.py:88-91) sits outside the projection branch",
+  "report": "REPORT.md records the unchanged CLI's output over store/rsi11 as \"<n> new lines M05 only, no other code\""
+ },
+ "rule": "m05-r3-quantless-v1",
+ "schema": "mechmap/m05-r3-quantless/v1",
+ "scope": {
+  "code_dropped": "M05",
+  "codes_kept": "M01-M04 and M06-M23, returned as before, so the callers still raise them",
+  "nothing_inferred": "no quant is filled and no relation, sign or id is changed; the wrapper only removes M05 from an error list",
+  "quant": "None (the builder's own value); a record with a partly filled quant keeps M05",
+  "relations": [
+   "AGONIZES",
+   "ANTAGONIZES",
+   "BINDS",
+   "INHIBITS_TRANSPORT",
+   "INVERSE_AGONIZES",
+   "MODULATES_NEGATIVELY",
+   "MODULATES_POSITIVELY",
+   "PARTIAL_AGONIZES"
+  ],
+  "relations_source": "MM/registry/vocab-v3.json relations with quant true (the set validate_v3.py:42 builds)",
+  "route": "R3 (the record's extraction.route; every R3 builder writes it: r3_store.py:311, r3b_store.py:226, r3c_store.py:69, r3e_store.py:77, r3f_store.py:60)",
+  "where": "MM/tools/validate.py's module attribute check (the v2 function), swapped for the wrapper around T.build_chain only and restored in finally; every check site calls a module attribute (validate_v3.check or r3d_store.validate_v3.check), and validate_v3.check reaches validate.check through v2.check (validate_v3.py:52); validate_v3.check itself stays the original object"
+ },
+ "spec": "SPEC.md §4.2 (line 205: quant mandatory on binding/agonism/antagonism); this file is the documented exception for store/rsi11's new lines, cited by every new line and by store/rsi11's manifest",
+ "status": "ISSUED by RSI-11 T1 (HANDOFF-2026-10-25.md); applied only by MM/tools/rsi11_store.py, only to MM/store/rsi11/; store/rsi11 is a candidate store, adopted or rejected in MM/registry/review-rsi-11-<date>.json as usual (registry/rsi-v1.json adoption_rule)",
+ "subunit_hold": {
+  "applies_to": "new lines only, in rsi11's compose beside f2_hold (not the build, so the identity check is untouched); base lines are never touched (M3 0)",
+  "authority": "orchestrator D-228",
+  "entity_kinds": [
+   "PROTEIN",
+   "PROTEIN_FAMILY_OR_COMPLEX",
+   "PROTEIN_STATE"
+  ],
+  "extraction_kinds": [
+   "PROTEIN",
+   "PROTEIN_FAMILY_OR_COMPLEX"
+  ],
+  "held_reason": "SUBUNIT_HOLD: the held line is not admitted and its qkey keeps reason SUBUNIT_HOLD in the manifest's held counts and in compose's output, as F2_HOLD does",
+  "held_when": "an end whose entity kind (the build's entities) is one of entity_kinds, or whose extraction kind is one of extraction_kinds, has a mention whose name key (r3_resolve's key, as f2_hold's b: Greek letters spelled out) is a bare Greek-letter subunit designation: one of alpha, beta, gamma, delta, kappa, mu, then an optional space or hyphen, then optional digits with at most one trailing letter, optionally in parentheses, and nothing else (pattern, on the key)",
+  "made_for": {
+   "found_by": "the orchestrator's blind M5 reading of RSI-11's new mention -> id pairs (D-228): WRONG, the alpha1-adrenoceptor is meant",
+   "id": "uniprot:P60900",
+   "label": "PSMA6",
+   "mention": "alpha 1",
+   "relation": "ANTAGONIZES",
+   "row": "P3A:8474620:4",
+   "stmt_id": "S-1ede498d7dbf9046"
+  },
+  "pattern": "^(alpha|beta|gamma|delta|kappa|mu)[ -]?\\(?[0-9]*[a-z]?\\)?$"
+ },
+ "target_shape_hold": {
+  "applies_to": "new lines only, in rsi11's compose beside f2_hold and subunit_hold (not the build, so the identity check is untouched); base lines are never touched (M3 0)",
+  "authority": "orchestrator D-232",
+  "entities": "the entities the compose uses: store/rsi2's entity lines, then the build's new entity lines (run1's rsi11/new-entities.jsonl) for the ids store/rsi2 lacks; an object whose entity is in neither has no kind and is held (TS-1)",
+  "held_reason": "TARGET_SHAPE_HOLD: the held line is not admitted and its qkey keeps reason TARGET_SHAPE_HOLD in the manifest's held counts, in compose's output and in metrics, as F2_HOLD and SUBUNIT_HOLD do; each held line lists its sub-rules (TS-1, TS-2, or both)",
+  "spec": "SPEC.md Appendix B (lines 1112-1122): MODULATES_POSITIVELY/_NEGATIVELY are allosteric and INHIBITS_TRANSPORT is transporter blockade; each of vocab-v3's eight quant relations names a molecular target as its object",
+  "target_kinds": [
+   "PROTEIN",
+   "FAMILY",
+   "GROUP",
+   "COMPLEX"
+  ],
+  "ts_1": "a new line is held when its object's entity is not of a kind in target_kinds in the entities; a var: id is read as the entity before its first | (the var: prefix removed), so a DRUG, SMALL_MOLECULE, PROTEIN_STATE, CELL_POPULATION or REGION object, or a variable of one, is held",
+  "ts_2": "a line whose relation is in ts_2_relations is also held when its object is a var: id (an activity, level or firing variable, not the target itself)",
+  "ts_2_relations": [
+   "MODULATES_NEGATIVELY",
+   "MODULATES_POSITIVELY"
+  ]
+ },
+ "written_after": "RSI-11 T1's verifications V1-V4 at d7ddbff (call forms, route lines, the keys of rsi2 run1's r3e/r3f mentions.jsonl, the abbreviation ends of the 393 VALIDATION_M05 rows; counts and short mentions only); no RSI-11 build, store or metric existed when this file was written"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "mechmap/r4c-rule/v1",
+  "spec": "SPEC.md §5.1 R4(c) and §17 (v1.3); registry/review-p2b-2026-10-05.json P2B-D4",
+  "status": "DRAFT (P2c)",
+  "source": "runs/P0/newdrugs/aggregates.json (verdicts) with runs/P0/incidence/verdicts.jsonl and runs/P0/newdrugs/retrieval.json (papers, dates), all registered in P0PANEL / P0",
+  "rule": "a drug whose aggregate verdict is ELEVATED and which is not already a SEED_CAUSE fact in c-facts-v2.jsonl becomes a SEED_CAUSE fact: perturbation chembl:<id>, effect CAUSE, polarity POS; evidence = its CLEARED incidence papers whose class is HIGHER; time slices by derive_c.py's rules (dates from PubMed, prior co-mention test)",
+  "expected_additions": [
+    "CHEMBL3187365 asenapine",
+    "CHEMBL708 ziprasidone",
+    "CHEMBL2105760 brexpiprazole"
+  ],
+  "output": "registry/c-facts-v3.jsonl = every c-facts-v2 fact unchanged plus the additions; its meta beside it",
+  "never": "removing or editing a c-facts-v2 fact; adding a MIXED or NOT_ELEVATED drug"
+}

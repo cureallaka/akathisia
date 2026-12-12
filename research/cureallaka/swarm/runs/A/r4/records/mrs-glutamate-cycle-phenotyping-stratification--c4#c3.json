@@ -1,0 +1,114 @@
+{
+  "id": "mrs-glutamate-cycle-phenotyping-stratification#c4#c3",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "mrs-glutamate-cycle-phenotyping-stratification#c4#c3",
+    "slug": "mrs-glutamate-cycle-phenotyping-stratification#c4",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": null,
+    "experiment_needed": "Use complementary tracer protocols and test alternative compartment models. In a translational arm, pair spectroscopy with direct release measurements, astrocyte-volume measurements, and cell-resolved metabolite assays in the same regions.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "CoreWeave",
+      "prompt_tokens": 1582,
+      "completion_tokens": 1322,
+      "reasoning_tokens": 79,
+      "billed_usd": 0.00070694,
+      "router_estimate_usd": 0.0008983,
+      "content_chars": 6198,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000707,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "The MRS-derived glutamate cycling signal is dominated by the neuronal glutamate pool: presynaptic release, reuptake, and glutamine return proceed at rates tightly coupled to spiking, so the measured cycling flux is a near-direct readout of excitatory neurotransmission in the sampled region.",
+        "level": "circuit-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why cycling estimates track task- and drug-induced changes in excitatory drive with short latencies, and why they scale with region-specific firing rates rather than with glial density.",
+        "fails_to_explain": "Partial: it does not explain the subjective urge component, nor cases where cycling estimates change without any measurable change in firing or motor output, and it cannot account for regional discrepancies that correlate with astrocyte volume rather than neuronal density.",
+        "kills": "A protocol in which cell-resolved metabolite assays show the labeled glutamate pool resides predominantly in astrocytes, or in which cycling estimates remain unchanged while direct release measurements vary several-fold.",
+        "experiment_prediction": "Complementary tracers with different compartment sensitivities would converge on the same cycling rate, astrocyte-volume measurements would not covary with the signal, and cell-resolved assays would place most label in neuronal compartments.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "The apparent cycling flux is largely an astrocytic compartment artifact: the TCA-cycle and pyruvate-recycling dynamics of astrocytes, whose volume fraction varies across regions and states, generate an exchange signature that MRS models misattribute to neurotransmitter cycling.",
+        "level": "non-neural",
+        "components": [
+          "temporal signature"
+        ],
+        "explains": "Explains regional and inter-individual variability in cycling estimates that does not correspond to any measure of excitatory drive, and explains why estimates shift with model assumptions about compartment sizes rather than with neuronal activity.",
+        "fails_to_explain": "Partial: it addresses only the measured signal's origin, not any component of the akathisia phenotype; it offers no account of subjective urge or motor output, and it struggles with observations where the signal changes acutely on drug challenge faster than glial metabolism could plausibly respond.",
+        "kills": "Astrocyte-volume measurements and cell-resolved assays showing that the astrocytic fraction is stable across the conditions in which the cycling estimate changes, or direct release measurements tracking the signal closely while astrocyte metabolism is clamped.",
+        "experiment_prediction": "The tracer protocols would diverge depending on compartment weighting; spectroscopy-derived flux would correlate with astrocyte volume across regions and with astrocyte-resolved label content, not with direct release.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Homeostatic upregulation of glutamate transport and glutamine-synthetase capacity, triggered by chronic exposure, changes the ratio between true cycling flux and the MRS-observable exchange, so measured 'cycling' reflects adaptive transporter/glial capacity rather than moment-to-moment synaptic release.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "temporal signature",
+          "subjective urge"
+        ],
+        "explains": "Explains the slow-onset and dechallenge time course: the signal drifts over weeks and only partially reverses, matching the temporal signature of the phenotype, and it can accommodate urge persisting after motor measures normalize if transporter capacity lags.",
+        "fails_to_explain": "Partial: it accounts for slow temporal components but not acute onset or dose-dependent fluctuations within a dosing interval, and it does not specify a circuit path from transporter capacity to the motor output.",
+        "kills": "Time-resolved measurements showing the cycling estimate tracks dose changes within hours, or cell-resolved assays showing transporter and synthetase expression unchanged across the states in which the signal differs.",
+        "experiment_prediction": "Paired spectroscopy and direct release would dissociate: release would fluctuate acutely with state while the spectroscopic flux would lag and correlate with astrocyte-resolved enzyme/transporter capacity measured in the same regions.",
+        "incompatible_with": [
+          "M1",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The relevant variable is not the magnitude of cycling flux but network-timing structure: oscillatory or bursting patterns of excitatory firing change the temporal distribution of release relative to uptake, altering isotope mixing kinetics in ways that a steady-state cycling model reads as a flux change even when total release is constant.",
+        "level": "network-timing",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains dissociations where cycling estimates change without any change in total release or transporter capacity, and it can link a rhythmic motor phenotype to a timing-dependent signal without invoking altered mean excitatory drive.",
+        "fails_to_explain": "Partial: it has no account of the subjective urge component and predicts no change in steady-state metabolite pool sizes, which some observations do report.",
+        "kills": "Direct release measurements showing large changes in total release magnitude that the spectroscopic signal tracks linearly, with no accompanying change in firing pattern measures in the same regions.",
+        "experiment_prediction": "Complementary tracers with different time constants would give divergent flux estimates that reconcile only under a time-structured release model; direct release magnitude would be stable while the spectroscopic signal varies with pattern measures.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"The MRS-derived glutamate cycling signal is dominated by the neuronal glutamate pool: presynaptic release, reuptake, and glutamine return proceed at rates tightly coupled to spiking, so the measured cycling flux is a near-direct readout of excitatory neurotransmission in the sampled region.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why cycling estimates track task- and drug-induced changes in excitatory drive with short latencies, and why they scale with region-specific firing rates rather than with glial density.\",\n      \"fails_to_explain\": \"Partial: it does not explain the subjective urge component, nor cases where cycling estimates change without any measurable change in firing or motor output, and it cannot account for regional discrepancies that correlate with astrocyte volume rather than neuronal density.\",\n      \"kills\": \"A protocol in which cell-resolved metabolite assays show the labeled glutamate pool resides predominantly in astrocytes, or in which cycling estimates remain unchanged while direct release measurements vary several-fold.\",\n      \"experiment_prediction\": \"Complementary tracers with different compartment sensitivities would converge on the same cycling rate, astrocyte-volume measurements would not covary with the signal, and cell-resolved assays would place most label in neuronal compartments.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"The apparent cycling flux is largely an astrocytic compartment artifact: the TCA-cycle and pyruvate-recycling dynamics of astrocytes, whose volume fraction varies across regions and states, generate an exchange signature that MRS models misattribute to neurotransmitter cycling.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"temporal signature\"],\n      \"explains\": \"Explains regional and inter-individual variability in cycling estimates that does not correspond to any measure of excitatory drive, and explains why estimates shift with model assumptions about compartment sizes rather than with neuronal activity.\",\n      \"fails_to_explain\": \"Partial: it addresses only the measured signal's origin, not any component of the akathisia phenotype; it offers no account of subjective urge or motor output, and it struggles with observations where the signal changes acutely on drug challenge faster than glial metabolism could plausibly respond.\",\n      \"kills\": \"Astrocyte-volume measurements and cell-resolved assays showing that the astrocytic fraction is stable across the conditions in which the cycling estimate changes, or direct release measurements tracking the signal closely while astrocyte metabolism is clamped.\",\n      \"experiment_prediction\": \"The tracer protocols would diverge depending on compartment weighting; spectroscopy-derived flux would correlate with astrocyte volume across regions and with astrocyte-resolved label content, not with direct release.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Homeostatic upregulation of glutamate transport and glutamine-synthetase capacity, triggered by chronic exposure, changes the ratio between true cycling flux and the MRS-observable exchange, so measured 'cycling' reflects adaptive transporter/glial capacity rather than moment-to-moment synaptic release.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"temporal signature\", \"subjective urge\"],\n      \"explains\": \"Explains the slow-onset and dechallenge time course: the signal drifts over weeks and only partially reverses, matching the temporal signature of the phenotype, and it can accommodate urge persisting after motor measures normalize if transporter capacity lags.\",\n      \"fails_to_explain\": \"Partial: it accounts for slow temporal components but not acute onset or dose-dependent fluctuations within a dosing interval, and it does not specify a circuit path from transporter capacity to the motor output.\",\n      \"kills\": \"Time-resolved measurements showing the cycling estimate tracks dose changes within hours, or cell-resolved assays showing transporter and synthetase expression unchanged across the states in which the signal differs.\",\n      \"experiment_prediction\": \"Paired spectroscopy and direct release would dissociate: release would fluctuate acutely with state while the spectroscopic flux would lag and correlate with astrocyte-resolved enzyme/transporter capacity measured in the same regions.\",\n      \"incompatible_with\": [\"M1\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The relevant variable is not the magnitude of cycling flux but network-timing structure: oscillatory or bursting patterns of excitatory firing change the temporal distribution of release relative to uptake, altering isotope mixing kinetics in ways that a steady-state cycling model reads as a flux change even when total release is constant.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains dissociations where cycling estimates change without any change in total release or transporter capacity, and it can link a rhythmic motor phenotype to a timing-dependent signal without invoking altered mean excitatory drive.\",\n      \"fails_to_explain\": \"Partial: it has no account of the subjective urge component and predicts no change in steady-state metabolite pool sizes, which some observations do report.\",\n      \"kills\": \"Direct release measurements showing large changes in total release magnitude that the spectroscopic signal tracks linearly, with no accompanying change in firing pattern measures in the same regions.\",\n      \"experiment_prediction\": \"Complementary tracers with different time constants would give divergent flux estimates that reconcile only under a time-structured release model; direct release magnitude would be stable while the spectroscopic signal varies with pattern measures.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:04:45.709Z"
+}

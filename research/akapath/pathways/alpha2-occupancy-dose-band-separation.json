@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "alpha2-occupancy-dose-band-separation",
+  "canonical_name": "Alpha-2 adrenoceptor occupancy dose-band separation in mirtazapine-class hypnotic use",
+  "aliases": [
+    "mirtazapine dose-band alpha-2 window",
+    "hypnotic-band alpha-2 sparing",
+    "low-dose mirtazapine alpha-2 sparing",
+    "mianserin alpha-2 dose band",
+    "alpha-2 occupancy threshold banding",
+    "mirtazapine sedation paradox dose window"
+  ],
+  "one_line": "Alpha-2 autoreceptor occupancy scales with mirtazapine-class dose; holding the hypnotic band keeps H1/5-HT2A arms dominant while the NE-elevating alpha-2 arm stays sub-threshold.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "noradrenergic",
+    "serotonergic"
+  ],
+  "circuit_loci": [
+    "locus_coeruleus",
+    "prefrontal_dlpfc"
+  ],
+  "targets": [
+    {
+      "symbol": "ADRA2A",
+      "name": "alpha-2A adrenoceptor",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Helpful direction is sub-threshold occupancy (hypnotic band); full antagonism is the hazard arm rated in alpha2-adrenoceptor-antagonism. Mirtazapine alpha-2A Ki sits in the tens-of-nanomolar range versus free concentrations that cross meaningful occupancy only at antidepressant doses."
+    },
+    {
+      "symbol": "HRH1",
+      "name": "histamine H1 receptor",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.8,
+      "note": "The dominant hypnotic arm at low dose (sub-nanomolar to low-nanomolar Ki), saturated well inside the band."
+    },
+    {
+      "symbol": "HTR2A",
+      "name": "5-HT2A receptor",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.8,
+      "note": "The akathisia-relevant arm, substantially occupied across the band; the benefit the band protects."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Mirtazapine's H1 affinity (sub-nanomolar Ki) saturates at hypnotic doses while its alpha-2A affinity (tens of nanomolar Ki) crosses meaningful occupancy only as free concentration rises with dose; mianserin behaves similarly with at least comparable alpha-2 affinity, and trazodone has negligible alpha-2 affinity, its dose constraint being alpha-1 blockade instead.",
+    "cellular": "Below the alpha-2 occupancy threshold, locus coeruleus autoreceptor inhibition and prefrontal postsynaptic alpha-2A signalling are preserved; above it, autoreceptor blockade disinhibits LC tonic firing and postsynaptic blockade removes prefrontal network stabilisation.",
+    "circuit": "A preserved LC brake keeps cortical and striatal noradrenergic tone flat across the hypnotic band; crossing the threshold raises LC drive, elevating cortical NE (worsening arousal and interoceptive precision weighting) and feeding alpha-1-coupled striatal dopamine transients.",
+    "symptom": "Within the band the patient gets sedation and partial 5-HT2A-mediated relief of inner restlessness without added arousal; above the band the same agent can add jitteriness, inner tension and sleep fragmentation - the clinical signature that mirtazapine dose increases can paradoxically reduce sedation.",
+    "chain": [
+      "Hypnotic-band dosing holds free mirtazapine-class concentration below the alpha-2A occupancy threshold",
+      "LC alpha-2A autoreceptor brake and prefrontal postsynaptic alpha-2A signalling remain engaged",
+      "H1 and 5-HT2A arms deliver sedation and partial akathisia relief without noradrenergic amplification",
+      "Dose escalation past the band engages the alpha-2 arm, adding LC-driven arousal that opposes the 5-HT2A benefit"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate pharmacodynamic property of each dose rather than a time course",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The band is not a hard pharmacological boundary: alpha-2 occupancy is partial, not zero, even at 7.5-15 mg, and inter-individual variation in protein binding, CYP1A2/2D6/3A4 metabolism and LC sensitivity means some patients engage the alpha-2 arm within the nominal band. The separation is a probability shift, not a guarantee, and trazodone's freedom from the alpha-2 arm does not exempt it from alpha-1 and serotonergic liabilities."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.55,
+      "rationale": "The band permits the acute-akathisia-relevant 5-HT2A arm to be used without engaging the alpha-2 arm this corpus rates A-2 standalone; its effect is enabling rather than directly therapeutic, hence +1 rather than the pure 5-HT2A record's +3.",
+      "caveat": "Enabling principle; the benefit is delivered by the 5-HT2A/H1 arms it protects, not by the band itself."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "5-HT2A antagonism is plausible in tardive and the band makes it accessible without the mild alpha-2 NE-loading risk; the tardive alpha-2 hazard is the smallest of the four phenotypes, so the band's protective value is correspondingly modest."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Withdrawal is where the band earns its keep: hypnotic substitution during GABAergic taper is most needed exactly when the noradrenergic surge must not be amplified, and holding the band keeps the alpha-2 arm (standalone W-2) out of the picture while providing non-GABAergic sleep cover.",
+      "caveat": "Applies to mirtazapine/mianserin band discipline; trazodone is alpha-2-free but alpha-1-constrained."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "Chronic akathisia benefits from sleep-architecture repair without adding a dependence-generating GABA-A PAM; the band also keeps chronic-exposure alpha-2 counter-adaptation (autoreceptor desensitisation) from installing during long-term hypnotic use."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Mirtazapine (hypnotic band 7.5-15 mg)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Published hypnotic-use reports describe 7.5-15 mg nocte; antidepressant dosing is 30-45 mg. Descriptive only.",
+      "selectivity_note": "H1-dominant at the low band; alpha-2 occupancy partial and dose-dependent; linear kinetics across 15-45 mg define the band by free concentration relative to alpha-2A Ki.",
+      "half_life": "20-40 h"
+    },
+    {
+      "name": "Trazodone (hypnotic band 25-100 mg)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Hypnotic studies use 25-100 mg; antidepressant dosing 150-300 mg and above. Descriptive only.",
+      "selectivity_note": "Negligible alpha-2 affinity; dose constraint is alpha-1 blockade (orthostatic) and weak SERT engagement at higher doses.",
+      "half_life": "5-9 h (biphasic)"
+    },
+    {
+      "name": "Mianserin (hypnotic band 10-20 mg)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Older hypnotic/antidepressant use 10-20 mg nocte; availability now limited in many jurisdictions. Descriptive only.",
+      "selectivity_note": "Alpha-2 affinity at least comparable to mirtazapine, so band discipline applies a fortiori; carries an agranulocytosis monitoring legacy.",
+      "half_life": "10-17 h"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Mirtazapine's receptor-affinity hierarchy (H1 sub-nanomolar, 5-HT2A low-nanomolar, alpha-2 tens-of-nanomolar Ki) against approximately linear kinetics in the 15-45 mg range predicts dose-ordered arm engagement, with alpha-2 engagement emerging at antidepressant doses - the pharmacological basis for band separation.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Mirtazapine receptor binding profile and clinical pharmacology reviews",
+          "year": null,
+          "source_note": "textbook pharmacology / manufacturer monograph receptor-affinity tables",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.724Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The widely reported clinical observation that mirtazapine sedation is often stronger at 15 mg than at 30-45 mg is the phenotypic signature of the noradrenergic arm emerging with dose - the dose-band separation made visible at the bedside.",
+      "phenotypes": [
+        "chronic",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Mirtazapine dose-dependent sedation paradox: clinical pharmacology commentary",
+          "year": null,
+          "source_note": "clinical pharmacology commentary; no specific study recalled at citable confidence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.724Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Band drift: titration above the hypnotic band (mirtazapine at or above 30 mg) engages the alpha-2 arm, adding LC-driven arousal that opposes the 5-HT2A benefit and can present as emergent restlessness or reduced hypnotic efficacy.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Hold the lowest band; prefer trazodone where dose flexibility is needed; monitor for arousal emergence after each increment.",
+      "note": "The hazard is the alpha-2 arm rated in alpha2-adrenoceptor-antagonism."
+    },
+    {
+      "risk": "The band is probabilistic, not absolute: CYP1A2/2D6/3A4 variation, protein-binding shifts and hepatic or renal decline can push free concentration across the alpha-2 threshold within the nominal band.",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Run exposure-correction audits (cytochrome-interaction-unmasking-review, clearance-decline-exposure-creep) before assuming band safety."
+    }
+  ],
+  "contraindications": [
+    "This is a dose-selection principle, not an indication; it does not by itself justify initiating mirtazapine-class therapy in akathisia."
+  ],
+  "interactions": [
+    {
+      "slug": "alpha2-adrenoceptor-antagonism",
+      "type": "upstream_of",
+      "note": "The standalone worst-case arm this band keeps sub-threshold.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "ht2a-antagonist-hypnotic-substitution",
+      "type": "prerequisite_for",
+      "note": "The band defines the validity window of the substitution record's positive ratings.",
+      "confidence": 0.85
+    },
+    {
+      "slug": "multitarget-serotonin-heteroreceptor-antagonism",
+      "type": "prerequisite_for",
+      "note": "Caps the merged mirtazapine-class profile rating at antidepressant exposure.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "hypnotic-dose-htr2a-occupancy-window",
+      "type": "redundant_with",
+      "note": "Companion occupancy-window record covering the HTR2A/H1/SERT/muscarinic arms; this record supplies the alpha-2 gate.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "doxepin-multi-arm-attribution",
+      "type": "redundant_with",
+      "note": "The template dose-band record (H1 window 3-6 mg versus inseparable arms at antidepressant doses).",
+      "confidence": 0.7
+    },
+    {
+      "slug": "mirtazapine-multi-arm-attribution",
+      "type": "shares_target",
+      "note": "ADRA2A arm decomposition.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "alpha2-autoreceptor-desensitisation-cessation-surge",
+      "type": "upstream_of",
+      "note": "Band discipline prevents the chronic exposure depth that installs the cessation counter-adaptation.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "benzodiazepine-withdrawal-lc-disinhibition",
+      "type": "compensates_for",
+      "note": "Hypnotic-band substitution provides sleep cover without compounding the LC disinhibition of GABAergic withdrawal.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "Free (unbound) mirtazapine-class plasma concentration relative to alpha-2A Ki",
+    "Tele-methylhistamine as H1-engagement marker (histaminergic-tone panel)",
+    "Baseline pupil diameter before and after dose escalation (LC tonic drive)",
+    "Actigraphy sleep-fragmentation index after dose change"
+  ],
+  "testable_predictions": [
+    "Within-subject dose escalation from 15 to 30-45 mg mirtazapine will produce a measurable rise in LC-drive markers (baseline pupil diameter, pre-awakening NE metabolites) before any 5-HT2A-mediated benefit change, predicting arousal-emergent restlessness in a dose-ordered fashion.",
+    "Patients on hypnotic-band mirtazapine who develop emergent restlessness after a pharmacokinetic insult (CYP inhibitor added, hepatic decline) will show free-concentration elevation across the alpha-2 threshold, and dose reduction rather than agent change will resolve it.",
+    "Trazodone hypnotic use should show no dose-ordered arousal emergence in the 25-100 mg band (absent alpha-2 arm), dissociating it from mirtazapine in the same clinical role."
+  ],
+  "open_questions": [
+    "What is the actual alpha-2A occupancy at 7.5-15 mg mirtazapine in vivo - is PET-grade alpha-2 imaging feasible enough to define the band empirically?",
+    "Does chronic hypnotic-band exposure itself install partial alpha-2 autoreceptor desensitisation over months, narrowing the band over time?",
+    "Does mianserin's alpha-2 potency shift its safe band lower than mirtazapine's?"
+  ],
+  "differential_notes": "This record is the mechanism that resolves the corpus's contested alpha-2 cluster: the standalone alpha2-adrenoceptor-antagonism record carries the worst-case arm ratings (A-2 T-1 W-2 C-1), while the mirtazapine-class positive ratings (ht2a-antagonist-hypnotic-substitution, multitarget-serotonin-heteroreceptor-antagonism) are valid only inside the band this record defines. Acute and withdrawal gain most from band discipline because the alpha-2 arm is most harmful there; tardive least because the alpha-2 hazard is theoretical; chronic gains via preventing counter-adaptation installation during long-term use.",
+  "provenance": {
+    "created_at": "2026-08-27T22:47:15.221Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "fix-contested-1._6m4yk-5",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:47:15.221Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_alpha2_occupancy_dose_band_separation",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.51,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 10.9,
+    "translational_readiness": 0.5,
+    "discovery_value": 10.4,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+2 C+1 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.51 evid=0.05(mechanistic_inference) contra=0 => composite=10.9 translational=0.5 discovery=10.4"
+  }
+}

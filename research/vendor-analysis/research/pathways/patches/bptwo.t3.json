@@ -1,0 +1,469 @@
+{
+ "patch_version": "1.0",
+ "compound": "BP-TWO-T (oral blend)",
+ "add_nodes": [
+  {
+   "id": "pn_cns_genes",
+   "label": "CNS/hypothalamic gene & neurotrophin expression (GLP-1R↑, ATF4↑, GRIN2A/2B↑, BDNF/NGF restored)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In AD-model rodents tirzepatide restores neurotrophin expression (D-gal/AlCl3 rat) and raises hypothalamic mRNA for GLP-1R, ATF4 and glutamate (NMDA) receptor subunits (APP/PS1 mice). Preclinical only; human CNS expression effects unproven."
+  },
+  {
+   "id": "pn_neuroprotect",
+   "label": "Neuroprotection (↓neuronal apoptosis, ↓neuroinflammation, restored brain glucose metabolism)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0043524",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Converging rodent evidence: tirzepatide suppresses neuroinflammation/apoptosis, improves cerebral glucose utilization and learning/memory. Cellular-process node feeding the (clinically uncertain) neurodegeneration indication."
+  },
+  {
+   "id": "pn_hs",
+   "label": "Hidradenitis suppurativa (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0006633",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Single-center open-label proof-of-concept only; rationale = weight loss + anti-inflammatory effect. No controlled data."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p46",
+   "source": "tzp",
+   "target": "pn_cns_genes",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD-model rodents (D-gal/AlCl3 rat; APP/PS1 mouse)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GLP-1R/GIPR CNS signaling",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "hippocampus/hypothalamus",
+    "citations": [
+     {
+      "id": "PMID:42154338",
+      "title": "Tirzepatide attenuates neurotoxicity by suppressing inflammation, apoptosis and restoring neurotrophin expression in an Alzheimer's disease-like rat model",
+      "year": 2026
+     },
+     {
+      "id": "PMID:39002758",
+      "title": "Tirzepatide shows neuroprotective effects via regulating brain glucose metabolism in APP/PS1 mice",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Fills the expression layer on the CNS side; tirzepatide-specific preclinical data (not class-transfer)."
+  },
+  {
+   "id": "p47",
+   "source": "tzp",
+   "target": "pn_neuroprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "AD/neurodegeneration rodent models",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "anti-apoptotic / anti-neuroinflammatory / cerebral glucose-metabolism pathways",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "in vivo CNS + ex vivo",
+    "citations": [
+     {
+      "id": "PMID:42154338",
+      "title": "Tirzepatide attenuates neurotoxicity by suppressing inflammation, apoptosis and restoring neurotrophin expression in an Alzheimer's disease-like rat model",
+      "year": 2026
+     },
+     {
+      "id": "PMID:38287296",
+      "title": "Tirzepatide prevents neurodegeneration through multiple molecular pathways",
+      "year": 2024
+     },
+     {
+      "id": "PMID:39002758",
+      "title": "Tirzepatide shows neuroprotective effects via regulating brain glucose metabolism in APP/PS1 mice",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Three independent tirzepatide-specific animal studies converge on neuroprotection."
+  },
+  {
+   "id": "p48",
+   "source": "pn_cns_genes",
+   "target": "pn_neuroprotect",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "CNS",
+    "citations": [
+     {
+      "id": "PMID:42154338",
+      "title": "Tirzepatide attenuates neurotoxicity by suppressing inflammation, apoptosis and restoring neurotrophin expression in an Alzheimer's disease-like rat model",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restored neurotrophin/synaptic-gene expression mediates neuronal survival."
+  },
+  {
+   "id": "p49",
+   "source": "pn_neuroprotect",
+   "target": "pn_neurodegen",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical AD models; human efficacy unproven (class Phase 3 negative)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "AD behavioral/pathology models",
+    "citations": [
+     {
+      "id": "PMID:38287296",
+      "title": "Tirzepatide prevents neurodegeneration through multiple molecular pathways",
+      "year": 2024
+     },
+     {
+      "id": "PMID:42154338",
+      "title": "Tirzepatide attenuates neurotoxicity by suppressing inflammation, apoptosis and restoring neurotrophin expression in an Alzheimer's disease-like rat model",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical arm only; clinical translation remains uncertain (see pn_neurodegen note and p34)."
+  },
+  {
+   "id": "p50",
+   "source": "pn_inflammation",
+   "target": "pn_hs",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "moderate-severe HS; open-label",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "weight loss + systemic anti-inflammatory effect",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "single-center open-label proof-of-concept",
+    "citations": [
+     {
+      "id": "PMID:41329144",
+      "title": "An Open-Label, Single-Center Proof of Concept Study Evaluating the Efficacy and Safety of Tirzepatide for Moderate to Severe Hidradenitis Suppurativa",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Graded E2 (small uncontrolled human study ceiling); hypothesis-generating only."
+  },
+  {
+   "id": "p51",
+   "source": "alpha",
+   "target": "hypo_ae",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "induced hypoglycemia (hypoglycemic clamp), T2D",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "preserved glucose-dependent glucagon counterregulation",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "hyperinsulinemic-hypoglycemic clamp",
+    "citations": [
+     {
+      "id": "PMID:40964167",
+      "title": "Counterregulatory response to hypoglycemia during a hypoglycemic clamp in people with type 2 diabetes treated with tirzepatide",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct human mechanistic confirmation that counterregulatory glucagon rises normally during hypoglycemia on tirzepatide — explains the low intrinsic hypoglycemia risk (glucagon suppression is glucose-dependent, not absolute)."
+  },
+  {
+   "id": "p52",
+   "source": "tzp",
+   "target": "pn_ckd",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "liraglutide / retatrutide",
+    "note": "comparative db/db mouse study"
+   },
+   "condition": {
+    "applies_when": "db/db diabetic nephropathy model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduced glomerular injury / metabolic improvement",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "db/db kidney",
+    "citations": [
+     {
+      "id": "PMID:39212900",
+      "title": "Comparison of the effects of Liraglutide, Tirzepatide, and Retatrutide on diabetic kidney disease in db/db mice",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical animal support paralleling the human pre-specified/post hoc kidney data in p33."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p34",
+   "field": "evidence.citations",
+   "from": "observational cohort + class Phase 3 (dementia emulation + oral semaglutide EVOKE)",
+   "to": "Add JAMA Netw Open neurodegeneration/stroke cohort",
+   "reason": "A large comparative cohort specifically includes tirzepatide (vs other antidiabetic drugs) for neurodegeneration and stroke outcomes, strengthening the observational human arm; sign kept 0 because class Phase 3 trials (AD/PD) remain negative.",
+   "citations": [
+    {
+     "id": "PMID:40663350",
+     "title": "Neurodegeneration and Stroke After Semaglutide and Tirzepatide in Patients With Diabetes and Obesity",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "pn_neurodegen",
+   "field": "notes",
+   "from": "Strong preclinical + observational (tirzepatide dementia HR 0.69 vs semaglutide) BUT class Phase 3 trials NEGATIVE (EVOKE/EVOKE+ oral semaglutide in AD; Exenatide-PD3 in PD). No tirzepatide trial registered.",
+   "to": "Tirzepatide-SPECIFIC preclinical neuroprotection now documented (restored neurotrophin expression, reduced neuroinflammation/apoptosis, improved brain glucose metabolism in AD rodent models) plus supportive observational human cohorts (lower dementia/neurodegeneration and stroke). Class Phase 3 AD/PD trials nonetheless NEGATIVE; no dedicated tirzepatide neurodegeneration RCT. Net clinical status remains uncertain.",
+   "reason": "Three tirzepatide-specific animal studies and an additional human cohort upgrade the evidence base from 'class-level only' to 'tirzepatide-specific preclinical + observational', while the clinical conclusion is unchanged.",
+   "citations": [
+    {
+     "id": "PMID:42154338",
+     "title": "Tirzepatide attenuates neurotoxicity by suppressing inflammation, apoptosis and restoring neurotrophin expression in an Alzheimer's disease-like rat model",
+     "year": 2026
+    },
+    {
+     "id": "PMID:38287296",
+     "title": "Tirzepatide prevents neurodegeneration through multiple molecular pathways",
+     "year": 2024
+    },
+    {
+     "id": "PMID:40663350",
+     "title": "Neurodegeneration and Stroke After Semaglutide and Tirzepatide in Patients With Diabetes and Obesity",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p28",
+   "field": "evidence.citations",
+   "from": "narrative review + SURPASS-4 trial",
+   "to": "Add primary trial lipid/metabolite substudy",
+   "reason": "A dedicated randomized trial substudy quantified tirzepatide's effects on lipid and metabolite profiles vs dulaglutide, providing primary (E1) support for the lipid phenotype beyond a review.",
+   "citations": [
+    {
+     "id": "PMID:34608929",
+     "title": "Effects of Tirzepatide, a Dual GIP and GLP-1 Receptor Agonist, on Lipid and Metabolite Profiles in Subjects With Type 2 Diabetes",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "p35",
+   "field": "notes",
+   "from": "Signal not statistically significant in meta-analyses.",
+   "to": "Signal not statistically significant in meta-analyses; a published case report documents tirzepatide-associated acute pancreatitis (direct causality anecdote, does not alter the pooled grade).",
+   "reason": "Add a human case report as supporting context for the existing pancreatitis edge without upgrading its grade.",
+   "citations": [
+    {
+     "id": "PMID:39834977",
+     "title": "Acute Pancreatitis Caused by Tirzepatide",
+     "year": 2024
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "42154338",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific AD-like rat model (E3): supports CNS gene/neurotrophin expression (p46), neuroprotection (p47/p48) and preclinical neurodegeneration branch (p49); informs pn_neurodegen note."
+  },
+  {
+   "pmid": "39002758",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide in APP/PS1 mice (E3): directly supports hypothalamic expression changes (GLP-1R, ATF4, glutamate-receptor subunits) and brain-glucose-metabolism neuroprotection (p46/p47)."
+  },
+  {
+   "pmid": "38287296",
+   "used": true,
+   "access": "title_only",
+   "reason": "Tirzepatide neurodegeneration-prevention mechanism study (E3): supports neuroprotection cellular process and the preclinical treats-neurodegeneration edge (p47/p49)."
+  },
+  {
+   "pmid": "41329144",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "New investigational indication (hidradenitis suppurativa). Graded E2 (small uncontrolled open-label human study ceiling); new node pn_hs + edge p50."
+  },
+  {
+   "pmid": "39834977",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Single human case report of tirzepatide-induced acute pancreatitis: added as supporting context to existing pancreatitis edge (p35 revise); does not change the pooled E2 grade."
+  },
+  {
+   "pmid": "34608929",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized trial substudy of lipid/metabolite profiles vs dulaglutide (E1): primary-source citation added to the lipid phenotype edge (p28 revise)."
+  },
+  {
+   "pmid": "40964167",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human hypoglycemic-clamp mechanistic study (E2): preserved glucagon counterregulation; new edge p51 explaining low hypoglycemia risk."
+  },
+  {
+   "pmid": "37840407",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Primary effect is that of CRB-913 (a CB1 inverse agonist, a different compound); tirzepatide appears only as a combination comparator and the finding does not establish a tirzepatide-intrinsic mechanism. Per transfer rule, rejected."
+  },
+  {
+   "pmid": "40663350",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Comparative human cohort including tirzepatide for neurodegeneration/stroke (observational, E3): strengthens observational arm of pn_neurodegen (p34 + node note revise)."
+  },
+  {
+   "pmid": "42303274",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Post hoc subgroup efficacy analysis in adults ≥65 (SURMOUNT/SUMMIT): confirmatory of existing weight-loss/cardiometabolic edges; introduces no new mechanism, target, or adverse effect, so no edge added."
+  },
+  {
+   "pmid": "42436850",
+   "used": false,
+   "access": "title_only",
+   "reason": "Patient-experience/initiation-reasons survey: non-mechanistic, non-outcome qualitative data; supports no edge."
+  },
+  {
+   "pmid": "39212900",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Comparative db/db mouse diabetic-kidney-disease study (E3): tirzepatide-specific preclinical renal protection; new parallel edge p52 alongside human kidney data (p33)."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Reconciliation with prior searched_not_found entries",
+   "detail": "None of these 12 papers contradict the turn-2 negatives (no extrapyramidal/motor signal; no direct monoamine-transporter/receptor off-target affinity; no CYP metabolism; no oral tirzepatide product; no BP-TWO-T codename in Russian/Eastern-European bioregulator literature; no compound-specific in-silico docking for the codename). They do upgrade the neurodegeneration branch from class-level to tirzepatide-specific preclinical + observational, corrected in the pn_neurodegen node note."
+  },
+  {
+   "topic": "Compound-identity (BP-TWO-T) in this batch",
+   "detail": "All 12 papers concern tirzepatide (or, for PMID:37840407, CRB-913 plus tirzepatide). None reference 'BP-TWO-T', 'BioPep oral-peptide capsule', an oral tirzepatide blend, or verify the vendor identity/route; the E0 identity caveat and oral-route implausibility warning are unchanged."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

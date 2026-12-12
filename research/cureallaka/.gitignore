@@ -1,0 +1,71 @@
+# Raw patient data — large files + privacy, never commit.
+# data/manifest.md IS tracked: it documents the corpus in aggregate, no patient content.
+/data/raw/
+/data/processed/
+# Legacy locations, before the move under data/raw/ — kept so an old working copy
+# cannot accidentally commit them.
+/facebook/
+/reddit/
+
+/junk/
+/private/
+
+
+# Session launch configuration for coding agents — machine-local, not project content.
+/.claude/
+
+# Resolver network cache (response bodies from PubMed/UniProt/etc). Gitignored so
+# re-runs cost zero requests (COMMON_RULES: cache every response; never commit them).
+/swarm/.cache/
+
+# Handoff scratch (throwaway verification scripts, dry-run copies). Never tracked.
+/.handoff-scratch/
+
+# Annotation kit: rendered patient text + the adjudication CSVs themselves.
+# The tracked summaries under annotation/adjudications/ carry counts only.
+/annotation/kit/
+/annotation/adjudications/private/
+# QA panel per-seat inputs/outputs may carry row text; only registrations/ is tracked.
+/annotation/qa_panel/work/
+
+# Lab harness cache/scratch (schema selftest sandboxes, pdftext index). Copied
+# from aka with the fold-in; see lab/README.md.
+/.lab/
+
+# Observatory internal lane: working-set-derived (HYPOTHESIS-LANE). Counts only, but
+# never committed — see product/observatory/README.md. product/build/public/ IS tracked.
+/product/build/internal/
+
+# Quarantine scratch for one-off PowerShell helpers used by the 2026-09-21 work package.
+/swarm/_scratch-ps/
+
+# Literature PDFs — copyrighted journal articles, keep local until cleared
+/literature/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+*.key
+
+# Runner console logs. The canonical, content-free run record is
+# pipeline/extract/runs/<date>_calibration*.json, which IS tracked; these are
+# just the tee'd stdout of a long pass (user hashes and per-call statuses).
+*.log
+
+/discovery/schema/.cache/
+/discovery/schema/work/

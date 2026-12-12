@@ -1,0 +1,65 @@
+{
+  "schema": "mechmap/va/v3",
+  "spec": "SPEC.md §8 V-A and §17 (v1.3); registry/review-p2b-2026-10-05.json P2B-D1, P2B-D2",
+  "status": "DRAFT (P2c)",
+  "supersedes": "va-v2.json for calibration and R1-SIGNOR (R2 is GATED; its frames are not re-drawn)",
+  "prompt": "prompts/statement-check-v3.txt",
+  "arbiter_addendum": "prompts/arbiter-addendum-v1.txt",
+  "seats": "seats-v1.json as registered",
+  "load_bearing": false,
+  "fresh_papers_only": "no PMID judged by any earlier panel (P2 or P2b, calibration or V-A) enters calibration v3 or the R1-SIGNOR frame",
+  "site_equivalents": {
+    "peptide": "SIGNOR's SEQUENCE field (upper-cased) when the statement comes from a SIGNOR row that has one; otherwise the 15 residues centred on the site in the protein's canonical human sequence",
+    "search": "every human isoform of the protein and the reviewed mouse and rat entries for the same gene: positions where the peptide occurs exactly, or with at most 2 mismatches and the same centre residue",
+    "render": "site <r><n> (also <r><m> in <isoform or species>, ...), listing every position found",
+    "unmappable": "a peptide found nowhere: the statement is quarantined SITE_UNVERIFIED and never drawn",
+    "verified_2026_10_05": [
+      "GRIN2B Y1474 (human canonical Q13224): the same peptide is at Y1472 in mouse Q01097",
+      "PDE10A T15 (SIGNOR row, PMID 20610737): SIGNOR's peptide is not at position 15 of the canonical Q9Y233 but at T15 of isoform Q9Y233-1"
+    ]
+  },
+  "text_slot": "as va-v2.json text_slot",
+  "calibration": {
+    "seed": 20261029,
+    "frame": "va-v2.json calibration frame, minus fresh_papers_only",
+    "pos": 24,
+    "neg_per_type": 6,
+    "types": [
+      "DIR",
+      "ENT",
+      "SIGN",
+      "SITE"
+    ],
+    "corruptions": {
+      "DIR": "as va-v1.json",
+      "ENT": "as va-v1.json",
+      "SIGN": "as va-v1.json",
+      "SITE": "replace the site with another residue of the same type on the same protein whose position is neither in the site's equivalents list nor written in the text; equivalents recomputed for the new site"
+    },
+    "minimum_distinct_pmids": 48,
+    "on_shortfall": "UNDERPOWERED, reported; never filled from another source",
+    "bars": {
+      "TF1_pos_cleared_min": 0.8,
+      "TF2_neg_not_cleared_min": 0.9,
+      "per_type_min_fraction": 0.6667
+    }
+  },
+  "frames": [
+    {
+      "id": "R1-SIGNOR",
+      "route": "R1",
+      "population": "admitted SIGNOR statements of store v3 (SIGNOR's full human dataset), minus fresh_papers_only and calibration v3's PMIDs",
+      "n": 100
+    }
+  ],
+  "draw": {
+    "seed": 20261031,
+    "method": "as va-v2.json"
+  },
+  "panel_shuffle_seed": 20261030,
+  "precision": "as va-v2.json",
+  "interval": "Wilson 95%",
+  "floor": "thresholds-v1.json R1 0.90, unchanged",
+  "outcome": "R1-SIGNOR TRAVERSE when the point estimate is at or above 0.90 and calibration v3 passes; otherwise GATED (routes-v2.json)",
+  "cap_usd": 5
+}

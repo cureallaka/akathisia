@@ -1,0 +1,147 @@
+{
+ "patch_version": "1.0",
+ "compound": "PP30",
+ "revise": [
+  {
+   "target": "e_act_bulge",
+   "field": "condition.applies_when",
+   "from": "telogen follicles",
+   "to": "mouse in vivo / murine ex vivo, telogen follicles (pro-anagen branch)",
+   "reason": "Make the murine pro-growth branch explicitly species-scoped so it is disjoint from the human ex vivo arrest branch (e_mpc_isr etc.).",
+   "citations": [
+    {
+     "id": null,
+     "title": "Inhibition of pyruvate oxidation as a versatile stimulator of the hair cycle in models of alopecia",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e_bulge_anagen",
+   "field": "condition.applies_when",
+   "from": "refractory/telogen follicles",
+   "to": "mouse in vivo, telogen/refractory follicles (pro-anagen branch; contrast human ex vivo arrest)",
+   "reason": "Disambiguate from the human ex vivo proliferative-arrest finding so the two opposite hair-cycle outcomes are separated by model/species rather than contradicting each other.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Inhibition of pyruvate oxidation as a versatile stimulator of the hair cycle in models of alopecia",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e_mpc_isr",
+   "field": "condition.applies_when",
+   "from": "human anagen VI scalp follicles ex vivo, UK-5099 48 h",
+   "to": "human anagen VI scalp follicle organ culture ex vivo, UK-5099 ~48 h (anti-growth/arrest branch)",
+   "reason": "Label the human counter-branch explicitly so the species/model split with the murine pro-anagen branch is unambiguous.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Activation of the integrated stress response in human hair follicles",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p6",
+   "field": "condition.applies_when",
+   "from": "hepatocytes",
+   "to": "hepatocytes / peripheral metabolic tissue (mTOR up)",
+   "reason": "Clarify tissue so this does not contradict the CNS branch where mTOR is reduced (p24).",
+   "citations": [
+    {
+     "id": "PMID:36801448",
+     "title": "Mitochondrial Pyruvate Carrier Inhibition Initiates Metabolic Crosstalk to Stimulate Branched Chain Amino Acid Catabolism",
+     "year": 2023
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_pp30_placeholder",
+   "e_pp30_class",
+   "e_class_mpc",
+   "e_mpc_pyr",
+   "e_pyr_ldha",
+   "e_ldha_lac",
+   "e_lac_activation",
+   "e_act_bulge",
+   "e_bulge_anagen",
+   "e_anagen_hair"
+  ],
+  "secondary": [
+   "e_pp405_class",
+   "e_uk5099_class",
+   "e_sipi_class",
+   "e_mpc_isr",
+   "e_isr_atf4",
+   "e_atf4_arrest",
+   "e_arrest_dystrophic",
+   "p1",
+   "p3",
+   "p4",
+   "p5",
+   "p7",
+   "p8",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p27",
+   "p32",
+   "p33"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_act_bulge",
+    "e_bulge_anagen",
+    "e_anagen_hair",
+    "e_mpc_isr",
+    "e_isr_atf4",
+    "e_atf4_arrest",
+    "e_arrest_dystrophic",
+    "p32",
+    "p33"
+   ],
+   "resolution": "Central species/model contradiction: MPC inhibition is PRO-growth (HFSC activation → anagen → regrowth) in mouse in vivo and murine ex vivo models, but ANTI-growth (ISR/ATF4 → proliferative arrest; pro-anagen FGF/IGF/WNT genes down-regulated) in human anagen-VI scalp-follicle ex vivo organ culture. Not reconciled to a single sign — kept as two parallel branches now explicitly disjoint on condition.applies_when (murine model vs human ex vivo). Both retained because this discordance is the single most important uncertainty for a human topical MPC-inhibitor; neither branch is strong enough (mouse E3 vs human E4) to retract the other."
+  },
+  {
+   "edges": [
+    "p6",
+    "p24"
+   ],
+   "resolution": "mTOR direction conflict resolved by tissue: AMPK→mTOR is UP in hepatocytes/peripheral metabolic tissue (p6), whereas mTOR activity is REDUCED in the 6-OHDA nigral/CNS Parkinson model (p24, via field). Separated by condition.applies_when (hepatic/peripheral vs CNS); no sign change, both E-grades unchanged."
+  },
+  {
+   "edges": [
+    "p3",
+    "p18"
+   ],
+   "resolution": "Glucose-handling conflict resolved by site, not a true contradiction: net systemic effect is glucose LOWERING via reduced hepatic gluconeogenesis (p3, E1 human), while direct β-cell MPC inhibition can SUPPRESS glucose-stimulated insulin secretion (p18, E4) and partially oppose it. Kept both; conditions already disjoint (systemic hepatic vs pancreatic β-cell). Human RCT (p3) dominates the observed clinical phenotype."
+  },
+  {
+   "edges": [
+    "p30",
+    "p31",
+    "p19",
+    "p20"
+   ],
+   "resolution": "No sign conflict but consolidated as the systemic adverse ceiling: MPC inactivation de-represses NLRP3/gout (p30/p31, mouse) and impairs myocardium (p19/p20, mouse I/R and cardiac KO). All scoped to systemic exposure; retained (p19/p20 secondary as the dominant safety limit, p30/p31 minor) and explicitly not applicable to the intended low-concentration topical route without PK evidence."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

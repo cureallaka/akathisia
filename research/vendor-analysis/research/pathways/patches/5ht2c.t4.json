@@ -1,0 +1,145 @@
+{
+ "patch_version": "1.0",
+ "compound": "5-HT2C receptor antagonist (mechanism class)",
+ "revise": [
+  {
+   "target": "e_agom_antidep",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "monotherapy for major depressive disorder (approved indication)",
+   "reason": "Make this edge disjoint from p26 (negative SSRI/SNRI-adjunct RCT, sign 0). Monotherapy agomelatine has positive E1 efficacy; adjunctive use does not. Separating by condition resolves the apparent same-target/same-phenotype disagreement without a sign change.",
+   "citations": [
+    {
+     "id": "PMID:20577266",
+     "title": "Agomelatine, the First Melatonergic Antidepressant: Discovery, Characterization and Development",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "p4",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "proximal HPA activation arm (CRH to ACTH); distinct from the distal corticosterone endpoint in p5",
+   "reason": "Make the HPA-drive edges (p3/p4, sign +1) disjoint from p5 (SB-242084 fails to block corticosterone, sign 0). The two describe different endpoints along the axis (proximal CRH/ACTH vs distal, 5-HT2A-dominated corticosterone), not a true contradiction.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Serotonergic Stimulation of Corticotropin-Releasing Hormone and Pro-Opiomelanocortin Gene Expression",
+     "year": 2002
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_bind_class",
+   "e_htr2c_da",
+   "e_da_nac",
+   "e_da_dms",
+   "e_nac_motiv",
+   "e_dms_motiv",
+   "e_motiv_apathy",
+   "e_motiv_antidep",
+   "e_htr2c_arc",
+   "e_arc_appetite",
+   "e_class_appetite",
+   "e_appetite_weight",
+   "e_agom_antidep",
+   "e_ex4",
+   "p9",
+   "p22",
+   "p36",
+   "p27"
+  ],
+  "secondary": [
+   "e_ex1",
+   "e_ex2",
+   "e_ex3",
+   "e_bind_sb242084",
+   "e_bind_rs102221",
+   "e_bind_sb206553",
+   "e_bind_agom",
+   "e_htr2c_gq",
+   "e_gq_plc",
+   "e_off_sb206553_2b",
+   "e_off_agom_2b",
+   "e_off_sb242084_2a",
+   "e_off_agom_mt",
+   "e_htr2c_ne",
+   "e_da_pfc",
+   "e_htr2c_pomc",
+   "e_pomc_appetite",
+   "e_htr2c_anxiolytic",
+   "e_da_reward",
+   "p3",
+   "p4",
+   "p5",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p18",
+   "p23",
+   "p26",
+   "p28",
+   "p29",
+   "p31",
+   "p32",
+   "p37",
+   "p38",
+   "p40",
+   "p42",
+   "p43",
+   "p25"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_agom_antidep",
+    "p26"
+   ],
+   "resolution": "Opposite effect on antidepressant endpoint for the same agomelatine node, separated by route of use: monotherapy for MDD is efficacious (E1, regulatory approval), whereas adjunct-to-SSRI/SNRI was null (E1 RCT, n=123, sign 0). Both retained with disjoint condition.applies_when; no sign change."
+  },
+  {
+   "edges": [
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "resolution": "5-HT2C drives the proximal HPA arm (htr2c to PVN-CRH to ACTH, sign +1, p3/p4), but SB-242084 does not block agonist-induced corticosterone (sign 0, p5) because the distal glucocorticoid output is 5-HT2A-dominated. Separated by endpoint (proximal CRH/ACTH vs distal corticosterone); both signs correct, no retraction."
+  },
+  {
+   "edges": [
+    "p7",
+    "p8"
+   ],
+   "resolution": "Opposite signs on oxytocin reconciled by disjoint mechanisms already encoded in condition.applies_when: raphe-driven 5-HT-stimulated OT release is 5-HT2C-facilitatory (blockade reduces, +1 pathway, p7), whereas the OTR/5-HT2C heterocomplex suppresses OTR-Gq signaling so blockade restores it (-1, p8). Both retained (minor)."
+  },
+  {
+   "edges": [
+    "p42",
+    "p43",
+    "p39",
+    "p41"
+   ],
+   "resolution": "Nociception is bidirectional by site. Blocking supraspinal (LC/PAG) and spinal descending-analgesic 5-HT2C is pronociceptive (p42, supported by p38/p39/p40/p41 analgesic-tone edges); blocking peripheral nociceptor or REM-deprivation-sensitized 5-HT2C is antinociceptive (p43). Kept as parallel branches with disjoint conditions rather than a single averaged edge."
+  },
+  {
+   "edges": [
+    "p16",
+    "p17",
+    "p18",
+    "p19"
+   ],
+   "resolution": "Chronic-dosing receptor regulation runs in opposite directions depending on ligand efficacy class: in-vivo chronic neutral-antagonist exposure paradoxically downregulates 5-HT2C (p16/p17, feedback -1), while prolonged inverse-agonist (SB-206553) exposure increases surface receptor/resensitization (p18/p19, feedback +1, and explicitly blocked by neutral SB-242084). Separated by ligand class/system; both retained."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

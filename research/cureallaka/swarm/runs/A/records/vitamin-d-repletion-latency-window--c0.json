@@ -1,0 +1,117 @@
+{
+  "id": "vitamin-d-repletion-latency-window#c0",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "vitamin-d-repletion-latency-window#c0",
+    "slug": "vitamin-d-repletion-latency-window",
+    "verdict": "FALSIFIED",
+    "severity": "minor",
+    "polarity": "NULL_RESULT",
+    "evidence_id": "10.1007/s11325-018-1751-2",
+    "experiment_needed": "Conduct a placebo-controlled trial in the actual target syndrome, documenting deficiency correction and measuring symptoms serially through at least 16 weeks. Prespecify whether treatment response tracks biochemical correction rather than elapsed time alone.",
+    "also_in": [],
+    "stratum": "FALSIFIED"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Sail Research",
+      "prompt_tokens": 1525,
+      "completion_tokens": 1444,
+      "reasoning_tokens": 17,
+      "billed_usd": 0.000918129,
+      "router_estimate_usd": 0.00095075,
+      "content_chars": 6832,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000918,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Vitamin D deficiency contributes to akathisia severity through a direct neuronal mechanism — intracellular 1,25-dihydroxyvitamin D in striatal neurons modulating gene expression relevant to dopamine signalling — so symptom improvement begins only once serum 25(OH)D crosses a functional threshold, regardless of how long repletion has been running.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Explains why the repletion-latency window was falsified: if the falsified model predicted a fixed time window, a threshold-based biochemical model predicts response keyed to achieved 25(OH)D, not elapsed time. It also explains why deficiency-correction trials in other syndromes show delayed-looking responses — the delay is the time to reach threshold, not a maturation process.",
+        "fails_to_explain": "Partial: it says nothing about the temporal signature of akathisia (onset after antipsychotic initiation, persistence, dechallenge behaviour), and it offers no account of why the subjective urge and motor restlessness can dissociate in the same patient.",
+        "kills": "Symptom improvement that tracks elapsed time and occurs in patients whose 25(OH)D never reaches the functional threshold, or absence of any dose-response relationship between achieved 25(OH)D and symptom change.",
+        "experiment_prediction": "In the trial, responders would be those whose serial 25(OH)D crossed the threshold, with symptom change lagging threshold crossing by a roughly constant interval; placebo and non-correcting patients would show no such pattern, and prespecified biochemical-tracking analysis would be positive.",
+        "incompatible_with": [
+          "M2",
+          "M3",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Vitamin D repletion acts as a slow homeostatic reset: deficiency has allowed a compensatory drift in striatal dopamine tone and basal-ganglia gain, and restoring the substrate lets that drift unwind over weeks. Symptoms improve on a schedule set by plasticity timescales, not by the moment of biochemical correction.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains the multi-week latency of improvement despite rapid serum correction — the falsified pathway's core observation, recast as plasticity timescale rather than a fixed window. It also explains why akathisia persists after the drug is stopped in some patients: the compensatory state, not the drug, is what must unwind.",
+        "fails_to_explain": "Partial: it does not explain the subjective urge component except indirectly, and it predicts improvement should occur in deficient patients regardless of which syndrome the deficiency sits in, which the syndrome-specific framing of the trial does not obviously require.",
+        "kills": "Symptom change that tracks achieved 25(OH)D rather than time-since-repletion, or improvement beginning within days of correction — faster than any plausible plasticity timescale.",
+        "experiment_prediction": "Symptom trajectories would correlate with weeks-since-repletion and be similar across patients with different correction speeds; the biochemical-tracking prespecification would be null while a time-based analysis would be positive.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Vitamin D deficiency is a marker, not a mechanism: it indexes reduced outdoor activity, disrupted circadian entrainment, and social withdrawal, and it is the behavioural-circadian cluster — not the vitamin — that modulates akathisia via basal-ganglia motor gating and interoceptive signalling. Repletion appears to help only insofar as the correlated behaviours change.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains the full triad, including dissociation between urge and movement, because the circuit account treats urge as interoceptive prediction error and restlessness as motor-gating failure, which can vary independently. It also explains why akathisia severity fluctuates with activity levels and time of day in ways no vitamin-receptor story predicts.",
+        "fails_to_explain": "It predicts placebo arms with structured behavioural activation should improve as much as repletion arms, which is a strong and possibly false prediction; and it gives no role to any direct vitamin-D biology, which would be falsified if deficiency-correction trials in behaviourally controlled settings still show benefit.",
+        "kills": "Symptom improvement in repleted patients whose activity, light exposure, and circadian markers remain unchanged — benefit dissociated from the behavioural cluster.",
+        "experiment_prediction": "Both arms would improve similarly if the protocol involves any clinical contact or activity encouragement; if the trial is truly inert placebo, neither arm improves and 25(OH)D change predicts nothing beyond its behavioural correlates.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The relevant variable is a network-timing interaction: vitamin D status modulates the phase relationship between circadian rhythm generators and striatal motor rhythm generation, and akathisia is expressed when these oscillators drift out of register. Repletion shifts oscillator phase slowly and non-monotonically, so symptom trajectories follow phase realignment, not serum levels.",
+        "level": "network-timing",
+        "components": [
+          "temporal signature",
+          "motor output"
+        ],
+        "explains": "Explains the diurnal worsening typical of akathisia, the delayed and sometimes biphasic response to interventions, and why the falsified fixed-latency window failed — phase realignment depends on individual oscillator parameters, not a universal window.",
+        "fails_to_explain": "It is weak on the subjective urge as a distinct component, treating it as a readout of motor-oscillator mismatch; and it predicts measurable circadian-phase markers should shift with treatment, which has not been established for this syndrome.",
+        "kills": "Improvement with no accompanying shift in circadian-phase or rest-activity markers, or symptom change that tracks 25(OH)D tightly at all phases of the circadian cycle.",
+        "experiment_prediction": "Serial symptom measures would correlate with rest-activity phase markers rather than with 25(OH)D or elapsed time; the biochemical-tracking prespecification would be null, but a secondary circadian-marker analysis would be positive.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Vitamin D deficiency contributes to akathisia severity through a direct neuronal mechanism — intracellular 1,25-dihydroxyvitamin D in striatal neurons modulating gene expression relevant to dopamine signalling — so symptom improvement begins only once serum 25(OH)D crosses a functional threshold, regardless of how long repletion has been running.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Explains why the repletion-latency window was falsified: if the falsified model predicted a fixed time window, a threshold-based biochemical model predicts response keyed to achieved 25(OH)D, not elapsed time. It also explains why deficiency-correction trials in other syndromes show delayed-looking responses — the delay is the time to reach threshold, not a maturation process.\",\n      \"fails_to_explain\": \"Partial: it says nothing about the temporal signature of akathisia (onset after antipsychotic initiation, persistence, dechallenge behaviour), and it offers no account of why the subjective urge and motor restlessness can dissociate in the same patient.\",\n      \"kills\": \"Symptom improvement that tracks elapsed time and occurs in patients whose 25(OH)D never reaches the functional threshold, or absence of any dose-response relationship between achieved 25(OH)D and symptom change.\",\n      \"experiment_prediction\": \"In the trial, responders would be those whose serial 25(OH)D crossed the threshold, with symptom change lagging threshold crossing by a roughly constant interval; placebo and non-correcting patients would show no such pattern, and prespecified biochemical-tracking analysis would be positive.\",\n      \"incompatible_with\": [\"M2\", \"M3\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Vitamin D repletion acts as a slow homeostatic reset: deficiency has allowed a compensatory drift in striatal dopamine tone and basal-ganglia gain, and restoring the substrate lets that drift unwind over weeks. Symptoms improve on a schedule set by plasticity timescales, not by the moment of biochemical correction.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains the multi-week latency of improvement despite rapid serum correction — the falsified pathway's core observation, recast as plasticity timescale rather than a fixed window. It also explains why akathisia persists after the drug is stopped in some patients: the compensatory state, not the drug, is what must unwind.\",\n      \"fails_to_explain\": \"Partial: it does not explain the subjective urge component except indirectly, and it predicts improvement should occur in deficient patients regardless of which syndrome the deficiency sits in, which the syndrome-specific framing of the trial does not obviously require.\",\n      \"kills\": \"Symptom change that tracks achieved 25(OH)D rather than time-since-repletion, or improvement beginning within days of correction — faster than any plausible plasticity timescale.\",\n      \"experiment_prediction\": \"Symptom trajectories would correlate with weeks-since-repletion and be similar across patients with different correction speeds; the biochemical-tracking prespecification would be null while a time-based analysis would be positive.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Vitamin D deficiency is a marker, not a mechanism: it indexes reduced outdoor activity, disrupted circadian entrainment, and social withdrawal, and it is the behavioural-circadian cluster — not the vitamin — that modulates akathisia via basal-ganglia motor gating and interoceptive signalling. Repletion appears to help only insofar as the correlated behaviours change.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains the full triad, including dissociation between urge and movement, because the circuit account treats urge as interoceptive prediction error and restlessness as motor-gating failure, which can vary independently. It also explains why akathisia severity fluctuates with activity levels and time of day in ways no vitamin-receptor story predicts.\",\n      \"fails_to_explain\": \"It predicts placebo arms with structured behavioural activation should improve as much as repletion arms, which is a strong and possibly false prediction; and it gives no role to any direct vitamin-D biology, which would be falsified if deficiency-correction trials in behaviourally controlled settings still show benefit.\",\n      \"kills\": \"Symptom improvement in repleted patients whose activity, light exposure, and circadian markers remain unchanged — benefit dissociated from the behavioural cluster.\",\n      \"experiment_prediction\": \"Both arms would improve similarly if the protocol involves any clinical contact or activity encouragement; if the trial is truly inert placebo, neither arm improves and 25(OH)D change predicts nothing beyond its behavioural correlates.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The relevant variable is a network-timing interaction: vitamin D status modulates the phase relationship between circadian rhythm generators and striatal motor rhythm generation, and akathisia is expressed when these oscillators drift out of register. Repletion shifts oscillator phase slowly and non-monotonically, so symptom trajectories follow phase realignment, not serum levels.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"temporal signature\", \"motor output\"],\n      \"explains\": \"Explains the diurnal worsening typical of akathisia, the delayed and sometimes biphasic response to interventions, and why the falsified fixed-latency window failed — phase realignment depends on individual oscillator parameters, not a universal window.\",\n      \"fails_to_explain\": \"It is weak on the subjective urge as a distinct component, treating it as a readout of motor-oscillator mismatch; and it predicts measurable circadian-phase markers should shift with treatment, which has not been established for this syndrome.\",\n      \"kills\": \"Improvement with no accompanying shift in circadian-phase or rest-activity markers, or symptom change that tracks 25(OH)D tightly at all phases of the circadian cycle.\",\n      \"experiment_prediction\": \"Serial symptom measures would correlate with rest-activity phase markers rather than with 25(OH)D or elapsed time; the biochemical-tracking prespecification would be null, but a secondary circadian-marker analysis would be positive.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:12:23.863Z"
+}

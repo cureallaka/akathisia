@@ -1,0 +1,588 @@
+{
+ "patch_version": "1.0",
+ "compound": "(S,S)-CE-158 (sulfate salt)",
+ "add_nodes": [
+  {
+   "id": "pn_sigma1",
+   "label": "Sigma-1 receptor (SIGMAR1) — hypothesized class off-target",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q99720",
+   "xrefs": {
+    "HGNC": "SIGMAR1",
+    "GtoPdb": "sigma-1 receptor"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Several atypical/modafinil-based DAT inhibitors (rimcazole, JJC8-016, JJC8-091) show sigma-1 affinity near their DAT affinity (PMID:28266501, PMID:38444104), and sigma-1 modulates DAT conformation/cocaine binding (PMID:28495886). CE-158's thiazole series is reported as highly DAT-selective, so sigma-1 activity is plausible but UNquantified for CE-158 — hypothesized only."
+  },
+  {
+   "id": "pn_th_up",
+   "label": "Tyrosine hydroxylase (TH) expression ↑ (hypothalamic neuroendocrine DA neurons)",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:11782",
+   "xrefs": {
+    "UniProt": "P07101"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Compensatory TH mRNA up-regulation in hypothalamus observed after DAT blockade (cocaine/mazindol); extrapolated to CE-158 as a DAT blocker, not directly measured."
+  },
+  {
+   "id": "pn_prl_down",
+   "label": "Serum prolactin ↓ (neuroendocrine)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "DAT blockade raises tuberoinfundibular DA reaching pituitary lactotrophs, suppressing PRL secretion and PRL gene expression (shown for cocaine/mazindol). Direction is DECREASED prolactin (opposite of D2-antagonist antipsychotics). Not tested for CE-158."
+  },
+  {
+   "id": "pn_wake",
+   "label": "Wakefulness / arousal ↑",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Parent modafinil and DAT/DA signalling are wake-promoting (eugeroic); D1-like activation enhances cortical arousal. CE-158 was never tested in sleep/EEG paradigms, so arousal effect is inferred from class."
+  },
+  {
+   "id": "pn_insomnia",
+   "label": "Insomnia / sleep disruption (potential adverse)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10022437",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Dopaminergic/DA-NE reuptake inhibitors (bupropion, modafinil) commonly cause insomnia; inferred liability for a wake-promoting DAT inhibitor. No human data for CE-158."
+  },
+  {
+   "id": "pn_cardio",
+   "label": "Cardiovascular stimulation (tachycardia/hypertension/possible QT) — potential adverse",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10007515",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Modafinil-class monoamine enhancers cause tachycardia, hypertension, palpitations, tremor; aryl-thiazole DAT-inhibitor chemotypes additionally show hERG (KCNH2) activity in the low-µM range (PMID:42720470), implying possible QT liability. No CE-158 cardiovascular/hERG data exist — fully inferred."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n1",
+   "target": "pn_sigma1",
+   "type": "binds",
+   "sign": 0,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "DAT",
+    "note": "unquantified for CE-158"
+   },
+   "condition": {
+    "applies_when": "hypothesized",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "none",
+    "system": "class analogy (atypical DAT inhibitors with sigma affinity)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Hypothesized from class (rimcazole, JJC8-016/091, benztropine analogs bind sigma near DAT). CE-158 thiazole series reported DAT-selective; sigma engagement neither confirmed nor excluded."
+  },
+  {
+   "id": "p2",
+   "source": "n8",
+   "target": "pn_prl_down",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "DAT blockade at median eminence",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "tuberoinfundibular DA → anterior pituitary lactotroph D2 receptor",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo DAT blockade (cocaine/mazindol), PRL + PRL mRNA",
+    "citations": [
+     {
+      "id": "PMID:10614659",
+      "title": "Dopamine Transporters Participate in the Physiological Regulation of Prolactin",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class effect of DAT blockade (↓PRL secretion and ↓PRL gene expression). Applied to CE-158 by shared DAT-inhibition mechanism; not directly tested for CE-158."
+  },
+  {
+   "id": "p3",
+   "source": "n8",
+   "target": "pn_th_up",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "DAT blockade",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "hypothalamic neuroendocrine DA neurons",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "hypothalamic TH mRNA after DAT blockade",
+    "citations": [
+     {
+      "id": "PMID:10614659",
+      "title": "Dopamine Transporters Participate in the Physiological Regulation of Prolactin",
+      "year": 2000
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compensatory TH up-regulation reported with DAT blockers; directly addresses expression-level gap but not demonstrated for CE-158 specifically."
+  },
+  {
+   "id": "p4",
+   "source": "n1",
+   "target": "pn_wake",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "systemic dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "raised DA → D1-like cortical arousal / wake-promotion",
+   "evidence": {
+    "grade": "E6",
+    "species": "none",
+    "system": "class inference (modafinil eugeroic activity)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Parent modafinil is an approved wake-promoting agent; CE-158 not tested in sleep/wake paradigms, so arousal is inferred from mechanism class (see Daubner et al. 2020; Szynkarek et al. 2026 on dopaminergic wake promotion)."
+  },
+  {
+   "id": "p5",
+   "source": "pn_wake",
+   "target": "pn_insomnia",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "wake-promoting tone",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "none",
+    "system": "class inference (DRI/DA-NE reuptake inhibitor insomnia)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Insomnia is a recognised adverse effect of dopaminergic/DA-NE reuptake inhibitors (e.g., bupropion; Doufas et al. 2017 meta-analysis). Inferred for CE-158."
+  },
+  {
+   "id": "p6",
+   "source": "n8",
+   "target": "pn_cardio",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "supratherapeutic / peripheral exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "peripheral sympathomimetic DA/NE tone; possible hERG block",
+   "evidence": {
+    "grade": "E6",
+    "species": "none",
+    "system": "class inference (modafinil-class CV effects; aryl-thiazole hERG liability)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tachycardia/hypertension are typical of modafinil-class agents; the aryl-thiazole DAT-inhibitor chemotype shows low-µM hERG activity (Camacho-Hernandez et al. 2026, PMID:42720470), raising theoretical QT concern. No CE-158 cardiac data."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n29",
+   "field": "label",
+   "from": "Hyperlocomotion (high dose)",
+   "to": "Increased locomotor / exploratory activity (10 mg/kg)",
+   "reason": "The '5–20 mg/kg hyperlocomotion' range and its supporting citation could not be verified; published CE-158 studies used only 1 and 10 mg/kg, with exploratory/locomotor stimulation documented at 10 mg/kg.",
+   "citations": [
+    {
+     "id": "PMID:37725477",
+     "title": "The Atypical Dopamine Transporter Inhibitor CE-158 Enhances Dopamine Neurotransmission in the Prefrontal Cortex of Male Rats: A Behavioral, Electrophysiological, and Microdialysis Study",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "e31",
+   "field": "evidence",
+   "from": "{grade:E3, citations:[Presynaptic Gq-coupled receptors drive biphasic dopamine transporter trafficking..., 2023]}",
+   "to": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "open-field/locomotor activity",
+    "citations": [
+     {
+      "id": "PMID:37725477",
+      "title": "The Atypical Dopamine Transporter Inhibitor CE-158 Enhances Dopamine Neurotransmission in the Prefrontal Cortex of Male Rats: A Behavioral, Electrophysiological, and Microdialysis Study",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "reason": "Original citation ('Presynaptic Gq-coupled receptors drive biphasic dopamine transporter trafficking...') could not be retrieved and appears unverifiable; re-attributed to the Sagheddu 2023 CE-158 study, which documents locomotor/exploratory stimulation.",
+   "citations": []
+  },
+  {
+   "target": "e31",
+   "field": "condition.dose_threshold",
+   "from": "5 mg/kg",
+   "to": "10 mg/kg",
+   "reason": "Only 1 and 10 mg/kg were tested; stimulation seen at 10 mg/kg.",
+   "citations": [
+    {
+     "id": "PMID:37725477",
+     "title": "The Atypical Dopamine Transporter Inhibitor CE-158 Enhances Dopamine Neurotransmission in the Prefrontal Cortex of Male Rats: A Behavioral, Electrophysiological, and Microdialysis Study",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "e36",
+   "field": "evidence",
+   "from": "{grade:E3, citations:[Presynaptic Gq-coupled receptors drive biphasic dopamine transporter trafficking..., 2023]}",
+   "to": {
+    "grade": "E6",
+    "species": "none",
+    "system": "inverted-U dopaminergic cognition inference",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited paper unverifiable; the high-dose psychostimulant/inverted-U liability is a mechanistic extrapolation, not an animal finding for CE-158.",
+   "citations": []
+  },
+  {
+   "target": "e9",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014; Cortico-striatal circuit ... 2025]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation from D1-like receptor biology",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review/primary titles could not be re-retrieved; D1-like→Gs/Golf→cAMP coupling is a textbook extrapolation never measured for CE-158.",
+   "citations": []
+  },
+  {
+   "target": "e12",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Cortico-striatal circuit ... cAMP/PKA 2025]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (cAMP→PKA)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Citation unverifiable; cAMP→PKA step is inferred, not shown for CE-158.",
+   "citations": []
+  },
+  {
+   "target": "e13",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (PKA→DARPP-32)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e14",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (PKA→ERK)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e16",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (ERK→CREB)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e17",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (CREB→plasticity genes)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e18",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (DARPP-32/PP1→LTP)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e19",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[Dopamine Receptor Signaling in the Forebrain 2014]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic extrapolation (NMDAR→LTP)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Cited review could not be re-retrieved; extrapolated step.",
+   "citations": []
+  },
+  {
+   "target": "e24",
+   "field": "evidence",
+   "from": "{grade:E3, citations:[Cortico-striatal circuit ... 2025]}",
+   "to": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "extrapolation from D1-agonist circuit studies",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Citation unverifiable and effect is extrapolated to CE-158 from generic D1-agonist circuit work.",
+   "citations": []
+  },
+  {
+   "target": "e29",
+   "field": "evidence",
+   "from": "{grade:E3, citations:[Cortico-striatal circuit ... 2025]}",
+   "to": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "extrapolation from D1-agonist circuit studies",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Citation unverifiable; working-memory-capacity circuit link is inferred for CE-158.",
+   "citations": []
+  },
+  {
+   "target": "e37",
+   "field": "evidence",
+   "from": "{grade:E3, citations:[Cortico-striatal circuit ... 2025]}",
+   "to": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "inverted-U dopaminergic cognition inference",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "Citation unverifiable; inverted-U impairment is a class-level hypothesis.",
+   "citations": []
+  },
+  {
+   "target": "e10",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[PMID:17229830]}",
+   "to": {
+    "grade": "E6",
+    "species": "rat",
+    "system": "D1/5→PLC/Ca2+ extrapolation (primary source not re-retrieved)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "PMID:17229830 was not retrievable in this pass; the D1/5→Ca2+ arm is retained as a mechanistic inference rather than a verified CE-158 finding.",
+   "citations": []
+  },
+  {
+   "target": "e15",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[PMID:17229830]}",
+   "to": {
+    "grade": "E6",
+    "species": "rat",
+    "system": "Ca2+→CaMKII/PKC extrapolation (primary source not re-retrieved)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "PMID:17229830 not retrievable in this pass; retained as inference.",
+   "citations": []
+  },
+  {
+   "target": "e20",
+   "field": "evidence",
+   "from": "{grade:E4, citations:[PMID:17229830]}",
+   "to": {
+    "grade": "E6",
+    "species": "rat",
+    "system": "CaMKII/PKC→intrinsic excitability extrapolation (primary source not re-retrieved)",
+    "citations": [],
+    "inferred": true
+   },
+   "reason": "PMID:17229830 not retrievable in this pass; retained as inference.",
+   "citations": []
+  },
+  {
+   "target": "n32",
+   "field": "notes",
+   "from": "Chronic (10-day) dosing: no motor sensitization, no PPI disruption, no working-memory impairment; non-releasing mechanism. Human abuse liability untested.",
+   "to": "Chronic (10-day) dosing: no motor sensitization, no PPI disruption, no working-memory impairment; non-releasing mechanism. Supported further by the close analog (S)-CE-123, which produced only low/transient nucleus accumbens shell DA and did NOT evoke reward-marker 50-kHz ultrasonic vocalizations (PMID:32443397), and by the slow-koff/atypical DAT binding mode that confers low cocaine-like reinforcement. Human abuse liability remains untested.",
+   "reason": "Strengthen the low-abuse node with the analog reward-negative data (50-kHz USV, minimal reward-area DA) found on second pass.",
+   "citations": [
+    {
+     "id": "PMID:32443397",
+     "title": "Neurophysiological and Neurochemical Effects of the Putative Cognitive Enhancer (S)-CE-123 on Mesocorticolimbic Dopamine System",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Soviet / Eastern-European literature on CE-158",
+   "detail": "Searched for CE-158 as a Soviet-lineage nootropic and within the peptide-bioregulator tradition (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology). Found only unrelated Russian peptide reviews (epitalon, Semax; PMID:35456550, and Mavrych 2026). NO Russian/Soviet source mentions CE-158 — reconfirms the catalog 'Soviet nootropic' identity is fabricated; CE-158 is an Austrian (Lubec group) modafinil analog."
+  },
+  {
+   "topic": "D2 autoreceptor / VTA feedback for CE-158",
+   "detail": "Searched autoreceptor and midbrain-firing effects. The close analog (S)-CE-123 and R-modafinil did NOT alter ventral tegmental area DA-cell firing (PMID:32443397); R-modafinil slows DA firing via D2 in other work (PMID:28625719). Autoreceptor-mediated negative feedback on DA release is therefore likely weak for this class, but was not studied for CE-158 — no node added (node cap; hypothesized feedback only)."
+  },
+  {
+   "topic": "Quantitative DAT Ki/IC50 and sigma-1 affinity for CE-158",
+   "detail": "No numeric DAT Ki/IC50 for CE-158 was returned (reported only qualitatively as nanomolar, >30-fold over R-modafinil, no SERT, minimal NET; Figure 1, PMID:34244620). No sigma-1 Ki for CE-158; sigma affinity is documented only for other atypical DAT inhibitors (PMID:28266501, 38444104, 28495886)."
+  },
+  {
+   "topic": "hERG / cardiac ion-channel data for CE-158",
+   "detail": "No direct hERG or cardiovascular data for CE-158. hERG activity (low-µM) is reported only for the related aryl-(biphenyl)methyl-sulfinylmethylthiazole series (PMID:42720470). Cardiovascular liability added as E6-inferred class effect only."
+  },
+  {
+   "topic": "DAT downregulation/trafficking and tolerance with chronic CE-158",
+   "detail": "General DAT endocytosis/recycling mechanisms found (PKC/amphetamine-driven; PMID:23612789, 28847807) and conformational bias of atypical inhibitors (PMID:22043293, 38927116), but no study of CE-158 effects on DAT surface expression. Chronic (10-day) CE-158 showed no behavioral tolerance/sensitization (PMID:37725477), arguing against marked downregulation; not added as a node (cap)."
+  },
+  {
+   "topic": "Human/clinical, trial, pharmacovigilance and toxicology data",
+   "detail": "Searched clinical trials, case reports, label/pharmacovigilance and vendor/forum sources. NONE exist for CE-158 — it is a preclinical research compound with no human exposure, no registered trial, and no regulatory status. No E0 vendor adverse-effect claims were locatable beyond the (incorrect) identity line."
+  },
+  {
+   "topic": "Appetite/weight, anxiety, and compulsivity consequences",
+   "detail": "Mechanistically implied by raised dopaminergic tone (DA/NE reuptake inhibition activates arcuate POMC → appetite suppression/weight loss, and can produce anxiety/nervousness or compulsive behavior; PMID:21-era reviews e.g. Nathan 2011). Identified as hypothesized (E6) consequences but NOT added as nodes/edges to respect the 40-node cap; flagged here for completeness."
+  },
+  {
+   "topic": "Active metabolites of CE-158",
+   "detail": "No characterized active metabolite found. CNS-distribution/metabolism PK work exists for the sibling S-CE-123 (faster hepatic metabolism, Kp,uu,brain 0.5; PMID:38069277) but not for CE-158; the parent remains the active species."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

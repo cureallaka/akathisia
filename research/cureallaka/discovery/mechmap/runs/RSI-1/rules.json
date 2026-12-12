@@ -1,0 +1,63 @@
+{
+ "applies_after": "tools/r3c_resolve.py Resolver3, unchanged: a RESOLVED outcome, a registered unresolved class and a lookup stop are returned as they are; places, readouts, SMALL_MOLECULE, REGION and CELL_POPULATION are never touched",
+ "brief": "discovery/mechmap/HANDOFF-2026-10-13.md P1",
+ "decision": "the first rule that yields ids decides: one id resolves, two or more make the mention AMBIGUOUS (P1: nothing is guessed)",
+ "never_compared": "a stereo descriptor ((+), (-), (±), (R), D-, L-, levo, dextro, a dangling leading sign) or an isotope bracket, on the mention or on a ChEMBL name (R4, R5)",
+ "resolution": "rsi1-resolution-v4",
+ "rules": [
+  {
+   "applies_to": "AMBIGUOUS",
+   "id": "FAMPLEX_FAMILY_OVER_DESCENDANTS",
+   "kinds": [
+    "PROTEIN",
+    "PROTEIN_FAMILY_OR_COMPLEX"
+   ],
+   "order": 1,
+   "rule": "exactly one candidate is fam:FPLX:X and every other candidate is a FamPlex isa/partof descendant of X (a fam:FPLX id under X or a UniProt entity whose label is an HGNC symbol under X) -> fam:FPLX:X",
+   "source": "FamPlex relations.csv at the pinned commit (tools/famplex.py COMMIT); candidates from the unchanged resolver's registered names"
+  },
+  {
+   "applies_to": "UNRESOLVED, class OTHER",
+   "id": "FAMPLEX_FAMILY_NAME",
+   "kinds": [
+    "PROTEIN",
+    "PROTEIN_FAMILY_OR_COMPLEX"
+   ],
+   "order": 2,
+   "rule": "a variant's name key equals a FamPlex entities.csv name (underscores read as spaces) -> fam:FPLX:<name>",
+   "source": "FamPlex entities.csv at the pinned commit"
+  },
+  {
+   "applies_to": "UNRESOLVED, class OTHER",
+   "id": "SYMBOL_VARIANT",
+   "kinds": [
+    "PROTEIN",
+    "PROTEIN_FAMILY_OR_COMPLEX"
+   ],
+   "order": 3,
+   "rule": "the whole name's key (or, in a name of two or more words, its last word made singular) with whitespace, brackets, '/', ',', '.' and apostrophes removed (>= 3 characters) equals the same key of a registered name (v1 seed, family and guard-passed UniProt pools, FamPlex names); parenthesised parts never alone",
+   "source": "registry/seeds-v1.json, store/v3/entities.jsonl names, UniProt registered names (names.py, guard table only), FamPlex entities.csv"
+  },
+  {
+   "applies_to": "UNRESOLVED, class OTHER",
+   "id": "CHEMBL_SPELLING_VARIANT",
+   "kinds": [
+    "DRUG"
+   ],
+   "order": 4,
+   "rule": "over the resolver's own cached ChEMBL searches, a molecule whose pref_name or synonym equals the drug normal form with whitespace, hyphens, commas, '&' and brackets removed; one parent resolves; no stereo descriptor or isotope bracket on either side",
+   "source": "ChEMBL molecule/search.json (cached), release in the store manifest"
+  },
+  {
+   "applies_to": "UNRESOLVED, class OTHER",
+   "id": "CODE_FORM_VARIANT",
+   "kinds": [
+    "DRUG"
+   ],
+   "order": 5,
+   "rule": "a drug normal form that is wholly a research code is searched as '<prefix> <digits>', '<prefix>-<digits>' and '<prefix><digits>' (not resent when already searched); R4's equality",
+   "source": "ChEMBL molecule/search.json (live within runs/RSI-1/dry-run.json's caps, cached in work/cache/http-rsi1)"
+  }
+ ],
+ "schema": "mechmap/rsi1-rules/v1"
+}

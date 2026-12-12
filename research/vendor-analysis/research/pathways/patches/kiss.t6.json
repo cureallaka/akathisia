@@ -1,0 +1,281 @@
+{
+ "patch_version": "1.0",
+ "compound": "Kisspeptin-10 (Kp-10)",
+ "add_nodes": [
+  {
+   "id": "pn_chromatin",
+   "label": "Dynamic chromatin/histone modifications at the GnRH promoter",
+   "layer": 6,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Kisspeptin (Kp-10) induces dynamic chromatin remodeling (histone modification/promoter accessibility) controlling GnRH transcription — an epigenetic layer complementing the Otx-2/SRE/CRE transcriptional arm (p16–p18)."
+  },
+  {
+   "id": "pn_receptor_trafficking",
+   "label": "KISS1R trafficking / recycling",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Dynamic KISS1R internalization and rapid recycling sustains kisspeptin-evoked Ca2+ signaling and underlies the receptor's relative resistance to desensitization; mechanistic basis for the regimen-dependent desensitization split (e25 vs p36)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p62",
+   "source": "KISS1R",
+   "target": "pn_chromatin",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "GnRH neurons / GT1-7",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "GnRH neuronal cell line (GT1-7)",
+    "citations": [
+     {
+      "id": "PMID:26081144",
+      "title": "Kisspeptin Induces Dynamic Chromatin Modifications to Control GnRH Gene Expression",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific epigenetic mechanism; adds an epigenetic (layer 6) node the graph previously stated only transcriptionally."
+  },
+  {
+   "id": "p63",
+   "source": "pn_chromatin",
+   "target": "pn_gnrh_gene",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "GnRH neurons",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "chromatin/histone modification of the GnRH promoter",
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "GT1-7",
+    "citations": [
+     {
+      "id": "PMID:26081144",
+      "title": "Kisspeptin Induces Dynamic Chromatin Modifications to Control GnRH Gene Expression",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links the epigenetic node to the existing GnRH gene-expression node."
+  },
+  {
+   "id": "p64",
+   "source": "KISS1R",
+   "target": "pn_receptor_trafficking",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "KISS1R-expressing cells",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 expressing KISS1R",
+    "citations": [
+     {
+      "id": "PMID:24295737",
+      "title": "Dynamic kisspeptin receptor trafficking modulates kisspeptin-mediated calcium signaling",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Kp-10-evoked Ca2+ signaling is shaped by dynamic receptor internalization/recycling."
+  },
+  {
+   "id": "p65",
+   "source": "pn_receptor_trafficking",
+   "target": "pn_tachyphylaxis",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute/continuous saturating exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "rapid receptor recycling to the membrane",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 expressing KISS1R",
+    "citations": [
+     {
+      "id": "PMID:24295737",
+      "title": "Dynamic kisspeptin receptor trafficking modulates kisspeptin-mediated calcium signaling",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": true,
+   "blend_emergent": false,
+   "notes": "Recycling-driven desensitization resistance explains why ~22 h continuous saturating Kp-10 (e25) does not desensitize while chronic intermittent dosing (p36) does."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Kp-10-specific neurotransmitter dissection of antidepressant/memory effects",
+   "detail": "PMID:23348107 and PMID:22999921 dissect adrenergic/serotonergic/cholinergic/GABAergic/nitrergic mediation but use kisspeptin-13, a different fragment; under the strict same-compound rule these do not transfer to Kp-10, so the existing p29/p32 mechanism notes were not expanded."
+  },
+  {
+   "topic": "Kp-10 administration effects on anxiety (vs receptor knockout)",
+   "detail": "PMID:29434234 reports altered anxiety behavior in Kiss1r-deleted mice — a genetic loss-of-function model, not Kp-10 administration; does not establish a compound edge, so pn_anxiety was left unchanged."
+  },
+  {
+   "topic": "Kp-10 direct action on olfactory/amygdala reproductive circuitry",
+   "detail": "PMID:27054958 shows an inhibitory action on accessory-olfactory-bulb mitral cells, but the kisspeptin form is unspecified and the work is largely descriptive neuroanatomy; no confirmed Kp-10 edge added."
+  },
+  {
+   "topic": "Kp-10 modulation of feeding circuits via glutamate",
+   "detail": "PMID:30079889 characterizes endogenous Kiss1ARH neuron glutamatergic output, not administered Kp-10; the existing POMC/NPY branch (p15) already captures the compound-level link."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "23348107",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Kisspeptin-13, a different compound; neurotransmitter mechanism of passive-avoidance learning does not transfer to Kp-10 under the same-compound rule."
+  },
+  {
+   "pmid": "22999921",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Kisspeptin-13, not Kp-10; antidepressant neurotransmission data cannot be assigned to the Kp-10 antidepressant edge (p29)."
+  },
+  {
+   "pmid": "28161095",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Studies environmental obesogen (tributyltin) disrupting endogenous kisspeptin/leptin signaling; not administration of Kp-10."
+  },
+  {
+   "pmid": "39891570",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns fluvoxamine effects on endogenous KISS-1 expression; not a Kp-10 administration study."
+  },
+  {
+   "pmid": "30360409",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Herbal (Cistanche tubulosa) extract restoring endogenous KiSS1/GPR54/SIRT1 mRNA in diabetic rats; not Kp-10 as the agent."
+  },
+  {
+   "pmid": "40629459",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "BCG-vaccination DNA-methylation study implicating the kisspeptin pathway in IFN-γ responses; not administration of Kp-10, no compound edge."
+  },
+  {
+   "pmid": "30079889",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Describes endogenous Kiss1ARH neuron glutamatergic transmission to feeding circuits, not exogenous Kp-10; POMC/NPY link already present (p15)."
+  },
+  {
+   "pmid": "36731655",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review/methods paper on optogenetics of kisspeptin neurons; reviews are not primary evidence."
+  },
+  {
+   "pmid": "36306200",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Fos activation of ARC kisspeptin neurons by norepinephrine/thermoregulation; observational neuronal activation, not Kp-10 administration."
+  },
+  {
+   "pmid": "27054958",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Kisspeptin form unspecified and chiefly descriptive amygdala/olfactory neuroanatomy; compound identity not confirmable as Kp-10."
+  },
+  {
+   "pmid": "29434234",
+   "used": false,
+   "access": "title_only",
+   "reason": "Kiss1r-knockout anxiety phenotype — genetic loss-of-function, not Kp-10 administration; does not establish a compound edge."
+  },
+  {
+   "pmid": "26081144",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Kp-10 cell-culture study (E4): adds a compound-specific epigenetic/chromatin-modification layer controlling GnRH gene expression (p62, p63)."
+  },
+  {
+   "pmid": "23550014",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of kisspeptin-neuron electrophysiology; reviews are not primary evidence."
+  },
+  {
+   "pmid": "24295737",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Kp-10 in-vitro study (E4): adds KISS1R trafficking/recycling node modulating Ca2+ signaling and reconciling the desensitization split (p64, p65)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

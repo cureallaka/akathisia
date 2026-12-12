@@ -1,0 +1,44 @@
+{
+  "schema": "mechmap/bridge/v1",
+  "spec": "SPEC.md §6.3",
+  "status": "DRAFT (P0). Constructs and definitions drafted; construct sources and panel mapping review recorded by HANDOFF-2026-10-04 T4 (runs/P0/bridge-sources, runs/P0/bridge-review); owner veto open until the P0 registration commit",
+  "principle": "Bridging is per component, never per form. A form is a component construct in a system state: acute = ACUTE; tardive = ADAPTED/LATE_WITHDRAWAL with worsening on withdrawal; withdrawal-emergent = EARLY_WITHDRAWAL; chronic/persistent = LATE_WITHDRAWAL (SPEC §4.3).",
+  "source_rule": "each construct needs 1-3 PMIDs whose title and abstract establish it (prompts/construct-source-v1.txt, panel-cleared) and that route to the B side (tools/firewall.py route): akathisia papers cannot define the constructs that explain akathisia",
+  "c_terms": [
+    {
+      "c_term": "c:subjective-restlessness",
+      "feature_definition": "an inner, unpleasant feeling of restlessness and tension, with an urge to move, that the person reports",
+      "mappings": {
+        "M1": {"construct": "construct:aversive-internal-state", "definition": "a negative, unpleasant internal state that a person or animal works to escape or avoid, measured for example by place aversion, avoidance behaviour or self-rated dysphoria", "sources": ["35017179","25446953","33454624"], "review": "CLEARED"},
+        "M2": {"construct": "construct:anxiety-like-arousal", "definition": "heightened arousal and tension without a specific threat, measured for example by anxiety-like behaviour tests in animals or self-rated anxiety and tension in people", "sources": ["26058977","26156938","32475185"], "review": "INSUFFICIENT", "unusable": true},
+        "M3": {"construct": "construct:interoceptive-distress", "definition": "distressing awareness of internal bodily sensations, measured for example by interoceptive tasks or questionnaires", "sources": ["27866005","30059701","24714209"], "review": "CLEARED"}
+      }
+    },
+    {
+      "c_term": "c:objective-restless-movement",
+      "feature_definition": "observable restless movements, such as shifting weight, rocking, pacing, or being unable to sit or stand still",
+      "mappings": {
+        "M1": {"construct": "construct:locomotor-hyperactivity", "definition": "an increase in spontaneous movement or locomotion, measured for example by open-field activity in animals or actigraphy in people", "sources": ["32659954","24997455","27353513"], "review": "CLEARED"},
+        "M2": {"construct": "construct:failed-motor-suppression", "definition": "an inability to hold still or to withhold movement at rest or when instructed to stay still, measured for example by motor-inhibition tasks or movement counts at rest", "sources": ["23729277","31911342","33515536"], "review": "CLEARED"},
+        "M3": {"construct": "construct:repetitive-motor-output", "definition": "repeated movements that serve no goal, measured for example by stereotypy ratings or counts of repetitive movements", "sources": ["35625385","35851549","31676208"], "review": "CLEARED"}
+      }
+    },
+    {
+      "c_term": "c:relief-by-movement",
+      "feature_definition": "the restless feeling eases while the person moves, or while they are passively moved, for example as a passenger in a car",
+      "mappings": {
+        "M1": {"construct": "construct:movement-feedback-relief", "definition": "reduction of an unpleasant bodily state by sensory feedback that movement generates, for example proprioceptive or vestibular stimulation that relieves discomfort", "sources": ["25076935","9272803"], "review": "CLEARED"},
+        "M2": {"construct": "construct:prediction-mismatch-reduction", "definition": "reduction of a mismatch between the predicted and the sensed state of the body when the body moves (sensorimotor prediction error)", "sources": "SEARCHED_NOT_FOUND", "review": "INSUFFICIENT", "unusable": true},
+        "M3": {"construct": "construct:movement-negative-reinforcement", "definition": "movement that is learned or maintained because it ends or reduces an unpleasant state (negative reinforcement of motor behaviour)", "sources": ["32937106","6542919"], "review": "INSUFFICIENT", "unusable": true},
+        "M4": {"construct": "construct:rhythmic-motion-calming", "definition": "a fall in arousal or distress produced by rhythmic whole-body motion, whether self-produced or passive (rocking, swinging, being carried or driven), measured for example by rated distress, heart rate or crying during rocking or vestibular stimulation", "added": "2026-10-05, owner-delegated replacement for M2 and M3 (registry/review-p0-2026-10-04.json)", "sources": ["33264620"], "review": "CLEARED"}
+      }
+    }
+  ],
+  "separability_endpoints": [
+    {"construct": "construct:orofacial-dyskinesia", "for_gate": "G10", "definition": "involuntary repetitive movements of the mouth, tongue and face, measured for example by vacuous chewing movements in rodents or dyskinesia ratings in people", "sources": ["17449447","26514557","24752659"]},
+    {"construct": "construct:urge-to-move-at-rest-circadian", "for_gate": "G11", "definition": "an urge to move the legs that worsens at rest and in the evening and is relieved by movement", "sources": ["39209614","33880737","34732752"]},
+    {"construct": "construct:drug-induced-parkinsonism", "for_gate": "G1", "definition": "slowness of movement, rigidity and tremor caused by dopamine-blocking drugs, measured for example by catalepsy in rodents or parkinsonism ratings in people", "sources": ["19364450","7212665","21967164"]}
+  ],
+  "runs": "M1 for every C-term, then each C-term's M2 and M3 swapped in one at a time (SPEC §6.3)",
+  "fb1_note": "the G2 feedback template (templates-v1.json FB1) stays OPEN in this registration: until its sensory-feedback variables exist, G2 is UNASSESSABLE, never PASS"
+}

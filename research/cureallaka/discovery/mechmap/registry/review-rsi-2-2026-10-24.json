@@ -1,0 +1,687 @@
+{
+ "authority": {
+  "conditions": {
+   "M1": {
+    "condition": "M1 improves",
+    "met": true,
+    "value": "statements 2140 -> 2185 (+45), metrics.json M1.statements"
+   },
+   "M2": {
+    "condition": "M2 for the newly admitted not more than 10 points below the baseline share",
+    "gate": "reported, not a gate (metrics.json M2.rule; D-191)",
+    "value": "0 of 45 with an R1 record; -1.21 points exact-or-family, -0.56 exact (metrics.json M2.points)"
+   },
+   "M3": {
+    "condition": "M3 fully explained",
+    "met": true,
+    "value": "0 lost, 0 changed; the 45 gained are the rsi2 block (metrics.json M3)"
+   },
+   "M5": {
+    "condition": "any WRONG pair blocks adoption (D-155 ruling 5)",
+    "met": true,
+    "value": "0 WRONG: M5 74 pairs, 72 OK / 2 UNSURE; readout 24 rows, 23 OK / 1 UNSURE (the orchestrator's blind check, D-186, D-191)"
+   },
+   "gate": "rsi-v1: newly admitted statements still pass the unchanged gate (judging) before any path may traverse them; the 45 lines carry RSI2_CANDIDATE and no engine loads them (D-155 ruling 3)"
+  },
+  "recorded_by": "Claude Opus 5.5 (claude-opus-5-5), a loop worker session (R2-R, loop run <id>), a model and not a human; the decision is the orchestrator's (D-191)",
+  "rule": {
+   "key": "registry/rsi-v1.json adoption_rule",
+   "value": "a cycle's change is adopted when M1 improves, M2 for the newly admitted is not more than 10 points below the baseline share, and M3 is fully explained; otherwise it is rejected or revised. Newly admitted statements still pass the unchanged gate (judging) before any path may traverse them, and judging spends only under an owner box"
+  },
+  "ruling": "D-191 (the orchestrator): ADOPT store/rsi2 (v1.1) as the cycle baseline under rsi-v1's adoption rule (M1 2140 -> 2185, M3 0 lost and 0 changed, M5 0 WRONG; M2 0 of 45 reported, not a gate); later cycles compose on store/rsi2; the new lines stay RSI2_CANDIDATE (inert until the gate)",
+  "rulings_on_the_build": "D-155 (route C, yield, store path, known limit, M5), D-164 (QUOTE, option (b)), D-176 (counts in distinct statements), D-186 (MULTI_CONFLICT), D-189 (rsi2-store/v1.1), D-190 (check lists from the manifest; the blind checks stand on the reduced lists)"
+ },
+ "brief": "discovery/mechmap/HANDOFF-2026-10-24.md (T0-T8; sessions R2-T, R2-W, R2-D, R2-S to R2-S4, R2-B, R2-C, R2-M to R2-M3, R2-L, R2-F1 to R2-F3, R2-R; commits 37dfdd4, a8306c7, 63cfe1e, 566804e, dff497b, c1c3196, 5c71b58, b6df5e7, f2a2e1e, baaa2c4, 2d95bc9, dfd0708 and this record's). RSI-2's own brief: discovery/mechmap/HANDOFF-2026-10-13b.md (T0-T3; T3 = B2 c8a80bc)",
+ "cycle": "RSI-2",
+ "decisions": [
+  {
+   "decision": "ADOPT store/rsi2 (rsi2-store/v1.1) as the cycle baseline: later cycles compose on store/rsi2; its 45 new lines stay RSI2_CANDIDATE, inert until the unchanged gate",
+   "id": "R2A-1",
+   "reason": "D-191, under registry/rsi-v1.json adoption_rule: M1 statements 2140 -> 2185 (+45); M3 0 lost and 0 changed (the 45 gained are the rsi2 block); M5 0 WRONG (74 pairs: 72 OK, 2 UNSURE; readout 24 rows: 23 OK, 1 UNSURE); M2 0 of 45 with an R1 record, reported, not a gate. store/rsi2 keeps store/a3/rsi10's 2140 lines byte for byte (rsi2_store.py --check, run4 vs run1 identical); store/a3/rsi10 and every other committed store stay unchanged. Not tagged, not pushed"
+  },
+  {
+   "decision": "The MULTI_CONFLICT rule is part of the method layer from rsi2-store/v1.1: in the rsi2 block, a row whose phrase the RSI-2 table's multi enters for both constructs of a pair in OPPOSED_CONSTRUCT_PAIRS (one pair: construct:drug-induced-parkinsonism, construct:locomotor-hyperactivity) in the same direction is held with all its copies and listed MULTI_CONFLICT",
+   "id": "R2A-2",
+   "reason": "D-186 (the rule), D-189 (VERSION rsi2-store/v1.1; MULTI_CONFLICT_ROWS pinned; a statement logged for a held row and another row is held too). Evidence: 14 new multi phrases pair the two constructs, 13 in opposite directions (R2-F1's disk count, accepted by D-189 ruling 1; D-186 counted 12 of 13). On disk it holds 2 rows (P3E:39257740:1, P3E:40695735:1; 4 statement copies) and D-189 ruling 3 added no row. It removes the one WRONG pair of D-186's blind check (movement duration for locomotor-hyperactivity)"
+  },
+  {
+   "decision": "The realised yield is 40 rows / 45 statements, against rows_est 151-267 rows / 201-359 statements (D-155 ruling 2, PLAN section 1)",
+   "id": "R2A-3",
+   "reason": "the proxy missed the second-reason holds: of the 267 rows in scope, 223 are held for a second reason once their readout maps (UNRESOLVED_SUBJECT 197) and 4 are listed (CHAIN10 2, MULTI_CONFLICT 2), so 40 are admitted (single 33, multi 7). 40 rows still clear ruling 2's >= 20 rule. The targets.json yields are R2-Y's (next), not this record's"
+  }
+ ],
+ "known_limits": [
+  {
+   "by_reason": {
+    "AMBIGUOUS_SUBJECT": 5,
+    "STATE_WITHOUT_REGIMEN": 8,
+    "UNRESOLVED_SUBJECT": 197,
+    "UNRESOLVED_SUBJECT_PLACE": 7,
+    "VARIABLE_WITHOUT_PLACE": 6
+   },
+   "id": "R2K-1",
+   "limit": "223 of the 267 rows in scope stay quarantined for a second reason and are not passed through the RSI rules (D-155 ruling 4)",
+   "n": 223,
+   "next": "UNRESOLVED_SUBJECT (197 of 223) is a candidate target for a later cycle",
+   "source": "metrics.json rows.held"
+  },
+  {
+   "held": {
+    "P3A:33372347:0": {
+     "UNRESOLVED_SUBJECT": 2
+    },
+    "P5N:40902679:4": {
+     "UNRESOLVED_SUBJECT": 1
+    }
+   },
+   "id": "R2K-2",
+   "limit": "the 2 QUOTE rows of D-164 are held UNRESOLVED_SUBJECT, so neither is listed QUOTE and the QUOTE test listed nothing in this cycle (D-164, D-176)",
+   "rows": {
+    "P3A:33372347:0": {
+     "listed": {},
+     "outcome": "HELD",
+     "rsi10": [
+      2104,
+      "S-22a5105666a855ea"
+     ]
+    },
+    "P5N:40902679:4": {
+     "listed": {},
+     "outcome": "HELD",
+     "rsi10": [
+      2112,
+      "S-4d5895611906eeb5"
+     ]
+    }
+   },
+   "source": "metrics.json quote_rows; store/rsi2/manifest.json rows"
+  },
+  {
+   "id": "R2K-3",
+   "limit": "2 rows listed CHAIN10: their statement is already in the base (store/a3/rsi10), so they add nothing (D-176: reported beside the QUOTE class as already in the base)",
+   "rows": {
+    "P3A:29427922:5": "S-e8e33628d7265d3a",
+    "P3E:7983515:2": "S-52276ca21669e96e"
+   },
+   "source": "store/rsi2/manifest.json listed"
+  },
+  {
+   "id": "R2K-4",
+   "limit": "2 rows held and listed MULTI_CONFLICT (4 statement copies): the rule holds a same-direction pair of opposed constructs and admits neither copy (D-186, D-189)",
+   "pair": [
+    "construct:drug-induced-parkinsonism",
+    "construct:locomotor-hyperactivity"
+   ],
+   "rows": [
+    "P3E:39257740:1",
+    "P3E:40695735:1"
+   ],
+   "source": "store/rsi2/manifest.json multi_conflict_rows",
+   "statements": [
+    "S-15276690157c5da0:c1",
+    "S-15276690157c5da0:c2",
+    "S-950f5a4512498181:c1",
+    "S-950f5a4512498181:c2"
+   ]
+  },
+  {
+   "id": "R2K-5",
+   "limit": "2 M5 pairs judged UNSURE (0 WRONG): admitted with the block, RSI2_CANDIDATE and inert until the gate; the place-conditioning row is also the readout check's 1 UNSURE",
+   "pairs": [
+    {
+     "end": "subject",
+     "id": "var:uniprot:P20472|UBERON:0012171|activity",
+     "kind": "VARIABLE",
+     "mention": "PV",
+     "rows": [
+      "P3C:32555286:0"
+     ],
+     "statements": [
+      "S-8404466cb1c1e69b:c1",
+      "S-8404466cb1c1e69b:c2"
+     ],
+     "verdict": "UNSURE",
+     "why": "PV -> var PVALB activity in NAc shell: the right gene, but a cell population read as a protein"
+    },
+    {
+     "direction": "SAME_DIRECTION",
+     "end": "object",
+     "id": "construct:aversive-internal-state",
+     "kind": "CONSTRUCT",
+     "mention": "place conditioning",
+     "rows": [
+      "P3A:23742917:8"
+     ],
+     "statements": [
+      "S-e55ed5a251fa8e7d"
+     ],
+     "verdict": "UNSURE",
+     "why": "\"place conditioning\" -> aversive-internal-state SAME: a paradigm whose direction the phrase does not state"
+    }
+   ],
+   "source": "the orchestrator's verdicts (D-186, D-191)"
+  }
+ ],
+ "metrics": {
+  "M1": {
+   "drug_entities": {
+    "key": "metrics.json M1.drug_entities",
+    "value": [
+     163,
+     165,
+     2
+    ]
+   },
+   "entities": {
+    "key": "metrics.json M1.entities",
+    "value": [
+     824,
+     831,
+     7
+    ]
+   },
+   "quarantine_r3e_changed": {
+    "key": "metrics.json M1.quarantine.parts.r3e.by_reason (the reasons whose delta is not 0)",
+    "value": {
+     "AMBIGUOUS_SUBJECT": [
+      58,
+      63,
+      5
+     ],
+     "STATE_WITHOUT_REGIMEN": [
+      15,
+      25,
+      10
+     ],
+     "UNMAPPED_READOUT": [
+      1644,
+      1381,
+      -263
+     ],
+     "UNRESOLVED_SUBJECT": [
+      1764,
+      2034,
+      270
+     ],
+     "UNRESOLVED_SUBJECT_PLACE": [
+      90,
+      99,
+      9
+     ],
+     "VARIABLE_WITHOUT_PLACE": [
+      232,
+      242,
+      10
+     ]
+    }
+   },
+   "quarantine_r3e_total": {
+    "key": "metrics.json M1.quarantine.parts.r3e.total",
+    "value": [
+     5449,
+     5490,
+     41
+    ]
+   },
+   "quarantine_r3f_changed": {
+    "key": "metrics.json M1.quarantine.parts.r3f.by_reason (the reasons whose delta is not 0)",
+    "value": {
+     "UNMAPPED_READOUT": [
+      32,
+      28,
+      -4
+     ],
+     "UNRESOLVED_SUBJECT": [
+      112,
+      114,
+      2
+     ]
+    }
+   },
+   "quarantine_r3f_total": {
+    "key": "metrics.json M1.quarantine.parts.r3f.total",
+    "value": [
+     295,
+     293,
+     -2
+    ]
+   },
+   "reading": "[before, after, delta] against store/a3/rsi10: statements 2140 -> 2185 (+45), entities 824 -> 831 (+7), DRUG entities 163 -> 165 (+2). M1 improves, so rsi-v1's M1 condition is met. Quarantine (statement lines): r3e 5449 -> 5490 (+41), r3f 295 -> 293 (-2): the lines UNMAPPED_READOUT releases as the table maps phrases (-263 in r3e, -4 in r3f) are mostly held again for a second reason (the *_changed keys)",
+   "rsi_v1_rule": {
+    "condition": "M1 improves",
+    "key": "registry/rsi-v1.json adoption_rule",
+    "met": true
+   },
+   "statements": {
+    "key": "metrics.json M1.statements",
+    "value": [
+     2140,
+     2185,
+     45
+    ]
+   }
+  },
+  "M2": {
+   "baseline": {
+    "key": "metrics.json M2.baseline",
+    "value": {
+     "by_grade": {
+      "EXACT": 12,
+      "FAMILY_LEVEL": 14,
+      "NONE": 2114
+     },
+     "exact_or_family_share": 0.0121,
+     "exact_share": 0.0056,
+     "statements": 2140
+    }
+   },
+   "new": {
+    "key": "metrics.json M2.new",
+    "value": {
+     "by_grade": {
+      "NONE": 45
+     },
+     "exact_or_family_share": 0.0,
+     "exact_share": 0.0,
+     "statements": 45
+    }
+   },
+   "points": {
+    "key": "metrics.json M2.points",
+    "value": {
+     "exact_or_family_share": -1.21,
+     "exact_share": -0.56
+    }
+   },
+   "reading": "0 of the 45 new statements has an R1 record (by grade NONE 45, share 0.0) beside the baseline's 0.0121 exact-or-family over 2140 statements: -1.21 points (exact -0.56), inside rsi-v1's 10-point bound; reported, not a gate (metrics.json M2.rule; D-191)",
+   "rule": {
+    "key": "metrics.json M2.rule",
+    "value": "tools/rsi1_store.py m2(): (subject, object, sign) against store/v3 R1 records; reported, not a gate"
+   },
+   "within_10_points": true
+  },
+  "M3": {
+   "changed": {
+    "key": "metrics.json M3.changed",
+    "value": 0
+   },
+   "changed_ids": {
+    "key": "metrics.json M3.changed_ids",
+    "value": []
+   },
+   "gained": {
+    "key": "metrics.json M3.gained",
+    "value": 45
+   },
+   "gained_is_block": {
+    "key": "metrics.json M3.gained_is_block",
+    "value": true
+   },
+   "lost": {
+    "key": "metrics.json M3.lost",
+    "value": 0
+   },
+   "lost_ids": {
+    "key": "metrics.json M3.lost_ids",
+    "value": []
+   },
+   "reading": "0 lost and 0 changed: store/rsi2's first 2140 lines are store/a3/rsi10's byte for byte; the 45 gained are the rsi2 block (RSI2_CANDIDATE), so M3 is fully explained"
+  },
+  "M4": {
+   "model_calls": {
+    "key": "metrics.json M4.model_calls",
+    "value": 0
+   },
+   "points": {
+    "key": "metrics.json M4.points",
+    "value": "the orchestrator's, from the loop ledger"
+   },
+   "reading": "$0: no model call and no request in any RSI-2 session; the loop points are the orchestrator's, from the ledger",
+   "requests": {
+    "key": "metrics.json M4.requests",
+    "value": 0
+   },
+   "usd": {
+    "key": "metrics.json M4.usd",
+    "value": 0
+   }
+  },
+  "quote_rows": {
+   "key": "metrics.json quote_rows",
+   "value": {
+    "P3A:33372347:0": {
+     "listed": {},
+     "outcome": "HELD",
+     "rsi10": [
+      2104,
+      "S-22a5105666a855ea"
+     ]
+    },
+    "P5N:40902679:4": {
+     "listed": {},
+     "outcome": "HELD",
+     "rsi10": [
+      2112,
+      "S-4d5895611906eeb5"
+     ]
+    }
+   }
+  },
+  "rows": {
+   "by_outcome": {
+    "key": "metrics.json rows.by_outcome",
+    "value": {
+     "ADMITTED": 40,
+     "HELD": 223,
+     "LISTED": 4
+    }
+   },
+   "held": {
+    "key": "metrics.json rows.held",
+    "value": {
+     "by_reason": {
+      "AMBIGUOUS_SUBJECT": 5,
+      "STATE_WITHOUT_REGIMEN": 8,
+      "UNRESOLVED_SUBJECT": 197,
+      "UNRESOLVED_SUBJECT_PLACE": 7,
+      "VARIABLE_WITHOUT_PLACE": 6
+     },
+     "n": 223
+    }
+   },
+   "in_scope": {
+    "key": "metrics.json rows.in_scope",
+    "value": 267
+   },
+   "kinds": {
+    "key": "metrics.json rows.kinds",
+    "value": {
+     "multi": {
+      "admitted_rows": 7,
+      "rows": 78,
+      "statements": 14
+     },
+     "single": {
+      "admitted_rows": 33,
+      "rows": 189,
+      "statements": 33
+     }
+    }
+   },
+   "listed": {
+    "key": "metrics.json rows.listed",
+    "value": {
+     "CHAIN10": 2,
+     "MULTI_CONFLICT": 4
+    }
+   },
+   "reading": "267 rows in scope: 40 admitted (33 single, 7 multi) -> 45 statements, 223 held, 4 listed (CHAIN10 2 rows; MULTI_CONFLICT 2 rows). `listed` counts statement copies: CHAIN10 2, MULTI_CONFLICT 4 (2 copies per row)"
+  },
+  "source": {
+   "against": "store/a3/rsi10",
+   "check": "py -B discovery/mechmap/tools/rsi2_store.py metrics --check",
+   "file": "runs/RSI-2/metrics.json",
+   "measured": "store/rsi2",
+   "report": "runs/RSI-2/REPORT.md",
+   "report_sha256": "f05a3a5c0f2ebadf21f2e5a25c825c86fdca96e961748eea9c71d07d5ff35661",
+   "rule": "registry/rsi-v1.json dev_metrics against store/a3/rsi10 (brief P6)",
+   "schema": "mechmap/rsi2-metrics/v1",
+   "sha256": "bdd30083bf721271301c0cee797090c54c8fb8dfca9109f6184beca898040646",
+   "store_manifest_sha256": "604a6318ec75048df51eefc361ef7f75a9560b36edaf812ed69b9d384b229ffe",
+   "tool": "rsi2-store/v1.1"
+  }
+ },
+ "schema": "mechmap/rsi-review/v1",
+ "verification": [
+  {
+   "by": "R2-B (T5)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py build --run 1",
+   "log": "T5 s2",
+   "output": "rc 0: work/rsi2/run1 status OK; 267 rows: ADMITTED 42, HELD 223, LISTED 2; new statements 49, entity lines 7; listed CHAIN10 2 (rsi2-store/v1.0; superseded by R2-F2's v1.1 rebuild)"
+  },
+  {
+   "by": "R2-B (T5)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py build --run 2",
+   "log": "T5 s3",
+   "output": "rc 0: the same summary as run 1 word for word (v1.0)"
+  },
+  {
+   "by": "R2-B (T5)",
+   "command": "P4 compare (one-line py -B -c, sha256 of the raw bytes, a CR check): work/rsi2/run1/rsi2/ vs run2/rsi2/",
+   "log": "T5 s4",
+   "output": "3 files each (build.json, entities.jsonl, statements-b.jsonl), names equal, all EQUAL, all LF (v1.0)"
+  },
+  {
+   "by": "R2-B (T5)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py compose",
+   "log": "T5 s5",
+   "output": "rc 0: store/rsi2 entities.jsonl 831 lines, statements-b.jsonl 2189 lines (v1.0, committed c1c3196; recomposed under v1.1 by R2-F2)"
+  },
+  {
+   "by": "R2-B (T5)",
+   "command": "py -B discovery/mechmap/tools/firewall.py check on store/rsi2/{statements-b.jsonl,entities.jsonl,manifest.json}; identity keys (rsi10_store.IDENTITY_KEYS read by ast, 11 keys)",
+   "log": "T5 s6",
+   "output": "clean x3 (rc 0 each); identity keys hits 0, CLEAN (v1.0)"
+  },
+  {
+   "by": "R2-C (T6)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py --check --run 3",
+   "log": "T6 s1",
+   "output": "rc 0: \"rsi2_store --check: run3 vs run1 identical (46 files); compose vs store/rsi2 statements-b.jsonl identical; entities.jsonl identical; manifest.json identical\" (v1.0: ADMITTED 42 / HELD 223 / LISTED 2; QUOTE rows P3A:33372347:0 and P5N:40902679:4 HELD)"
+  },
+  {
+   "by": "R2-C (T6)",
+   "command": "py -B discovery/mechmap/tools/rsi2_table.py --check",
+   "log": "T6 s2",
+   "output": "rc 0: \"rsi2_table --check: OK runs/RSI-2/readouts-rsi2-cleared.json sha256 (LF) 4132affb2242bec06d1265275cd13a391fafb2738ee55c29b9d156f937431825\""
+  },
+  {
+   "by": "R2-C (T6)",
+   "command": "the registered --checks, unchanged: rsi6_store.py --check; rsi10_store.py --check; rsi8b_store.py --report --check; rsi9_labels.py --check; rsi10_report.py --check; a3_adopt.py --check; a3_adopt.py metrics --check",
+   "log": "T6 s3",
+   "output": "each rc 0: rsi6_store identical; rsi10_store identical; rsi8b_store --report identical; rsi9_labels identical; rsi10_report REPORT.md identical (prose lines 18); a3_adopt --check OK (committed store/a3 identical, 15 files + manifest.json; rebuild identical on the 19 P4 hashes); a3_adopt metrics --check identical []. The new store turns none DIFFERENT"
+  },
+  {
+   "by": "R2-C (T6)",
+   "command": "py -B discovery/mechmap/tools/a3_selftest.py; a3_adopt_selftest.py; rsi2_store_selftest.py",
+   "log": "T6 s4",
+   "output": "a3_selftest 44 of 44; a3_adopt_selftest 8 of 8 (check 3: rsi2_store.py and rsi2_store_selftest.py import the chain after the hook and call patch_chain; rsi2_table.py no chain import); rsi2_store_selftest 8 of 8"
+  },
+  {
+   "by": "R2-C (T6)",
+   "command": "git diff --name-only 37dfdd4~1 HEAD",
+   "log": "T6 s5",
+   "output": "9 paths, all added: only the new RSI-2 paths and the brief"
+  },
+  {
+   "by": "R2-M (T7a)",
+   "command": "py -B discovery/mechmap/tools/readout_v5.py cleared --check; rsi2_readout.py inventory --check; matches --check; review --check",
+   "log": "T7a s0",
+   "output": "each rc 0, OK: readouts-v5-cleared; inventory.json (1424 rows, 862 phrases, TO_REVIEW 512 / 711 rows); readout-matches.json (0 matches, table unchanged); review-items.jsonl, review-price.json, work/items/readout-review-rsi2.jsonl (512 phrases, 3559 items, 711 rows); none DIFFERENT"
+  },
+  {
+   "by": "R2-M (T7a)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py metrics",
+   "log": "T7a s1",
+   "output": "rc 0: runs/RSI-2/metrics.json and REPORT.md, new (v1.0: M1 statements [2140, 2189, +49]; M2 new 49 NONE), commit 5c71b58; superseded by R2-F2's v1.1 metrics"
+  },
+  {
+   "by": "R2-M3 (T7a tool)",
+   "command": "py -B discovery/mechmap/tools/a3_adopt_selftest.py",
+   "log": "T7a-tool s1",
+   "output": "8 of 8 (check 3: rsi2_checklists.py no chain import); the check-list tool committed b6df5e7"
+  },
+  {
+   "by": "R2-L (T7b)",
+   "command": "py -B discovery/mechmap/tools/rsi2_checklists.py write; --check",
+   "log": "T7b s2",
+   "output": "rc 0: runs/RSI-2/m5-pairs.json (2019 lines) and readout-check.json (448 lines), new; --check rc 0, both identical (v1.0 lists, f2a2e1e: the lists of D-186's first blind check)"
+  },
+  {
+   "by": "R2-L (T7b)",
+   "command": "py -B discovery/mechmap/tools/firewall.py check on both lists; identity keys (ast); a3_adopt_selftest.py",
+   "log": "T7b s3-s4",
+   "output": "firewall clean, rc 0 (x2); identity keys hits 0, CLEAN; a3_adopt_selftest 8 of 8"
+  },
+  {
+   "by": "R2-F1 (T5-fix)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store_selftest.py; a3_adopt_selftest.py; rsi2_store.py --help",
+   "log": "T5-fix s3-s5",
+   "output": "rsi2_store_selftest 9 of 9 after check 9's repo pin moved to the disk's 14 / 13 (the first run gave 8 of 9 on D-186's 13 / 12); a3_adopt_selftest 8 of 8; --help rc 0; the MULTI_CONFLICT rule committed baaa2c4; build, compose, --check and metrics not run"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store_selftest.py; a3_adopt_selftest.py",
+   "log": "T5-recompose s1",
+   "output": "VERSION rsi2-store/v1.1, MULTI_CONFLICT_ROWS pinned; rsi2_store_selftest 9 of 9 (check 1: the scope's flagged rows are exactly the two); a3_adopt_selftest 8 of 8; the tool committed 2d95bc9"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py build --run 1; build --run 2",
+   "log": "T5-recompose s2",
+   "output": "rc 0 each: status OK; 267 rows ADMITTED 40, HELD 223, LISTED 4; new statements 45, entity lines 7; kinds single 189 / 33 / 33, multi 78 / 7 / 14; listed statements CHAIN10 2, MULTI_CONFLICT 4; identity OK (quarantine_r3e [5449, 5490], quarantine_r3f [295, 293]); run1 == run2 by sha256 on the 3 files under rsi2/"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py compose",
+   "log": "T5-recompose s3",
+   "output": "rc 0: store/rsi2 statements-b.jsonl 2185 lines sha256 1f2b5bca7903cb9fb47bf7ba42934cbbdd892e0d4bcca15a350baecfce918abd; entities.jsonl 831 lines, byte-identical to its committed version; counts 2185 / 831 / 165 against 2140 / 824 / 163; p4 46 files run1 == run2; manifest sha256 604a6318ec75048df51eefc361ef7f75a9560b36edaf812ed69b9d384b229ffe"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py --check --run 3",
+   "log": "T5-recompose s3",
+   "output": "rc 0: run3 vs run1 identical (46 files); compose vs store/rsi2 identical for all three files"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py metrics; metrics --check",
+   "log": "T5-recompose s3",
+   "output": "rc 0: metrics.json sha256 bdd30083bf721271301c0cee797090c54c8fb8dfca9109f6184beca898040646, REPORT.md sha256 f05a3a5c0f2ebadf21f2e5a25c825c86fdca96e961748eea9c71d07d5ff35661; metrics --check OK on both"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/rsi2_checklists.py write; --check",
+   "log": "T5-recompose s3",
+   "output": "rc 1 each: \"45 rsi2 lines in store/rsi2/statements-b.jsonl, expected 49\" (the tool's pins N_EXPECTED 49, ROWS_EXPECTED 42); the session stopped, ruled D-190 (the counts from the manifest)"
+  },
+  {
+   "by": "R2-F2 (T5-recompose)",
+   "command": "py -B discovery/mechmap/tools/firewall.py check on the five files present; identity keys (ast, 11 keys)",
+   "log": "T5-recompose s3",
+   "output": "clean, rc 0 each; identity keys 0 hits each (statements-b, entities, manifest, metrics)"
+  },
+  {
+   "by": "R2-F3 (T7b re-derived)",
+   "command": "py -B discovery/mechmap/tools/rsi2_checklists.py --dry",
+   "log": "T7b s2 (R2-F3)",
+   "output": "rc 0: candidates 45, admitted_rows 40, pairs 74 (object 42, subject 32), pairs_in_base 12, flags F1 0 / F2 9 / F3 1 / any 10, label_missing 0, hop NOT_RECORDED 64, hop_var_entity 2; readout rows_joined 40 of 40, multi_rows 7, sampled 20 (3 multi), rows_listed 24 (7 multi), statements_listed 31"
+  },
+  {
+   "by": "R2-F3 (T7b re-derived)",
+   "command": "py -B discovery/mechmap/tools/a3_adopt_selftest.py",
+   "log": "T7b s3 (R2-F3)",
+   "output": "8 of 8 (check 3: rsi2_checklists.py imports no chain module; check 4 on store/a3, 15 files == manifest == m3-1's pins)"
+  },
+  {
+   "by": "R2-F3 (T7b re-derived)",
+   "command": "py -B discovery/mechmap/tools/rsi2_checklists.py write; --check; firewall.py check; identity keys (ast)",
+   "log": "T7b s4 (R2-F3)",
+   "output": "rc 0: runs/RSI-2/m5-pairs.json 1962 lines sha256 235478fb25b59da3e8cba6f0ff254b686b61a3e3a507547b762af4ac0e8e1088; readout-check.json 423 lines sha256 c8617db9352f2beddf0fd2a2877230eca764b2c008c681a5f5381719849c1f37; --check rc 0, both identical; firewall clean; identity keys 0 hits on each list"
+  },
+  {
+   "by": "R2-F3 (T5 re-checked)",
+   "command": "py -B discovery/mechmap/tools/rsi2_store.py --check --run 4",
+   "log": "T5 s5 (R2-F3)",
+   "output": "rc 0: work/rsi2/run4 status OK, 267 rows (ADMITTED 40, HELD 223, LISTED 4), new statements 45, entity lines 7; identity OK; run4 vs run1 identical (46 files); compose vs store/rsi2 statements-b.jsonl, entities.jsonl and manifest.json identical"
+  }
+ ],
+ "verification_by_the_orchestrator": [
+  {
+   "by": "the orchestrator",
+   "check": "M5, blind, on runs/RSI-2/m5-pairs.json (the reduced list, D-190 ruling 2)",
+   "counts": {
+    "OK": 72,
+    "UNSURE": 2,
+    "WRONG": 0
+   },
+   "decision": "D-186, D-191",
+   "pairs": 74,
+   "unsure": [
+    {
+     "end": "subject",
+     "id": "var:uniprot:P20472|UBERON:0012171|activity",
+     "kind": "VARIABLE",
+     "mention": "PV",
+     "rows": [
+      "P3C:32555286:0"
+     ],
+     "statements": [
+      "S-8404466cb1c1e69b:c1",
+      "S-8404466cb1c1e69b:c2"
+     ],
+     "verdict": "UNSURE",
+     "why": "PV -> var PVALB activity in NAc shell: the right gene, but a cell population read as a protein"
+    },
+    {
+     "direction": "SAME_DIRECTION",
+     "end": "object",
+     "id": "construct:aversive-internal-state",
+     "kind": "CONSTRUCT",
+     "mention": "place conditioning",
+     "rows": [
+      "P3A:23742917:8"
+     ],
+     "statements": [
+      "S-e55ed5a251fa8e7d"
+     ],
+     "verdict": "UNSURE",
+     "why": "\"place conditioning\" -> aversive-internal-state SAME: a paradigm whose direction the phrase does not state"
+    }
+   ]
+  },
+  {
+   "by": "the orchestrator",
+   "check": "readout, blind, on runs/RSI-2/readout-check.json",
+   "counts": {
+    "OK": 23,
+    "UNSURE": 1,
+    "WRONG": 0
+   },
+   "decision": "D-186, D-191",
+   "rows": 24,
+   "unsure": [
+    {
+     "b2_rank": 428,
+     "first_item_id": "RR6-9c5b0083ce",
+     "mention": "place conditioning",
+     "qkey": "P3A:23742917:8",
+     "statements": [
+      "S-e55ed5a251fa8e7d"
+     ],
+     "verdict": "UNSURE",
+     "why": "the same row as the M5 UNSURE pair (place conditioning)"
+    }
+   ]
+  },
+  {
+   "as_given": "before the MULTI_CONFLICT rule, \"movement duration\" (P3E:39257740:1, P3E:40695735:1, MPTP) was WRONG for locomotor-hyperactivity; the rule (D-186, rsi2-store/v1.1) holds both rows",
+   "by": "the orchestrator",
+   "check": "before the MULTI_CONFLICT rule (D-186, on f2a2e1e's lists: M5 73 OK / 1 WRONG / 2 UNSURE; readout 23 OK / 2 rows WRONG on one construct)",
+   "construct": "construct:locomotor-hyperactivity",
+   "decision": "D-186",
+   "mention": "movement duration",
+   "resolution": "listed MULTI_CONFLICT in store/rsi2 v1.1: 4 statement copies, none admitted",
+   "rows": [
+    "P3E:39257740:1",
+    "P3E:40695735:1"
+   ],
+   "verdict": "WRONG"
+  },
+  {
+   "by": "the orchestrator",
+   "decision": "D-191",
+   "ruling": "D-191 (the orchestrator): ADOPT store/rsi2 (v1.1) as the cycle baseline under rsi-v1's adoption rule (M1 2140 -> 2185, M3 0 lost and 0 changed, M5 0 WRONG; M2 0 of 45 reported, not a gate); later cycles compose on store/rsi2; the new lines stay RSI2_CANDIDATE (inert until the gate)"
+  }
+ ]
+}

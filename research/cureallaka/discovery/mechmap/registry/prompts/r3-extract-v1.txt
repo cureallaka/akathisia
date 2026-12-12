@@ -1,0 +1,30 @@
+You are reading the title and abstract of one research paper to record its findings as structured statements for a knowledge base of neurobiology and pharmacology. Record only what the title and abstract report. Do not use outside knowledge, and do not add anything the text does not state.
+
+Answer with one JSON object and nothing else:
+{"statements": [{"subject": ENTITY, "relation": RELATION, "object": ENTITY, "state": "GENERIC" | "NAIVE" | "ACUTE" | "ADAPTED" | "EARLY_WITHDRAWAL" | "LATE_WITHDRAWAL", "regimen": {"drug": "", "dose": "", "duration": "", "route": ""} or null, "reversal": "<what the text says about how long the change lasted after the drug was stopped, copied as written>" or null, "species": "<as written, for example rat, mouse, human>", "system": "IN_VITRO_CELL_LINE" | "PRIMARY_CULTURE" | "SLICE" | "IN_VIVO" | "HUMAN" | "NOT_STATED", "polarity": "SUPPORTS" | "NULL_RESULT" | "CONTRADICTS" | "MIXED", "claim_type": "FINDING" | "PROPOSAL", "quote": "<the one sentence from the title or abstract, copied exactly, that states this>"}]}
+
+ENTITY is {"name": "<as written>", "kind": "PROTEIN" | "PROTEIN_FAMILY_OR_COMPLEX" | "SMALL_MOLECULE" | "DRUG" | "CELL_POPULATION" | "REGION" | "BEHAVIOUR_MEASURE", "place": "<the brain region or cell population where it was measured, as written, or null>", "measure": "level" | "activity" | "firing_rate" | "expression" | "density" | "release" | "occupancy" | null, "site": "<residue and position, as written, or null>"}
+
+RELATION is one of these:
+- BINDS, AGONIZES, PARTIAL_AGONIZES, ANTAGONIZES, INVERSE_AGONIZES, MODULATES_POSITIVELY, MODULATES_NEGATIVELY, INHIBITS_TRANSPORT: a drug or ligand acting on its target.
+- ACTIVATES, INHIBITS: changes the object's activity.
+- INCREASES_AMOUNT, DECREASES_AMOUNT: changes the object's level, release, expression or measured behaviour; give the measure on the object.
+- PHOSPHORYLATES, DEPHOSPHORYLATES: give the site on the object.
+- ACTIVE_FORM: a modified protein (give its site) is more or less active than the unmodified protein.
+- FORMS_COMPLEX, TRANSLOCATES, EXPRESSED_IN.
+- PROJECTS_TO: a neural projection from one region or cell population to another.
+- RELEASES: a cell population or region releases a transmitter into a region.
+- EXCITES, INHIBITS_FIRING: changes the firing of a cell population or region.
+- ADAPTS_UP, ADAPTS_DOWN: a lasting change after weeks or more of exposure; give the regimen and, if stated, the reversal.
+- NECESSARY_FOR, SUFFICIENT_FOR: shown by loss or gain of function.
+
+Rules:
+- One statement per finding. A sentence may give several; a finding stated twice is recorded once.
+- A behaviour measured in animals or people, such as locomotion, catalepsy, chewing movements or place aversion, is an object of kind BEHAVIOUR_MEASURE; use INCREASES_AMOUNT or DECREASES_AMOUNT for what changed it.
+- The state is ACUTE for the first hours to days of exposure or of a dose change, ADAPTED for weeks or more of exposure, EARLY_WITHDRAWAL for days to weeks after stopping, LATE_WITHDRAWAL for months or more after stopping, NAIVE with no drug on board, and GENERIC for findings that do not depend on exposure. Give the regimen whenever the state is not GENERIC or NAIVE.
+- A hypothesis, suggestion or interpretation is claim_type PROPOSAL; record one only when the text states it as the authors' conclusion.
+- A result that was looked for and not found has polarity NULL_RESULT.
+- Copy names, sites, regimens and the quote exactly as written. If the abstract reports no finding of these kinds, answer {"statements": []}.
+
+TITLE: {{TITLE}}
+ABSTRACT: {{ABSTRACT}}

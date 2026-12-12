@@ -1,0 +1,591 @@
+{
+ "patch_version": "1.0",
+ "compound": "Ulotaront hydrochloride",
+ "add_nodes": [
+  {
+   "id": "pn_qtc",
+   "label": "No clinically significant QTc prolongation (cardiac ECG safety)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "Dedicated randomized single-dose crossover ECG study in schizophrenia subjects (NCT04369391) found no clinically relevant effect on QTcF or other ECG intervals; consistent with absence of a hERG/QT signal."
+  },
+  {
+   "id": "pn_glutamate",
+   "label": "Reduced glutamatergic synaptic transmission (state-dependent, striatum/hippocampus)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0051966",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Ex vivo brain slices: ulotaront reduced spontaneous glutamatergic synaptic transmission and neuronal firing in a state-dependent manner — a non-dopaminergic locus of action complementing the IEG/circuit findings."
+  },
+  {
+   "id": "pn_metabolic_improve",
+   "label": "Improvement in glucose/insulin and weight parameters",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "In schizophrenia patients with metabolic syndrome/prediabetes: open-label glucose/insulin/C-peptide reduction trend (Part I) and double-blind favorable weight parameters (Part II). Represents an ACTIVE metabolic benefit beyond the mere absence of metabolic harm captured in n_low_eps_metab."
+  },
+  {
+   "id": "pn_gastric_emptying",
+   "label": "Delayed gastric emptying of solids",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Human study in schizophrenia + metabolic syndrome/prediabetes: ulotaront delayed solid gastric emptying; plausible mechanistic contributor to satiety/metabolic benefit (TAAR1 is expressed in GI tract)."
+  },
+  {
+   "id": "pn_adjunct_augmentation",
+   "label": "Adjunctive antipsychotic augmentation (with olanzapine) [preclinical]",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Mouse co-treatment with olanzapine: synergistic anti-schizophrenic effects (APO climbing, MK-801 hyperactivity, Morris water maze) with attenuated olanzapine-induced weight gain. Preclinical only; no human augmentation trial."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p27",
+   "source": "n_ulotaront",
+   "target": "pn_qtc",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "QTcF effect",
+    "value": "no clinically significant change",
+    "unit": "ms",
+    "assay": "randomized single-dose crossover ECG study",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "single dose, schizophrenia subjects",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized single-dose crossover ECG trial (NCT04369391)",
+    "citations": [
+     {
+      "id": "PMID:36949248",
+      "title": "A randomized, single-dose, crossover study of the effects of ulotaront on electrocardiogram intervals in subjects with schizophrenia",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Upgrades the cardiac-safety claim previously noted only from the NEJM Phase 2 report to a dedicated randomized ECG study."
+  },
+  {
+   "id": "p28",
+   "source": "n_ulotaront",
+   "target": "pn_glutamate",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "spontaneous glutamatergic transmission + firing",
+    "value": "reduced",
+    "unit": "qualitative",
+    "assay": "whole-cell patch clamp, brain slices",
+    "species": "rodent (ex vivo)"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "state-dependent",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rodent",
+    "system": "striatal and hippocampal brain slices",
+    "citations": [
+     {
+      "id": "PMID:38110609",
+      "title": "TAAR1 agonist ulotaront modulates striatal and hippocampal glutamate function in a state-dependent manner",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a glutamatergic (non-dopaminergic) mechanistic node; upstream receptor attribution (TAAR1 vs 5-HT1A) not fully dissected."
+  },
+  {
+   "id": "p29",
+   "source": "pn_glutamate",
+   "target": "n_antipsych_behav",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "rodent",
+    "system": "mechanistic inference",
+    "citations": [
+     {
+      "id": "PMID:38110609",
+      "title": "TAAR1 agonist ulotaront modulates striatal and hippocampal glutamate function in a state-dependent manner",
+      "year": 2024
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inferred link: state-dependent dampening of corticostriatal/hippocampal glutamate could contribute to antipsychotic-like effects; not directly tested behaviorally in this paper."
+  },
+  {
+   "id": "p30",
+   "source": "n_ulotaront",
+   "target": "pn_metabolic_improve",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "glucose / C-peptide / insulin",
+    "value": "reduction trend favoring ulotaront",
+    "unit": "qualitative",
+    "assay": "open-label switch study",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "schizophrenia + metabolic syndrome/prediabetes",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "small open-label study (Part I)",
+    "citations": [
+     {
+      "id": "PMID:41126393",
+      "title": "An open-label study on ulotaront's effects on insulin-glucose regulation in schizophrenia patients with metabolic syndrome and prediabetes: Part I",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Open-label, limited sample size; graded E2 (small uncontrolled). Suggests active glucoregulatory benefit after switching from prior antipsychotics."
+  },
+  {
+   "id": "p31",
+   "source": "n_ulotaront",
+   "target": "pn_metabolic_improve",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "weight-related parameters",
+    "value": "favorable",
+    "unit": "qualitative",
+    "assay": "double-blind trial",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "schizophrenia + metabolic syndrome/prediabetes",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "double-blind study (Part II), small metabolic-syndrome subpopulation",
+    "citations": [
+     {
+      "id": "PMID:41126397",
+      "title": "A double-blind study on ulotaront's impact on weight-related parameters in schizophrenia patients with metabolic syndrome and prediabetes: Part II",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Double-blind design but small selected metabolic-syndrome subpopulation; graded E2 conservatively."
+  },
+  {
+   "id": "p32",
+   "source": "n_ulotaront",
+   "target": "pn_gastric_emptying",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "gastric emptying of solids",
+    "value": "delayed vs baseline/placebo",
+    "unit": "qualitative",
+    "assay": "clinical GI motility assessment",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "schizophrenia + metabolic syndrome/prediabetes",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "clinical trial (gastric emptying endpoint)",
+    "citations": [
+     {
+      "id": "PMID:38533552",
+      "title": "TAAR1 agonist ulotaront delays gastric emptying of solids in patients with schizophrenia and concurrent metabolic syndrome with prediabetes",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Novel peripheral/GI action of a central TAAR1 agonist."
+  },
+  {
+   "id": "p33",
+   "source": "pn_gastric_emptying",
+   "target": "pn_metabolic_improve",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "mechanistic inference",
+    "citations": [
+     {
+      "id": "PMID:38533552",
+      "title": "TAAR1 agonist ulotaront delays gastric emptying of solids in patients with schizophrenia and concurrent metabolic syndrome with prediabetes",
+      "year": 2024
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inferred: delayed gastric emptying may blunt post-prandial glucose excursions and promote satiety, contributing to the observed metabolic benefit; not formally linked in a mediation analysis."
+  },
+  {
+   "id": "p34",
+   "source": "n_ulotaront",
+   "target": "pn_adjunct_augmentation",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "APO climbing / MK-801 hyperactivity / MWM + weight gain",
+    "value": "synergy with olanzapine; attenuated weight gain",
+    "unit": "qualitative",
+    "assay": "mouse behavioral battery",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "co-administered with olanzapine",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "apomorphine climbing, MK-801 hyperactivity, Morris water maze",
+    "citations": [
+     {
+      "id": "PMID:35458749",
+      "title": "Effect of Co-Treatment of Olanzapine with SEP-363856 in Mice Models of Schizophrenia",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical adjunctive/augmentation rationale with reduced metabolic liability; no human augmentation trial exists."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p6",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E2",
+   "reason": "In vitro OCT1/OCT2 inhibition is now corroborated by a human drug-drug-interaction trial evaluating OCT2-mediated interaction between ulotaront and metformin, establishing clinical relevance.",
+   "citations": [
+    {
+     "id": "PMID:38527949",
+     "title": "Evaluation of OCT2-mediated drug-drug interactions between ulotaront and metformin in subjects with schizophrenia",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "p6",
+   "field": "notes",
+   "from": "OCT1/OCT2 inhibition; drug-transporter DDI relevance.",
+   "to": "OCT1/OCT2 inhibition confirmed clinically relevant: a human DDI study assessed OCT2-mediated interaction with metformin (an OCT2 substrate) in schizophrenia subjects.",
+   "reason": "Reflect human DDI confirmation.",
+   "citations": [
+    {
+     "id": "PMID:38527949",
+     "title": "Evaluation of OCT2-mediated drug-drug interactions between ulotaront and metformin in subjects with schizophrenia",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e28",
+   "field": "evidence.citations",
+   "from": "[PMID:31371483; fMRI schizotypy study 2023]",
+   "to": "add primary human REM study {\"id\": \"PMID:33879769\", \"title\": \"Effect of TAAR1/5-HT1A agonist SEP-363856 on REM sleep in humans\", \"year\": 2021}",
+   "reason": "This is the dedicated primary human polysomnography study establishing dose-/concentration-dependent REM suppression as the accessible human pharmacodynamic marker; it is the proper primary citation for the REM edge.",
+   "citations": [
+    {
+     "id": "PMID:33879769",
+     "title": "Effect of TAAR1/5-HT1A agonist SEP-363856 on REM sleep in humans",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e6",
+   "field": "evidence.citations",
+   "from": "[Achtyes review 2023; PMID:31371483]",
+   "to": "add in vitro comparison + med-chem characterization: {\"id\": \"PMID:37549917\", \"title\": \"In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics\", \"year\": 2023}; {\"id\": \"PMID:35047111\", \"title\": \"Ulotaront: A TAAR1 Agonist for the Treatment of Schizophrenia\", \"year\": 2022}",
+   "reason": "Direct in vitro functional characterization of ulotaront at TAAR1 (G-protein recruitment, cAMP, GIRK) and the medicinal-chemistry discovery paper provide primary support for the TAAR1 full-agonist edge.",
+   "citations": [
+    {
+     "id": "PMID:37549917",
+     "title": "In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics",
+     "year": 2023
+    },
+    {
+     "id": "PMID:35047111",
+     "title": "Ulotaront: A TAAR1 Agonist for the Treatment of Schizophrenia",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "e7",
+   "field": "evidence.citations",
+   "from": "[Achtyes review 2023]",
+   "to": "add {\"id\": \"PMID:37549917\", \"title\": \"In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics\", \"year\": 2023}",
+   "reason": "Primary in vitro head-to-head study directly measured ulotaront 5-HT1A G-protein recruitment/cAMP/GIRK activity, providing a primary (non-review) source for the 5-HT1A agonist edge.",
+   "citations": [
+    {
+     "id": "PMID:37549917",
+     "title": "In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "e11",
+   "field": "evidence.citations",
+   "from": "[Dedic review 2021; PMID:36100653]",
+   "to": "add {\"id\": \"PMID:37549917\", \"title\": \"In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics\", \"year\": 2023}",
+   "reason": "The in vitro comparison directly tested ulotaront at dopamine D2 (G-protein recruitment/cAMP/GIRK), reinforcing the weak/negligible D2 activity and absence of D2 antagonism.",
+   "citations": [
+    {
+     "id": "PMID:37549917",
+     "title": "In Vitro Comparison of Ulotaront (SEP-363856) and Ralmitaront (RO6889450): Two TAAR1 Agonist Candidate Antipsychotics",
+     "year": 2023
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:36533396",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review/expert-opinion article, not primary evidence; summarizes Phase 2 findings already captured. Per grading rules reviews do not count."
+  },
+  {
+   "pmid": "PMID:36949248",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Randomized single-dose crossover ECG trial (E1) in schizophrenia subjects; supports new cardiac-safety edge (p27, no clinically significant QTc change) — stronger than the prior NEJM-derived note."
+  },
+  {
+   "pmid": "PMID:35458749",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Mouse co-treatment study of SEP-363856 + olanzapine (E3); supports new adjunctive-augmentation node/edge (p34) with synergy and attenuated weight gain."
+  },
+  {
+   "pmid": "PMID:38110609",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Ex vivo brain-slice electrophysiology (E4) showing state-dependent reduction of glutamatergic transmission/firing; supports new glutamate node and edges (p28, p29)."
+  },
+  {
+   "pmid": "PMID:37549917",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary in vitro functional head-to-head of ulotaront at TAAR1/5-HT1A/D2 (E4); strengthens existing edges e6/e7/e11 with a non-review primary citation."
+  },
+  {
+   "pmid": "PMID:37096491",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Systematic review; not primary evidence per grading rules."
+  },
+  {
+   "pmid": "PMID:33879769",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary human polysomnography trial (E2) of SEP-363856 REM suppression; added as the proper primary citation to the existing REM edge (e28)."
+  },
+  {
+   "pmid": "PMID:36321314",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review on Parkinson's disease psychosis merely listing SEP-363856 among future options; not primary evidence and not ulotaront-specific data."
+  },
+  {
+   "pmid": "PMID:38527949",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human DDI trial (E2) on OCT2-mediated interaction with metformin; upgrades the in vitro OCT edge (p6) from E4 to E2 with clinical confirmation."
+  },
+  {
+   "pmid": "PMID:41126393",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small open-label human study (E2) showing favorable glucose/insulin/C-peptide trend; supports new metabolic-benefit node/edge (p30)."
+  },
+  {
+   "pmid": "PMID:42636617",
+   "used": false,
+   "access": "title_only",
+   "reason": "Describes design/synthesis of NEW long-acting prodrug derivatives of SEP-363856 (distinct chemical entities); results for other compounds do not transfer to ulotaront itself."
+  },
+  {
+   "pmid": "PMID:38533552",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human trial (E2) showing ulotaront delays gastric emptying of solids; supports new GI/physiology node and edge (p32, p33)."
+  },
+  {
+   "pmid": "PMID:41126397",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Double-blind human study (small metabolic-syndrome subpopulation, graded E2) on weight-related parameters; supports metabolic-benefit edge (p31)."
+  },
+  {
+   "pmid": "PMID:35047111",
+   "used": true,
+   "access": "title_only",
+   "reason": "Primary medicinal-chemistry discovery/characterization paper for ulotaront; added as supporting citation to the TAAR1 agonist edge (e6). Title-only, so used minimally for compound characterization."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "hERG / cardiac ion-channel binding (correction to prior patch)",
+   "detail": "PARTIALLY RESOLVES the prior 'no clinical QT signal' note: a dedicated randomized crossover ECG study (PMID:36949248) now provides direct human evidence of no clinically significant QTcF effect (edge p27). Direct hERG channel binding/IC50 data were still not located — only the clinical ECG readout."
+  },
+  {
+   "topic": "OCT2 DDI (correction to prior knowledge)",
+   "detail": "The prior OCT1/OCT2 edge (p6) was in vitro only; a human metformin DDI trial (PMID:38527949) now confirms clinical OCT2 relevance, so p6 was upgraded E4→E2."
+  },
+  {
+   "topic": "Cortisol / HPA axis and growth hormone",
+   "detail": "Still not found. New metabolic studies (PMID:41126393, PMID:41126397, PMID:38533552) characterize glucose/insulin/C-peptide/weight/gastric emptying but do not report cortisol, ACTH, or growth hormone. Prolactin remains the only quantified hormone."
+  },
+  {
+   "topic": "Russian / Eastern-European peptide-bioregulator literature",
+   "detail": "Still none found among these PubMed hits; all retrieved primary work is Western (Sunovion/Sumitomo and academic collaborators). Confirms ulotaront is not part of the peptide-bioregulator literature."
+  },
+  {
+   "topic": "NET / SERT binding",
+   "detail": "Still not quantified for ulotaront; the in vitro comparison (PMID:37549917) focused on TAAR1/5-HT1A/D2 only. No monoamine-transporter affinity values located beyond the indirect DAT functional effect."
+  },
+  {
+   "topic": "Upstream receptor attribution of glutamate and PI3K/AKT effects",
+   "detail": "The new glutamate (PMID:38110609) and previously added PI3K/AKT findings are not dissected into TAAR1- vs 5-HT1A-mediated components; no antagonist-reversal experiments identified for these specific downstream effects."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,739 @@
+{
+ "patch_version": "1.0",
+ "compound": "Sodium 4-phenylbutyrate (4-PBA)",
+ "add_nodes": [
+  {
+   "id": "pn_mct1",
+   "label": "Monocarboxylate transporter 1 (MCT1 / SLC16A1)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P53985",
+   "xrefs": {
+    "UniProt": "P53985",
+    "HGNC": "10922"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "4-PBA is a SUBSTRATE of MCT1 (and sodium-coupled SMCT1); this is the route of blood-to-brain transport across the BBB that enables CNS target engagement. Not captured in prior passes (PK-enabling target)."
+  },
+  {
+   "id": "pn_mct8",
+   "label": "Monocarboxylate transporter 8 (MCT8 / SLC16A2, thyroid hormone transporter)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P36021",
+   "xrefs": {
+    "UniProt": "P36021",
+    "HGNC": "10929"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Chemical-chaperone target: NaPB stabilizes/rescues trafficking of destabilized missense MCT8 mutants, restoring T3 uptake. Mutation-specific (rescues milder missense e.g. delF501, S194F, P321L; fails to rescue transport for L471P, R752W-type or V235L in some assays)."
+  },
+  {
+   "id": "pn_herg",
+   "label": "hERG / Kv11.1 potassium channel (KCNH2)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q12809",
+   "xrefs": {
+    "UniProt": "Q12809",
+    "HGNC": "6251"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Chaperone re-trafficking of trafficking-deficient LQT2 mutant hERG/G572R by lowering ATF6/GRP78/GRP94 and inhibiting ERAD ligase HRD1. Strongly mutation-specific and contested (failed to mature/traffic hERG R752W; no QTc change in R752W patients)."
+  },
+  {
+   "id": "pn_kidney",
+   "label": "Renal tubular epithelium / kidney",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0002113",
+   "xrefs": {
+    "UBERON": "0002113"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "moderate",
+   "notes": "Site of ER-stress-mediated nephrotoxicity attenuated by 4-PBA (polystyrene microplastic model)"
+  },
+  {
+   "id": "pn_analgesia",
+   "label": "Antinociception / analgesia (reduced pain behavior)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Dose- and time-dependent antinociception across bone cancer pain, formalin inflammatory pain, radiation/neuropathic and MS/EAE models; acts in spinal dorsal horn & DRG via ER-stress + neuroinflammation suppression. Whole phenotype branch missing from prior passes."
+  },
+  {
+   "id": "pn_mct8def",
+   "label": "MCT8 deficiency / Allan-Herndon-Dudley syndrome (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "OMIM": "300523"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Small human experience (glycerol phenylbutyrate in 2 twins; PB in 1 boy): improved thyroid function tests (lower T3, higher T4), BMI stabilization, minor neurocognitive gains; limited by hepatotoxicity. MONDO code not re-verified, left null."
+  },
+  {
+   "id": "pn_lqt2",
+   "label": "Long QT syndrome type 2 (LQT2, investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed only from in vitro G572R rescue; a human study of 4-PBA 19 g/day in R752W carriers showed NO QTc change. Not an established use."
+  },
+  {
+   "id": "pn_olzmetab",
+   "label": "Antipsychotic (olanzapine)-induced metabolic disorder — weight gain/dyslipidemia (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "4-PBA reduced olanzapine-induced hyperphagia/weight gain and hepatic dyslipidemia in rats/cells by inhibiting hypothalamic PERK-eIF2alpha + IKKbeta-NFkB and hepatic PERK-CHOP/SREBP; human data are observational biomarker associations only"
+  },
+  {
+   "id": "pn_hie",
+   "label": "Neonatal hypoxic-ischemic brain injury (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "4-PBA pretreatment reduced HI-induced ER stress and neuronal injury in neonatal rats"
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p54",
+   "source": "pba",
+   "target": "pn_mct1",
+   "type": "transporter_substrate",
+   "sign": 1,
+   "quant": {
+    "metric": "Km (4-PBA uptake)",
+    "value": 13.4,
+    "unit": "mM at pH 7.4 (3.22 mM at pH 6.0)",
+    "assay": "[14C]4-PBA uptake, TR-BBB cells + in vivo rat brain perfusion",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "lactate, valproate",
+    "note": "Na+-independent, H+-coupled; competitively inhibited by lactate (Ki 13.5 mM) and valproate (Ki 7.47 mM); uptake knocked down by rMCT1 siRNA"
+   },
+   "condition": {
+    "applies_when": "blood-to-brain transport across BBB",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo IV/carotid perfusion + TR-BBB cells; corroborated in ALS NSC-34 cells",
+    "citations": [
+     {
+      "id": "PMID:27026010",
+      "title": "In Vivo and in Vitro Evidence for Brain Uptake of 4-Phenylbutyrate by the Monocarboxylate Transporter 1 (MCT1)",
+      "year": 2016
+     },
+     {
+      "id": "PMID:33098824",
+      "title": "Transport Alteration of 4-Phenyl Butyric Acid Mediated by a Sodium- And Proton-Coupled Monocarboxylic Acid Transporter System in ALS Model Cell Lines (NSC-34) Under Inflammatory States",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Explains CNS bioavailability underpinning all neuro effects; uptake increased >2-fold in ALS mutant cells and modulated by TNF-alpha/oxidative stress"
+  },
+  {
+   "id": "p55",
+   "source": "pba",
+   "target": "pn_mct8",
+   "type": "binds",
+   "sign": 1,
+   "quant": {
+    "metric": "effect",
+    "value": null,
+    "unit": null,
+    "assay": "MDCK1 + patient iPSC-derived iBMEC T3 uptake/Western",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Mutation-specific; rescues destabilized missense mutants, not all"
+   },
+   "condition": {
+    "applies_when": "destabilized missense MCT8 mutation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "chemical-chaperone stabilization of mutant protein expression/trafficking",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "MDCK1, iBMEC, patient iPSC",
+    "citations": [
+     {
+      "id": "PMID:38469646",
+      "title": "Glycerol Phenylbutyrate Treatment of 2 Patients With Monocarboxylate Transporter 8 Deficiency",
+      "year": 2024
+     },
+     {
+      "id": "PMID:27977298",
+      "title": "The Chemical Chaperone Phenylbutyrate Rescues MCT8 Mutations Associated With Milder Phenotypes in Patients With Allan-Herndon-Dudley Syndrome",
+      "year": 2017
+     },
+     {
+      "id": "PMID:26368820",
+      "title": "Efficient Activation of Pathogenic Delta-Phe501 Mutation in Monocarboxylate Transporter 8 by Chemical and Pharmacological Chaperones",
+      "year": 2015
+     },
+     {
+      "id": null,
+      "title": "Sodium Phenylbutyrate Rescues Thyroid Hormone Transport in Brain Endothelial-Like Cells",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "May also induce an alternative T3 transporter at the BBB; for some mutants (L471P, V235L) PB raised expression but NOT transport"
+  },
+  {
+   "id": "p56",
+   "source": "pn_mct8",
+   "target": "pn_mct8def",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "responsive missense mutation; glycerol phenylbutyrate or NaPB",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "n=2 twins (GPB) + n=1 boy (PB), uncontrolled",
+    "citations": [
+     {
+      "id": "PMID:38469646",
+      "title": "Glycerol Phenylbutyrate Treatment of 2 Patients With Monocarboxylate Transporter 8 Deficiency",
+      "year": 2024
+     },
+     {
+      "id": "PMID:38781537",
+      "title": "Phenylbutyrate Treatment in a Boy With MCT8 Deficiency: Improvement of Thyroid Function Tests and Possible Hepatotoxicity",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Investigational; benefit mainly biochemical (TFTs/BMI); hepatotoxicity + urinary phenylacetate accumulation limiting; glycerol phenylbutyrate is a PBA prodrug"
+  },
+  {
+   "id": "p57",
+   "source": "pba",
+   "target": "pn_herg",
+   "type": "binds",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "Rescues G572R; failed to mature/traffic R752W"
+   },
+   "condition": {
+    "applies_when": "trafficking-deficient hERG mutation (e.g. G572R)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "reduction of ATF6/GRP78/GRP94 ER-stress response and inhibition of ERAD E3 ligase HRD1",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 transfection, co-IP, patch clamp",
+    "citations": [
+     {
+      "id": "PMID:37691654",
+      "title": "4-Phenylbutyric Acid Re-Trafficking hERG/G572R Channel Protein by Modulating the Endoplasmic Reticulum Stress-Associated Chaperones and Endoplasmic Reticulum-Associated Degradation Gene",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "4-PBA increased WT/G572R current and reversed gating kinetics"
+  },
+  {
+   "id": "p58",
+   "source": "pn_herg",
+   "target": "pn_lqt2",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "trafficking-rescuable mutant only",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro cell model",
+    "citations": [
+     {
+      "id": "PMID:37691654",
+      "title": "4-Phenylbutyric Acid Re-Trafficking hERG/G572R Channel Protein by Modulating the Endoplasmic Reticulum Stress-Associated Chaperones and Endoplasmic Reticulum-Associated Degradation Gene",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "CONTRADICTED/mutation-specific: 4-PBA enhanced protein synthesis but did not restore transport of hERG R752W, and 4-PBA 19 g/day did not change QTc in R752W patients (Kaufman & Ficker; Luo et al.). Low confidence."
+  },
+  {
+   "id": "p59",
+   "source": "pba",
+   "target": "cftr",
+   "type": "channel_block",
+   "sign": -1,
+   "quant": {
+    "metric": "apparent Kd (0 mV, cytoplasmic face)",
+    "value": 6.6,
+    "unit": "mM",
+    "assay": "patch-clamp, CFTR-transfected mammalian cells",
+    "species": "in vitro"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "butyrate (Kd 29.6 mM)",
+    "note": "4-PBA ~4.5x more potent pore blocker than butyrate"
+   },
+   "condition": {
+    "applies_when": "high intracellular concentration, applied to cytoplasmic face",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "excised membrane patches",
+    "citations": [
+     {
+      "id": "PMID:11164382",
+      "title": "Direct Block of the Cystic Fibrosis Transmembrane Conductance Regulator Cl(-) Channel by Butyrate and Phenylbutyrate",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PARADOX: 4-PBA rescues deltaF508-CFTR trafficking (chaperone, edge e34) yet, from the cytoplasmic side at mM concentrations, directly and voltage-dependently BLOCKS the open CFTR pore — opposing actions depending on site/concentration"
+  },
+  {
+   "id": "p60",
+   "source": "pba",
+   "target": "pn_analgesia",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "paw withdrawal threshold (bone cancer pain, intrathecal 4-PBA)",
+    "value": null,
+    "unit": "0.34->1.65 g at 3 h (P<0.001)",
+    "assay": "von Frey + spontaneous flinches",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ER stress-driven pain states",
+    "route": "intrathecal/systemic",
+    "dose_threshold": null
+   },
+   "via": "inhibition of spinal/DRG PERK-eIF2alpha ER stress and downstream TNF-alpha/IL-1beta/IL-6 neuroinflammation + astrocyte deactivation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "bone cancer pain, formalin inflammatory pain, high-dose radiation neuropathic pain",
+    "citations": [
+     {
+      "id": "PMID:31939851",
+      "title": "Endoplasmic Reticulum Stress Contributes to Nociception via Neuroinflammation in a Murine Bone Cancer Pain Model",
+      "year": 2020
+     },
+     {
+      "id": "PMID:28360534",
+      "title": "Involvement of Endoplasmic Reticulum Stress in Formalin-Induced Pain Is Attenuated by 4-Phenylbutyric Acid",
+      "year": 2017
+     },
+     {
+      "id": "PMID:42585026",
+      "title": "Endoplasmic Reticulum Stress Contributes to High-Dose Radiation-Induced Chronic Mechanical and Thermal Neuropathic Pain",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Time- and dose-dependent; effect shared by selective PERK inhibitor GSK2606414, supporting the ER-stress mechanism"
+  },
+  {
+   "id": "p61",
+   "source": "pba",
+   "target": "pn_olzmetab",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "olanzapine exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "hypothalamic PERK-eIF2alpha + IKKbeta-NFkB inhibition; hepatic PERK-CHOP/SREBP-1 suppression",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "female rat olanzapine model + SH-SY5Y/HepG2; human biomarker cohort",
+    "citations": [
+     {
+      "id": "PMID:30927713",
+      "title": "Olanzapine-Induced Endoplasmic Reticulum Stress and Inflammation in the Hypothalamus Were Inhibited by an ER Stress Inhibitor 4-Phenylbutyrate",
+      "year": 2019
+     },
+     {
+      "id": "PMID:37880338",
+      "title": "Activation of the PERK-CHOP Signaling Pathway During Endoplasmic Reticulum Stress Contributes to Olanzapine-Induced Dyslipidemia",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced olanzapine-induced food intake, weight gain and hepatic lipogenesis; distinct psychiatric-pharmacology application"
+  },
+  {
+   "id": "p62",
+   "source": "apop",
+   "target": "pn_kidney",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "polystyrene microplastic nephrotoxicity",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "Wistar rat microplastic nephrotoxicity",
+    "citations": [
+     {
+      "id": "PMID:42474835",
+      "title": "4-Phenylbutyric acid attenuates endoplasmic reticulum stress-mediated polystyrene microplastic-induced nephrotoxicity in Wistar rats",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "4-PBA improved renal histology, biochemistry and lowered ER-stress markers — renal extension of the ER-stress-apoptosis branch"
+  },
+  {
+   "id": "p63",
+   "source": "pba",
+   "target": "pn_hie",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "neonatal hypoxia-ischemia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "attenuation of excessive ER stress",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "neonatal rat HI model",
+    "citations": [
+     {
+      "id": "PMID:33643009",
+      "title": "Sodium 4-Phenylbutyrate Protects Hypoxic-Ischemic Brain Injury via Attenuating Endoplasmic Reticulum Stress in Neonatal Rats",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pretreatment decreased ER stress and neuronal injury"
+  }
+ ],
+ "revise": [
+  {
+   "target": "e15",
+   "field": "evidence.citations",
+   "from": "[existing Pael-R citation only]",
+   "to": "append two in vivo corroborations",
+   "reason": "Additional in vivo evidence that 4-PBA attenuates ER-stress-mediated neuronal apoptosis/injury (binge ethanol neurodegeneration; sepsis-associated encephalopathy), strengthening apop->neuron beyond the Pael-R model.",
+   "citations": [
+    {
+     "id": "PMID:30114398",
+     "title": "Binge ethanol exposure induces endoplasmic reticulum stress in the brain of adult mice",
+     "year": 2018
+    },
+    {
+     "id": "PMID:38395217",
+     "title": "4-PBA exerts brain-protective effects against sepsis-associated encephalopathy in a mouse model of sepsis",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e12",
+   "field": "evidence.citations",
+   "from": "[hepatic I/R citation only]",
+   "to": "append pyrazinamide hepatotoxicity study",
+   "reason": "Direct confirmation that 4-PBA inhibits the PERK-eIF2alpha-ATF4-CHOP arm (pyrazinamide-induced hepatotoxicity, HepG2 + rat liver), supporting the collapsed PERK->CHOP cascade and its sign.",
+   "citations": [
+    {
+     "id": "PMID:28063906",
+     "title": "Pyrazinamide-induced hepatotoxicity is alleviated by 4-PBA via inhibition of the PERK-eIF2alpha-ATF4-CHOP pathway",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "e16",
+   "field": "evidence.citations",
+   "from": "[hepatic I/R citation only]",
+   "to": "append two hepatoprotection models",
+   "reason": "Broaden hepatocyte ER-stress protection with drug-induced (pyrazinamide) and intermittent-hypoxia (OSA) liver-injury models.",
+   "citations": [
+    {
+     "id": "PMID:28063906",
+     "title": "Pyrazinamide-induced hepatotoxicity is alleviated by 4-PBA via inhibition of the PERK-eIF2alpha-ATF4-CHOP pathway",
+     "year": 2017
+    },
+    {
+     "id": null,
+     "title": "4-phenylbutyric acid attenuates endoplasmic reticulum stress-mediated apoptosis and protects the hepatocytes from intermittent hypoxia-induced injury",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "p41",
+   "field": "evidence.citations",
+   "from": "[AD/aging cognition citations]",
+   "to": "append AMPA excitotoxicity cognition model",
+   "reason": "Additional model of 4-PBA cognitive rescue via ER-stress inhibition (AMPA-induced cognitive impairment, rat).",
+   "citations": [
+    {
+     "id": "PMID:34197000",
+     "title": "AMPA induced cognitive impairment in rats: Establishing the role of endoplasmic reticulum stress inhibitor, 4-PBA",
+     "year": 2021
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "27026010",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Supports new target MCT1/SLC16A1 as the BBB uptake transporter for 4-PBA (Km 13.4 mM, Na+-independent, siRNA-confirmed); added node pn_mct1 + edge p54."
+  },
+  {
+   "pmid": "42474835",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat in vivo evidence of ER-stress-mediated nephrotoxicity attenuated by 4-PBA; added kidney node + edge p62 extending the ER-stress-apoptosis branch to renal tissue."
+  },
+  {
+   "pmid": "22941860",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Pharmaceutical formulation/taste-masking development for compliance — no new mechanism, target, or clinical effect. Only tangentially relates to the existing taste-aversion/body-odor adverse node."
+  },
+  {
+   "pmid": "33643009",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Neonatal rat hypoxic-ischemic brain injury reduced by 4-PBA via ER-stress attenuation; added indication node pn_hie + edge p63."
+  },
+  {
+   "pmid": "36555591",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Negative/null for 4-PBA: MgSO4/4-PBA combination 'did not alter' the protection from MgSO4 alone in a cerebral palsy model, so the paper provides no independent 4-PBA effect to add. Recorded as a null in searched_not_found."
+  },
+  {
+   "pmid": "38469646",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Supports new chaperone target MCT8/SLC16A2 (NaPB restored mutant P321L expression/T3 transport in vitro) and new indication MCT8 deficiency (2-patient GPB trial); added nodes pn_mct8/pn_mct8def + edges p55/p56."
+  },
+  {
+   "pmid": "30114398",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Binge-ethanol brain ER stress and neuronal apoptosis diminished by 4-PBA; added as corroborating citation to existing apop->neuron edge e15 (revise)."
+  },
+  {
+   "pmid": "28063906",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Confirms 4-PBA inhibits PERK-eIF2alpha-ATF4-CHOP (pyrazinamide hepatotoxicity, HepG2 + rat liver); added to e12 and e16 citations (revise)."
+  },
+  {
+   "pmid": "38079053",
+   "used": false,
+   "access": "title_only",
+   "reason": "Title does not name the ER stress inhibitor (could be TUDCA rather than 4-PBA); could not confirm it studied this compound. The olanzapine-metabolic edge (p61) is instead built on two confirmed 4-PBA studies (PMID:30927713, PMID:37880338)."
+  },
+  {
+   "pmid": "38395217",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Sepsis-associated encephalopathy brain protection via ER-stress/inflammation inhibition; added as corroborating citation to apop->neuron edge e15 (revise)."
+  },
+  {
+   "pmid": "11164382",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct voltage-dependent block of the CFTR Cl- channel pore by 4-PBA (Kd 6.6 mM, cytoplasmic face) — a paradoxical off-target ion-channel action opposite to its deltaF508 chaperone rescue; added edge p59 and corrected a prior negative."
+  },
+  {
+   "pmid": "34197000",
+   "used": true,
+   "access": "title_only",
+   "reason": "AMPA-induced cognitive impairment mitigated by 4-PBA via ER-stress inhibition (rat); added as corroborating citation to cognition edge p41 (revise)."
+  },
+  {
+   "pmid": "31939851",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Intrathecal 4-PBA produced time/dose-dependent antinociception in bone cancer pain via ER-stress + neuroinflammation suppression; anchors new analgesia phenotype node + edge p60."
+  },
+  {
+   "pmid": "37691654",
+   "used": true,
+   "access": "retrieved",
+   "reason": "4-PBA re-trafficks LQT2 mutant hERG/G572R by lowering ATF6/GRP78/GRP94 and inhibiting ERAD ligase HRD1; added target node pn_herg + edges p57/p58 with explicit mutation-specific contradiction note."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior negative 'no direct ion-channel binding'",
+   "detail": "The turn-2 searched_not_found stated 4-PBA shows no direct orthosteric action at ion channels. This is now QUALIFIED: 4-PBA directly and voltage-dependently blocks the CFTR Cl- channel pore from the cytoplasmic face at mM concentrations (PMID:11164382). The statement remains true for classical neurotransmitter-gated channels/receptors, but not categorically for all channels."
+  },
+  {
+   "topic": "Cerebral palsy benefit of 4-PBA",
+   "detail": "PMID:36555591 (MgSO4 +/- 4-PBA, mouse CP model) showed the combination did not alter MgSO4-alone protection — a null result for independent 4-PBA efficacy; no edge added."
+  },
+  {
+   "topic": "Reward/motivation/anhedonia and compulsivity (re-checked)",
+   "detail": "This pass surfaced analgesia, antidepressant/anxiolytic-like, and cognitive phenotypes but still no primary study of 4-PBA on reward circuitry, motivation, anhedonia, or compulsive behavior. Prior negative stands."
+  },
+  {
+   "topic": "hERG/LQT2 clinical efficacy",
+   "detail": "Human evidence is NEGATIVE: 4-PBA 19 g/day did not change QTc in hERG R752W carriers and failed to mature R752W protein in vitro (Kaufman & Ficker; Luo et al.). The positive G572R finding is in vitro and mutation-specific — no established clinical anti-arrhythmic use."
+  },
+  {
+   "topic": "Receptor desensitization/downregulation, heteromers, rebound/withdrawal (re-checked)",
+   "detail": "No new primary evidence of tolerance, receptor heteromerization, or rebound with chronic 4-PBA dosing; the only documented paradoxes remain concentration/site-dependence (biphasic mitochondrial effect; CFTR rescue vs pore block; mutation-specific channel rescue)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

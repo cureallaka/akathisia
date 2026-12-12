@@ -1,0 +1,148 @@
+{
+ "patch_version": "1.0",
+ "compound": "Ulotaront hydrochloride",
+ "revise": [
+  {
+   "target": "e37",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:40795331",
+     "title": "corrected author/title retained; PMID verified as 40795331 for Hsu et al. dose-response meta-analysis",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:40795331",
+     "title": "Trajectory of Efficacy and Safety Across Ulotaront Dose Levels in Schizophrenia: A Systematic Review and Dose-Response Meta-Analysis",
+     "year": 2025
+    }
+   ],
+   "reason": "Restating the earlier malformed revision (which placed prose in the title field) as a valid citation list: the anxiety dose-response edge is supported by the Hsu et al. 2025 systematic review/dose-response meta-analysis.",
+   "citations": [
+    {
+     "id": "PMID:40795331",
+     "title": "Trajectory of Efficacy and Safety Across Ulotaront Dose Levels in Schizophrenia: A Systematic Review and Dose-Response Meta-Analysis",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p19",
+   "field": "target",
+   "from": "pn_antipsych_behav",
+   "to": "n_antipsych_behav",
+   "reason": "Validator flagged unknown target: the antipsychotic-behavior node is n_antipsych_behav (first-pass node); pn_antipsych_behav was never created. Repointing the edge to the correct existing node.",
+   "citations": []
+  },
+  {
+   "target": "e20",
+   "field": "condition.applies_when",
+   "from": "TAAR1-mediated",
+   "to": "acute dosing; TAAR1-mediated",
+   "reason": "Disambiguate from the chronic-dosing paradox edge (p13): e20 describes the ACUTE inhibition of VTA DA firing, whereas p13 describes increased burst firing after ~14-day dosing. Separating by time course resolves the apparent sign conflict.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Effects of acute and chronic administration of trace amine-associated receptor 1 (TAAR1) ligands on in vivo excitability of central monoamine-secreting neurons in rats",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "e21",
+   "field": "condition.applies_when",
+   "from": "5-HT1A-mediated",
+   "to": "acute dosing; 5-HT1A-mediated (WAY-100635-reversible)",
+   "reason": "Same time-course disambiguation for the dorsal-raphe branch: e21 is the acute 5-HT1A-mediated inhibition of DRN firing, distinct from the chronic increased burst-firing captured in p13.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Effects of acute and chronic administration of trace amine-associated receptor 1 (TAAR1) ligands on in vivo excitability of central monoamine-secreting neurons in rats",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e6",
+   "e7",
+   "e13",
+   "e14",
+   "e15",
+   "e18",
+   "e19",
+   "e20",
+   "e22",
+   "p1",
+   "e23",
+   "e24",
+   "e25",
+   "e29",
+   "e32"
+  ],
+  "secondary": [
+   "e1",
+   "e16",
+   "e17",
+   "e21",
+   "e26",
+   "e28",
+   "e30",
+   "e31",
+   "e37",
+   "e11",
+   "p3",
+   "p4",
+   "p6",
+   "p2",
+   "p7",
+   "p8",
+   "p9",
+   "p12",
+   "p15",
+   "p18",
+   "p20",
+   "p21",
+   "p27",
+   "p28",
+   "p30",
+   "p31",
+   "p32",
+   "p13",
+   "e36"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e20",
+    "e21",
+    "p13"
+   ],
+   "resolution": "Time-course paradox: acute TAAR1/5-HT1A agonism INHIBITS VTA dopaminergic and DRN serotonergic firing (e20/e21, sign -1, E3), whereas sustained (~14-day) dosing INCREASES burst firing (p13, sign +1). Reconciled by setting condition.applies_when to 'acute' on e20/e21 vs 'chronic' on p13; p13 remains E6/inferred (demonstrated for class agonist RO5256390, not ulotaront) and is kept minor so the readable core carries only the well-evidenced acute branch."
+  },
+  {
+   "edges": [
+    "e16",
+    "e17"
+   ],
+   "resolution": "Opposite signs on the same second-messenger node (n_camp): TAAR1–Gs raises cAMP (e16, +1) while 5-HT1A–Gi lowers it (e17, -1). Not a true contradiction — they act through different receptors/transducers and are already separated by condition.applies_when ('TAAR1 activation' vs '5-HT1A activation'); both retained as secondary with net neuronal output being inhibitory via the GIRK branch."
+  },
+  {
+   "edges": [
+    "e37",
+    "p17"
+   ],
+   "resolution": "Opposite direction on anxiety: preclinical class-level TAAR1 agonism is anxiolytic (p17, E3, rodent) but ulotaront increased anxiety as a clinical AE at 50-75 mg (e37, E1, human). Human RCT evidence takes precedence for the clinical phenotype, so e37 is kept secondary while the preclinical anxiolytic edge p17 is relegated to minor and annotated as model/species-dependent and class-level rather than ulotaront-specific."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,1733 @@
+<!doctype html>
+<!--
+  akagen hypothesis map — viewer template (v2, 2026-09-20).
+  Offline, dependency-free, single file. build_graph.py replaces the two
+  markers below (graph payload, plain-language catalog) and writes graph.html.
+
+  What the picture means: symptoms are pinned in a ring; each idea sits near
+  the symptoms the AI runs proposed it explains. Idea size = how many runs
+  mentioned it (agreement between runs, not evidence). Colour = body system as
+  reported. Amber ring = runs disagreed on direction. Nothing else is encoded.
+
+  Layout is computed once, deterministically, at load (no live physics).
+  The canvas repaints only on interaction; nothing runs while idle.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>akagen · hypothesis map</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #15171B;
+    --surface: #1E2126;
+    --surface2: #272B31;
+    --border: #353A42;
+    --fg: #E6E8EC;
+    --muted: #9AA2AD;
+    --edge: #6E7683;
+    --amber: #F3B43E;
+    --ring: #FFFFFF;
+    --accent: #7CB8F5;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F3F4F6;
+    --surface: #FFFFFF;
+    --surface2: #EDEFF2;
+    --border: #D3D7DE;
+    --fg: #1B1F26;
+    --muted: #5D6673;
+    --edge: #A3AAB5;
+    --amber: #B0741A;
+    --ring: #1B1F26;
+    --accent: #1F6FB2;
+    --shadow: 0 10px 30px rgba(20, 30, 40, .14);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .muted { color: var(--muted); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- canvas ---------- */
+  #map {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: grab; outline-offset: -3px;
+  }
+  #map.grabbing { cursor: grabbing; }
+  #map.pointing { cursor: pointer; }
+
+  /* ---------- top bar ---------- */
+  #top {
+    position: fixed; z-index: 4; top: 12px; left: 12px; right: 12px;
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px;
+    pointer-events: none;
+  }
+  #top > * { pointer-events: auto; }
+  body.has-panel #top { right: 404px; }
+  #brand { padding: 7px 14px 8px; }
+  #brand .wing {
+    display: block; font-size: 10.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); line-height: 1.2;
+  }
+  #brand h1 { font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  #searchWrap { position: relative; flex: 0 1 320px; min-width: 200px; }
+  #search {
+    width: 100%; padding: 9px 34px 9px 13px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+  }
+  #search::placeholder { color: var(--muted); }
+  #searchClear {
+    position: absolute; right: 6px; top: 6px; width: 28px; height: 28px;
+    border: 0; background: transparent; border-radius: 8px; color: var(--muted); font-size: 16px;
+  }
+  #searchClear:hover { background: var(--surface2); color: var(--fg); }
+  #results {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 6;
+    max-height: min(52vh, 480px); overflow: auto; overscroll-behavior: contain;
+    list-style: none; padding: 6px;
+  }
+  #results li.note { padding: 8px 10px; color: var(--muted); font-size: 12.5px; }
+  .r-btn {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    text-align: left; padding: 7px 9px; border: 0; background: transparent;
+    border-radius: 8px; color: var(--fg);
+  }
+  .r-btn:hover, .r-btn:focus-visible { background: var(--surface2); outline: none; }
+  .r-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .r-meta { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .seg { display: inline-flex; overflow: hidden; }
+  .seg button {
+    padding: 8px 11px; border: 0; background: transparent; color: var(--muted);
+    border-right: 1px solid var(--border); font-size: 12.5px; min-width: 38px;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--fg); }
+  .seg button[aria-pressed="true"] { background: var(--surface2); color: var(--fg); font-weight: 600; }
+  .seg-label { padding: 8px 4px 8px 12px; font-size: 12px; color: var(--muted); border-right: 0 !important; cursor: default; }
+  .seg-label:hover { color: var(--muted); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; border-radius: 999px; font-size: 12.5px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+    box-shadow: var(--shadow);
+  }
+  .chip:hover { background: var(--surface2); }
+  .chip[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); font-weight: 600; }
+  #clearFilters { border-style: dashed; box-shadow: none; }
+  #about {
+    margin-left: auto; padding: 8px 13px; border-radius: 999px;
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
+    color: var(--amber); white-space: nowrap;
+  }
+  #about:hover { background: var(--surface2); }
+  .short { display: none; }
+
+  /* ---------- legend bar ---------- */
+  #legend {
+    position: fixed; z-index: 4; left: 12px; right: 12px; bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+    padding: 8px 14px; font-size: 12.5px; max-height: 34vh; overflow: auto;
+  }
+  body.has-panel #legend { right: 404px; }
+  .lg { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .lg .muted { font-size: 12px; }
+  .dot { display: inline-block; border-radius: 50%; flex: none; }
+  .dot.sym { width: 16px; height: 16px; background: var(--fg); }
+  .amber-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 2px var(--amber); flex: none; }
+  .hollow-mark { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; }
+  .scale { display: inline-flex; align-items: center; gap: 3px; }
+  .scale .dot { background: var(--muted); }
+  #sysChips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .sys {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px;
+    border-radius: 999px; border: 1px solid transparent; background: transparent;
+    color: var(--fg); font-size: 12px; line-height: 1.3;
+  }
+  .sys:hover { background: var(--surface2); }
+  .sys[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); }
+  #legend.filtering .sys:not([aria-pressed="true"]) { opacity: .5; }
+  .sys .dot { width: 10px; height: 10px; }
+  #counts { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  #zoom { display: inline-flex; gap: 4px; }
+  #legendToggle { display: none; box-shadow: none; padding: 5px 10px; }
+  #zoom button {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--fg); font-size: 15px; line-height: 1; padding: 0;
+  }
+  #zoom button.wide { width: auto; padding: 0 10px; font-size: 12.5px; }
+  #zoom button:hover { background: var(--surface2); }
+
+  /* ---------- detail panel ---------- */
+  #panel {
+    position: fixed; z-index: 5; top: 12px; right: 12px; bottom: 12px; width: 380px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--border);
+  }
+  #panelEyebrow { flex: 1; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .panel-head button {
+    border: 1px solid var(--border); background: transparent; border-radius: 8px;
+    padding: 5px 10px; font-size: 12.5px; color: var(--fg);
+  }
+  .panel-head button:hover { background: var(--surface2); }
+  .panel-head button[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); }
+  #panelClose { width: 32px; padding: 5px 0; font-size: 15px; }
+  #panelBody { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 20px 28px; }
+  #panelBody h2 { font-size: 19px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+  .asgiven { color: var(--muted); font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; }
+  .summary {
+    font-size: 14.5px; line-height: 1.5; padding: 10px 13px; margin: 12px 0 0;
+    background: var(--surface2); border-radius: 10px;
+  }
+  .facts { display: grid; gap: 7px; margin-top: 14px; font-size: 13.5px; }
+  .fact { display: flex; align-items: center; gap: 9px; }
+  .fact.amber { color: var(--amber); }
+  .fact .sub { color: var(--muted); font-size: 12px; }
+  .runs { display: inline-flex; gap: 3px; flex: none; }
+  .runs i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fg); display: inline-block; }
+  .runs i.on { background: var(--fg); }
+  section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  section h3 {
+    font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 9px; font-weight: 600;
+  }
+  .note { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 8px;
+    border-radius: 999px; border: 1px solid var(--border); background: transparent;
+    color: var(--fg); font-size: 12.5px; text-align: left;
+  }
+  .chip-link:hover { background: var(--surface2); }
+  .run-dir { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; }
+  .quote {
+    margin: 0 0 12px; padding: 9px 13px; border-left: 3px solid var(--border);
+    background: transparent; font-size: 13px; line-height: 1.5;
+  }
+  .quote p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .quote .src { color: var(--muted); font-size: 11.5px; margin-top: 5px; }
+  details { margin: 6px 0; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+  summary { cursor: pointer; font-size: 13px; }
+  details[open] summary { margin-bottom: 8px; }
+  .cites { padding-left: 18px; font-size: 12.5px; }
+  .cites li { margin: 5px 0; overflow-wrap: anywhere; }
+  .cites .src { color: var(--muted); font-size: 11.5px; }
+  .kv { display: grid; grid-template-columns: 1fr; gap: 2px 12px; font-size: 12.5px; margin: 0; }
+  .kv dt { color: var(--muted); margin-top: 7px; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .group-h { font-size: 12px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+  .idea-row {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px;
+    border: 0; background: transparent; border-radius: 8px; color: var(--fg); text-align: left;
+  }
+  .idea-row:hover, .idea-row:focus-visible { background: var(--surface2); outline: none; }
+  .idea-row .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .btn {
+    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: transparent; color: var(--fg); font-size: 13px;
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .guide { padding-left: 0; list-style: none; display: grid; gap: 9px; font-size: 13.5px; }
+  .guide li { display: flex; gap: 10px; align-items: flex-start; }
+  .guide .ic { width: 22px; flex: none; display: flex; justify-content: center; margin-top: 4px; }
+  .toggle { display: flex; align-items: center; gap: 9px; font-size: 13.5px; margin: 8px 0; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
+  kbd {
+    font: 12px ui-monospace, Menlo, monospace; padding: 1px 6px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface2); color: var(--fg);
+  }
+  .run-list { list-style: none; padding: 0; font-size: 12.5px; }
+  .run-list li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+  .warn { color: var(--amber); font-size: 12.5px; margin-top: 8px; }
+
+  /* ---------- tooltip, notice ---------- */
+  #tooltip {
+    position: fixed; left: 0; top: 0; z-index: 8; pointer-events: none;
+    max-width: min(320px, calc(100vw - 24px)); padding: 9px 12px; font-size: 12.5px;
+    line-height: 1.4; will-change: transform;
+  }
+  #tooltip .t { font-weight: 600; font-size: 13px; }
+  #tooltip .m { color: var(--muted); }
+  #tooltip .s { margin-top: 4px; }
+  #tooltip .a { color: var(--amber); margin-top: 3px; }
+  #notice {
+    position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 16px 20px; text-align: center; max-width: min(460px, calc(100vw - 40px));
+  }
+  #notice p { margin-bottom: 10px; overflow-wrap: anywhere; }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 760px) {
+    #brand h1 { display: none; }
+    #brand { padding: 9px 12px; }
+    #searchWrap { flex: 1 1 100%; order: 3; }
+    #filters { order: 2; }
+    #about { font-size: 10px; padding: 8px 10px; }
+    .long { display: none; }
+    .short { display: inline; }
+    #legendToggle { display: inline-flex; }
+    #legend.collapsed > .lg, #legend.collapsed > #sysChips { display: none; }
+    #legend.collapsed #counts { flex-basis: auto; margin-left: 0; }
+    body.has-panel #top, body.has-panel #legend { right: 12px; }
+    #legend { gap: 6px 12px; padding: 8px 12px; max-height: 26vh; }
+    #counts { margin-left: 0; flex-basis: 100%; }
+    #panel {
+      top: auto; left: 12px; right: 12px; bottom: 12px; width: auto;
+      height: 56vh; max-height: calc(100dvh - 140px);
+    }
+    body.has-panel #legend { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<p id="mapHelp" class="sr-only">
+  A map of hypotheses proposed by AI runs. Symptoms sit in a ring; ideas sit near the symptoms they were
+  proposed to explain. Drag to pan, scroll to zoom, click a circle for details. Press slash to search,
+  F to fit everything, plus and minus to zoom, arrow keys to pan, Escape to step back.
+  The search results and detail panel work without the canvas.
+</p>
+<canvas id="map" tabindex="0" role="application" aria-label="Hypothesis map" aria-describedby="mapHelp"></canvas>
+
+<header id="top">
+  <div id="brand" class="card">
+    <span class="wing"><span class="long">akagen · hypothesis wing</span><span class="short">akagen</span></span>
+    <h1>Mechanism families the consultations proposed for akathisia</h1>
+  <p class="hypothesis-line" style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">HYPOTHESIS WING — a model-consistency map. Nothing here is evidence, and nothing is a reason to start, stop or change a medication.</p>
+  </div>
+  <div id="searchWrap">
+    <label for="search" class="sr-only">Search ideas and symptoms</label>
+    <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search ideas and symptoms…   /" aria-controls="results" disabled>
+    <button id="searchClear" type="button" aria-label="Clear search" hidden>×</button>
+    <ul id="results" class="card" aria-label="Search results" hidden></ul>
+  </div>
+  <div id="filters">
+    <div id="minRuns" class="seg card" role="group" aria-label="Show ideas mentioned by at least this many runs"></div>
+    <button id="conflictOnly" class="chip" type="button" aria-pressed="false" title="Only ideas where the runs disagreed on direction">
+      <span class="amber-mark" aria-hidden="true"></span><span class="long">Disagreements only</span><span class="short">Disagreed</span>
+    </button>
+    <button id="clearFilters" class="chip" type="button" hidden>Clear filters</button>
+  </div>
+  <button id="about" class="card" type="button" aria-controls="panel"><span class="long">Hypothesis · not evidence · about</span><span class="short">Not evidence · about</span></button>
+</header>
+
+<aside id="legend" class="card" aria-label="Legend and filters">
+  <button id="legendToggle" class="chip" type="button" aria-expanded="false" aria-controls="legend">Legend</button>
+  <span class="lg"><span class="dot sym" aria-hidden="true"></span>Explanandum</span>
+  <span class="lg"><span id="sizeScale" class="scale" aria-hidden="true"></span><span id="sizeText">Family · size = consultations that named it</span></span>
+  <span class="lg"><span class="amber-mark" aria-hidden="true"></span>Consultations disagreed</span>
+  <span class="lg" id="hollowLegend" hidden><span class="hollow-mark" aria-hidden="true"></span>No citations given</span>
+  <span class="lg muted">Edges:</span>
+  <div id="edgeChips" role="group" aria-label="Filter by edge kind">
+    <button class="sys edge-chip" type="button" data-edge="explains" aria-pressed="true"><span class="dot" style="background:#8A929E" aria-hidden="true"></span>explains</button>
+    <button class="sys edge-chip" type="button" data-edge="chain" aria-pressed="true"><span class="dot" style="background:#A98BF5" aria-hidden="true"></span>chain (backtrace)</button>
+    <button class="sys edge-chip" type="button" data-edge="serves" aria-pressed="true"><span class="dot" style="background:#7BC96F" aria-hidden="true"></span>serves (compound→family)</button>
+  </div>
+  <span class="lg muted">Colour = body system:</span>
+  <div id="sysChips" role="group" aria-label="Filter by body system"></div>
+  <span id="counts"></span>
+  <span id="zoom">
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="fit" type="button" class="wide" title="Fit everything (F)">Fit</button>
+  </span>
+</aside>
+
+<aside id="panel" class="card" aria-labelledby="panelTitle" hidden>
+  <div class="panel-head">
+    <span id="panelEyebrow"></span>
+    <button id="isolateBtn" type="button" aria-pressed="false" title="Hide everything except this and its connections" hidden>Isolate</button>
+    <button id="panelClose" type="button" aria-label="Close panel">×</button>
+  </div>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="tooltip" class="card" role="tooltip" hidden></div>
+<div id="notice" class="card" hidden><p id="noticeText"></p><button id="noticeBtn" class="btn" type="button" hidden></button></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+
+<script src="graph_data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const DATA = window.__GRAPH_DATA__;
+  const LANGUAGE = window.__GRAPH_LANGUAGE__;
+
+  // ------------------------------------------------------------ constants
+  const KIND_NAME = {
+    "mechanism": "Mechanism family", "symptom": "Explanandum (descriptor)", "compound": "Compound class",
+    "pathway-import": "Imported pathway", "corpus-evidence": "Corpus signal"
+  };
+  const PALETTE = ["#5B9EE6", "#3FBFAE", "#7BC96F", "#A98BF5", "#EC7BA9", "#F0806A", "#79D3F0", "#C39A6B"];
+  const GRAY = "#8A929E";
+  const UNKNOWN_SYSTEM = new Set(["", "unknown", "other", "none", "null", "n/a", "na", "unspecified",
+    "unassigned", "unclassified", "not specified", "not supplied", "mixed"]);
+  const OTHER_KEY = "\u0000other";
+  const SYMPTOM_R = 15;
+  const TAU = Math.PI * 2;
+  const MIN_ZOOM = 0.12, MAX_ZOOM = 3.2;
+  const FONT_STACK = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  const DIM = 0.22;
+
+  // ------------------------------------------------------------ helpers
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const arr = v => (Array.isArray(v) ? v : []);
+  const uniq = a => Array.from(new Set(a));
+  const text = v => (v === null || v === undefined || v === "" ? "not supplied"
+    : typeof v === "object" ? JSON.stringify(v) : String(v));
+  const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+  function hash32(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  const unit = s => (hash32(s) + 0.5) / 4294967296;
+  function el(tag, props) {
+    const e = document.createElement(tag);
+    if (props) {
+      for (const k in props) {
+        const v = props[k];
+        if (v === null || v === undefined) continue;
+        if (k === "class") e.className = v;
+        else if (k === "text") e.textContent = v;
+        else if (k === "style") e.style.cssText = v;
+        else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v);
+      }
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      const kid = arguments[i];
+      if (kid === null || kid === undefined || kid === false) continue;
+      e.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    }
+    return e;
+  }
+  const $ = id => document.getElementById(id);
+
+  // ------------------------------------------------------------ DOM
+  const canvas = $("map"), ctx = canvas.getContext("2d");
+  const panel = $("panel"), panelBody = $("panelBody"), panelEyebrow = $("panelEyebrow");
+  const isolateBtn = $("isolateBtn"), tooltip = $("tooltip"), searchInput = $("search");
+  const results = $("results"), live = $("live"), legend = $("legend");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = motionQuery.matches;
+
+  // ------------------------------------------------------------ state
+  let G = null, lang = {}, langNote = "";
+  let nodes = [], edges = [], adj = [], adjSet = [];
+  let idIndex = new Map(), runsCount = 0, runRegistry = [];
+  let systemList = [], systemColor = new Map();
+  let N = 0, X, Y, SX, SY, visible, match, focusMask, onScreen, onScreenCount = 0;
+  let labelOrder = [], anchorList = [], ringRadius = 300;
+  let selected = -1, hovered = -1, focusIdx = -1, isolate = false, panelMode = null;
+  const cam = { x: 0, y: 0, z: 1 };
+  let tween = null, W = 1, H = 1, dpr = 1, raf = 0;
+  const filters = { systems: new Set(), min: 1, conflict: false };
+  const edgeKindsOn = new Set(["explains", "chain", "serves"]); // v1.1 edge kinds (legend chips toggle)
+  let query = [], plain = true, theme = "dark", C = {};
+  let pointer = null, drag = null, pinch = null, autoFit = true;
+  const pointers = new Map();
+  const widthCache = new Map();
+  let ttNode = -1, ttW = 0, ttH = 0;
+  const buckets = [];
+  const placedBoxes = [];
+  let counts = { ideas: 0, shown: 0, symptoms: 0 };
+  let statsLine = "";
+
+  // ------------------------------------------------------------ theme
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    const g = name => s.getPropertyValue(name).trim();
+    C = { bg: g("--bg"), fg: g("--fg"), muted: g("--muted"), edge: g("--edge"), amber: g("--amber"), ring: g("--ring"), gray: GRAY };
+  }
+  function setTheme(next, persist) {
+    theme = next === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    if (persist) { try { localStorage.setItem("akagen-map-theme", theme); } catch (e) { /* private mode */ } }
+    readColors();
+    if (panelMode === "about") renderAbout(false);
+    schedule();
+  }
+  try { const t = localStorage.getItem("akagen-map-theme"); if (t === "light" || t === "dark") theme = t; } catch (e) { /* ignore */ }
+  document.documentElement.dataset.theme = theme;
+
+  // ------------------------------------------------------------ data
+  function validate(d) {
+    if (!d || typeof d !== "object" || !d.meta || !Array.isArray(d.nodes) || !Array.isArray(d.edges)) {
+      throw new Error("Expected an object with meta, nodes and edges.");
+    }
+    if (d.meta.schema_version !== "akagen-graph/1.0" && d.meta.schema_version !== "akagen-graph/1.1") {
+      throw new Error("Unsupported schema " + text(d.meta.schema_version) + "; expected akagen-graph/1.0 or 1.1.");
+    }
+    if (d.meta.lane !== "HYPOTHESIS") throw new Error("Only the HYPOTHESIS lane is supported.");
+    const ids = new Set();
+    d.nodes.forEach(n => {
+      if (!n || typeof n.id !== "string" || !n.id || typeof n.label !== "string" || typeof n.kind !== "string") {
+        throw new Error("Every node needs a string id, label and kind.");
+      }
+      if (ids.has(n.id)) throw new Error("Duplicate node id: " + n.id);
+      ids.add(n.id);
+    });
+    d.edges.forEach(e => {
+      if (!e || typeof e.source !== "string" || typeof e.target !== "string") throw new Error("Every edge needs source and target ids.");
+      if (!ids.has(e.source) || !ids.has(e.target)) throw new Error("Edge " + text(e.id) + " points at a node that is not in the file.");
+    });
+  }
+  function radiusFor(n) {
+    if (!runsCount || !n) return 4;
+    return 4 + 9 * Math.min(1, n / runsCount);
+  }
+  function load(data) {
+    validate(data);
+    G = data;
+    runRegistry = arr(data.meta.runs).filter(r => r && typeof r.id === "string");
+    runsCount = Number.isInteger(data.meta.runs_count) && data.meta.runs_count >= 0 ? data.meta.runs_count : runRegistry.length;
+    lang = LANGUAGE && typeof LANGUAGE === "object" && LANGUAGE.nodes && typeof LANGUAGE.nodes === "object" &&
+      (!LANGUAGE.lane || LANGUAGE.lane === "HYPOTHESIS") ? LANGUAGE.nodes : {};
+    langNote = LANGUAGE && typeof LANGUAGE.attribution === "string" ? LANGUAGE.attribution : "";
+
+    const sorted = data.nodes.slice().sort((a, b) => cmp(a.id, b.id));
+    idIndex = new Map();
+    nodes = sorted.map((s, i) => {
+      idIndex.set(s.id, i);
+      const L = lang[s.id] || {};
+      const runs = uniq(arr(s.run_ids).filter(r => typeof r === "string"));
+      const systems = uniq(arr(s.systems).filter(r => typeof r === "string"));
+      const plainLabel = typeof L.label === "string" && L.label ? L.label : s.label;
+      const summary = typeof L.summary === "string" ? L.summary : "";
+      const search = [s.label, plainLabel, summary, s.target || "", systems.join(" "), arr(s.aliases).join(" "),
+        arr(s.why_quotes).map(q => q && q.text || "").join(" "),
+        arr(s.citations).map(c => c && c.text || "").join(" ")].join("\n").toLowerCase();
+      return {
+        id: s.id, kind: s.kind, label: s.label, plain: plainLabel, summary: summary,
+        title: (s.label + " " + plainLabel).toLowerCase(),
+        systems: systems, runs: runs,
+        // v1.1 (U51): compound classes have no consultation basis (run_ids is
+        // empty by design) — they size by their registry block count instead.
+        n: s.kind === "compound" ? (Number(s.size) || 0) : runs.length,
+        conflict: s.direction_conflict === true,
+        cited: arr(s.citations).length > 0, src: s, search: search, deg: 0, r: 4, ci: -1, sysKey: OTHER_KEY
+      };
+    });
+    N = nodes.length;
+    const names = uniq(nodes.flatMap(n => n.systems)).sort((a, b) => cmp(a.toLowerCase(), b.toLowerCase()) || cmp(a, b));
+    systemList = []; systemColor = new Map();
+    names.forEach(name => {
+      if (UNKNOWN_SYSTEM.has(name.trim().toLowerCase())) return;
+      systemColor.set(name, systemList.length % PALETTE.length);
+      systemList.push(name);
+    });
+    nodes.forEach(n => {
+      if (n.systems.length === 1 && systemColor.has(n.systems[0])) { n.ci = systemColor.get(n.systems[0]); n.sysKey = n.systems[0]; }
+    });
+
+    const sortedEdges = data.edges.slice().sort((a, b) => cmp(String(a.id), String(b.id)));
+    adjSet = nodes.map(() => new Set());
+    edges = [];
+    const seen = new Set();
+    sortedEdges.forEach(e => {
+      const u = idIndex.get(e.source), v = idIndex.get(e.target);
+      if (u === undefined || v === undefined || u === v) return;
+      const key = Math.min(u, v) + ":" + Math.max(u, v) + ":" + text(e.kind);
+      if (seen.has(key)) return;
+      seen.add(key);
+      adjSet[u].add(v); adjSet[v].add(u);
+      edges.push({ u: u, v: v, src: e });
+    });
+    adj = adjSet.map(s => Array.from(s).sort((a, b) => a - b));
+    nodes.forEach((n, i) => { n.deg = adj[i].length; n.r = n.kind === "symptom" ? SYMPTOM_R : radiusFor(n.n); });
+
+    X = new Float64Array(N); Y = new Float64Array(N);
+    SX = new Float32Array(N); SY = new Float32Array(N);
+    visible = new Uint8Array(N); match = new Uint8Array(N).fill(1);
+    focusMask = new Uint8Array(N); onScreen = new Int32Array(N);
+    labelOrder = nodes.map((_, i) => i).sort((a, b) =>
+      (nodes[a].kind === "symptom" ? 0 : 1) - (nodes[b].kind === "symptom" ? 0 : 1) ||
+      nodes[b].n - nodes[a].n || nodes[b].deg - nodes[a].deg || a - b);
+    counts.symptoms = nodes.filter(n => n.kind === "symptom").length;
+    // v1.1 added a third kind (compound); N - symptoms folded all 83 compound
+    // classes into the family count (242-17=225 instead of 142). Count the kind.
+    counts.compounds = nodes.filter(n => n.kind === "compound").length;
+    counts.ideas = N - counts.symptoms - counts.compounds;
+    // v1.1: status semantics visible at a glance (r2 review) — replicated /
+    // contested / proposed from meta.hypothesis_status_counts, plus the
+    // direction-conflict count among families.
+    const st = G.meta && G.meta.hypothesis_status_counts ? G.meta.hypothesis_status_counts : null;
+    const conflicts = G.meta && typeof G.meta.direction_conflict_families === "number" ? G.meta.direction_conflict_families : nodes.filter(n => n.kind === "mechanism" && n.conflict).length;
+    statsLine = st ? st.replicated + " replicated · " + st.contested + " contested · " + st.proposed + " proposed · " +
+      conflicts + " with direction conflicts · agreement is not evidence" : "agreement is not evidence";
+    if (G.meta && typeof G.meta.disclaimer === "string") { /* banner text lives in meta; shown in About */ }
+
+    computeLayout();
+    selected = -1; hovered = -1; focusIdx = -1; isolate = false;
+    filters.systems.forEach(k => { if (k !== OTHER_KEY && !systemColor.has(k)) filters.systems.delete(k); });
+    widthCache.clear();
+    hideTooltip();
+    searchInput.disabled = false;
+    buildLegend();
+    applyFilters();
+    runSearch();
+    if (panelMode === "node") closePanel();
+    if (panelMode === "about") renderAbout(false);
+    $("notice").hidden = true;
+  }
+
+  // ------------------------------------------------------------ layout (one-shot, deterministic)
+  function computeLayout() {
+    if (!N) return;
+    const isAnchor = new Uint8Array(N);
+    anchorList = [];
+    for (let i = 0; i < N; i++) if (nodes[i].kind === "symptom") anchorList.push(i);
+    if (!anchorList.length) {
+      anchorList = nodes.map((_, i) => i).sort((a, b) => nodes[b].deg - nodes[a].deg || a - b)
+        .slice(0, Math.max(1, Math.ceil(Math.sqrt(N))));
+    }
+    anchorList.forEach(i => { isAnchor[i] = 1; });
+    const shared = (a, b) => { let c = 0; const B = adjSet[b]; for (const x of adj[a]) if (B.has(x)) c++; return c; };
+
+    // Order anchors around the ring so that symptoms sharing many ideas sit next to each other.
+    const remaining = anchorList.slice().sort((a, b) => nodes[b].deg - nodes[a].deg || a - b);
+    let order = [remaining.shift()];
+    while (remaining.length) {
+      const last = order[order.length - 1];
+      let best = 0, bestScore = -1;
+      for (let k = 0; k < remaining.length; k++) {
+        const s = shared(last, remaining[k]);
+        if (s > bestScore) { bestScore = s; best = k; }
+      }
+      order.push(remaining.splice(best, 1)[0]);
+    }
+    const score = o => { let s = 0; for (let i = 0; i < o.length; i++) s += shared(o[i], o[(i + 1) % o.length]); return s; };
+    if (order.length > 3) {
+      let cur = score(order), improved = true, guard = 0;
+      while (improved && guard++ < 40) {
+        improved = false;
+        for (let i = 1; i < order.length - 1; i++) {
+          for (let j = i + 1; j < order.length; j++) {
+            const cand = order.slice(0, i).concat(order.slice(i, j + 1).reverse(), order.slice(j + 1));
+            const s = score(cand);
+            if (s > cur) { order = cand; cur = s; improved = true; }
+          }
+        }
+      }
+    }
+    anchorList = order;
+    const m = order.length, others = N - m;
+    ringRadius = Math.max(220, 34 * Math.sqrt(Math.max(1, others)) + 100);
+    const weights = order.map(i => nodes[i].deg + 3);
+    const total = weights.reduce((a, b) => a + b, 0);
+    const angle = new Float64Array(N);
+    let acc = 0;
+    order.forEach((i, k) => {
+      const a = -Math.PI / 2 + ((acc + weights[k] / 2) / total) * TAU;
+      acc += weights[k];
+      angle[i] = a;
+      X[i] = Math.cos(a) * ringRadius; Y[i] = Math.sin(a) * ringRadius;
+    });
+
+    // Every other node starts at the barycentre of the symptoms it is linked to.
+    const placed = new Uint8Array(N);
+    order.forEach(i => { placed[i] = 1; });
+    for (let i = 0; i < N; i++) {
+      if (isAnchor[i]) continue;
+      const an = adj[i].filter(j => isAnchor[j]);
+      if (!an.length) continue;
+      const jx = (unit(nodes[i].id + "|x") - 0.5) * 60, jy = (unit(nodes[i].id + "|y") - 0.5) * 60;
+      if (an.length === 1) {
+        const a = angle[an[0]] + (unit(nodes[i].id + "|a") - 0.5) * 0.55;
+        const rr = ringRadius - 80;
+        X[i] = Math.cos(a) * rr + jx * 0.4; Y[i] = Math.sin(a) * rr + jy * 0.4;
+      } else {
+        let bx = 0, by = 0;
+        an.forEach(j => { bx += X[j]; by += Y[j]; });
+        X[i] = (bx / an.length) * 0.82 + jx; Y[i] = (by / an.length) * 0.82 + jy;
+      }
+      placed[i] = 1;
+    }
+    for (let round = 0; round < 4; round++) {
+      for (let i = 0; i < N; i++) {
+        if (placed[i]) continue;
+        const nb = adj[i].filter(j => placed[j]);
+        if (!nb.length) continue;
+        let bx = 0, by = 0;
+        nb.forEach(j => { bx += X[j]; by += Y[j]; });
+        X[i] = bx / nb.length + (unit(nodes[i].id + "|x") - 0.5) * 60;
+        Y[i] = by / nb.length + (unit(nodes[i].id + "|y") - 0.5) * 60;
+        placed[i] = 1;
+      }
+    }
+    let isoCount = 0;
+    for (let i = 0; i < N; i++) if (!placed[i]) isoCount++;
+    let isoIndex = 0;
+    for (let i = 0; i < N; i++) {
+      if (placed[i]) continue;
+      const a = Math.PI / 2 + (isoIndex++ - (isoCount - 1) / 2) * 0.16, rr = ringRadius + 70;
+      X[i] = Math.cos(a) * rr; Y[i] = Math.sin(a) * rr;
+    }
+    relax(isAnchor);
+  }
+  function forPairs(cell, fn) {
+    const cells = new Map(), inv = 1 / cell;
+    for (let i = 0; i < N; i++) {
+      const key = (Math.floor(X[i] * inv) + 32768) * 65536 + (Math.floor(Y[i] * inv) + 32768);
+      let list = cells.get(key);
+      if (!list) { list = []; cells.set(key, list); }
+      list.push(i);
+    }
+    const OFFS = [[1, 0], [-1, 1], [0, 1], [1, 1]];
+    cells.forEach((list, key) => {
+      const cx = Math.floor(key / 65536), cy = key % 65536;
+      for (let a = 0; a < list.length; a++) {
+        for (let b = a + 1; b < list.length; b++) fn(list[a], list[b]);
+      }
+      for (let o = 0; o < 4; o++) {
+        const other = cells.get((cx + OFFS[o][0]) * 65536 + (cy + OFFS[o][1]));
+        if (!other) continue;
+        for (let a = 0; a < list.length; a++) {
+          for (let b = 0; b < other.length; b++) fn(list[a], other[b]);
+        }
+      }
+    });
+  }
+  // Each idea is pulled back towards its barycentre target and pushed apart
+  // from other ideas; symptoms never move. The target already encodes the
+  // structure (an idea sits between the symptoms it is proposed to explain),
+  // so the relaxation only has to spread overlapping ideas out.
+  function relax(isAnchor) {
+    const ITER = 260, REP = 700, PULL = 0.02, CUT = 150, CUT2 = CUT * CUT, LIMIT = ringRadius - 48;
+    const TX = Float64Array.from(X), TY = Float64Array.from(Y);
+    const outside = new Uint8Array(N);
+    for (let i = 0; i < N; i++) if (!isAnchor[i] && !adj[i].length) outside[i] = 1;
+    const vx = new Float64Array(N), vy = new Float64Array(N), fx = new Float64Array(N), fy = new Float64Array(N);
+    const repel = (i, j) => {
+      if (isAnchor[i] || isAnchor[j]) return;
+      let dx = X[i] - X[j], dy = Y[i] - Y[j], d2 = dx * dx + dy * dy;
+      if (d2 > CUT2) return;
+      if (d2 < 1e-9) { const a = unit(nodes[i].id + nodes[j].id) * TAU; dx = Math.cos(a) * 0.01; dy = Math.sin(a) * 0.01; d2 = 1e-4; }
+      const f = REP / (d2 + 60);
+      fx[i] += f * dx; fy[i] += f * dy; fx[j] -= f * dx; fy[j] -= f * dy;
+    };
+    for (let it = 0; it < ITER; it++) {
+      const alpha = it < 170 ? 1 : 1 - (it - 170) / 90;
+      fx.fill(0); fy.fill(0);
+      forPairs(CUT, repel);
+      for (let i = 0; i < N; i++) {
+        if (isAnchor[i]) continue;
+        const rad = Math.sqrt(X[i] * X[i] + Y[i] * Y[i]);
+        if (rad > LIMIT && !outside[i]) { const f = 0.08 * (LIMIT - rad) / rad; fx[i] += X[i] * f; fy[i] += Y[i] * f; }
+        let ux = (vx[i] + (fx[i] + PULL * (TX[i] - X[i])) * alpha) * 0.5;
+        let uy = (vy[i] + (fy[i] + PULL * (TY[i] - Y[i])) * alpha) * 0.5;
+        const s = ux * ux + uy * uy;
+        if (s > 25) { const f = 5 / Math.sqrt(s); ux *= f; uy *= f; }
+        vx[i] = ux; vy[i] = uy; X[i] += ux; Y[i] += uy;
+      }
+      if (it % 2 === 0 || it > 200) collide(isAnchor, 1);
+    }
+    collide(isAnchor, 4);
+  }
+  function collide(isAnchor, passes) {
+    const gap = 20;
+    const push = (i, j) => {
+      if (isAnchor[i] && isAnchor[j]) return;
+      let dx = X[i] - X[j], dy = Y[i] - Y[j];
+      const d2 = dx * dx + dy * dy;
+      const sep = nodes[i].r + nodes[j].r + gap + (isAnchor[i] ? 16 : 0) + (isAnchor[j] ? 16 : 0);
+      if (d2 >= sep * sep) return;
+      let d = Math.sqrt(d2);
+      if (d < 1e-6) { const a = unit(nodes[i].id + "#" + nodes[j].id) * TAU; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+      const k = (sep - d) / d;
+      if (isAnchor[i]) { X[j] -= dx * k; Y[j] -= dy * k; }
+      else if (isAnchor[j]) { X[i] += dx * k; Y[i] += dy * k; }
+      else { X[i] += dx * k * 0.5; Y[i] += dy * k * 0.5; X[j] -= dx * k * 0.5; Y[j] -= dy * k * 0.5; }
+    };
+    for (let p = 0; p < passes; p++) forPairs(96, push);
+  }
+
+  // ------------------------------------------------------------ camera
+  function schedule() { if (!raf) raf = requestAnimationFrame(render); }
+  function flyTo(target, ms) {
+    if (reducedMotion || !ms) {
+      cam.x = target.x; cam.y = target.y; cam.z = target.z; tween = null; schedule(); return;
+    }
+    tween = { fx: cam.x, fy: cam.y, fz: cam.z, tx: target.x, ty: target.y, tz: target.z, start: performance.now(), ms: ms };
+    schedule();
+  }
+  function stepTween(now) {
+    const t = clamp((now - tween.start) / tween.ms, 0, 1), e = 1 - Math.pow(1 - t, 3);
+    cam.x = tween.fx + (tween.tx - tween.fx) * e;
+    cam.y = tween.fy + (tween.ty - tween.fy) * e;
+    cam.z = tween.fz * Math.pow(tween.tz / tween.fz, e);
+    if (t >= 1) tween = null;
+  }
+  function viewBox() {
+    const top = $("top").getBoundingClientRect().bottom + 14;
+    const legendTop = legend.hidden || getComputedStyle(legend).display === "none" ? H : legend.getBoundingClientRect().top;
+    const box = { left: 18, top: top, right: W - 18, bottom: Math.min(H - 18, legendTop - 12) };
+    if (panelMode && !panel.hidden) {
+      const pr = panel.getBoundingClientRect();
+      if (W > 760) box.right = Math.max(box.left + 120, pr.left - 18);
+      else box.bottom = Math.max(box.top + 120, pr.top - 12);
+    }
+    if (box.bottom - box.top < 120) box.bottom = box.top + 120;
+    return box;
+  }
+  function fitNodes(list, animate) {
+    if (!list.length) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let k = 0; k < list.length; k++) {
+      const i = list[k];
+      if (X[i] < minX) minX = X[i]; if (X[i] > maxX) maxX = X[i];
+      if (Y[i] < minY) minY = Y[i]; if (Y[i] > maxY) maxY = Y[i];
+    }
+    const margin = list.length > 3 ? 44 : 120;
+    minX -= margin; maxX += margin; minY -= margin; maxY += margin;
+    const box = viewBox();
+    const aw = Math.max(80, box.right - box.left), ah = Math.max(80, box.bottom - box.top);
+    const z = clamp(Math.min(aw / (maxX - minX), ah / (maxY - minY)), MIN_ZOOM, 2.2);
+    flyTo({ z: z, x: (box.left + box.right) / 2 - (minX + maxX) / 2 * z, y: (box.top + box.bottom) / 2 - (minY + maxY) / 2 * z }, animate ? 380 : 0);
+  }
+  function fitAll(animate) {
+    const list = [];
+    for (let i = 0; i < N; i++) if (visible[i]) list.push(i);
+    fitNodes(list, animate);
+    autoFit = !isolate;
+  }
+  function centerOn(i) {
+    autoFit = false;
+    const box = viewBox(), z = clamp(Math.max(cam.z, 1), MIN_ZOOM, MAX_ZOOM);
+    flyTo({ z: z, x: (box.left + box.right) / 2 - X[i] * z, y: (box.top + box.bottom) / 2 - Y[i] * z }, 380);
+  }
+  function zoomAt(px, py, factor) {
+    tween = null; autoFit = false;
+    const z = clamp(cam.z * factor, MIN_ZOOM, MAX_ZOOM), k = z / cam.z;
+    cam.x = px - (px - cam.x) * k; cam.y = py - (py - cam.y) * k; cam.z = z;
+    schedule();
+  }
+  function resize() {
+    const pw = W, ph = H;
+    W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    cam.x += (W - pw) / 2; cam.y += (H - ph) / 2;
+    if (autoFit && N) fitAll(false);
+    schedule();
+  }
+
+  // ------------------------------------------------------------ render
+  function updateFocus() {
+    const f = selected >= 0 ? selected : hovered;
+    if (f === focusIdx) return;
+    focusIdx = f;
+    focusMask.fill(0);
+    if (f >= 0) { focusMask[f] = 1; const a = adj[f]; for (let k = 0; k < a.length; k++) focusMask[a[k]] = 1; }
+  }
+  function isDim(i) {
+    return (focusIdx >= 0 && !focusMask[i]) || (query.length > 0 && !match[i]);
+  }
+  function project() {
+    const z = cam.z, m = 70;
+    onScreenCount = 0;
+    for (let i = 0; i < N; i++) {
+      if (!visible[i]) continue;
+      const sx = X[i] * z + cam.x, sy = Y[i] * z + cam.y;
+      SX[i] = sx; SY[i] = sy;
+      if (sx > -m && sx < W + m && sy > -m && sy < H + m) onScreen[onScreenCount++] = i;
+    }
+  }
+  function render(now) {
+    raf = 0;
+    if (tween) stepTween(now || performance.now());
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+    if (N) {
+      updateFocus();
+      project();
+      drawEdges();
+      drawNodes();
+      drawLabels();
+    }
+    if (tween) schedule();
+  }
+  function strokeEdges(pred, alpha, width, color) {
+    let any = false;
+    ctx.beginPath();
+    for (let k = 0; k < edges.length; k++) {
+      const e = edges[k];
+      if (!visible[e.u] || !visible[e.v] || !pred(e)) continue;
+      if (!edgeKindsOn.has(e.src.kind)) continue; // v1.1 edge-kind filter (legend chips)
+      const ax = SX[e.u], ay = SY[e.u], bx = SX[e.v], by = SY[e.v];
+      if ((ax < 0 && bx < 0) || (ax > W && bx > W) || (ay < 0 && by < 0) || (ay > H && by > H)) continue;
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by); any = true;
+    }
+    if (any) { ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke(); }
+  }
+  const EDGE_COLOR = { explains: null, chain: "#A98BF5", serves: "#7BC96F" };
+  const edgeColorOf = (e) => EDGE_COLOR[e.src.kind] || C.edge;
+  const edgeAll = () => true;
+  const edgeActive = e => e.u === focusIdx || e.v === focusIdx;
+  const edgeInactive = e => e.u !== focusIdx && e.v !== focusIdx;
+  const edgeMatched = e => match[e.u] && match[e.v];
+  const edgeUnmatched = e => !(match[e.u] && match[e.v]);
+  function drawEdges() {
+    ctx.lineCap = "round";
+    const strokeByKind = (pred, alpha, width) => {
+      // v1.1: chain and serves get their own colours; explains keeps the theme edge colour.
+      for (const kind of ["explains", "chain", "serves"]) {
+        if (!edgeKindsOn.has(kind)) continue;
+        const color = EDGE_COLOR[kind] || C.edge;
+        strokeEdges((e) => e.src.kind === kind && pred(e), alpha, width, color);
+      }
+    };
+    if (focusIdx >= 0) {
+      strokeByKind(edgeInactive, 0.05, 1);
+      strokeByKind(edgeActive, 0.8, 1.6);
+    } else if (query.length) {
+      strokeByKind(edgeUnmatched, 0.04, 1);
+      strokeByKind(edgeMatched, 0.35, 1);
+    } else strokeByKind(edgeAll, 0.2, 1);
+    ctx.globalAlpha = 1;
+  }
+  function circlePath(i, r) {
+    ctx.moveTo(SX[i] + r, SY[i]);
+    ctx.arc(SX[i], SY[i], r, 0, TAU);
+  }
+  function drawNodes() {
+    const z = cam.z, nb = PALETTE.length + 2, light = theme === "light";
+    while (buckets.length < nb * 2) buckets.push([]);
+    for (let b = 0; b < nb * 2; b++) buckets[b].length = 0;
+    let anyHollow = false, anyConflict = false;
+    for (let k = 0; k < onScreenCount; k++) {
+      const i = onScreen[k], n = nodes[i];
+      if (n.conflict) anyConflict = true;
+      if (n.kind !== "symptom" && !n.cited) { anyHollow = true; continue; }
+      const slot = n.kind === "symptom" ? nb - 1 : n.ci + 1;
+      buckets[(isDim(i) ? nb : 0) + slot].push(i);
+    }
+    for (let b = 0; b < nb * 2; b++) {
+      const list = buckets[b];
+      if (!list.length) continue;
+      const slot = b % nb, dim = b >= nb;
+      ctx.globalAlpha = dim ? DIM : 1;
+      ctx.fillStyle = slot === nb - 1 ? C.fg : slot === 0 ? C.gray : PALETTE[slot - 1];
+      ctx.beginPath();
+      for (let k = 0; k < list.length; k++) circlePath(list[k], nodes[list[k]].r * z);
+      ctx.fill();
+      if (light && slot !== nb - 1) { ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    if (anyHollow) {
+      ctx.lineWidth = 1.6;
+      for (let k = 0; k < onScreenCount; k++) {
+        const i = onScreen[k], n = nodes[i];
+        if (n.kind === "symptom" || n.cited) continue;
+        ctx.globalAlpha = isDim(i) ? DIM : 1;
+        ctx.strokeStyle = n.ci < 0 ? C.gray : PALETTE[n.ci];
+        ctx.beginPath(); circlePath(i, Math.max(1, n.r * z - 0.8)); ctx.stroke();
+      }
+    }
+    if (anyConflict) {
+      ctx.strokeStyle = C.amber;
+      ctx.lineWidth = Math.max(1.5, Math.min(3, 2 * z));
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.globalAlpha = pass ? DIM : 1;
+        ctx.beginPath();
+        let any = false;
+        for (let k = 0; k < onScreenCount; k++) {
+          const i = onScreen[k];
+          if (!nodes[i].conflict || (isDim(i) ? 1 : 0) !== pass) continue;
+          circlePath(i, nodes[i].r * z + 3); any = true;
+        }
+        if (any) ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (hovered >= 0 && hovered !== selected && visible[hovered]) {
+      ctx.strokeStyle = C.ring; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.7;
+      ctx.beginPath(); circlePath(hovered, nodes[hovered].r * z + (nodes[hovered].conflict ? 6.5 : 3.5)); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    if (selected >= 0 && visible[selected]) {
+      ctx.strokeStyle = C.ring; ctx.lineWidth = 2.5;
+      ctx.beginPath(); circlePath(selected, nodes[selected].r * z + (nodes[selected].conflict ? 7 : 4.5)); ctx.stroke();
+    }
+  }
+  function measure(label, font) {
+    const key = font + "\u0001" + label;
+    let w = widthCache.get(key);
+    if (w === undefined) { ctx.font = font; w = ctx.measureText(label).width; widthCache.set(key, w); }
+    return w;
+  }
+  function overlapsPlaced(b) {
+    for (let k = 0; k < placedBoxes.length; k++) {
+      const a = placedBoxes[k];
+      if (b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y) return true;
+    }
+    return false;
+  }
+  function placeLabel(i, font, fontPx, important, isAnchor, color) {
+    const label = labelOf(i), w = measure(label, font) + 8, h = fontPx + 6;
+    const z = cam.z, r = nodes[i].r * z + (nodes[i].conflict ? 6 : 3), x = SX[i], y = SY[i];
+    const right = { x: x + r + 2, y: y - h / 2, w: w, h: h };
+    const left = { x: x - r - 2 - w, y: y - h / 2, w: w, h: h };
+    const below = { x: x - w / 2, y: y + r + 1, w: w, h: h };
+    const above = { x: x - w / 2, y: y - r - 1 - h, w: w, h: h };
+    let list;
+    if (isAnchor) {
+      const ox = x - cam.x, oy = y - cam.y;
+      if (Math.abs(oy) > Math.abs(ox) * 1.6) list = oy < 0 ? [above, ox < 0 ? left : right, ox < 0 ? right : left, below] : [below, ox < 0 ? left : right, ox < 0 ? right : left, above];
+      else list = ox < 0 ? [left, right, below, above] : [right, left, below, above];
+    } else list = x < cam.x ? [left, right, below, above] : [right, left, below, above];
+    let box = null;
+    for (let p = 0; p < list.length; p++) {
+      const b = list[p];
+      if (b.x < 4 || b.y < 4 || b.x + b.w > W - 4 || b.y + b.h > H - 4) continue;
+      if (!overlapsPlaced(b)) { box = b; break; }
+    }
+    if (!box) {
+      if (!important) return false;
+      box = right; box.x = clamp(box.x, 4, W - box.w - 4); box.y = clamp(box.y, 4, H - box.h - 4);
+    }
+    placedBoxes.push(box);
+    ctx.globalAlpha = 0.72; ctx.fillStyle = C.bg;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.globalAlpha = 1; ctx.fillStyle = color; ctx.font = font;
+    ctx.fillText(label, box.x + 4, box.y + box.h / 2);
+    return true;
+  }
+  function drawLabels() {
+    const z = cam.z;
+    const fontPx = clamp(Math.round(13 * z), 12, 20);
+    const normal = fontPx + "px " + FONT_STACK, bold = "600 " + (fontPx + 0.5) + "px " + FONT_STACK;
+    ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    placedBoxes.length = 0;
+    for (let k = 0; k < anchorList.length; k++) {
+      const i = anchorList[k];
+      if (!visible[i]) continue;
+      const r = nodes[i].r * z + 2;
+      placedBoxes.push({ x: SX[i] - r, y: SY[i] - r, w: r * 2, h: r * 2 });
+    }
+    const done = new Uint8Array(N);
+    if (focusIdx >= 0 && visible[focusIdx]) {
+      placeLabel(focusIdx, bold, fontPx, true, nodes[focusIdx].kind === "symptom", C.fg);
+      done[focusIdx] = 1;
+      const a = adj[focusIdx];
+      for (let k = 0; k < a.length; k++) {
+        const j = a[k];
+        if (!visible[j] || done[j]) continue;
+        placeLabel(j, nodes[j].kind === "symptom" ? bold : normal, fontPx, false, nodes[j].kind === "symptom", C.fg);
+        done[j] = 1;
+      }
+    }
+    const onlyAnchors = z < 0.42;
+    let budget = 220;
+    for (let k = 0; k < labelOrder.length && budget > 0; k++) {
+      const i = labelOrder[k];
+      if (done[i] || !visible[i] || isDim(i)) continue;
+      const anchor = nodes[i].kind === "symptom";
+      if (onlyAnchors && !anchor) break;
+      if (SX[i] < -40 || SX[i] > W + 40 || SY[i] < -40 || SY[i] > H + 40) continue;
+      if (placeLabel(i, anchor ? bold : normal, fontPx, false, anchor, anchor ? C.fg : C.muted)) budget--;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ------------------------------------------------------------ text helpers
+  function labelOf(i) { return plain ? nodes[i].plain : nodes[i].label; }
+  function kindName(k) { return KIND_NAME[k] || k; }
+  function shortRun(id) { const k = id.lastIndexOf("/"); return k >= 0 ? id.slice(k + 1) : id; }
+  function runsText(n) {
+    if (!runsCount) return "No consultations registered, so agreement cannot be shown";
+    if (n.kind === "compound") return "Registry block count: " + n.n + " · compound-class hypotheses have no consultation basis";
+    if (n.kind === "symptom") return plural(n.deg, "family") + " proposed to explain it";
+    if (!n.n) return "Not named by any registered consultation";
+    return "Named by " + n.n + " of " + runsCount + " independent consultations" + (n.n === 1 ? " (single consultation)" : "");
+  }
+  function metaOf(i) {
+    const n = nodes[i];
+    if (n.kind === "compound") return "Compound class · " + plural(n.n, "registry block");
+    if (n.kind === "symptom") return "Explanandum · " + plural(n.deg, "family");
+    return (n.kind === "mechanism" ? "" : kindName(n.kind) + " · ") + (runsCount ? n.n + " of " + runsCount + " consultations" : "");
+  }
+  function sourceLine(refs) {
+    const byRun = new Map();
+    arr(refs).forEach(ref => {
+      const label = ref && typeof ref.label === "string" ? ref.label : "unlabelled";
+      const cut = label.indexOf("_");
+      const run = cut > 0 ? label.slice(0, cut) : label, ext = cut > 0 ? label.slice(cut + 1) : "";
+      if (!byRun.has(run)) byRun.set(run, []);
+      if (ext && !byRun.get(run).includes(ext)) byRun.get(run).push(ext);
+    });
+    if (!byRun.size) return "No source label supplied";
+    return Array.from(byRun.entries()).map(([run, exts]) => run + (exts.length ? " · " + exts.join(", ") : "")).join(" ; ");
+  }
+  function colorOf(n) { return n.ci < 0 ? GRAY : PALETTE[n.ci]; }
+  function ideaDot(n, extra) {
+    const d = n.kind === "symptom" ? 16 : Math.round(radiusFor(n.n) * 1.4);
+    const dot = el("span", { class: "dot", "aria-hidden": "true" });
+    dot.style.width = d + "px"; dot.style.height = d + "px";
+    dot.style.background = n.kind === "symptom" ? "var(--fg)" : n.cited ? colorOf(n) : "transparent";
+    if (n.kind !== "symptom" && !n.cited) dot.style.border = "1.5px solid " + colorOf(n);
+    if (n.conflict) dot.style.boxShadow = "0 0 0 2px var(--amber)";
+    if (extra) dot.style.marginLeft = extra;
+    return dot;
+  }
+  function runDots(n) {
+    const box = el("span", { class: "runs", "aria-hidden": "true" });
+    const total = Math.max(runsCount, n);
+    for (let k = 0; k < Math.min(total, 12); k++) box.appendChild(el("i", { class: k < n ? "on" : "" }));
+    return box;
+  }
+  function announce(msg) { live.textContent = msg; }
+
+  // ------------------------------------------------------------ legend, filters, counts
+  function buildLegend() {
+    const chips = $("sysChips");
+    chips.replaceChildren();
+    const addChip = (label, color, key) => {
+      const b = el("button", { class: "sys", type: "button", "aria-pressed": String(filters.systems.has(key)), onclick: () => {
+        if (filters.systems.has(key)) filters.systems.delete(key); else filters.systems.add(key);
+        applyFilters(); runSearch();
+      } }, el("span", { class: "dot", style: "background:" + color, "aria-hidden": "true" }), label);
+      b.dataset.key = key;
+      chips.appendChild(b);
+    };
+    systemList.forEach(name => addChip(name, PALETTE[systemColor.get(name)], name));
+    // v1.1 edge-kind filter chips (explains / chain / serves)
+    document.querySelectorAll("#edgeChips .edge-chip").forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.edge;
+        if (edgeKindsOn.has(k)) edgeKindsOn.delete(k); else edgeKindsOn.add(k);
+        b.setAttribute("aria-pressed", String(edgeKindsOn.has(k)));
+        schedule();
+      };
+      b.setAttribute("aria-pressed", String(edgeKindsOn.has(b.dataset.edge)));
+    });
+    // U51: compounds carry no system, so the "other / unspecified" chip exists
+    // only when a FAMILY actually lacks a specified system — not merely because
+    // the compound layer is present.
+    if (nodes.some(n => n.kind === "mechanism" && n.sysKey === OTHER_KEY)) addChip("other / unspecified", GRAY, OTHER_KEY);
+    const scale = $("sizeScale");
+    scale.replaceChildren();
+    [1, Math.max(1, runsCount)].forEach(n => {
+      const d = Math.round(radiusFor(n) * 1.4);
+      scale.appendChild(el("span", { class: "dot", style: "width:" + d + "px;height:" + d + "px" }));
+    });
+    $("sizeText").textContent = runsCount ? "Family · size = how many of the " + runsCount + " independent consultations named it" : "Family";
+    $("hollowLegend").hidden = !nodes.some(n => n.kind !== "symptom" && !n.cited); // hollow = no citations given; applies to families AND compound classes
+    const seg = $("minRuns");
+    seg.replaceChildren();
+    seg.appendChild(el("span", { class: "seg-label", text: "Consults" }));
+    let steps = [];
+    if (runsCount <= 6) { for (let k = 1; k <= runsCount; k++) steps.push(k); }
+    else steps = uniq([1, 2, 3, 5, Math.ceil(runsCount / 2), runsCount].filter(k => k <= runsCount)).sort((a, b) => a - b);
+    if (!steps.length) steps = [1];
+    if (!steps.includes(filters.min)) filters.min = 1;
+    steps.forEach(k => {
+      seg.appendChild(el("button", { type: "button", "data-min": String(k), "aria-pressed": String(filters.min === k),
+        title: k === 1 ? "All ideas" : "Ideas mentioned by at least " + k + " runs",
+        text: k === 1 ? "All" : (k === runsCount ? String(k) : k + "+"),
+        onclick: () => { filters.min = k; applyFilters(); runSearch(); } }));
+    });
+  }
+  function neighborhood(i) {
+    const set = new Set([i]);
+    adj[i].forEach(j => set.add(j));
+    return set;
+  }
+  function applyFilters() {
+    const iso = isolate && selected >= 0 ? neighborhood(selected) : null;
+    let shown = 0;
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      let v = 1;
+      // v1.1 kind semantics (U51): the consults / direction / system filters
+      // are FAMILY filters — compounds are an independent layer with no
+      // consultation basis and no system, so they stay visible under them and
+      // are excluded from the count labelled "families". Serves edges keep
+      // their compound endpoints, so the compound layer survives every level
+      // of the consults chips.
+      if (n.kind === "mechanism") {
+        if (filters.systems.size && !filters.systems.has(n.sysKey)) v = 0;
+        if (n.n < filters.min) v = 0;
+        if (filters.conflict && !n.conflict) v = 0;
+      }
+      if (iso && !iso.has(i)) v = 0;
+      visible[i] = v;
+      if (v && n.kind === "mechanism") shown++;
+    }
+    counts.shown = shown;
+    if (hovered >= 0 && !visible[hovered]) { hovered = -1; hideTooltip(); }
+    const active = filters.systems.size > 0 || filters.min > 1 || filters.conflict;
+    $("clearFilters").hidden = !active;
+    legend.classList.toggle("filtering", filters.systems.size > 0);
+    document.querySelectorAll("#sysChips .sys").forEach(b => b.setAttribute("aria-pressed", String(filters.systems.has(b.dataset.key))));
+    document.querySelectorAll("#minRuns button[data-min]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.min) === filters.min)));
+    $("conflictOnly").setAttribute("aria-pressed", String(filters.conflict));
+    $("counts").textContent = (active || iso ? shown + " of " + counts.ideas : counts.ideas) + " families · " +
+      plural(counts.compounds, "compound class") + " visible · " +
+      plural(counts.symptoms, "explanandum") + " · " + plural(runsCount, "independent consultation") + " · " +
+      (statsLine || "agreement is not evidence");
+    if (N && !shown && !iso) showNotice("No families match the current filters.", "Clear filters", clearFilters);
+    else if (N) $("notice").hidden = true;
+    schedule();
+  }
+  function clearFilters() {
+    filters.systems.clear(); filters.min = 1; filters.conflict = false;
+    applyFilters(); runSearch();
+  }
+  function showNotice(message, buttonLabel, action) {
+    $("noticeText").textContent = message;
+    const b = $("noticeBtn");
+    b.hidden = !buttonLabel;
+    if (buttonLabel) { b.textContent = buttonLabel; b.onclick = action; }
+    $("notice").hidden = false;
+  }
+
+  // ------------------------------------------------------------ search
+  function runSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    query = q ? q.split(/\s+/) : [];
+    for (let i = 0; i < N; i++) {
+      let ok = 1;
+      for (let t = 0; t < query.length; t++) if (!nodes[i].search.includes(query[t])) { ok = 0; break; }
+      match[i] = ok;
+    }
+    $("searchClear").hidden = !q;
+    renderResults();
+    schedule();
+  }
+  function renderResults() {
+    results.replaceChildren();
+    if (!query.length) { results.hidden = true; return; }
+    const hits = [];
+    for (let i = 0; i < N; i++) if (visible[i] && match[i]) hits.push(i);
+    const inTitle = i => (query.every(t => nodes[i].title.includes(t)) ? 0 : 1);
+    hits.sort((a, b) => inTitle(a) - inTitle(b) ||
+      (nodes[a].kind === "symptom" ? 0 : 1) - (nodes[b].kind === "symptom" ? 0 : 1) ||
+      nodes[b].n - nodes[a].n || cmp(labelOf(a), labelOf(b)));
+    const top = hits.slice(0, 40);
+    if (!top.length) results.appendChild(el("li", { class: "note", text: "Nothing matches. Search covers titles, summaries, systems, quotes and citations." }));
+    top.forEach(i => {
+      results.appendChild(el("li", null, el("button", { class: "r-btn", type: "button", "data-i": String(i),
+        onclick: () => { select(i, { center: true, focusTitle: true }); hideResults(); } },
+        ideaDot(nodes[i]), el("span", { class: "r-label", text: labelOf(i) }), el("span", { class: "r-meta", text: metaOf(i) }))));
+    });
+    if (hits.length > top.length) results.appendChild(el("li", { class: "note", text: (hits.length - top.length) + " more · add a word to narrow it down" }));
+    results.hidden = false;
+  }
+  function hideResults() { results.hidden = true; }
+  function clearSearch() { searchInput.value = ""; runSearch(); }
+
+  // ------------------------------------------------------------ selection & panel
+  function select(i, opts) {
+    opts = opts || {};
+    if (i < 0 || i >= N) return;
+    selected = i; hovered = -1; hideTooltip();
+    if (isolate) applyFilters();
+    renderNodePanel();
+    if (isolate) fitAll(true); else if (opts.center) centerOn(i);
+    if (opts.focusTitle) { const t = $("panelTitle"); if (t) t.focus({ preventScroll: true }); }
+    updateHash();
+    announce(labelOf(i) + ". " + runsText(nodes[i]) + ".");
+    schedule();
+  }
+  function clearSelection() {
+    if (selected < 0) return;
+    selected = -1;
+    if (isolate) { isolate = false; applyFilters(); }
+    closePanel();
+    updateHash();
+    schedule();
+  }
+  function openPanel(mode) {
+    panelMode = mode; panel.hidden = false;
+    document.body.classList.add("has-panel");
+  }
+  function closePanel() {
+    panelMode = null; panel.hidden = true;
+    document.body.classList.remove("has-panel");
+    $("about").setAttribute("aria-expanded", "false");
+  }
+  function updateHash() {
+    const h = selected >= 0 ? "#node=" + encodeURIComponent(nodes[selected].id) : "";
+    if (location.hash !== h) { try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) { /* file:// quirks */ } }
+  }
+  function applyHash() {
+    const m = /^#node=(.+)$/.exec(location.hash || "");
+    if (!m) return;
+    let id = "";
+    try { id = decodeURIComponent(m[1]); } catch (e) { return; }
+    const i = idIndex.get(id);
+    if (i !== undefined) select(i, { center: true });
+  }
+  function section(title) {
+    const s = el("section");
+    if (title) s.appendChild(el("h3", { text: title }));
+    return s;
+  }
+  function renderNodePanel() {
+    const i = selected, n = nodes[i], s = n.src;
+    openPanel("node");
+    panelEyebrow.textContent = kindName(n.kind) + " · hypothesis, not evidence";
+    isolateBtn.hidden = false;
+    isolateBtn.textContent = isolate ? "Show all" : "Isolate";
+    isolateBtn.setAttribute("aria-pressed", String(isolate));
+    const out = [el("h2", { id: "panelTitle", tabindex: "-1", text: labelOf(i) })];
+    if (labelOf(i) !== n.label) out.push(el("p", { class: "asgiven" }, "As named by the runs: ", el("em", { text: n.label })));
+    if (n.summary) out.push(el("p", { class: "summary", text: n.summary }));
+    if (n.kind === "symptom") renderSymptomBody(i, out); else renderIdeaBody(i, out);
+    panelBody.replaceChildren.apply(panelBody, out);
+    panelBody.scrollTop = 0;
+  }
+  function renderIdeaBody(i, out) {
+    const n = nodes[i], s = n.src;
+    const facts = el("div", { class: "facts" });
+    facts.appendChild(el("div", { class: "fact" }, runDots(n.n), el("span", null, runsText(n), " ", el("span", { class: "sub", text: "· agreement between runs, not evidence" }))));
+    if (n.systems.length) facts.appendChild(el("div", { class: "fact" }, ideaDot({ kind: n.kind, n: 3, ci: n.ci, cited: true, conflict: false }), el("span", { text: "Body system as reported: " + n.systems.join(", ") })));
+    if (n.conflict) facts.appendChild(el("div", { class: "fact amber" }, el("span", { class: "amber-mark", "aria-hidden": "true" }), el("span", { text: "The runs disagreed on the direction of this effect" })));
+    else if (s.direction) facts.appendChild(el("div", { class: "fact" }, el("span", { class: "muted", text: "Direction as given:" }), el("span", { text: String(s.direction) })));
+    if (!n.cited) facts.appendChild(el("div", { class: "fact" }, el("span", { class: "hollow-mark", "aria-hidden": "true" }), el("span", { class: "muted", text: "No citations were given for this idea" })));
+    if (runsCount && n.n > runsCount) facts.appendChild(el("p", { class: "warn", text: "Data check: this idea lists more runs than the registry has. The count is shown as supplied." }));
+    out.push(facts);
+
+    const symptoms = adj[i].filter(j => nodes[j].kind === "symptom");
+    const others = adj[i].filter(j => nodes[j].kind !== "symptom");
+    const linked = section(symptoms.length ? "Proposed to explain" : "Linked to");
+    if (!symptoms.length && !others.length) linked.appendChild(el("p", { class: "muted", text: "No relationships were supplied for this entry." }));
+    const chips = el("div", { class: "chips" });
+    symptoms.concat(others).forEach(j => {
+      chips.appendChild(el("button", { class: "chip-link", type: "button", onclick: () => select(j, { center: true, focusTitle: true }) },
+        ideaDot(nodes[j]), labelOf(j)));
+    });
+    linked.appendChild(chips);
+    out.push(linked);
+
+    const dirs = s.directions_by_run && typeof s.directions_by_run === "object" && !Array.isArray(s.directions_by_run) ? s.directions_by_run : {};
+    const runList = uniq(n.runs.concat(Object.keys(dirs))).sort(cmp);
+    if (runList.length) {
+      const sec = section("Direction of effect, run by run");
+      const grid = el("div", { class: "run-dir" });
+      runList.forEach(id => {
+        const v = dirs[id];
+        grid.appendChild(el("span", { class: "muted", text: shortRun(id), title: id }));
+        grid.appendChild(el("span", { text: v === undefined || v === null ? "—" : Array.isArray(v) ? v.join(" / ") : String(v) }));
+      });
+      sec.appendChild(grid);
+      if (n.conflict) sec.appendChild(el("p", { class: "note", text: "Disagreement is shown as it is; the runs are not averaged into one answer." }));
+      out.push(sec);
+    }
+
+    const quotes = arr(s.why_quotes).filter(q => q && typeof q.text === "string");
+    const why = section("Why · in the runs' own words");
+    if (!quotes.length) why.appendChild(el("p", { class: "muted", text: "No rationale text was supplied." }));
+    quotes.forEach(q => why.appendChild(el("blockquote", { class: "quote" }, el("p", { text: q.text }), el("div", { class: "src", text: "From " + sourceLine(q.refs) }))));
+    why.appendChild(el("p", { class: "note", text: "Quoted exactly as extracted, including any truncation. Run and extractor names show where each quote came from." }));
+    out.push(why);
+
+    const cites = arr(s.citations).filter(c => c && typeof c.text === "string");
+    const evidence = section("References the runs gave");
+    if (!cites.length) evidence.appendChild(el("p", { class: "muted", text: "None supplied. That is not evidence that no literature exists." }));
+    else {
+      const det = el("details");
+      det.appendChild(el("summary", { text: plural(cites.length, "citation") + " as given · not verified here" }));
+      const ul = el("ul", { class: "cites" });
+      cites.forEach(c => ul.appendChild(el("li", null, c.text, " ", el("span", { class: "src", text: "(" + sourceLine(c.refs) + ")" }))));
+      det.appendChild(ul);
+      evidence.appendChild(det);
+    }
+    out.push(evidence);
+
+    const tests = section("What the runs said would test it");
+    const t1 = el("details");
+    t1.appendChild(el("summary", { text: "What would weaken this idea" }));
+    t1.appendChild(el("p", { text: text(s.test) }));
+    tests.appendChild(t1);
+    const inter = arr(s.intervention_directions).filter(v => typeof v === "string");
+    const t2 = el("details");
+    t2.appendChild(el("summary", { text: inter.length ? plural(inter.length, "intervention direction") + " the runs proposed" : "Intervention directions" }));
+    if (!inter.length) t2.appendChild(el("p", { class: "muted", text: "None supplied." }));
+    else { const ul = el("ul", { class: "cites" }); inter.forEach(v => ul.appendChild(el("li", { text: v }))); t2.appendChild(ul); }
+    t2.appendChild(el("p", { class: "note", text: "Source hypotheses only. Not treatment guidance." }));
+    tests.appendChild(t2);
+    out.push(tests);
+
+    out.push(sourceDetails(n));
+  }
+  function renderSymptomBody(i, out) {
+    const n = nodes[i];
+    const ideas = adj[i].filter(j => nodes[j].kind !== "symptom");
+    out.push(el("p", { class: "note", style: "margin-top:12px;font-size:13.5px;color:var(--fg)",
+      text: plural(ideas.length, "idea") + " proposed to explain it across " + plural(runsCount, "AI run") + ". Grouped by how many runs mentioned each idea; agreement is not evidence." }));
+    const sec = section(null);
+    if (!ideas.length) sec.appendChild(el("p", { class: "muted", text: "No ideas link to this symptom in the current data." }));
+    const groups = new Map();
+    ideas.forEach(j => { const k = nodes[j].n; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(j); });
+    Array.from(groups.keys()).sort((a, b) => b - a).forEach(k => {
+      const list = groups.get(k).sort((a, b) => cmp(labelOf(a), labelOf(b)));
+      sec.appendChild(el("div", { class: "group-h", text: k === 0 ? "Not attributed to a run" : k === 1 ? "Mentioned by 1 run · " + list.length : "Mentioned by " + k + " of " + runsCount + " runs · " + list.length }));
+      list.forEach(j => {
+        const m = nodes[j];
+        sec.appendChild(el("button", { class: "idea-row", type: "button", onclick: () => select(j, { center: true, focusTitle: true }) },
+          ideaDot(m), el("span", { class: "lbl", text: labelOf(j) }),
+          m.conflict ? el("span", { class: "muted", style: "font-size:11.5px;color:var(--amber)", text: "disagreed" }) : null));
+      });
+    });
+    out.push(sec);
+    out.push(sourceDetails(n));
+  }
+  function sourceDetails(n) {
+    const s = n.src, sec = section(null), det = el("details"), dl = el("dl", { class: "kv" });
+    det.appendChild(el("summary", { text: "Source details" }));
+    const kv = (k, v) => { dl.appendChild(el("dt", { text: k })); dl.appendChild(el("dd", { text: v })); };
+    kv("Stable id", n.id);
+    if (s.target) kv("Target as given", String(s.target));
+    if (arr(s.aliases).length) kv("Other names seen", arr(s.aliases).join("\n"));
+    if (s.tier_as_given) kv("Tier label from the source (legacy)", String(s.tier_as_given));
+    if (s.literature_anchored !== undefined && s.literature_anchored !== null) kv("Literature-anchored flag as given (not verification)", String(s.literature_anchored));
+    const conf = arr(s.extractor_confirmed_run_ids);
+    if (n.kind === "mechanism") kv("Runs where both extractors agreed", conf.length ? conf.map(shortRun).join(", ") : "none recorded");
+    kv("First seen in the graph", s.first_seen || "not supplied");
+    kv("Last seen in the graph", s.last_seen || "not supplied");
+    det.appendChild(dl);
+    sec.appendChild(det);
+    return sec;
+  }
+  // T2 honest label (improvement package 2026-09-21): the agreement denominator
+  // pools OE model profiles. State the pooling and its size whenever the graph
+  // carries per-run profiles; fall back gracefully for builds that don't.
+  function profilePoolNote() {
+    const counts = {};
+    runRegistry.forEach(r => { const p = String(r && r.profile || "").trim(); if (p) counts[p] = (counts[p] || 0) + 1; });
+    const keys = Object.keys(counts).sort();
+    if (!keys.length || !runsCount) return "";
+    if (keys.length === 1) return " Every consultation ran on one OE profile (" + keys[0] + ").";
+    return " The denominator pools OE profiles (" + keys.map(k => k + " " + counts[k]).join(" + ") + " = " + runsCount + " consultations): a family named once by each profile counts as named twice — see runs/AGREEMENT-STRATIFIED-2026-09-21.md.";
+  }
+  function renderAbout(focusTitle) {
+    openPanel("about");
+    $("about").setAttribute("aria-expanded", "true");
+    panelEyebrow.textContent = "About this map";
+    isolateBtn.hidden = true;
+    const meta = G ? G.meta : null;
+    const out = [el("h2", { id: "panelTitle", tabindex: "-1", text: "Hypotheses, not findings" })];
+    out.push(el("p", { class: "summary", text: meta ? meta.disclaimer : "No graph is loaded. Open a graph JSON below." }));
+    const how = section("How to read it");
+    const guide = el("ul", { class: "guide" });
+    const item = (icon, body) => guide.appendChild(el("li", null, el("span", { class: "ic", "aria-hidden": "true" }, icon), el("span", { text: body })));
+    item(el("span", { class: "dot sym" }), "Symptoms are the large light circles, pinned in a ring. Each idea sits near the symptoms the runs proposed it explains. Distance and position carry no other meaning.");
+    item(el("span", { class: "dot", style: "width:14px;height:14px;background:var(--muted)" }), "Idea size shows how many of the " + (runsCount || "N") + " AI runs mentioned it." + profilePoolNote() + " Runs can share the same bias, so agreement is consistency between runs, not evidence.");
+    item(el("span", { class: "dot", style: "width:12px;height:12px;background:" + PALETTE[0] }), "Colour is the body system the runs assigned. Grey means other, mixed or unspecified.");
+    item(el("span", { class: "amber-mark" }), "An amber ring means the runs disagreed about the direction of the effect. Disagreement is kept, never averaged away.");
+    item(el("span", { class: "hollow-mark" }), "A hollow circle would mean an idea with no citations given. Citations are listed as given and are not verified here.");
+    how.appendChild(guide);
+    out.push(how);
+
+    const snap = section("This snapshot");
+    if (meta) {
+      const dl = el("dl", { class: "kv" });
+      const kv = (k, v) => { dl.appendChild(el("dt", { text: k })); dl.appendChild(el("dd", { text: v })); };
+      kv("Built", text(meta.generated_at));
+      kv("Ideas · symptoms · links", counts.ideas + " · " + counts.symptoms + " · " + edges.length);
+      kv("Sources", String(arr(meta.sources).length));
+      snap.appendChild(dl);
+      if (runRegistry.length) {
+        const pCounts = {};
+        runRegistry.forEach(r => { const p = String(r && r.profile || "").trim(); if (p) pCounts[p] = (pCounts[p] || 0) + 1; });
+        const pKeys = Object.keys(pCounts).sort();
+        const pMix = pKeys.length ? (pKeys.length === 1 ? "single OE profile (" + pKeys[0] + ")" : "pooled across OE profiles: " + pKeys.map(k => k + " " + pCounts[k]).join(" + ")) : "";
+        snap.appendChild(el("p", { class: "note", text: "Registered consultations (the agreement denominator is " + runsCount + (pMix ? " · " + pMix : "; profile mix not recorded in this build") + "):" }));
+        const ul = el("ul", { class: "run-list" });
+        runRegistry.forEach(r => ul.appendChild(el("li", null, el("span", { text: shortRun(r.id), title: r.id }), el("span", { class: "muted", text: (r.profile ? String(r.profile) : "profile not supplied") + (r.completed_at ? " · " + r.completed_at : "") }))));
+        snap.appendChild(ul);
+      }
+      if (runRegistry.length !== runsCount) snap.appendChild(el("p", { class: "warn", text: "Data check: the registry lists " + runRegistry.length + " runs but the denominator is " + runsCount + ". The supplied denominator is used." }));
+      if (arr(meta.diagnostics).length) snap.appendChild(el("p", { class: "warn", text: plural(meta.diagnostics.length, "builder diagnostic") + " recorded in build_report.json." }));
+      if (langNote) snap.appendChild(el("p", { class: "note", text: "Plain-language titles: " + langNote }));
+    }
+    out.push(snap);
+
+    const view = section("View");
+    const seg = el("div", { class: "seg card", role: "group", "aria-label": "Colour theme", style: "box-shadow:none;display:inline-flex" });
+    ["dark", "light"].forEach(t => seg.appendChild(el("button", { type: "button", "aria-pressed": String(theme === t), text: t === "dark" ? "Dark" : "Light", onclick: () => setTheme(t, true) })));
+    view.appendChild(seg);
+    const tech = el("input", { type: "checkbox", id: "techNames" });
+    tech.checked = !plain;
+    tech.addEventListener("change", () => { plain = !tech.checked; widthCache.clear(); renderResults(); schedule(); announce(plain ? "Plain-language titles." : "Technical titles."); });
+    view.appendChild(el("label", { class: "toggle", for: "techNames" }, tech, "Show technical titles on the map (the plain wording is a display aid; the panel always shows both)"));
+    const row = el("div", { class: "btn-row" });
+    row.appendChild(el("button", { class: "btn", type: "button", text: "Open a graph JSON…", onclick: () => $("file").click() }));
+    row.appendChild(el("button", { class: "btn", type: "button", text: "Reset layout", onclick: () => { if (!N) return; computeLayout(); fitAll(true); announce("Layout reset."); } }));
+    view.appendChild(row);
+    view.appendChild(el("p", { class: "note", text: "Everything runs from this file. No network requests, no fonts fetched, nothing sent anywhere. Opening a JSON only reads the file you choose." }));
+    out.push(view);
+
+    const keys = section("Keyboard");
+    const grid = el("div", { class: "keys" });
+    [["/", "search"], ["Esc", "step back: results, panel, selection, filters"], ["F", "fit everything"], ["+ / −", "zoom"], ["Arrows", "pan when the map has focus"]].forEach(([k, d]) => {
+      grid.appendChild(el("kbd", { text: k })); grid.appendChild(el("span", { text: d }));
+    });
+    keys.appendChild(grid);
+    out.push(keys);
+    panelBody.replaceChildren.apply(panelBody, out);
+    panelBody.scrollTop = 0;
+    if (focusTitle) $("panelTitle").focus({ preventScroll: true });
+    schedule();
+  }
+
+  // ------------------------------------------------------------ tooltip
+  function hideTooltip() { tooltip.hidden = true; ttNode = -1; }
+  function updateTooltip() {
+    if (hovered < 0 || !pointer || drag || pinch) { hideTooltip(); return; }
+    if (hovered !== ttNode) {
+      const n = nodes[hovered];
+      ttNode = hovered;
+      tooltip.replaceChildren(el("div", null,
+        el("div", { class: "t", text: labelOf(hovered) }),
+        el("div", { class: "m", text: n.kind === "symptom" ? metaOf(hovered) : kindName(n.kind) + (n.systems.length ? " · " + n.systems.join(", ") : "") }),
+        n.summary ? el("div", { class: "s", text: n.summary }) : null,
+        n.kind !== "symptom" ? el("div", { class: "m", text: runsText(n) }) : null,
+        n.conflict ? el("div", { class: "a", text: "Runs disagreed on direction" }) : null,
+        el("div", { class: "m", text: "Click for details" })));
+      tooltip.hidden = false;
+      ttW = tooltip.offsetWidth; ttH = tooltip.offsetHeight;
+    }
+    let x = pointer.x + 16, y = pointer.y + 16;
+    if (x + ttW > W - 8) x = pointer.x - 16 - ttW;
+    if (y + ttH > H - 8) y = pointer.y - 16 - ttH;
+    tooltip.style.transform = "translate(" + Math.max(8, x) + "px," + Math.max(8, y) + "px)";
+  }
+
+  // ------------------------------------------------------------ pointer
+  function hitTest(px, py) {
+    let best = -1, bestD = Infinity;
+    const z = cam.z;
+    for (let k = 0; k < onScreenCount; k++) {
+      const i = onScreen[k], r = Math.max(9, nodes[i].r * z + 5);
+      const dx = SX[i] - px; if (dx > r || dx < -r) continue;
+      const dy = SY[i] - py; if (dy > r || dy < -r) continue;
+      const d = dx * dx + dy * dy;
+      if (d <= r * r && d < bestD) { best = i; bestD = d; }
+    }
+    return best;
+  }
+  function setHover(i) {
+    if (i === hovered) return;
+    hovered = i;
+    canvas.classList.toggle("pointing", i >= 0);
+    schedule();
+  }
+  canvas.addEventListener("pointerdown", e => {
+    if (!N) return;
+    canvas.focus({ preventScroll: true });
+    hideResults();
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      pinch = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, z: cam.z, mx: (pts[0].x + pts[1].x) / 2, my: (pts[0].y + pts[1].y) / 2 };
+      drag = null; hideTooltip(); return;
+    }
+    if (e.button !== 0) return;
+    tween = null;
+    const hit = hitTest(e.clientX, e.clientY);
+    drag = { id: e.pointerId, node: hit, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    canvas.classList.add("grabbing");
+    hideTooltip();
+  });
+  canvas.addEventListener("pointermove", e => {
+    pointer = { x: e.clientX, y: e.clientY };
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, pointer);
+    if (pinch && pointers.size >= 2) {
+      const pts = Array.from(pointers.values());
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+      const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
+      const z = clamp(pinch.z * d / pinch.d, MIN_ZOOM, MAX_ZOOM), k = z / cam.z;
+      autoFit = false;
+      cam.x = mx - (pinch.mx - cam.x) * k; cam.y = my - (pinch.my - cam.y) * k; cam.z = z;
+      pinch.mx = mx; pinch.my = my;
+      schedule(); return;
+    }
+    if (drag && drag.id === e.pointerId) {
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
+      if (drag.moved) {
+        if (drag.node >= 0) { X[drag.node] = (e.clientX - cam.x) / cam.z; Y[drag.node] = (e.clientY - cam.y) / cam.z; }
+        else { cam.x += e.clientX - drag.lx; cam.y += e.clientY - drag.ly; autoFit = false; }
+        schedule();
+      }
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      return;
+    }
+    setHover(hitTest(e.clientX, e.clientY));
+    updateTooltip();
+  });
+  function endPointer(e, cancelled) {
+    pointers.delete(e.pointerId);
+    if (pinch && pointers.size < 2) pinch = null;
+    if (drag && drag.id === e.pointerId) {
+      const d = drag;
+      drag = null;
+      canvas.classList.remove("grabbing");
+      if (!cancelled && !d.moved) {
+        if (d.node >= 0) select(d.node, {});
+        else if (selected >= 0) clearSelection();
+        else if (panelMode) closePanel();
+      }
+      schedule();
+    }
+  }
+  canvas.addEventListener("pointerup", e => endPointer(e, false));
+  canvas.addEventListener("pointercancel", e => endPointer(e, true));
+  canvas.addEventListener("pointerleave", () => { if (drag) return; pointer = null; setHover(-1); hideTooltip(); });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    if (!N) return;
+    const mult = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+    zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY * mult, -600, 600) * 0.0014));
+  }, { passive: false });
+  canvas.addEventListener("dblclick", e => { if (N) zoomAt(e.clientX, e.clientY, 1.6); });
+
+  // ------------------------------------------------------------ controls
+  searchInput.addEventListener("input", runSearch);
+  searchInput.addEventListener("focus", () => { if (query.length) renderResults(); });
+  searchInput.addEventListener("keydown", e => {
+    const first = results.querySelector("button[data-i]");
+    if (e.key === "ArrowDown" && first) { e.preventDefault(); first.focus(); }
+    else if (e.key === "Enter" && first) { e.preventDefault(); first.click(); }
+    else if (e.key === "Escape") { e.preventDefault(); if (searchInput.value) clearSearch(); else canvas.focus(); }
+  });
+  results.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const buttons = Array.from(results.querySelectorAll("button[data-i]"));
+    const k = buttons.indexOf(document.activeElement);
+    if (k < 0) return;
+    e.preventDefault();
+    const next = k + (e.key === "ArrowDown" ? 1 : -1);
+    if (next < 0) searchInput.focus(); else if (next < buttons.length) buttons[next].focus();
+  });
+  $("searchClear").addEventListener("click", () => { clearSearch(); searchInput.focus(); });
+  $("conflictOnly").addEventListener("click", () => { filters.conflict = !filters.conflict; applyFilters(); runSearch(); });
+  $("clearFilters").addEventListener("click", clearFilters);
+  $("fit").addEventListener("click", () => fitAll(true));
+  $("legendToggle").addEventListener("click", () => {
+    const open = legend.classList.toggle("collapsed") === false;
+    $("legendToggle").setAttribute("aria-expanded", String(open));
+    if (autoFit && N) fitAll(false);
+  });
+  if (window.innerWidth <= 760) legend.classList.add("collapsed");
+  $("zoomIn").addEventListener("click", () => zoomAt(W / 2, H / 2, 1.3));
+  $("zoomOut").addEventListener("click", () => zoomAt(W / 2, H / 2, 1 / 1.3));
+  $("about").addEventListener("click", () => {
+    if (panelMode === "about") { closePanel(); $("about").focus(); }
+    else { if (selected >= 0) { selected = -1; if (isolate) { isolate = false; applyFilters(); } updateHash(); } renderAbout(true); }
+  });
+  $("panelClose").addEventListener("click", () => {
+    const wasAbout = panelMode === "about";
+    if (selected >= 0) clearSelection(); else closePanel();
+    (wasAbout ? $("about") : canvas).focus({ preventScroll: true });
+  });
+  isolateBtn.addEventListener("click", () => {
+    if (selected < 0) return;
+    isolate = !isolate;
+    isolateBtn.textContent = isolate ? "Show all" : "Isolate";
+    isolateBtn.setAttribute("aria-pressed", String(isolate));
+    applyFilters();
+    fitAll(true);
+    announce(isolate ? "Showing only this and what it connects to." : "Showing everything.");
+  });
+  $("file").addEventListener("change", () => {
+    const f = $("file").files[0];
+    if (!f) return;
+    f.text().then(t => {
+      load(JSON.parse(t));
+      fitAll(false);
+      announce("Loaded " + plural(N, "node") + ".");
+      $("file").value = "";
+    }).catch(err => {
+      showNotice("Could not open that file: " + err.message + " The current map is unchanged.", N ? "Dismiss" : "", () => { $("notice").hidden = true; });
+      $("file").value = "";
+    });
+  });
+  function escapeStep() {
+    if (!results.hidden) { hideResults(); return; }
+    if (document.activeElement === searchInput && searchInput.value) { clearSearch(); return; }
+    if (selected >= 0) { clearSelection(); canvas.focus({ preventScroll: true }); return; }
+    if (panelMode) { closePanel(); canvas.focus({ preventScroll: true }); return; }
+    if (query.length) { clearSearch(); return; }
+    if (filters.systems.size || filters.min > 1 || filters.conflict) { clearFilters(); announce("Filters cleared."); return; }
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); escapeStep(); return; }
+    const t = e.target;
+    const typing = t && (t.matches("input, textarea, select") || t.isContentEditable);
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "/") { e.preventDefault(); if (!searchInput.disabled) { searchInput.focus(); searchInput.select(); } }
+    else if (e.key === "f" || e.key === "F") { e.preventDefault(); fitAll(true); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(W / 2, H / 2, 1.3); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(W / 2, H / 2, 1 / 1.3); }
+    else if (t === canvas && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      const d = e.shiftKey ? 120 : 48;
+      tween = null; autoFit = false;
+      if (e.key === "ArrowLeft") cam.x += d; if (e.key === "ArrowRight") cam.x -= d;
+      if (e.key === "ArrowUp") cam.y += d; if (e.key === "ArrowDown") cam.y -= d;
+      schedule();
+    }
+  });
+  const onMotion = e => { reducedMotion = e.matches; };
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotion); else motionQuery.addListener(onMotion);
+  window.addEventListener("resize", resize);
+  window.addEventListener("blur", () => { if (drag) { drag = null; canvas.classList.remove("grabbing"); } pointers.clear(); pinch = null; pointer = null; setHover(-1); hideTooltip(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+
+  // ------------------------------------------------------------ boot
+  readColors();
+  resize();
+  if (DATA !== null) {
+    try {
+      load(DATA);
+      fitAll(false);
+      applyHash();
+    } catch (err) {
+      showNotice("The embedded graph could not be read: " + err.message, "Open a graph JSON…", () => $("file").click());
+    }
+  } else {
+    showNotice("No graph is embedded in this file. Build one with build_graph.py or open a graph JSON.", "Open a graph JSON…", () => $("file").click());
+  }
+})();
+</script>
+</body>
+</html>

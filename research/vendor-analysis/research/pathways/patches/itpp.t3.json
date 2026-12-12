@@ -1,0 +1,353 @@
+{
+ "patch_version": "1.0",
+ "compound": "Myo-inositol trispyrophosphate (ITPP), hexasodium salt",
+ "add_nodes": [
+  {
+   "id": "pn_o2_window",
+   "label": "Schedule-dependent tumor reoxygenation window (transient vs sustained)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Direct pO2 mapping shows the ITPP oxygenation effect is time- and schedule-dependent: a large TRANSIENT rise in fast-growing 4T1 tumors (peak ~27.7 mmHg after the 2nd dose, gone by the 3rd) vs a smaller but SUSTAINED rise in B16F10 with 6-dose protocols. Photoacoustic data corroborate that oxygen unloading was significant only after the FIRST dose and not durable. Defines the 'therapeutic window' for timing RT/immunotherapy."
+  },
+  {
+   "id": "pn_tumor_accel",
+   "label": "Paradoxical accelerated growth of already-normoxic tumors",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In the murine pO2 study, ITPP slowed growth of hypoxic tumors but tumors that were already normoxic before therapy showed ACCELERATED growth after ITPP — a dose/context-dependent paradoxical effect implying reoxygenation is only beneficial where baseline hypoxia exists."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p11",
+   "source": "tissue_o2",
+   "target": "pn_o2_window",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "peak local tumor pO2 (4T1, after 2nd dose)",
+    "value": 27.7,
+    "unit": "mmHg (vs 4.5 control, p<0.0002); transient",
+    "assay": "in vivo local pO2 oximetry",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "B16F10 sustained rise ~15-16 mmHg over 6 doses",
+    "note": "pattern (transient vs sustained) set by inter-dose interval, dose number, and tumor growth rate"
+   },
+   "condition": {
+    "applies_when": "multi-dose scheduling",
+    "route": "i.v./i.p.",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "4T1 and B16F10 orthotopic tumors, local pO2",
+    "citations": [
+     {
+      "id": "PMID:37167239",
+      "title": "Oxygen therapeutic window induced by myo-inositol trispyrophosphate (ITPP)-Local pO2 study in murine tumors",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds the time/schedule dimension the graph lacked; consistent with the non-durable %sO2 unloading in the photoacoustic study (e31 source)."
+  },
+  {
+   "id": "p12",
+   "source": "pn_o2_window",
+   "target": "radiosensitization",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "RT/photo-/immunotherapy delivered within the reoxygenation window",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "tumor models",
+    "citations": [
+     {
+      "id": "PMID:37167239",
+      "title": "Oxygen therapeutic window induced by myo-inositol trispyrophosphate (ITPP)-Local pO2 study in murine tumors",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Explicitly proposes exploiting the window for hypoxia-sensitive therapies; explains schedule-dependence of the existing radiosensitization/ICB edges."
+  },
+  {
+   "id": "p13",
+   "source": "itpp",
+   "target": "pn_tumor_accel",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "tumor already normoxic before treatment",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "orthotopic 4T1/B16F10 pO2 study",
+    "citations": [
+     {
+      "id": "PMID:37167239",
+      "title": "Oxygen therapeutic window induced by myo-inositol trispyrophosphate (ITPP)-Local pO2 study in murine tumors",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical/context-dependent worsening; benefit is confined to hypoxic tumors. Hypothesis-generating."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p9",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:42702433",
+     "title": "Molecularly Imprinted Electrochemical Detection of Inositol Trispyrophosphate in Sweat as an Emerging Oxygen-Transfer Doping Agent",
+     "year": 2026
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:42702433",
+     "title": "Molecularly Imprinted Electrochemical Detection of Inositol Trispyrophosphate in Sweat as an Emerging Oxygen-Transfer Doping Agent",
+     "year": 2026
+    },
+    {
+     "id": "PMID:25070041",
+     "title": "Screening and confirmation of myo-inositol trispyrophosphate (ITPP) in human urine by hydrophilic interaction liquid chromatography high resolution/high accuracy mass spectrometry for doping control purposes",
+     "year": 2014
+    },
+    {
+     "id": "PMID:23733541",
+     "title": "Detection of myo-inositol tris pyrophosphate (ITPP) in equine following an administration of ITPP",
+     "year": 2014
+    },
+    {
+     "id": "PMID:39279368",
+     "title": "Evaluating the Effects of Solid-Phase Cartridge Chemistry on Extraction of Bisphosphonates and ITPP From Equine Plasma",
+     "year": 2025
+    }
+   ],
+   "reason": "Strengthen the doping-misuse edge with multiple verified-PMID sources: a human-urine doping-control assay (explicitly likening ITPP to the prohibited substance efaproxiral) and two equine studies confirming ITPP is a listed prohibited substance in racing, plus an in vivo equine administration/detection study.",
+   "citations": [
+    {
+     "id": "PMID:25070041",
+     "title": "Screening and confirmation of myo-inositol trispyrophosphate (ITPP) in human urine by hydrophilic interaction liquid chromatography high resolution/high accuracy mass spectrometry for doping control purposes",
+     "year": 2014
+    },
+    {
+     "id": "PMID:39279368",
+     "title": "Evaluating the Effects of Solid-Phase Cartridge Chemistry on Extraction of Bisphosphonates and ITPP From Equine Plasma",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e_of3",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Phase Ib dose-escalation study of the hypoxia-modifier Myo-inositol trispyrophosphate in patients with hepatopancreatobiliary tumors",
+     "year": 2021
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Phase Ib dose-escalation study of the hypoxia-modifier Myo-inositol trispyrophosphate in patients with hepatopancreatobiliary tumors",
+     "year": 2021
+    },
+    {
+     "id": "PMID:27756258",
+     "title": "Development of OXY111A, a Novel Hypoxia-Modifier as a Potential Antitumor Agent in Patients With Hepato-Pancreato-Biliary Neoplasms - Protocol of a First Ib/IIa Clinical Trial",
+     "year": 2016
+    }
+   ],
+   "reason": "Add a verified-PMID source for the IV clinical route and OXY111A trial (NCT02528526); the previously cited phase 1b results paper had a null id, so this protocol paper anchors the clinical-route node to a checkable identifier and confirms the 'OXY111A' alias.",
+   "citations": [
+    {
+     "id": "PMID:27756258",
+     "title": "Development of OXY111A, a Novel Hypoxia-Modifier as a Potential Antitumor Agent in Patients With Hepato-Pancreato-Biliary Neoplasms - Protocol of a First Ib/IIa Clinical Trial",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "target": "p1",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Phase Ib dose-escalation study of the hypoxia-modifier Myo-inositol trispyrophosphate in patients with hepatopancreatobiliary tumors",
+     "year": 2021
+    },
+    {
+     "id": "PMID:8420927",
+     "title": "The Biological Relevance of the Binding of Calcium Ions by Inositol Phosphates",
+     "year": 1993
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:27756258",
+     "title": "Development of OXY111A, a Novel Hypoxia-Modifier as a Potential Antitumor Agent in Patients With Hepato-Pancreato-Biliary Neoplasms - Protocol of a First Ib/IIa Clinical Trial",
+     "year": 2016
+    },
+    {
+     "id": null,
+     "title": "Phase Ib dose-escalation study of the hypoxia-modifier Myo-inositol trispyrophosphate in patients with hepatopancreatobiliary tumors",
+     "year": 2021
+    },
+    {
+     "id": "PMID:8420927",
+     "title": "The Biological Relevance of the Binding of Calcium Ions by Inositol Phosphates",
+     "year": 1993
+    }
+   ],
+   "reason": "Add a verified-PMID clinical source documenting the ITPP calcium-chelation property and the 1:0.75 molar CaCl2 admixture rationale, replacing sole reliance on a null-id citation for that claim.",
+   "citations": [
+    {
+     "id": "PMID:27756258",
+     "title": "Development of OXY111A, a Novel Hypoxia-Modifier as a Potential Antitumor Agent in Patients With Hepato-Pancreato-Biliary Neoplasms - Protocol of a First Ib/IIa Clinical Trial",
+     "year": 2016
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior patch's 'WADA Prohibited List status' negative",
+   "detail": "The equine papers (PMID:39279368, PMID:23733541) explicitly state ITPP is a listed prohibited substance in equine sports, and the human-urine assay (PMID:25070041) frames ITPP as a doping agent analogous to the prohibited efaproxiral. Prohibited status in racing is thus now positively supported; a primary document listing ITPP specifically on the current human WADA Prohibited List was still not retrieved."
+  },
+  {
+   "topic": "New biological targets/expression effects from the 11 supplied papers",
+   "detail": "None of the papers added a new molecular target, transducer, transmitter/hormone, or off-target receptor beyond hemoglobin/band-3/PTEN. The ITPP-relevant papers were exclusively about tumor oxygenation kinetics, the phase Ib/IIa trial, and analytical doping detection — no new expression-level or neurotransmitter/hormone data."
+  },
+  {
+   "topic": "Compound-specificity screen of mechanically-matched hits",
+   "detail": "Six of eleven hits were confirmed to concern other entities and were rejected: L-hexaguluroic acid hexasodium salt (photoaging), pork 'innovative traditional pork products', green-manure rice consumer economics, malaria IPTp-SP, P2X/P2Y purinergic pain ligands, and isosexual precocity — none study ITPP, so none transfer."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "23733541",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "In vivo equine ITPP administration + detection study; supports the doping-misuse edge (p9) and ITPP's status as a prohibited/monitored oxygen-transfer agent in equine sport. Not mechanistic beyond restating Hb effect."
+  },
+  {
+   "pmid": "32054061",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns alpha-L-hexaguluroic acid hexasodium salt (G6) in UVA keratinocyte photoaging — a different compound matched only on 'hexasodium salt'. Does not transfer."
+  },
+  {
+   "pmid": "27756258",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Verified-PMID protocol of the OXY111A (ITPP) phase Ib/IIa trial (NCT02528526); confirms the OXY111A alias, IV route, and Ca2+-chelation/CaCl2 admixture rationale. Added as citations to e_of3 and p1. Protocol only, so used for identity/route/formulation, not for outcome grading."
+  },
+  {
+   "pmid": "37167239",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3) local-pO2 study establishing a schedule-dependent transient-vs-sustained reoxygenation window and a paradoxical accelerated growth of already-normoxic tumors — two effects the graph lacked. New nodes pn_o2_window, pn_tumor_accel and edges p11-p13."
+  },
+  {
+   "pmid": "30791660",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Food-science/consumer study where 'ITPP' = innovative traditional pork products. Irrelevant."
+  },
+  {
+   "pmid": "25070041",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human-urine doping-control HILIC-HRMS method for ITPP; explicitly likens ITPP to the prohibited efaproxiral and to sport misuse. Added as citation to the doping-misuse edge (p9)."
+  },
+  {
+   "pmid": "34199791",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Agricultural/consumer economics ('intention to pay a premium'); 'ITPP' is an unrelated acronym. Irrelevant."
+  },
+  {
+   "pmid": "26987387",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Malaria intermittent preventive treatment (IPTp-SP) in pregnancy; matched on 'ITPp'. Not this compound."
+  },
+  {
+   "pmid": "20136836",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Purinergic P2X/P2Y receptor ligands in pain models (MRS2365, UTP, UDP); no ITPP studied. Matched only on 'trisodium salt'. Does not transfer."
+  },
+  {
+   "pmid": "39279368",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Equine-plasma extraction method for bisphosphonates and ITPP; confirms ITPP is a prohibited substance in equine sport. Added as citation to the doping-misuse edge (p9)."
+  },
+  {
+   "pmid": "8282387",
+   "used": false,
+   "access": "title_only",
+   "reason": "Pediatric isosexual precocity clinical/etiologic profile; unrelated to ITPP. Irrelevant."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

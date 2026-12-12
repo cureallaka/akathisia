@@ -1,0 +1,49 @@
+// Apply complete, explicitly reviewed global packet corrections to an immutable draft clone.
+// Does NOT sign a119-record ledger, create final reconciled.json, or publish ranking data.
+import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
+import{inspectFrozenInputs}from'./rank-akathisia-v3.mjs';
+import{sha256,stableStringify,normalizeWhitespace,exactSet,validateRecords,resolveRecord,aggregateRecords,validateAggregation,canonicalRecordSha256}from'./rank-v3-evidence.mjs';
+const PW=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),OUT=path.join(PW,'rank/repass-v3-20261015');
+const load=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'')),eq=(a,b)=>stableStringify(a)===stableStringify(b);
+const bytes=fs.readFileSync(path.join(OUT,'reconciliation/assembled-draft.json')),draft=JSON.parse(bytes),index=load(path.join(OUT,'global-input/INDEX.json')),inputs=inspectFrozenInputs();
+if(draft.status!=='assembled-awaiting-global-review'||index.assembledSha256!==sha256(bytes)||draft.inputManifestSha256!==inputs.inputManifestSha256)throw Error('Global draft/input binding mismatch');
+const adoptionPath='reconciliation/parent-global-adjudication.json';const adoption=load(path.join(OUT,adoptionPath));if(adoption.version!==3||adoption.status!=='parent-adjudicated'||adoption.assembledSha256!==sha256(bytes))throw Error('Explicit source-specific parent adjudication required; no automatic approval');
+const records=structuredClone(draft.records),byId=new Map(records.map(r=>[r.id,r])),baseById=new Map(draft.records.map(r=>[r.id,r]));
+const refs=[...draft.reconciliationFiles],addFile=relative=>{if(relative.includes('..')||relative.includes('\\')||path.isAbsolute(relative))throw Error('Unsafe reference');const hash=sha256(fs.readFileSync(path.join(OUT,relative)));const old=refs.find(r=>r.path===relative);if(old&&old.sha256!==hash)throw Error('Changed reviewed artifact '+relative);if(!old)refs.push({path:relative,sha256:hash});return hash;};
+const allowed=new Set(['quote','subject','relation','domain','kind','states','timingBasis','context','study','cluster','citationIndices','timingSourceKeys','verification']);
+const getItem=(map,record,key)=>{const r=map.get(record);return[...(r?.items||[]),...(r?.graphItems||[])].find(i=>i.key===key);};
+const patches=[],replacements=[],reviewSummaries=[],sourceKey=s=>s.record+'/'+s.key;
+for(const packet of index.packets){
+ const file='reconciliation/'+packet.id+'-review.json',content=fs.readFileSync(path.join(OUT,file)),review=JSON.parse(content);const accepted=adoption.acceptedReviews?.find(r=>r.packetId===packet.id);
+ if(!accepted||accepted.sha256!==sha256(content)||!accepted.reason?.trim())throw Error('Unadjudicated or changed global review '+packet.id);
+ if(review.version!==3||review.status!=='global-reviewed-not-final'||review.packetId!==packet.id||review.assembledSha256!==sha256(bytes)||review.packetSha256!==packet.sha256)throw Error('Global review identity/packet binding '+packet.id);
+ const packetBytes=fs.readFileSync(path.join(OUT,packet.path));if(sha256(packetBytes)!==packet.sha256)throw Error('Changed global source packet '+packet.id);
+ const keys=String(packetBytes).split('\n').filter(line=>line.startsWith('## ')).map(line=>line.slice(3).trim()).filter(key=>{const split=key.indexOf('/');return getItem(baseById,key.slice(0,split),key.slice(split+1));});
+ exactSet(keys,keys,packet.id+' unique source headers');if(keys.length!==packet.sourceItems)throw Error('Packet source-header coverage mismatch '+packet.id);
+ exactSet((review.decisions||[]).map(sourceKey),keys,packet.id+' explicit source decisions');if(review.coverage?.sourceItems!==keys.length||!review.coverage.actualReading?.trim())throw Error('Complete actual global reading declaration required '+packet.id);
+ for(const d of review.decisions)if(!['keep','correct'].includes(d.decision)||!d.reason?.trim())throw Error('Nonspecific/missing global decision');
+ for(const p of review.patches||[]){if(!keys.includes(sourceKey(p)))throw Error('Global patch outside assigned sources '+packet.id);patches.push({...p,review:packet.id});}
+ for(const p of review.itemReplacements||[]){if(!keys.includes(sourceKey(p)))throw Error('Global replacement outside scope');replacements.push({...p,review:packet.id});}
+ addFile(file);addFile('reconciliation/'+packet.id+'-notes.md');addFile(packet.path);reviewSummaries.push({packetId:packet.id,sourceItems:keys.length,reviewSha256:sha256(content),parentReason:accepted.reason,limits:review.limits||[],unresolved:review.unresolved||[]});
+}
+exactSet((adoption.acceptedReviews||[]).map(r=>r.packetId),index.packets.map(p=>p.id),'all global reviews explicitly adjudicated');
+for(const p of adoption.patches||[])patches.push({...p,review:'PARENT'});for(const p of adoption.itemReplacements||[])replacements.push({...p,review:'PARENT'});
+const changes=[],replaced=new Set();for(const p of replacements){const key=sourceKey(p),base=getItem(baseById,p.record,p.key),item=getItem(byId,p.record,p.key);if(!base||replaced.has(key)||!Array.isArray(p.claims)||!p.reason?.trim()||!eq(base.claims,p.expected))throw Error('Unbound/conflicting global array replacement '+key);item.claims=structuredClone(p.claims);item.reason+='\nGlobal '+p.review+': '+p.reason;replaced.add(key);changes.push(p);}
+const applied=new Map();for(const p of patches){const key=sourceKey(p);if(replaced.has(key))throw Error('Cannot apply original-index patch after replacing item '+key);const base=getItem(baseById,p.record,p.key)?.claims?.[p.claimIndex],claim=getItem(byId,p.record,p.key)?.claims?.[p.claimIndex];if(!base||!claim||!allowed.has(p.field)||!p.reason?.trim())throw Error('Invalid global patch '+key);
+ if(p.expectedAbsent===true){if(Object.hasOwn(base,p.field))throw Error('Expected absent global field '+key+'/'+p.field);}else if(!Object.hasOwn(p,'expected')||!eq(base[p.field],p.expected))throw Error('Global patch expected-value mismatch '+key+'/'+p.field);
+ const target=key+'#'+p.claimIndex+'/'+p.field,prior=applied.get(target);if(prior){if(!eq(prior.value,p.value)||!!prior.remove!==!!p.remove)throw Error('Unresolved competing global corrections '+target);changes.push({...p,duplicateAgreed:true});continue;}
+ if(p.remove===true)delete claim[p.field];else{if(!Object.hasOwn(p,'value'))throw Error('Global replacement value missing');claim[p.field]=structuredClone(p.value);}getItem(byId,p.record,p.key).reason+='\nGlobal '+p.review+': '+p.reason;applied.set(target,p);changes.push(p);
+}
+// Shared warnings are source-bound, explicit and UNSCORED. They never create local events.
+const sourceMaps=new Map(inputs.reviewInputs.map(r=>[r.id,new Map([...r.items,...r.graphSources].map(i=>[i.key,i]))]));
+for(const warning of adoption.sharedCautions||[]){if(warning.unscored!==true||!warning.id||!warning.targets?.length||!warning.note?.trim())throw Error('Unscored explicit shared-caution scope required');
+ if(warning.sourceRecord){const source=sourceMaps.get(warning.sourceRecord)?.get(warning.sourceKey);if(!source||source.sourceSha256!==warning.sourceSha256||!normalizeWhitespace(source.text).includes(normalizeWhitespace(warning.quote)))throw Error('Unbound shared-caution source '+warning.id);}else{if(!warning.sourceReport?.path||addFile(warning.sourceReport.path)!==warning.sourceReport.sha256)throw Error('Unbound external verification source');}
+ for(const target of warning.targets){const record=byId.get(target.record);if(!record||!target.applicability||!target.note?.trim())throw Error('Undefined shared-caution applicability');record.sharedCautions??=[];if(record.sharedCautions.some(c=>c.id===warning.id))throw Error('Duplicate shared caution');const{targets,...sourceWarning}=structuredClone(warning);record.sharedCautions.push({...sourceWarning,applicability:target.applicability,targetNote:target.note});}
+}
+for(const decision of adoption.recordDecisions||[]){const record=byId.get(decision.id);if(!record||!decision.reason?.trim())throw Error('Source-specific parent record decision required');record.reconciliation=[...(record.reconciliation||[]),{family:'GLOBAL',reason:decision.reason,disagreementsResolved:decision.resolutions||[],remainingLimits:decision.remainingLimits||[]}];}
+exactSet((adoption.recordDecisions||[]).map(r=>r.id),records.map(r=>r.id),'parent adjudication covers all119 exact records');
+validateRecords(records,inputs.reviewInputs);const resolved=records.map(r=>resolveRecord(r,inputs.reviewInputs.find(i=>i.id===r.id),{}, {timingRecords:records,timingInputs:inputs.reviewInputs}));validateAggregation(aggregateRecords(resolved));
+for(const file of ['PROVENANCE-ADDENDUM.md','GLOBAL-REVIEWER-INSTRUCTIONS.md','global-input/INDEX.json',adoptionPath])addFile(file);
+for(const ref of adoption.supportingFiles||[])if(addFile(ref.path)!==ref.sha256)throw Error('Changed parent-adjudicated supporting artifact '+ref.path);
+const output={...draft,status:'globally-reviewed-awaiting-final-signoff',reconciliationFiles:refs.sort((a,b)=>a.path.localeCompare(b.path)),globalReviewSummaries:reviewSummaries,globalChanges:changes,coverage:{...draft.coverage,claims:resolved.reduce((n,r)=>n+r.claims.length,0)},records,recordHashes:records.map(r=>({id:r.id,sha256:canonicalRecordSha256(r)})),warning:'Not final acceptance or publication. Parent must sign exact119 record hashes and create the accepted ledger/reconciled.json before build.'};
+const target=path.join(OUT,'reconciliation/globally-reviewed-draft.json');if(fs.existsSync(target))throw Error('Global draft exists; preserve/version instead of overwrite');fs.writeFileSync(target+'.tmp',JSON.stringify(output,null,2)+'\n',{flag:'wx'});fs.renameSync(target+'.tmp',target);console.log(JSON.stringify({status:output.status,coverage:output.coverage,globalPackets:reviewSummaries.length,corrections:changes.length,sha256:sha256(fs.readFileSync(target)),noFinalOutputsWritten:true},null,2));

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Evidence & Vendor Dashboard</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05); --node:#1c1c18;
+  --warn:#fab219; --crit:#f07070;
+  --pos:#46b98c; --neg:#ec6a74; --neu:#8d8d85; --flag:#e0a526; --p2:#4fc3dc;
+  --k-mol:#e3a052; --k-tgt:#5d9ce6; --k-sig:#a97fd1; --k-nuc:#45b5a0; --k-cel:#6fb56b;
+  --k-tis:#c2b55a; --k-phe:#d97fa8; --k-cli:#8a9bd8; --k-adv:#e15d5d; --k-ph:#77776f;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04); --node:#ffffff;
+  --warn:#9a6700; --crit:#c02626;
+  --pos:#18845a; --neg:#c42b3c; --neu:#8a8a83; --flag:#a86b00; --p2:#0e7c93;
+  --k-mol:#c77a1e; --k-tgt:#2f73c9; --k-sig:#8455b8; --k-nuc:#1d8f7b; --k-cel:#3f8f3c;
+  --k-tis:#948515; --k-phe:#b8467c; --k-cli:#5065b8; --k-adv:#c23030; --k-ph:#8a8a83;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+mark{background:rgba(250,178,25,.38);color:inherit;border-radius:2px;padding:0 1px}
+:root[data-theme="light"] mark{background:rgba(154,103,0,.25)}
+.hypban{font-size:12px;line-height:1.5;padding:6px 12px;border-radius:8px;border:1px solid var(--warn);color:var(--warn)}
+.hypban b{font-weight:700}
+#nav .nv.on{background:var(--ink);color:var(--bg);font-weight:600}
+main{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 30px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.view{display:none;max-width:1180px;margin:0 auto}
+.view.on{display:block}
+h2{font-size:16px;font-weight:650;line-height:1.3;margin:2px 0 10px}
+.txt{font-size:13.5px;line-height:1.6}
+.small{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+.note code,.small code{font-size:11px}
+.methods{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card .num{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .lbl{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.card.warn .num{color:var(--warn)}
+.card.crit .num{color:var(--crit)}
+.card.pos .num{color:var(--pos)}
+.bars{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 10px;align-items:center;font-size:12px;max-width:640px;font-variant-numeric:tabular-nums}
+.bars .b{height:8px;border-radius:4px;opacity:.75;min-width:2px}
+.bars .pc{color:var(--muted);min-width:52px;text-align:right}
+.gr{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px}
+.tblbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#q,#qs{min-width:260px;cursor:text}
+#q::placeholder,#qs::placeholder{color:var(--muted)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+td.wrap{white-space:normal;min-width:220px}
+th{position:sticky;top:0;background:var(--panel);z-index:1;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+th button{all:unset;cursor:pointer;font:inherit;color:inherit;display:inline-flex;gap:4px;align-items:baseline;padding:2px 0}
+th button:hover{color:var(--ink)}
+th .arr{font-size:10px;opacity:.9}
+tbody tr:hover{background:var(--hover)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.name a{font-weight:600;text-decoration:none}
+td.name a:hover{text-decoration:underline}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--ink2);line-height:19px;white-space:nowrap;margin:1px 2px 1px 0}
+.pill.kind{border:1px solid var(--p2);color:var(--p2)}
+.pill.unv{border:1px solid var(--warn);color:var(--warn);cursor:help}
+.pill.ak{border:1px solid var(--k-adv);color:var(--k-adv);cursor:help}
+.pill.q{border:1px solid var(--flag);color:var(--flag);cursor:help}
+.pill.e0{border:1px solid var(--crit);color:var(--crit);cursor:help}
+.pill.fc{border:1px solid var(--neg);color:var(--neg);cursor:help}
+details{margin:0;font-size:12.5px}
+details summary{cursor:pointer;color:var(--ink2);white-space:nowrap;list-style:none}
+details summary::before{content:"▸ "}
+details[open] summary::before{content:"▾ "}
+details summary:hover{color:var(--ink)}
+.quote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--flag);background:var(--chip);border-radius:0 8px 8px 0;white-space:normal;line-height:1.5}
+.quote .src{font-size:11px;color:var(--muted);margin-top:3px;font-family:ui-monospace,Consolas,monospace}
+.quote .kw{font-size:11px;color:var(--flag)}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:0 0 16px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.vcard h3{font-size:14px;margin:0 0 2px;font-weight:650}
+.vcard .meta{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.fams{display:flex;flex-wrap:wrap;gap:3px}
+.fam{font-size:11px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--ink2);line-height:20px}
+.mtx{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 10px;overflow-x:auto}
+.mtx h3{font-size:12.5px;margin:0 0 6px;font-weight:650}
+.mtx table{font-size:11.5px}
+.mtx td,.mtx th{border:1px solid var(--line);text-align:center;padding:3px 7px;white-space:nowrap}
+.mtx th{position:static;background:var(--chip);font-size:10.5px}
+.mtx td.diag{background:var(--chip);color:var(--muted)}
+.mtxwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:900px){.mtxwrap{grid-template-columns:1fr}}
+.mult{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 0;max-width:560px}
+.mcell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center}
+.mcell .n{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.mcell .l{font-size:10.5px;color:var(--muted)}
+#mtable{font-size:11.5px}
+#mtable td.mcd,#mtable th.mcd{text-align:center;font-variant-numeric:tabular-nums;padding:4px 6px}
+#mtable thead th.mth{writing-mode:vertical-rl;transform:rotate(180deg);height:200px;padding:6px 3px;font-size:9.5px;text-align:left;vertical-align:bottom;letter-spacing:.03em}
+#mtable td.cpt,#mtable th.cpt{position:sticky;left:0;background:var(--panel);z-index:2;max-width:250px;white-space:normal;font-weight:600;font-size:12px;min-width:170px}
+#mtable thead th.cpt{z-index:4;left:0;top:0}
+#mtable thead th{z-index:3}
+#mtable tbody th.cpt{border-left:4px solid var(--line)}
+#mtable td.z{color:var(--muted);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--hover) 4px 6px)}
+#mtable .of{color:var(--muted);font-weight:400;font-size:10.5px}
+.themec{display:inline-block;width:9px;height:9px;border-radius:2px;flex:none;vertical-align:baseline;margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;font-size:12px;color:var(--ink2)}
+#epssilent{font-size:12.5px;line-height:1.55;padding:8px 12px;border:1px solid var(--warn);border-radius:8px;color:var(--ink2);margin:0 0 12px}
+#epssilent b{color:var(--warn)}
+.rolerules{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.rolerules b{color:var(--ink2)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+footer{flex:none;border-top:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--muted);display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <h1>Evidence & Vendor Dashboard</h1>
+  <span class="sub" id="hdr"></span>
+  <div class="tools" id="nav">
+    <button class="nv" data-v="catalog">Catalog</button>
+    <button class="nv" data-v="compounds">Compounds</button>
+    <button class="nv" data-v="safety">Safety & provenance</button>
+    <button class="nv" data-v="matrix">Matrix</button>
+    <button class="nv" data-v="vendors">Vendor overlap</button>
+    <button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="hypban" id="banner" style="margin:8px 16px 0"><b>HYPOTHESIS LANE</b> · deterministic aggregation over banked graphs · not evidence, not treatment guidance. Nothing here is a reason for any person to start, stop or change a medication.</div>
+<main id="main"></main>
+<footer>
+  <span>vendor-analysis archive:</span>
+  <a href="vendor-map.html">Vendor map</a>
+  <a href="pathways.html">Pathway graphs</a>
+  <a href="targets.html">Target browser</a>
+  <a href="akathisia-v2.html">Akathisia table</a>
+  <span id="footnote" style="margin-left:auto"></span>
+</footer>
+<script>/* cache-busted so a reload always picks up a freshly built dashboard; pathways.html does the same */
+document.write('<script src="pathways/data/dashboard.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+'use strict';
+/* test hook: ?nodata=1 pretends the data file is absent, to verify the missing-data banner */
+if (new URLSearchParams(location.search).has('nodata')) { try { delete window.VA_DASHBOARD; } catch {} window.VA_DASHBOARD = undefined; }
+const D = window.VA_DASHBOARD;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]));
+const fmt = n => (n ?? 0).toLocaleString('en-US');
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
+
+/* ---------- theme (same toggle/palette family as the other pages) ---------- */
+// the theme is set in the head by the shared block ('va-theme': dark unless the reader chose light, the same on
+// every page); the toggle stores the choice for all of them
+$('#thm').onclick = () => vaSetTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- missing data ---------- */
+if (!D || !Array.isArray(D.compounds) || !D.compounds.length) {
+  $('#hdr').textContent = '· data missing';
+  $('#main').innerHTML = `<div class="hypban" style="margin:0 0 12px"><b>Data file absent.</b> <code>pathways/data/dashboard.js</code> did not load (or contains no compounds) — run <code>node tools/build-dashboard.mjs</code> from <code>pathways/</code> first, then reload this page. Nothing on this page is computed client-side from source data; every number comes from that build step.</div>`;
+} else {
+
+/* ---------- search highlighting (escape first, then <mark> the matches) ---------- */
+const escQ = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const mkHl = q => { const re = q ? new RegExp(escQ(q), 'gi') : null; return s => { s = esc(s); return re && s ? s.replace(re, m => '<mark>' + m + '</mark>') : s; }; };
+
+/* ---------- hash-routed views ---------- */
+const VIEWS = ['catalog', 'compounds', 'safety', 'matrix', 'vendors'];
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'catalog';
+  for (const el of document.querySelectorAll('.view')) el.classList.toggle('on', el.dataset.v === v);
+  for (const b of document.querySelectorAll('#nav .nv')) b.classList.toggle('on', b.dataset.v === v);
+  $('#main').scrollTop = 0;
+  const h = '#' + v;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+for (const b of document.querySelectorAll('#nav .nv')) b.onclick = () => show(b.dataset.v);
+addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1))));
+
+/* ---------- shared pieces ---------- */
+const GRADE_COLOR = { E1: 'var(--pos)', E2: 'var(--pos)', E3: 'var(--pos)', E4: 'var(--p2)', E5: 'var(--neu)', E6: 'var(--neu)', E0: 'var(--crit)', '(none)': 'var(--muted)' };
+const GRADE_TXT = { E1: 'human RCT/meta-analysis', E2: 'human mechanistic', E3: 'in vivo animal', E4: 'in vitro', E5: 'computational', E6: 'inferred', E0: 'unverified vendor claim', '(none)': 'grade not stated' };
+const IDENT_COLOR = { verified: 'var(--pos)', tentative: 'var(--p2)', unverified: 'var(--warn)', unknown: 'var(--crit)', '(none)': 'var(--muted)' };
+const CITE_OK_COLOR = { verified: 'var(--pos)', repaired: 'var(--pos)', relevant: 'var(--p2)', on_topic: 'var(--p2)', label: 'var(--neu)' };
+const CITE_FAIL_COLOR = { mismatch: 'var(--crit)', not_found: 'var(--crit)', unresolved: 'var(--crit)', no_overlap: 'var(--neg)' };
+const barRow = (label, n, total, color, tip) =>
+  `<span title="${esc(tip || label)}">${esc(label === '(none)' ? 'n/s' : label)}</span>` +
+  `<span class="b" style="width:${total ? Math.max(1.5, n / total * 100).toFixed(1) : 0}%;background:${color || 'var(--ink2)'}"></span>` +
+  `<span>${fmt(n)}</span><span class="pc">${pct(n, total)}</span>`;
+
+function quoteHtml(q, hl) {
+  return `<div class="quote"><div>${hl ? hl(q.text) : esc(q.text)}</div>` +
+    `<div class="src">${esc(q.file)}:${esc(q.line)} · ${esc(q.vendor)}</div>` +
+    `<div class="kw">matched: ${esc((q.match || []).join(', '))}</div></div>`;
+}
+
+/* ================= (1) catalog evidence overview ================= */
+function catalogView() {
+  const c = D.catalog, g = c.edges, n = c.nodes, ci = c.citations;
+  const knownGrades = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E0', '(none)'];
+  const gradeOrder = [...knownGrades, ...Object.keys(g.byGrade).filter(k => !knownGrades.includes(k))];
+  const identOrder = ['verified', 'tentative', 'unverified', 'unknown', '(none)'];
+  const okStatuses = new Set(ci.okStatuses);
+  const statusOrder = Object.keys(ci.byStatus);
+  const strong = g.byGrade.E1 + g.byGrade.E2 + g.byGrade.E3;
+  return `<section class="view" data-v="catalog" id="view-catalog">` +
+    `<h2>Catalog evidence overview</h2>` +
+    `<div class="cards">` +
+    `<div class="card"><div class="num">${fmt(c.graphs)}</div><div class="lbl">merged graphs (graphs2/*.json)</div></div>` +
+    `<div class="card"><div class="num">${fmt(g.total)}</div><div class="lbl">edges (${fmt(g.inOverflow)} in overflow)</div></div>` +
+    `<div class="card"><div class="num">${fmt(n.total)}</div><div class="lbl">nodes (${fmt(n.inOverflow)} in overflow)</div></div>` +
+    `<div class="card pos"><div class="num">${fmt(strong)}</div><div class="lbl">E1–E3 edges (${pct(strong, g.total)} of all edges)</div></div>` +
+    `<div class="card crit"><div class="num">${fmt(g.byGrade.E0)}</div><div class="lbl">E0 edges — unverified vendor claims</div></div>` +
+    `<div class="card"><div class="num">${fmt(c.items)}</div><div class="lbl">items in items.json (${c.itemsWithoutGraph.length} without a graph)</div></div>` +
+    `<div class="card warn"><div class="num">${fmt(ci.records)}</div><div class="lbl">citation checks · ${ci.failRate}% failed</div></div>` +
+    `<div class="card"><div class="num">${fmt(c.akathisiaGraphs)}</div><div class="lbl">graphs with an akathisia record</div></div>` +
+    `</div>` +
+    `<div class="cols">` +
+    `<div><div class="gr">Edge evidence grades — all graphs, overflow included</div><div class="bars">${gradeOrder.map(k => k in g.byGrade ? barRow(k, g.byGrade[k], g.total, GRADE_COLOR[k], GRADE_TXT[k]) : '').join('')}</div>` +
+    `<p class="note" style="margin:8px 0 0">Grades are the graphs' own, read as-is: E1 human RCT/meta-analysis · E2 human mechanistic · E3 in vivo animal · E4 in vitro · E5 computational · E6 inferred · E0 unverified vendor claim. n/s = edge without a stated grade. Any grade outside E0–E6 would appear as its own extra row; none exist in this corpus.</p></div>` +
+    `<div><div class="gr">Node identity_status mix</div><div class="bars">${identOrder.map(k => barRow(k, n.identity[k] || 0, n.total, IDENT_COLOR[k])).join('')}</div>` +
+    `<p class="note" style="margin:8px 0 0">The graphs carry a fifth value — <b>tentative</b> (${fmt(n.identity.tentative || 0)} nodes) — beyond the documented verified/unverified/unknown trio; it is reported as its own bucket, never merged into the others. Placeholder-kind nodes: <b>${fmt(n.placeholderKind)}</b>. n/s = node without a stated identity_status.</p></div>` +
+    `<div><div class="gr">Citation checks — ${esc(ci.file)}</div><div class="bars">${statusOrder.map(k => barRow(k, ci.byStatus[k], ci.records, okStatuses.has(k) ? CITE_OK_COLOR[k] : CITE_FAIL_COLOR[k], (okStatuses.has(k) ? 'OK status: ' : 'FAIL status: ') + k)).join('')}</div>` +
+    `<p class="note" style="margin:8px 0 0">OK statuses (green/teal): ${esc(ci.okStatuses.join(', '))} — the OK set mirrors <code>tools/resolve-cites.mjs</code>. Every other status (red) is a fail: <b>${fmt(ci.failed)}</b> records, ${ci.failRate}% of ${fmt(ci.records)} over ${fmt(ci.keys)} keys in ${fmt(ci.graphsCovered)} graphs. ${fmt(ci.retrieved)} records are flagged as retrieved from OpenEvidence's own reference lists. ${fmt(ci.graphsWithFail)} graphs carry ≥1 failed citation.</p></div>` +
+    `<div><div class="gr">Corpus shape</div><dl style="margin:0;font-size:12.5px;line-height:1.8">` +
+    `<dt style="color:var(--muted);display:inline">Mechanism families:</dt> <dd style="display:inline;margin:0">${c.families.length} — ${esc(c.families.join(' · '))}</dd><br>` +
+    `<dt style="color:var(--muted);display:inline">Edges with citations:</dt> <dd style="display:inline;margin:0">${fmt(g.cited)} of ${fmt(g.total)}</dd><br>` +
+    `<dt style="color:var(--muted);display:inline">Placeholder-kind nodes:</dt> <dd style="display:inline;margin:0">${fmt(n.placeholderKind)}</dd><br>` +
+    `<dt style="color:var(--muted);display:inline">Items without a graph:</dt> <dd style="display:inline;margin:0">${c.itemsWithoutGraph.length ? esc(c.itemsWithoutGraph.map(i => i.id + ' (' + i.name + ')').join(', ')) : 'none'}</dd>` +
+    `</dl></div>` +
+    `</div>` +
+    `<div class="methods"><div class="gr">Methods</div><div class="small">${esc(D.source_notes[0] || '')}</div><div class="small" style="margin-top:6px">${esc(D.source_notes[2] || '')}</div><div class="small" style="margin-top:6px">${esc(D.source_notes[5] || '')}</div><div class="note">Built ${esc(String(D.generated).slice(0, 19).replace('T', ' '))} UTC by <code>pathways/tools/build-dashboard.mjs</code> — deterministic aggregation; grades and statuses are the banked data's own, never altered.</div></div>` +
+    `</section>`;
+}
+
+/* ================= (2) per-compound table ================= */
+const COLUMNS = [
+  { k: 'name', label: 'Compound', str: r => r.name },
+  { k: 'kind', label: 'Kind', str: r => r.kind },
+  { k: 'vendors', label: 'Vendors', str: r => (r.vendors || []).join(', ') },
+  { k: 'families', label: 'Families', str: r => (r.families || []).join(', ') },
+  { k: 'status', label: 'Status', str: r => r.status || '' },
+  { k: 'nodes', label: 'Nodes', num: true, def: -1 },
+  { k: 'edges', label: 'Edges', num: true, def: -1 },
+  { k: 'e123', label: 'E1–E3 %', num: true, pctOf: r => [r.e123, r.edges], def: -1 },
+  { k: 'e0', label: 'E0', num: true, def: -1 },
+  { k: 'failedCitations', label: 'Failed cites', num: true, def: -1 },
+  { k: 'citationRecords', label: 'Cite recs', num: true, def: -1 },
+  { k: 'weakIdNodes', label: 'Weak-ID nodes', num: true, def: -1 },
+  { k: 'akathisia', label: 'ak', num: true, val: r => r.akathisia ? 1 : 0, def: -1 },
+];
+let cmpSort = { k: 'name', dir: 1 };
+let cmpQ = '';
+const rowSearch = new Map();
+for (const r of D.compounds) rowSearch.set(r.id, [r.id, r.name, r.kind, r.status, (r.vendors || []).join(' '), (r.families || []).join(' ')].join(' ').toLowerCase());
+
+function cmpVal(r, col) {
+  if (col.val) return col.val(r);
+  if (col.pctOf) { const [a, b] = col.pctOf(r); return b ? a / b : col.def; }
+  if (col.num) { const v = r[col.k]; return typeof v === 'number' ? v : col.def; }
+  return col.str(r) || '';
+}
+function sortRows(rows, sort) {
+  const col = COLUMNS.find(c => c.k === sort.k) || COLUMNS[0];
+  return [...rows].sort((a, b) => {
+    const va = cmpVal(a, col), vb = cmpVal(b, col);
+    const c = col.num ? va - vb : String(va).localeCompare(String(vb));
+    return c * sort.dir || a.name.localeCompare(b.name);
+  });
+}
+function compoundsTable() {
+  const hl = mkHl(cmpQ);
+  const q = cmpQ.trim().toLowerCase();
+  const rows = sortRows(D.compounds.filter(r => !q || rowSearch.get(r.id).includes(q)), cmpSort);
+  const heads = COLUMNS.map(col => {
+    const on = cmpSort.k === col.k;
+    return `<th${col.num ? ' class="num"' : ''}><button data-k="${esc(col.k)}" title="click to sort">${esc(col.label)}${on ? `<span class="arr">${cmpSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</button></th>`;
+  }).join('');
+  const body = rows.map(r =>
+    `<tr>` +
+    `<td class="name"><a href="pathways.html#${esc(r.id)}" target="_blank" rel="noopener" title="open the merged graph in pathways.html">${hl(r.name)}</a></td>` +
+    `<td>${r.kind === 'mechanism-class' ? '<span class="pill kind" title="Vendor A pipeline mechanism card — a mechanism-class item that also has a graphs2 graph">mech class</span>' : esc(r.kind)}</td>` +
+    `<td>${hl((r.vendors || []).join(', '))}</td>` +
+    `<td class="wrap">${hl((r.families || []).join(', '))}</td>` +
+    `<td>${hl(r.status || '')}${r.unverified ? ' <span class="pill unv" title="items.json carries unverified:true for this item">unverified</span>' : ''}</td>` +
+    `<td class="num">${fmt(r.nodes)}</td>` +
+    `<td class="num">${fmt(r.edges)}</td>` +
+    `<td class="num" title="${fmt(r.e123)} E1–E3 edges of ${fmt(r.edges)}">${r.e123Share != null ? r.e123Share.toFixed(1) + '%' : pct(r.e123, r.edges)}</td>` +
+    `<td class="num"${r.e0 ? ' style="color:var(--crit);font-weight:600"' : ''}>${r.e0 ? fmt(r.e0) : ''}</td>` +
+    `<td class="num"${r.failedCitations ? ' style="color:var(--crit);font-weight:600"' : ''}>${r.failedCitations ? fmt(r.failedCitations) : ''}</td>` +
+    `<td class="num">${fmt(r.citationRecords)}</td>` +
+    `<td class="num"${r.weakIdNodes ? '' : ' style="color:var(--muted)"'}>${fmt(r.weakIdNodes)}</td>` +
+    `<td class="num">${r.akathisia ? '<span class="pill ak" title="the merged graph carries an akathisia record, schema v2.1 or v2.2 (see akathisia-v2.html)">ak</span>' : ''}</td>` +
+    `</tr>`).join('');
+  return `<div class="tblwrap"><table id="ctable"><thead><tr>${heads}</tr></thead><tbody>${body || `<tr><td colspan="${COLUMNS.length}"><div class="empty">No matches.</div></td></tr>`}</tbody></table></div>` +
+    `<div class="small" id="qcount" style="margin-top:6px"></div>`;
+}
+function renderCompounds() {
+  const q = cmpQ.trim().toLowerCase();
+  const rows = sortRows(D.compounds.filter(r => !q || rowSearch.get(r.id).includes(q)), cmpSort);
+  $('#cbox').innerHTML = compoundsTable();
+  $('#qcount').textContent = `${fmt(rows.length)} of ${fmt(D.compounds.length)} graphs${q ? ` · search: “${cmpQ.trim()}”` : ''}`;
+  for (const b of document.querySelectorAll('#view-compounds th button')) b.onclick = () => {
+    const k = b.dataset.k;
+    const col = COLUMNS.find(c => c.k === k);
+    if (cmpSort.k === k) cmpSort.dir = -cmpSort.dir;
+    else cmpSort = { k, dir: k !== 'name' && col && col.def === -1 ? -1 : 1 };
+    renderCompounds();
+  };
+}
+function compoundsView() {
+  return `<section class="view" data-v="compounds" id="view-compounds">` +
+    `<h2>Per-compound evidence profile — ${fmt(D.compounds.length)} graphs</h2>` +
+    `<div class="tblbar"><input id="q" type="search" placeholder="Filter by name, id, vendor, family, status…" aria-label="Filter compounds" autocomplete="off" spellcheck="false"><span class="small">click a column header to sort · click a compound name to open its graph</span></div>` +
+    `<div id="cbox"></div>` +
+    `<div class="methods"><div class="gr">Methods</div><div class="small">One row per <code>pathways/graphs2/*.json</code> merged graph (first pass + second-pass patches, <code>overflow.nodes/edges</code> included). Node/edge counts, the E1–E3 share (E1+E2+E3 edges ÷ all edges) and E0 counts are read from the graph as-is. <b>Failed cites</b> = citation records under this graph's key in <code>pathways/citations-audit2.json</code> whose status is outside the OK set {verified, repaired, relevant, on_topic, label} (mirrors <code>tools/resolve-cites.mjs</code>); the key set includes edge citations plus akathisia (<code>ak~*</code>), revision (<code>~revN</code>) and retraction (<code>~ret</code>) records. <b>Cite recs</b> is that graph's total audit-record count. <b>Weak-ID nodes</b> counts nodes with identity_status unverified or unknown. <b>ak</b> = the graph carries an <code>akathisia</code> record. Names, vendors, families, status and the unverified flag come from <code>pathways/items.json</code>; "mech class" rows are the Vendor A pipeline mechanism cards (item kind <code>mechanism-class</code>), which have their own graphs2 graphs. The vendor-only analog without a graph (<span id="nograph"></span>) has no row here.</div><div class="note">Click a compound name to open its merged graph in pathways.html (new tab). Grades and statuses are never altered by this page.</div></div>` +
+    `</section>`;
+}
+
+/* ================= (3) safety & provenance cross-tab ================= */
+const FLAG_META = [
+  ['unverified', 'unverified', 'items.json carries unverified:true for this item', 'unv'],
+  ['reviewQuote', 'review quote', 'the vendor\'s review.md contains a matched safety/withdrawal line for this item — expand Provenance', 'q'],
+  ['e0', 'E0 edges', 'the merged graph carries edges graded E0 (unverified vendor claim)', 'e0'],
+  ['failedCitations', 'failed cites', '≥1 citation check failed (audit statuses outside the OK set)', 'fc'],
+];
+let safSort = { k: 'flags', dir: -1 };
+let safQ = '';
+const safSearch = new Map();
+for (const s of D.safety) safSearch.set(s.id, [s.id, s.name, s.kind, (s.vendors || []).join(' '), (s.quotes || []).map(q => q.text).join(' ')].join(' ').toLowerCase());
+const flagCount = s => Object.values(s.flags).filter(Boolean).length;
+function safetyTable() {
+  const hl = mkHl(safQ);
+  const q = safQ.trim().toLowerCase();
+  let rows = D.safety.filter(r => !q || safSearch.get(r.id).includes(q));
+  rows = [...rows].sort((a, b) => {
+    let c = 0;
+    if (safSort.k === 'flags') c = flagCount(a) - flagCount(b);
+    else if (safSort.k === 'name') c = a.name.localeCompare(b.name);
+    else if (safSort.k === 'vendors') c = (a.vendors || []).length - (b.vendors || []).length || (a.vendors || []).join(',').localeCompare((b.vendors || []).join(','));
+    else if (safSort.k === 'quotes') c = (a.quotes || []).length - (b.quotes || []).length;
+    else c = (a[safSort.k] || 0) - (b[safSort.k] || 0);
+    return c * safSort.dir || b.failedCitations - a.failedCitations || a.name.localeCompare(b.name);
+  });
+  const heads = [['name', 'Compound'], ['vendors', 'Vendors'], ['flags', 'Flags'], ['e0', 'E0'], ['failedCitations', 'Failed cites'], ['quotes', 'Provenance']]
+    .map(([k, label]) => `<th${['e0', 'failedCitations', 'quotes'].includes(k) ? ' class="num"' : ''}><button data-k="${esc(k)}">${esc(label)}${safSort.k === k ? `<span class="arr">${safSort.dir > 0 ? '▲' : '▼'}</span>` : ''}</button></th>`).join('');
+  const body = rows.map(s => {
+    const pills = FLAG_META.filter(([f]) => s.flags[f]).map(([, label, tip, cls]) => `<span class="pill ${cls}" title="${esc(tip)}">${esc(label)}</span>`).join('');
+    const quotes = (s.quotes || []);
+    const prov = quotes.length
+      ? `<details><summary>${quotes.length} quote${quotes.length === 1 ? '' : 's'}</summary>${quotes.map(qq => quoteHtml(qq, hl)).join('')}</details>`
+      : `<span style="color:var(--muted)">—</span>`;
+    return `<tr>` +
+      `<td class="name"><a href="pathways.html#${esc(s.id)}" target="_blank" rel="noopener">${hl(s.name)}</a>${s.kind === 'mechanism-class' ? ' <span class="pill kind" title="mechanism-class item">mech</span>' : ''}</td>` +
+      `<td>${hl((s.vendors || []).join(', '))}</td>` +
+      `<td>${pills}</td>` +
+      `<td class="num"${s.e0 ? ' style="color:var(--crit);font-weight:600"' : ''}>${s.e0 ? fmt(s.e0) : ''}</td>` +
+      `<td class="num"${s.failedCitations ? ' style="color:var(--crit);font-weight:600"' : ''}>${s.failedCitations ? fmt(s.failedCitations) : ''}</td>` +
+      `<td>${prov}</td>` +
+      `</tr>`;
+  }).join('');
+  return `<div class="tblwrap"><table id="stable"><thead><tr>${heads}</tr></thead><tbody>${body || `<tr><td colspan="6"><div class="empty">No matches.</div></td></tr>`}</tbody></table></div>` +
+    `<div class="small" id="scount" style="margin-top:6px"></div>`;
+}
+function renderSafety() {
+  const q = safQ.trim().toLowerCase();
+  const rows = D.safety.filter(r => !q || safSearch.get(r.id).includes(q));
+  $('#sbox').innerHTML = safetyTable();
+  $('#scount').textContent = `${fmt(rows.length)} of ${fmt(D.safety.length)} rows${q ? ` · search: “${safQ.trim()}”` : ''}`;
+  for (const b of document.querySelectorAll('#view-safety th button')) b.onclick = () => {
+    const k = b.dataset.k;
+    if (safSort.k === k) safSort.dir = -safSort.dir;
+    else safSort = { k, dir: k === 'name' || k === 'vendors' ? 1 : -1 };
+    renderSafety();
+  };
+}
+function safetyView() {
+  const vq = D.vendorQuotes || [];
+  return `<section class="view" data-v="safety" id="view-safety">` +
+    `<h2>Safety & provenance cross-tab — ${fmt(D.safety.length)} of ${fmt(D.compounds.length)} compounds flagged</h2>` +
+    `<div class="txt small" style="margin:-4px 0 10px">Rows carry <b>any</b> of: <span class="pill unv">unverified</span> (items.json) · <span class="pill q">review quote</span> (matched line in the vendor's review.md) · <span class="pill e0">E0 edges</span> (>0) · <span class="pill fc">failed cites</span> (>0).</div>` +
+    `<div class="tblbar"><input id="qs" type="search" placeholder="Filter by name, vendor, quote text…" aria-label="Filter safety rows" autocomplete="off" spellcheck="false"></div>` +
+    `<div id="sbox"></div>` +
+    (vq.length ? `<div class="gr">Vendor-level quotes — matched review lines that name no catalog item</div>${vq.map(qq => quoteHtml(qq, null)).join('')}` : '') +
+    `<div class="methods"><div class="gr">Methods</div><div class="small">A row appears when <b>any</b> condition holds: (1) <code>items.json</code> <code>unverified: true</code>; (2) a keyword match in that item's vendor's <code>review.md</code>; (3) the merged graph carries E0-graded edges; (4) ≥1 citation check failed in <code>citations-audit2.json</code>. Quotes are <b>exact lines</b> carried verbatim with file path and line number; the keyword list that matched each line is shown. Matches are deliberately inclusive — ambiguous hits (e.g. a review noting a compound has <i>reduced</i> cardiotoxicity) are kept so the quote can speak for itself; nothing is paraphrased into a claim and no classification is invented. A matched table row attaches its quote to the compound named in the row's subject cell; lines that name no catalog item are listed below the table as vendor-level quotes. Flag counts are computed, not judged: E0 and failed-citation numbers come from the same graph/audit joins as the Compounds view.</div><div class="note">This is a provenance cross-tab, not a risk assessment — no dosing or treatment guidance appears anywhere in this archive.</div></div>` +
+    `</section>`;
+}
+
+/* ================= (4) condition × mechanism matrix ================= */
+const THEME_COLOR = {
+  'EPS & motor': 'var(--k-adv)', 'Psychosis & mood': 'var(--k-sig)', 'Anxiety & sleep': 'var(--k-cli)',
+  'Metabolic & endocrine': 'var(--k-mol)', 'Neurodegenerative & cognition': 'var(--k-tgt)',
+  'Pain': 'var(--k-phe)', 'Addiction': 'var(--k-nuc)', 'Somatic & safety': 'var(--k-cel)',
+};
+const ROLES = ['T', 'Tp', 'Tv', 'A', 'P', 'W'];
+function matrixView() {
+  const M = D.matrix;
+  if (!M || !M.available) {
+    return `<section class="view" data-v="matrix" id="view-matrix">` +
+      `<h2>Condition × mechanism matrix</h2>` +
+      `<div class="hypban" id="matrixnote"><b>Matrix skipped.</b> ${esc((M && M.note) || 'data/condition-rollup.json is absent — run node tools/build-condition-rollup.mjs (from pathways/) first, then rebuild with tools/build-dashboard.mjs.')}</div>` +
+      `</section>`;
+  }
+  const fams = M.families, concepts = M.concepts;
+  const maxN = Math.max(1, ...Object.values(M.cells).flatMap(row => Object.values(row).map(c => c.n)));
+  const themeCount = {};
+  for (const c of concepts) themeCount[c.theme] = (themeCount[c.theme] || 0) + 1;
+  const roleBits = cell => ROLES.filter(r => cell[r] > 0).map(r => `${r} ${cell[r]}`).join(' · ') || 'no role flags';
+  const legend = M.themes.map(t =>
+    `<span><span class="sw themec" style="background:${THEME_COLOR[t] || 'var(--k-ph)'}"></span>${esc(t)} (${themeCount[t] || 0})</span>`).join('');
+  const head = `<thead><tr><th class="cpt">Concept</th>${fams.map(f => `<th class="mth" title="${esc(f)}">${esc(f)}</th>`).join('')}<th class="mcd" title="number of the 18 families with zero compounds for this concept">Σ0</th></tr></thead>`;
+  const body = concepts.map(c => {
+    const row = M.cells[c.id] || {};
+    const color = THEME_COLOR[c.theme] || 'var(--k-ph)';
+    return `<tr><th class="cpt" style="border-left-color:${color}"><span class="sw themec" style="background:${color}"></span>${esc(c.label)}</th>` +
+      fams.map(f => {
+        const cell = row[f];
+        const tip = cell
+          ? `${esc(c.label)} × ${esc(f)} — ${cell.n} compound${cell.n === 1 ? '' : 's'}: ${esc(roleBits(cell))} (roles may overlap; n = unique compounds)`
+          : `${esc(c.label)} × ${esc(f)} — 0: no compound in this family carries this concept label (a label-text hint, not a verdict)`;
+        const bg = cell ? ` style="background:rgba(70,185,140,${(0.05 + cell.n / maxN * 0.45).toFixed(2)})"` : '';
+        return `<td class="mcd${cell ? '' : ' z'}" data-c="${esc(c.id)}" data-f="${esc(f)}" title="${tip}"${bg}>${cell ? '<b>' + cell.n + '</b>' : '·'}</td>`;
+      }).join('') +
+      `<td class="mcd" title="${M.zeroFams[c.id]} of the ${fams.length} families have zero compounds for this concept">${M.zeroFams[c.id]}</td></tr>`;
+  }).join('');
+  const foot = `<tfoot><tr><th class="cpt" title="per family: unique compounds carrying ≥1 condition concept / items.json items in the family">Σ / items</th>${fams.map(f =>
+    `<td class="mcd" title="${esc(f)}: ${M.familyTotals[f]} of ${M.familyItems[f]} items.json items carry at least one condition concept (unique compounds; a compound with two families counts in each)"><b>${fmt(M.familyTotals[f])}</b><span class="of">/${fmt(M.familyItems[f])}</span></td>`).join('')}<td class="mcd"></td></tr></tfoot>`;
+  const rr = M.method && M.method.role_rules ? Object.entries(M.method.role_rules).map(([k, v]) => `<div><b>${esc(k)}</b> — ${esc(v)}</div>`).join('') : '';
+  const silent = M.epsSilent.length
+    ? `<b>EPS-silent families (${M.epsSilent.length} of ${fams.length}):</b> ${esc(M.epsSilent.join(' · '))} — no compound in these families carries any of the ${M.epsConceptCount} “${esc(M.epsTheme)}” concepts`
+    : `<b>No EPS-silent families:</b> every one of the ${fams.length} families carries at least one “${esc(M.epsTheme)}” concept`;
+  return `<section class="view" data-v="matrix" id="view-matrix">` +
+    `<h2>Condition × mechanism matrix — ${concepts.length} concepts × ${fams.length} families</h2>` +
+    `<div class="legend">${legend}</div>` +
+    `<div id="epssilent">${silent}</div>` +
+    `<div class="tblwrap"><table id="mtable">${head}<tbody>${body}</tbody>${foot}</table></div>` +
+    `<div class="methods"><div class="gr">Methods</div>` +
+    `<div class="small">Source: <code>${esc(M.file)}</code> (${esc(String(M.generated).slice(0, 19).replace('T', ' '))} UTC, built by <code>tools/build-condition-rollup.mjs</code>) — the roll-up’s own banner: “${esc(M.banner)}”. <b>Join rule:</b> ${esc(M.join)}. A compound with two mechanism families counts in each column; cell <b>n</b> is unique compounds and the role counts below can overlap. The matrix was aggregated in the build step — nothing is recomputed client-side. Cross-check stored with the payload: ${fmt(M.crosscheck.conceptCompoundRows)} byConcept compound rows vs ${fmt(M.crosscheck.perCompoundRefs)} perCompound concept refs, ${fmt(M.crosscheck.conceptsMismatched)} mismatched concepts, ${fmt(M.crosscheck.graphsWithoutConcepts)} graph${M.crosscheck.graphsWithoutConcepts === 1 ? '' : 's'} without any concept, ${fmt(M.crosscheck.compoundRowsWithoutFamily)} compound rows without an items.json family.</div>` +
+    `<div class="small" style="margin-top:6px"><b>A concept mention is a label-text hint, not a verdict</b> — the matcher reads node label text and edge <code>condition.applies_when</code> only, and polarity is not in it (anxiolytic and anxiogenic both hit the anxiety concept); direction rides on node kind and edge sign/grade. The EPS matchers are the banked eps-rollup buckets; dyskinesia/parkinsonism counts here differ from <code>eps-rollup.json</code>’s all-node-kind counts because the roll-up payload is kind-filtered (indication / adverse_effect / clinical_effect / phenotype nodes only). Three “EPS & motor” concepts are legitimately empty — bradykinesia, rigidity, rabbit_syndrome render as all-zero rows: absence of a label-text hit, not evidence of absence.</div>` +
+    `<div class="rolerules">${rr}</div>` +
+    `<div class="note">Σ0 = families with zero mentions for that concept; the EPS-silent strip above answers “which mechanism families never mention EPS” (IDEAS §3) by intersecting all ${M.epsConceptCount} EPS & motor concept rows. Hover any cell for its T/A/P split.</div>` +
+    `</div>` +
+    `</section>`;
+}
+
+/* ================= (5) vendor overlap ================= */
+function jaccardTable(m, unit) {
+  const head = `<tr><th></th>${m.labels.map(l => `<th title="${esc(l)}">${esc(l.split(' (')[0])}</th>`).join('')}</tr>`;
+  const body = m.labels.map((la, i) => `<tr><th style="text-align:right">${esc(la.split(' (')[0])}</th>${m.matrix[i].map((v, j) => {
+    if (i === j) return `<td class="diag">—</td>`;
+    const a = (0.06 + Math.min(0.6, v * 0.6)).toFixed(2);
+    return `<td style="background:rgba(70,185,140,${v ? a : 0})${v ? ';font-weight:600' : ''}" title="${esc(la)} × ${esc(m.labels[j])}: shared-${unit} Jaccard |A∩B|/|A∪B| = ${v}">${v.toFixed(2)}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<table>${head}${body}</table>`;
+}
+function vendorsView() {
+  const cards = Object.values(D.vendors).map(v => {
+    const fams = Object.entries(v.families || {});
+    const shown = fams.slice(0, 8).map(([f, n]) => `<span class="fam" title="${esc(n)} item${n === 1 ? '' : 's'} in this family">${esc(f)} ${n}</span>`).join('');
+    const rest = fams.length > 8 ? `<details style="margin-top:6px"><summary>${fams.length - 8} more families</summary><div class="fams" style="margin-top:6px">${fams.slice(8).map(([f, n]) => `<span class="fam">${esc(f)} ${n}</span>`).join('')}</div></details>` : '';
+    return `<div class="vcard"><h3>${esc(v.key)}</h3><div class="meta">review folder: <code>${esc(v.folder)}/</code> · <b>${fmt(v.items)}</b> items · <b>${fmt(v.exclusive)}</b> exclusive</div>` +
+      `<div class="fams">${shown || '<span class="fam">—</span>'}</div>${rest}</div>`;
+  }).join('');
+  const mult = D.multiplicity;
+  const strip = Array.from({ length: 6 }, (_, i) => {
+    const n = mult.byN[String(i + 1)] || 0;
+    return `<div class="mcell" title="${fmt(n)} of ${fmt(mult.items)} items are sold by ${i + 1} vendor${i ? 's' : ''}"><div class="n">${fmt(n)}</div><div class="l">by ${i + 1}</div><div class="l" style="opacity:.7">${pct(n, mult.items)}</div></div>`;
+  }).join('');
+  return `<section class="view" data-v="vendors" id="view-vendors">` +
+    `<h2>Vendor overlap & fingerprint — six storefronts</h2>` +
+    `<div class="vcards">${cards}</div>` +
+    `<div class="gr">“Sold by N vendors” — over the ${fmt(mult.items)} items.json items</div>` +
+    `<div class="mult">${strip}</div>` +
+    `<div class="mtxwrap" style="margin-top:18px">` +
+    `<div class="mtx"><h3>Jaccard similarity — shared item ids</h3>${jaccardTable(D.jaccard.items, 'item')}</div>` +
+    `<div class="mtx"><h3>Jaccard similarity — shared mechanism families</h3>${jaccardTable(D.jaccard.families, 'family')}</div>` +
+    `</div>` +
+    `<div class="methods"><div class="gr">Methods</div><div class="small">Vendor strings are the six values that appear in <code>pathways/items.json</code> <code>vendors[]</code> ("Vendor C" is the Telegram channel behind the <code>Vendor C/</code> review folder). <b>Exclusive</b> = items whose <code>vendors[]</code> contains exactly that one vendor. Family coverage lists the items.json mechanism families each vendor's items fall into, with item counts. <b>Jaccard</b> over item ids = |A∩B| / |A∪B| on the ${fmt(D.catalog.items)}-item universe (the vendor-only analog without a graph counts — it is a real catalog item); over families = the same on each vendor's distinct family set. Values are computed in the build step from items.json alone. The multiplicity strip counts items by how many of the six vendors list them.</div><div class="note">Overlap is a cataloging observation about storefront composition — it implies nothing about product quality, provenance or safety.</div></div>` +
+    `</section>`;
+}
+
+/* ---------- boot ---------- */
+  $('#hdr').textContent = `· ${fmt(D.catalog.graphs)} graphs · ${fmt(D.catalog.edges.total)} edges · ${fmt(D.catalog.citations.records)} citation checks (${D.catalog.citations.failRate}% failed) · ${fmt(D.safety.length)} flagged compounds · built ${String(D.generated).slice(0, 10)}`;
+  $('#main').innerHTML = catalogView() + compoundsView() + safetyView() + matrixView() + vendorsView();
+  $('#nograph').textContent = D.catalog.itemsWithoutGraph.map(i => i.id).join(', ') || 'none';
+  renderCompounds(); renderSafety();
+  $('#footnote').innerHTML = `data: <code>pathways/data/dashboard.js</code> · built ${esc(String(D.generated).slice(0, 19).replace('T', ' '))} UTC`;
+  $('#q').addEventListener('input', () => { cmpQ = $('#q').value; renderCompounds(); });
+  $('#qs').addEventListener('input', () => { safQ = $('#qs').value; renderSafety(); });
+  show(decodeURIComponent(location.hash.slice(1)) || 'catalog');
+}
+</script>
+</body>
+</html>

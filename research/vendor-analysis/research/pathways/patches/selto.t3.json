@@ -1,0 +1,366 @@
+{
+ "patch_version": "1.0",
+ "compound": "Seltorexant",
+ "add_nodes": [
+  {
+   "id": "pn_nausea",
+   "label": "Nausea",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0002018",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "One of the three most common (>=5%) TEAEs (somnolence, headache, nausea) in the Phase 2b adjunctive MDD trial; mechanism nonspecific."
+  },
+  {
+   "id": "pn_tolerability_vs_quet",
+   "label": "Favorable tolerability (lower TEAE burden, incl. vs quetiapine-XR)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Head-to-head adjunctive MDD trial: TEAE 65.4% (seltorexant) vs 80.8% (quetiapine-XR); insomnia-disorder NMA also ranked seltorexant among the better-tolerated hypnotics."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p25",
+   "source": "n_selt",
+   "target": "n_ox2r",
+   "type": "binds",
+   "sign": 0,
+   "quant": {
+    "metric": "binding free energy / stabilization pattern",
+    "value": "stabilized in a hydrophobic subpocket",
+    "unit": "qualitative (MD 700 ns + MFCC/DFT)",
+    "assay": "molecular docking + MD + QM (B97D/6-311+G(d,p))",
+    "species": "in silico (human OX2R)"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "daridorexant/lemborexant/suvorexant",
+    "note": "Seltorexant showed a unique stabilization pattern within a hydrophobic subpocket distinct from the DORAs modelled alongside it."
+   },
+   "condition": {
+    "applies_when": "computational binding-mode analysis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "computational",
+    "system": "in silico docking/MD/QM",
+    "citations": [
+     {
+      "id": "PMID:41879869",
+      "title": "Unveiling the Binding Mechanism of Orexin 2 Receptor Antagonists With Computational Chemistry",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Refines the orthosteric antagonist interaction in e4 at the structural level; seltorexant-specific in-silico result, graded E5 by design."
+  },
+  {
+   "id": "p26",
+   "source": "n_selt",
+   "target": "pn_abuse_low",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "ARCI-49 group recognition",
+    "value": "PCAG (drowsy-sedated) only; NOT amphetamine/benzedrine/morphine-benzedrine/LSD",
+    "unit": "subjective drug-effect inventory",
+    "assay": "Addiction Research Center Inventory-49, 4 h post-dose",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "healthy volunteers, 5-60 mg daily x10 days",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "Phase 1 multiple-dose PK/PD",
+    "citations": [
+     {
+      "id": "PMID:30182786",
+      "title": "Multiple Daytime Administration of the Selective Orexin-2 Receptor Antagonist JNJ-42847922 Induces Somnolence in Healthy Subjects Without Residual Central Effects",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Upgrades the abuse-liability evidence from rodent-only (p17, E3) to seltorexant-specific human mechanistic data: no euphoria/excitation/hallucinogenic recognition, only sedation."
+  },
+  {
+   "id": "p27",
+   "source": "n_selt",
+   "target": "pn_nausea",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "frequency",
+    "value": ">=5",
+    "unit": "% (common AE)",
+    "assay": "Phase 2b adjunctive MDD RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adjunctive MDD dosing",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "Phase 2b RCT",
+    "citations": [
+     {
+      "id": "PMID:34324636",
+      "title": "Efficacy and Safety of Seltorexant as Adjunctive Therapy in Major Depressive Disorder: A Phase 2b, Randomized, Placebo-Controlled, Adaptive Dose-Finding Study",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reported among the most common adverse events alongside somnolence and headache; mechanism nonspecific."
+  },
+  {
+   "id": "p28",
+   "source": "n_selt",
+   "target": "pn_tolerability_vs_quet",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "TEAE rate (seltorexant vs quetiapine-XR)",
+    "value": "65.4 vs 80.8",
+    "unit": "%",
+    "assay": "randomized active-controlled 6-month adjunctive MDD trial",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adjunctive MDD (vs quetiapine-XR); insomnia disorder (NMA)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "active-controlled RCT + network meta-analysis",
+    "citations": [
+     {
+      "id": "PMID:41795948",
+      "title": "Safety, Tolerability, and Preliminary Efficacy of Seltorexant Versus Quetiapine Extended Release as Adjunctive Therapy in Major Depressive Disorder: A Randomized, Flexible-Dose, 6-Month, Parallel-Group, Exploratory Study",
+      "year": 2026
+     },
+     {
+      "id": "PMID:35843245",
+      "title": "Comparative Effects of Pharmacological Interventions for the Acute and Long-Term Management of Insomnia Disorder in Adults: A Systematic Review and Network Meta-Analysis",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Head-to-head TEAE lower than quetiapine-XR; insomnia NMA (seltorexant a named member) found it well tolerated though with scarce/inconclusive efficacy data and no long-term data."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e24",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Depressive disorders: systematic review of approved psychiatric medications (2009-April 2025) and pipeline phase 3 medications",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:34324636",
+     "title": "Efficacy and Safety of Seltorexant as Adjunctive Therapy in Major Depressive Disorder: A Phase 2b, Randomized, Placebo-Controlled, Adaptive Dose-Finding Study",
+     "year": 2021
+    }
+   ],
+   "reason": "The adjunctive MADRS difference of -4.5 (90% CI -6.96 to -2.07) at week 3 for seltorexant 20 mg in ISI>=15 patients is the primary result of the Savitz 2021 Phase 2b adaptive dose-finding RCT (NCT03227224), not the secondary review the first pass cited. Attributing the E1 figure to its actual primary trial.",
+   "citations": [
+    {
+     "id": "PMID:34324636",
+     "title": "Efficacy and Safety of Seltorexant as Adjunctive Therapy in Major Depressive Disorder: A Phase 2b, Randomized, Placebo-Controlled, Adaptive Dose-Finding Study",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e25",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Efficacy and Safety of Seltorexant in Insomnia Disorder: A Randomized Clinical Trial",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Efficacy and Safety of Seltorexant in Insomnia Disorder: A Randomized Clinical Trial",
+     "year": 2025
+    },
+    {
+     "id": "PMID:30182786",
+     "title": "Multiple Daytime Administration of the Selective Orexin-2 Receptor Antagonist JNJ-42847922 Induces Somnolence in Healthy Subjects Without Residual Central Effects",
+     "year": 2018
+    }
+   ],
+   "reason": "Adds direct human mechanistic (E2) support for on-target dose-dependent somnolence: in healthy volunteers somnolence was consistently induced at doses >=20 mg (reported by 6/6 subjects at 20-60 mg vs inconsistent at placebo/5 mg), with systemic exposure increasing less than dose-proportionally above 20 mg and no accumulation on repeat dosing.",
+   "citations": [
+    {
+     "id": "PMID:30182786",
+     "title": "Multiple Daytime Administration of the Selective Orexin-2 Receptor Antagonist JNJ-42847922 Induces Somnolence in Healthy Subjects Without Residual Central Effects",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "CORRECTION to prior patch-2 note on abuse liability",
+   "detail": "Patch 2 stated seltorexant abuse liability was 'inferred from ORA class only.' This is now partially corrected: PMID:30182786 provides seltorexant-specific human mechanistic data (ARCI-49) showing recognition only as sedative (PCAG group) with no amphetamine/euphoria/hallucinogenic signal. A formal dedicated human abuse-potential study is still not identified."
+  },
+  {
+   "topic": "Seltorexant long-term insomnia efficacy",
+   "detail": "The De Crescenzo 2022 Lancet NMA (PMID:35843245) explicitly lists seltorexant among agents with NO available long-term efficacy data and scarce efficacy data overall; confirms the patch-2 gap that chronic/long-term insomnia efficacy for seltorexant remains unestablished."
+  },
+  {
+   "topic": "Seltorexant-specific X-ray/cryo-EM co-structure",
+   "detail": "Searched structural literature; retrieved OX2R structures are bound to suvorexant, EMPA, HTL6641 and other ligands (PMIDs 26950369, 31860301, 33542289/Hong 2021, 38194963), not seltorexant. Only in-silico docking (PMID:41879869, E5) characterizes the seltorexant binding mode; no experimental seltorexant co-structure found."
+  },
+  {
+   "topic": "Expression/synthesis-level effects of seltorexant (reconfirmed negative)",
+   "detail": "None of the 13 supplied papers report seltorexant effects on gene/protein expression, transmitter-synthesis/degradation enzymes, or receptor/transporter expression; consistent with patch 2, such data remain class-extrapolated (E6) only."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "34324636",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Primary Phase 2b adjunctive MDD RCT (NCT03227224). Provides the true E1 source for the adjunctive MADRS -4.5 figure (revised e24) and for nausea as a common AE (new p27); confirms 20 mg > 40 mg and larger effect with ISI>=15."
+  },
+  {
+   "pmid": "41795948",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Primary active-controlled 6-month RCT vs quetiapine-XR (E1). Supports new favorable-tolerability edge (p28): TEAE 65.4% vs 80.8%; reinforces 20 mg efficacy in insomnia-symptom subgroup."
+  },
+  {
+   "pmid": "30182786",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Human Phase 1 multiple-dose PK/PD (E2). Adds direct support for dose-dependent somnolence >=20 mg and less-than-dose-proportional PK (revised e25), and seltorexant-specific ARCI-49 data for low abuse liability (new p26)."
+  },
+  {
+   "pmid": "41879869",
+   "used": true,
+   "access": "retrieved",
+   "reason": "In-silico docking/MD/QM (E5) showing seltorexant stabilized in a unique hydrophobic subpocket of OX2R; supports structural binding-mode edge p25."
+  },
+  {
+   "pmid": "35843245",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Insomnia NMA with seltorexant as a named member (E1); supports favorable comparative tolerability (p28) and documents the absence of long-term efficacy data (searched_not_found)."
+  },
+  {
+   "pmid": "37381161",
+   "used": false,
+   "access": "title_only",
+   "reason": "Narrative review of rapid-acting antidepressants; not primary evidence and no seltorexant-specific primary data."
+  },
+  {
+   "pmid": "41604821",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of emerging psychiatric targets; secondary source, transfers no primary seltorexant data."
+  },
+  {
+   "pmid": "42668390",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Drug-profile review; secondary synthesis of already-captured trials. Notes anhedonia/suicidality/long-term gaps but adds no new primary seltorexant result."
+  },
+  {
+   "pmid": "31578318",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Correction/erratum notice (table formatting only) for the 2019 De Boer MDD study; contains no evidentiary content."
+  },
+  {
+   "pmid": "41766581",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of seltorexant repurposing for insomnia; secondary source, no new primary data beyond trials already cited."
+  },
+  {
+   "pmid": "34791262",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Editorial/commentary on the Savitz Phase 2b study; opinion piece, not primary evidence."
+  },
+  {
+   "pmid": "39791866",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review ('Seltorexant for major depressive disorder'); secondary source, not primary evidence."
+  },
+  {
+   "pmid": "25423562",
+   "used": false,
+   "access": "title_only",
+   "reason": "2015 review of Phase II insomnia therapies; secondary and predates the pivotal seltorexant datasets."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-PG-G1",
+  "title": "Definition coherence: ACUTE_PATTERN prevalence, PPW-strict vs RES",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "docs/HANDOFF-2026-09-25.md#T3 (WP-5)",
+    "sha": "3812159"
+  },
+  "hypothesis_under_test": "The persistent stratum should show the acute dechallenge pattern (removal improved / reinstatement worsened) less often than users whose akathisia resolved after stopping.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "pattern": [
+        "ACUTE_PATTERN"
+      ]
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "expected_direction": "less",
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25
+  }
+}

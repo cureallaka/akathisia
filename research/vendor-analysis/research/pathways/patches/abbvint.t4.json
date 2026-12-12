@@ -1,0 +1,125 @@
+{
+ "patch_version": "1.0",
+ "compound": "Fosigotifator (ABBV-CLS-7262) Intermediate 11",
+ "revise": [
+  {
+   "target": "e3",
+   "field": "evidence.notes",
+   "from": null,
+   "to": "Fosigotifator (compound 26) is a solubility-enhancing phosphate prodrug of an active eIF2B activator (compound 9). Cleaving phosphatase and in-vivo prodrug->active-moiety conversion kinetics were NOT independently retrievable; only the discovery paper supports the conversion, so confidence in the 'via' is reduced though the edge itself is retained.",
+   "reason": "Restates the earlier patch intent that did not fit evidence.citations (which was prose). The citation content is unchanged (PMID:42153306); the flag about unverified phosphatase/kinetics belongs in notes.",
+   "citations": [
+    {
+     "id": "PMID:42153306",
+     "title": "Discovery of Fosigotifator, a Potent eIF2B Activator With Desired Properties for Human Studies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e15",
+   "field": "evidence.grade",
+   "from": "E1",
+   "to": "E6",
+   "reason": "The earlier patch tried to put prose into evidence. Restated as a valid field change: there is no retrievable primary publication establishing either ALS efficacy or a definitive ALS efficacy failure for ABBV-CLS-7262. The only documented reality is a clinical-trial attempt (randomized Phase 1b NCT04948645, safety/PK focus), which does not support a graded treats-efficacy claim. Downgraded to inferred.",
+   "citations": []
+  },
+  {
+   "target": "e15",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Consistent with the E6 downgrade; the treats edge now represents a documented investigational ATTEMPT, not demonstrated or refuted efficacy.",
+   "citations": []
+  },
+  {
+   "target": "e15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:40870005",
+     "title": "Dual Nature of Mitochondrial Integrated Stress Response: Molecular Switches From Protection to Pathology",
+     "year": 2025
+    }
+   ],
+   "to": [],
+   "reason": "The prior citation was a review (not primary evidence) and did not substantiate an ALS efficacy outcome. Removed; E6+inferred+notes is a valid empty-citation edge.",
+   "citations": []
+  },
+  {
+   "target": "e15",
+   "field": "notes",
+   "from": "Documents the ATTEMPTED indication, not proven efficacy: ABBV-CLS-7262 (and the related eIF2B activator DNL343) are reported to have failed in ALS trials (~2025); this edge should be read as a null/negative clinical result.",
+   "to": "Represents a documented investigational ATTEMPT only: ABBV-CLS-7262 reached a randomized, placebo-controlled Phase 1b in ALS (NCT04948645; safety/PK endpoints). No retrievable primary publication confirms either benefit or a definitive efficacy failure, so the edge is E6/inferred and must not be read as demonstrated efficacy.",
+   "reason": "Aligns the notes with the E6/inferred downgrade and removes the unsubstantiated 'failed ~2025' claim flagged in the second pass.",
+   "citations": []
+  }
+ ],
+ "retract": [
+  {
+   "target": "p15",
+   "reason": "Schema violation: source node pn_isrib (and hidden_members pn_2bact, pn_dnl343) were never created as nodes. The exemplar relationship of the class is already carried by p1 (act9 -> pn_eif2b_class), so this edge is redundant as well as invalid.",
+   "citations": []
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "p3",
+   "e16"
+  ],
+  "secondary": [
+   "e1",
+   "e2",
+   "e10",
+   "e11",
+   "e14",
+   "e15",
+   "p1",
+   "p2",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p13",
+   "e19"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e14",
+    "p5",
+    "p13",
+    "p12"
+   ],
+   "resolution": "Opposite effects on cognition. The dominant acute/subchronic effect of eIF2B activation is pro-cognitive (e14 hippo->cognition +1 E3; p5 BDNF->cognition +1 E3; p13 cognition->AD treats +1 E3). p12 (ATF4->cognition worsens -1 E3) is a context- and cell-type-restricted paradox (excessive/chronic ATF4 suppression in GABAergic neurons impairing consolidation). Resolved by keeping p12 as a disjoint minor feedback branch with condition.applies_when='excessive/chronic ATF4 suppression in GABAergic neurons; cell-type- and context-dependent', so it does not contradict the primary pro-cognitive path; no sign changes."
+  },
+  {
+   "edges": [
+    "p9",
+    "p10"
+   ],
+   "resolution": "Not a true sign conflict (distinct phenotype nodes) but a directional tension within neuropsychiatry: eIF2B activation is antidepressant-like (p9 ameliorates mood, -1 E3) yet may enhance reward/VTA glutamatergic plasticity (p10 worsens reward, +1 E3, addiction-plasticity liability). Kept as two parallel honestly-graded branches on different nodes; p9 secondary, p10 minor. No sign change needed."
+  },
+  {
+   "edges": [
+    "e7",
+    "e21"
+   ],
+   "resolution": "Consistent, not contradictory: e7 (eIF2B upstream_inhibits ISR, -1) and overflow e21 (ISR upstream_activates apoptosis, +1) compose to a net anti-apoptotic effect of eIF2B activation, matching the neuroprotective phenotype. No change; both retained (e7 primary, e21 minor)."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

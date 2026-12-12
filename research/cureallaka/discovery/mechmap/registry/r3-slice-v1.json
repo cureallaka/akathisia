@@ -1,0 +1,339 @@
+{
+  "schema": "mechmap/r3-slice/v1",
+  "spec": "SPEC.md §5.1 R3, §5.4 and §17 (v1.5); registry/review-p2d-2026-10-06.json P2D-D6",
+  "status": "DRAFT (P3a)",
+  "slice": "D2-MSN: dopamine D2 receptor blockade and partial agonism, the indirect-pathway medium spiny neurons, and the basal-ganglia and monoamine circuits they drive, in acute exposure, chronic exposure and withdrawal; with adenosine A2A signalling, which opposes D2 signalling in the same neurons",
+  "questions_for_P5x": [
+    "Q1: which paths lead from D2 antagonism or partial agonism to the bridge constructs, and through which cell-population and circuit variables",
+    "Q2: which adaptations under chronic D2 blockade lie on those paths, and what is reported about their reversal after the drug is stopped",
+    "Q3: where do paths from A2A signalling meet the Q1 paths, and with which sign"
+  ],
+  "selection": {
+    "host": "eutils.ncbi.nlm.nih.gov (esearch, sort=relevance; efetch for records)",
+    "queries": {
+      "QA_circuit": {
+        "cap": 250,
+        "term": "(\"Dopamine D2 Receptor Antagonists\"[Mesh] OR \"Receptors, Dopamine D2\"[Mesh] OR haloperidol[tiab] OR raclopride[tiab] OR eticlopride[tiab] OR sulpiride[tiab] OR aripiprazole[tiab] OR risperidone[tiab] OR olanzapine[tiab]) AND (\"Corpus Striatum\"[Mesh] OR \"Nucleus Accumbens\"[Mesh] OR \"Globus Pallidus\"[Mesh] OR \"Subthalamic Nucleus\"[Mesh] OR \"Substantia Nigra\"[Mesh] OR \"Ventral Tegmental Area\"[Mesh] OR \"Habenula\"[Mesh] OR \"medium spiny\"[tiab] OR \"spiny projection\"[tiab] OR \"indirect pathway\"[tiab] OR striatopallidal[tiab]) AND (firing[tiab] OR excitab*[tiab] OR \"Proto-Oncogene Proteins c-fos\"[Mesh] OR \"c-fos\"[tiab] OR release[tiab] OR microdialysis[tiab] OR \"Motor Activity\"[Mesh] OR locomot*[tiab] OR catalep*[tiab]) AND hasabstract AND English[lang] NOT Review[pt]"
+      },
+      "QB_adaptation": {
+        "cap": 100,
+        "term": "(\"Dopamine D2 Receptor Antagonists\"[Mesh] OR \"Receptors, Dopamine D2\"[Mesh] OR haloperidol[tiab] OR raclopride[tiab] OR eticlopride[tiab] OR sulpiride[tiab] OR aripiprazole[tiab] OR risperidone[tiab] OR olanzapine[tiab]) AND (chronic[tiab] OR repeated[tiab] OR subchronic[tiab] OR \"long-term\"[tiab]) AND (supersensitiv*[tiab] OR upregulat*[tiab] OR up-regulat*[tiab] OR \"receptor density\"[tiab] OR \"binding sites\"[tiab] OR withdrawal[tiab] OR discontinu*[tiab] OR \"vacuous chewing\"[tiab]) AND hasabstract AND English[lang] NOT Review[pt]"
+      },
+      "QC_a2a": {
+        "cap": 50,
+        "term": "(\"Receptor, Adenosine A2A\"[Mesh] OR \"Adenosine A2 Receptor Antagonists\"[Mesh] OR istradefylline[tiab] OR CGS21680[tiab] OR SCH58261[tiab] OR \"A2A receptor\"[tiab]) AND (\"Corpus Striatum\"[Mesh] OR \"Nucleus Accumbens\"[Mesh] OR \"Globus Pallidus\"[Mesh] OR \"medium spiny\"[tiab] OR \"indirect pathway\"[tiab] OR striatopallidal[tiab]) AND (firing[tiab] OR excitab*[tiab] OR \"c-fos\"[tiab] OR release[tiab] OR \"Motor Activity\"[Mesh] OR locomot*[tiab] OR catalep*[tiab]) AND hasabstract AND English[lang] NOT Review[pt]"
+      }
+    },
+    "order": "each query's PMIDs in esearch relevance order, taken up to its cap before routing; duplicates kept once, first query wins",
+    "routing": "every selected PMID is routed (P2 brief P4); C-routed papers are dropped and counted, never read",
+    "record": "runs/P3A/r3/selection.json: per query the PMID list in order, its retrieval date, and the routing outcome"
+  },
+  "extractor": {
+    "model": "openai/gpt-6.1-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "max_tokens": 16000,
+    "seed": 20261051,
+    "temperature": "not sent",
+    "provider": "as seats-v1.json for this model (OpenAI only, no fallbacks)",
+    "served_check": "as the arbiter seat (amendment-1 cache pricing)",
+    "prompt": "prompts/r3-extract-v1.txt",
+    "input": "title and abstract of one paper per call",
+    "retries": "one retry on a transport or parse failure; then EXTRACTION_FAILED, counted",
+    "rule": "the extractor reads; it never assigns an identifier"
+  },
+  "resolution": {
+    "rule": "code maps each mention to an id; a mention that does not map is quarantined UNRESOLVED and never guessed",
+    "proteins_and_families": "the P2 resolver (seeds-v1 names, UniProt names under va-v4's name guard, FamPlex names)",
+    "small_molecules": "r2-admission-v1.json's list, by ChEBI name and synonyms after normalisation",
+    "drugs": "the 56 A-seed drugs of runs/P0/engagement/drugs.json, by ChEMBL preferred name and synonyms",
+    "regions": [
+      {
+        "label": "dorsal striatum",
+        "id": "UBERON:0005382",
+        "names": [
+          "dorsal striatum",
+          "DS"
+        ]
+      },
+      {
+        "label": "caudate-putamen",
+        "id": "UBERON:0005383",
+        "names": [
+          "caudate-putamen",
+          "caudate putamen",
+          "CPu"
+        ]
+      },
+      {
+        "label": "striatum",
+        "id": "UBERON:0002435",
+        "names": [
+          "striatum",
+          "corpus striatum",
+          "neostriatum"
+        ]
+      },
+      {
+        "label": "caudate nucleus",
+        "id": "UBERON:0001873",
+        "names": [
+          "caudate nucleus",
+          "caudate"
+        ]
+      },
+      {
+        "label": "putamen",
+        "id": "UBERON:0001874",
+        "names": [
+          "putamen"
+        ]
+      },
+      {
+        "label": "nucleus accumbens",
+        "id": "UBERON:0001882",
+        "names": [
+          "nucleus accumbens",
+          "NAc",
+          "accumbens",
+          "ventral striatum"
+        ]
+      },
+      {
+        "label": "core of nucleus accumbens",
+        "id": "UBERON:0012170",
+        "names": [
+          "nucleus accumbens core",
+          "accumbens core",
+          "NAc core"
+        ]
+      },
+      {
+        "label": "shell of nucleus accumbens",
+        "id": "UBERON:0012171",
+        "names": [
+          "nucleus accumbens shell",
+          "accumbens shell",
+          "NAc shell"
+        ]
+      },
+      {
+        "label": "lateral globus pallidus",
+        "id": "UBERON:0002476",
+        "names": [
+          "external globus pallidus",
+          "globus pallidus externus",
+          "GPe",
+          "lateral globus pallidus",
+          "globus pallidus"
+        ]
+      },
+      {
+        "label": "medial globus pallidus",
+        "id": "UBERON:0002477",
+        "names": [
+          "internal globus pallidus",
+          "globus pallidus internus",
+          "GPi",
+          "entopeduncular nucleus",
+          "medial globus pallidus"
+        ]
+      },
+      {
+        "label": "subthalamic nucleus",
+        "id": "UBERON:0001906",
+        "names": [
+          "subthalamic nucleus",
+          "STN"
+        ]
+      },
+      {
+        "label": "substantia nigra pars reticulata",
+        "id": "UBERON:0001966",
+        "names": [
+          "substantia nigra pars reticulata",
+          "SNr"
+        ]
+      },
+      {
+        "label": "substantia nigra pars compacta",
+        "id": "UBERON:0001965",
+        "names": [
+          "substantia nigra pars compacta",
+          "SNc"
+        ]
+      },
+      {
+        "label": "ventral tegmental area",
+        "id": "UBERON:0002691",
+        "names": [
+          "ventral tegmental area",
+          "VTA"
+        ]
+      },
+      {
+        "label": "dorsal plus ventral thalamus",
+        "id": "UBERON:0001897",
+        "names": [
+          "thalamus"
+        ]
+      },
+      {
+        "label": "lateral habenular nucleus",
+        "id": "UBERON:0001941",
+        "names": [
+          "lateral habenula",
+          "lateral habenular nucleus",
+          "LHb"
+        ]
+      },
+      {
+        "label": "locus ceruleus",
+        "id": "UBERON:0002148",
+        "names": [
+          "locus coeruleus",
+          "locus ceruleus",
+          "LC"
+        ]
+      },
+      {
+        "label": "dorsal raphe nucleus",
+        "id": "UBERON:0002043",
+        "names": [
+          "dorsal raphe nucleus",
+          "dorsal raphe",
+          "DRN"
+        ]
+      },
+      {
+        "label": "primary motor cortex",
+        "id": "UBERON:0001384",
+        "names": [
+          "primary motor cortex",
+          "motor cortex",
+          "M1 cortex"
+        ]
+      },
+      {
+        "label": "premotor cortex",
+        "id": "UBERON:0016634",
+        "names": [
+          "premotor cortex"
+        ]
+      },
+      {
+        "label": "cingulate cortex",
+        "id": "UBERON:0003027",
+        "names": [
+          "cingulate cortex",
+          "anterior cingulate cortex",
+          "cingulate"
+        ]
+      },
+      {
+        "label": "ventral pallidum",
+        "id": "UBERON:0002778",
+        "names": [
+          "ventral pallidum",
+          "VP"
+        ]
+      },
+      {
+        "label": "olfactory tubercle",
+        "id": "UBERON:0001883",
+        "names": [
+          "olfactory tubercle"
+        ]
+      }
+    ],
+    "cell_populations": [
+      {
+        "label": "indirect pathway medium spiny neuron",
+        "id": "CL:4023029",
+        "names": [
+          "indirect pathway medium spiny neuron",
+          "iMSN",
+          "D2-MSN",
+          "D2 MSN",
+          "D2 medium spiny neuron",
+          "striatopallidal neuron",
+          "indirect-pathway MSN",
+          "D2-SPN",
+          "iSPN"
+        ]
+      },
+      {
+        "label": "direct pathway medium spiny neuron",
+        "id": "CL:4023026",
+        "names": [
+          "direct pathway medium spiny neuron",
+          "dMSN",
+          "D1-MSN",
+          "D1 MSN",
+          "D1 medium spiny neuron",
+          "striatonigral neuron",
+          "direct-pathway MSN",
+          "D1-SPN",
+          "dSPN"
+        ]
+      },
+      {
+        "label": "medium spiny neuron",
+        "id": "CL:1001474",
+        "names": [
+          "medium spiny neuron",
+          "MSN",
+          "spiny projection neuron",
+          "SPN",
+          "striatal projection neuron"
+        ]
+      },
+      {
+        "label": "nucleus accumbens shell and olfactory tubercle D2 medium spiny neuron",
+        "id": "CL:4030052",
+        "names": [
+          "accumbens shell D2 neuron",
+          "NAc shell D2-MSN"
+        ]
+      },
+      {
+        "label": "dopaminergic neuron",
+        "id": "CL:0000700",
+        "names": [
+          "dopaminergic neuron",
+          "dopamine neuron",
+          "DA neuron"
+        ]
+      },
+      {
+        "label": "A10 dopaminergic neuron",
+        "id": "CL:4072007",
+        "names": [
+          "A10 dopaminergic neuron",
+          "VTA dopamine neuron"
+        ]
+      },
+      {
+        "label": "A9 dopaminergic neuron",
+        "id": "CL:4072006",
+        "names": [
+          "A9 dopaminergic neuron",
+          "nigral dopamine neuron",
+          "SNc dopamine neuron"
+        ]
+      }
+    ],
+    "names_rule": "case-insensitive whole-word match; a name matching two ids is AMBIGUOUS",
+    "ids_checked": "each label read from OLS4 (exact label) on 2026-10-06; P3a re-checks every row",
+    "variables": "a mention with a measure becomes var:<entity>|<place>|<measure>: the entity is the molecule or the cell population, the place the region or cell population named with it (a cell population may be its own place); measures: level, activity, firing_rate, expression, density, release, occupancy",
+    "readouts": "a behaviour measure maps to a construct only through registry/r3-readouts-v1.json phrases the readout-review panel CLEARED; an unmapped measure goes to the gap register"
+  },
+  "gate": "gate-v2.json R3 clearance (both judges SUPPORTED), prompt v5, TEXT = the title and abstract, after the extractor's quote passes the quote rule against them",
+  "caps_usd": {
+    "extraction": 15,
+    "r3_judging": 15,
+    "readout_review": 1,
+    "r3_specificity_diagnostic": 1
+  }
+}

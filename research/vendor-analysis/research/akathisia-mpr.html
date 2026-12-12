@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akathisia · Mechanistic Prior Rank (MPR) v1</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0e0e0b;--panel:#161613;--ink:#ecece6;--ink2:#c3c2b7;--muted:#aaa99e;--line:#3b3b32;--chip:#22221c;--accent:#66cce1;--warn:#fabf42;--harm:#f28c8c;--ben:#63cba4;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f7f7f5;--panel:#fff;--ink:#1a1a18;--ink2:#52514e;--muted:#62625b;--line:#d1d1c8;--chip:#f0f0ec;--accent:#086d83;--warn:#835900;--harm:#b32626;--ben:#136b48;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}button,select,input{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:7px;min-height:34px;padding:4px 10px}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;font-weight:650;margin:0}.sub,.muted{color:var(--muted);font-size:12px}
+.hyp{border:1px solid var(--warn);color:var(--warn);border-radius:9px;padding:9px 12px;margin:10px 18px 0;font-size:12.5px;max-width:1500px}
+.note{border:1px dashed var(--line);border-radius:9px;padding:8px 12px;margin:8px 18px 0;font-size:12px;color:var(--ink2);max-width:1500px}
+main{padding:12px 18px 40px;max-width:1720px;margin:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--panel);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);z-index:2;cursor:pointer}
+tbody tr:hover td{background:rgba(255,255,255,.04)}
+.tag{display:inline-block;font-size:10.5px;line-height:17px;padding:0 7px;border-radius:99px;border:1px solid var(--line);background:var(--chip);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.raises{color:var(--harm);border-color:var(--harm)} .tag.lowers{color:var(--ben);border-color:var(--ben)}
+.tag.strong{font-weight:700;background:rgba(242,140,140,.12)} .tag.mixed{color:var(--warn);border-color:var(--warn)}
+.tag.nocall{color:var(--muted)} .eng{font-size:10px;color:var(--muted);margin-right:3px}
+details{margin-top:3px}summary{cursor:pointer;color:var(--accent);font-size:11.5px}
+.dl{font-size:11px;color:var(--ink2);max-width:560px;white-space:normal}
+.gr{color:var(--muted);font-size:10px}
+.xt{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 14px}
+.xt h2{font-size:13px;margin:0 0 6px}
+footer{color:var(--muted);font-size:11.5px;margin:16px 18px 0;max-width:1500px}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <h1>Akathisia <span class="sub">· Mechanistic Prior Rank (MPR) v1 · RULES.md v2</span></h1>
+  <div class="sub" id="hdr"></div>
+  <div style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="hyp"><b>MECHANISTIC PRIOR — HYPOTHESIS LANE. NOT EVIDENCE OF CLINICAL RISK. NOT TREATMENT GUIDANCE.</b>
+This page applies three akathisia mechanism models (Stahl–Loonen 2011; cleanslate gate-imbalance REPORT-v8; lab Delivered-Signal REPORT-v3-39) as deterministic engines to each compound's banked pharmacology graph. Outputs are model-based priors with full inference chains — they are NOT incidence, NOT observed events, and never merged with the v3 evidence rank (separate lanes, no netting). Zero routes means <b>no route found; unknown — not safe</b>.</div>
+<div class="note" id="cal"></div>
+<div class="note">V3 coverage below uses the historical 119-record review. Benefit, harm and assessed tolerability remain separate. Repeated filter views count each cluster ID once; clusters are not independent studies. Each timing link opens that compound in a matching population and provenance view.</div>
+<main>
+  <div class="tools">
+    <label>Direction <select id="fDir"><option value="">All</option><option>RAISES-STRONG</option><option>RAISES</option><option>MIXED (conflict shown, not netted)</option><option>LOWERS</option><option>NO-CALL (conditions not met)</option><option>NO-ROUTE</option></select></label>
+    <input id="q" type="search" placeholder="Filter compounds…" style="width:240px">
+  </div>
+  <div style="overflow:auto;max-height:calc(100vh - 260px)"><table id="t">
+    <thead><tr><th data-k="name">Compound</th><th data-k="ladder">MPR direction (union)</th><th>Engine L · delivered-signal</th><th>Engine C · gate-imbalance</th><th>Engine S · state-inversion</th><th>V3 evidence coverage</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <details class="xt"><summary>Cross-record tensions (curated ⏻ layer from the rank lineage) · <span id="xtN"></span></summary><div id="xt"></div></details>
+</main>
+<footer id="foot"></footer>
+<script src="akathisia-mpr-data.js"></script>
+<script>
+'use strict';
+const R = window.MPR_DATA, $ = s => document.querySelector(s);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = l => /RAISES-STRONG/.test(l) ? 'raises strong' : /RAISES/.test(l) ? 'raises' : /MIXED/.test(l) ? 'mixed' : /LOWERS/.test(l) ? 'lowers' : 'nocall';
+$('#hdr').textContent = `${Object.keys(R.results).length} compounds · generated ${String(R.generated).slice(0,16).replace('T',' ')} UTC`;
+$('#cal').innerHTML = `<b>Calibration (pre-registered, RULES.md §5/§9):</b> ${esc(R.calibration.summary)} — in-sample ρ is a fidelity check, not discovery; the engine separates the ordering's top and bottom exactly, cannot resolve the middle three (matching the lab model's own scope claim). Cariprazine/ARI-BRE and the B6 no-route case are displayed known misses.`;
+function chip(r){ if(!r) return ''; const c = r.direction==='raises'?'raises':r.direction==='lowers'?'lowers':r.direction==='mixed'?'mixed':'nocall';
+  return `<span class="tag ${c}"><span class="eng">${r.engine}</span>${esc(r.rule)}</span>`; }
+function engCell(e){
+  if(!e.routes.length) return '<span class="muted">—</span>';
+  const open = e.routes.filter(r=>r.direction!=='no_call');
+  const head = open.length?open:e.routes;
+  return head.map(r=>`<div>${chip({...r, engine:e.engine})} <span class="dl">${esc((r.detail||'').slice(0,180))}${(r.detail||'').length>180?'…':''}${r.caveats&&r.caveats.length?' <span class="gr">['+esc(r.caveats.join('; '))+']</span>':''}</span></div>`).join('')
+    + (e.routes.length>head.length?`<details><summary>${e.routes.length-head.length} more no-call route(s)</summary>${e.routes.filter(r=>r.direction==='no_call').map(r=>`<div>${chip({...r, engine:e.engine})} <span class="dl">${esc((r.detail||'').slice(0,160))}</span></div>`).join('')}</details>`:'')
+    + (e.annotations&&e.annotations.length?`<div class="gr">${esc(e.annotations.join(' · '))}</div>`:'');
+}
+let sortK='ladder', asc=true;
+const ORD={'RAISES-STRONG':0,'RAISES':1,'MIXED (conflict shown, not netted)':2,'LOWERS':3,'NO-CALL (conditions not met)':4,'NO-ROUTE':5};
+const COVERAGE_AXES = {benefit:'Benefit',harm:'Harm',tolerability:'Assessed tolerability'};
+const COVERAGE_TIMING = {acute:'Acute',tardive:'Tardive',withdrawal:'Withdrawal',chronic_persistent:'Chronic / persistent',unspecified:'Unspecified timing'};
+function coverageHTML(id) {
+  if (!R.v3CoverageStatus?.available) return '<span class="muted">V3 coverage unavailable; not a zero-evidence result.</span>';
+  if (!Object.hasOwn(R.v3Coverage || {}, id)) return '<span class="muted">Outside the historical v3 review; not assessed.</span>';
+  const detail = R.v3CoverageDetails?.[id];
+  if (!detail) return '<span class="muted">Coverage detail unavailable; inspect the v3 evidence page.</span>';
+  if (R.v3Coverage[id] === 0) return '<span class="muted">0 eligible clusters across v3 views; unknown.</span>';
+  return Object.entries(COVERAGE_AXES).filter(([axis]) => detail.axes[axis] > 0).map(([axis,label]) =>
+    `<div><b>${label}: ${detail.axes[axis]}</b> unique cluster(s)</div>` + detail.groups.filter(g => g.axis === axis).map(g => {
+      const mode = g.provenance === 'direct' ? 'direct' : 'all';
+      const provenance = g.provenance === 'direct' ? 'direct named agent' : 'borrowed component / class';
+      const links = Object.entries(g.timings).map(([state,n]) => {
+        const url = 'akathisia-rank.html?record=' + encodeURIComponent(id) + '#' + [state,g.domain,mode,axis].join('.');
+        const title = g.provenance === 'direct' ? 'Open direct named-agent evidence' : 'Open direct + component/class view; borrowed evidence is labeled separately';
+        return `<a href="${esc(url)}" title="${esc(title)}">${esc(COVERAGE_TIMING[state] || state)} (${n})</a>`;
+      }).join(' · ');
+      return `<div class="gr">${esc(g.domain)} · ${provenance} · ${links}</div>`;
+    }).join('')
+  ).join('');
+}
+function rows(){ const q=($('#q').value||'').toLowerCase(), fd=$('#fDir').value;
+  return Object.values(R.results).filter(x=>(!fd||x.ladder===fd)&&(!q||`${x.id} ${R.meta[x.id]?.name||''}`.toLowerCase().includes(q)))
+   .sort((a,b)=> sortK==='name' ? (R.meta[a.id]?.name||a.id).localeCompare(R.meta[b.id]?.name||b.id)*(asc?1:-1)
+     : sortK==='ladder' ? ((ORD[a.ladder]??9)-(ORD[b.ladder]??9))*(asc?1:-1) : 0);
+}
+function render(){
+  $('#tb').innerHTML = rows().map(x=>{ const m=R.meta[x.id]||{};
+    return `<tr><td>${esc(m.name||x.id)}<div class="gr">${esc((m.families||[]).join(' · '))}</div></td>
+    <td><span class="tag ${cls(x.ladder)}">${esc(x.ladder)}</span></td>
+    <td>${engCell(x.engines.L)}</td><td>${engCell(x.engines.C)}</td><td>${engCell(x.engines.S)}</td>
+    <td>${coverageHTML(x.id)}<div class="gr"><a href="akathisia-v2.html#${encodeURIComponent(x.id)}">Evidence record</a></div></td></tr>`;
+  }).join('');
+}
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k; asc = sortK===k?!asc:k==='name'; sortK=k; render();});
+$('#q').oninput=render; $('#fDir').onchange=render;
+$('#xtN').textContent=(R.crosstensions||[]).length+' entries';
+$('#xt').innerHTML=(R.crosstensions||[]).map(t=>`<div style="margin:6px 0"><b>${esc(t.id||'')}</b> — ${esc(t.note||JSON.stringify(t).slice(0,300))}</div>`).join('')||'<span class="muted">None supplied.</span>';
+$('#foot').textContent='MPR is corpus-side, deterministic (tools/engines.mjs), zero OpenEvidence asks. Sources: RULES.md §2 (all three arms read-only, cited by file+section). No model output was written by an agent; every number is computed. The v3 evidence-rank page is untouched.';
+// the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it
+$('#thm').onclick=()=>vaSetTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+render();
+</script>
+</body>
+</html>

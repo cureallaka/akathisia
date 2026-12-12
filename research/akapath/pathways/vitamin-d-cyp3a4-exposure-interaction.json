@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "vitamin-d-cyp3a4-exposure-interaction",
+  "canonical_name": "Vitamin D repletion as a VDR-driven CYP3A4 induction channel altering antipsychotic exposure",
+  "aliases": [
+    "VDR-CYP3A4 channel",
+    "vitamin D repletion exposure shift",
+    "25(OH)D-CYP3A4 interaction",
+    "vitamin D pharmacokinetic arm"
+  ],
+  "one_line": "VDR is a xenobiotic-sensing receptor that transcriptionally induces CYP3A4, so vitamin D deficiency and repletion shift antipsychotic exposure bidirectionally over weeks-months, creating exposure-creep and delayed-unmasking windows invisible to dose-based reasoning.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "hpa_endocrine"
+  ],
+  "circuit_loci": [
+    "systemic_peripheral",
+    "blood_brain_barrier",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "VDR",
+      "name": "Vitamin D receptor",
+      "kind": "receptor",
+      "direction": "agonist",
+      "confidence": 0.5,
+      "note": "Repletion is the intervention whose pharmacokinetic consequence this record tracks; agonist denotes the repletion direction."
+    },
+    {
+      "symbol": "CYP3A4",
+      "name": "Cytochrome P450 3A4",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "VDR-responsive expression; the helpful direction is awareness and monitoring of its activity, not a fixed direction."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "The occupancy consequence of the exposure shift."
+    }
+  ],
+  "mechanism": {
+    "molecular": "The vitamin D receptor binds vitamin D response elements in the CYP3A4 promoter and induces its expression in intestine and liver; in a deficient patient CYP3A4 capacity is lower (raising exposure of 3A4-cleared antipsychotics), and repletion raises CYP3A4 expression over 4-12 weeks (lowering exposure).",
+    "cellular": "Enterocyte and hepatocyte CYP3A4 expression tracks the 25(OH)D pool with a lag set by transcription and enzyme half-life; the exposure change is graded, delayed and invisible without level monitoring.",
+    "circuit": "Not a circuit mechanism: the output is a D2 occupancy shift - exposure rise in deficiency (acute-akathisia risk) and exposure fall after repletion (potential unmasking of supersensitivity or loss of sedative masking in vulnerable windows).",
+    "symptom": "Deficiency-driven exposure creep presents as unexplained acute akathisia on stable doses; repletion-driven exposure fall presents as delayed restlessness emerging weeks after starting vitamin D, easily misattributed to the supplement or to illness.",
+    "chain": [
+      "Vitamin D status shifts (deficiency develops, or repletion begins)",
+      "VDR-driven CYP3A4 expression changes with a 4-12 week lag",
+      "Exposure of 3A4-cleared antipsychotics shifts in the opposite direction",
+      "D2 occupancy rises (deficiency) or falls (repletion)",
+      "Acute akathisia risk rises in deficiency; unmasking risk rises after repletion",
+      "Misattribution follows unless the vitamin D-CYP3A4 channel is audited"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "unclear",
+    "onset_estimate": "4-12 weeks for the exposure shift after a 25(OH)D pool change",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Human in-vivo evidence that vitamin D repletion materially induces CYP3A4 is limited and inconsistent; the resulting exposure shifts may be within bioequivalence noise for most agents; the record's value may be limited to level-monitored patients on high-exposure-sensitivity drugs."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Deficiency-driven CYP3A4 suppression is one of the silent exposure-creep channels behind acute-on-stable-dose akathisia; auditing it prevents dose escalation and guides paced repletion.",
+      "caveat": "Effect size in humans is uncertain; applies to 3A4-cleared agents."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Repletion-induced exposure fall can unmask tardive akathisia weeks later; anticipating the window allows level monitoring and pacing rather than misattributed escalation.",
+      "caveat": "The value is anticipation of harm, not relief."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Repletion timed during a taper stacks an exposure fall onto the taper, deepening the unmasking window; sequencing repletion away from the taper window is the actionable output.",
+      "caveat": "Timing guidance is speculative; no data on optimal sequencing."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "In chronic states the record functions as an exposure-attribution audit: unexplained severity fluctuations tracking vitamin D status or supplementation changes become explainable.",
+      "caveat": "Only meaningful with level monitoring or high-suspicion contexts."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Antipsychotic level monitoring around vitamin D repletion",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Descriptive: trough levels before repletion and at 6-12 weeks."
+    },
+    {
+      "name": "Paced repletion (avoiding large rapid 25(OH)D swings during vulnerable windows)",
+      "kind": "nutrient",
+      "availability": "otc_supplement",
+      "notes": "Descriptive: pacing logic, not a dose recommendation."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Rapid repletion during a taper or in a supersensitivity-dominated patient could deepen an unmasking window",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "mitigation": "Sequence repletion away from active tapers; monitor levels."
+    },
+    {
+      "risk": "Vitamin D toxicity from aggressive supplementation",
+      "severity": "low",
+      "phenotypes": [
+        "chronic"
+      ],
+      "mitigation": "Target measured 25(OH)D sufficiency, not supraphysiological levels."
+    }
+  ],
+  "contraindications": [
+    "Hypercalcaemia",
+    "Granulomatous disease (unregulated 1-alpha-hydroxylation)"
+  ],
+  "interactions": [
+    {
+      "slug": "vitamin-d-vdr-repletion",
+      "type": "downstream_of",
+      "note": "The repletion record is the upstream intervention; this record tracks its pharmacokinetic consequence.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "vitamin-d-repletion-latency-window",
+      "type": "shares_target",
+      "note": "Both records govern expectation-setting and timing around the 25(OH)D pool change.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "same_final_common_path",
+      "note": "One more exposure-shift channel for the cytochrome-interaction attribution review.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "compensates_for",
+      "note": "Occupancy-window reasoning plus level monitoring absorbs the exposure shift safely.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "clearance-decline-exposure-creep",
+      "type": "same_final_common_path",
+      "note": "Parallel silent clearance channels producing exposure creep.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "25-hydroxyvitamin D",
+    "4-beta-hydroxycholesterol (CYP3A4 activity marker)",
+    "antipsychotic trough levels",
+    "calcium (safety)"
+  ],
+  "testable_predictions": [
+    "Vitamin D repletion to sufficiency in deficient patients will raise 4-beta-hydroxycholesterol and lower parent antipsychotic trough levels with a 4-12 week lag.",
+    "Akathisia emergence in level-monitored patients will cluster within 12 weeks of repletion initiation more often than chance.",
+    "Patients deficient at antipsychotic initiation will show higher early trough levels and higher acute-akathisia incidence than replete patients."
+  ],
+  "open_questions": [
+    "What is the true effect size of repletion-induced CYP3A4 induction in vivo?",
+    "Do all 3A4-cleared antipsychotics shift equally (intestinal vs hepatic CYP3A4)?",
+    "Is there a 25(OH)D threshold below which CYP3A4 capacity falls measurably?"
+  ],
+  "differential_notes": "All four ratings are modest and positive because the record is an attribution-and-timing audit rather than a treatment: acute positive via exposure-creep correction, tardive and withdrawal positive via anticipation of repletion-induced unmasking, chronic positive via attribution hygiene. Confidence is capped by the thin human in-vivo evidence.",
+  "evidence": [
+    {
+      "tier": "in_vitro",
+      "claim": "The vitamin D receptor transactivates the CYP3A4 promoter through vitamin D response elements in intestinal and hepatic models.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Molecular literature on VDR-mediated CYP3A4 transactivation",
+          "source_note": "mechanistic inference from VDR-xenobiotic receptor literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.262Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Vitamin D supplementation has been reported to increase CYP3A4 activity markers in human studies, though effect sizes are modest and inconsistent.",
+      "direction": "supports",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Human studies of vitamin D supplementation and CYP3A4 activity markers",
+          "source_note": "small human pharmacokinetic literature; effect size uncertain",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.262Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T16:27:18.858Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "endocrine-metabolic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T16:27:18.859Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_vitamin_d_cyp3a4_exposure_interaction",
+  "scores": {
+    "breadth_score": 10.9,
+    "confidence": 0.3,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 7.8,
+    "translational_readiness": 0.4,
+    "discovery_value": 7.4,
+    "breadth": 0,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+1 C+1 | POS=4 NEG=0 breadth=0 raw=4x1=4 breadth_score=10.9 conf=0.3 evid=0.05(mechanistic_inference) contra=0 => composite=7.8 translational=0.4 discovery=7.4"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "patch_version": "1.0",
+ "compound": "L-Serine",
+ "revise": [
+  {
+   "target": "e_shmt",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E6",
+   "reason": "The only cited source ('Serine and one-carbon metabolism in cancer') is a review and could not be verified by ID/exact title; a review cannot ground an E4 edge and no primary enzymology paper for the mammalian SHMT1/2 serine<->glycine interconversion could be confidently identified. The reaction is established textbook biochemistry, so the edge is retained as inference rather than retracted.",
+   "citations": []
+  },
+  {
+   "target": "e_shmt",
+   "field": "evidence.inferred",
+   "from": false,
+   "to": true,
+   "reason": "Downgraded to inference because no verifiable primary source supports the specific edge; E6 requires inferred:true with empty citations (XOR rule).",
+   "citations": []
+  },
+  {
+   "target": "e_shmt",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Serine and one-carbon metabolism in cancer",
+     "year": 2016
+    }
+   ],
+   "to": [],
+   "reason": "Removed the unverifiable review citation; with grade E6/inferred:true the citation list must be empty and the basis is explained in notes.",
+   "citations": []
+  },
+  {
+   "target": "e_shmt",
+   "field": "notes",
+   "from": "Yields glycine + 5,10-methylene-THF feeding purine/dTMP/SAM synthesis (collapsed cascade).",
+   "to": "Established biochemistry: SHMT1/2 reversibly interconvert L-serine + THF and glycine + 5,10-methylene-THF, feeding one-carbon/purine/dTMP/SAM metabolism. Retained as E6 inference because no primary source for this specific edge could be verified; the previously cited review was secondary and insufficient.",
+   "citations": []
+  },
+  {
+   "target": "p23",
+   "field": "condition.applies_when",
+   "from": "acute high dose",
+   "to": "acute administration (rapid-acting, ketamine-like window); hippocampus/mPFC",
+   "reason": "Make the antidepressant branch's time/region domain explicit so it is cleanly disjoint from the chronic, stress-permissive pro-depressive branch (p57).",
+   "citations": [
+    {
+     "id": "PMID:29161812",
+     "title": "Acute Amino Acid D-Serine Administration, Similar to Ketamine, Produces Antidepressant-Like Effects Through Identical Mechanisms",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_deliver",
+   "e_srr",
+   "e_deoxy",
+   "e_deoxy_periph",
+   "e_periph_sensory",
+   "e_sensory_hsan1",
+   "e_serinedef",
+   "e_neuroprot_als",
+   "p48",
+   "e_ae_gi"
+  ],
+  "secondary": [
+   "e_spt_sub",
+   "e_spt_cer",
+   "e_cer_membrane",
+   "e_dser_nmda",
+   "e_nmda_ca",
+   "e_ca_ltp",
+   "p58",
+   "p59",
+   "p7",
+   "p1",
+   "p2",
+   "p15",
+   "p16",
+   "p53",
+   "e_ae_sptlc1",
+   "p49",
+   "p54",
+   "p42",
+   "p46",
+   "p57",
+   "e_proteo",
+   "e_proteo_motor",
+   "e_motor_neuroprot",
+   "p38",
+   "p50",
+   "e_cbs",
+   "e_cys_gsh",
+   "e_ae_infect"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p56",
+    "p57"
+   ],
+   "resolution": "D-serine's opposing mood effects are separated by time course, region and model. The antidepressant cascade (acute D-serine -> GluA1/AMPAR -> mTORC1 -> BDNF, ketamine-like, hippocampus/mPFC) is an ACUTE, rapid-acting phenomenon (p23 condition now 'acute administration; hippocampus/mPFC'). The pro-depressive edge (p57) reflects CHRONIC co-agonist tone being permissive for chronic-social-defeat-stress-induced depression (Srr-KO low-D-serine mice are resilient; D-serine repletion reinstates depression). Both retained with disjoint condition.applies_when; neither sign changed."
+  },
+  {
+   "edges": [
+    "p48",
+    "p49"
+   ],
+   "resolution": "Genotype-directed and already disjoint: L-serine treats GRIN encephalopathy from loss-of-function/null variants (p48, hypofunctional NMDAR rescued by co-agonist supply) but worsens gain-of-function GRIN missense variants (p49, further co-agonist supply to hyperfunctional NMDAR). No change beyond confirming condition.applies_when separation."
+  },
+  {
+   "edges": [
+    "e_deoxy",
+    "e_ae_sptlc1"
+   ],
+   "resolution": "Same enzyme (SPT), opposite clinical direction by mutation class. In HSAN1 (SPTLC1/2 shift-of-substrate mutations) L-serine competitively lowers neurotoxic 1-deoxysphingolipids and is beneficial (e_deoxy); in gain-of-function SPTLC1-associated juvenile ALS the enzyme escapes ORMDL feedback and L-serine aggravates canonical sphingolipid overproduction (e_ae_sptlc1). Disjoint condition.applies_when; both retained."
+  },
+  {
+   "edges": [
+    "e_ca_ltp",
+    "p15",
+    "p16"
+   ],
+   "resolution": "D-serine/NMDAR signaling is beneficial or harmful by site and intensity. Physiological synaptic NMDAR co-activation drives plasticity/LTP (e_ca_ltp, condition 'physiological NMDAR activation'); excess/extrasynaptic D-serine (ischemia, inflammation, activated microglia) drives excitotoxicity and neurodegeneration via Ca2+ overload and ATP/proteasome impairment (p15, p16, condition 'ischemia/inflammation/high D-serine'). Conditions already disjoint; retained as dose/localization-dependent parallel branches."
+  },
+  {
+   "edges": [
+    "e_hipp_cog",
+    "p37",
+    "p58"
+   ],
+   "resolution": "Cognitive effects are model- and timing-dependent, not contradictory. L-serine-derived D-serine supports LTP, neurogenesis and cognitive flexibility/reversal learning (e_hipp_cog, p37, p58), but the e_hipp_cog note already records the countervailing 5xFAD finding that excess D-serine may be harmful early in Alzheimer pathophysiology. Retained with the caveat captured in notes rather than as an opposite-sign edge."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

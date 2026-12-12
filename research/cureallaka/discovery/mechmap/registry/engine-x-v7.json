@@ -1,0 +1,17 @@
+{
+ "schema": "mechmap/engine-x/v7",
+ "spec": "SPEC.md §7 and §17 (v1.12); registry/review-p5s-2026-10-08.json",
+ "status": "DRAFT (P5r): registered in P5R before any on-demand judging call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "everything in engine-x-v6.json (and through it v5 to v1 and templates-v3) that this file does not change",
+ "inputs": {"store": "store v3 plus store/r3e"},
+ "bridges_added": {
+  "TRANSMITTER_SIGN": {
+   "rule": "a PROJECTS_TO step whose subject is a cell population (CL id, or a bare CL node read as its activity) takes sign -1 if the Cell Ontology lists GABAergic neuron CL:0000617 among the population's ancestors, +1 if it lists glutamatergic neuron CL:0000679, and stays UNKNOWN otherwise (both, or neither); a region's PROJECTS_TO stays UNKNOWN",
+   "flag": "TRANSMITTER_SIGN; the path's lane includes BRIDGED",
+   "ancestors": "read once from OLS4 (www.ebi.ac.uk, hierarchicalAncestors in the cl ontology) for every CL id on a PROJECTS_TO subject, cached under MM/work/cache/ols-p5r/, and written to runs/P5R/transmitter-classes.json with the CL release OLS4 reports"
+  }
+ },
+ "queue": "the 81 statements P5S left unjudged first, in P5S's queue order, then any statement no earlier run judged, by reachability order, at most 300 in all",
+ "cap_usd": 2.5
+}

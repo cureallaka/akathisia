@@ -1,0 +1,39 @@
+{
+ "schema": "mechmap/p6/seal-verify/v1",
+ "label": "UNSEAL-CHECK",
+ "registry": "registry/sealed.json (id SC-2026-10-04)",
+ "date": "2026-10-12",
+ "run_at_commit": "d8e145a",
+ "session": "loop task p6 (Claude Opus 5.5); did not author P5o or P5n",
+ "result": "OK",
+ "checks": {
+  "tree": {
+   "command": "py -B tools/seal_comparator.py verify",
+   "exit_code": 0,
+   "output": "OK: 2260 files, tree_sha256 03f6908c9a84d3bbaafd6b7a3fd3a6e207f0d5d968e4ac83bdfa4db3e9264bdd",
+   "file_count": 2260,
+   "tree_sha256": "03f6908c9a84d3bbaafd6b7a3fd3a6e207f0d5d968e4ac83bdfa4db3e9264bdd",
+   "match": true
+  },
+  "subtrees": {
+   "command": "py -B -I <loop scratch>/seal_extra.py (os.walk sizes; hashes only, no file names printed)",
+   "cleanslate": {"files": 1380, "bytes": 44615908, "match": true},
+   "lab": {"files": 880, "bytes": 161159167, "match": true},
+   "total_bytes": 205775075,
+   "total_bytes_match": true
+  },
+  "named_reports": {
+   "command": "same script: sha256 + size of each named report against registry/sealed.json",
+   "cleanslate/deliverable/REPORT-v8.md": {"sha256": "e6a2cc92292d4b0bae11fd81baa55007816ef8f76ea8933269aff478188be0b4", "bytes": 55873, "match": true},
+   "lab/deliverable/REPORT-v3-39.md": {"sha256": "714f4f55d3acefa0b44d961f3b8ed1c32cbc08c0c8c1544c86b9594e8f6771ea", "bytes": 55513, "match": true}
+  },
+  "owner_metadata": {
+   "command": "same script: sha256 of the metadata file beside the sealed folder",
+   "sha256": "a51448b8dbc6bfd091cb10c26a31bc8222fe4fd1f3f33096d35037eb59ae4842",
+   "bytes": 11591,
+   "match": true
+  }
+ },
+ "order": "verify ran first, then the hash-only extra checks; no file content was read before both passed",
+ "sealed_folder_modified": false
+}

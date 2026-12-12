@@ -1,0 +1,140 @@
+{
+ "patch_version": "1.0",
+ "compound": "GABA-A α2/α3-selective benzodiazepine-site positive allosteric modulator (efficacy-selective, α1-sparing)",
+ "revise": [
+  {
+   "target": "p18",
+   "field": "target",
+   "from": "pn_hpa_placeholder",
+   "to": "pn_hpa",
+   "reason": "Schema fix: edge p18 pointed to an unregistered node id. Target node pn_hpa is now added in add_nodes (the turn-2 revise that tried to rename it could not create a node).",
+   "citations": [
+    {
+     "id": null,
+     "title": "Effects of Benzodiazepines Receptor Agonists on the Hypothalamic-Pituitary-Adrenocortical Axis",
+     "year": 2005
+    }
+   ]
+  },
+  {
+   "target": "p19",
+   "field": "source",
+   "from": "pn_tpa023b",
+   "to": "n_tpa023b",
+   "reason": "Schema fix: TPA023B's canonical node id from the first-pass graph is n_tpa023b; p19 referenced a nonexistent pn_tpa023b.",
+   "citations": [
+    {
+     "id": "PMID:41271639",
+     "title": "Preclinical Evidence for a Novel Pharmacotherapeutic Approach for Treating Benzodiazepine Addiction",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [
+  {
+   "id": "pn_hpa",
+   "label": "HPA-axis / corticosterone–ACTH response",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Target of edge p18. L-838,417 is HPA-neutral at baseline and suppresses the α1-agonist (zolpidem)-driven corticosterone/ACTH rise via non-α1 (α2/α3/α5) receptors around the PVN. Added to resolve the dangling-reference schema error."
+  }
+ ],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e14",
+   "e15",
+   "e20",
+   "e21",
+   "e22",
+   "e25",
+   "e27",
+   "e32",
+   "p8",
+   "p20",
+   "e30"
+  ],
+  "secondary": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "p1",
+   "p2",
+   "p3",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e12",
+   "e13",
+   "e16",
+   "e17",
+   "e24",
+   "e26",
+   "e28",
+   "e29",
+   "e31",
+   "p6",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p15",
+   "p19",
+   "p22",
+   "p25",
+   "p26",
+   "p27"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e22",
+    "e23"
+   ],
+   "resolution": "No true contradiction — already dose-separated and retained. e22 (dorsal-horn α2/α3 → analgesia, sign +1) applies at therapeutic doses with an intact KCC2 Cl− gradient; e23 (sign −1) applies only at very high dose (~20 mg/kg L-838,417) where Cl− extrusion fails and analgesia collapses. e22 is primary (core causal path); e23 remains minor. Disjoint condition.applies_when confirmed valid."
+  },
+  {
+   "edges": [
+    "p25",
+    "p26"
+   ],
+   "resolution": "No true contradiction — model/time-course separated and both kept as secondary. p25 (darigabat → pain, sign +1) is acute experimental/evoked analgesia (PMID:30915991); p26 (sign 0) is chronic clinical low-back pain over 4 weeks, stopped for futility (PMID:29787472). Conditions are disjoint (acute evoked vs chronic clinical); the divergence is the key translational caveat, not an error."
+  },
+  {
+   "edges": [
+    "p12",
+    "p13"
+   ],
+   "resolution": "Opposite signs on pn_antidepressant arise from DIFFERENT source subtypes, not a conflict: p12 (α2 → antidepressant-like, sign +1, E3, secondary) vs p13 (α3 → worsens, sign −1, E6/inferred, minor). Separated by source node; p13 explicitly downgraded to minor/E6 as the weaker, hypothesized arm. No change needed beyond tier assignment."
+  },
+  {
+   "edges": [
+    "e25",
+    "p15"
+   ],
+   "resolution": "Reconciled by mechanism and degree rather than by retraction. e25 (cortico-thalamic α1-sparing → absence of sedation, primary) reflects that the α1 arousal circuit is NOT engaged; p15 (class → mild βCCT-insensitive 'rest/sleep posture', secondary) reflects a residual NON-α1 (α2/α3) sedative-like action. They act on distinct nodes (n_nosed vs pn_sleep) and are not mutually exclusive — sedation is markedly reduced via α1-sparing but not wholly absent via α2/α3. The n_nosed note was already qualified in the turn-2 patch."
+  },
+  {
+   "edges": [
+    "e29",
+    "p7",
+    "e33"
+   ],
+   "resolution": "Schizophrenia-cognition edges reconciled by evidence hierarchy: e29 (α2 → schizcog, sign 0, E1 human) is authoritative — the net human result (MK-0777 MATRICS RCT) was null, so sign 0 stands. p7 (L-838,417/TPA023 preclinical pro-cognitive, sign 0 placeholder, E3) and e33 (α5 → worsens, −1, E3) are kept minor as mechanistic context explaining the preclinical-to-clinical disconnect; the E1 human null outranks the preclinical positive."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

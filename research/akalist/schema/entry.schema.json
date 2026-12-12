@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "akalist-entry/v2.1",
+  "title": "akalist entry record",
+  "description": "One candidate entry (compound and/or pathway) in the akathisia master-list register. Fields a-k correspond to the merge instruction of the seed thread (turn 11).",
+  "type": "object",
+  "required": ["id", "name", "mechanism", "stage_cells", "pole", "axis", "proxy", "data_ledger", "experiment", "liability", "kill_condition", "protection", "provenance_turns"],
+  "note_on_worsening_mirror": "worsening_mirror is OPTIONAL and additive (help-register v2.1 remains valid without it). When present it does NOT participate in the help score; it is the extraction substrate for the worsening register (akawors).",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "kind": { "type": "string", "enum": ["compound", "pathway", "compound-pathway", "stratifier", "instrument"] },
+    "probe": { "type": "string", "description": "The named tool compound(s)/maneuver(s) for this entry" },
+    "mechanism": { "type": "string", "description": "Field (a): one-line mechanism claim" },
+    "stage_cells": {
+      "type": "object",
+      "description": "Field (b): stage cells with signs. A=acute drug-present, W=withdrawal-emergent, C=chronic-persistent, T=tardive. Sign: '+', '0', '-', or '+cond' (conditional - scored at its sign value with a visible flag).",
+      "required": ["A", "W", "C", "T"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sign", "note"],
+        "properties": {
+          "sign": { "type": "string", "enum": ["+", "0", "-", "+cond", "-cond"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "pole": { "type": "string", "enum": ["motor", "subjective", "both"], "description": "Field (c): pole tag per the pole-dissociation grammar" },
+    "axis": {
+      "type": "object",
+      "description": "Field (d): axis tag at RECEPTOR-SUBTYPE resolution with within-axis sign",
+      "required": ["name", "within_axis_sign"],
+      "properties": {
+        "name": { "type": "string" },
+        "within_axis_sign": { "type": "string" },
+        "resolution": { "type": "string" }
+      }
+    },
+    "correlated_with": {
+      "type": "array",
+      "description": "DECLARED correlation links only - the engine never infers them. type: same-axis-same-direction | same-axis-opposite-direction | partial-overlap | complementary-two-tool",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["same-axis-same-direction", "same-axis-opposite-direction", "partial-overlap", "complementary-two-tool"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "proxy": {
+      "type": "object",
+      "description": "Field: proxy distance naming the borrowed endophenotype (Near/Moderate/Far)",
+      "required": ["distance", "borrowed_endophenotype"],
+      "properties": {
+        "distance": { "type": "string", "enum": ["Near", "Near-Mod", "Moderate", "Mod-Far", "Far", "Far-minus"] },
+        "borrowed_endophenotype": { "type": "string" }
+      }
+    },
+    "mode_rule": { "type": "string", "description": "Where a receptor-mode distinction is load-bearing (e.g., 5-HT2C neutral-only)" },
+    "data_ledger": {
+      "type": "object",
+      "description": "Field (f): the TWO-COLUMN data-existence x construct-match ledger with provenance sub-flag",
+      "required": ["exists", "construct_match", "provenance"],
+      "properties": {
+        "exists": { "type": "string", "enum": ["yes", "partial", "no"] },
+        "construct_match": { "type": "string", "enum": ["near", "moderate", "far", "far-moderate", "near-mod"] },
+        "provenance": { "type": "array", "items": { "type": "string", "enum": ["rct", "open_label_switch", "naturalistic", "preclinical", "none"] } },
+        "audit_note": { "type": "string" }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "description": "Field (g): the single cheapest discriminating experiment; floors are FEASIBILITY floors only (~175/arm for 80% power at SMD ~0.3 two-sided 5%)",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "floor": { "type": ["string", "null"] },
+        "gate": { "type": ["string", "null"] }
+      }
+    },
+    "liability": { "type": "string", "description": "Field (h): main liability; for sign-flip entries priced as P(stage-misclassification) x wrong-stage harm" },
+    "kill_condition": { "type": "string", "description": "Field (i): what observation kills the entry" },
+    "protection": {
+      "type": "object",
+      "required": ["status", "reason"],
+      "properties": {
+        "status": { "type": "string", "enum": ["none", "channel-development-reserve", "gated", "reclassified-stratifier"] },
+        "reason": { "type": "string" },
+        "model_orphan": { "type": "boolean", "description": "true when the entry's channel has no proxy instrument that could inherit protection" }
+      }
+    },
+    "provenance_turns": { "type": "array", "items": { "type": "integer" }, "description": "Thread turns where this entry's content was established" },
+    "provenance_article_ids": { "type": "array", "items": { "type": "string" } },
+    "audit_notes": { "type": "array", "items": { "type": "string" } },
+    "worsening_mirror": {
+      "type": "object",
+      "description": "CULPRIT-REGISTER MIRROR. The help-register entry's stage-signed liabilities, restated as the seed of the worsening register. Signs follow the akalist sign grammar; every claim carries its evidence provenance class. This object NEVER feeds the help-register score; it is extracted by the worsening engine only.",
+      "properties": {
+        "status": { "type": "string", "enum": ["seeded", "none"], "description": "seeded = this entry carries one or more worsening claims extracted from its own liability/kill fields; none = no worsening claim" },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target_stage", "direction", "evidence_class", "statement", "provenance"],
+            "properties": {
+              "target_stage": { "type": "string", "enum": ["A", "W", "C", "T", "any", "dyskinesia-adjacent"], "description": "which state the worsening lands in ('dyskinesia-adjacent' = the harm is a hyperkinetic syndrome, not akathisia, and must not be silently collapsed into akathisia)" },
+              "direction": { "type": "string", "enum": ["worsens", "may-worsen", "state-contingent-worsens"], "description": "state-contingent-worsens = the harm fires only in a specified dopaminergic/exposure state (the two-state ledger-line rule)" },
+              "state_condition": { "type": ["string", "null"], "description": "for state-contingent-worsens: the exposure/dopaminergic state in which the harm fires (e.g. 'dopamine-replete / supersensitivity / dose-reduction window')" },
+              "evidence_class": { "type": "string", "enum": ["corpus-observation", "corpus-hypothesis", "rct", "faers-signal", "preclinical", "mechanism-inference"], "description": "where the worsening claim's evidence lives. corpus-observation = a cureallaka/thought-experiments aggregate with denominators; corpus-hypothesis = narrative-tier only, UNDERPOWERED; faers-signal = disproportionality signal, signal != effect; mechanism-inference = predicted from the entry's own mechanism, not observed" },
+              "statement": { "type": "string" },
+              "confound_flags": { "type": "array", "items": { "type": "string", "enum": ["indication-confounded", "ascertainment-biased", "co-medication-confounded", "masking-inversion", "relief-base-inversion", "contagion-suspect"], "description": "mandatory: the standing confounds. indication-confounded = the K3 lesson (ondansetron matched metoclopramide's worsening profile); masking-inversion = relief-looking data may be sedation; relief-base-inversion = the A9 corpus-wide relief skew makes absolute worsened-shares unrankable; contagion-suspect = label/notoriety may manufacture the signal" } },
+              "provenance": { "type": "string", "description": "file:line or thread-turn or PMID-level pointer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

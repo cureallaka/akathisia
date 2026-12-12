@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_sert_occupancy_threshold_model",
+  "slug": "sert-occupancy-threshold-model",
+  "canonical_name": "SERT occupancy threshold model for serotonergic-agent-induced akathisia",
+  "aliases": [
+    "SERT occupancy window",
+    "serotonin transporter occupancy dosing",
+    "DASB-guided SSRI dosing",
+    "serotonergic exposure threshold band",
+    "SERT occupancy-akathisia curve",
+    "DASB occupancy threshold"
+  ],
+  "one_line": "Extends the corpus's mature D2 occupancy-window framework to the serotonin transporter, proposing quantitative SERT occupancy bands above which initiation-phase akathisia risk rises steeply, enabling precision dosing and hyperbolic tapering for SSRIs and SNRs.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "serotonergic",
+    "noradrenergic"
+  ],
+  "circuit_loci": [
+    "dorsal_raphe",
+    "locus_coeruleus",
+    "ventral_striatum_nacc",
+    "dorsal_striatum"
+  ],
+  "targets": [
+    {
+      "symbol": "SLC6A4",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Occupancy quantifiable by [11C]DASB BPND; helpful direction is keeping initiation-window occupancy below the provisional restlessness threshold"
+    },
+    {
+      "symbol": "HTR2A",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Downstream effector arm whose 5-HT2A-mediated restraint on nigrostriatal dopamine release transduces occupancy overshoot into akathisia"
+    }
+  ],
+  "mechanism": {
+    "molecular": "PET ligand studies show clinical SSRI/SNRI doses occupy SERT heavily and rapidly (paroxetine and fluoxetine among the highest per-milligram), far above what acute 5-HT1A autoreceptor feedback can buffer in the first weeks. The model posits an initiation-window occupancy band above which raphe-terminal serotonin spill onto 5-HT2A-expressing circuits becomes sufficient to restrain striatal dopamine release and to drive 5-HT2A-excitatory locus coeruleus neurons, producing the dual motor-arousal signature.",
+    "cellular": "Dorsal raphe projection neurons fire against saturated reuptake; postsynaptic 5-HT2A-bearing striatal and LC-projecting neurons receive supra-physiological phasic 5-HT; terminal dopamine release probability falls.",
+    "circuit": "5-HT2A-mediated inhibition of nigrostriatal dopamine release depresses dorsal striatal tone while serotonergic excitation of LC raises central noradrenergic gain; the combination reproduces the akathisia threshold breach at lower doses than either arm alone.",
+    "symptom": "Inner restlessness emerges disproportionately in the first two weeks, tracking the interval when occupancy has overshot but autoreceptor desensitisation has not yet compensated; the same occupancy arithmetic governs how fast exposure can fall during taper before rebound.",
+    "chain": [
+      "Initiation or dose increase drives SERT occupancy above the provisional threshold band",
+      "Unbuffered raphe-terminal serotonin engages postsynaptic 5-HT2A populations",
+      "5-HT2A signalling restrains nigrostriatal dopamine release and excites locus coeruleus neurons",
+      "Combined striatal hypodopaminergia and noradrenergic arousal breaches the restlessness threshold",
+      "Occupancy-band-aware dosing and hyperbolic tapering keep exposure inside tolerable corridors on both sides"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "model applied at prescribing and taper decisions; observable effect within days-weeks",
+    "reversibility": "fully_reversible",
+    "counter_argument": "No prospective study has ever mapped SERT occupancy to akathisia incidence; efficacy floors are far weaker for serotonergic agents than for D2 blockade, so a lower occupancy bound may not exist; the 5-HT1A autoreceptor phase makes week-one dynamics partly independent of steady-state occupancy, muddying any clean threshold."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 4,
+      "confidence": 0.55,
+      "rationale": "Serotonergic-initiation akathisia is the dominant acute serotonergic presentation and occupancy overshoot during titration is its principal dose-side driver; a quantitative band reproduces the prevention value the D2 window delivered for antipsychotics.",
+      "caveat": "Threshold numbers are provisional pending prospective occupancy-outcome mapping."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "Chronic serotonergic co-exposure plausibly maintains the plasticity substrate that keeps tardive states entrenched, so capping SERT burden may slow entrenchment; direct evidence tying serotonergic load to tardive progression is thin.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 3,
+      "confidence": 0.5,
+      "rationale": "Serotonergic withdrawal restlessness scales with the velocity of SERT occupancy loss; a band-based hyperbolic descent smooths the sawtooth exactly as the corpus's SSRI discontinuation record argues, preventing rebound through the same arithmetic.",
+      "caveat": "Fluoxetine's long half-life already implements a soft version; the model adds formal band targets."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Most chronic akathisia persists after serotonergic washout, so occupancy control matters only for the minority still exposed; relief where applicable is real but marginal to the entrenched state.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "[11C]DASB positron emission tomography",
+      "kind": "procedural",
+      "availability": "investigational_clinical_trial",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Research-grade tracer protocol; descriptive only",
+      "notes": "Direct occupancy measurement; impractical routinely but anchors the model"
+    },
+    {
+      "name": "Occupancy-informed SSRI/SNRI initiation and taper scheduling",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "route": "oral dosing decisions",
+      "notes": "Uses plasma-level to occupancy ratios and known agent-specific occupancy curves"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Human PET cohorts establish near-complete SERT occupancy at licensed SSRI doses with marked agent-to-agent variation in occupancy-per-milligram, providing the raw material for threshold modelling.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "published [11C]DASB occupancy literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.173Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "16955282",
+          "title": "In vivo imaging of serotonin transporter occupancy by means of SPECT and [123I]ADAM in healthy subjects administered different doses of escitalopram or citalopram.",
+          "year": 2006,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.75, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.820Z",
+            "actual_title": "In vivo imaging of serotonin transporter occupancy by means of SPECT and [123I]ADAM in healthy subjects administered different doses of escitalopram or citalopram.",
+            "title_similarity": null,
+            "cosine": 0.7534,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Early-week akathisia emergence under serotonergic initiation precedes autoreceptor compensation, implicating the occupancy overshoot window rather than steady-state exposure.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from 5-HT1A autoreceptor desensitisation timelines",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.173Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Human PET occupancy studies with [11C]DASB show SSRIs occupying roughly 50-80 percent of SERT at licensed doses, with occupancy rising steeply across the low-dose range.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "SSRI SERT occupancy PET studies ([11C]DASB)",
+          "source_note": "recall of molecular-imaging literature; no confident PMID",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.173Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "34548628",
+          "title": "The relationship between dose and serotonin transporter occupancy of antidepressants-a systematic review.",
+          "year": 2022,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.78, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-19T13:31:09.820Z",
+            "actual_title": "The relationship between dose and serotonin transporter occupancy of antidepressants-a systematic review.",
+            "title_similarity": null,
+            "cosine": 0.7764,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-25-tranche-0.76",
+            "adjudicated_at": "2026-09-25",
+            "adjudication": "SUPPORTS"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Subthreshold dosing guided by an unvalidated model could undertreat the underlying condition and precipitate relapse",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Model outputs advisory only; anchor to clinical response, not occupancy estimates alone"
+    },
+    {
+      "risk": "The model implies a dose-response precision that interindividual receptor genetics may dominate; false precision invites inappropriate dose escalation toward a nominal band",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Treat the band as a population prior and individualise by observed response"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "synergy",
+      "note": "Band targets formalise the fluoxetine-bridge taper arithmetic",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "shares_target",
+      "note": "Deprescribing becomes occupancy-band navigation rather than milligram guessing",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "htr1a-autoreceptor-desensitisation-timeline",
+      "type": "upstream_of",
+      "note": "Autoreceptor phase sets when occupancy overshoot becomes buffered",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "initiation-phase-prophylactic-titration",
+      "type": "synergy",
+      "note": "Titration slopes become occupancy-slope targets",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "slc6a4-sert-inhibition",
+      "type": "opposes_in_phenotype",
+      "note": "The causative exposure this model constrains",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "plasma-level-guided-taper-steering",
+      "type": "synergy",
+      "note": "Measured exposure converts to estimated occupancy trajectory",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "serotonergic-genotype-risk-stratification",
+      "type": "synergy",
+      "note": "Transporter genotype shifts individual occupancy-per-milligram",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "consolidated-preinitiation-risk-stratification",
+      "type": "synergy",
+      "note": "Adds a serotonergic occupancy dimension to the pre-initiation vector",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "cyp2c19-phenotype-serotonergic-exposure-correction",
+      "type": "prerequisite_for",
+      "note": "Genotype fixes the exposure-to-occupancy mapping the threshold model assumes",
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "synergy",
+      "note": "Parallel occupancy-window doctrine for the dopaminergic arm; together they cover the two major drug-class drivers",
+      "confidence": 0.6
+    },
+    {
+      "slug": "initiation-phase-prophylactic-titration",
+      "type": "downstream_of",
+      "note": "Threshold band parameterises the titration ceiling",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "ht2a-imaging-availability-stratification",
+      "type": "synergy",
+      "note": "Downstream receptor availability modulates where the personal occupancy threshold sits",
+      "confidence": 0.5
+    },
+    {
+      "slug": "serotonergic-combination-burden-audit",
+      "type": "prerequisite_for",
+      "note": "Occupancy sums across agents; establish total SERT-active load first",
+      "confidence": 0.65
+    },
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "downstream_of",
+      "note": "Occupancy decay kinetics during discontinuation define the rebound window the stabilisation record manages.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "cyp2c19-phenotype-serotonergic-exposure-correction",
+      "type": "downstream_of",
+      "note": "Genotype converts the population curve into an individual dose ceiling.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "dual-occupancy-d2-sert-interaction-model",
+      "type": "downstream_of",
+      "note": "This single-leg threshold model is generalised by the joint model, which adds the dopaminergic leg and the CYP-coupling term.",
+      "confidence": 0.85
+    }
+  ],
+  "biomarkers": [
+    "[11C]DASB binding potential",
+    "Plasma concentration-to-occupancy ratio per agent",
+    "Whole-blood serotonin depletion kinetics during taper",
+    "[11C]DASB or [11C]MADAM striatal and thalamic SERT BPND",
+    "SSRI trough plasma level",
+    "CYP2C19 and CYP2D6 genotype class",
+    "Platelet 5-HT uptake as peripheral SERT surrogate",
+    "BARS subjective-distress trajectory",
+    "[11C]DASB binding potential (SERT occupancy)",
+    "plasma escitalopram/citalopram or sertraline levels with published reference ranges",
+    "CYP2C19 metaboliser status",
+    "serial BARS subjective subscale at fixed dose epochs"
+  ],
+  "testable_predictions": [
+    "Akathisia incidence in an initiation cohort clusters above a definable early-window SERT occupancy band",
+    "High occupancy-per-milligram agents produce higher early akathisia rates than low ones at equieffective doses after autoreceptor-phase adjustment",
+    "Taper schedules holding weekly occupancy decrements below ten percent reduce emergence versus conventional step tapers",
+    "Across SSRI-treated patients, early akathisia will concentrate above a DASB-measured occupancy band in the high-occupancy region, with few cases below the middle of the occupancy range.",
+    "At matched occupancy, CYP2C19 poor metabolisers will show longer akathisia persistence after dose reduction than normal metabolisers.",
+    "Paroxetine and fluoxetine will produce occupancy overshoot more often than escitalopram at label doses owing to affinity, half-life and CYP2D6 inhibition.",
+    "Akathisia incidence rises steeply above roughly 80 percent SERT occupancy and is rare below roughly 50 percent at steady state",
+    "CYP2C19 poor metabolisers cross the steep segment at label doses disproportionately often",
+    "Within-patient occupancy excursions at steady state correlate with day-to-day subjective-distress oscillation",
+    "Combining SERT and D2 occupancy in stacked prescriptions predicts akathisia better than either alone"
+  ],
+  "open_questions": [
+    "Does a meaningful efficacy floor in SERT occupancy exist for any indication",
+    "How SNRI noradrenergic occupancy interacts with the SERT band",
+    "Whether genotype-adjusted occupancy models beat population bands",
+    "Whether thalamic versus striatal SERT occupancy better predicts akathisia",
+    "Shape of the occupancy-risk curve (threshold versus graded linear)",
+    "Interaction of the occupancy threshold with 5-HTTLPR and HTR2A variants",
+    "Is the akathisia-relevant variable total SERT occupancy or occupancy velocity during titration?",
+    "Do 5-HT2A and 5-HT2C occupancy modify the SERT threshold in measurable ways?"
+  ],
+  "differential_notes": "Acute benefits most because initiation overshoot is the serotonergic trigger; withdrawal benefits through taper arithmetic; tardive and chronic inherit only weak secondary relevance, which is why their ratings diverge sharply from the acute value.",
+  "provenance": {
+    "created_at": "2026-08-26T23:21:03.688Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p6",
+    "domain": "gap-review-gaps",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T08:09:24.026Z",
+    "revision": 4,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p7:gap-review-gaps",
+      "run_20260826100454._pkxis_p9:gap-review-gaps",
+      "run_20260826100454._pkxis_p10:gap-review-gaps"
+    ]
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 37,
+    "confidence": 0.47,
+    "evidence_strength": 0.55,
+    "best_evidence_tier": "case_series_human",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 29.1,
+    "translational_readiness": 16,
+    "discovery_value": 13.1,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+4 T+2 W+3 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+4 T+2 W+3 C+1 | POS=10 NEG=0 breadth=3 raw=10x1.36=13.6 breadth_score=37 conf=0.47 evid=0.55(case_series_human) contra=0 => composite=29.1 translational=16 discovery=13.1"
+  },
+  "review_notes": [
+    "[cite-backfill] 2 human-tier claim(s) searched against PubMed with no defensible title match (2 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 16955282 to evidence[0] (case_series_human, cosine 0.75) - pending promotion to verified; top-3 candidates: 16955282, 34548628, 12468013",
+    "[akagrid backfill] attached PMID 34548628 to evidence[2] (case_series_human, cosine 0.78) - pending promotion to verified; top-3 candidates: 34548628, 16955282, 12468013"
+  ]
+}

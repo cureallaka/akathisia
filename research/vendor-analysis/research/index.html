@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Vendor Analysis — Start</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<!-- Start page: links every viewer with its status. Static, no data files, no network.
+     Keep it in step with README.md ("Pages" table) when a page is added, superseded or archived, and with
+     the "Pages ▾" menu block in every viewer (pathways/tools/test-page-nav.mjs checks the two agree). -->
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05);
+  --warn:#fab219; --crit:#f07070; --pos:#46b98c; --p2:#4fc3dc; --arch:#8d8d85;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04);
+  --warn:#9a6700; --crit:#c02626; --pos:#18845a; --p2:#0e7c93; --arch:#6b6b66;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer;margin-left:auto}
+button:hover{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+.hypban{font-size:12px;line-height:1.5;padding:6px 12px;border-radius:8px;border:1px solid var(--warn);color:var(--warn);margin-bottom:18px}
+.hypban b{font-weight:700}
+h2{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;min-width:0}
+a.card:hover{background:var(--hover);border-color:var(--ink2)}
+.top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nm{font-weight:650;font-size:14.5px}
+.fn{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.chip{font-size:11px;font-weight:600;padding:0 7px;border-radius:99px;line-height:19px;white-space:nowrap;border:1px solid currentColor;margin-left:auto}
+.s-cur{color:var(--pos)} .s-part{color:var(--p2)} .s-hyp{color:var(--warn)} .s-sup{color:var(--crit)} .s-arch{color:var(--arch)}
+.what{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.cav{font-size:12px;color:var(--muted);margin:6px 0 0}
+.cav b{color:var(--ink2);font-weight:600}
+.date{font-size:11.5px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-top:0}
+td code,.fn code{font-size:12px}
+.tw{overflow-x:auto}
+ul.plain{margin:0;padding-left:18px;color:var(--ink2);font-size:13px}
+ul.plain li{margin:3px 0}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
+.legend span.chip{margin-left:0}
+@media (max-width:560px){ .grid{grid-template-columns:1fr} button{margin-left:0} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Vendor analysis</h1>
+  <span class="sub">research-chemical vendor catalogs → per-compound mechanism graphs → akathisia evidence lane</span>
+  <button id="theme" type="button" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+</header>
+<div class="hypban"><b>HYPOTHESIS LANE</b> · literature-derived mechanism map · not evidence, not treatment guidance. Every page below is built from OpenEvidence answers whose citations were checked against PubMed; a checked citation exists, it does not prove the claim.</div>
+
+<div class="legend">
+  <span><span class="chip s-cur">Current</span> live, rebuilt from the current data</span>
+  <span><span class="chip s-part">Partial</span> current, but covers only part of the corpus</span>
+  <span><span class="chip s-hyp">Hypothesis</span> model-derived, see caveat</span>
+  <span><span class="chip s-sup">Superseded</span> known-wrong, kept for lineage</span>
+  <span><span class="chip s-arch">Archived</span> an earlier pass, frozen</span>
+</div>
+
+<h2>Catalog and mechanisms</h2>
+<div class="grid">
+  <a class="card" href="vendor-map.html">
+    <div class="top"><span class="nm">Vendor map</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">vendor-map.html</div>
+    <p class="what">Start here. 6 vendors and 242 items (212 compounds + 30 Vendor A pipeline classes) on a ring of 18 mechanism families. Click a dot for its card; right-click opens its pathway graph.</p>
+    <p class="cav">Hollow dot = vendor-only or unverified identity. "Not on the map" lists the watchlist.</p>
+  </a>
+  <a class="card" href="pathways.html">
+    <div class="top"><span class="nm">Pathway viewer</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">pathways.html</div>
+    <p class="what">One compound's mechanism graph at a time, layers L0 (compound) to L10 (clinical), signed edges graded E0–E6. Also the six EPS condition graphs (<code>k:</code>) and the condition roll-up list.</p>
+    <p class="cav">241 merged graphs; astr2959 has its first-pass graph only (OpenEvidence refused its audit turn). Amber-dotted edges = every citation failed the check.</p>
+  </a>
+  <a class="card" href="targets.html">
+    <div class="top"><span class="nm">Target browser</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">targets.html</div>
+    <p class="what">Reverse index: pick a receptor, enzyme or gene and see every compound whose graph touches it, with each graph's own sign and grade.</p>
+    <p class="cav">Joins on ontology IDs only; nodes without one are listed apart and never merged by label.</p>
+  </a>
+  <a class="card" href="dashboard.html">
+    <div class="top"><span class="nm">Evidence dashboard</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">dashboard.html</div>
+    <p class="what">Catalog-wide grade mix, citation-check totals, per-compound table, safety cross-tab, condition × family matrix, vendor overlap.</p>
+    <p class="cav">Condition matching is string-level, a hint rather than a verdict.</p>
+  </a>
+  <a class="card" href="sweeps.html">
+    <div class="top"><span class="nm">Sweep topics</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">sweeps.html</div>
+    <p class="what">What the PubMed sweeps of the second pass found per compound, grouped into 40 regex topics, plus which topics no graph mentions.</p>
+    <p class="cav">Excerpts are abstract sentences naming the compound; the topic match is regex only.</p>
+  </a>
+  <a class="card" href="pipeline.html">
+    <div class="top"><span class="nm">Pipeline board</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">pipeline.html</div>
+    <p class="what">The 30 Vendor A R&amp;D mechanism-class cards as lanes: synthesis, optimization, funding, release.</p>
+    <p class="cav">Lane order is a presentation choice; stages are the vendor's own claims.</p>
+  </a>
+</div>
+
+<h2>Akathisia lane</h2>
+<div class="grid">
+  <a class="card" href="akathisia-v2.html">
+    <div class="top"><span class="nm">Akathisia evidence records</span><span class="chip s-cur">Current</span></div>
+    <div class="fn">akathisia-v2.html</div>
+    <p class="what">One OpenEvidence record per compound, split by state: acute, tardive, withdrawal, chronic-persistent. 241 records: 119 on schema v2.1 (2026-10-14) and 122 on v2.2 (2026-10-16).</p>
+    <p class="cav"><b>Read the two schemas differently.</b> In v2.1, many <code>not_studied</code> states still hold findings (usually cited nulls), marked ⌀ on the page; v2.2 moved those to <code>studied_not_found</code>. No finding of harm is not evidence of benefit.</p>
+  </a>
+  <a class="card" href="claim-support.html">
+    <div class="top"><span class="nm">Claim support check</span><span class="chip s-part">Partial</span></div>
+    <div class="fn">claim-support.html</div>
+    <p class="what">For each claim filed under withdrawal or chronic / persistent: does the cited PubMed abstract actually say it? Findings and mechanism chains all read by two model seats (one Claude pair, one Claude+GLM pair across families).</p>
+    <p class="cav"><b>Abstract only; withdrawal and persistent states only.</b> Most of these claims are "nothing was found" statements plus background that no single paper can confirm. "Not in abstract" may still be in the full text. Records are unchanged.</p>
+  </a>
+  <a class="card" href="akathisia-rank.html">
+    <div class="top"><span class="nm">Evidence-coverage rank (v3)</span><span class="chip s-part">Partial</span></div>
+    <div class="fn">akathisia-rank.html</div>
+    <p class="what">Counts deduplicated study clusters per compound, state and outcome kind (benefit, harm, tolerability null kept apart, never netted). Default view: human, direct evidence.</p>
+    <p class="cav"><b>Covers the 119 v2.1 records only.</b> The 122 v2.2 records are not ranked; re-running the review for them is a maintainer decision (paid model calls). Zero means nothing eligible was found, never "safe". The sealed build was re-run from its original inputs on 2026-10-16 and reproduced byte for byte.</p>
+  </a>
+  <a class="card" href="akathisia-mpr.html">
+    <div class="top"><span class="nm">Mechanistic prior rank</span><span class="chip s-hyp">Hypothesis</span></div>
+    <div class="fn">akathisia-mpr.html</div>
+    <p class="what">Three published or lab models of drug-induced akathisia run as fixed rules over each compound's graph pharmacology; a direction per route, never netted.</p>
+    <p class="cav"><b>Two of its three engines come from the sealed mechmap comparator reports.</b> Keep this page and <code>pathways/rank/mpr/</code> out of cureallaka mechmap work, where the comparator is a held-out evaluation input. Its spec cites superseded report versions (see TARGET-ODDITIES). No route ≠ safe.</p>
+  </a>
+  <a class="card" href="akathisia-rank-v2.html">
+    <div class="top"><span class="nm">Rank v2 (old rubric)</span><span class="chip s-sup">Superseded</span></div>
+    <div class="fn">akathisia-rank-v2.html</div>
+    <p class="what">The 2026-10-15 rubric-v2 rank, restored side by side.</p>
+    <p class="cav"><b>Known flaw:</b> it scored "no akathisia seen" as anti-akathisia, which put compounds with only null findings at the top. Replaced by v3.</p>
+  </a>
+  <a class="card" href="akathisia.html">
+    <div class="top"><span class="nm">First akathisia pass (t5)</span><span class="chip s-arch">Archived</span></div>
+    <div class="fn">akathisia.html</div>
+    <p class="what">The 38 answers collected before the fifth-turn pass was dropped on 2026-10-03.</p>
+    <p class="cav">Dropped because its fixed categories (treats / causes / worsens / none) forced a direction on every compound.</p>
+  </a>
+</div>
+
+<h2>Where things live</h2>
+<div class="tw"><table>
+  <tr><th>Path</th><th>What it holds</th></tr>
+  <tr><td><code>Vendor A/</code> · <code>Vendor B/</code> · <code>Vendor F/</code> · <code>Vendor D/</code> · <code>Vendor E/</code> · <code>Vendor C/</code></td><td>Per-vendor capture extracts, <code>products.csv</code> and a <code>review.md</code>.</td></tr>
+  <tr><td><code>pathways/</code></td><td>The extraction pipeline: prompts, <code>tools/</code> (runners, builders, browser tests), <code>raw/</code> answers, <code>graphs/</code> (first pass), <code>graphs2/</code> (merged, what the viewers show), <code>patches/</code>, <code>akathisia/</code> records, <code>data/</code> (viewer payloads). Pipeline docs: <code>pathways/README.md</code>.</td></tr>
+  <tr><td><code>pathways/rank/</code></td><td>All rank work: rubric v1/v2 ratings, the v3 re-pass (<code>repass-v3-20261015/</code>, sealed), the MPR lane (<code>mpr/</code>), backups.</td></tr>
+  <tr><td><code>pathways/audit/</code></td><td>Second-pass provenance: sweeps, audit-turn answers, the archived t5 answers.</td></tr>
+  <tr><td><code>_archive/</code></td><td>Superseded backups moved out of the way; nothing deleted. Each batch has a <code>MANIFEST.tsv</code> (original path, SHA-256).</td></tr>
+</table></div>
+
+<h2>Read next</h2>
+<ul class="plain">
+  <li><a href="README.md">README.md</a> — what the project is, pages, open decisions, housekeeping log.</li>
+  <li><a href="AUDIT-2026-10-16.md">AUDIT-2026-10-16.md</a> — the 2026-10-16 check of the GLM-built work: tests, rebuilds, doc claims.</li>
+  <li><a href="pathways/README.md">pathways/README.md</a> — how the graphs were extracted, verified and merged.</li>
+  <li><a href="pathways/SESSION-REPORT-2026-10-16.md">pathways/SESSION-REPORT-2026-10-16.md</a> — the last GLM session log (condition joins, targets, dashboard, the 131-ask v2.2 run).</li>
+  <li><a href="pathways/rank/repass-v3-20261015/REPORT.md">pathways/rank/repass-v3-20261015/REPORT.md</a> — how the v3 rank was reviewed and sealed.</li>
+</ul>
+</main>
+<script>
+/* the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it */
+document.getElementById('theme').addEventListener('click', function(){
+  vaSetTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>

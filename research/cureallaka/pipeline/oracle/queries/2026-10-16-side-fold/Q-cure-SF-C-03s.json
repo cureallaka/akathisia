@@ -1,0 +1,75 @@
+{
+  "schema": "corpus-query/v1",
+  "query_id": "Q-cure-SF-C-03s",
+  "title": "symptom: terror/fear/panic (completeness_min 4 twin)",
+  "source": {
+    "wing": "cureallaka",
+    "ref": "pipeline/oracle/queries/2026-10-16-side-fold/REGISTRATION.md#C",
+    "sha": "a11f6fb"
+  },
+  "hypothesis_under_test": "Side-folder HB-19 / HB-53 (residual arousal and insomnia outlast motor recovery): PPW-strict greater than RES in prevalence of symptom bucket 'terror/fear/panic'. Enrichment in persistence, not residual share. Hypothesis-lane; not an effect estimate; not a risk factor; UNDERPOWERED rows carry no signal language. Sensitivity twin: completeness_min 4 in both cohorts.",
+  "population": {
+    "cohort": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "persisted_over_6_months"
+          ]
+        }
+      },
+      {
+        "completeness_min": 4
+      }
+    ]
+  },
+  "measure": {
+    "kind": "prevalence",
+    "feature": {
+      "symptom_bucket": "terror/fear/panic"
+    }
+  },
+  "contrast": {
+    "cohort_b": [
+      {
+        "causative.any": {
+          "status_current": [
+            "stopped"
+          ],
+          "course": [
+            "resolved_within_4_weeks",
+            "resolved_1_to_6_months"
+          ]
+        }
+      },
+      {
+        "not": {
+          "causative.any": {
+            "status_current": [
+              "stopped"
+            ],
+            "course": [
+              "persisted_over_6_months",
+              "ongoing_at_last_report"
+            ]
+          }
+        }
+      },
+      {
+        "completeness_min": 4
+      }
+    ]
+  },
+  "prediction": {
+    "statistic": "prevalence",
+    "comparator": {
+      "type": "cohort_b"
+    },
+    "test": "fisher_exact",
+    "alpha": 0.05,
+    "min_n": 25,
+    "expected_direction": "greater"
+  }
+}

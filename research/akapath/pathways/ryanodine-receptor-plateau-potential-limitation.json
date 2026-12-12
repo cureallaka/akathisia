@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "ryanodine-receptor-plateau-potential-limitation",
+  "canonical_name": "Limitation of ryanodine-receptor-supported dendritic plateau potentials in striatal MSNs",
+  "aliases": [
+    "RyR dendritic plateau limitation",
+    "calcium-induced calcium release restraint in MSNs",
+    "dantrolene-class strategy",
+    "ER Ca2+ spark suppression in striatum"
+  ],
+  "one_line": "Trimming ER calcium-induced calcium release (RyR2) that, together with dendritic L-type channels, sustains supralinear plateau potentials in striatal MSN dendrites - cutting the amplifier of corticostriatal overdrive rather than the input itself.",
+  "system": "ion_channel",
+  "secondary_systems": [
+    "oxidative_redox"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "corticostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "RYR2",
+      "name": "Ryanodine receptor 2 (cardiac/brain isoform)",
+      "kind": "ion_channel",
+      "direction": "ion_channel_blocker",
+      "confidence": 0.4,
+      "note": "ER Ca2+-release channel contributing to dendritic plateau persistence and Ca2+-induced Ca2+ release in MSN dendrites."
+    },
+    {
+      "symbol": "RYR1",
+      "name": "Ryanodine receptor 1 (skeletal isoform)",
+      "kind": "ion_channel",
+      "direction": "ion_channel_blocker",
+      "confidence": 0.3,
+      "note": "Included for completeness of dantrolene pharmacology; minor CNS presence."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Dantrolene-class negative modulation of ryanodine receptors closes the ER Ca2+-release arm that converts a transient dendritic L-type Ca2+ influx into a self-sustaining regenerative plateau, collapsing supralinear integration in MSN dendrites.",
+    "cellular": "Less ER-driven Ca2+ release lowers cytosolic Ca2+ load per synaptic volley, reduces mitochondrial Ca2+ hand-off and ROS generation, and narrows CREB signalling windows.",
+    "circuit": "Dorsal-striatal indirect-pathway output loses its dendritic boost, so corticostriatal overdrive translates into smaller GPe inhibition and less STN-GPi escalation; the same de-amplification applies to supersensitive D2-driven gain in tardive states.",
+    "symptom": "Expected to act on the motor restlessness component by quieting amplified striatofugal drive; the inner dysphoric component is unlikely to track this change.",
+    "chain": [
+      "Ryanodine-receptor negative modulation in striatal MSNs",
+      "Dendritic plateau potentials shorten and lose regenerative persistence",
+      "Per-input dendritic Ca2+ charge falls, weakening plasticity induction",
+      "Indirect-pathway transfer gain drops toward proportionality",
+      "Motor urge-to-move pressure eases"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "motor",
+    "onset_estimate": "days (pharmacological) to weeks (if expression-level remodelling is targeted)",
+    "reversibility": "partly_reversible",
+    "counter_argument": "No evidence that RyR function is altered in any akathisia state; dantrolene penetrates the CNS poorly; chronic RyR suppression could impair activity-dependent trophic signalling and motor learning."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.35,
+      "rationale": "Plateau amplification is a slowly built plastic property; in fresh acute blockade the overdrive is receptor-driven and dendritic machinery is likely near baseline, so no meaningful effect is expected in either direction."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "Entrenched potentiated corticostriatal transfer is the tardive substrate; removing the dendritic plateau amplifier specifically de-emphasises pathological gain while sparing baseline transmission, which fits the restorative brief for tardive syndromes."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.25,
+      "rationale": "Rebound glutamate surges would recruit fewer regenerative dendritic events in a plateau-limited dendrite, but the main withdrawal drivers (noradrenergic surge, GABA-A deficit, unmasked supersensitivity) are untouched here."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "A plausible contributor to sustaining motor entrenchment long-term; effect expected small and slow, and the persisting subjective torment runs through insular-salience circuits outside this mechanism."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Dantrolene",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "bbb_penetration": "poor",
+      "typical_dose_note": "Published malignant-hyperthermia and spasticity dosing only; no akathisia study exists.",
+      "notes": "Poor central penetration is the pivotal limitation; any human evaluation would hinge on whether CNS-reachable levels suffice."
+    },
+    {
+      "name": "Azumolene",
+      "kind": "small_molecule_drug",
+      "availability": "research_chemical_unapproved",
+      "bbb_penetration": "unknown",
+      "notes": "Dantrolene analogue, preclinical."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Peripheral RyR1 blockade causing muscle weakness",
+      "severity": "moderate",
+      "mitigation": "dose ceiling set by peripheral effects well before CNS sufficiency"
+    },
+    {
+      "risk": "Hepatotoxicity with chronic dantrolene exposure",
+      "severity": "moderate",
+      "mitigation": "liver function monitoring"
+    },
+    {
+      "risk": "Blunting of beneficial activity-dependent plasticity",
+      "severity": "low",
+      "phenotypes": [
+        "chronic"
+      ]
+    }
+  ],
+  "contraindications": [
+    "significant respiratory-muscle compromise",
+    "active hepatic disease"
+  ],
+  "interactions": [
+    {
+      "slug": "cav1-l-type-calcium-channel-blockade",
+      "type": "synergy",
+      "note": "L-type channels trigger the dendritic Ca2+ event and RyR sustains it; dual trimming is multiplicative at the plateau level.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "striatal-msn-intrinsic-excitability-retuning",
+      "type": "synergy",
+      "note": "Same dendritic compartment, complementary conductances: K+ side raises threshold, RyR side shortens the regenerative event.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "mitochondrial-calcium-overload-restraint",
+      "type": "compensates_for",
+      "note": "MCU restraint protects mitochondria downstream of the cytosolic Ca2+ flood; RyR limitation prevents the flood at source.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "downstream_of",
+      "note": "Dendritic plateau amplification expresses downstream of the supersensitive D2 gain state; trimming it reduces behavioural expression without touching the receptor population.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "mitochondrial-calcium-overload-restraint",
+      "type": "synergy",
+      "note": "ER calcium-induced calcium release feeds mitochondrial loading; restraining both arms of the calcium cascade is additive for neuronal survival.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "cav1-l-type-calcium-channel-blockade",
+      "type": "downstream_of",
+      "note": "L-type calcium entry triggers RyR-mediated CICR; the plateau-potential record operates immediately downstream of surface calcium influx.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "ex vivo dendritic Ca2+ plateau frequency in striatal slices",
+    "cytosolic Ca2+ transient amplitude per corticostriatal volley",
+    "RyR2/SERCA expression markers in striatal tissue"
+  ],
+  "testable_predictions": [
+    "Chronic haloperidol exposure increases the RyR-mediated contribution to MSN dendritic Ca2+ responses, and dantrolene pretreatment reduces sensitised locomotor response in rodent VCM/akathisia models.",
+    "Plateau-dependent forms of striatal plasticity are selectively impaired by CNS-reachable RyR blockade without gross motor impairment."
+  ],
+  "open_questions": [
+    "Is RyR expression or function measurably changed in striatum after chronic neuroleptic exposure?",
+    "Are any brain-penetrant RyR-negative modulators developable?"
+  ],
+  "evidence": [
+    {
+      "tier": "animal_adjacent",
+      "claim": "Striatal MSN dendrites generate L-type- and ryanodine-receptor-dependent plateau potentials that amplify corticostriatal input and gate plasticity induction.",
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Plateau potentials in medium spiny neuron dendrites depend on L-type calcium channels and ryanodine receptors",
+          "year": 2010,
+          "source_note": "recalled literature, PMID withheld",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.154Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "11698530",
+          "title": "Activation of group I mGluRs is necessary for induction of long-term depression at striatal synapses.",
+          "year": 2001,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.65, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.820Z",
+            "actual_title": "Activation of group I mGluRs is necessary for induction of long-term depression at striatal synapses.",
+            "title_similarity": null,
+            "cosine": 0.6509,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "If chronic D2 blockade reinforces dendritic plateau-dependent gain, RyR limitation is a targeted de-amplification strategy for entrenched striatal overdrive.",
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.154Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T01:10:25.271Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p7",
+    "domain": "ion-channels",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T06:50:10.884Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p9:ion-channels"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_ryanodine_receptor_plateau_potential_limitation",
+  "scores": {
+    "breadth_score": 10.9,
+    "confidence": 0.31,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 7.9,
+    "translational_readiness": 0.4,
+    "discovery_value": 7.5,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+1 C+1 | POS=4 NEG=0 breadth=1 raw=4x1=4 breadth_score=10.9 conf=0.31 evid=0.05(mechanistic_inference) contra=0 => composite=7.9 translational=0.4 discovery=7.5"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 11698530 to evidence[0] (animal_adjacent, cosine 0.65) - pending promotion to verified; top-3 candidates: 11698530, 25595128, 25759263"
+  ]
+}

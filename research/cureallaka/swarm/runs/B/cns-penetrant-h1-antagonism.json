@@ -1,0 +1,55 @@
+{
+  "slug": "cns-penetrant-h1-antagonism",
+  "pass": "B",
+  "tier": "cheap",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "cost": 0,
+  "edges": [
+    {
+      "evidence_index": 0,
+      "claim": "Low-dose doxepin improves sleep onset and maintenance versus placebo in insomnia trials, demonstrating that CNS H1 occupancy translates into measurable sleep-architecture change in humans",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "Claim -> citation 'Low-dose doxepin phase-3 insomnia trials' (year 2010, no PMID, verification.state = no_pmid) -> STOPS. No identifier, no DOI, no registry number, no author list. Nothing to resolve; no measurement reached.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "Citation is a bibliographic gesture, not a source. The doxepin low-dose phase-3 programme does exist in the literature (Krystal et al. 2010; Lankford et al. 2012, both sponsored by Somaxon Pharmaceuticals), but per anti-pattern rules I will not substitute a different paper for the stated citation. If that programme is to be used, it must be entered as a NEW edge with its own PMID and its own provenance — and at that point sponsor_conflict would be TRUE (developer-funded trials). Separately, the claim's wording overstates: the trials measured sleep onset (LPS) and maintenance (WASO) endpoints, not 'sleep-architecture change' as a PSG construct. Do not carry the architecture phrasing forward."
+    },
+    {
+      "evidence_index": 1,
+      "claim": "TMN histamine neurons maintain wakefulness via H1 receptors on cortical, thalamic and LC neurons, and blockade of these receptors produces sedation",
+      "source_class": "SECONDARY_REVIEW",
+      "tier_ceiling": "T2",
+      "sponsor_conflict": false,
+      "independent_sources": 1,
+      "chain_of_custody": "Claim -> PMID 18626069, Haas & Panula, 'Histamine in the nervous system', Physiol Rev 2008 (resolved, title_similarity 1.0) -> this is a narrative review, not a primary measurement -> it cites primary work: TMN lesion/electrophysiology and H1-KO pharmacology from the Lin, Haas, and Panula groups. Measurement exists upstream, but the cited document itself measured nothing.",
+      "verdict": "GROUNDED",
+      "confound_note": "Identifier resolves and the review does contain this claim, so the edge is grounded — but the source_class is SECONDARY_REVIEW, not primary, and the tier ceiling is T2. The review aggregates several independent primary groups (Lin, Haas, Panula and others), but the EDGE cites one document, so independent_sources = 1. If this mechanism is load-bearing for the pathway, add the primary H1-KO / TMN-lesion papers as separate edges to raise independent_sources honestly."
+    },
+    {
+      "evidence_index": 2,
+      "claim": "Scattered published case reports describe new akathisia or severe restlessness emerging on cetirizine or hydroxyzine exposure, indicating H1-active agents can provoke rather than relieve restlessness in susceptible individuals",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "Claim -> citation 'Antihistamine-induced akathisia case reports' (no PMID, source_note explicitly says 'citations not confidently retrievable') -> STOPS. No individual case is named, no journal, no year, no author. Nothing to resolve.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "This is a refuting edge and it is the most interesting one in the set, which makes the missing identifier costly. Case reports of cetirizine- and hydroxyzine-associated akathisia do exist in the literature, but 'scattered published case reports' with no retrievable citation is not a source. Note also that even if resolved, the ceiling is CASE_REPORT / T4 and the plural 'scattered' would need to be counted as distinct groups — a handful of single-patient reports from overlapping authors is independent_sources = 1, not 3. Do not let this edge carry refuting weight until at least one PMID is supplied."
+    },
+    {
+      "evidence_index": 3,
+      "claim": "Low-dose doxepin improves sleep maintenance in randomised insomnia trials with central H1 occupancy as the established mechanism, supporting occupancy-based arousal damping as a viable clinical lever.",
+      "source_class": "NONE",
+      "tier_ceiling": "T5",
+      "sponsor_conflict": false,
+      "independent_sources": 0,
+      "chain_of_custody": "Claim -> citation 'Low-dose doxepin for maintenance of sleep in insomnia randomised trials' (no PMID, source_note 'verification required') -> STOPS. No identifier. No measurement reached.",
+      "verdict": "UNGROUNDED",
+      "confound_note": "Near-duplicate of evidence_index 0 — same underlying trial programme, same absent identifier, restated with 'sleep maintenance' and 'established mechanism' added. Two unresolvable citations to the same unretrieved body of work do not constitute two independent supports; they constitute zero. The 'central H1 occupancy as the established mechanism' clause is itself a secondary claim that would need its own receptor-occupancy source (PET or ex vivo binding), which is not cited here. If the doxepin programme is entered properly, note that the trials were developer-sponsored (Somaxon) and that low-dose doxepin's H1 selectivity is a functional-selectivity claim, not an affinity-selectivity one — record which was measured."
+    }
+  ],
+  "raw": "```json\n[\n  {\n    \"evidence_index\": 0,\n    \"claim\": \"Low-dose doxepin improves sleep onset and maintenance versus placebo in insomnia trials, demonstrating that CNS H1 occupancy translates into measurable sleep-architecture change in humans\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"Claim -> citation 'Low-dose doxepin phase-3 insomnia trials' (year 2010, no PMID, verification.state = no_pmid) -> STOPS. No identifier, no DOI, no registry number, no author list. Nothing to resolve; no measurement reached.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"Citation is a bibliographic gesture, not a source. The doxepin low-dose phase-3 programme does exist in the literature (Krystal et al. 2010; Lankford et al. 2012, both sponsored by Somaxon Pharmaceuticals), but per anti-pattern rules I will not substitute a different paper for the stated citation. If that programme is to be used, it must be entered as a NEW edge with its own PMID and its own provenance — and at that point sponsor_conflict would be TRUE (developer-funded trials). Separately, the claim's wording overstates: the trials measured sleep onset (LPS) and maintenance (WASO) endpoints, not 'sleep-architecture change' as a PSG construct. Do not carry the architecture phrasing forward.\"\n  },\n  {\n    \"evidence_index\": 1,\n    \"claim\": \"TMN histamine neurons maintain wakefulness via H1 receptors on cortical, thalamic and LC neurons, and blockade of these receptors produces sedation\",\n    \"source_class\": \"SECONDARY_REVIEW\",\n    \"tier_ceiling\": \"T2\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 1,\n    \"chain_of_custody\": \"Claim -> PMID 18626069, Haas & Panula, 'Histamine in the nervous system', Physiol Rev 2008 (resolved, title_similarity 1.0) -> this is a narrative review, not a primary measurement -> it cites primary work: TMN lesion/electrophysiology and H1-KO pharmacology from the Lin, Haas, and Panula groups. Measurement exists upstream, but the cited document itself measured nothing.\",\n    \"verdict\": \"GROUNDED\",\n    \"confound_note\": \"Identifier resolves and the review does contain this claim, so the edge is grounded — but the source_class is SECONDARY_REVIEW, not primary, and the tier ceiling is T2. The review aggregates several independent primary groups (Lin, Haas, Panula and others), but the EDGE cites one document, so independent_sources = 1. If this mechanism is load-bearing for the pathway, add the primary H1-KO / TMN-lesion papers as separate edges to raise independent_sources honestly.\"\n  },\n  {\n    \"evidence_index\": 2,\n    \"claim\": \"Scattered published case reports describe new akathisia or severe restlessness emerging on cetirizine or hydroxyzine exposure, indicating H1-active agents can provoke rather than relieve restlessness in susceptible individuals\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"Claim -> citation 'Antihistamine-induced akathisia case reports' (no PMID, source_note explicitly says 'citations not confidently retrievable') -> STOPS. No individual case is named, no journal, no year, no author. Nothing to resolve.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"This is a refuting edge and it is the most interesting one in the set, which makes the missing identifier costly. Case reports of cetirizine- and hydroxyzine-associated akathisia do exist in the literature, but 'scattered published case reports' with no retrievable citation is not a source. Note also that even if resolved, the ceiling is CASE_REPORT / T4 and the plural 'scattered' would need to be counted as distinct groups — a handful of single-patient reports from overlapping authors is independent_sources = 1, not 3. Do not let this edge carry refuting weight until at least one PMID is supplied.\"\n  },\n  {\n    \"evidence_index\": 3,\n    \"claim\": \"Low-dose doxepin improves sleep maintenance in randomised insomnia trials with central H1 occupancy as the established mechanism, supporting occupancy-based arousal damping as a viable clinical lever.\",\n    \"source_class\": \"NONE\",\n    \"tier_ceiling\": \"T5\",\n    \"sponsor_conflict\": false,\n    \"independent_sources\": 0,\n    \"chain_of_custody\": \"Claim -> citation 'Low-dose doxepin for maintenance of sleep in insomnia randomised trials' (no PMID, source_note 'verification required') -> STOPS. No identifier. No measurement reached.\",\n    \"verdict\": \"UNGROUNDED\",\n    \"confound_note\": \"Near-duplicate of evidence_index 0 — same underlying trial programme, same absent identifier, restated with 'sleep maintenance' and 'established mechanism' added. Two unresolvable citations to the same unretrieved body of work do not constitute two independent supports; they constitute zero. The 'central H1 occupancy as the established mechanism' clause is itself a secondary claim that would need its own receptor-occupancy source (PET or ex vivo binding), which is not cited here. If the doxepin programme is entered properly, note that the trials were developer-sponsored (Somaxon) and that low-dose doxepin's H1 selectivity is a functional-selectivity claim, not an affinity-selectivity one — record which was measured.\"\n  }\n]\n```",
+  "timestamp": "2026-09-17T21:08:25.362Z"
+}

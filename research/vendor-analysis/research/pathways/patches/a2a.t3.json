@@ -1,0 +1,504 @@
+{
+ "patch_version": "1.0",
+ "compound": "Adenosine A2A receptor antagonist (istradefylline class)",
+ "add_nodes": [
+  {
+   "id": "pn_insilico_mdd",
+   "label": "In-silico predicted secondary targets (KYNU, ALOX12, PLCB2)",
+   "layer": 2,
+   "kind": "enzyme",
+   "primary_id": null,
+   "xrefs": {
+    "HGNC": [
+     "KYNU",
+     "ALOX12",
+     "PLCB2"
+    ]
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reverse-pharmacophore/docking-predicted istradefylline interactors mapped to tryptophan-metabolism and serotonergic-synapse MDD pathways (Br J Pharmacol 2025). Computational only — no binding/activity confirmed in any assay. MAO-B (existing pn_maob) was also retrieved by the same workflow."
+  },
+  {
+   "id": "pn_antipsych_pre",
+   "label": "Antipsychotic-/anti-compulsive-like effect (preclinical, quinpirole sensitization)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "In repeated-quinpirole sensitized mice, short-term istradefylline rescued abnormal corticostriatal indirect-pathway MSN excitatory synaptic function and alleviated both quinpirole-induced abnormal behaviors (eNeuro 2019). Paradoxical vs the clinical hallucination adverse effect (n_hall) seen in PD patients; model- and circuit-state-dependent."
+  },
+  {
+   "id": "pn_appetite",
+   "label": "Decreased appetite / weight decrease",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Label lists decreased appetite (1% at 20 mg, 3% at 40 mg vs 1% placebo); the LeWitt 2008 RCT reported weight decrease more often than placebo. Modest, dose-related."
+  },
+  {
+   "id": "pn_als",
+   "label": "ALS respiratory (phrenic) motor plasticity — investigational",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0004976",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Registered randomized, double-blind, placebo-controlled protocol combining istradefylline with acute intermittent hypoxia to delay breathing compromise in ALS (JMIR Res Protoc 2025). Protocol only — no efficacy results yet. Mechanistic rationale: A2A antagonism modulating adenosinergic constraint on hypoxia-induced phrenic motor plasticity."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p46",
+   "source": "n_istra",
+   "target": "pn_insilico_mdd",
+   "type": "binds",
+   "sign": 0,
+   "quant": {
+    "metric": "predicted interaction",
+    "value": "docking/reverse-pharmacophore",
+    "unit": null,
+    "assay": "in-silico reverse pharmacophore mapping + pathway enrichment",
+    "species": "human (in silico)"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "computational repurposing analysis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "human",
+    "system": "in-silico",
+    "citations": [
+     {
+      "id": "PMID:39406391",
+      "title": "A novel hypothesis-generating computational workflow utilizing reverse pharmacophore mapping-A drug repurposing perspective of istradefylline towards major depressive disorder",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Hypothesis-generating only; predicted MAO-B inhibition (→↑extracellular 5-HT) and KYNU/ALOX12/PLCB2 engagement (→↓inflammation). No experimental confirmation."
+  },
+  {
+   "id": "p47",
+   "source": "pn_insilico_mdd",
+   "target": "pn_depression_ind",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "computational hypothesis",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "tryptophan metabolism / serotonergic synapse",
+   "evidence": {
+    "grade": "E5",
+    "species": "human",
+    "system": "in-silico",
+    "citations": [
+     {
+      "id": "PMID:39406391",
+      "title": "A novel hypothesis-generating computational workflow utilizing reverse pharmacophore mapping-A drug repurposing perspective of istradefylline towards major depressive disorder",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds an independent (computational) line of support to the depression-repurposing branch already anchored by preclinical pn_antidep and single-dose human data (p28)."
+  },
+  {
+   "id": "p48",
+   "source": "n_istra",
+   "target": "pn_antipsych_pre",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "repeated-quinpirole sensitization model; short-term dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "normalization of corticostriatal indirect-pathway MSN excitatory synaptic function",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "quinpirole-sensitization behavior + slice electrophysiology",
+    "citations": [
+     {
+      "id": "PMID:30834304",
+      "title": "An Adenosine A2A Receptor Antagonist Improves Multiple Symptoms of Repeated Quinpirole-Induced Psychosis",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links to existing n_exc (indirect-pathway excitability). Paradox flagged against clinical hallucination AE (n_hall)."
+  },
+  {
+   "id": "p49",
+   "source": "n_istra",
+   "target": "pn_appetite",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "incidence (decreased appetite)",
+    "value": "1-3",
+    "unit": "% vs 1% placebo",
+    "assay": "pooled RCT / label",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT / label",
+    "citations": [
+     {
+      "id": "LABEL:istradefylline",
+      "title": "NOURIANZ (istradefylline) US Prescribing Information",
+      "year": 2025
+     },
+     {
+      "id": "PMID:18831530",
+      "title": "Study of istradefylline in patients with Parkinson's disease on levodopa with motor fluctuations",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Label = decreased appetite; LeWitt 2008 reported weight decrease more than placebo."
+  },
+  {
+   "id": "p50",
+   "source": "n_istra",
+   "target": "pn_als",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "combined with acute intermittent hypoxia; investigational",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "registered RCT protocol (no results)",
+    "citations": [
+     {
+      "id": "PMID:41202295",
+      "title": "Acute Adenosine Receptor Antagonism in Combination With Acute Intermittent Hypoxia to Promote Breathing Plasticity in Amyotrophic Lateral Sclerosis: Protocol for a Randomized, Double-Blinded, Placebo-Controlled Trial",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Protocol establishes an investigational use only; efficacy unknown. Grade E6 (no outcome data) with the protocol cited for traceability."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e29",
+   "field": "evidence.citations",
+   "from": "[LABEL; meta-analysis 2017; Mizuno 2010]",
+   "to": "add PMID:25096504 (augmentation meta-analysis), PMID:22000279 (KW-6002-US-018), PMID:26415982 (MPTP marmoset), PMID:35149201 (Wang 2022 meta OFF -0.58 [-1.01,-0.16])",
+   "reason": "Add independent E1 meta-analytic and E3 primate support for the OFF-time reduction, and record that one pivotal RCT (US-018) did NOT meet the OFF-time endpoint though it improved motor score at 40 mg/day — the OFF-time benefit is real but inconsistent across individual trials.",
+   "citations": [
+    {
+     "id": "PMID:25096504",
+     "title": "Efficacy of adenosine A2A receptor antagonist istradefylline as augmentation for Parkinson's disease: a meta-analysis of randomized controlled trials",
+     "year": 2015
+    },
+    {
+     "id": "PMID:22000279",
+     "title": "Istradefylline for Parkinson's disease patients experiencing motor fluctuations: results of the KW-6002-US-018 study",
+     "year": 2012
+    },
+    {
+     "id": "PMID:35149201",
+     "title": "Efficacy and Safety of Istradefylline for Parkinson's Disease: A Systematic Review and Meta-Analysis",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "e29",
+   "field": "notes",
+   "from": "FDA-approved indication; effect modest and 20 mg less robust in sensitivity analyses.",
+   "to": "FDA-approved indication; effect modest (pooled OFF ~ -0.58 h/day). Not all pivotal RCTs were positive on the OFF endpoint: KW-6002-US-018 (PMID:22000279) showed no significant OFF-time change but significant motor-score improvement at 40 mg/day; 20 mg less robust in sensitivity analyses.",
+   "reason": "Record the negative-primary trial nuance.",
+   "citations": [
+    {
+     "id": "PMID:22000279",
+     "title": "Istradefylline for Parkinson's disease patients experiencing motor fluctuations: results of the KW-6002-US-018 study",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "target": "e30",
+   "field": "evidence.citations",
+   "from": "[LABEL]",
+   "to": "add PMID:26415982 (MPTP marmoset: enhanced anti-parkinsonian activity of low-dose L-DOPA + DA agonist without increasing troublesome dyskinesia)",
+   "reason": "Add mechanistic primate support for ON-time gain without troublesome dyskinesia.",
+   "citations": [
+    {
+     "id": "PMID:26415982",
+     "title": "The adenosine A2A receptor antagonist, istradefylline enhances anti-parkinsonian activity induced by combined treatment with low doses of L-DOPA and dopamine agonists in MPTP-treated common marmosets",
+     "year": 2015
+    }
+   ]
+  },
+  {
+   "target": "p26",
+   "field": "evidence.citations",
+   "from": "[title-only, id null] Effort-Related Effects of Chronic Administration of the DA D Receptor Antagonist Haloperidol...",
+   "to": "same citation with id PMID:37615683",
+   "reason": "Supply the verified PMID for the haloperidol-reversal paper already cited in the effort/motivation edge.",
+   "citations": [
+    {
+     "id": "PMID:37615683",
+     "title": "Effort-related effects of chronic administration of the DA D2 receptor antagonist haloperidol via subcutaneous programmable minipumps: Reversal by co-administration of the adenosine A2A antagonist istradefylline",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p34",
+   "field": "evidence.grade",
+   "from": "E1",
+   "to": "E1",
+   "reason": "Grade unchanged, but flag a direct conflict: the post-hoc pooled tremor-reduction signal is NOT corroborated by RCT meta-analyses — Sako 2017 found no significant tremor difference (RR 0.81, 95% CI 0.23-2.87, p=0.75) and Yoosuf 2026 likewise found no increased tremor risk, while the LeWitt 2008 RCT reported tremor as a TEAE more often than placebo and FAERS flags tremor. Tremor direction is therefore uncertain.",
+   "citations": [
+    {
+     "id": "PMID:29184313",
+     "title": "The effect of istradefylline for Parkinson's disease: A meta-analysis",
+     "year": 2017
+    },
+    {
+     "id": "PMID:18831530",
+     "title": "Study of istradefylline in patients with Parkinson's disease on levodopa with motor fluctuations",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "pn_tremor",
+   "field": "notes",
+   "from": "Post-hoc pooled analysis: 20 mg/day reduced MDS-UPDRS tremor score (diff −2.60; 95% CL −4.57,−0.62). Hypothesis-generating.",
+   "to": "CONFLICTING. Post-hoc pooled analysis: 20 mg/day reduced MDS-UPDRS tremor (diff −2.60; 95% CL −4.57,−0.62). But RCT meta-analyses show NO significant tremor change (Sako 2017 RR 0.81, p=0.75), the LeWitt 2008 pivotal RCT reported tremor as an adverse event more often than placebo, and FAERS flags tremor as a disproportionality signal. Net effect on tremor is unresolved; treat as low confidence in either direction.",
+   "reason": "Integrate contradictory RCT-level and pharmacovigilance evidence retrieved this turn.",
+   "citations": [
+    {
+     "id": "PMID:29184313",
+     "title": "The effect of istradefylline for Parkinson's disease: A meta-analysis",
+     "year": 2017
+    },
+    {
+     "id": "PMID:18831530",
+     "title": "Study of istradefylline in patients with Parkinson's disease on levodopa with motor fluctuations",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "p36",
+   "field": "evidence.citations",
+   "from": "[LABEL]",
+   "to": "add PMID:18831530 (lightheadedness/dizziness reported more than placebo)",
+   "reason": "Add primary-RCT support for dizziness.",
+   "citations": [
+    {
+     "id": "PMID:18831530",
+     "title": "Study of istradefylline in patients with Parkinson's disease on levodopa with motor fluctuations",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "p37",
+   "field": "evidence.citations",
+   "from": "[LABEL]",
+   "to": "add PMID:18831530 (constipation reported more than placebo)",
+   "reason": "Add primary-RCT support for constipation.",
+   "citations": [
+    {
+     "id": "PMID:18831530",
+     "title": "Study of istradefylline in patients with Parkinson's disease on levodopa with motor fluctuations",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "p1",
+   "field": "evidence.citations",
+   "from": "[MAO-B neuroprotection 2003; In Vitro Pharmacological Profile 2013]",
+   "to": "add PMID:39406391 (in-silico predicts MAO-B as an istradefylline interactor for MDD repurposing)",
+   "reason": "Note independent computational support that MAO-B is a predicted istradefylline off-target, while keeping the edge E4 (experimental) and flagging the conflicting in-vitro reports.",
+   "citations": [
+    {
+     "id": "PMID:39406391",
+     "title": "A novel hypothesis-generating computational workflow utilizing reverse pharmacophore mapping-A drug repurposing perspective of istradefylline towards major depressive disorder",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p28",
+   "field": "evidence.citations",
+   "from": "[single-dose healthy-volunteer cognition study]",
+   "to": "add PMID:39406391 (computational MDD-repurposing hypothesis)",
+   "reason": "Strengthen the depression-repurposing node with a second, independent (in-silico) line of support.",
+   "citations": [
+    {
+     "id": "PMID:39406391",
+     "title": "A novel hypothesis-generating computational workflow utilizing reverse pharmacophore mapping-A drug repurposing perspective of istradefylline towards major depressive disorder",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:39663308",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Istradefylline appears only as a pharmacological tool to BLOCK A2A and thereby demonstrate that Cannabis terpenes are antinociceptive via A2A. The antinociceptive effect belongs to the terpenes, not istradefylline; no istradefylline therapeutic/phenotypic effect is established, so nothing transfers to this compound's graph."
+  },
+  {
+   "pmid": "PMID:39406391",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine in-silico study OF istradefylline (reverse pharmacophore mapping) predicting secondary MDD-relevant targets (KYNU, MAO-B, ALOX12, PLCB2) and a mechanistic hypothesis (↑5-HT via MAO-B, ↓inflammation). Added as E5 nodes/edges and as computational support to pn_maob and the depression branch."
+  },
+  {
+   "pmid": "PMID:25096504",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 meta-analysis of istradefylline RCTs showing significant reductions on efficacy outcomes at 20/40/60 mg/day. Added as a citation to the OFF-time edge (e29)."
+  },
+  {
+   "pmid": "PMID:30834304",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 animal study of istradefylline rescuing corticostriatal indirect-pathway MSN synaptic dysfunction and alleviating quinpirole-induced psychosis-/compulsion-like behaviors. Supports a new preclinical antipsychotic-/anti-compulsive phenotype node (paradox vs clinical hallucination AE noted)."
+  },
+  {
+   "pmid": "PMID:26415982",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E3 primate (MPTP marmoset) study: istradefylline enhanced anti-parkinsonian activity of low-dose L-DOPA + dopamine agonist without increasing troublesome dyskinesia. Added as mechanistic support to motor/ON-time edges (e29, e30)."
+  },
+  {
+   "pmid": "PMID:37615683",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Already incorporated in the prior patch (effort/motivation edge p26) by exact title with a null id; this turn supplies the verified PMID via a revise. No new node needed."
+  },
+  {
+   "pmid": "PMID:22000279",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 pivotal RCT (KW-6002-US-018): OFF-time endpoint NOT met but significant motor-score improvement at 40 mg/day. Added to e29 to record the negative-primary-endpoint nuance."
+  },
+  {
+   "pmid": "PMID:18831530",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "E1 pivotal RCT reporting dyskinesia, lightheadedness/dizziness, tremor, constipation and weight decrease more often than placebo. Added a decreased-appetite/weight-decrease AE node and citations to dizziness/constipation; drives the tremor-conflict revision (its tremor signal is offset by meta-analyses)."
+  },
+  {
+   "pmid": "PMID:35193486",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of nondopaminergic PD treatments — not primary evidence per the grading rules. Confirms licensing status only; no new primary data for istradefylline."
+  },
+  {
+   "pmid": "PMID:41202295",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Registered RCT protocol combining istradefylline with acute intermittent hypoxia for breathing plasticity in ALS. Establishes an investigational use (new indication node) but has no outcome data, so graded E6 with the protocol cited for traceability."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Full text of the quinpirole-psychosis eNeuro paper (PMID:30834304)",
+   "detail": "Database returned adjacent quinpirole papers (Mori 2022 discriminative-stimulus study, where istradefylline did NOT substitute for quinpirole; and a C58-mouse repetitive-behavior study using an A2A AGONIST cocktail) but not the eNeuro article itself; the new anti-compulsive/antipsychotic node was therefore graded from the provided excerpt (E3) and cross-checked as non-contradictory to the adjacent papers."
+  },
+  {
+   "topic": "RCT-level confirmation of istradefylline tremor reduction",
+   "detail": "Searched meta-analyses and pivotal RCTs: Sako 2017 (RR 0.81, p=0.75) and Yoosuf 2026 found no significant tremor change, while LeWitt 2008 reported tremor as a TEAE and FAERS flags it — this CONTRADICTS the prior post-hoc tremor-reduction signal (p34/pn_tremor), which has been revised to 'conflicting/uncertain'."
+  },
+  {
+   "topic": "Weight decrease as a pooled adverse reaction",
+   "detail": "The pooled NOURIANZ label Table 1 lists 'decreased appetite' (1-3%) rather than weight loss; weight decrease appears in the individual LeWitt 2008 RCT. The new AE node was scoped as 'decreased appetite / weight decrease' accordingly."
+  },
+  {
+   "topic": "Experimental (non-computational) confirmation of KYNU/ALOX12/PLCB2 or MAO-B engagement by istradefylline for MDD",
+   "detail": "Only in-silico prediction (PMID:39406391) and reviews (e.g., GPCR antidepressant review noting the dual A2A/MAO-B compound 8-(3-chlorostyryl)caffeine, a different molecule) were found; no wet-lab istradefylline assay against these targets. Kept strictly at E5."
+  },
+  {
+   "topic": "Outcome/efficacy data for istradefylline in ALS",
+   "detail": "Only a trial protocol (PMID:41202295) with no results was found; the investigational ALS node is graded E6 pending outcomes."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

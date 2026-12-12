@@ -1,0 +1,529 @@
+{
+ "patch_version": "1.0",
+ "compound": "Nicotinamide adenine dinucleotide (NAD⁺)",
+ "add_nodes": [
+  {
+   "id": "pn_bk_channel",
+   "label": "BK channel (KCNMA1, large-conductance Ca²⁺-activated K⁺ channel)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:Q12791",
+   "xrefs": [
+    "HGNC:6284"
+   ],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Deacetylated by SIRT1 (NAD⁺-dependent) in dentate gyrus granule cells; a newly mapped SIRT1 substrate linking NAD⁺/SIRT1 to anxiety via a channel rather than a transcription factor."
+  },
+  {
+   "id": "pn_sirt4",
+   "label": "SIRT4 (mitochondrial NAD⁺-dependent ADP-ribosyltransferase/lipoamidase)",
+   "layer": 2,
+   "kind": "enzyme",
+   "primary_id": "UniProt:Q9Y6E7",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Uses NAD⁺ to ADP-ribosylate/inhibit glutamate dehydrogenase (GDH); support here is only a computational ternary-complex model (E5). Was previously in overflow (SIRT4/5/7)."
+  },
+  {
+   "id": "pn_neuroinflammation",
+   "label": "Neuroinflammation / microglial activation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0150076",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Direct NAD⁺ treatment reduces microglial neuroinflammation and ROS via Sirt1/PGC-1α in chronic cerebral hypoperfusion; distinct from the (negative) AD cognition node."
+  },
+  {
+   "id": "pn_proteostasis",
+   "label": "Proteostasis (splicing-dependent autophagy)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006511",
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "NAD⁺ reported to restore proteostasis via splicing-dependent autophagy; title-only access, system/species not confirmable — graded E4 as a presumptive cellular study."
+  },
+  {
+   "id": "pn_vci",
+   "label": "Vascular cognitive impairment (chronic cerebral hypoperfusion) — cognition benefit",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Animal model of chronic cerebral hypoperfusion; NAD⁺ improves cognition by reducing neuroinflammation. Positive cognition finding in a vascular model, contrasting with the neutral AD-cognition node (pn_cognition_neg)."
+  },
+  {
+   "id": "pn_muscle_antiinflam",
+   "label": "Aged skeletal muscle anti-inflammatory / transcriptomic signature",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Human RCT: oral NR raised the muscle NAD⁺ metabolome and produced anti-inflammatory transcriptomic signatures, but did NOT improve mitochondrial bioenergetics or insulin sensitivity — a bounded, partly-negative muscle result."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p43",
+   "source": "sirt1",
+   "target": "pn_bk_channel",
+   "type": "upstream_activates",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dentate gyrus granule cells; NAD⁺-dependent deacetylation of KCNMA1",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NAD⁺-dependent deacetylation",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "dentate gyrus in vivo + electrophysiology",
+    "citations": [
+     {
+      "id": "PMID:30271963",
+      "title": "BK channel deacetylation by SIRT1 in dentate gyrus regulates anxiety and response to stress",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "New SIRT1 substrate (ion channel); sign on channel function left 0 as the behavioral consequence is carried by p44."
+  },
+  {
+   "id": "p44",
+   "source": "pn_bk_channel",
+   "target": "pn_anxiety",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dentate gyrus SIRT1-BK axis; disjoint from hippocampal/PFC MAO-A branch (p20) and BNST branch (p21)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "anxiety/stress behavior",
+    "citations": [
+     {
+      "id": "PMID:30271963",
+      "title": "BK channel deacetylation by SIRT1 in dentate gyrus regulates anxiety and response to stress",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Third region-specific SIRT1→anxiety branch; adds to the region-dependent anxiety reconciliation."
+  },
+  {
+   "id": "p45",
+   "source": "pn_sirt2",
+   "target": "pn_depression",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "SIRT2 activity in PFC / VGLUT1+/- model; SIRT2 inhibition is antidepressant and reverses anhedonia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "VGLUT1+/- and antidepressant-screen models",
+    "citations": [
+     {
+      "id": "PMID:28778545",
+      "title": "SIRT2 inhibition reverses anhedonia in the VGLUT1+/- depression model",
+      "year": 2017
+     },
+     {
+      "id": "PMID:28185898",
+      "title": "SIRT2 inhibition modulate glutamate and serotonin systems in the prefrontal cortex and induces antidepressant-like action",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "SIRT2 (NAD⁺-dependent) now linked to depression/anhedonia; NAD⁺-boosting could be pro- or anti-depressive depending on which sirtuin dominates — adds nuance to the p25/p26 reconciliation."
+  },
+  {
+   "id": "p46",
+   "source": "pn_sirt2",
+   "target": "pn_serotonin",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "prefrontal cortex; SIRT2 inhibition raises 5-HT",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "prefrontal cortex microdialysis/neurochemistry",
+    "citations": [
+     {
+      "id": "PMID:28185898",
+      "title": "SIRT2 inhibition modulate glutamate and serotonin systems in the prefrontal cortex and induces antidepressant-like action",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Second NAD⁺-sirtuin route lowering 5-HT (alongside SIRT1→MAO-A, p19)."
+  },
+  {
+   "id": "p47",
+   "source": "nad_plus",
+   "target": "pn_muscle_antiinflam",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "muscle NAD⁺ metabolome / transcriptome",
+    "value": null,
+    "unit": "increased NAD⁺ metabolome + anti-inflammatory signature; no change in bioenergetics",
+    "assay": "randomized double-blind placebo-controlled crossover (n≈12, aged men)",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral nicotinamide riboside in aged humans",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "NR→NAD⁺ salvage",
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT (aged skeletal muscle)",
+    "citations": [
+     {
+      "id": "PMID:31412242",
+      "title": "Nicotinamide Riboside Augments the Aged Human Skeletal Muscle NAD+ Metabolome and Induces Transcriptomic and Anti-inflammatory Signatures",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Small (n≈12) randomized crossover; positive for NAD⁺ metabolome/anti-inflammatory transcriptome but NULL for mitochondrial bioenergetics and insulin sensitivity — tempers the muscle/exercise primary branch."
+  },
+  {
+   "id": "p48",
+   "source": "nad_plus",
+   "target": "pn_neuroinflammation",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic cerebral hypoperfusion; BV2 microglia in vitro",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Sirt1/PGC-1α; reduced mitochondrial damage and ROS",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse + microglial culture",
+    "system": "chronic cerebral hypoperfusion model + BV2 cells",
+    "citations": [
+     {
+      "id": "PMID:34530866",
+      "title": "NAD+ improves cognitive function and reduces neuroinflammation by ameliorating mitochondrial damage and decreasing ROS production in chronic cerebral hypoperfusion models through Sirt1/PGC-1α pathway",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct NAD⁺ compound tested (not a precursor); extends the Sirt1/PGC-1α branch to CNS neuroinflammation."
+  },
+  {
+   "id": "p49",
+   "source": "pn_neuroinflammation",
+   "target": "pn_vci",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic cerebral hypoperfusion; NAD⁺ reduces neuroinflammation and thereby improves cognition",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse",
+    "system": "chronic cerebral hypoperfusion behavior",
+    "citations": [
+     {
+      "id": "PMID:34530866",
+      "title": "NAD+ improves cognitive function and reduces neuroinflammation by ameliorating mitochondrial damage and decreasing ROS production in chronic cerebral hypoperfusion models through Sirt1/PGC-1α pathway",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Positive cognition result in a vascular model — contrast with the neutral AD-cognition node (pn_cognition_neg); benefit appears model-specific."
+  },
+  {
+   "id": "p50",
+   "source": "nad_plus",
+   "target": "pn_proteostasis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "splicing-dependent autophagy",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "splicing-dependent autophagy",
+   "evidence": {
+    "grade": "E4",
+    "species": null,
+    "system": "presumptive cellular study (title-only access)",
+    "citations": [
+     {
+      "id": "PMID:41313318",
+      "title": "NAD+ restores proteostasis through splicing-dependent autophagy",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Title-only; grade is provisional (E4 assumed). A distinct autophagy mechanism (RNA-splicing-coupled) from the SIRT1/mitophagy branch."
+  },
+  {
+   "id": "p51",
+   "source": "nad_plus",
+   "target": "pn_sirt4",
+   "type": "substrate_of",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ternary complex with glutamate dehydrogenase (in-silico model)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": null,
+    "system": "computational ternary-complex model",
+    "citations": [
+     {
+      "id": "PMID:29571013",
+      "title": "A ternary complex model of Sirtuin4-NAD+-Glutamate dehydrogenase",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Computational only; SIRT4 ADP-ribosylates/inhibits GDH using NAD⁺. Promotes SIRT4 from overflow to a minor node."
+  },
+  {
+   "id": "p52",
+   "source": "sirt1",
+   "target": "pn_depression",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "basolateral amygdala SIRT1 activity; disjoint from the systemic NMN/SIRT3 antidepressant branch (p26) and additive to NAc-D1-MSN branch (p25)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "basolateral amygdala depression models",
+    "citations": [
+     {
+      "id": "PMID:34355499",
+      "title": "The role of SIRT1 in the basolateral amygdala in depression-like behaviors in mice",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Second pro-depressive limbic SIRT1 node (BLA), reinforcing region-specificity of the SIRT1→depression direction."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "30271963",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SIRT1 (NAD⁺-dependent) deacetylates the BK channel in dentate gyrus to regulate anxiety — a new SIRT1 substrate and region-specific anxiety branch. Animal, E3. Added p43/p44 + pn_bk_channel."
+  },
+  {
+   "pmid": "34355499",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SIRT1 in basolateral amygdala drives depression-like behavior; region-specific pro-depressive SIRT1 branch. Animal, E3. Added p52."
+  },
+  {
+   "pmid": "28778545",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SIRT2 (NAD⁺-dependent) inhibition reverses anhedonia → SIRT2 activity is pro-depressive. Animal, E3. Added p45 (with 28185898)."
+  },
+  {
+   "pmid": "28185898",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SIRT2 inhibition raises prefrontal serotonin and is antidepressant-like → SIRT2→serotonin (down) and SIRT2→depression. Animal, E3. Added p45/p46."
+  },
+  {
+   "pmid": "10209281",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Drosophila alcohol dehydrogenase kinetics; NAD⁺ is an incidental cofactor in insect enzymology. No mammalian pharmacology; not transferable."
+  },
+  {
+   "pmid": "31412242",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Randomized placebo-controlled crossover of oral NR in aged humans; raised muscle NAD⁺ metabolome and anti-inflammatory transcriptome but not bioenergetics/insulin sensitivity. E1. Added p47 + pn_muscle_antiinflam; bounds the muscle branch."
+  },
+  {
+   "pmid": "41435831",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Intervention is P7C3-A20 (an NAMPT-pathway drug), not NAD⁺ or a named precursor. Results for a different compound do not transfer, even though it acts via NAD⁺ homeostasis."
+  },
+  {
+   "pmid": "36327975",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Basic cell biology of mitochondrial NAD⁺ regeneration (MDH2 reversal, reductive carboxylation) in respiration-deficient cells; no NAD⁺ compound administered as an intervention and no target/phenotype edge for the compound."
+  },
+  {
+   "pmid": "2803253",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Human glutamic-γ-semialdehyde dehydrogenase kinetic mechanism with NAD⁺/NADH as substrate/product; enzymology, not a pharmacological action of the compound."
+  },
+  {
+   "pmid": "34530866",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct NAD⁺ treatment reduces neuroinflammation/ROS and improves cognition via Sirt1/PGC-1α in chronic cerebral hypoperfusion. Animal + microglia, E3. Added p48/p49 + pn_neuroinflammation/pn_vci."
+  },
+  {
+   "pmid": "41313318",
+   "used": true,
+   "access": "title_only",
+   "reason": "Direct NAD⁺ effect on proteostasis via splicing-dependent autophagy; distinct autophagy mechanism. Title-only, grade provisional E4. Added p50 + pn_proteostasis with explicit access caveat."
+  },
+  {
+   "pmid": "29571013",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Computational ternary-complex model of SIRT4–NAD⁺–GDH; compound-specific in-silico mechanism. E5. Added p51 + pn_sirt4 (promoted from overflow)."
+  },
+  {
+   "pmid": "37971292",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Systematic review of NAD in clinical conditions; a review is not primary evidence per the grading rule. Not cited as support."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

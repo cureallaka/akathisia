@@ -1,0 +1,233 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dihydronicotinamide riboside (NRH)",
+ "add_nodes": [
+  {
+   "id": "pn_nqo2_detox",
+   "label": "NQO2-mediated 2-electron quinone/drug detoxification",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006805",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "The 'detoxifying' counterpart to the existing NQO2->ROS toxifying edge (e_nqo2_ros); NQO2 obligately uses NRH (dihydronicotinamide riboside) as its electron-donor cosubstrate. Human hepatic NQO2 shows developmental (ontogeny) and marked population/genetic variability."
+  },
+  {
+   "id": "pn_clozapine_agran",
+   "label": "Clozapine-induced agranulocytosis susceptibility (NQO2-linked)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0012234",
+   "xrefs": {
+    "note": "agranulocytosis"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Human genetic association of the NQO2 (NRH:quinone oxidoreductase 2) gene with clozapine-induced agranulocytosis. This is a clozapine adverse event modulated by NRH's target enzyme; it is NOT an NRH-administration adverse effect and no NRH exposure was studied."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p31",
+   "source": "n_nqo2",
+   "target": "pn_nqo2_detox",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "NAD(P)H",
+    "note": "requires NRH as obligate cosubstrate"
+   },
+   "condition": {
+    "applies_when": "human liver; 2-electron reduction of quinones/drug metabolites",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NRH cosubstrate",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "human hepatic NQO2 characterization (ontogeny/population variability)",
+    "citations": [
+     {
+      "id": "PMID:28346733",
+      "title": "The ontogeny and population variability of human hepatic dihydronicotinamide riboside:quinone oxidoreductase (NQO2)",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Completes the pathway NRH -(substrate_of, e_nrh_nqo2)-> NQO2 -> detoxification; balances the toxifying NQO2->ROS edge already in the graph. Detoxifying vs toxifying outcome is substrate-dependent."
+  },
+  {
+   "id": "p32",
+   "source": "pn_nqo2_detox",
+   "target": "pn_clozapine_agran",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "clozapine exposure; NQO2 genetic variation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "candidate-gene association study",
+    "citations": [
+     {
+      "id": "PMID:14617031",
+      "title": "NQO2 gene is associated with clozapine-induced agranulocytosis",
+      "year": 2003
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced NQO2 detox capacity associates with agranulocytosis risk (protective enzyme when functional). Establishes clinical relevance of the NRH-dependent enzyme; not demonstrated to be modifiable by NRH."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n_nqo2",
+   "field": "notes",
+   "from": "Direct off-target: NRH is its obligate dihydronicotinamide cosubstrate; can drive toxifying redox futile cycle",
+   "to": "Direct off-target: NRH is its obligate dihydronicotinamide cosubstrate; can drive a toxifying redox futile cycle OR 2-electron detoxification depending on substrate. Human hepatic NQO2 shows developmental (ontogeny) and large population/genetic variability (PMID:28346733); NQO2 gene variation is associated with clozapine-induced agranulocytosis (PMID:14617031), giving the NRH-dependent enzyme documented human clinical relevance.",
+   "reason": "Two NQO2-specific human papers (ontogeny/population variability; clozapine-agranulocytosis association) enrich the target node whose defining cosubstrate is NRH.",
+   "citations": [
+    {
+     "id": "PMID:28346733",
+     "title": "The ontogeny and population variability of human hepatic dihydronicotinamide riboside:quinone oxidoreductase (NQO2)",
+     "year": 2017
+    },
+    {
+     "id": "PMID:14617031",
+     "title": "NQO2 gene is associated with clozapine-induced agranulocytosis",
+     "year": 2003
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Direct NRH receptor/channel binding (re-check against supplied papers)",
+   "detail": "None of the 14 papers adds a new direct NRH molecular partner. The only NRH-relevant papers concern NQO2 (already a graph node). Prior negative stands: confirmed direct NRH partners remain ENT1/2, adenosine kinase, and NQO2."
+  },
+  {
+   "topic": "In-silico docking of NRH (re-check)",
+   "detail": "No NRH docking paper among the list. PMID:16302820 is a docking/medicinal-chemistry paper on adenosine-kinase inhibitors (a different compound class), not NRH. Prior negative stands."
+  },
+  {
+   "topic": "'Reduced NR' and 'beta-D-ribofuranosyl' homonym trap",
+   "detail": "Several hits match the search strings but are unrelated compounds: PMID:12777268 'reduced NR' = NMDA receptor NR1 subunit (schizophrenia), not nicotinamide riboside; PMID:11431509 = the transcriptional inhibitor DRB; PMID:360901 = ribavirin; PMID:10928102 = ethynyl-ribofuranosyl uracil PJ272; PMID:24957512 = AICAR. Confirms the term is ambiguous and most 'ribofuranosyl' hits are off-target."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "12777268",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Reduced NR' here = NMDA receptor NR1 subunit transcript in schizophrenia thalamus. Homonym trap; nothing to do with nicotinamide riboside."
+  },
+  {
+   "pmid": "17193197",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Synthetic RNA chemistry with 2'-O-beta-D-ribofuranosyl-adenosine and 1-methyladenosine. Different molecules; no NRH pharmacology."
+  },
+  {
+   "pmid": "16302820",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Adenosine kinase inhibitors (pyrrolo[2,3-d]pyrimidines). ADK is NRH's activating kinase, but this studies inhibitors of a different compound class, not NRH; does not support an NRH edge."
+  },
+  {
+   "pmid": "7115785",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "The '1,4-dihydronicotinamide structure' refers to the reduced nicotinamide moiety of NAD(P)H adducts protecting glutamate dehydrogenase, not to NRH the compound. Does not transfer."
+  },
+  {
+   "pmid": "15246100",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Novel imidazo[1,2-c]pyrimidine ribofuranosyl nucleosides, antiviral. Different compounds."
+  },
+  {
+   "pmid": "14617031",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human candidate-gene study of NQO2 (dihydronicotinamide riboside quinone oxidoreductase 2) — NRH's obligate-cosubstrate target — associated with clozapine-induced agranulocytosis. Supports a target-level clinical node/edge (pn_clozapine_agran, p32) and a NQO2 node revision; graded E2 (human genetic), flagged as NQO2-level not NRH-administration evidence."
+  },
+  {
+   "pmid": "11431509",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cerebellar LTD study; the ribofuranosyl compound is the transcriptional inhibitor DRB (5,6-dichloro-1-beta-D-ribofuranosyl-benzimidazole). Different molecule."
+  },
+  {
+   "pmid": "10928102",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Antitumor ribonucleoside PJ272 (1-(3'-C-ethynyl-beta-D-ribofuranosyl)uracil). Different compound."
+  },
+  {
+   "pmid": "7122238",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Acid-hydrolysis kinetics of 6-substituted 9-(beta-D-ribofuranosyl)purines. Physical-organic chemistry, unrelated compounds."
+  },
+  {
+   "pmid": "40009339",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Berberine/colorectal-cancer metabolomics; matched only on a ribofuranosyl-containing metabolite string. Not NRH."
+  },
+  {
+   "pmid": "360901",
+   "used": false,
+   "access": "title_only",
+   "reason": "Ribavirin (1-beta-D-ribofuranosyl-1,2,4-triazole-3-carboxamide) influenza trial. Different compound."
+  },
+  {
+   "pmid": "6259353",
+   "used": false,
+   "access": "title_only",
+   "reason": "Synthesis/antiviral of a 2-deoxy-beta-D-ribofuranosyl pyrimidinone. Different compound."
+  },
+  {
+   "pmid": "28346733",
+   "used": true,
+   "access": "title_only",
+   "reason": "Human hepatic NQO2 (dihydronicotinamide riboside:quinone oxidoreductase) ontogeny and population variability. Directly characterizes NRH's target enzyme in humans; supports pn_nqo2_detox node/edge (p31) and NQO2 node revision; graded E2 (human mechanistic). Not evidence of NRH administration effects."
+  },
+  {
+   "pmid": "24957512",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "AICAR (5-aminoimidazole-4-carboxamide ribonucleoside monophosphate), an AMPK-related purine intermediate. Different compound."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,132 @@
+{
+ "note": "SYNTHETIC graphs for engine/v2/selftest.py (the engine-x-v2 changes); cases-v1.json is a byte copy of engine/fixtures/cases.json, re-run under v2. Every id with a T- or T: part is invented; the CHEMBL99000001-CHEMBL99000012 ids and the GtoPdb rows are invented too (ChEMBL has not assigned 8-digit ids). Compact statements as in v1: id, s(ubject), r(elation), o(bject); optional sign, state (GENERIC), site, route (UCA, CHEMBL, SIGNOR, R2, R2X, R3 = R3 CLEARED, R3N = R3 NOT_CLEARED), ver (V3), scope, pol (SUPPORTS), claim, side, ctx (context region), cell (context cell population), rev, species; v2 adds src (the R3 gate source, default P3B) and s_ans (an S answer in the store's judging verdicts). A case may name cleared_in_pass2 (on-demand CLEARED) and od_s (on-demand verdicts with an S answer).",
+ "v2_levels": {
+  "statements": [
+   {"id": "S-v2l-01", "s": "chembl:T-D", "r": "ANTAGONIZES", "o": "uniprot:T-R1", "route": "CHEMBL"},
+   {"id": "S-v2l-02", "s": "uniprot:T-R1", "r": "ACTIVATES", "o": "uniprot:T-P2"},
+   {"id": "S-v2l-03", "s": "uniprot:T-P2", "r": "ACTIVATES", "o": "uniprot:T-P3"},
+   {"id": "S-v2l-04", "s": "uniprot:T-P3", "r": "INCREASES_AMOUNT", "o": "var:uniprot:T-A|CL:T-PA|activity", "route": "R3"},
+   {"id": "S-v2l-05", "s": "var:uniprot:T-A|CL:T-PA|activity", "r": "INHIBITS", "o": "var:uniprot:T-B|CL:T-PA|activity", "route": "R3"},
+   {"id": "S-v2l-06", "s": "var:uniprot:T-B|CL:T-PA|activity", "r": "EXCITES", "o": "var:chebi:T-G|UBERON:T-U1|release", "route": "R3"},
+   {"id": "S-v2l-07", "s": "var:chebi:T-G|UBERON:T-U1|release", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-G2|UBERON:T-U1|level", "route": "R3"},
+   {"id": "S-v2l-08", "s": "var:chebi:T-G2|UBERON:T-U1|level", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-v2l-09", "s": "var:chebi:T-M|whole-organism|level", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-M2|whole-organism|level", "route": "R3"},
+   {"id": "S-v2l-10", "s": "var:chebi:T-M2|whole-organism|level", "r": "CONTRIBUTES_TO", "o": "construct:T-K2", "route": "R3"},
+   {"id": "S-v2l-11", "s": "var:chebi:T-M|whole-organism|level", "r": "CONTRIBUTES_TO", "o": "construct:T-K3", "route": "R3"},
+   {"id": "S-v2l-12", "s": "var:uniprot:T-B|CL:T-PA|activity", "r": "INHIBITS", "o": "uniprot:T-P9", "route": "R3"},
+   {"id": "S-v2l-13", "s": "chembl:T-D", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-G|UBERON:T-U1|release", "route": "R3", "state": "ACUTE"},
+   {"id": "S-v2l-14", "s": "chembl:T-D", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "state": "ACUTE"}
+  ]
+ },
+ "v2_bare": {
+  "statements": [
+   {"id": "S-v2b-01", "s": "UBERON:T-STR", "r": "PROJECTS_TO", "o": "UBERON:T-GPE", "route": "R3"},
+   {"id": "S-v2b-02", "s": "UBERON:T-GPE", "r": "INHIBITS_FIRING", "o": "var:uniprot:T-N|UBERON:T-STN|activity", "route": "R3"},
+   {"id": "S-v2b-03", "s": "var:uniprot:T-N|UBERON:T-STN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-v2b-04", "s": "chembl:T-D", "r": "INCREASES_AMOUNT", "o": "UBERON:T-STR", "route": "R3"},
+   {"id": "S-v2b-05", "s": "CL:T-CELL", "r": "EXCITES", "o": "var:uniprot:T-N|UBERON:T-STN|activity", "route": "R3"},
+   {"id": "S-v2b-06", "s": "UBERON:T-GPE", "r": "INHIBITS", "o": "var:uniprot:T-N|UBERON:T-STN|activity", "route": "R3"},
+   {"id": "S-v2b-07", "s": "var:uniprot:T-N|UBERON:T-STN|activity", "r": "EXCITES", "o": "UBERON:T-SNR", "route": "R3"}
+  ]
+ },
+ "v2_null": {
+  "a_seeds": [],
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-nu-01", "s": "chembl:T-N", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-nu-02", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3"},
+   {"id": "S-nu-03", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3", "pol": "NULL_RESULT"},
+   {"id": "S-nu-04", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3", "pol": "MIXED", "state": "ADAPTED"},
+   {"id": "S-nu-05", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3N", "pol": "NULL_RESULT"},
+   {"id": "S-nu-06", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-F", "route": "R3", "pol": "NULL_RESULT"},
+   {"id": "S-nu-07", "s": "uniprot:T-F", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-nu-08", "s": "uniprot:T-E", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-nu-09", "s": "uniprot:P14416", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "pol": "NULL_RESULT", "state": "ACUTE"},
+   {"id": "S-nu-10", "s": "uniprot:T-E", "r": "ACTIVATES", "o": "uniprot:P14416", "route": "R3", "pol": "CONTRADICTS"}
+  ]
+ },
+ "v2_merge": {
+  "statements": [
+   {"id": "S-mg-01", "s": "chembl:T-H", "r": "INHIBITS", "o": "construct:T-LH", "route": "R3", "state": "ACUTE", "ctx": "UBERON:T-STR"},
+   {"id": "S-mg-02", "s": "chembl:T-H", "r": "INHIBITS", "o": "construct:T-LH", "route": "R3", "state": "ACUTE", "cell": "CL:T-MSN"},
+   {"id": "S-mg-03", "s": "chembl:T-H", "r": "INHIBITS", "o": "construct:T-LH", "route": "R3", "state": "ACUTE"},
+   {"id": "S-mg-04", "s": "chembl:T-H", "r": "CONTRIBUTES_TO", "o": "construct:T-LH", "route": "R3", "state": "ACUTE"},
+   {"id": "S-mg-05", "s": "chembl:T-H", "r": "ANTAGONIZES", "o": "uniprot:T-D2", "route": "CHEMBL"},
+   {"id": "S-mg-06", "s": "chembl:T-H", "r": "INHIBITS", "o": "uniprot:T-D2", "route": "R3", "state": "ACUTE"},
+   {"id": "S-mg-07", "s": "uniprot:T-D2", "r": "CONTRIBUTES_TO", "o": "construct:T-LH2", "route": "R3"}
+  ]
+ },
+ "v2_flags": {
+  "statements": [
+   {"id": "S-fl-01", "s": "chembl:T-D", "r": "ANTAGONIZES", "o": "uniprot:T-R", "route": "CHEMBL"},
+   {"id": "S-fl-02", "s": "uniprot:T-R", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3", "src": "P3B"},
+   {"id": "S-fl-03", "s": "uniprot:T-E", "r": "ACTIVATES", "o": "uniprot:T-F", "route": "R3", "src": "P3B_S"},
+   {"id": "S-fl-04", "s": "uniprot:T-F", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "s_ans": true},
+   {"id": "S-fl-05", "s": "uniprot:T-E", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "src": "P3A"},
+   {"id": "S-fl-06", "s": "uniprot:T-R", "r": "ACTIVATES", "o": "uniprot:T-G", "route": "SIGNOR"},
+   {"id": "S-fl-07", "s": "uniprot:T-R", "r": "ACTIVATES", "o": "uniprot:T-H", "route": "R2"},
+   {"id": "S-fl-08", "s": "uniprot:T-G", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-fl-09", "s": "uniprot:T-H", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"}
+  ],
+  "cleared_in_pass2": ["S-fl-06", "S-fl-07"],
+  "od_s": ["S-fl-07"]
+ },
+ "v2_starts": {
+  "a_seeds": ["chembl:CHEMBL99000001"],
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-sa-01", "s": "chembl:CHEMBL99000001", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "R3", "state": "ACUTE"},
+   {"id": "S-sa-02", "s": "chembl:CHEMBL99000002", "r": "INVERSE_AGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-sa-03", "s": "chembl:CHEMBL99000003", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-DA|UBERON:T-STR|release", "route": "R3", "state": "ACUTE"},
+   {"id": "S-sa-04", "s": "var:chebi:T-DA|UBERON:T-STR|release", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-sa-05", "s": "chembl:CHEMBL99000004", "r": "AGONIZES", "o": "uniprot:P29274", "route": "CHEMBL"},
+   {"id": "S-sa-06", "s": "chembl:CHEMBL99000005", "r": "ANTAGONIZES", "o": "uniprot:P29274", "route": "CHEMBL"},
+   {"id": "S-sa-07", "s": "chembl:CHEMBL99000006", "r": "BINDS", "o": "uniprot:T-X", "route": "CHEMBL"},
+   {"id": "S-sa-08", "s": "chembl:CHEMBL99000007", "r": "BINDS", "o": "uniprot:T-X", "route": "CHEMBL"},
+   {"id": "S-sa-09", "s": "chembl:CHEMBL99000008", "r": "AGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-sa-10", "s": "chembl:CHEMBL99000009", "r": "ANTAGONIZES", "o": "uniprot:P29274", "route": "CHEMBL"},
+   {"id": "S-sa-11", "s": "chembl:CHEMBL99000011", "r": "BINDS", "o": "uniprot:P29274", "route": "CHEMBL"},
+   {"id": "S-sa-12", "s": "chembl:CHEMBL99000012", "r": "BINDS", "o": "uniprot:T-X", "route": "CHEMBL"}
+  ],
+  "gtopdb": {
+   "preamble": "# GtoPdb Version: 2026.3 - published: 2026-09-16 (SYNTHETIC rows for the self-test)",
+   "interactions": [
+    ["Target", "Target ID", "Target Gene Symbol", "Target Species", "Ligand", "Ligand ID", "Type", "Action"],
+    ["T-D2", "1", "DRD2", "Human", "T-ligand-3", "9003", "Antagonist", "Antagonist"],
+    ["T-D2", "1", "DRD2", "Rat", "T-ligand-7", "9007", "Antagonist", "Antagonist"],
+    ["T-D2", "1", "DRD2", "Human", "T-ligand-8", "9008", "Agonist", "Agonist"],
+    ["T-D2", "1", "DRD2", "Human", "T-ligand-10", "9010", "Antagonist", "Antagonist"],
+    ["T-D2", "1", "DRD2", "Human", "T-ligand-12", "9012", "Agonist", "Partial agonist"],
+    ["T-A2A", "2", "ADORA2A", "Human", "T-ligand-6", "9006", "Antagonist", "Inverse agonist"],
+    ["T-A2A", "2", "ADORA2A", "Human", "T-ligand-9", "9009", "Agonist", "Agonist"]
+   ],
+   "mapping": [
+    ["Ligand id", "Name", "ChEMBl ID"],
+    ["9003", "T-ligand-3", "CHEMBL99000003"],
+    ["9006", "T-ligand-6", "CHEMBL99000006"],
+    ["9007", "T-ligand-7", "CHEMBL99000007"],
+    ["9008", "T-ligand-8", "CHEMBL99000008"],
+    ["9009", "T-ligand-9", "CHEMBL99000009"],
+    ["9010", "T-ligand-10", "CHEMBL99000010"],
+    ["9012", "T-ligand-12", "CHEMBL99000012"]
+   ]
+  }
+ },
+ "v2_withdrawal": {
+  "a_seeds": [],
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-wd-01", "s": "chembl:T-W", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-wd-02", "s": "chembl:T-W", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-DA|UBERON:T-STR|release", "route": "R3", "state": "EARLY_WITHDRAWAL"},
+   {"id": "S-wd-03", "s": "uniprot:P14416", "r": "ACTIVATES", "o": "uniprot:T-E", "route": "R3"},
+   {"id": "S-wd-04", "s": "uniprot:T-E", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-wd-05", "s": "var:chebi:T-DA|UBERON:T-STR|release", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-wd-06", "s": "chembl:T-W", "r": "ADAPTS_UP", "o": "uniprot:T-UP", "route": "R3", "state": "ADAPTED", "rev": "MONTHS_PLUS"},
+   {"id": "S-wd-07", "s": "uniprot:T-UP", "r": "ACTIVATES", "o": "var:uniprot:T-UP|CL:T-MSN|activity", "route": "R3", "state": "LATE_WITHDRAWAL"},
+   {"id": "S-wd-08", "s": "var:uniprot:T-UP|CL:T-MSN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3"},
+   {"id": "S-wd-09", "s": "chembl:T-W", "r": "ADAPTS_DOWN", "o": "uniprot:T-DN", "route": "R3", "state": "ADAPTED", "rev": "UNKNOWN"},
+   {"id": "S-wd-10", "s": "chembl:T-W", "r": "ADAPTS_UP", "o": "uniprot:T-WK", "route": "R3", "state": "ADAPTED", "rev": "WEEKS"},
+   {"id": "S-wd-11", "s": "chembl:T-W", "r": "INCREASES_AMOUNT", "o": "var:chebi:T-DA|UBERON:T-STR|release", "route": "R3", "state": "ACUTE"}
+  ]
+ }
+}

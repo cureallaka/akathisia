@@ -1,0 +1,207 @@
+{
+ "patch_version": "1.0",
+ "compound": "Enclomiphene citrate",
+ "revise": [
+  {
+   "target": "e20",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "DOI:10.1038/nrurol.2016.62",
+     "title": "Diagnosis and treatment of infertility-related male hormonal dysfunction",
+     "year": 2016
+    }
+   ],
+   "to": [
+    {
+     "id": "DOI:10.1038/nrurol.2016.62",
+     "title": "Diagnosis and treatment of infertility-related male hormonal dysfunction",
+     "year": 2016
+    },
+    {
+     "id": "LABEL:clomiphene citrate",
+     "title": "Clomiphene Citrate FDA Label - Visual Disorders / Adverse Reactions",
+     "year": 2024
+    }
+   ],
+   "reason": "Restating the turn-2 revision as a valid full JSON citation list: the clomiphene label documents visual disorders (blurred vision, photopsia, scotomata, rare possibly-irreversible visual loss), strengthening the edge beyond the review.",
+   "citations": [
+    {
+     "id": "LABEL:clomiphene citrate",
+     "title": "Clomiphene Citrate FDA Label - Visual Disorders / Adverse Reactions",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e21",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "DOI:10.1038/nrurol.2016.62",
+     "title": "Diagnosis and treatment of infertility-related male hormonal dysfunction",
+     "year": 2016
+    }
+   ],
+   "to": [
+    {
+     "id": "DOI:10.1038/nrurol.2016.62",
+     "title": "Diagnosis and treatment of infertility-related male hormonal dysfunction",
+     "year": 2016
+    },
+    {
+     "id": "PMID:31216250",
+     "title": "Long-Term Safety and Efficacy of Clomiphene Citrate for the Treatment of Hypogonadism",
+     "year": 2019
+    },
+    {
+     "id": "LABEL:clomiphene citrate",
+     "title": "Clomiphene Citrate FDA Label - Psychiatric Adverse Reactions",
+     "year": 2024
+    }
+   ],
+   "reason": "Restating the turn-2 revision as a valid full JSON citation list: mood changes are the most common side effect in a long-term male hypogonadism cohort and are listed on the clomiphene label (anxiety, irritability, mood changes, depression).",
+   "citations": [
+    {
+     "id": "PMID:31216250",
+     "title": "Long-Term Safety and Efficacy of Clomiphene Citrate for the Treatment of Hypogonadism",
+     "year": 2019
+    },
+    {
+     "id": "LABEL:clomiphene citrate",
+     "title": "Clomiphene Citrate FDA Label - Psychiatric Adverse Reactions",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e9",
+   "field": "sign",
+   "from": 1,
+   "to": -1,
+   "reason": "Sign error producing a wrong net direction. e8 (enclomiphene → ERE transcription) is -1, so for the established net effect (enclomiphene RAISES GnRH/LH) the ERE→GnRH edge must be inhibitory: hypothalamic estrogen signaling represses GnRH/kisspeptin, and reduced ERE 'derepresses' GnRH. With the old +1, e8(-1)×e9(+1) would predict decreased GnRH, contradicting all downstream human LH/T data. The edge's own note ('derepressed GnRH drive') already implies repression.",
+   "citations": [
+    {
+     "id": "PMID:6783716",
+     "title": "Agonist and Antagonist Activity of en-Clomiphene Upon Oestrogen-Mediated Events in the Uterus, Pituitary Gland and Brain of the Rat",
+     "year": 1981
+    },
+    {
+     "id": "PMID:6401242",
+     "title": "Estrogenic and Antiestrogenic Effects of Enclomiphene and Zuclomiphene on Gonadotropin Secretion by Ovine Pituitary Cells in Culture",
+     "year": 1983
+    }
+   ]
+  },
+  {
+   "target": "e9",
+   "field": "type",
+   "from": "upstream_activates",
+   "to": "upstream_inhibits",
+   "reason": "Type must match the corrected sign: ERE-mediated hypothalamic estrogen signaling inhibits (represses) GnRH pulsatility; enclomiphene's GnRH rise is mediated by reducing this tone via e8, not by direct activation.",
+   "citations": [
+    {
+     "id": "PMID:6783716",
+     "title": "Agonist and Antagonist Activity of en-Clomiphene Upon Oestrogen-Mediated Events in the Uterus, Pituitary Gland and Brain of the Rat",
+     "year": 1981
+    }
+   ]
+  },
+  {
+   "target": "e9",
+   "field": "notes",
+   "from": "Collapsed step: reduced estrogen signaling → derepressed GnRH/kisspeptin drive. Species-dependent (antagonist in ovine, estrogenic in rat pituitary).",
+   "to": "Encodes the inhibitory tone of hypothalamic ERE/estrogen signaling on GnRH/kisspeptin (sign -1, collapsing the kisspeptin intermediate). Enclomiphene raises GnRH by reducing this ERE tone via e8 (double-negative → net ↑GnRH). Species/model-dependent: functional activation in beef cow (PMID:3112086) but no LH change in another cow study (PMID:1778825); human LH/FSH/T data are the authoritative support.",
+   "reason": "Align the note with the corrected inhibitory semantics and flag the bovine model dependence.",
+   "citations": []
+  },
+  {
+   "target": "e24",
+   "field": "sign",
+   "from": -1,
+   "to": 1,
+   "reason": "For an internally consistent negative-feedback loop, estradiol must INCREASE hypothalamic ERE transcription (+1); that increased ERE then inhibits GnRH via the corrected e9 (-1), yielding net suppression of the axis by estradiol. With e9 now -1, leaving e24 at -1 would make estradiol paradoxically disinhibit GnRH.",
+   "citations": []
+  },
+  {
+   "target": "e24",
+   "field": "type",
+   "from": "upstream_inhibits",
+   "to": "expression_up",
+   "reason": "Type must match corrected sign: estradiol drives (up-regulates) ER-mediated hypothalamic/pituitary transcription; the net negative feedback on GnRH is carried downstream by e9. feedback:true retained (rising aromatized estradiol from e16 dampens the axis).",
+   "citations": []
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e1",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "e17",
+   "e18",
+   "p16"
+  ],
+  "secondary": [
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e8",
+   "e16",
+   "e19",
+   "e20",
+   "e21",
+   "e22",
+   "e24",
+   "p5",
+   "p9",
+   "p10",
+   "p13",
+   "p17"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e4",
+    "e5",
+    "p17"
+   ],
+   "resolution": "ERα direction is estrogen-concentration/tissue-dependent, not contradictory. e4 (antagonist, -1) applies when physiologic/high estradiol is present (hypothalamic–pituitary in men); e5 (partial agonist, +1) applies at very low ambient estrogen; p17 (in vivo estrogenic agonism, +1) is the whole-animal manifestation of e5 (rat uterotrophic DNA increase, guinea-pig luteolysis). Disjoint condition.applies_when already separates them; retained as parallel SERM branches."
+  },
+  {
+   "edges": [
+    "e8",
+    "e9",
+    "e24"
+   ],
+   "resolution": "Corrected the hypothalamic feedback loop so signs are internally consistent: enclomiphene ↓ERE (e8, -1); ERE inhibits GnRH (e9 flipped to upstream_inhibits, -1); estradiol ↑ERE (e24 flipped to expression_up, +1). Net: enclomiphene raises GnRH (−×−), while aromatized estradiol (e16) → ↑ERE → ↓GnRH forms a coherent negative-feedback loop. Previous e9(+1)/e24(-1) predicted the wrong net direction."
+  },
+  {
+   "edges": [
+    "e9",
+    "p16"
+   ],
+   "resolution": "Bovine data conflict reconciled as model/dose-dependent dissociation: PMID:3112086 showed enclomiphene shortened the postpartum interval (functional axis activation, supports e9), whereas PMID:1778825 showed hypothalamic/pituitary ER depletion WITHOUT an LH or estrus change (supports p16's receptor-engagement step but not functional activation). Receptor depletion (p16) is necessary but not always sufficient for gonadotropin rise; the authoritative support for the functional step is the human E1–E2 LH/FSH/T data (e10, e13, e14)."
+  },
+  {
+   "edges": [
+    "e17",
+    "p15"
+   ],
+   "resolution": "No contradiction once scoped: e17 (treats secondary hypogonadism, E1) is biochemical (restores T, LH/FSH); p15 (sexual function, sign 0, E1) reflects that symptomatic/sexual benefit was not demonstrated despite testosterone normalization. e17's note already carries the symptomatic-efficacy caveat; both retained with distinct endpoints."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

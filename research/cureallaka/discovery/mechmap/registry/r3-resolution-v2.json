@@ -1,0 +1,122 @@
+{
+ "schema": "mechmap/r3-resolution/v2",
+ "spec": "SPEC.md §5.1 R3 and §17 (v1.6); registry/review-p3a-2026-10-06.json P3A-D3 and P3A-D4",
+ "status": "DRAFT (P3b): registered in P3B-SEAT before any model call",
+ "applies_to": "the P3a extraction as it stands (runs/P3A/extract/status.jsonl; raw answers in MM/work/raw/p3a-extract/); no new extraction and no new paper",
+ "rule": "as r3-slice-v1.json resolution: code maps each mention to an id; a mention that does not map is UNRESOLVED and two candidate ids make it AMBIGUOUS; nothing is guessed",
+ "scope_of_v2": "v2 runs only on mentions v1 left UNRESOLVED. A mention v1 resolved, or found AMBIGUOUS, keeps v1's outcome, so every statement store/r3 admitted is unchanged",
+ "order": "for each mention, the lookups of its kind below in the order listed; the first lookup that yields exactly one id wins; a lookup that yields two or more ids makes the mention AMBIGUOUS and stops",
+ "normalise": [
+  "Unicode NFKC; lower case; whitespace collapsed",
+  "Greek letters to their names (alpha, beta, gamma, delta, kappa, mu, sigma) and the delta sign of deltaFosB to 'delta'",
+  "inside a receptor or gene code, brackets and hyphens around a subscript are removed: D(2) to d2, D-2 to d2, A(2A) to a2a, 5-HT(1A) to 5-ht1a",
+  "a trailing plural s or es on the last word is removed",
+  "a trailing parenthetical abbreviation is removed after the abbreviation rule has used it: 'adenosine A2A receptors (A2AR)' to 'adenosine a2a receptor'"
+ ],
+ "abbreviations": {
+  "rule": "an abbreviation the paper's own title or abstract defines (a long form followed by the short form in parentheses, by the Schwartz and Hearst 2003 algorithm) is replaced by its long form before any lookup, for every mention kind, behaviour measures included",
+  "text": "the title and abstract as P3a's extraction items hold them (MM/work/items/r3-extract.jsonl)",
+  "otherwise": "an abbreviation the paper does not define is looked up as written"
+ },
+ "drugs": {
+  "lookups": [
+   "v1: the 56 A-seed drugs (unchanged)",
+   "drug-universe-v1.json: its 242 drugs by label and names",
+   "ChEMBL REST on www.ebi.ac.uk: molecules whose pref_name or a molecule synonym equals the normalised name (iexact filters), each mapped to its parent (molecule_hierarchy.parent_chembl_id, else itself); one parent resolves to chembl:<parent>"
+  ],
+  "code_names": "a name of 1 to 6 letters and 2 to 7 digits (SCH 23390, SKF-38393, LY171555) is looked up written with a space, a hyphen and neither; hits from all spellings are pooled",
+  "salt_words_dropped": ["hydrochloride", "hcl", "hydrobromide", "maleate", "fumarate", "tartrate", "mesylate", "sulfate", "sulphate", "citrate", "phosphate", "sodium", "potassium"],
+  "kept_as_written": "stereo prefixes ((+)-, (-)-, (R)-, (S)-, l-, d-, levo-, dextro-) and esters such as decanoate; if the exact name misses, nothing is stripped",
+  "release": "record the ChEMBL release the API reports (status endpoint) in the store manifest",
+  "unresolved_classes": {"DIET": "the word diet", "PROCEDURE": "lesion, ablation, injury, stimulation, DBS", "GENOTYPE": "knockout, deficient, lacking, transgenic, mutant, -/-", "MIXTURE": "two agents joined by '/' or 'and'", "OTHER": "anything else"}
+ },
+ "proteins_and_families": {
+  "lookups": [
+   "v1: the P2 resolver (seeds-v1 names, UniProt names under va-v4's name guard, FamPlex names)",
+   "receptor_table below, after the receptor grammar",
+   "marker_table below",
+   "UniProt REST: reviewed human entries (organism_id 9606) whose gene name or gene synonym equals the normalised mention (gene_exact), under va-v4's name guard: a mention equal to another gene's primary symbol resolves only to that gene"
+  ],
+  "receptor_grammar": "remove the words receptor(s), autoreceptor(s), heteroreceptor(s), adrenoceptor(s), presynaptic, postsynaptic, subtype, long, short, 'high-affinity state' and '(high)' ('type' stays: 'D2-type' often names the D2-like class); remove an r or rs suffix and a '-r' ending on the code (d2r to d2, d2 da-r to d2); the family word that was present (dopamine or DA, adenosine, serotonin or 5-HT, muscarinic, opioid, cannabinoid, histamine, adrenergic or adrenoceptor) selects the family; the remaining code must equal one of that family's codes. A code listed under requires_family_word resolves only when its family word was present",
+  "receptor_table": [
+   {"family": "dopamine", "codes": {"d1": "DRD1", "d1a": "DRD1", "d2": "DRD2", "d2l": "DRD2", "d2s": "DRD2", "d3": "DRD3", "d4": "DRD4", "d5": "DRD5", "d1b": "DRD5"}},
+   {"family": "adenosine", "codes": {"a1": "ADORA1", "a2a": "ADORA2A", "a2b": "ADORA2B", "a3": "ADORA3"}, "requires_family_word": ["a1", "a3"]},
+   {"family": "serotonin", "codes": {"5-ht1a": "HTR1A", "5-ht1b": "HTR1B", "5-ht1d": "HTR1D", "5-ht2a": "HTR2A", "5-ht2b": "HTR2B", "5-ht2c": "HTR2C", "5-ht4": "HTR4", "5-ht6": "HTR6", "5-ht7": "HTR7"}},
+   {"family": "muscarinic", "codes": {"m1": "CHRM1", "m2": "CHRM2", "m3": "CHRM3", "m4": "CHRM4", "m5": "CHRM5"}, "requires_family_word": ["m1", "m2", "m3", "m4", "m5"]},
+   {"family": "opioid", "codes": {"mu": "OPRM1", "mor": "OPRM1", "mu-opioid": "OPRM1", "delta": "OPRD1", "dor": "OPRD1", "kappa": "OPRK1", "kor": "OPRK1", "kappa opioid": "OPRK1", "nop": "OPRL1"}, "requires_family_word": ["mu", "delta", "kappa"]},
+   {"family": "cannabinoid", "codes": {"cb1": "CNR1", "cb2": "CNR2", "type 1": "CNR1", "type 2": "CNR2"}, "requires_family_word": ["type 1", "type 2"]},
+   {"family": "histamine", "codes": {"h1": "HRH1", "h2": "HRH2", "h3": "HRH3", "h4": "HRH4"}, "requires_family_word_or_r_suffix": ["h1", "h2", "h3", "h4"]},
+   {"family": "adrenergic", "codes": {"alpha1a": "ADRA1A", "alpha1b": "ADRA1B", "alpha1d": "ADRA1D", "alpha2a": "ADRA2A", "alpha2b": "ADRA2B", "alpha2c": "ADRA2C", "beta1": "ADRB1", "beta2": "ADRB2", "beta3": "ADRB3"}, "requires_family_word": ["alpha1a", "alpha1b", "alpha1d", "alpha2a", "alpha2b", "alpha2c", "beta1", "beta2", "beta3"]},
+   {"family": "metabotropic glutamate", "codes": {"mglu1": "GRM1", "mglu2": "GRM2", "mglu3": "GRM3", "mglu4": "GRM4", "mglu5": "GRM5", "mglu6": "GRM6", "mglu7": "GRM7", "mglu8": "GRM8"}},
+   {"family": "sigma", "codes": {"sigma-1": "SIGMAR1", "sigma1": "SIGMAR1", "sig-1": "SIGMAR1"}},
+   {"family": "trace amine", "codes": {"taar1": "TAAR1"}}
+  ],
+  "not_in_table_on_purpose": "class names (D1-like, D2-like, D2/D3, 'dopamine receptors', group I mGluRs) resolve only through a FamPlex family the pinned FamPlex lists; otherwise they stay UNRESOLVED",
+  "marker_table": {
+   "c-fos": "FOS", "fos": "FOS", "fos protein": "FOS", "c-fos mrna": "FOS",
+   "fosb": "FOSB", "deltafosb": "FOSB",
+   "arc": "ARC", "egr1": "EGR1", "zif268": "EGR1", "ngfi-a": "EGR1", "krox-24": "EGR1",
+   "enkephalin": "PENK", "preproenkephalin": "PENK", "proenkephalin": "PENK",
+   "substance p": "TAC1", "preprotachykinin": "TAC1",
+   "dynorphin": "PDYN", "prodynorphin": "PDYN",
+   "neurotensin": "NTS",
+   "dopamine transporter": "SLC6A3", "dat": "SLC6A3",
+   "serotonin transporter": "SLC6A4", "sert": "SLC6A4",
+   "norepinephrine transporter": "SLC6A2", "noradrenaline transporter": "SLC6A2",
+   "vmat2": "SLC18A2", "glt-1": "SLC1A2", "eaat2": "SLC1A2", "ent1": "SLC29A1",
+   "tyrosine hydroxylase": "TH", "choline acetyltransferase": "CHAT", "chat": "CHAT",
+   "darpp-32": "PPP1R1B", "inhibitor-1": "PPP1R1A",
+   "rgs9-2": "RGS9", "rhes": "RASD2",
+   "galphaolf": "GNAL", "galpha olf": "GNAL", "galphaz": "GNAZ", "galpha z": "GNAZ",
+   "ac5": "ADCY5", "adenylyl cyclase 5": "ADCY5", "adenylyl cyclase type 5": "ADCY5",
+   "trkb": "NTRK2", "gsk3beta": "GSK3B", "gsk-3beta": "GSK3B", "beta-catenin": "CTNNB1",
+   "glutamine synthetase": "GLUL", "parvalbumin": "PVALB", "mch1r": "MCHR1"
+  },
+  "family_markers": "Fos-like immunoreactivity (FLI), CaMKII, ERK1/2, HSP-70 and GABA(B) resolve to a FamPlex family only if the pinned FamPlex lists one by that name or synonym; otherwise UNRESOLVED",
+  "verification": "at T1, each symbol of both tables must match exactly one reviewed human UniProt entry by gene name (rest.uniprot.org, logged with its accession); a row that fails is dropped and logged, never repaired by hand",
+  "unresolved_classes": {"LOSS_OF_FUNCTION": "lack of, loss of, deficien-, knockout, KO, -/-, null, deletion, inactivation, lacking (deferred, P3A-D4)", "RADIOLIGAND_SITE": "a bracketed isotope such as [3H] or [125I], or 'binding sites'", "OTHER": "anything else"}
+ },
+ "regions": {
+  "lookups": [
+   "v1: the 23 slice regions and their names (unchanged)",
+   "adjective_table below",
+   "OLS4 on www.ebi.ac.uk: UBERON terms whose label or exact synonym equals the normalised name, accepted only if the term descends (is_a or part_of, OLS4 hierarchicalAncestors) from brain UBERON:0000955; one term resolves"
+  ],
+  "adjective_table": {"striatal": "striatum", "neostriatal": "striatum", "nigral": "substantia nigra", "pallidal": "globus pallidus", "accumbal": "nucleus accumbens", "accumbens": "nucleus accumbens", "thalamic": "thalamus", "hypothalamic": "hypothalamus", "amygdalar": "amygdala", "amygdaloid": "amygdala", "cortical": "cerebral cortex", "prefrontal": "prefrontal cortex", "mesencephalic": "midbrain", "cerebellar": "cerebellum", "hippocampal": "hippocampus"},
+  "abbreviation_table": {"pfc": "prefrontal cortex", "mpfc": "medial prefrontal cortex", "bla": "basolateral amygdaloid nuclear complex", "ep": "entopeduncular nucleus", "lh": "lateral hypothalamic area", "rmtg": "rostromedial tegmental nucleus", "zi": "zona incerta", "sn": "substantia nigra", "ca1": "CA1 field of hippocampus", "ca3": "CA3 field of hippocampus"},
+  "ids": "every target in both tables is resolved at T1 like a mention: v1's region names first (so 'pallidal' reaches v1's globus pallidus row), then OLS4 (UBERON, label or exact synonym, under brain); a target that resolves to no single term is dropped and logged",
+  "unresolved_classes": {"NON_ANATOMICAL": "cells, cultures, cell lines, processes, terminals, membranes", "VAGUE": "brain areas, various regions, several nuclei", "PROCEDURE": "lesion, ablation, injury", "OTHER": "anything else"}
+ },
+ "cell_populations": {
+  "lookups": [
+   "v1: the 7 slice cell populations and their names (unchanged)",
+   "msn_grammar below",
+   "OLS4 on www.ebi.ac.uk: CL terms whose label or exact synonym equals the normalised name; one term resolves",
+   "class_table below",
+   "neuron_at_region below"
+  ],
+  "msn_grammar": {
+   "CL:4023026": "(d1 | d1r | d1-expressing | d1 receptor-expressing | drd1 | direct pathway | direct-pathway | striatonigral) followed by (msn | spn | medium spiny neuron | spiny projection neuron | projection neuron | neuron | cell)",
+   "CL:4023029": "(d2 | d2r | d2-expressing | d2 receptor-expressing | drd2 | indirect pathway | indirect-pathway | striatopallidal) followed by the same nouns",
+   "CL:1001474": "projection neuron(s) of the striatum, striatal projection neuron(s), medium-sized spiny neuron(s)"
+  },
+  "class_table": {"gabaergic neuron": "CL:0000617", "glutamatergic neuron": "CL:0000679", "serotonergic neuron": "CL:0000850", "5-ht neuron": "CL:0000850", "cholinergic neuron": "CL:0000108", "cholinergic interneuron": "CL:0000108", "tonically active neuron": "CL:0000108", "tan": "CL:0000108"},
+  "class_table_place": "a tonically active neuron or TAN is placed in striatum when the statement names no place",
+  "neuron_at_region": "'<region> neuron(s)', '<region adjective> neuron(s)' and 'neuron(s) in or of <region>', with the region resolved by the region lookups, become neuron CL:0000540 with that region as its place",
+  "ids": "every CL id above is read from OLS4 by exact id at T1 and must carry the label the table implies (neuron, GABAergic neuron, glutamatergic neuron, serotonergic neuron, cholinergic neuron, the slice's MSN labels); a mismatch drops the row",
+  "unresolved_classes": {"GENOTYPE_OR_STRAIN": "mice, rats, strain or line names, knockout, transgenic, mutant", "NON_NEURONAL": "astrocytes, glia, processes", "OTHER": "anything else"}
+ },
+ "small_molecules": {
+  "lookups": [
+   "v1: r2-admission-v1.json's list by ChEBI name and synonyms (unchanged)",
+   "transmitter_abbreviations below, to that list's ChEBI id only if the molecule is on the list"
+  ],
+  "transmitter_abbreviations": {"da": "dopamine", "ne": "noradrenaline", "na": "noradrenaline", "5-ht": "serotonin", "ach": "acetylcholine", "glu": "glutamate", "ado": "adenosine"},
+  "modifiers_dropped": ["endogenous", "endogenously released", "extracellular", "released"],
+  "unresolved_classes": {"RADIOLIGAND": "a bracketed isotope or a binding-potential measure", "MIXTURE": "two molecules joined by '/' or 'and'", "OTHER": "anything else"}
+ },
+ "not_changed": "behaviour measures as subjects (AS_SUBJECT), variables without a place, sites, states and regimens follow r3-slice-v1.json and the P3a builder unchanged",
+ "rendering": "as P3a's P7: each entity shows its standard name, then the text's own form in quotes when it differs, so a wrong mapping is visible to the judges",
+ "network": "www.ebi.ac.uk (ChEMBL and OLS4) and rest.uniprot.org only, cached under MM/work/cache/http-p3b/; a cap reached leaves the rest UNRESOLVED (counted LOOKUP_CAP)",
+ "carry_over": "every statement store/r3 admitted must reappear in store/r3b with the same stmt_id and the same projected record; its P3a gate outcome is carried over, except the J2-abstained ones, which seat S judges (seats-v2.json)"
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "brain-compartment-equilibration-lag",
+  "canonical_name": "Brain-compartment equilibration lag behind plasma during dose changes",
+  "aliases": [
+    "CNS equilibration delay",
+    "tissue partitioning lag",
+    "delayed occupancy kinetics",
+    "brain-plasma dissociation window"
+  ],
+  "one_line": "Striatal extracellular drug concentration trails plasma by hours to days depending on lipophilicity and tissue partitioning, so symptom onset after a dose change lags the change itself - systematically corrupting causal attribution and the timing of every countermeasure.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "blood_brain_barrier",
+    "nigrostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.7,
+      "note": "occupancy integrates the lagged CNS-compartment exposure, not the contemporaneous plasma value"
+    },
+    {
+      "symbol": "ABCB1",
+      "name": "ATP-binding cassette subfamily B member 1 (P-glycoprotein)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.35,
+      "note": "efflux activity shapes CNS entry kinetics and adds interindividual variance to the lag"
+    }
+  ],
+  "mechanism": {
+    "molecular": "Multi-compartment distribution physics: highly lipophilic antipsychotics partition massively into fat and brain tissue; after a dose change plasma moves within the elimination half-life while brain extracellular concentration follows with an additional lag set by partition coefficient, perfusion and efflux, so receptor occupancy reflects last week's dosing rather than today's.",
+    "cellular": "Receptor occupancy behaves as a moving average of recent CNS exposure, decoupling it from the plasma curve clinicians and levels actually measure.",
+    "circuit": "Striatal and mesocortical thresholds are crossed - in either direction - on the CNS-compartment clock, which runs behind every prescription event.",
+    "symptom": "Patients report restlessness beginning about a week after an increase, so the increase escapes blame; conversely relief after a reduction also lags, prompting unnecessary escalation before the reduction had finished working.",
+    "chain": [
+      "Dose changed.",
+      "Plasma adjusts within the elimination half-life; brain extracellular concentration lags by additional days, partition-dependent.",
+      "Symptoms emerge inside the lag window, temporally dissociated from the trigger.",
+      "Attribution fails; an innocent intervening event or unrelated drug is blamed; the original agent is escalated.",
+      "Recognising the lag restores correct attribution and correctly timed countermeasures."
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "the lag itself spans hours to days depending on compound",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Lag magnitudes for many agents are poorly quantified in humans; PET data suggest some antipsychotics equilibrate fast enough that the lag rarely matters clinically; and invoking lag risks becoming a universal excuse that dissolves any inconvenient temporal association post hoc."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Improves attribution and countermeasure timing in acute presentations where symptoms lag the trigger, but is explanatory infrastructure rather than treatment."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Partly explains why accumulating exposure goes unrecognized for months; modest contribution to earlier substrate-sparing decisions."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Taper decrements also equilibrate slowly; understanding the lag prevents premature reinstatement triggered by lag-phase symptoms that were already resolving."
+    },
+    "chronic": {
+      "effect": 0,
+      "confidence": 0.35,
+      "rationale": "Once exposures have been stable for months the lag is arithmetically irrelevant to the current state; honest zero with low confidence."
+    }
+  },
+  "interventions": [],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Multi-compartment distribution imposes a lag of brain extracellular concentration behind plasma that scales with lipophilicity and tissue partitioning.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": []
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "PET occupancy measurements demonstrate delayed equilibration of striatal occupancy after oral dose changes for selected antipsychotics.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "PET occupancy kinetics after antipsychotic dose change",
+          "source_note": "PET literature recall",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.767Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "1533719",
+          "title": "Time course of D2-dopamine receptor occupancy examined by PET after single oral doses of haloperidol.",
+          "year": 1992,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.70, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.815Z",
+            "actual_title": "Time course of D2-dopamine receptor occupancy examined by PET after single oral doses of haloperidol.",
+            "title_similarity": null,
+            "cosine": 0.7021,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misuse of the lag argument to dismiss genuine adverse-event attributions indefinitely",
+      "severity": "low",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "invoke only with compound-specific or estimated lag constants, never generically"
+    }
+  ],
+  "contraindications": [],
+  "interactions": [
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "synergy",
+      "note": "DDI-induced exposure shifts express on the lagged CNS clock",
+      "confidence": 0.65
+    },
+    {
+      "slug": "formulation-switch-bioequivalence-shift",
+      "type": "synergy",
+      "note": "formulation changes inherit the same lagged-expression problem",
+      "confidence": 0.6
+    },
+    {
+      "slug": "inter-dose-trough-amplitude-smoothing",
+      "type": "synergy",
+      "note": "tissue buffering naturally damps the sawtooth; dosing strategy should exploit it",
+      "confidence": 0.6
+    },
+    {
+      "slug": "initiation-phase-prophylactic-titration",
+      "type": "synergy",
+      "note": "screening schedules must respect the lag or early reads mislead",
+      "confidence": 0.7
+    },
+    {
+      "slug": "plasma-level-guided-taper-steering",
+      "type": "synergy",
+      "note": "levels approximate, but do not equal, the CNS quantity driving symptoms",
+      "confidence": 0.6
+    },
+    {
+      "slug": "depot-release-tail-occupancy-persistence",
+      "type": "synergy",
+      "note": "the depot tail is the extreme case of the same compartment physics",
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "serial PET occupancy (research)",
+    "paired plasma-CSF sampling (rarely feasible)",
+    "population distributions of symptom onset after dated dose changes"
+  ],
+  "testable_predictions": [
+    "Occupancy-proxy measures will show a multi-day lag for highly lipophilic agents after dose change.",
+    "Akathisia onset after dose increase will centre at lag-consistent delays rather than clustering on day one.",
+    "Countermeasure protocols timed against estimated lag will outperform immediate-reactive protocols in controlled comparison."
+  ],
+  "open_questions": [
+    "Human lag constants per compound - the field has almost none",
+    "P-glycoprotein genotype contribution to lag variance",
+    "Whether active interventions (hydration, activity) measurably shorten equilibration"
+  ],
+  "differential_notes": "Attribution value concentrated in acute and withdrawal windows where timing decisions matter; negligible in tardive and nil in chronic by construction.",
+  "provenance": {
+    "created_at": "2026-08-26T20:46:11.580Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p4",
+    "domain": "gap-review-gaps",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-26T20:46:11.580Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_brain_compartment_equilibration_lag",
+  "scores": {
+    "breadth_score": 16,
+    "confidence": 0.5,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 12.8,
+    "translational_readiness": 0.6,
+    "discovery_value": 12.2,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+1 W+2 C+0",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+1 W+2 C+0 | POS=5 NEG=0 breadth=2 raw=5x1.18=5.9 breadth_score=16 conf=0.5 evid=0.05(mechanistic_inference) contra=0 => composite=12.8 translational=0.6 discovery=12.2"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 1533719 to evidence[1] (rct_human_adjacent, cosine 0.70) - pending promotion to verified; top-3 candidates: 1533719, 14557141, 2888060"
+  ]
+}

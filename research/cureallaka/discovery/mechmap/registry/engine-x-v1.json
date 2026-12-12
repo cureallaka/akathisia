@@ -1,0 +1,40 @@
+{
+  "schema": "mechmap/engine-x/v1",
+  "spec": "SPEC.md §7 and §17 (v1.5); registry/review-p2d-2026-10-06.json P2D-D6",
+  "status": "DRAFT (P5x)",
+  "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+  "inputs": {
+    "store": "store v3 plus the R3 store of P3a",
+    "admitted": "statements of TRAVERSE routes (routes-v3.json) plus statements the gate has CLEARED (gate-v2.json)",
+    "on_demand_gating": "a GATED statement (R1-SIGNOR, R2) that lies on a pass-1 candidate path is judged by the gate; at most 300 such judgments, in order of the number of candidate paths each statement lies on, then stmt_id"
+  },
+  "templates": "templates-v3.json (levels L0 to L6, hop cap 8, family, state and scope rules)",
+  "levels": {
+    "L0": "chembl: drugs",
+    "L1": "the drug's protein targets (uniprot:, fam:, cx:)",
+    "L2": "other proteins, protein states, families, complexes, chebi:, GO:",
+    "L3": "var: with a CL place",
+    "L4": "var: with a UBERON place, and proj:",
+    "L5": "var: with the whole organism as place",
+    "L6": "construct:"
+  },
+  "starts": {
+    "Q1": "A-seed drugs with an ANTAGONIZES, INVERSE_AGONIZES or PARTIAL_AGONIZES statement on DRD2 or a family containing it",
+    "Q2": "the Q1 starts in states ADAPTED and LATE_WITHDRAWAL (SPEC 4.3: withdrawal is computed from ADAPTS_UP and ADAPTS_DOWN statements whose reversal outlasts the drug)",
+    "Q3": "ADORA2A and its ligands among the A-seed drugs"
+  },
+  "ends": "construct: nodes (bridge-v1 constructs and separability endpoints)",
+  "passes": [
+    "pass 1: candidate paths over admitted and GATED statements",
+    "on-demand gating",
+    "pass 2: paths over admitted and CLEARED statements only; only pass-2 paths are reported"
+  ],
+  "outputs": {
+    "paths": "per path: nodes, relations, statement ids, net sign, state, species, verification levels, the weakest link; listed alphabetically by start and end, never ranked",
+    "convergence": "nodes shared by Q1 and Q3 paths, with signs",
+    "gap_register": "for each start, the furthest level reached and the missing transition; every adaptation on a path whose reversal is UNKNOWN",
+    "ambiguity": "start-end pairs reached with opposite signs",
+    "interpretation": "constructs shown beside their bridge C-terms (usable mappings only), for reading; never used in the search"
+  },
+  "cap_usd": 5
+}

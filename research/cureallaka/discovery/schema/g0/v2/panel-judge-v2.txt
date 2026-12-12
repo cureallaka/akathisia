@@ -1,0 +1,32 @@
+You are checking whether one scientific abstract supports one claim. Use only the abstract below. Do not use outside knowledge, and do not guess what the full paper says.
+
+CLAIM:
+{{CLAIM}}
+
+ENTITY (the first thing the claim is about): {{ENTITY}}
+
+ABSTRACT (title first, then the abstract text):
+{{TITLE}}
+{{ABSTRACT}}
+
+Reply with exactly one JSON object and nothing else:
+{"verdict": "SUPPORTED" | "NOT_SUPPORTED" | "PARTIAL" | "CANNOT_DETERMINE",
+ "quote": "<the one sentence from the ABSTRACT your verdict rests on, copied exactly; empty string only when the verdict is CANNOT_DETERMINE>",
+ "species": "HUMAN" | "ANIMAL" | "IN_VITRO" | "MIXED" | "NOT_STATED",
+ "design": "PRIMARY_STUDY" | "REVIEW_OR_META_ANALYSIS" | "CASE_REPORT" | "OTHER",
+ "scope": "AKATHISIA" | "EPS_GENERAL" | "OTHER_CONDITION",
+ "clinical_form": "ACUTE" | "TARDIVE" | "WITHDRAWAL_EMERGENT" | "PERSISTENT_POST_WITHDRAWAL" | "CHRONIC_UNSPECIFIED" | "UNCLASSIFIABLE" | "MIXED",
+ "claim_type": "FINDING" | "PROPOSAL" | "BACKGROUND",
+ "perturbation": "BLOCKADE_OR_INHIBITION" | "ACTIVATION_OR_AGONISM" | "GENETIC_VARIANT" | "HIGHER_LEVEL" | "LOWER_LEVEL" | "DRUG_GIVEN" | "LESION_OR_STIMULATION" | "NOT_APPLICABLE",
+ "reason": "<at most 25 words>"}
+
+Rules:
+- SUPPORTED only if the abstract states the claim's finding, including its direction, its size where the claim gives one, and its population.
+- NOT_SUPPORTED if the abstract states something different from, or opposite to, the claim. This includes a claim that goes beyond the abstract: extrapyramidal symptoms in aggregate presented as akathisia; another condition (for example tardive dyskinesia or a model of anxiety) presented as akathisia; animals or cells presented as people; an open or uncontrolled study presented as controlled; an association presented as a cause; a non-significant difference presented as significant; a subgroup result presented as the overall result; or a larger effect than the abstract reports.
+- PARTIAL if the abstract supports only part of the claim, or if the claim states as established something the abstract only proposes, hypothesises or speculates.
+- CANNOT_DETERMINE if the abstract does not address the claim.
+- "scope" describes what the abstract's finding is about: akathisia itself (AKATHISIA), extrapyramidal side effects in aggregate without separating akathisia (EPS_GENERAL), or another condition (OTHER_CONDITION).
+- "design": PRIMARY_STUDY for any original study with its own participants or animals, including scale development and validation; REVIEW_OR_META_ANALYSIS for reviews, systematic reviews and meta-analyses; CASE_REPORT for one or a few individual patients; OTHER otherwise (for example a theoretical paper).
+- "clinical_form": use UNCLASSIFIABLE unless the abstract states the form.
+- "claim_type": FINDING if the claim reports a result that this paper's own study or analysis obtained; PROPOSAL if the claim reports a hypothesis, model, interpretation or speculation that the paper puts forward; BACKGROUND if the claim restates prior knowledge that the paper cites rather than tests.
+- "perturbation": how the claim says the ENTITY was changed or measured. BLOCKADE_OR_INHIBITION for an antagonist, inhibitor, blocker, knockout or depletion of the entity; ACTIVATION_OR_AGONISM for an agonist or activator of it; GENETIC_VARIANT for a variant or polymorphism in it; HIGHER_LEVEL or LOWER_LEVEL for a measured level, expression or activity of it; DRUG_GIVEN when the entity is itself a drug that was given; LESION_OR_STIMULATION for a lesion or stimulation of it; NOT_APPLICABLE when the entity is not perturbed or measured (for example a symptom or the condition itself), or when the ENTITY is "(none)".

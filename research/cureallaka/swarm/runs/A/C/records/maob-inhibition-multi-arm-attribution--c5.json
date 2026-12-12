@@ -1,0 +1,139 @@
+{
+  "id": "maob-inhibition-multi-arm-attribution#c5",
+  "pass": "C",
+  "round": "r3",
+  "registration": "swarm/curriculum/preregistration-passc-r3.json",
+  "registration_commit": "2f3bbcf",
+  "target": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanism_count": 4,
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ]
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "openai/gpt-6-astra",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "openai/gpt-6-astra",
+      "served_provider": "OpenAI",
+      "prompt_tokens": 2866,
+      "completion_tokens": 3634,
+      "reasoning_tokens": 1305,
+      "billed_usd": 0.2010495,
+      "router_estimate_usd": 0.21036,
+      "content_chars": 11047,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.20105,
+  "response": {
+    "verdict": "FALSIFIED",
+    "mechanism_verdicts": [
+      {
+        "id": "M1",
+        "verdict": "FALSIFIED",
+        "reason": "The stated direct-clearance mechanism assigns parent histamine to the wrong enzyme: MAO-B acts downstream of HNMT on methylhistamine; an indirect extracellular histamine increase remains untested."
+      },
+      {
+        "id": "M2",
+        "verdict": "FALSIFIED",
+        "reason": "The proposed diversion from MAO-B-mediated histamine catabolism toward HNMT misrepresents sequential reactions as competing pathways."
+      },
+      {
+        "id": "M3",
+        "verdict": "FALSIFIED",
+        "reason": "As written, the initiating change has the wrong sign: MAO-B inhibition reduces phenylethylamine degradation, favoring substrate accumulation rather than depletion."
+      },
+      {
+        "id": "M4",
+        "verdict": "INSUFFICIENT",
+        "reason": "No identifiable evidence establishes the proposed akathisia-producing phase relationship, and the proposed measurements do not adequately test relative network timing."
+      }
+    ],
+    "challenges": [
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M1 and M2: histamine-related pharmacological changes identify the causal mechanism of akathisia.",
+        "polarity": "INSUFFICIENT",
+        "argument": "Selective MAO-B inhibition is not selective manipulation of histamine metabolism: it also changes the handling of other substrates. Likewise, an HNMT positive control establishes assay responsiveness, not mediation of the MAO-B phenotype. A commonly used HNMT inhibitor, metoprine, also inhibits dihydrofolate reductase. Neither an unspecified HNMT inhibitor nor a broadly acting histamine-receptor drug can isolate the proposed causal chain.",
+        "evidence_id": "10.3390/ijms20030737",
+        "severity": "major",
+        "experiment_needed": "Use rasagiline with demonstrated brain MAO-B inhibition and MAO-A sparing. For the clearance control, use locally delivered SKF-91488 with verified HNMT inhibition and an off-target counterscreen, alongside conditional Hnmt deletion as an orthogonal control. Establish whether selective suppression of histaminergic signaling prevents the phenotype without changing MAO-B engagement. This exact combined test is not established by the supplied material."
+      },
+      {
+        "attack_surface": "3. Selectivity confound",
+        "claim_targeted": "M2: failure of H3 blockade to modify the phenotype falsifies H3-mediated disinhibition.",
+        "polarity": "MIXED",
+        "argument": "H3 autoreceptors inhibit histamine release. Blocking an inhibitory autoreceptor can itself disinhibit the system, so H3 blockade is not necessarily a rescue intervention for an already disinhibited state. An unchanged phenotype could reflect pathway occlusion rather than absence of H3 involvement. Conversely, an effect of systemic H3 blockade would not localize the mechanism to histamine-neuron autoreceptors.",
+        "evidence_id": "10.1038/302832a0",
+        "severity": "major",
+        "experiment_needed": "Measure H3-dependent inhibition of release and firing before and during MAO-B inhibition. Compare target-engaged pitolisant treatment with histamine-neuron-specific Hrh3 deletion, testing both mimicry and occlusion. Include a validated intervention that restores inhibitory H3 signaling. The supplied material does not establish that these tests have been performed."
+      },
+      {
+        "attack_surface": "5. Model-system mismatch",
+        "claim_targeted": "M1–M4: neuronal, metabolite, or motor readouts establish the subjective urge of akathisia.",
+        "polarity": "INSUFFICIENT",
+        "argument": "The proposed neurochemical experiment does not, by itself, distinguish akathisia from wakefulness, locomotor activation, anxiety, stereotypy, or dopaminergic dyskinesia. In particular, animal pacing or increased movement cannot establish subjective inner restlessness. No validated bridge from the proposed readouts to the claimed human symptom is supplied.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Pair mechanistic animal measurements with prospective human assessment separating subjective and objective Barnes Akathisia Rating Scale components, wakefulness, anxiety, and dyskinesia. Record exposure timing and concomitant dopaminergic treatment. Do not classify increased animal locomotion alone as akathisia."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M1: blocking MAO-B immediately impairs rate-limiting parent-histamine clearance.",
+        "polarity": "CONTRADICTS",
+        "argument": "Brain histamine is methylated by HNMT to Nτ-methylhistamine, which is subsequently oxidatively deaminated by MAO-B. MAO-B is therefore not the enzyme directly clearing parent histamine in this sequence. Its inhibition cannot be equated with immediate blockade of the parent-histamine clearance reaction. Substrate feedback or altered release could still raise histamine indirectly, but those are additional mechanisms requiring evidence, not consequences established by the stated pathway.",
+        "evidence_id": "10.3390/ijms20030737",
+        "severity": "critical",
+        "experiment_needed": "Measure isotope-resolved histamine-to-methylhistamine and methylhistamine-to-oxidative-product fluxes during selective MAO-B inhibition. Measure extracellular histamine and neuronal activity concurrently, with HNMT inhibition as a separate control. Distinguish any indirect histamine rise from direct clearance inhibition."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M2: MAO-B normally catabolizes histamine, and its inhibition forces metabolism toward HNMT.",
+        "polarity": "CONTRADICTS",
+        "argument": "HNMT and MAO-B are sequential in the relevant histamine degradation pathway, not alternative routes competing for parent histamine. Accumulation of methylhistamine after MAO-B blockade would indicate a downstream bottleneck; it would not demonstrate diversion into HNMT or increased methyl-donor consumption. Astrocytic localization does not repair this biochemical ordering error. The further claim that accumulated metabolite or methyl-donor depletion disrupts H3 signaling is also unestablished.",
+        "evidence_id": "10.3390/ijms20030737",
+        "severity": "critical",
+        "experiment_needed": "Quantify HNMT flux rather than inferring it from metabolite concentration. Measure intracellular SAM and SAH, and test Nτ-methylhistamine at the measured concentrations in H3 functional assays. A revised mechanism must demonstrate the feedback step connecting downstream blockade to H3 dysfunction."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M3: chronic reduction of phenylethylamine and other MAO-B substrates initiates dopaminergic compensation.",
+        "polarity": "CONTRADICTS",
+        "argument": "Phenylethylamine is a preferential MAO-B substrate. Inhibiting its degradation favors increased availability, not the proposed substrate reduction. This reverses the initiating perturbation of the stated homeostatic account. Compensation to elevated trace amines is a different hypothesis and is not falsified by this objection. If 'reduction' meant reduced degradation rather than reduced substrate abundance, the statement needs that substantive correction.",
+        "evidence_id": "10.1038/nrn1883",
+        "severity": "critical",
+        "experiment_needed": "Measure phenylethylamine, relevant additional trace amines, dopamine dynamics, and MAO-B engagement from initial dosing through chronic exposure and withdrawal. Establish the direction of substrate change before testing downstream compensation."
+      },
+      {
+        "attack_surface": "6. Direction and dose",
+        "claim_targeted": "M1: its kill condition requires increased downstream metabolites; M3: a bystander histamine pathway predicts unchanged Nτ-methylhistamine.",
+        "polarity": "MIXED",
+        "argument": "Blocking methylhistamine oxidation favors methylhistamine accumulation while reducing its MAO-B-dependent conversion to downstream products; it does not require all downstream metabolite concentrations to rise. M1's conjunctive kill condition could therefore miss a valid negative result for extracellular histamine. Conversely, M3 can have a causally irrelevant histamine pathway while methylhistamine changes as a direct pharmacodynamic consequence of MAO-B inhibition. Its unchanged-metabolite prediction does not follow from its bystander interpretation.",
+        "evidence_id": "10.3390/ijms20030737",
+        "severity": "major",
+        "experiment_needed": "Prespecify separate concentration and flux predictions for parent histamine, Nτ-methylhistamine, and individual oxidative products. Reject the exposure-dependent part of M1 if adequately sampled extracellular histamine does not increase despite target engagement and a successful assay control. Test M3's bystander claim through causal dissociation, not mandatory metabolite invariance."
+      },
+      {
+        "attack_surface": "7. Temporal incompatibility",
+        "claim_targeted": "M4: histamine-neuron rhythmicity alone tests a phase relationship with basal ganglia activity.",
+        "polarity": "MIXED",
+        "argument": "Relative phase is a joint property of two signals. Histamine-neuron firing can retain its mean, rhythmicity, and state dependence while its phase relationship to striatal activity changes because the striatal signal shifts. Conversely, altered histamine-neuron rhythmicity does not establish disrupted coupling or causation of akathisia. The proposed single-system prediction and kill condition therefore do not adequately test the stated mechanism.",
+        "evidence_id": null,
+        "severity": "major",
+        "experiment_needed": "Simultaneously record identified histamine-neuron activity and relevant striatal population activity under matched arousal and movement states. Prespecify frequency bands, coupling metrics, and temporal precedence. Test whether phase-specific manipulation changes the phenotype while preserving mean histaminergic activity."
+      }
+    ],
+    "summary": "M1 and M2 fail as written because they assign MAO-B the wrong position in histamine metabolism; M3 fails because it reverses the expected initiating change in a canonical MAO-B substrate. These refutations do not exclude indirect histamine effects or compensation to increased trace-amine availability, but those require revised mechanisms. M4 remains insufficient rather than contradicted: its central coupling claim lacks an identifiable grounding study and requires simultaneous network measurements. The proposed incompatibilities are also not established—concentration changes, timing changes, and compensation can coexist. No literature-search tools were available for this pass, so no negative-trial search or clinical null result is claimed; the decisive challenges are established biochemical ordering, substrate direction, and defects in the proposed falsification tests."
+  },
+  "raw": "{\n  \"verdict\": \"FALSIFIED\",\n  \"mechanism_verdicts\": [\n    {\n      \"id\": \"M1\",\n      \"verdict\": \"FALSIFIED\",\n      \"reason\": \"The stated direct-clearance mechanism assigns parent histamine to the wrong enzyme: MAO-B acts downstream of HNMT on methylhistamine; an indirect extracellular histamine increase remains untested.\"\n    },\n    {\n      \"id\": \"M2\",\n      \"verdict\": \"FALSIFIED\",\n      \"reason\": \"The proposed diversion from MAO-B-mediated histamine catabolism toward HNMT misrepresents sequential reactions as competing pathways.\"\n    },\n    {\n      \"id\": \"M3\",\n      \"verdict\": \"FALSIFIED\",\n      \"reason\": \"As written, the initiating change has the wrong sign: MAO-B inhibition reduces phenylethylamine degradation, favoring substrate accumulation rather than depletion.\"\n    },\n    {\n      \"id\": \"M4\",\n      \"verdict\": \"INSUFFICIENT\",\n      \"reason\": \"No identifiable evidence establishes the proposed akathisia-producing phase relationship, and the proposed measurements do not adequately test relative network timing.\"\n    }\n  ],\n  \"challenges\": [\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M1 and M2: histamine-related pharmacological changes identify the causal mechanism of akathisia.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"Selective MAO-B inhibition is not selective manipulation of histamine metabolism: it also changes the handling of other substrates. Likewise, an HNMT positive control establishes assay responsiveness, not mediation of the MAO-B phenotype. A commonly used HNMT inhibitor, metoprine, also inhibits dihydrofolate reductase. Neither an unspecified HNMT inhibitor nor a broadly acting histamine-receptor drug can isolate the proposed causal chain.\",\n      \"evidence_id\": \"10.3390/ijms20030737\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Use rasagiline with demonstrated brain MAO-B inhibition and MAO-A sparing. For the clearance control, use locally delivered SKF-91488 with verified HNMT inhibition and an off-target counterscreen, alongside conditional Hnmt deletion as an orthogonal control. Establish whether selective suppression of histaminergic signaling prevents the phenotype without changing MAO-B engagement. This exact combined test is not established by the supplied material.\"\n    },\n    {\n      \"attack_surface\": \"3. Selectivity confound\",\n      \"claim_targeted\": \"M2: failure of H3 blockade to modify the phenotype falsifies H3-mediated disinhibition.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"H3 autoreceptors inhibit histamine release. Blocking an inhibitory autoreceptor can itself disinhibit the system, so H3 blockade is not necessarily a rescue intervention for an already disinhibited state. An unchanged phenotype could reflect pathway occlusion rather than absence of H3 involvement. Conversely, an effect of systemic H3 blockade would not localize the mechanism to histamine-neuron autoreceptors.\",\n      \"evidence_id\": \"10.1038/302832a0\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Measure H3-dependent inhibition of release and firing before and during MAO-B inhibition. Compare target-engaged pitolisant treatment with histamine-neuron-specific Hrh3 deletion, testing both mimicry and occlusion. Include a validated intervention that restores inhibitory H3 signaling. The supplied material does not establish that these tests have been performed.\"\n    },\n    {\n      \"attack_surface\": \"5. Model-system mismatch\",\n      \"claim_targeted\": \"M1–M4: neuronal, metabolite, or motor readouts establish the subjective urge of akathisia.\",\n      \"polarity\": \"INSUFFICIENT\",\n      \"argument\": \"The proposed neurochemical experiment does not, by itself, distinguish akathisia from wakefulness, locomotor activation, anxiety, stereotypy, or dopaminergic dyskinesia. In particular, animal pacing or increased movement cannot establish subjective inner restlessness. No validated bridge from the proposed readouts to the claimed human symptom is supplied.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Pair mechanistic animal measurements with prospective human assessment separating subjective and objective Barnes Akathisia Rating Scale components, wakefulness, anxiety, and dyskinesia. Record exposure timing and concomitant dopaminergic treatment. Do not classify increased animal locomotion alone as akathisia.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M1: blocking MAO-B immediately impairs rate-limiting parent-histamine clearance.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Brain histamine is methylated by HNMT to Nτ-methylhistamine, which is subsequently oxidatively deaminated by MAO-B. MAO-B is therefore not the enzyme directly clearing parent histamine in this sequence. Its inhibition cannot be equated with immediate blockade of the parent-histamine clearance reaction. Substrate feedback or altered release could still raise histamine indirectly, but those are additional mechanisms requiring evidence, not consequences established by the stated pathway.\",\n      \"evidence_id\": \"10.3390/ijms20030737\",\n      \"severity\": \"critical\",\n      \"experiment_needed\": \"Measure isotope-resolved histamine-to-methylhistamine and methylhistamine-to-oxidative-product fluxes during selective MAO-B inhibition. Measure extracellular histamine and neuronal activity concurrently, with HNMT inhibition as a separate control. Distinguish any indirect histamine rise from direct clearance inhibition.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M2: MAO-B normally catabolizes histamine, and its inhibition forces metabolism toward HNMT.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"HNMT and MAO-B are sequential in the relevant histamine degradation pathway, not alternative routes competing for parent histamine. Accumulation of methylhistamine after MAO-B blockade would indicate a downstream bottleneck; it would not demonstrate diversion into HNMT or increased methyl-donor consumption. Astrocytic localization does not repair this biochemical ordering error. The further claim that accumulated metabolite or methyl-donor depletion disrupts H3 signaling is also unestablished.\",\n      \"evidence_id\": \"10.3390/ijms20030737\",\n      \"severity\": \"critical\",\n      \"experiment_needed\": \"Quantify HNMT flux rather than inferring it from metabolite concentration. Measure intracellular SAM and SAH, and test Nτ-methylhistamine at the measured concentrations in H3 functional assays. A revised mechanism must demonstrate the feedback step connecting downstream blockade to H3 dysfunction.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M3: chronic reduction of phenylethylamine and other MAO-B substrates initiates dopaminergic compensation.\",\n      \"polarity\": \"CONTRADICTS\",\n      \"argument\": \"Phenylethylamine is a preferential MAO-B substrate. Inhibiting its degradation favors increased availability, not the proposed substrate reduction. This reverses the initiating perturbation of the stated homeostatic account. Compensation to elevated trace amines is a different hypothesis and is not falsified by this objection. If 'reduction' meant reduced degradation rather than reduced substrate abundance, the statement needs that substantive correction.\",\n      \"evidence_id\": \"10.1038/nrn1883\",\n      \"severity\": \"critical\",\n      \"experiment_needed\": \"Measure phenylethylamine, relevant additional trace amines, dopamine dynamics, and MAO-B engagement from initial dosing through chronic exposure and withdrawal. Establish the direction of substrate change before testing downstream compensation.\"\n    },\n    {\n      \"attack_surface\": \"6. Direction and dose\",\n      \"claim_targeted\": \"M1: its kill condition requires increased downstream metabolites; M3: a bystander histamine pathway predicts unchanged Nτ-methylhistamine.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Blocking methylhistamine oxidation favors methylhistamine accumulation while reducing its MAO-B-dependent conversion to downstream products; it does not require all downstream metabolite concentrations to rise. M1's conjunctive kill condition could therefore miss a valid negative result for extracellular histamine. Conversely, M3 can have a causally irrelevant histamine pathway while methylhistamine changes as a direct pharmacodynamic consequence of MAO-B inhibition. Its unchanged-metabolite prediction does not follow from its bystander interpretation.\",\n      \"evidence_id\": \"10.3390/ijms20030737\",\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Prespecify separate concentration and flux predictions for parent histamine, Nτ-methylhistamine, and individual oxidative products. Reject the exposure-dependent part of M1 if adequately sampled extracellular histamine does not increase despite target engagement and a successful assay control. Test M3's bystander claim through causal dissociation, not mandatory metabolite invariance.\"\n    },\n    {\n      \"attack_surface\": \"7. Temporal incompatibility\",\n      \"claim_targeted\": \"M4: histamine-neuron rhythmicity alone tests a phase relationship with basal ganglia activity.\",\n      \"polarity\": \"MIXED\",\n      \"argument\": \"Relative phase is a joint property of two signals. Histamine-neuron firing can retain its mean, rhythmicity, and state dependence while its phase relationship to striatal activity changes because the striatal signal shifts. Conversely, altered histamine-neuron rhythmicity does not establish disrupted coupling or causation of akathisia. The proposed single-system prediction and kill condition therefore do not adequately test the stated mechanism.\",\n      \"evidence_id\": null,\n      \"severity\": \"major\",\n      \"experiment_needed\": \"Simultaneously record identified histamine-neuron activity and relevant striatal population activity under matched arousal and movement states. Prespecify frequency bands, coupling metrics, and temporal precedence. Test whether phase-specific manipulation changes the phenotype while preserving mean histaminergic activity.\"\n    }\n  ],\n  \"summary\": \"M1 and M2 fail as written because they assign MAO-B the wrong position in histamine metabolism; M3 fails because it reverses the expected initiating change in a canonical MAO-B substrate. These refutations do not exclude indirect histamine effects or compensation to increased trace-amine availability, but those require revised mechanisms. M4 remains insufficient rather than contradicted: its central coupling claim lacks an identifiable grounding study and requires simultaneous network measurements. The proposed incompatibilities are also not established—concentration changes, timing changes, and compensation can coexist. No literature-search tools were available for this pass, so no negative-trial search or clinical null result is claimed; the decisive challenges are established biochemical ordering, substrate direction, and defects in the proposed falsification tests.\"\n}",
+  "timestamp": "2026-10-14T20:38:24.903Z"
+}

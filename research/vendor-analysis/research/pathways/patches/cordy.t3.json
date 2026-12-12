@@ -1,0 +1,438 @@
+{
+ "patch_version": "1.1",
+ "compound": "Cordycepin",
+ "add_nodes": [
+  {
+   "id": "pn_gut_microbiota",
+   "label": "Gut microbiota composition",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0004907",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Cordycepin (and C. militaris ethanol extract) remodels gut microbial composition in type-2-diabetic/hyperlipidaemic mice, with associated bile-acid metabolic shifts."
+  },
+  {
+   "id": "pn_bile_acids",
+   "label": "Bile-acid pool / bile-acid signalling",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:3098",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Bile-acid-related metabolite changes accompany the glucose/lipid-lowering effect of cordycepin; putative microbiota-bile-acid axis (mechanistic link associative, not proven causal)."
+  },
+  {
+   "id": "pn_Notch1",
+   "label": "Notch1 signalling",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P46531",
+   "xrefs": [
+    "HGNC:7881"
+   ],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Cordycepin regulates (suppresses) Notch1 signalling in microglia to limit ischaemic neuroinflammation; direction inferred as inhibition of pro-inflammatory Notch1 activation."
+  },
+  {
+   "id": "pn_microglia",
+   "label": "Microglia (activated / neuroinflammatory)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000129",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Cordycepin suppresses microglia-driven neuroinflammation after cerebral ischaemia (distinct from peripheral macrophage node n_macrophage)."
+  },
+  {
+   "id": "pn_stroke_tx",
+   "label": "Ischaemic brain injury / stroke (preclinical)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0004975",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Cordycepin reduced ischaemic brain injury in rodents via Notch1-dependent suppression of microglial neuroinflammation; no human data."
+  },
+  {
+   "id": "pn_T2D_tx",
+   "label": "Type-2 diabetes / hyperlipidaemia (preclinical)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0005148",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Cordycepin 50 mg/kg lowered fasting glucose, improved OGTT, reduced serum lipids and transaminases in T2D/hyperlipidaemic mice; animal only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p60",
+   "source": "n_cordycepin",
+   "target": "pn_gut_microbiota",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "type-2 diabetes / hyperlipidaemia model",
+    "route": "oral",
+    "dose_threshold": "50 mg/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "T2D + hyperlipidaemia mice, 16S/metabolomics",
+    "citations": [
+     {
+      "id": "PMID:42695401",
+      "title": "Metabolic effects of Cordyceps militaris ethanol extract and cordycepin in mice with type 2 diabetes and hyperlipidaemia: gut microbial and bile acid-related changes",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Microbiota remodelling associated with metabolic improvement."
+  },
+  {
+   "id": "p61",
+   "source": "pn_gut_microbiota",
+   "target": "pn_bile_acids",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "T2D/hyperlipidaemia mice, bile-acid profiling",
+    "citations": [
+     {
+      "id": "PMID:42695401",
+      "title": "Metabolic effects of Cordyceps militaris ethanol extract and cordycepin in mice with type 2 diabetes and hyperlipidaemia: gut microbial and bile acid-related changes",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Association only; causal microbiota→bile-acid link not formally demonstrated."
+  },
+  {
+   "id": "p62",
+   "source": "pn_bile_acids",
+   "target": "n_metabolic",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "T2D/hyperlipidaemia mice",
+    "citations": [
+     {
+      "id": "PMID:42695401",
+      "title": "Metabolic effects of Cordyceps militaris ethanol extract and cordycepin in mice with type 2 diabetes and hyperlipidaemia: gut microbial and bile acid-related changes",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Bile-acid axis proposed as one contributor to glucose/lipid lowering."
+  },
+  {
+   "id": "p63",
+   "source": "n_metabolic",
+   "target": "pn_T2D_tx",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "cordycepin dose",
+    "value": 50,
+    "unit": "mg/kg",
+    "assay": "fasting glucose / OGTT / serum lipids / transaminases",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "T2D + hyperlipidaemia model",
+    "citations": [
+     {
+      "id": "PMID:42695401",
+      "title": "Metabolic effects of Cordyceps militaris ethanol extract and cordycepin in mice with type 2 diabetes and hyperlipidaemia: gut microbial and bile acid-related changes",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Purified cordycepin (not just extract) lowered glucose, lipids and transaminases; no human data. Complements MASLD node n_masld."
+  },
+  {
+   "id": "p64",
+   "source": "n_cordycepin",
+   "target": "pn_Notch1",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cerebral ischaemia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "ischaemic stroke model + microglia",
+    "citations": [
+     {
+      "id": "PMID:41913462",
+      "title": "Cordycepin alleviates ischaemic brain injury by suppressing microglia-induced neuroinflammation via regulating the Notch1 signalling pathway",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direction (inhibition of pro-inflammatory Notch1 activation) inferred from anti-neuroinflammatory readout; exact sign of Notch1 modulation not fully resolvable from title/abstract."
+  },
+  {
+   "id": "p65",
+   "source": "pn_Notch1",
+   "target": "pn_microglia",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cerebral ischaemia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "ischaemic brain / microglia",
+    "citations": [
+     {
+      "id": "PMID:41913462",
+      "title": "Cordycepin alleviates ischaemic brain injury by suppressing microglia-induced neuroinflammation via regulating the Notch1 signalling pathway",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Notch1 signalling drives microglial neuroinflammatory activation; cordycepin suppresses this axis."
+  },
+  {
+   "id": "p66",
+   "source": "pn_microglia",
+   "target": "pn_stroke_tx",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cerebral ischaemia",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "neuroinflammation",
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "ischaemic stroke model",
+    "citations": [
+     {
+      "id": "PMID:41913462",
+      "title": "Cordycepin alleviates ischaemic brain injury by suppressing microglia-induced neuroinflammation via regulating the Notch1 signalling pathway",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Microglial neuroinflammation aggravates ischaemic injury; cordycepin's suppression of it is neuroprotective (net cordycepin effect = amelioration)."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Gut microbiota / bile-acid axis (previous patch gap)",
+   "detail": "The first two passes did not represent the microbiota–bile-acid contribution to cordycepin's metabolic effect; PMID:42695401 now fills this and is added (p60-p63)."
+  },
+  {
+   "topic": "Microglial neuroinflammation and Notch1 signalling (previous patch gap)",
+   "detail": "Prior passes captured peripheral macrophage M1→M2 shift but not CNS microglia or Notch1; PMID:41913462 adds a microglia/Notch1 ischaemic-stroke branch (p64-p66)."
+  },
+  {
+   "topic": "DNA N6-adenine methylation as a cordycepin target",
+   "detail": "Multiple retrieved hits (PMID:35042054, 28546576, 41867823, 18396448, 16959970, 31216025, 25494783) concern genomic N6-methyladenine biology in bacteria/fungi/brain; none involve cordycepin or 3'-deoxyadenosine pharmacology — the term match is purely lexical ('adenine'). No edge supported."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "35042054",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Bacterial (D. radiodurans) genomic N6-adenine DNA methylation; unrelated to cordycepin. Lexical 'adenine' match only."
+  },
+  {
+   "pmid": "25494783",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "MD-simulation hydration study of methylated DNA (DpnI/BDNF promoter); no cordycepin. The BDNF mention is a DNA sequence, not the neurotrophin pathway."
+  },
+  {
+   "pmid": "42695401",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary animal study of purified cordycepin (50 mg/kg) in T2D/hyperlipidaemic mice showing lower glucose/lipids/transaminases with gut microbial and bile-acid shifts. E3; supports new metabolic/microbiota branch."
+  },
+  {
+   "pmid": "28546576",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Fungal genomic N6-methyladenine biology; not cordycepin pharmacology despite Cordyceps being a fungus. No mechanistic edge."
+  },
+  {
+   "pmid": "2050997",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "RCT of adenine-arabinoside (vidarabine) in hepatitis B — a different compound; results do not transfer to cordycepin."
+  },
+  {
+   "pmid": "18396448",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of bacterial gene regulation by DNA adenine methylation; not primary evidence and unrelated to cordycepin."
+  },
+  {
+   "pmid": "41867823",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Human brain N6-adenine DNA methylation aging clock; genomic epigenetics, no cordycepin involvement."
+  },
+  {
+   "pmid": "16018583",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Adenine-nucleotide ecto-nucleotidase hydrolysis after quinolinic-acid seizures; concerns endogenous adenine nucleotides, not cordycepin."
+  },
+  {
+   "pmid": "41575996",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Adenine deaminase enzymology for wort purine removal; not cordycepin (enzyme acts on free adenine, not 3'-deoxyadenosine pharmacology)."
+  },
+  {
+   "pmid": "35332778",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Quinazoline-adenine analog DOT1L inhibitor; a distinct synthetic compound, does not transfer to cordycepin."
+  },
+  {
+   "pmid": "16959970",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review of bacterial epigenetic gene regulation; not primary evidence, no cordycepin content."
+  },
+  {
+   "pmid": "21278417",
+   "used": false,
+   "access": "title_only",
+   "reason": "Fluorescent adenine analog for DNA base-mimicking; a different probe molecule, irrelevant to cordycepin."
+  },
+  {
+   "pmid": "41913462",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Primary rodent study: cordycepin alleviates ischaemic brain injury by suppressing microglial neuroinflammation via Notch1. E3; supports new microglia/Notch1/stroke branch."
+  },
+  {
+   "pmid": "31216025",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Salmonella std fimbrial operon regulation by DNA adenine methylation; bacterial genetics, unrelated to cordycepin."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

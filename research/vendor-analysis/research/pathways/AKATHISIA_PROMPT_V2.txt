@@ -1,0 +1,25 @@
+FIFTH TURN (schema v2) — akathisia and extrapyramidal relevance of {{NAME}}, using the graph as finalized in this thread. Mechanism research only; no dosing guidance.
+
+Research context: the priority population is people whose akathisia persists after the causing drug was stopped (days to years). The aim is specific mechanisms (receptors, proteins, circuits), biomarkers, and repurposing candidates in the style of KarXT, where a drug acting on a different target corrects the downstream circuit. Whether a drug "causes less akathisia" is not of interest here.
+
+Answer from evidence, searching specifically for akathisia, motor restlessness, tardive and post-withdrawal syndromes, dystonia, dyskinesia and drug-induced parkinsonism in relation to this compound, its targets and its class. Grade every claim E1–E6 with citations {"id","title","year"} as before (exact title mandatory; id null if unsure). Mark inference E6 with inferred:true and name the chain through node ids of this graph. Say "no evidence" rather than speculate. An EMPTY record is a valid and useful answer: if nothing documented exists, return empty arrays and "none_found" roles — never force a direction the evidence does not state.
+
+Return exactly one fenced ```json block:
+{
+ "akathisia_version": "2.0",
+ "compound": "<name>",
+ "none_found": false,
+ "eps_inventory": [ {"condition": "the condition name as documented", "relation": "treats | may_treat | causes | worsens | both | uncertain", "summary": "...", "grade": "E1-E6", "citations": [], "inferred": false} ],
+ "states": [
+  {"state": "acute", "role": "causes | worsens | treats | candidate_treatment | possible_contributor | mechanistic_probe | none_found | uncertain", "summary": "...", "grade": "E1-E6 or null", "citations": [], "inferred": false},
+  {"state": "tardive", "role": "", "summary": "...", "grade": "", "citations": [], "inferred": false},
+  {"state": "withdrawal", "role": "", "summary": "...", "grade": "", "citations": [], "inferred": false},
+  {"state": "chronic_persistent", "role": "", "summary": "...", "grade": "", "citations": [], "inferred": false}
+ ],
+ "mechanisms": [ {"chain": "plain-language mechanism", "node_ids": [], "direction": "anti | pro | mixed", "states": ["subset of the four states"], "grade": "", "citations": [], "inferred": false} ],
+ "biomarkers": [ {"marker": "...", "measure": "e.g. PET ligand, plasma level, EEG, genotype", "rationale": "...", "grade": "", "citations": []} ],
+ "repurposing": {"verdict": "strong | plausible | weak | none", "rationale": "...", "test": "the study that would test it"},
+ "human_reports": [ {"type": "RCT | case_series | case_report | pharmacovigilance | anecdotal", "finding": "...", "citations": []} ],
+ "confidence": "high | medium | low"
+}
+Rules: eps_inventory lists every movement-disorder condition with a documented relation to this compound (treat/cause/worsen), one entry per condition, empty array if none — this replaces any forced overall verdict. All four states are REQUIRED, always exactly those four entries: "acute" (drug-on, early), "tardive" (late-onset, typically after months-years of exposure), "withdrawal" (akathisia persisting after the causing drug was stopped), "chronic_persistent" (chronic, persistent during ongoing exposure). Role "none_found" means searched and found nothing; "uncertain" means the evidence conflicts or the direction is genuinely undecidable. At most six mechanisms and four biomarkers; empty arrays where there is nothing. Then at most three plain summary lines.

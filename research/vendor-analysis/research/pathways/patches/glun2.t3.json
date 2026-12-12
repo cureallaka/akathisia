@@ -1,0 +1,404 @@
+{
+ "patch_version": "1.0",
+ "compound": "NMDA receptor positive allosteric modulator (GNE-9278 class)",
+ "add_nodes": [
+  {
+   "id": "pn_rsc",
+   "label": "Developing retrosplenial cortex pyramidal neuron (postnatal)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "UBERON": "0002726"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "P6-8 mouse RSC pyramidal neurons; part of hippocampal-diencephalic-cingulate memory network and among the regions most sensitive to third-trimester-equivalent ethanol neuroapoptosis. Native (mixed GluN2A/2B) NMDARs."
+  },
+  {
+   "id": "pn_fasd",
+   "label": "Developmental ethanol neuroapoptosis / fetal alcohol spectrum (candidate protective use)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0016628",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Third-trimester-equivalent ethanol causes NMDAR-hypofunction-driven apoptosis; a PAM that restores NMDAR function is proposed to mitigate it. Anti-apoptotic outcome inferred by authors, not directly measured with GNE-9278."
+  },
+  {
+   "id": "pn_fs2921",
+   "label": "FS2921 / compound 32h (furan-2-carboxamide GluN2A-selective PAM)",
+   "layer": 0,
+   "kind": "compound",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Independent GluN2A-selective NMDAR PAM series (structure-based virtual screen). Requires both glutamate and glycine (not a coagonist-site agonist). 32h optimized analogue: improved PK/BBB, hERG-negative, no AMPA/GABA activity. NOT a GNE-9278-scaffold compound; added as a class exemplar that independently reinforces the GluN2A-selective antidepressant branch."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p47",
+   "source": "n_gne9278",
+   "target": "pn_rsc",
+   "type": "channel_open",
+   "sign": 1,
+   "quant": {
+    "metric": "NMDA EPSC potentiation and rescue of ethanol block",
+    "value": "dose-dependent ↑amplitude/decay/charge; 5 µM reversed 90 mM ethanol inhibition of EPSC and AP firing",
+    "unit": "µM (drug) / mmol·L-1 (ethanol)",
+    "assay": "whole-cell patch-clamp, acute slice (voltage- and current-clamp)",
+    "species": "mouse P6-8"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "developing cortex; native NMDARs; ethanol-inhibited state",
+    "route": "bath application ex vivo",
+    "dose_threshold": "5 µM (ethanol-rescue)"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "acute retrosplenial cortex slice, ex vivo",
+    "citations": [
+     {
+      "id": "PMID:36524248",
+      "title": "The Positive Allosteric Modulator of NMDA Receptors, GNE-9278, Blocks the Ethanol-Induced Decrease of Excitability in Developing Retrosplenial Cortex Neurons From Mice",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "First ex vivo NATIVE-neuron confirmation of GNE-9278 potentiation (prior graph edges were recombinant); also shows functional rescue of ethanol-induced NMDAR hypofunction at the circuit-excitability level."
+  },
+  {
+   "id": "p48",
+   "source": "pn_rsc",
+   "target": "cp_survival",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "developing cortex under ethanol exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "restored NMDAR Ca2+ influx and pro-survival gene activation",
+   "evidence": {
+    "grade": "E6",
+    "species": "mouse",
+    "system": "mechanistic inference from ex vivo rescue",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inferred: the study demonstrated reversal of ethanol-induced NMDAR/excitability inhibition (the apoptosis driver) but did NOT directly measure reduced apoptosis with GNE-9278; anti-apoptotic benefit is the authors' extrapolation (PMID:36524248)."
+  },
+  {
+   "id": "p49",
+   "source": "cp_survival",
+   "target": "pn_fasd",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "third-trimester-equivalent ethanol exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "candidate-use inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Candidate protective use proposed by the ex vivo GNE-9278 study; no in vivo apoptosis/behavioral efficacy shown. Low confidence."
+  },
+  {
+   "id": "p50",
+   "source": "pn_fs2921",
+   "target": "n_class",
+   "type": "exemplar_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "structure-based virtual screen + HEK electrophysiology",
+    "citations": [
+     {
+      "id": "PMID:33934604",
+      "title": "Discovery of Novel and Potent N-Methyl-D-Aspartate Receptor Positive Allosteric Modulators With Antidepressant-Like Activity in Rodent Models",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Independent GluN2A-selective PAM series; distinct furan-2-carboxamide scaffold from GNE compounds."
+  },
+  {
+   "id": "p51",
+   "source": "pn_fs2921",
+   "target": "t_2a",
+   "type": "pam",
+   "sign": 1,
+   "quant": {
+    "metric": "subtype selectivity",
+    "value": "selective GluN2A potentiation; requires NMDA+glycine co-presence; no effect at 30 µM without both agonists",
+    "unit": null,
+    "assay": "whole-cell patch-clamp, GluN1/GluN2A HEK-293",
+    "species": "recombinant"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "GluN2B (no effect)",
+    "note": "no potentiation of GluN2B; efficacy is glutamate+glycine-dependent (not a coagonist-site agonist)"
+   },
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "recombinant NMDAR (HEK-293)",
+    "citations": [
+     {
+      "id": "PMID:33934604",
+      "title": "Discovery of Novel and Potent N-Methyl-D-Aspartate Receptor Positive Allosteric Modulators With Antidepressant-Like Activity in Rodent Models",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reinforces the GluN2A-selective mechanism with an independent scaffold; 32h had no AMPA/GABA activity."
+  },
+  {
+   "id": "p52",
+   "source": "pn_fs2921",
+   "target": "t_2d",
+   "type": "nam",
+   "sign": -1,
+   "quant": {
+    "metric": "mild inhibition of GluN1/GluN2C current",
+    "value": "mild inhibitory effect",
+    "unit": null,
+    "assay": "whole-cell patch-clamp",
+    "species": "recombinant"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "GluN2A (potentiated)",
+    "note": "opposite-sign action at GluN2C vs GluN2A within one compound"
+   },
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "recombinant GluN1/GluN2C",
+    "citations": [
+     {
+      "id": "PMID:33934604",
+      "title": "Discovery of Novel and Potent N-Methyl-D-Aspartate Receptor Positive Allosteric Modulators With Antidepressant-Like Activity in Rodent Models",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Documents that a single PAM scaffold can be subunit-sign-divergent (GluN2A up, GluN2C down); relevant to the state-dependent polarity theme."
+  },
+  {
+   "id": "p53",
+   "source": "pn_fs2921",
+   "target": "pn_mood",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "antidepressant-like behavior",
+    "value": "↓immobility in FST; ↑social interaction in CSDS model",
+    "unit": null,
+    "assay": "forced swim test; chronic social defeat stress",
+    "species": "mouse/rodent"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "FS2921 ICV; 32h systemic (brain-penetrant)",
+    "route": "ICV / systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "FST and chronic social defeat stress models",
+    "citations": [
+     {
+      "id": "PMID:33934604",
+      "title": "Discovery of Novel and Potent N-Methyl-D-Aspartate Receptor Positive Allosteric Modulators With Antidepressant-Like Activity in Rodent Models",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Independent in vivo confirmation of the GluN2A-selective-PAM antidepressant branch (adds to AGN-241751/GNE-5729 evidence)."
+  },
+  {
+   "id": "p54",
+   "source": "ov_gne5729",
+   "target": "t_2a",
+   "type": "pam",
+   "sign": 1,
+   "quant": {
+    "metric": "GluN2A-selective potentiation; improved PK and AMPAR selectivity",
+    "value": "pyridopyrimidinone core; increased selectivity vs AMPARs",
+    "unit": null,
+    "assay": "electrophysiology + X-ray/modeling",
+    "species": "recombinant"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "AMPAR",
+    "note": "improved AMPAR selectivity vs GNE-0723; distinct SAR despite structural similarity"
+   },
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "recombinant NMDAR",
+    "citations": [
+     {
+      "id": "PMID:28105280",
+      "title": "GluN2A-Selective Pyridopyrimidinone Series of NMDAR Positive Allosteric Modulators With an Improved in Vivo Profile",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Med-chem discovery of GNE-5729 (a named class member previously only in overflow and cited for behavior); documents its GluN2A selectivity and improved AMPAR counter-selectivity."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p44",
+   "field": "evidence.citations",
+   "from": "[{\"id\":\"PMID:37698384\",\"title\":\"Pharmacological Characterization of SAGE-718, a Novel Positive Allosteric Modulator of N-Methyl-D-Aspartate Receptors\",\"year\":2024}]",
+   "to": "[{\"id\":\"PMID:37698384\",\"title\":\"Pharmacological Characterization of SAGE-718, a Novel Positive Allosteric Modulator of N-Methyl-D-Aspartate Receptors\",\"year\":2024},{\"id\":\"PMID:35785990\",\"title\":\"SAGE-718: A First-in-Class N-Methyl-d-Aspartate Receptor Positive Allosteric Modulator for the Potential Treatment of Cognitive Impairment\",\"year\":2022}]",
+   "reason": "Adds the medicinal-chemistry discovery paper for SAGE-718 (dalzanemdor), documenting it as a first-in-class oxysterol (24(S)-hydroxycholesterol-derived) NMDAR PAM — supports the existing pn_sage718 exemplar node.",
+   "citations": [
+    {
+     "id": "PMID:35785990",
+     "title": "SAGE-718: A First-in-Class N-Methyl-d-Aspartate Receptor Positive Allosteric Modulator for the Potential Treatment of Cognitive Impairment",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Correction to prior 'off-target panels / no on-target selectivity citation for GNE-5729'",
+   "detail": "Turn-2 searched_not_found stated no primary characterization was found for GNE-5729 beyond behavior. PMID:28105280 now provides the med-chem discovery of GNE-5729 documenting GluN2A selectivity, improved AMPAR counter-selectivity, and X-ray/modeling (added as edge p54). This refines but does not overturn the prior negative on broad off-target (sigma/DAT/SERT/5-HT/muscarinic/opioid/hERG) panels, which remain unreported for the GNE series."
+  },
+  {
+   "topic": "FS2921/32h off-target and safety counter-screens",
+   "detail": "PMID:33934604 confirms 32h is hERG-negative with no cytotoxicity and no AMPA/GABA-receptor activity — consistent with (not contradicting) the turn-2 note. No broader receptor-panel Ki/IC50 data reported for this series."
+  },
+  {
+   "topic": "In vivo apoptosis/behavioral efficacy of GNE-9278 against fetal-alcohol neurodegeneration",
+   "detail": "PMID:36524248 demonstrated only ex vivo reversal of ethanol-induced NMDAR/excitability inhibition; no in vivo reduction in apoptosis or FASD-relevant behavioral rescue was tested. The survival (p48) and indication (p49) edges are therefore E6/inferred."
+  },
+  {
+   "topic": "GluN2C/D or metabolite data from the four papers",
+   "detail": "None of the four papers add metabolite/active-species data (Layer 1 remains empty) or GluN2D-specific mechanism beyond FS2921's mild GluN2C inhibition (p52). No human PET/occupancy data present."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:36524248",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Named class compound GNE-9278 in native mouse RSC slices: dose-dependent potentiation of NMDA EPSCs and rescue of 90 mM ethanol-induced NMDAR/AP-firing inhibition. Supports new ex vivo confirmation edge (p47) plus an inferred neuroprotection/FASD candidate branch (p48-p49). Graded E4 (ex vivo acute slice)."
+  },
+  {
+   "pmid": "PMID:33934604",
+   "used": true,
+   "access": "retrieved",
+   "reason": "FS2921/32h is a separate furan-2-carboxamide GluN2A-selective PAM, not a GNE-9278-scaffold compound — its data do not transfer to GNE-9278, but it is added as an independent class exemplar (p50) with its own subgraph: GluN2A-selective potentiation requiring glutamate+glycine (p51), mild GluN2C inhibition (p52), and antidepressant-like behavior in FST/CSDS (p53, E3). Reinforces, does not alter, GNE-9278 edges."
+  },
+  {
+   "pmid": "PMID:35785990",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Not returned by search; judged from the provided excerpt. Med-chem discovery of SAGE-718 (dalzanemdor) as a first-in-class oxysterol NMDAR PAM — a related non-GNE exemplar already present as pn_sage718. Used only to add a citation to the existing exemplar edge (revise p44); no new mechanistic edge, since SAGE-718 is not a GNE-9278-class member."
+  },
+  {
+   "pmid": "PMID:28105280",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Discovery of GNE-5729, a named class member (previously only in overflow/behavioral citation). Documents GluN2A-selective potentiation and improved AMPAR counter-selectivity via a pyridopyrimidinone core; added as edge p54 (E4, in vitro)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

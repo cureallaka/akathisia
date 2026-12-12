@@ -1,0 +1,24 @@
+{
+ "schema": "mechmap/engine-x/v4",
+ "spec": "SPEC.md §7 and §17 (v1.9); registry/review-p3d-p5z-2026-10-08.json",
+ "status": "DRAFT (P5V): registered in P5V before any model call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "everything in engine-x-v3.json (and through it v2, v1 and templates-v3) that this file does not change",
+ "inputs": {"store": "store v3 plus store/r3d"},
+ "bridges": {
+  "ACTIVITY_MEASURES": "a variable whose entity is its own place (var:X|X|m, X a CL or UBERON id) has one activity node: measures activity and firing_rate merge into var:X|X|activity; a bare X node is that same node (engine-x-v2)",
+  "ACTIVITY_MARKER": {
+   "rule": "a step var:<gene>|<P>|expression or var:<gene>|<P>|level -> var:<P>|<P>|activity, sign +1, flag ACTIVITY_MARKER, no statement and no hop counted",
+   "genes": {"FOS": "uniprot:P01100", "FOSB": "uniprot:P53539", "JUNB": "uniprot:P17275", "EGR1": "uniprot:P18146", "ARC": "uniprot:Q7LC44", "NR4A1": "uniprot:P22736"},
+   "proxy_review": "before use, each gene is reviewed with prompt readout-review-v2: MEASURE '<GENE> expression in a cell population or brain region (for example c-Fos immunoreactivity)', CONSTRUCT_NAME 'neuronal activity', CONSTRUCT_DEFINITION 'how strongly the neurons of that cell population or region are activated or fire'; J1, J2 (S on a J2 abstention); a gene enters only when both return SAME_DIRECTION; cap $0.5"
+  },
+  "AMOUNT_TO_ENTITY": "a step var:<protein>|<P>|m -> <protein>, for m in level, density or expression and a uniprot: or fam: protein that is not an ACTIVITY_MARKER gene, sign +1, flag AMOUNT_TO_ENTITY, no hop counted; the step after it must be a statement whose context place is P or unstated (GENERIC). Never the reverse",
+  "reporting": "a path using a bridge lists each bridge step; per question, state, class and sign, paths with and without bridges are counted apart, and each bridge's use is counted"
+ },
+ "multi_readout": "paths whose construct step is a MULTI_READOUT copy are tabled apart from the headline tables; every count and convergence takes each parent finding once",
+ "queue": {
+  "rule": "pass 1 computes, over node states (node, level, place, state) and without enumerating paths, the GATED statements that some start reaches and that reach an end under the path rules; the queue orders them by the length of the shortest start-to-end walk through each, then stmt_id, at most 300",
+  "outputs": "path enumeration for the tables keeps the cap of 10,000 per start and state; capped starts are reported"
+ },
+ "cap_usd": 5.5
+}

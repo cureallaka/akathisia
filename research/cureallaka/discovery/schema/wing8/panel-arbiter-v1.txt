@@ -1,0 +1,27 @@
+Two independent reviewers, J1 and J2, disagreed about whether one scientific abstract supports one claim. Decide yourself, using only the abstract. Their answers are shown for reference; either or both may be wrong. Do not use outside knowledge.
+
+CLAIM:
+{{CLAIM}}
+
+ABSTRACT (title first, then the abstract text):
+{{TITLE}}
+{{ABSTRACT}}
+
+J1: {{J1}}
+J2: {{J2}}
+
+Reply with exactly one JSON object and nothing else:
+{"verdict": "SUPPORTED" | "NOT_SUPPORTED" | "PARTIAL" | "CANNOT_DETERMINE",
+ "quote": "<the one sentence from the ABSTRACT your verdict rests on, copied exactly; empty string only when the verdict is CANNOT_DETERMINE>",
+ "species": "HUMAN" | "ANIMAL" | "IN_VITRO" | "MIXED" | "NOT_STATED",
+ "design": "PRIMARY_STUDY" | "REVIEW_OR_META_ANALYSIS" | "CASE_REPORT" | "OTHER",
+ "scope": "AKATHISIA" | "EPS_GENERAL" | "OTHER_CONDITION",
+ "clinical_form": "ACUTE" | "TARDIVE" | "WITHDRAWAL_EMERGENT" | "PERSISTENT_POST_WITHDRAWAL" | "CHRONIC_UNSPECIFIED" | "UNCLASSIFIABLE" | "MIXED",
+ "reason": "<at most 25 words>"}
+
+Rules:
+- SUPPORTED only if the abstract states the claim's finding, including its direction, its size where the claim gives one, and its population.
+- NOT_SUPPORTED if the abstract states something different from, or opposite to, the claim.
+- PARTIAL if the abstract supports only part of the claim.
+- CANNOT_DETERMINE if the abstract does not address the claim.
+- "scope", "design" and "clinical_form" follow the same definitions as for the reviewers: scope is AKATHISIA, EPS_GENERAL (extrapyramidal side effects in aggregate) or OTHER_CONDITION; design is PRIMARY_STUDY, REVIEW_OR_META_ANALYSIS, CASE_REPORT or OTHER; clinical_form is UNCLASSIFIABLE unless the abstract states it.

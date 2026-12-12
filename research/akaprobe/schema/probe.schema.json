@@ -1,0 +1,37 @@
+{
+  "schema": "akaprobe-probe/v0",
+  "title": "akaprobe compiled probe record",
+  "description": "The paste-ready community-claims probe compiled from one cluster record, plus the mechanical gate results. The text field is what enters the OE thread; everything else stays local. Spec: DESIGN.md.",
+  "type": "object",
+  "required": ["schema", "probe_id", "cluster_id", "compiled_at_utc", "compiler_version", "gates", "text"],
+  "properties": {
+    "schema": { "const": "akaprobe-probe/v0" },
+    "probe_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "cluster_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "compiled_at_utc": { "type": "string" },
+    "compiler_version": { "type": "string" },
+    "commission": {
+      "type": "object",
+      "required": ["source", "authorization"],
+      "properties": {
+        "source": { "type": "string", "enum": ["owner-chat-reference", "selector-cluster"] },
+        "authorization": { "type": "string", "description": "where the OE-ask authorization for this probe's thread is logged (context.md path + date)" }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": ["ascii_only", "char_count", "max_chars", "all_four_classes_present", "verbatim_patient_quotes", "user_hashes_present", "doc_ids_present"],
+      "properties": {
+        "ascii_only": { "const": true },
+        "char_count": { "type": "integer", "minimum": 1 },
+        "max_chars": { "const": 5800 },
+        "all_four_classes_present": { "const": true },
+        "verbatim_patient_quotes": { "const": 0, "description": "zero verbatim patient quotes; OE/model text is exempt only inside harvested adjudications, never inside probes" },
+        "user_hashes_present": { "const": 0 },
+        "doc_ids_present": { "const": 0 }
+      }
+    },
+    "thread_slug": { "type": ["string", "null"], "description": "set when the probe is seeded into the shared OE lane (akaprobe-<cluster_id>)" },
+    "text": { "type": "string", "description": "the exact outgoing message" }
+  }
+}

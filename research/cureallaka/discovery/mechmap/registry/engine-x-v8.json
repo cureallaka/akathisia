@@ -1,0 +1,29 @@
+{
+ "schema": "mechmap/engine-x/v8",
+ "spec": "SPEC.md §7 and §17 (v1.13); registry/review-next-phase-2026-10-08.json (option A)",
+ "status": "DRAFT (P5q): registered in P5Q before any on-demand judging call",
+ "label": "EXPLORATORY: no nulls, no time slice, no gate queries; never reported as V-B, V-C or V-D",
+ "keeps": "everything in engine-x-v7.json (and through it v6 to v1 and templates-v3) that this file does not change",
+ "inputs": {"store": "store v3 plus store/r3e"},
+ "context_rule": {
+  "why": "some HEADLINE paths chained cleared signalling statements from unrelated tissues (aripiprazole through the 5-HT2A receptor and prolactin to the D2 receptor and direct-pathway MSNs); stored context fields cannot catch this, because most R2 and R1 statements state no tissue",
+  "source": "Human Protein Atlas rna_tissue_consensus.tsv.zip (columns Gene, Gene name, Tissue, nTPM; 51 tissues), downloaded once from https://www.proteinatlas.org/download/tsv/rna_tissue_consensus.tsv.zip, its sha256 and Last-Modified recorded in runs/P5Q/expression.json; licence per licences-v4.json",
+  "expressed": "a gene is EXPRESSED in an HPA tissue when its nTPM there is at least 1 and at least 1% of its highest nTPM in any tissue. Example on the file of 2025-11-06: PRL in basal ganglia 2.4 nTPM against 58,560.7 in pituitary gland, NOT expressed; DRD2 in basal ganglia 62.0, expressed",
+  "brain_tissues": ["amygdala", "basal ganglia", "cerebellum", "cerebral cortex", "hippocampal formation", "hypothalamus", "midbrain", "spinal cord"],
+  "place_to_tissue": {
+   "basal ganglia": "striatum, dorsal striatum, caudate nucleus, putamen, caudate-putamen, nucleus accumbens and its core and shell, olfactory tubercle, islands of Calleja, lateral and medial globus pallidus, ventral pallidum, subthalamic nucleus; the MSN classes (CL:1001474, CL:4023026, CL:4023029, CL:4030052) and cholinergic interneurons placed in them",
+   "midbrain": "substantia nigra and its pars compacta and reticulata, ventral tegmental area, midbrain; dopaminergic neurons (CL:0000700, CL:4072006, CL:4072007)",
+   "cerebral cortex": "cerebral cortex, prefrontal, medial prefrontal, primary motor, premotor and cingulate cortex",
+   "hypothalamus": "hypothalamus, lateral hypothalamic area",
+   "amygdala": "amygdala, basolateral amygdaloid nuclear complex",
+   "hippocampal formation": "hippocampus, its CA fields",
+   "cerebellum": "cerebellum",
+   "ANY_BRAIN": "brain, and every other brain place or cell population; expressed in ANY_BRAIN means expressed in at least one brain tissue"
+  },
+  "gene_mapping": "a uniprot: node maps to its HGNC symbol (store entities or UniProt gene name, rest.uniprot.org, cached), then to HPA's Gene name; a node with no HPA row is UNKNOWN_EXPRESSION and passes (counted). A family (fam:) is expressed when any member is; a complex (cx:) when every member is",
+  "rule": "on every path, each protein, family or complex node at L1 or L2 must be EXPRESSED in the tissue of the first placed node (L3 or L4) after it on the path, or in ANY_BRAIN when no placed node follows; drugs, small molecules, GO terms and constructs are exempt. A path failing the rule is excluded and counted (CONTEXT_EXCLUDED: the node, the tissue, the path's lane). The rule is a filter on paths, not a bridge, and applies to every lane",
+  "queue": "on-demand judging queues only statements on candidate paths that pass the rule, after the 98 statements P5R left unjudged that still pass it"
+ },
+ "reporting": "per question, state, class, sign and lane: paths kept and paths excluded by the rule; the most frequent excluded nodes with their tissues; whether the aripiprazole-prolactin chain and the haloperidol paths of PILOT-SYNTHESIS-2026-10-08.md §4 survive",
+ "cap_usd": 3
+}

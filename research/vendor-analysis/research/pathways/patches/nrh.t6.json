@@ -1,0 +1,304 @@
+{
+ "patch_version": "1.0",
+ "compound": "Dihydronicotinamide riboside (NRH)",
+ "add_nodes": [
+  {
+   "id": "pn_senescence",
+   "label": "Cellular senescence",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0090398",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Suppressed by NRH via SIRT3 activation in cochlear tissue (PMID:41759794). Confirms the catalog's 'Sirt3 -> anti-senescence' claim with direct NRH in vivo data."
+  },
+  {
+   "id": "pn_cochlea",
+   "label": "Cochlea (hair cells / stria vascularis)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0001844",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Target tissue in the NRH age-related hearing-loss study; cochlear degeneration driven by ferroptosis and senescence, both suppressed by NRH->SIRT3 (PMID:41759794)."
+  },
+  {
+   "id": "pn_arhl",
+   "label": "Age-related hearing loss (presbycusis, investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "note": "presbycusis / ARHL"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "FIRST compound-specific (NRH) in vivo therapeutic indication in the graph: NRH attenuated ARHL in mice by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation (PMID:41759794, E3)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p33",
+   "source": "n_sirt3",
+   "target": "pn_senescence",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aged cochlea",
+    "route": "oral/systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "age-related hearing loss model + NRH",
+    "citations": [
+     {
+      "id": "PMID:41759794",
+      "title": "NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NRH-specific in vivo confirmation of the Sirt3->anti-senescence arm of the catalog claim."
+  },
+  {
+   "id": "p34",
+   "source": "n_ferroptosis",
+   "target": "pn_cochlea",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aged cochlea; suppressed by NRH->SIRT3",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "age-related hearing loss model + NRH",
+    "citations": [
+     {
+      "id": "PMID:41759794",
+      "title": "NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links the existing SIRT3->GPX4->anti-ferroptosis axis to a concrete tissue outcome; NRH reduces cochlear ferroptosis."
+  },
+  {
+   "id": "p35",
+   "source": "pn_senescence",
+   "target": "pn_cochlea",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aged cochlea",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "age-related hearing loss model + NRH",
+    "citations": [
+     {
+      "id": "PMID:41759794",
+      "title": "NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.28,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Senescent-cell burden contributes to cochlear degeneration; NRH lowers it via SIRT3."
+  },
+  {
+   "id": "p36",
+   "source": "pn_cochlea",
+   "target": "pn_arhl",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cochlear degeneration",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "ABR thresholds + histology",
+    "citations": [
+     {
+      "id": "PMID:41759794",
+      "title": "NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anatomical-to-phenotype link for the ARHL branch."
+  },
+  {
+   "id": "p37",
+   "source": "n_nrh",
+   "target": "pn_arhl",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "aged mice; via SIRT3 -> anti-ferroptosis + anti-senescence",
+    "route": "oral/systemic",
+    "dose_threshold": null
+   },
+   "via": "SIRT3",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "age-related hearing loss model",
+    "citations": [
+     {
+      "id": "PMID:41759794",
+      "title": "NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Overall therapeutic (defining compound-specific in vivo effect). Mechanistic intermediates (p33-p36) held at minor tier to respect the core node cap."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n_nqo2",
+   "field": "notes",
+   "from": "Direct off-target: NRH is its obligate dihydronicotinamide cosubstrate; can drive a toxifying redox futile cycle OR 2-electron detoxification depending on substrate. Human hepatic NQO2 shows developmental (ontogeny) and large population/genetic variability (PMID:28346733); NQO2 gene variation is associated with clozapine-induced agranulocytosis (PMID:14617031), giving the NRH-dependent enzyme documented human clinical relevance.",
+   "to": "Direct off-target: NRH is its obligate dihydronicotinamide cosubstrate; can drive a toxifying redox futile cycle OR 2-electron detoxification depending on substrate. Human hepatic NQO2 shows developmental (ontogeny) and large population/genetic variability (PMID:28346733); NQO2 gene variation is associated with clozapine-induced agranulocytosis (PMID:14617031), giving the NRH-dependent enzyme documented human clinical relevance. NQO2-null mice show decreased sensitivity to menadione (quinone) toxicity and develop myeloid hyperplasia of bone marrow (PMID:12351651, E3 in vivo), confirming the enzyme's NRH-dependent quinone-toxifying role.",
+   "reason": "PMID:12351651 (NQO2 knockout mouse) provides in vivo support that NQO2 potentiates quinone (menadione) toxicity in an NRH-cosubstrate-dependent manner, reinforcing the toxifying arm (e_nqo2_ros); added to the target node rather than as a redundant edge since the phenotype is NQO2-genetic, not NRH-exposure.",
+   "citations": [
+    {
+     "id": "PMID:12351651",
+     "title": "Disruption of dihydronicotinamide riboside:quinone oxidoreductase 2 (NQO2) leads to myeloid hyperplasia of bone marrow and decreased sensitivity to menadione toxicity",
+     "year": 2002
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "32619593",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Reduced NR' = reduced no-reflow area in a myocardial ischemia study of Tongmai Yangxin pill. Homonym trap; nothing to do with nicotinamide riboside."
+  },
+  {
+   "pmid": "29526807",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of quinone reductase 2 (NQO2) in oxidative stress/neurodegeneration. NQO2 is NRH's target enzyme, but reviews are not primary evidence and no NRH exposure is tested; not gradeable."
+  },
+  {
+   "pmid": "35807932",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cell study (E4) showing NR + dihydronicotinic acid riboside chemically combine to generate NRH, which then raises NAD+. Concerns generation of NRH (upstream of the layer-0 compound node); the downstream NRH->NAD+ elevation is already represented compound-specifically in the backbone, so no new or changed edge. Corroborative only."
+  },
+  {
+   "pmid": "12351651",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "NQO2-knockout mouse (E3): decreased menadione/quinone toxicity and bone-marrow myeloid hyperplasia. Supports the NRH-dependent NQO2 toxifying role (e_nqo2_ros); added as enrichment to the n_nqo2 node notes rather than a redundant edge, since the phenotype is NQO2-genetic, not NRH-administration."
+  },
+  {
+   "pmid": "36936958",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Nr-CWS' = Nocardia rubra cell-wall skeleton acting via FPR3. Homonym; not nicotinamide riboside."
+  },
+  {
+   "pmid": "41355131",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Measures hepatic phase II enzymes (incl. NQO2) in an MCD-diet MASH mouse model. About NQO2 expression in liver disease, not NRH; results for a disease model do not transfer to an NRH mechanism edge."
+  },
+  {
+   "pmid": "10792050",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'NR' = tomato Never-ripe ethylene receptor gene in plants. Homonym; unrelated."
+  },
+  {
+   "pmid": "16955993",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review/explanatory model of clozapine-induced agranulocytosis listing NQO2 among genetic risk factors. Review (not primary) and only corroborates the existing primary association already captured by p32 (PMID:14617031)."
+  },
+  {
+   "pmid": "41759794",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct NRH animal study (E3): NRH attenuates age-related hearing loss by suppressing cochlear ferroptosis and cellular senescence via Sirt3 activation. Provides compound-specific in vivo confirmation of the catalog's Sirt3->anti-ferroptosis/anti-senescence claim and a new clinical indication; added nodes pn_senescence, pn_cochlea, pn_arhl and edges p33-p37."
+  },
+  {
+   "pmid": "15698846",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Reduced NR' = reduced number of a behavioral measure (rearings/entries) in a nitrous oxide/benzodiazepine anxiolysis study. Homonym; not nicotinamide riboside."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

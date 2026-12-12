@@ -1,0 +1,78 @@
+{
+  "schema": "mechmap/va/v1",
+  "spec": "SPEC.md §8 V-A and §5.3(3)-(4)",
+  "status": "DRAFT (P2)",
+  "prompt": "prompts/statement-check-v1.txt",
+  "arbiter_addendum": "prompts/arbiter-addendum-v1.txt",
+  "seats": "seats-v1.json as registered: J1 z-ai/glm-5.3-flash, J2 anthropic/claude-opus-5.5, arbiter openai/gpt-6.1-sol (amendment-1 served check)",
+  "load_bearing": false,
+  "admitted": "side B, validator 0 errors, not quarantined, every entity resolved, verification V1, V2 or V3",
+  "calibration": {
+    "seed": 20261009,
+    "pos": 24,
+    "neg_per_type": 6,
+    "types": [
+      "DIR",
+      "ENT",
+      "SIGN",
+      "SITE"
+    ],
+    "pos_frame": "admitted SIGNOR statements whose SIGNOR sentence passes the quote rule against the PubMed title or abstract; at most one per PMID",
+    "neg_frame": "further statements from the same frame, distinct PMIDs, never a POS item's PMID",
+    "corruptions": {
+      "DIR": "swap subject and object; never FORMS_COMPLEX",
+      "ENT": "replace the object with another store entity of the same kind whose label and names do not occur in the sentence (case-insensitive substring)",
+      "SIGN": "ACTIVATES<->INHIBITS, INCREASES_AMOUNT<->DECREASES_AMOUNT, EXPRESSION_UP<->EXPRESSION_DOWN, PHOSPHORYLATES<->DEPHOSPHORYLATES",
+      "SITE": "replace the site with another residue of the same type (S, T or Y) at a position not written in the sentence; site-bearing statements only"
+    },
+    "site_fallback": "if fewer than 6 SITE items can be drawn, the shortfall is filled with SIGN items and logged",
+    "bars": {
+      "TF1_pos_cleared_min": 0.8,
+      "TF2_neg_not_cleared_min": 0.9,
+      "per_type_min_fraction": 0.6667
+    },
+    "on_fail": "V-A still runs and is reported as measured by a panel that failed calibration"
+  },
+  "frames": [
+    {
+      "id": "R1-SIGNOR",
+      "route": "R1",
+      "population": "admitted SIGNOR statements with a sentence",
+      "n": 100
+    },
+    {
+      "id": "R1-CHEMBL",
+      "route": "R1",
+      "population": "admitted ChEMBL statements",
+      "n": 0,
+      "note": "no sentence to judge in P2; reported NOT_JUDGED"
+    },
+    {
+      "id": "R2-V1",
+      "route": "R2",
+      "population": "admitted R2 statements at V1",
+      "n": 150
+    },
+    {
+      "id": "R2-V2",
+      "route": "R2",
+      "population": "admitted R2 statements at V2",
+      "n": 50
+    }
+  ],
+  "frame_exclusions": "calibration items and every statement sharing a PMID with one",
+  "draw": {
+    "seed": 20261011,
+    "method": "seeded shuffle of the frame sorted by stmt_id, then take in order, at most 2 statements per PMID, until n (the whole frame when smaller)"
+  },
+  "panel_shuffle_seed": 20261010,
+  "precision": "CLEARED / (CLEARED + REJECTED); INSUFFICIENT and abstentions reported beside it",
+  "interval": "Wilson 95%",
+  "strata_reported": [
+    "context.scope",
+    "context.species",
+    "source_api (R2)"
+  ],
+  "floors": "thresholds-v1.json precision_floors (R1 0.90, R2 0.70): a frame whose point estimate is below its route's floor is BELOW_FLOOR, and that route's statements at that verification level stop being traversed until re-registered (SPEC §8 V-A)",
+  "cap_usd": 20
+}

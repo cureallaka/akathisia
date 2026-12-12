@@ -1,0 +1,66 @@
+{
+ "next_version": "P5 reads the latest version",
+ "producing_commit": "a951aaa788866befd05070d8cba1d542bd87cf55",
+ "routes": [
+  {
+   "basis_file": "runs/P2B/chembl-check.json",
+   "basis_value": {
+    "all_confirmed": true,
+    "statements_checked": 353
+   },
+   "note": "P7: TRAVERSE (the P2b check, all confirmed)",
+   "route": "R1-ChEMBL",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "runs/P2C/uniprot-ca-check.json",
+   "basis_value": {
+    "mismatch_count": 0,
+    "statements_checked": 18
+   },
+   "route": "R1-UniProt-CA",
+   "state": "TRAVERSE"
+  },
+  {
+   "basis_file": "runs/P2C/metrics.json",
+   "basis_value": {
+    "calibration_v3": "FAIL",
+    "floor": 0.9,
+    "precision": 0.5051,
+    "state": "COMPLETE",
+    "wilson95": [
+     0.4082,
+     0.6015
+    ]
+   },
+   "route": "R1-SIGNOR",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "runs/P2B/metrics.json",
+   "basis_value": {
+    "R2-V1": 0.4733,
+    "R2-V2": 0.3
+   },
+   "note": "P7: GATED (not re-measured in P2c)",
+   "route": "R2",
+   "state": "GATED"
+  },
+  {
+   "basis_file": "registry/routes-v1.json",
+   "basis_value": null,
+   "note": "P7: GATED by design (every R3 statement is judged before use)",
+   "route": "R3",
+   "state": "GATED"
+  }
+ ],
+ "rule": {
+  "GATED": "a statement of the route enters a path only after the statement-check panel, under a passing calibration, has cleared it",
+  "PENDING": "not traversed until its measurement is registered and run",
+  "TRAVERSE": "statements of the route are traversed in bulk (verification V1-V3 and templates-v3 rules still apply)"
+ },
+ "schema": "mechmap/routes/v2",
+ "spec": "SPEC.md §8 V-A and §17 (v1.3); HANDOFF-2026-10-05c P7",
+ "status": "GENERATED (P2c; tools/p2c_report.py from runs/P2C/metrics.json and the files each row cites)",
+ "supersedes": "routes-v1.json"
+}

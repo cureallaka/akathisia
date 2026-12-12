@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "relative-potency-conversion-error-audit",
+  "canonical_name": "Cross-agent relative-potency conversion error audit during switches and cross-tapers",
+  "aliases": [
+    "chlorpromazine equivalent error",
+    "DDD-based conversion error",
+    "equivalence factor divergence",
+    "occupancy-anchored conversion",
+    "switch dose arithmetic audit"
+  ],
+  "one_line": "Chlorpromazine-equivalent and DDD-based conversion tables disagree by two- to five-fold for many antipsychotic pairs, so cross-tapers and switches built on them can silently overshoot or undershoot D2 occupancy — an arithmetic exposure error with akathisia on the overshoot side.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "nigrostriatal_projection",
+    "mesocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.8,
+      "note": "Aggregate occupancy across the conversion; the helpful direction is an occupancy-anchored conversion check before the switch."
+    },
+    {
+      "symbol": "Published antipsychotic equivalence factors (chlorpromazine equivalents, defined daily doses)",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 0.75,
+      "note": "Heterogeneous derivation (in-vitro affinity versus occupancy versus clinical dose versus DDD consensus) is the error source."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Equivalence factors are derived from heterogeneous sources — in-vitro receptor affinity, clinically effective dose, consensus defined daily doses — and for many pairs the published factors span several-fold; occupancy-based conversion can disagree with dose-based conversion by two- to five-fold, and the divergence is largest for partial agonists where dose equivalence is least meaningful.",
+    "cellular": "A conversion error in the over-potent direction raises striatal D2 occupancy across the switch window on top of the cross-taper overlap transient; an under-potent error produces undertreatment and re-escalation, which reintroduces the overshoot risk one step later.",
+    "circuit": "Aggregate D2 occupancy during a cross-taper is the sum of a decaying arm and a rising arm; conversion arithmetic sets the rising arm's height, so an over-potent conversion pushes the sum through the akathisia threshold band during the overlap window and the resulting restlessness is attributed to the new agent's intrinsic liability.",
+    "symptom": "Restlessness emerging during or immediately after a switch, attributed to the new agent's akathisia propensity when part of it is conversion arithmetic; the distinction matters because the corrective actions differ (conversion check versus agent change versus overlap-window management).",
+    "chain": [
+      "Switch or cross-taper planned using a published equivalence factor",
+      "Factor chosen from a divergent source (affinity-derived versus occupancy-derived versus DDD)",
+      "Converted dose overshoots or undershoots the intended occupancy",
+      "In the overshoot case, aggregate occupancy crosses the threshold band during the overlap window",
+      "Restlessness is attributed to the new agent's liability rather than to conversion arithmetic, and the wrong corrective action follows"
+    ],
+    "mode": "unclear",
+    "acts_on_component": "both",
+    "onset_estimate": "days, within the switch window",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Experienced prescribers titrate to clinical response rather than to tables, and the overlap-window transient usually dominates the conversion error in magnitude; the record's incremental value is the explicit arithmetic check, which matters most for partial agonists and for low-potency-to-high-potency conversions where the factor divergence is largest."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "Correcting the conversion removes an exposure driver of acute dose-related akathisia during switches; conditional on a switch being underway and the chosen factor being divergent, so +3 rather than +4."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Preventing chronic overshoot across repeated switches limits cumulative blockade; the record has no effect on established plasticity."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.5,
+      "caveat": "Applies to cross-taper arithmetic specifically: the conversion error and the overlap transient sum within the window, and taper-by-substitution is where conversion arithmetic directly sets the exposure floor.",
+      "rationale": "Taper-by-substitution is the withdrawal-relevant case: an over-potent conversion both masks the taper's progress and sets up a larger unmasking when the overlap resolves, so an occupancy-anchored check is a genuine pacing-integrity amelioration."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Repeated switches over years compound conversion errors into chronic exposure drift; the audit is a hygiene step with no effect on entrenched plasticity."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Occupancy-anchored conversion check before cross-taper (D2 affinity and expected occupancy band)",
+      "kind": "procedural",
+      "availability": "prescription_specialist",
+      "notes": "Descriptive: convert in occupancy terms, present the result as a band rather than a point, and verify with clinical response and measured levels where available."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Published antipsychotic equivalence tables disagree substantially for many pairs, and occupancy-based conversions diverge from dose-based ones, especially for partial agonists.",
+      "phenotypes": [
+        "acute"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "comparative antipsychotic equivalence literature; multiple published chlorpromazine-equivalent and DDD tables with known mutual divergence",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.145Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Aggregate D2 occupancy during cross-taper is the sum of a decaying and a rising arm, so conversion error shifts the sum through the threshold band within the overlap window.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from occupancy pharmacology and cross-taper kinetics",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.145Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-correcting downward on an occupancy-anchored conversion produces undertreatment and relapse, which is then misread as treatment failure and re-escalated.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Use the conversion check as a band rather than a point and verify with clinical response and measured levels before committing."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "switch-window-occupancy-transients",
+      "type": "synergy",
+      "note": "The overlap transient and the conversion error sum within the window; the audit is what keeps the sum inside the band.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "cross-taper-to-low-affinity-d2-agent",
+      "type": "prerequisite_for",
+      "note": "Cross-tapers to loose-binding agents are exactly where dose-based conversion is least valid and the occupancy-anchored check matters most.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-partial-agonist-emergent-akathisia",
+      "type": "synergy",
+      "note": "Converting onto partial agonists by dose equivalence systematically miscalculates functional occupancy in both directions.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "downstream_of",
+      "note": "The occupancy window is the correct conversion currency.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "dual-occupancy-d2-sert-interaction-model",
+      "type": "redundant_with",
+      "note": "Both are aggregate-exposure arithmetic records on different axes.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "formulation-switch-bioequivalence-shift",
+      "type": "redundant_with",
+      "note": "Parallel same-agent and cross-agent arithmetic-error channels in the switch pathway.",
+      "confidence": 0.4
+    },
+    {
+      "slug": "depot-to-oral-conversion-for-titrability",
+      "type": "synergy",
+      "note": "Depot-to-oral conversions are among the largest arithmetic jumps and the most conversion-error-prone.",
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "calculated aggregate expected D2 occupancy across the switch",
+    "measured levels of both agents during the overlap",
+    "conversion-factor source variance for the chosen pair"
+  ],
+  "testable_predictions": [
+    "Switches planned with divergent equivalence factors should show a wider distribution of post-switch levels than switches planned within a single factor source.",
+    "Akathisia emergence during switches should correlate with calculated occupancy overshoot above the pre-switch band rather than with the new agent's nominal potency."
+  ],
+  "open_questions": [
+    "Which agent pairs show the largest occupancy-versus-dose conversion divergence?",
+    "Would a public occupancy-anchored conversion tool reduce switch-window akathisia incidence in a stepped-wedge trial?"
+  ],
+  "differential_notes": "An arithmetic-audit record rather than a biological mechanism: it describes a conversion procedure whose error lands on the same occupancy axis as every exposure phenomenon in this slice. Withdrawal is rated above tardive and chronic because cross-taper arithmetic directly sets the exposure floor during taper-by-substitution; acute reflects the overshoot-side driver.",
+  "provenance": {
+    "created_at": "2026-08-27T16:28:57.207Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "fix-contested-5._h6wrc-5",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T16:28:57.207Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_relative_potency_conversion_error_audit",
+  "scores": {
+    "breadth_score": 22.4,
+    "confidence": 0.49,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 17.8,
+    "translational_readiness": 0.9,
+    "discovery_value": 16.9,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+3 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+1 W+2 C+1 | POS=7 NEG=0 breadth=2 raw=7x1.18=8.26 breadth_score=22.4 conf=0.49 evid=0.05(mechanistic_inference) contra=0 => composite=17.8 translational=0.9 discovery=16.9"
+  }
+}

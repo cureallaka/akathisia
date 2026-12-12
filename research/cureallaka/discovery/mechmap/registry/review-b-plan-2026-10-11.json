@@ -1,0 +1,63 @@
+{
+ "schema": "mechmap/b-plan-review/v1",
+ "authority": "owner-delegated (maintainer-delegated). Decided by Claude Opus 5.5, the orchestration session that writes the spec and briefs, a model and not a human",
+ "effect": "plans option B (NEXT-D2) on top of review-p5q-2026-10-09.json; writes registry/validation-v1.json and SPEC v1.14; the P5p brief (HANDOFF-2026-10-11.md) is issued from these decisions",
+ "sources_read": ["review-next-phase-2026-10-08.json", "review-p5q-2026-10-09.json", "HANDOFF-2026-10-08h.md §10", "SPEC.md §4.3, §6, §7, §8, §9, §13, Appendix C", "registry/sealed.json (the seal record; no sealed file, no manifest)", "nulls-v1.json, cutoffs-v1.json, heldout-rule-v1.json, thresholds-v1.json, controls-v1.json, c-facts-v3.jsonl, bridge-v1.json, engagement-sources-v1.json, vb-v2.json, gate-v2.json", "runs/P5Q/starts.json, summary.json"],
+ "checks": {
+  "p5q_and_the_seal": "P5q did not unseal the comparator: its brief forbade Downloads (rule 6), its LOG and its eight commits name no sealed path, and the sealed folder's directory time is still 2026-10-04 (read from its parent's listing; nothing inside it was listed or opened). Whether any session read a file inside cannot be shown from outside the folder; P6 starts with seal_comparator.py verify",
+  "decisions_already_made": "P5q's own decisions were made and pushed on 2026-10-09 by another orchestration session (review-p5q-2026-10-09.json, 1400c97); nothing of P5q is left to decide"
+ },
+ "decisions": [
+  {
+   "id": "BPLAN-D1",
+   "question": "the owner items NEXT-D2 listed before unsealing",
+   "decision": "CORRECTION: the comparator metadata is not owed. The maintainer supplied it on 2026-10-04 (<archive>/akathisia-dual-lab-run-metadata.md, sha256 a51448b8…4842) and sealed.json records sections 1-6 of it (models, OpenEvidence use, tools, inputs, dates). NEXT-D2's second owner item and SPEC §9 / §15 D10 ('still owed') were stale; SPEC v1.14 corrects them. NEXT-D2's file is left as written; this record supersedes that item",
+   "still_the_owner's": "one item only: the unsealing session must read <archive>/SEALED-mechmap-comparator-2026-10-04/ and the metadata file beside it, and the 2026-09-25 ruling forbids briefs that point agents at Downloads. The maintainer either confirms that this one folder is an exception for the P6 session, or moves both to a place of their choosing"
+  },
+  {
+   "id": "BPLAN-D2",
+   "question": "how option B is split",
+   "decision": "THREE_SESSIONS: P5p builds and measures (no model call, no registration, no null network of the real graph, no vector value, gate verdict or shortlist on real data); P5o registers validation-v1.json with the repetition counts its rule yields from P5p's timings, then runs V-A, the registered run, the time slice and the report; P6 unseals, by a session that authored neither",
+   "reason": "P5Q-D2 requires the counts to be fixed from measured runtimes before any null network is built, and the validation layer (roles, added starts, candidate vectors, nulls, gates, time slice) does not exist yet. Measuring first and registering second keeps every rule ahead of every result"
+  },
+  {
+   "id": "BPLAN-D3",
+   "question": "how many trigger classes the slice has (gate G5 needs two)",
+   "decision": "TWO: D2_BLOCKADE (the Q1 drugs in ACUTE and ADAPTED) and WITHDRAWAL_EMERGENT (the same drugs in the withdrawal states, and the lasting-adaptation starts), as SPEC §13.2 names withdrawal-emergent forms a trigger class; SSRI_SNRI and CALCIUM_CHANNEL_BLOCKER join when their CAUSE drugs have starts in the frozen pool",
+   "disclosed": "the two classes share their drugs, so breadth across them is weaker than SPEC intends; every G5 verdict carries that line. Without this reading the slice could never pass G5 and option B would only restate that it holds one drug class"
+  },
+  {
+   "id": "BPLAN-D4",
+   "question": "which starts are causes, treatments and controls",
+   "decision": "ROLES_FROM_C_FACTS: c-facts-v3 and controls-v1 decide (validation-v1.json roles); drug-level facts outrank class membership (chlorpromazine and sertindole stay controls, clozapine a treatment); every other start is UNLABELLED context; role drugs that are not yet starts are added when the frozen pool has a statement about them",
+   "reason": "the exploratory starts were chosen by mechanism (DRD2 action), not by C-literature role: 21 Q1 starts include two cause-side negative controls and one treatment, and most carry no C-fact at all. E_cause, E_treat and E_neg are defined by roles (SPEC §7.3)"
+  },
+  {
+   "id": "BPLAN-D5",
+   "question": "engagement (SPEC §7.2)",
+   "decision": "ENGAGEMENT_UNKNOWN_FOR_ALL_IN_B: no occupancy value was ever extracted, and dose classes and unbound concentrations are OPEN; G9 is UNASSESSABLE; tier counts are reported",
+   "recorded_for_after_B": "occupancy values from the CLEARED occupancy-sources-v1 papers, labelled dose ranges and unbound concentrations, then G9"
+  },
+  {
+   "id": "BPLAN-D6",
+   "question": "gate G8 (iron)",
+   "decision": "REPORTED_NOT_FAIL: after the G0 v3 triple check, c-facts-v3 holds only NEG iron facts (two MODULATOR_NEG, no MODULATOR_POS), so requiring an iron path would test a link the C-literature no longer supports; G8 is reported PRESENT, ABSENT or UNASSESSABLE"
+  },
+  {
+   "id": "BPLAN-D7",
+   "question": "what V-A measures on a pool the same panel already cleared",
+   "decision": "MEASURE_AND_LABEL: V-A samples the statements on pass-2 paths, 60 per route; for TRAVERSE routes the result is a precision estimate, for already-cleared routes a re-clearance rate (an upper bound, not independent). The floor rule still applies to both. P5o's box is $8"
+  },
+  {
+   "id": "BPLAN-D8",
+   "question": "candidates and the null statistic's cost",
+   "decision": "NODES_ONLY; REACHABILITY_WITH_WITNESS: candidates are L1-L4 nodes (edges and modules deferred and reported as not assessed); vectors come from forward and backward reachability over engine v8's search states, counted only with a witness path engine v8 would list, and the self-test must show equality with enumeration on synthetic graphs (P5Q-D2's condition for a cheaper statistic). N1 rewires the pass-2 graph (about 1,900 usable statements, not pass 1's 37,000), keeping drug-to-target edges fixed",
+   "reason": "the 2026-10-09 estimate of 16 days used pass 1's runtime; B never traverses gated statements, so its networks are the pass-2 graph's size"
+  },
+  {
+   "id": "BPLAN-D9",
+   "question": "budget",
+   "decision": "P5p $0; P5o at most $8 (V-A only); P6 $0 of model calls; $12 of NEXT-D2's $20 held in reserve"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "akawors-run-record/v0",
+  "run_id": "incident-2026-10-19",
+  "spec_version": "retrigger-pass-spec-v0 (section 7.4)",
+  "owner_authorization": "2026-10-19 direct instruction (memo-akawors-worsening-list.md next-action 2 lineage)",
+  "scope": "incident-trigger comparison arm from the recon sweep's class-a + class-c lines over the declared incident alias table",
+  "extractor": "deterministic-lexer-v0 (no LLM; co-occurrence proxy; A4 ceiling carried on every record)",
+  "gates": {
+    "privacy": "pass - all refs HMAC-opaque; excerpts <=10 words drawn from the sweep's own matched_sentence_excerpt with agent tokens swapped to lexicon tokens",
+    "schema": "pass - every record validated before write; failure aborts",
+    "lexicon": "pass - tokens resolve only through the declared incident ALIASES table; unresolved routed to lexicon_gaps",
+    "role": "pass - trigger_agent_role === reported_suspicion on every record (schema const)",
+    "dedup": "pass - headline counts author-deduplicated within platform via platform-scoped user_hash",
+    "threshold": "pass - everything UNDERPOWERED",
+    "contagion": "n/a - no media-notoriety agent in the incident arm; GLP-1 class-a line count recorded in the funnel",
+    "no_ranking": "pass - counts and direction-only contrast only"
+  },
+  "funnel": {
+    "sweep_lines_total": 6680,
+    "sweep_lines_incident_side": 5680,
+    "agent_line_bindings_in_scope": 8597,
+    "episode_records_written": 7035,
+    "unresolved_token_bindings_routed": 860,
+    "treatment_context_bindings_excluded": 702,
+    "distinct_authors_platform_scoped": 1765
+  },
+  "deviations": [
+    "the incident arm is a CO-OCCURRENCE PROXY built from the recon sweep's proximity attributions, not a narrated-causation extraction pass - the spec's §10 anticipated exactly this limitation; AW-P1 remains direction-read-only",
+    "onset mode is coded from the sweep's matched_sentence_excerpt only (a ~150-char window), not the full doc - M1/M2 rates are floors, not estimates",
+    "episode_index_within_author orders by doc-hash ascending, NOT by narrated date - the sweep line's date is not the episode's onset date; fabricating a date order would be invention",
+    "sweep excerpts may be mojibake-degraded (the sweep file carries mixed encoding); excerpts are carried as-is and word-capped"
+  ],
+  "outputs": [
+    "episodes-incident.jsonl",
+    "counts-incident.json",
+    "contrast-incident.json",
+    "run-summary-incident.md"
+  ]
+}

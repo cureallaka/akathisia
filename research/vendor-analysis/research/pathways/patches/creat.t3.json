@@ -1,0 +1,552 @@
+{
+ "patch_version": "1.0",
+ "compound": "Futile creatine cycle (FCC) enhancer — beige/brown-fat thermogenic mechanism class",
+ "add_nodes": [
+  {
+   "id": "pn_gaa",
+   "label": "Guanidinoacetic acid (guanidinoacetate, GAA)",
+   "layer": 1,
+   "kind": "metabolite",
+   "primary_id": "ChEBI:16344",
+   "xrefs": {
+    "PubChem": "763"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "high",
+   "notes": "Endogenous creatine-biosynthesis intermediate: GATM converts arginine+glycine to GAA, then GAMT methylates GAA to creatine. Investigated as an alternative substrate-supply strategy reported to raise brain creatine more than creatine monohydrate; a 2026 RCT (PMID:42730704) tested GAA ± CrM on cognition in healthy adults (creatine monohydrate as comparator arm)."
+  },
+  {
+   "id": "pn_kcnn",
+   "label": "Small-conductance Ca2+-activated K+ channel (SK/KCa2, IKAS; KCNN2/3)",
+   "layer": 2,
+   "kind": "ion",
+   "primary_id": "UniProt:Q9H2S1",
+   "xrefs": {
+    "HGNC": "6291"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Off-target ion channel: mirabegron blocks the apamin-sensitive small-conductance Ca2+-activated K+ current (IKAS) in HEK293 patch-clamp, a β3-independent action underlying an antiarrhythmic effect."
+  },
+  {
+   "id": "pn_antiarrhythmic",
+   "label": "Antiarrhythmic effect (VF suppression)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Mirabegron reduced premature stimuli-induced VF and dominant frequency in Langendorff rabbit ventricles (female-predominant); mechanism linked to IKAS block, not β3/FCC."
+  },
+  {
+   "id": "pn_renoprotect",
+   "label": "Renoprotective effect (renal ischemia-reperfusion)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Mirabegron attenuated renal I/R injury in rats via cAMP/pCREB upregulation and GSK-3β/NF-κB p65 suppression; pleiotropic β3-AR effect unrelated to the FCC."
+  },
+  {
+   "id": "pn_neuroprotect",
+   "label": "Neuroprotective / anti-amyloidogenic effect",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Mirabegron alleviated ulcerative-colitis-associated cognitive impairment in rats via β3-AR, reducing BACE-1/β-amyloid. Directionally opposite to the TNAP-tauopathy liability (pn_neurodegen) and via a different (β3, not TNAP) node."
+  },
+  {
+   "id": "pn_fibromyalgia",
+   "label": "Fibromyalgia symptom improvement",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Open-label, uncontrolled add-on study of creatine monohydrate in fibromyalgia reported functional/symptom benefit; no placebo control, so E2 ceiling and low confidence."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p44",
+   "source": "e_gatm",
+   "target": "pn_gaa",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "de novo creatine biosynthesis, step 1",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GATM (arginine:glycine amidinotransferase)",
+   "evidence": {
+    "grade": "E6",
+    "species": "mammalian",
+    "system": "established creatine biosynthesis biochemistry",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Expands the collapsed biosynthesis (existing e20/ov_gamt): GATM produces GAA. Canonical biochemistry, no dedicated adipocyte study."
+  },
+  {
+   "id": "p45",
+   "source": "pn_gaa",
+   "target": "m_creatine",
+   "type": "metabolized_to",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "de novo creatine biosynthesis, step 2",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GAMT (guanidinoacetate N-methyltransferase)",
+   "evidence": {
+    "grade": "E6",
+    "species": "mammalian",
+    "system": "established creatine biosynthesis biochemistry; 2026 GAA supplementation RCT context",
+    "citations": [
+     {
+      "id": "PMID:42730704",
+      "title": "Effects of six weeks of guanidinoacetic acid supplementation with and without creatine monohydrate on cognitive function and markers of health in healthy adults",
+      "year": 2026
+     }
+    ],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "GAMT methylation completes creatine synthesis. RCT cited for GAA-as-substrate context; direction of cognitive outcome not extractable from excerpt so no cognition edge drawn from it."
+  },
+  {
+   "id": "p46",
+   "source": "c_mirabegron",
+   "target": "pn_kcnn",
+   "type": "channel_block",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cardiac electrophysiology",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "HEK293 patch clamp (IKAS)",
+    "citations": [
+     {
+      "id": "PMID:40087827",
+      "title": "Antiarrhythmic effects of mirabegron on ventricular fibrillation in Langendorff-perfused rabbit ventricles",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "β3-independent off-target ion-channel action."
+  },
+  {
+   "id": "p47",
+   "source": "pn_kcnn",
+   "target": "pn_antiarrhythmic",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "isolated rabbit ventricle",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rabbit",
+    "system": "Langendorff-perfused ventricles",
+    "citations": [
+     {
+      "id": "PMID:40087827",
+      "title": "Antiarrhythmic effects of mirabegron on ventricular fibrillation in Langendorff-perfused rabbit ventricles",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Decreased VF and dominant frequency, female-predominant. Note: contrasts with pro-arrhythmic AF signal (pn_afib) from off-target β1/NET stimulation — opposing electrophysiologic actions at different targets."
+  },
+  {
+   "id": "p48",
+   "source": "c_mirabegron",
+   "target": "pn_renoprotect",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "renal ischemia-reperfusion, rat",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "cAMP/pCREB up; GSK-3β/NF-κB p65 down",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "renal I/R injury model",
+    "citations": [
+     {
+      "id": "PMID:38679120",
+      "title": "Role of cAMP/pCREB and GSK-3β/NF-κB p65 signaling pathways in the renoprotective effect of mirabegron against renal ischemia-reperfusion injury in rats",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pleiotropic β3-AR/cAMP effect; off the FCC causal path."
+  },
+  {
+   "id": "p49",
+   "source": "c_mirabegron",
+   "target": "pn_neuroprotect",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ulcerative-colitis-associated cognitive impairment, rat",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "β3-AR → decreased BACE-1/β-amyloid",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "UC-associated cognitive impairment model",
+    "citations": [
+     {
+      "id": "PMID:39809125",
+      "title": "Neuroprotective role of mirabegron: Targeting beta-3 adrenergic receptors to alleviate ulcerative colitis-associated cognitive impairment",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Distinct β3-mediated CNS effect; not FCC-dependent."
+  },
+  {
+   "id": "p50",
+   "source": "c_mirabegron",
+   "target": "cp_lipolysis",
+   "type": "activates_enzyme",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "human subcutaneous WAT",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "β3-AR/cAMP/PKA",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "obese human trial, SC WAT",
+    "citations": [
+     {
+      "id": "PMID:31961829",
+      "title": "The β3-adrenergic receptor agonist mirabegron improves glucose homeostasis in obese humans",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human confirmation of the lipolysis arm (existing e13 was inferred): mirabegron stimulated SC WAT lipolysis, reduced fibrotic gene expression, increased alternatively activated macrophages."
+  },
+  {
+   "id": "p51",
+   "source": "c_creatine_mono",
+   "target": "pn_fibromyalgia",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "add-on to existing therapy; open-label",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "muscle phosphocreatine/bioenergetics (putative)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label uncontrolled add-on study",
+    "citations": [
+     {
+      "id": "PMID:19758235",
+      "title": "An open-label study adding creatine monohydrate to ongoing medical regimens in patients with the fibromyalgia syndrome",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Uncontrolled; hypothesis-generating only."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e38",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Chronic Mirabegron Treatment Increases Human Brown Fat, HDL Cholesterol, and Insulin Sensitivity",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Chronic Mirabegron Treatment Increases Human Brown Fat, HDL Cholesterol, and Insulin Sensitivity",
+     "year": 2020
+    },
+    {
+     "id": "PMID:31961829",
+     "title": "The β3-adrenergic receptor agonist mirabegron improves glucose homeostasis in obese humans",
+     "year": 2020
+    }
+   ],
+   "reason": "Add the dedicated JCI human study directly demonstrating improved glucose homeostasis with mirabegron in obese humans, strengthening the ph_glucose→cl_insulin edge.",
+   "citations": [
+    {
+     "id": "PMID:31961829",
+     "title": "The β3-adrenergic receptor agonist mirabegron improves glucose homeostasis in obese humans",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "e37",
+   "field": "notes",
+   "from": "Human anti-obesity efficacy unproven. Notably, NO mirabegron human trial has produced significant weight loss despite increased energy expenditure/BAT activation (O'Mara 2020, Finlin 2020), attributed to compensatory food intake. Confirms E6/inferred status.",
+   "to": "Human anti-obesity efficacy unproven. No mirabegron human trial has produced significant weight loss despite increased energy expenditure/BAT activation and improved glucose homeostasis (O'Mara 2020; Mirabegron/glucose-homeostasis trial PMID:31961829), attributed to compensatory food intake. Confirms E6/inferred status.",
+   "reason": "Attach the specific PMID for the human metabolic-benefit-without-weight-loss observation.",
+   "citations": [
+    {
+     "id": "PMID:31961829",
+     "title": "The β3-adrenergic receptor agonist mirabegron improves glucose homeostasis in obese humans",
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "target": "p34",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "LABEL:mirabegron",
+     "title": "Myrbetriq (mirabegron) US Prescribing Information",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "LABEL:mirabegron",
+     "title": "Myrbetriq (mirabegron) US Prescribing Information",
+     "year": 2024
+    },
+    {
+     "id": "PMID:36456851",
+     "title": "CYP2D6 Substrate Dispensing Among Patients Dispensed Mirabegron: An Administrative Claims Analysis",
+     "year": 2023
+    }
+   ],
+   "reason": "Real-world claims analysis corroborates the clinical relevance of mirabegron's moderate CYP2D6 inhibition and co-dispensing of CYP2D6 substrates.",
+   "citations": [
+    {
+     "id": "PMID:36456851",
+     "title": "CYP2D6 Substrate Dispensing Among Patients Dispensed Mirabegron: An Administrative Claims Analysis",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p42",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Results of a Randomized Phase III Trial of Mirabegron in Patients With Overactive Bladder",
+     "year": 2013
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Results of a Randomized Phase III Trial of Mirabegron in Patients With Overactive Bladder",
+     "year": 2013
+    },
+    {
+     "id": "PMID:23195283",
+     "title": "Randomized double-blind, active-controlled phase 3 study to assess 12-month safety and efficacy of mirabegron, a β(3)-adrenoceptor agonist, in overactive bladder",
+     "year": 2013
+    }
+   ],
+   "reason": "Adds a 12-month randomized phase 3 safety/efficacy trial supporting the OAB indication with a verified PMID.",
+   "citations": [
+    {
+     "id": "PMID:23195283",
+     "title": "Randomized double-blind, active-controlled phase 3 study to assess 12-month safety and efficacy of mirabegron, a β(3)-adrenoceptor agonist, in overactive bladder",
+     "year": 2013
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "38679120",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat renal I/R study; supports a new minor pleiotropic β3-AR effect node (pn_renoprotect, edge p48, E3) with named mechanism (cAMP/pCREB↑, GSK-3β/NF-κB p65↓). Off the FCC path but a documented mirabegron effect."
+  },
+  {
+   "pmid": "31961829",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human mirabegron trial in obese subjects; directly supports the glucose-homeostasis/insulin-sensitivity edge (e38 revised) and provides human confirmation of the lipolysis arm (new edge p50, E2). Also anchors the no-weight-loss caveat (e37)."
+  },
+  {
+   "pmid": "36456851",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Claims analysis corroborating clinical relevance of mirabegron's moderate CYP2D6 inhibition; added as supporting citation to existing p34."
+  },
+  {
+   "pmid": "40087827",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rabbit ventricle (E3) + HEK293 patch clamp (E4) demonstrate a genuinely new off-target: IKAS (SK/KCa2) block producing an antiarrhythmic effect. Added pn_kcnn, pn_antiarrhythmic, edges p46/p47."
+  },
+  {
+   "pmid": "34471171",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Uremic cardiomyopathy rat study reported only a non-significant 'tendency' to reduce diastolic dysfunction/fibrosis, and eNOS remained reduced. Too weak/negative to support an edge."
+  },
+  {
+   "pmid": "42730704",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "RCT of guanidinoacetic acid ± creatine monohydrate; GAA is the endogenous creatine-biosynthesis intermediate. Added pn_gaa node and biosynthesis edges (p44/p45). Cognitive-outcome direction not extractable from excerpt, so no cognition edge drawn."
+  },
+  {
+   "pmid": "32330365",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Concerns bladder afferent neuromodulation/visceromotor responses; not relevant to the FCC/metabolic mechanism or a mapped effect."
+  },
+  {
+   "pmid": "19758235",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Open-label, uncontrolled creatine monohydrate add-on in fibromyalgia; supports a new minor clinical-effect node (pn_fibromyalgia, edge p51) at the E2 ceiling with low confidence."
+  },
+  {
+   "pmid": "39809125",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat study (E3) showing β3-AR-mediated neuroprotection/anti-amyloid (↓BACE-1/Aβ); added pn_neuroprotect and edge p49. A distinct β3 CNS effect, noted as directionally opposite to the TNAP-tauopathy liability."
+  },
+  {
+   "pmid": "23195283",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "12-month randomized phase 3 OAB trial (E1); added as supporting citation to the existing OAB indication edge p42."
+  },
+  {
+   "pmid": "37422825",
+   "used": false,
+   "access": "title_only",
+   "reason": "Solifenacin vs mirabegron OAB comparison; redundant with existing OAB indication (p42), title-only, low-tier journal — adds no new mechanism or effect."
+  },
+  {
+   "pmid": "31040599",
+   "used": false,
+   "access": "title_only",
+   "reason": "Real-world treatment-withdrawal reasons for mirabegron OAB; describes discontinuation patterns, not a specific pharmacologic mechanism or new effect edge."
+  },
+  {
+   "pmid": "25470397",
+   "used": false,
+   "access": "title_only",
+   "reason": "Narrative review of cognitive dysfunction in depression; reviews are not primary evidence and it is not specific to creatine or a named member."
+  }
+ ],
+ "searched_not_found": [],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

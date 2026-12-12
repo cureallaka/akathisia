@@ -1,0 +1,343 @@
+{
+ "patch_version": "1.0",
+ "compound": "O4I4",
+ "add_nodes": [
+  {
+   "id": "pn_kdm5a",
+   "label": "KDM5A / JARID1A (H3K4me3 demethylase)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P29375",
+   "xrefs": {
+    "HGNC": "9886",
+    "gene": "KDM5A",
+    "alias": "JARID1A/RBP2"
+   },
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "medium",
+   "notes": "Defined molecular target of the characterized series member O4I3 (an imidazopyridine, zolpidem analogue): O4I3 inhibits KDM5 demethylases, and KDM5A specifically acts as a reprogramming barrier by erasing H3K4me3 at the OCT4 promoter (Dabiri et al., iScience 2019, PMID:30685712). This REPLACES the first-pass hypothesized WDR5 target. O4I4's own target was not disclosed, so assignment to O4I4 is by series membership."
+  },
+  {
+   "id": "pn_offtarget_kinases",
+   "label": "2-Aminothiazole off-target kinases (CK2, Src, CHK1, Akt)",
+   "layer": 2,
+   "kind": "kinase",
+   "primary_id": null,
+   "xrefs": {
+    "CSNK2A1": "UniProt:P68400",
+    "note": "scaffold liability, not a single protein"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "O4I2/O4I3 carry a 2-aminothiazole-4-carboxylate scaffold, a promiscuous kinase pharmacophore shared with dasatinib (pan-Src), allosteric/ATP-site CK2 inhibitors, CHK1 and Akt inhibitors. No published kinome-selectivity panel exists for any O4I compound; liability is scaffold-inferred only."
+  },
+  {
+   "id": "pn_gabaa_a1",
+   "label": "GABA-A receptor (alpha1-beta-gamma2, benzodiazepine/Z-drug site)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P14867",
+   "xrefs": {
+    "HGNC": "4075",
+    "gene": "GABRA1"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "O4I3 is explicitly described as an imidazopyridine structurally analogous to zolpidem, an alpha1-preferring GABA-A positive allosteric modulator. No binding/functional GABA-A study of any O4I compound was found; included only as a scaffold-based neuropsychiatric inference."
+  },
+  {
+   "id": "pn_sedation",
+   "label": "Sedation / CNS depression (hypnotic-like)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0002329",
+   "xrefs": {
+    "MedDRA": null
+   },
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Predicted class effect IF the zolpidem-like imidazopyridine scaffold engages GABA-A; not observed/tested for O4I4."
+  },
+  {
+   "id": "pn_cytotox",
+   "label": "Off-target cytotoxicity / antiproliferative effect",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Predicted from aminothiazole kinase promiscuity (cell-cycle/CK2/Akt disruption); no O4I-specific toxicology published."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "o4i4",
+   "target": "pn_kdm5a",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "KDM5B",
+    "note": "In the series, KDM5A (not KDM5B) is the OCT4-promoter reprogramming barrier"
+   },
+   "condition": {
+    "applies_when": "inferred from series member O4I3",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": "JmjC-domain H3K4me3 demethylase inhibition",
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "in vitro (series extrapolation)",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Demonstrated for O4I3 (imidazopyridine) in Dabiri et al., iScience 2019 PMID:30685712 (E4 for O4I3); O4I4 itself was not assayed against KDM5, so this edge is graded E6/inferred by structural-series membership. This is the best-supported proximal mechanism and supersedes the retracted WDR5 hypothesis."
+  },
+  {
+   "id": "p2",
+   "source": "pn_kdm5a",
+   "target": "h3k4me3",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "basal enzyme action at POU5F1 promoter",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "JmjC-domain demethylation of H3K4me3",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "iPSC reprogramming",
+    "citations": [
+     {
+      "id": "PMID:30685712",
+      "title": "Imidazopyridines as Potent KDM5 Demethylase Inhibitors Promoting Reprogramming Efficiency of Human iPSCs",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "KDM5A intrinsically removes H3K4me3 at the OCT4 promoter (sign -1); O4I inhibition of KDM5A (p1) therefore DE-represses H3K4me3, raising it and driving OCT4 via existing edge e6. Double-negative logic connects p1 -> KDM5A -| H3K4me3 -> OCT4."
+  },
+  {
+   "id": "p3",
+   "source": "o4i4",
+   "target": "pn_offtarget_kinases",
+   "type": "inhibits_enzyme",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "scaffold-level promiscuity"
+   },
+   "condition": {
+    "applies_when": "aminothiazole series members (O4I2/O4I3)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "2-aminothiazole-4-carboxylate kinase pharmacophore",
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "scaffold inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Basis: the O4I2/O4I3 2-aminothiazole scaffold is the template of dasatinib (pan-Src) and documented CK2/CHK1/Akt inhibitors (J Med Chem 2006 dasatinib; J Med Chem 2019/2020 CK2). No O4I kinome panel exists; purely predicted."
+  },
+  {
+   "id": "p4",
+   "source": "pn_offtarget_kinases",
+   "target": "pn_cytotox",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "if off-target kinase inhibition occurs",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "cell-cycle/survival kinase disruption",
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Predicted dose-dependent antiproliferative/cytotoxic liability; not measured for O4I4."
+  },
+  {
+   "id": "p5",
+   "source": "o4i4",
+   "target": "pn_gabaa_a1",
+   "type": "pam",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "alpha1-preferring by analogy to zolpidem"
+   },
+   "condition": {
+    "applies_when": "imidazopyridine series member O4I3 (zolpidem analogue)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "benzodiazepine/Z-drug allosteric site",
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "scaffold inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Basis: Dabiri et al. 2019 identify O4I3 as an imidazopyridine structurally analogous to zolpidem; zolpidem is an alpha1-GABA-A positive allosteric modulator. No GABA-A binding/functional data exist for any O4I compound. Direction (sign) and even target engagement are uncertain."
+  },
+  {
+   "id": "p6",
+   "source": "pn_gabaa_a1",
+   "target": "pn_sedation",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "if CNS exposure and GABA-A PAM activity occur",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "GABA-A chloride influx -> neuronal hyperpolarization (collapsed)",
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": true,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Collapsed ionotropic cascade (Cl- influx -> inhibitory tone). Zolpidem-class effects (sedation, next-day impairment, complex sleep behaviours) are the predicted phenotype; entirely hypothetical for O4I4."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e2",
+   "field": "notes",
+   "from": "Direct binding target not identified in retrieved literature; placeholder to keep mechanism honest.",
+   "to": "Direct binding target of O4I4 itself remains undisclosed; however the characterized series member O4I3 inhibits KDM5A (PMID:30685712), now added as node pn_kdm5a with edges p1/p2. This placeholder is retained only for O4I4's unconfirmed proximal target.",
+   "reason": "A defined series target (KDM5A) was found on deeper search, partially resolving the first-pass placeholder.",
+   "citations": [
+    {
+     "id": "PMID:30685712",
+     "title": "Imidazopyridines as Potent KDM5 Demethylase Inhibitors Promoting Reprogramming Efficiency of Human iPSCs",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "target": "e2",
+   "field": "salience",
+   "from": 0.6,
+   "to": 0.4,
+   "reason": "Downgraded because the proximal mechanism is now better represented by the KDM5A branch (p1/p2).",
+   "citations": []
+  }
+ ],
+ "retract": [
+  {
+   "target": "e3",
+   "reason": "First-pass hypothesized O4I4->WDR5 binding edge is unsupported. No retrieved source shows any O4I compound binding WDR5. The actual characterized series target is KDM5A (H3K4me3 demethylase), inhibition of which raises H3K4me3 at the OCT4 promoter. The wdr5 node is retained only as background biology downstream of OCT4 (edge e7: OCT4 recruits WDR5), not as an O4I4 target.",
+   "citations": [
+    {
+     "id": "PMID:30685712",
+     "title": "Imidazopyridines as Potent KDM5 Demethylase Inhibitors Promoting Reprogramming Efficiency of Human iPSCs",
+     "year": 2019
+    }
+   ]
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "O4I4 as an AhR ligand / AhR-mediated neuropsychiatric, neurotransmitter and hormonal cascade",
+   "detail": "Searched AhR-OCT4 regulation and tryptophan-ligand neurobiology. ITE (an AhR agonist) SUPPRESSES OCT4 via AHRE binding in the POU5F1 promoter; O4I compounds INDUCE OCT4 and are NOT tryptophan/indole derivatives (O4I1 = diaryl acetonitrile, O4I2/O4I3 = aminothiazole/imidazopyridine). No evidence O4I4 binds AhR. The extensive AhR-driven cascade (CYP1A1, IDO1/kynurenine, MAO/tryptamine, serotonin/dopamine, CRH-HPA, prolactin, estrogen, LH/FSH, mood/anxiety) therefore was deliberately NOT drawn for O4I4, as the premise that these are AhR/tryptophan compounds is incorrect."
+  },
+  {
+   "topic": "Direct effects of O4I4 on neurotransmitter synthesis/degradation enzymes, receptors, transporters, or hormone levels",
+   "detail": "Searched cell-culture, animal, and docking literature. No primary study reports O4I-series effects on TPH/TH/DDC, MAO-A/B, monoamine transporters (SERT/DAT/NET), or circulating hormones. The only expression-level readout is OCT4/POU5F1 induction and the downstream pluripotency network."
+  },
+  {
+   "topic": "Russian-language / Eastern-European bioregulator literature",
+   "detail": "Searched for coverage in Bulletin of Experimental Biology and Medicine, Advances in Gerontology, and Neuroscience and Behavioral Physiology. O4I4 is a Western medicinal-chemistry probe (Heidelberg/Mainz groups, J Med Chem / Eur J Med Chem); it is not a peptide bioregulator and has no Eastern-bloc literature. No records found."
+  },
+  {
+   "topic": "Reward/motivation/anhedonia, compulsivity, mood, akathisia/EPS/dyskinesia, rebound/withdrawal for O4I4",
+   "detail": "Searched neuropsychiatric consequences. None are reported for any O4I compound. The only plausible CNS liability is a zolpidem-like sedative effect inferred from the O4I3 imidazopyridine scaffold (added as E6 edges p5/p6); no dopaminergic/motor or withdrawal data exist."
+  },
+  {
+   "topic": "Clinical and investigational use (including small/open-label/adjunctive trials) for O4I4 or its mechanism class",
+   "detail": "Searched trial and conference literature. O4I4 is a preclinical lab reagent only; no human trials, no psychiatric augmentation studies, and no clinical indication for the OCT4-inducer class. KDM5 inhibitors as a class are investigational in oncology but none are O4I compounds in trials."
+  },
+  {
+   "topic": "Adverse events from pharmacovigilance, case reports, toxicology, or vendor/forum sources",
+   "detail": "Searched FAERS-type pharmacovigilance, case reports, and in vivo toxicology. No formal toxicology (rodent or other) has been published for O4I1-O4I4, and no vendor/forum anecdotal adverse reports were located. The only in vivo data are lifespan extension in C. elegans/Drosophila. Predicted liabilities (tumorigenicity, off-target kinase cytotoxicity, sedation) are inference-grade only."
+  },
+  {
+   "topic": "Autophagy dependence of O4I4 lifespan extension",
+   "detail": "Searched autophagy/proteostasis links. OCT4/SOX2 suppress chaperone-mediated autophagy and OSKM modulates mTORC1/autophagy during reprogramming, but no study tested O4I3/O4I4 in autophagy-deficient organisms; the mediator of O4I4's invertebrate lifespan effect remains undefined (edge e12 kept collapsed)."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

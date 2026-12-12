@@ -1,0 +1,116 @@
+{
+  "id": "melatonin-mtnr1a-mtnr1b-agonism#c4#c2",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "melatonin-mtnr1a-mtnr1b-agonism#c4#c2",
+    "slug": "melatonin-mtnr1a-mtnr1b-agonism#c4",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "MIXED",
+    "evidence_id": "DOI:10.1037/a0020761",
+    "experiment_needed": "Prespecify a longitudinal causal model with repeated symptom and mediator measurements, assess mediator–outcome confounding and measurement error, and independently manipulate sleep opportunity or circadian phase where feasible.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "CoreWeave",
+      "prompt_tokens": 1579,
+      "completion_tokens": 1229,
+      "reasoning_tokens": 24,
+      "billed_usd": 0.00065999,
+      "router_estimate_usd": 0.0008513500000000001,
+      "content_chars": 5727,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.00066,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Melatonin's effect on akathisia expression is mediated by sleep consolidation: improved sleep reduces next-day motor restlessness and urge, so the apparent melatonin effect is entirely carried by sleep-dependent recovery processes rather than any direct action on restlessness circuitry.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for the temporal signature — effects building over nights and reversing on sleep disruption — and covers both urge and motor output, since sleep debt degrades both. Alternatives treat sleep as a nuisance variable; here it is the causal carrier.",
+        "fails_to_explain": "Partial: does not explain why akathisia appears in patients whose sleep is objectively normal, nor the immediate (same-session) dose-related worsening some patients report.",
+        "kills": "Polysomnography-confirmed unchanged sleep quality and architecture across the melatonin manipulation, with akathisia ratings nonetheless changing in step with dosing.",
+        "experiment_prediction": "In the longitudinal causal model, sleep measures fully mediate the melatonin→akathisia path (direct path ~zero); experimentally restricting sleep opportunity abolishes the benefit regardless of melatonin status.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Melatonin agonism at MTNR1A/MTNR1B shifts the phase and amplitude of circadian timing in basal ganglia–thalamocortical loops, and akathisia severity varies with internal circadian phase; the drug acts by re-entraining motor-loop timing, not by sleep or receptor competition at dopamine targets.",
+        "level": "network-timing",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Predicts time-of-day-dependent symptom fluctuation and a phase-response-curve-shaped dose–effect relation, which neither the sleep-mediation nor the receptor-competition account predicts.",
+        "fails_to_explain": "Partial: says little about the subjective urge component, which need not track motor-loop phase, and predicts effects only after entrainment timescales (days–weeks), leaving acute observations unexplained.",
+        "kills": "Repeated within-day symptom sampling showing no circadian-phase dependence of akathisia severity, or phase shifting (e.g., timed light) reproducing the effect without any melatonin manipulation.",
+        "experiment_prediction": "The mediator model shows circadian phase markers (DLMO, core temperature minimum) mediating the melatonin→akathisia path with sleep controlled; experimentally shifting circadian phase alone changes akathisia in the direction predicted by the phase relation.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Melatonin competes allosterically or pharmacokinetically with the offending dopamine antagonist (or its active metabolite) at striatal D2 receptors or at the level of presynaptic dopamine release, lowering effective D2 occupancy and thereby reducing drug-induced akathisia directly.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Covers both urge and motor output with a single proximate cause and predicts rapid, dose-dependent onset and offset (dechallenge within one half-life), which the slower homeostatic and circadian accounts do not.",
+        "fails_to_explain": "Partial: predicts little or no temporal signature beyond pharmacokinetics, so it cannot explain patients whose benefit persists for weeks after discontinuation, and it offers no role for sleep or circadian mediators at all.",
+        "kills": "PET or occupancy-proxy measurement showing unchanged striatal D2 occupancy (or unchanged antagonist plasma levels/metabolite ratios) during melatonin co-administration despite symptom change.",
+        "experiment_prediction": "The mediator model shows no sleep or circadian mediation; the melatonin→akathisia path is direct and tracks plasma levels; manipulating sleep opportunity or circadian phase changes nothing once dosing is held constant.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The apparent melatonin effect is a non-neural measurement/regression artefact: evening dosing restructures the patient's routine and clinician or self-rating occurs in a calmer pre-sleep context, so observed symptom scores change through reporting context and expectancy rather than any physiological mediator.",
+        "level": "non-neural",
+        "components": [
+          "subjective urge"
+        ],
+        "explains": "Explains why effects concentrate in subjective urge ratings and why blinding failures track effect size; the other mechanisms all presuppose a real physiological change that this account denies.",
+        "fails_to_explain": "Partial: does not explain objectively measured motor restlessness (actigraphy, observed pacing) changing in parallel, nor genuine dose–response in double-blind designs.",
+        "kills": "Blinded observer-rated or actigraphic motor measures improving in parallel with subjective scores under successful blinding and context-matched dosing schedules.",
+        "experiment_prediction": "In the causal model, the melatonin→akathisia path disappears once rater context, expectancy, and measurement-time-of-day are modelled; sleep and circadian mediators show only spurious association; independent sleep/circadian manipulation produces no symptom change.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Melatonin's effect on akathisia expression is mediated by sleep consolidation: improved sleep reduces next-day motor restlessness and urge, so the apparent melatonin effect is entirely carried by sleep-dependent recovery processes rather than any direct action on restlessness circuitry.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for the temporal signature — effects building over nights and reversing on sleep disruption — and covers both urge and motor output, since sleep debt degrades both. Alternatives treat sleep as a nuisance variable; here it is the causal carrier.\",\n      \"fails_to_explain\": \"Partial: does not explain why akathisia appears in patients whose sleep is objectively normal, nor the immediate (same-session) dose-related worsening some patients report.\",\n      \"kills\": \"Polysomnography-confirmed unchanged sleep quality and architecture across the melatonin manipulation, with akathisia ratings nonetheless changing in step with dosing.\",\n      \"experiment_prediction\": \"In the longitudinal causal model, sleep measures fully mediate the melatonin→akathisia path (direct path ~zero); experimentally restricting sleep opportunity abolishes the benefit regardless of melatonin status.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Melatonin agonism at MTNR1A/MTNR1B shifts the phase and amplitude of circadian timing in basal ganglia–thalamocortical loops, and akathisia severity varies with internal circadian phase; the drug acts by re-entraining motor-loop timing, not by sleep or receptor competition at dopamine targets.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Predicts time-of-day-dependent symptom fluctuation and a phase-response-curve-shaped dose–effect relation, which neither the sleep-mediation nor the receptor-competition account predicts.\",\n      \"fails_to_explain\": \"Partial: says little about the subjective urge component, which need not track motor-loop phase, and predicts effects only after entrainment timescales (days–weeks), leaving acute observations unexplained.\",\n      \"kills\": \"Repeated within-day symptom sampling showing no circadian-phase dependence of akathisia severity, or phase shifting (e.g., timed light) reproducing the effect without any melatonin manipulation.\",\n      \"experiment_prediction\": \"The mediator model shows circadian phase markers (DLMO, core temperature minimum) mediating the melatonin→akathisia path with sleep controlled; experimentally shifting circadian phase alone changes akathisia in the direction predicted by the phase relation.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Melatonin competes allosterically or pharmacokinetically with the offending dopamine antagonist (or its active metabolite) at striatal D2 receptors or at the level of presynaptic dopamine release, lowering effective D2 occupancy and thereby reducing drug-induced akathisia directly.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Covers both urge and motor output with a single proximate cause and predicts rapid, dose-dependent onset and offset (dechallenge within one half-life), which the slower homeostatic and circadian accounts do not.\",\n      \"fails_to_explain\": \"Partial: predicts little or no temporal signature beyond pharmacokinetics, so it cannot explain patients whose benefit persists for weeks after discontinuation, and it offers no role for sleep or circadian mediators at all.\",\n      \"kills\": \"PET or occupancy-proxy measurement showing unchanged striatal D2 occupancy (or unchanged antagonist plasma levels/metabolite ratios) during melatonin co-administration despite symptom change.\",\n      \"experiment_prediction\": \"The mediator model shows no sleep or circadian mediation; the melatonin→akathisia path is direct and tracks plasma levels; manipulating sleep opportunity or circadian phase changes nothing once dosing is held constant.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The apparent melatonin effect is a non-neural measurement/regression artefact: evening dosing restructures the patient's routine and clinician or self-rating occurs in a calmer pre-sleep context, so observed symptom scores change through reporting context and expectancy rather than any physiological mediator.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"subjective urge\"],\n      \"explains\": \"Explains why effects concentrate in subjective urge ratings and why blinding failures track effect size; the other mechanisms all presuppose a real physiological change that this account denies.\",\n      \"fails_to_explain\": \"Partial: does not explain objectively measured motor restlessness (actigraphy, observed pacing) changing in parallel, nor genuine dose–response in double-blind designs.\",\n      \"kills\": \"Blinded observer-rated or actigraphic motor measures improving in parallel with subjective scores under successful blinding and context-matched dosing schedules.\",\n      \"experiment_prediction\": \"In the causal model, the melatonin→akathisia path disappears once rater context, expectancy, and measurement-time-of-day are modelled; sleep and circadian mediators show only spurious association; independent sleep/circadian manipulation produces no symptom change.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}",
+  "timestamp": "2026-10-16T03:04:40.924Z"
+}

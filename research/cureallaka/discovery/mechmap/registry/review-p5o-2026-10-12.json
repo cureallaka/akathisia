@@ -1,0 +1,49 @@
+{
+ "schema": "mechmap/p5o-review/v1",
+ "authority": "owner-delegated (maintainer-delegated). Decided by Claude Opus 5.5, the orchestration session, a model and not a human. The registered stop line names the maintainer for re-register or park; this is the delegated decision, stated so the maintainer can reverse it in one line",
+ "effect": "decisions on P5o's final report (HANDOFF-2026-10-11b.md §10). P5o's registered result stands unchanged; a second registration (P5n) is planned under the rules below",
+ "verification_by_the_orchestrator": {
+  "acceptance_rerun": "register.py audit P5O → OK 690/690, 0 changed since; engine/val1/report.py registered --check → identical; engine/val1/selftest.py → selftest PASS (268 checks). The worker's run.py registered --check (D-008 scope, 21 re-derived N1 networks per build) ended rc 0, identical",
+  "recomputed": "from runs/P5O/candidates.json, ALL_M1: 5 candidates have E_cause p_upper <= 0.05 under both N1 and N2 with two-class breadth (fam:FPLX:ADRB, uniprot:P07550, uniprot:P23560, uniprot:Q08828, uniprot:Q96PN6); all 5 have E_neg > 0 through chembl:CHEMBL12713 (sertindole) and chembl:CHEMBL71 (chlorpromazine), and shortlist.json lists E_NEG as the only failing criterion for fam:FPLX:ADRB. objective:M3: 100 of 100. Equal to the worker's report",
+  "independent_check": "loop run p5o-check (fresh session, read-only, 2026-10-12) reproduced the shortlist, the failure reasons in all 8 sets, all 16,776 N1 p_upper values, V-A, V-B, the N1 cache hash, 3 re-derived N1 networks (k 468, 198, 335) and the spend. Discrepancy D1: SPEC.md, which P5O registered, was edited after the run (v1.16), so `register.py audit P5O` now reports 1 changed and `run.py registered --check` is BLOCKED at HEAD. No code reads SPEC.md and no output changes; the check passed at e8fd178. Any later re-check of P5O runs at a checkout of e8fd178. Rule from now on: SPEC.md is not edited between a registration and its run's check. D2: corrected below",
+  "vb_repairability": "runs/P2B/vb-v2-result.json: the links P5o misses (VB2, VB5, VB7, VB8; VB6 partial) were FOUND at P2b through 78 distinct statements from R1-SIGNOR (V3) and R2 (V1/V2). Those routes are GATED; P5o's frozen pool traverses only cleared statements, and none of the 78 needed for the missing links was ever queued for judging"
+ },
+ "decisions": [
+  {
+   "id": "P5O-D1",
+   "question": "the V-F decision (STOP on criterion 1 only): re-register or park",
+   "decision": "RE-REGISTER as P5n with one change only: the V-B repair",
+   "repair": "CORRECTED 2026-10-12, same day, before any P5n work: the 78 statements came from P2b's store, not the current one. On the current store (store v3 plus r3e, every statement, vb-v2's matching rule), the missing links have 21 statements never judged (VB2 6, VB5 6, VB6 7, VB8 2; R1-SIGNOR 12, R2 9). VB7 (A2A to Golf) has one statement only, judged INSUFFICIENT earlier, and VB6 is PARTIAL even on the whole store. The repair therefore has two parts, both before P5n's registration: (a) judge the 21 statements through gate-v2 (G0's combine with the arbiter; the registered panel; abstentions never retried); (b) a targeted R3 reading for the links judging cannot repair (VB7, and VB6's active-form step or its single-statement form): one registered PubMed query per link, at most 25 abstracts each, extracted and cleared by the R3 route's both-judges rule into a new store r3f. Then rerun V-B on the repaired pool. If it still fails, the failure counts as not fixable within budget: P5n stops before its run, the STOP stands, and the approach is parked pending the owner",
+   "repair_budget_usd": 5,
+   "unchanged": "every other rule of validation-v1.json and validation-amendment-1.json: roles, starts, trigger classes, E_neg allowance 0, nulls with n_N1 519 and n_N2 1000 (kept for comparability with P5o, not re-timed), seeds, the 24 h guards, gates, bridge sets, V-A (not re-drawn), the time slice",
+   "reason": "SPEC §8 V-F's criterion is 'a V-B failure that P2/P3 cannot fix within budget'; validation-v1 shortened it to 'V-B fails'. This failure is a coverage gap in judging (statements exist but were never queued), fixable for about one dollar. Parking an engine for an unjudged textbook chain would test the queue, not the method",
+   "disclosed": "P5n is a second registration made after P5o's result was seen. P5o's result is reported beside P5n's, unchanged, and P5n's report names this forking path"
+  },
+  {
+   "id": "P5O-D2",
+   "question": "whether P6 opens the comparator now, after a STOP",
+   "decision": "HOLD_P6_UNTIL_P5N: the maintainer's 2026-10-11 OK stays valid; P6 runs after P5n's results are committed",
+   "reason": "the comparator is a one-shot holdout. Against a stopped run with no candidate, P6 could only compare it with failure reasons; after P5n it can compare it with a run that has passed or failed V-B on the merits. The maintainer can override this in one line"
+  },
+  {
+   "id": "P5O-D3",
+   "question": "rules the run showed to be unworkable",
+   "decisions": {
+    "vb_gate": "AMEND (SPEC v1.16): V-F criterion 1 is restored to SPEC's wording, a V-B failure that cannot be fixed within budget; a failure caused by unjudged statements is repaired by judging them before registration",
+    "e_neg": "KEEP. Every candidate that clears both nulls with two counted trigger classes (130 candidate-set pairs) is reached with the causal sign by sertindole and chlorpromazine, D2 antagonists whose trials show akathisia at placebo level (wording corrected after the independent check, loop run p5o-check D2: 8 other null-clearing pairs, all var:uniprot:P14416|UBERON:0005382|level, have E_neg 0 and fail on trigger classes and G5 instead). That is the control doing what SPEC §7.3 designed it to do: at the level of D2-downstream nodes, this map cannot tell drugs that cause akathisia from D2 antagonists that do not. Relaxing E_neg after seeing this would be tuning. Engagement (§7.2) is not added either: both controls block D2 at clinical doses, so a binary occupancy tier would not separate them",
+    "time_slice": "ACCEPT: the slice metric is uninformative while every slice's shortlist is empty; reported as such"
+   },
+   "recorded_for_after_B": "a design that asks candidates to explain the controls' absence of akathisia (their other receptor actions, as opposite-sign paths through the same nodes) and engagement tiers, registered as a new design after option B, never inside it"
+  },
+  {
+   "id": "P5O-D4",
+   "question": "push",
+   "decision": "PUSH after the privacy check, the secret scan and the 20 MB check"
+  },
+  {
+   "id": "P5O-D5",
+   "question": "what next",
+   "decision": "an independent checker run on P5o (fresh session, edits nothing), then the P5n brief: the V-B repair judging, registration P5N with P5o's rules, the run, the time slice and the report. P5n spends from NEXT-D2's remaining $18.44"
+  }
+ ]
+}

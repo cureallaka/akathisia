@@ -1,0 +1,66 @@
+{
+ "schema": "mechmap/r3-slice/v2",
+ "spec": "SPEC.md §5.1 R3, §6.3, §8 V-A and §17 (v1.7); registry/review-p3b-2026-10-07.json; registry/review-p5x-2026-10-07.json",
+ "status": "DRAFT (P3c): the selection is registered in P3C-R3 before any extraction call",
+ "slice": "the D2-MSN slice of r3-slice-v1.json, read deeper where P5x found it broken: lasting change after the drug is stopped, intracellular signalling to MSN excitability (L2>L3), and MSN populations to circuit activity and behaviour (L3>L4, L4>L6)",
+ "keeps": "r3-slice-v1.json's extractor, prompt (r3-extract-v1), quote rule, routing and the extraction-order rule; r3-resolution-v2.json with the two fixes below; r3-readouts-v3.json; gate-v2.json's R3 clearance with seat S (seats-v2.json)",
+ "selection": {
+  "host": "eutils.ncbi.nlm.nih.gov (esearch sort=relevance; efetch for records)",
+  "queries": {
+   "QD_persistence": {
+    "cap": 200,
+    "term": "(\"Antipsychotic Agents\"[Mesh] OR \"Dopamine D2 Receptor Antagonists\"[Mesh] OR \"Dopamine Antagonists\"[Mesh] OR haloperidol[tiab] OR raclopride[tiab] OR eticlopride[tiab] OR sulpiride[tiab] OR olanzapine[tiab] OR risperidone[tiab] OR clozapine[tiab] OR fluphenazine[tiab] OR chlorpromazine[tiab]) AND (withdrawal[tiab] OR withdrawn[tiab] OR discontinu*[tiab] OR cessation[tiab] OR \"drug-free\"[tiab]) AND (persist*[tiab] OR \"long-lasting\"[tiab] OR enduring[tiab] OR recover*[tiab] OR revers*[tiab] OR irreversib*[tiab] OR normaliz*[tiab] OR normalis*[tiab] OR \"returned to\"[tiab] OR supersensitiv*[tiab]) AND (striat*[tiab] OR accumbens[tiab] OR pallid*[tiab] OR nigra*[tiab] OR \"basal ganglia\"[tiab] OR \"Basal Ganglia\"[Mesh] OR \"Receptors, Dopamine D2\"[Mesh]) AND hasabstract AND English[lang] NOT Review[pt]",
+    "count_2026_10_07": 243
+   },
+   "QE_signal_to_cell": {
+    "cap": 125,
+    "term": "(\"Cyclic AMP-Dependent Protein Kinases\"[Mesh] OR \"Dopamine and cAMP-Regulated Phosphoprotein 32\"[Mesh] OR \"DARPP-32\"[tiab] OR \"protein kinase A\"[tiab] OR cAMP[tiab] OR \"adenylyl cyclase\"[tiab] OR \"adenylate cyclase\"[tiab] OR \"beta-arrestin\"[tiab] OR Akt[tiab] OR GSK3[tiab] OR ERK[tiab] OR RGS9[tiab] OR PDE10A[tiab]) AND (\"medium spiny\"[tiab] OR \"spiny projection\"[tiab] OR striatopallidal[tiab] OR \"indirect pathway\"[tiab] OR \"indirect-pathway\"[tiab] OR iSPN[tiab] OR iSPNs[tiab] OR \"D2-MSNs\"[tiab] OR \"D2-MSN\"[tiab] OR \"D2 receptor-expressing\"[tiab]) AND (excitab*[tiab] OR firing[tiab] OR \"membrane potential\"[tiab] OR \"synaptic plasticity\"[tiab] OR \"long-term depression\"[tiab] OR \"long-term potentiation\"[tiab] OR \"potassium channel\"[tiab] OR \"potassium channels\"[tiab] OR \"calcium channel\"[tiab] OR \"calcium channels\"[tiab] OR \"dendritic spines\"[tiab] OR \"c-fos\"[tiab] OR \"Proto-Oncogene Proteins c-fos\"[Mesh]) AND hasabstract AND English[lang] NOT Review[pt]",
+    "count_2026_10_07": 137
+   },
+   "QF_cell_to_circuit": {
+    "cap": 125,
+    "term": "(\"medium spiny\"[tiab] OR \"spiny projection\"[tiab] OR striatopallidal[tiab] OR striatonigral[tiab] OR \"indirect pathway\"[tiab] OR \"direct pathway\"[tiab] OR \"Globus Pallidus\"[Mesh] OR \"globus pallidus\"[tiab] OR \"Subthalamic Nucleus\"[Mesh] OR subthalamic[tiab] OR \"pars reticulata\"[tiab]) AND (\"Optogenetics\"[Mesh] OR optogenetic*[tiab] OR chemogenetic*[tiab] OR DREADD*[tiab] OR \"single-unit\"[tiab] OR \"single unit\"[tiab] OR \"firing rate\"[tiab]) AND (locomot*[tiab] OR \"motor behavior\"[tiab] OR \"motor behaviour\"[tiab] OR movement*[tiab] OR akinesia[tiab] OR bradykinesia[tiab] OR catalep*[tiab] OR freezing[tiab] OR stereotyp*[tiab] OR aversi*[tiab] OR \"anxiety-like\"[tiab] OR \"place preference\"[tiab]) AND hasabstract AND English[lang] NOT Review[pt]",
+    "count_2026_10_07": 506
+   }
+  },
+  "rules": "run each query in relevance order up to its cap; drop every PMID P3a read (runs/P3A/selection.json), counted; keep a PMID shared by the new queries once (QD, then QE, then QF); route each paper as the P2 brief's P4 and drop C-routed papers (counted); extraction order round-robin over the three queries",
+  "record": "runs/P3C/selection.json (no text), registered in P3C-R3 before any extraction"
+ },
+ "extractor": {
+  "from": "r3-slice-v1.json extractor: model, provider object, served check, reasoning effort medium, max_tokens 16000, no temperature",
+  "seed": 20261071,
+  "prompt": "prompts/r3-extract-v1.txt, unchanged"
+ },
+ "resolution_fixes": [
+  "a drug-universe hit takes the universe's label as its standard name (P3B-D5)",
+  "a ChEMBL hit whose record has no preferred name shows the ChEMBL synonym it matched, marked 'ChEMBL, no preferred name', never a bare id",
+  "mentions P3b left LOOKUP_FAILED are looked up again (P3B-D6)"
+ ],
+ "store": {
+  "name": "store/r3c",
+  "inputs": "P3a's extraction and P3c's, under r3-resolution-v2 with the fixes above and readout table v3",
+  "carry_over": "every store/r3b statement reappears with the same stmt_id and projected record, except statements whose readout phrase table v3 makes AMBIGUOUS (listed); P3b's gate outcomes are carried over, except the twelve re-judged items"
+ },
+ "gate": {
+  "rule": "gate-v2.json R3 clearance: J1 and J2 SUPPORTED, or J1 and seat S where J2's answer is a content-filter abstention; no arbiter; prompt statement-check-v5; P3a's rendering with the name fix",
+  "items": "every FINDING statement in store/r3c that store/r3b does not hold, plus the twelve P3b items whose rendering showed a ChEMBL id instead of a name (work/items/r3b-judging.jsonl: nine drug-universe hits, three ChEMBL hits without a preferred name), rendered again with a name",
+  "order": "group 1: ADAPTS_UP or ADAPTS_DOWN, a withdrawal state, or a stated reversal; group 2: neither end a drug (signalling, cell-population, circuit and construct steps); group 3: the rest; stmt_id order within each group; stop at the cap and record the rest NOT_JUDGED:CAP",
+  "cap_usd": 14
+ },
+ "seat_s_audit": {
+  "purpose": "measure S's agreement with J2 on items J2 answered (P3B-D2); never used for clearance and never changes an outcome",
+  "items": "60 statements judged in P3b or P3c on which J2 answered: 30 J2 SUPPORTED and 30 J2 NOT_SUPPORTED or CANNOT_DETERMINE, drawn with seed 20261072",
+  "judging": "S alone, with the prompt and slots J2 received",
+  "report": "S-J2 and S-J1 agreement (fraction and Cohen's kappa), and how many of the 30 J2 non-supports S would have cleared",
+  "cap_usd": 1
+ },
+ "diagnostic": "va-v6.json's R3 specificity diagnostic on statements newly cleared in P3c, seed 20261073, cap $1",
+ "caps_usd": {
+  "extraction": 13,
+  "r3_judging": 14,
+  "readout_review_v3": 5,
+  "seat_s_audit": 1,
+  "diagnostic": 1,
+  "rejudge_twelve": 0.5
+ }
+}

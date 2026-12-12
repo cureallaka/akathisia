@@ -1,0 +1,396 @@
+{
+ "patch_version": "1.0",
+ "compound": "L-Serine",
+ "add_nodes": [
+  {
+   "id": "pn_prodepress",
+   "label": "Reduced stress resilience / pro-depressive effect (paradoxical, D-serine)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Srr-KO mice (low D-serine) are RESILIENT to chronic social defeat stress; D-serine repletion restores the depression-like phenotype, so D-serine co-agonist activity is permissive for stress-induced depression. Directly conflicts with the NAc/AMPAR antidepressant branch (p23-p28); the human/animal literature on D-serine and mood is bidirectional (SR-Tg mice with high D-serine instead show reduced depression-like behavior)."
+  },
+  {
+   "id": "pn_arc",
+   "label": "Arc / activity-dependent immediate-early gene transcription",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:648",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "NMDA-evoked hippocampal Arc transcription depends on L-serine-derived D-serine; it is diminished in brain-specific Phgdh-KO mice (low L-/D-serine). An expression-level readout of the L-serine -> D-serine -> NMDAR axis."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p57",
+   "source": "n_dser",
+   "target": "pn_prodepress",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "D-serine dose (drinking water)",
+    "value": "600",
+    "unit": "mg/L x20 days",
+    "assay": "CSDS + FST/TST/sucrose preference in Srr-KO mice",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic social defeat stress; chronic D-serine exposure",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "NMDAR co-agonist activity; CSDS-induced BDNF/TrkB changes in PFC/DG/CA3/NAc",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "Srr-KO chronic social defeat stress model",
+    "citations": [
+     {
+      "id": "PMID:29550603",
+      "title": "Deletion of Serine Racemase Confers D-Serine-Dependent Resilience to Chronic Social Defeat Stress",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Paradoxical, opposite-sign counterpart to the antidepressant edges: lowering D-serine improved stress resilience; restoring D-serine reinstated depression. Flags genuine bidirectionality in the D-serine/mood literature."
+  },
+  {
+   "id": "p58",
+   "source": "n_dser",
+   "target": "n_cog",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "D-serine (bath/injection)",
+    "value": "10",
+    "unit": "µM (bath) / systemic (in vivo)",
+    "assay": "hippocampal LTD, metaplasticity, reversal learning in Best1-KO mice",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "astrocytic (BEST1-mediated) D-serine deficiency; initial learning window",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "restoration of tonic NMDAR tone -> heterosynaptic LTD / metaplasticity",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "Best1-KO hippocampus ex vivo + behavior",
+    "citations": [
+     {
+      "id": "PMID:34952697",
+      "title": "Astrocytes Render Memory Flexible by Releasing D-Serine and Regulating NMDA Receptor Tone in the Hippocampus",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a cognitive-flexibility / reversal-learning arm to the learning-memory phenotype: D-serine supplement during initial learning rescues subsequent reversal learning via tonic NMDAR tone. Distinct from the plasticity/LTP route already in the graph."
+  },
+  {
+   "id": "p59",
+   "source": "n_nmda",
+   "target": "pn_arc",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": {
+    "metric": "NMDA-evoked Arc mRNA",
+    "value": "diminished when L-/D-serine depleted",
+    "unit": null,
+    "assay": "hippocampal immediate-early gene induction in brain-specific Phgdh-cKO",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adult forebrain; requires L-serine-derived D-serine",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "NMDAR-dependent transcription",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "brain-specific Phgdh conditional-KO hippocampus",
+    "citations": [
+     {
+      "id": "PMID:20966073",
+      "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Expression-level (gap #1) downstream readout: L-serine availability is rate-limiting for D-serine, which in turn is required for NMDA-evoked Arc transcription — links the metabolic axis to activity-dependent gene expression."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e_srr",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Accelerated identification of serine racemase inhibitor from Centella asiatica",
+     "year": 2020
+    },
+    {
+     "id": null,
+     "title": "Information-Rich, Dual Function 13C/2H-Isotopic Crosstalk NMR Assay for Human Serine Racemase (hSR)...",
+     "year": 2023
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Accelerated identification of serine racemase inhibitor from Centella asiatica",
+     "year": 2020
+    },
+    {
+     "id": null,
+     "title": "Information-Rich, Dual Function 13C/2H-Isotopic Crosstalk NMR Assay for Human Serine Racemase (hSR)...",
+     "year": 2023
+    },
+    {
+     "id": "PMID:20966073",
+     "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+     "year": 2010
+    }
+   ],
+   "reason": "Adds direct in vivo confirmation (upgrades from enzymology to animal-supported) that L-serine availability is rate-limiting for D-serine synthesis in adult forebrain — intracellular L-serine (~1 mM) sits an order of magnitude below SR's apparent Km.",
+   "citations": [
+    {
+     "id": "PMID:20966073",
+     "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "e_srr",
+   "field": "evidence.grade",
+   "from": "E4",
+   "to": "E3",
+   "reason": "In vivo Phgdh-cKO demonstration that L-serine controls steady-state D-serine levels raises the supporting evidence from purely in vitro enzymology to animal.",
+   "citations": [
+    {
+     "id": "PMID:20966073",
+     "title": "Brain-Specific PHGDH Deletion Reveals a Pivotal Role for L-Serine Biosynthesis in Controlling the Level of D-Serine, an N-Methyl-D-Aspartate Receptor Co-Agonist, in Adult Brain",
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "target": "p15",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Impact of Aging in Microglia-Mediated D-Serine Balance in the CNS",
+     "year": 2018
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Impact of Aging in Microglia-Mediated D-Serine Balance in the CNS",
+     "year": 2018
+    },
+    {
+     "id": "PMID:34384435",
+     "title": "Silica-Coated Magnetic Nanoparticles Activate Microglia and Induce Neurotoxic D-Serine Secretion",
+     "year": 2021
+    }
+   ],
+   "reason": "Adds primary experimental support that activated microglia secrete D-serine that is excitotoxic to cocultured neurons (dopaminergic and cortical), independent of the aging-review source.",
+   "citations": [
+    {
+     "id": "PMID:34384435",
+     "title": "Silica-Coated Magnetic Nanoparticles Activate Microglia and Induce Neurotoxic D-Serine Secretion",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "p16",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Impact of Aging in Microglia-Mediated D-Serine Balance in the CNS",
+     "year": 2018
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "Impact of Aging in Microglia-Mediated D-Serine Balance in the CNS",
+     "year": 2018
+    },
+    {
+     "id": "PMID:34384435",
+     "title": "Silica-Coated Magnetic Nanoparticles Activate Microglia and Induce Neurotoxic D-Serine Secretion",
+     "year": 2021
+    }
+   ],
+   "reason": "Provides a concrete neurotoxic mechanism for excess D-serine: reduced neuronal ATP and proteasome activity with ubiquitin/aggresome accumulation in cortical and dopaminergic neurons — a proteostasis-impairing route to neurodegeneration distinct from Ca2+ excitotoxicity.",
+   "citations": [
+    {
+     "id": "PMID:34384435",
+     "title": "Silica-Coated Magnetic Nanoparticles Activate Microglia and Induce Neurotoxic D-Serine Secretion",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "pn_antidep",
+   "field": "notes",
+   "from": "Preclinical FST/TST/NSFT effects for D-serine (ketamine-like) and L-serine; human signal limited to subgroups/small trials.",
+   "to": "Preclinical FST/TST/NSFT effects for D-serine (ketamine-like) and L-serine; human signal limited to subgroups/small trials. CAVEAT: bidirectional — Srr-KO mice (low D-serine) are resilient to chronic social defeat stress and D-serine repletion reinstates depression (PMID:29550603), so the antidepressant claim is model-, region-, and timing-dependent (see pn_prodepress).",
+   "reason": "Explicitly records the conflicting CSDS-resilience finding against the antidepressant branch so a reader does not read the antidepressant edges as uncontested.",
+   "citations": [
+    {
+     "id": "PMID:29550603",
+     "title": "Deletion of Serine Racemase Confers D-Serine-Dependent Resilience to Chronic Social Defeat Stress",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "L-serine effect on monoamine neurotransmitters (5-HT/NE/DA/GABA)",
+   "detail": "PMID:38162057 measures hippocampal amino acids and monoamines as OUTCOMES of sleep deprivation in mice, not effects of administered L-serine; no directional L-serine -> monoamine edge is supportable. No other retrieved paper links L-serine administration to monoamine synthesis/degradation enzymes."
+  },
+  {
+   "topic": "L-serine as a serine palmitoyltransferase modulator via the Tetrahymena data",
+   "detail": "PMID:10735173 studies the SPT inhibitors beta-chloro-D-alanine and L-cycloserine in a protozoan; it is not evidence about L-serine itself and does not transfer to the L-serine SPT-substrate edge already in the graph."
+  },
+  {
+   "topic": "Controlled human sleep/insomnia data for L-serine",
+   "detail": "Still not found; none of the 14 papers provides a human sleep trial. Prior turn's negative on controlled human sleep data stands."
+  },
+  {
+   "topic": "Hormonal (cortisol/thyroid/sex/GH) effects of L-serine",
+   "detail": "PMID:40774354 concerns the compound EP-1, not L-serine; no retrieved paper documents L-serine modulation of these hormones. Prior negative stands."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:38162057",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sleep-deprivation outcome study; serine and monoamines measured as consequences of sleep loss, not effects of administered L-serine. No supportable edge for the compound."
+  },
+  {
+   "pmid": "PMID:10735173",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Effects of SPT inhibitors (beta-chloro-D-alanine, L-cycloserine) in Tetrahymena; not L-serine, and results for other compounds do not transfer."
+  },
+  {
+   "pmid": "PMID:34952697",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3) evidence that astrocytic D-serine sets NMDAR tone and that D-serine supplement rescues cognitive flexibility/reversal learning; supports new edge p58 (D-serine -> learning/memory, cognitive-flexibility arm)."
+  },
+  {
+   "pmid": "PMID:23439386",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Primary readout is decreased forebrain D-aspartate in Srr-KO mice; restates the known L-serine->D-serine (SRR) conversion but adds no new L-serine-specific edge."
+  },
+  {
+   "pmid": "PMID:11058466",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review (2000); reviews are not primary evidence per grading rules."
+  },
+  {
+   "pmid": "PMID:17540580",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cloning/folding of Mycobacterium leprae SHMT; bacterial enzyme biochemistry, not an effect of the compound L-serine."
+  },
+  {
+   "pmid": "PMID:29550603",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3): Srr-KO (low D-serine) confers resilience to chronic social defeat stress and D-serine repletion reinstates depression; supports new paradoxical node pn_prodepress / edge p57 and a caveat revise on pn_antidep."
+  },
+  {
+   "pmid": "PMID:26553873",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Mechanism of serine racemase nuclear compartmentalization regulating D-serine output; concerns SR regulation, not an L-serine action, and duplicates the existing SRR/feedback biology without a new L-serine edge."
+  },
+  {
+   "pmid": "PMID:42786907",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Effects of a THC-rich cannabis extract in Srr-mutant mice; the intervention is THC, not L-serine, so results do not transfer."
+  },
+  {
+   "pmid": "PMID:22037294",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Analytical CE-LIF method for measuring D-serine/serine racemase activity; methodological, no biological edge."
+  },
+  {
+   "pmid": "PMID:20966073",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal (E3): brain-specific Phgdh deletion shows L-serine availability is rate-limiting for D-serine and for NMDA-evoked Arc transcription; supports new expression edge p59 (pn_arc) and strengthens e_srr (revised to E3 with added citation)."
+  },
+  {
+   "pmid": "PMID:19266321",
+   "used": false,
+   "access": "title_only",
+   "reason": "Industrial microbial overproduction of L-serine in Methylobacterium; no mammalian/pharmacologic relevance."
+  },
+  {
+   "pmid": "PMID:34384435",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Cell/coculture (E4): activated microglia secrete excitotoxic D-serine that lowers neuronal ATP and proteasome activity with ubiquitin/aggresome accumulation; strengthens excitotoxicity/neurodegeneration edges p15 and p16 (citations added)."
+  },
+  {
+   "pmid": "PMID:40774354",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Studies the contraceptive compound EP-1, not L-serine; results for other compounds do not transfer."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,159 @@
+{
+ "patch_version": "1.0",
+ "compound": "Steroid-scaffold carbonic anhydrase II inhibitors (steroidal sulfamates) — 'acetazolamide-class' vendor pipeline card",
+ "revise": [
+  {
+   "target": "e_phexcit",
+   "field": "condition",
+   "from": null,
+   "to": {
+    "applies_when": "acute CA inhibition; intracellular/extracellular acidosis (anticonvulsant branch)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "reason": "Disambiguate from the paradoxical DHEAS branch (p24) acting on the same n_excit node with opposite sign; this edge is the acute, pH/HCO3--mediated excitability-lowering path.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Correlation Between Effects of Acute Acetazolamide Administration to Mice on Electroshock Seizure Threshold and Maximal Electroshock Seizure Pattern, and on Carbonic Anhydrase Activity in Subcellular Fractions of Brain",
+     "year": 1986
+    }
+   ]
+  },
+  {
+   "target": "p24",
+   "field": "condition.applies_when",
+   "from": "if brain DHEAS rises (uncertain for arylsulfamates)",
+   "to": "chronic STS inhibition raising brain DHEAS (uncertain for arylsulfamates); disjoint from and opposing the acute CA-inhibition anticonvulsant branch (e_phexcit)",
+   "reason": "Make the two opposing edges on n_excit explicitly disjoint in time course/mechanism rather than contradictory.",
+   "citations": []
+  },
+  {
+   "target": "e_ciliop",
+   "field": "condition",
+   "from": null,
+   "to": {
+    "applies_when": "dose-related reduction of aqueous humour formation (CA inhibition)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "reason": "Separate the on-target IOP-lowering effect from the idiosyncratic IOP-raising angle-closure effect (p34) on the same ciliary-body tissue.",
+   "citations": [
+    {
+     "id": "LABEL:acetazolamide",
+     "title": "Acetazolamide [FDA label]",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "p34",
+   "field": "condition",
+   "from": null,
+   "to": {
+    "applies_when": "idiosyncratic sulfonamide hypersensitivity (ciliochoroidal effusion); not dose- or CA-activity-dependent",
+    "route": null,
+    "dose_threshold": null
+   },
+   "reason": "Reconcile the paradoxical IOP-raising secondary angle closure against the dose-related IOP-lowering edge e_ciliop by assigning disjoint conditions.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Serious Adverse Events of Oral and Topical Carbonic Anhydrase Inhibitors",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_ca2",
+   "e_aczca2",
+   "e_ca2hco3",
+   "e_ca2ph",
+   "e_hco3gaba",
+   "e_gabashiftneuron",
+   "e_neuronseiz",
+   "e_seizepilepsy",
+   "e_phexcit",
+   "e_excitneuron",
+   "e_hco3secr",
+   "e_secrcil",
+   "e_ciliop",
+   "e_iopglaucoma",
+   "e_secrtub",
+   "e_tubdiur",
+   "e_tubvent",
+   "e_ventams",
+   "e_diuracidosis",
+   "p27",
+   "e_sts",
+   "p1",
+   "p2",
+   "p3",
+   "p12",
+   "p17",
+   "e_phparesth"
+  ],
+  "secondary": [
+   "e_ca9",
+   "e_stsestr",
+   "e_estrprolif",
+   "e_ca9tumor",
+   "p7",
+   "p8",
+   "p10",
+   "p11",
+   "p46",
+   "p50",
+   "e_diurstones",
+   "p33",
+   "p35",
+   "p37",
+   "p31",
+   "p32",
+   "p36"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_phexcit",
+    "e_ihexcit",
+    "p24"
+   ],
+   "resolution": "Opposite signs on n_excit. e_phexcit and e_ihexcit (both sign -1) are the ACUTE CA-inhibition / pH-HCO3--mediated excitability-lowering (anticonvulsant) path and keep that condition; p24 (sign +1) is the paradoxical CHRONIC STS-inhibition branch where raised brain DHEAS acts as a GABA-A NAM / NMDA potentiator. Separated by disjoint condition.applies_when (acute CA inhibition vs chronic STS/DHEAS); p24 remains E6/inferred and minor, so the two no longer contradict."
+  },
+  {
+   "edges": [
+    "e_ciliop",
+    "p34"
+   ],
+   "resolution": "Opposite effects on the eye via the same ciliary-body tissue. e_ciliop (sign -1, IOP-lowering) is the dose-related on-target reduction of aqueous-humour formation and stays primary; p34 (sign +1, transient myopia/secondary angle closure, IOP-raising) is an idiosyncratic sulfonamide ciliochoroidal-effusion reaction, now conditioned as hypersensitivity-driven and CA-activity-independent, kept minor."
+  },
+  {
+   "edges": [
+    "e_stsestr",
+    "e_estrprolif",
+    "p18",
+    "p19",
+    "p20",
+    "e_ematestro"
+   ],
+   "resolution": "Member-level tension on proliferation/estrogen signalling rather than a same-node sign conflict: STS inhibition lowers estradiol and is antiproliferative (e_stsestr/e_estrprolif, sign -1 to n_prolif), while EMATE additionally releases estrone that is ER-agonist/pro-estrogenic (p18/p19/p20/e_ematestro routed to the n_estro liability node, not to n_prolif). No shared node carries opposing signs; the estrogenic liability is specific to the unsubstituted estrone scaffold (EMATE) and is removed by 2-methoxylation (STX140), so the branches are member-disjoint. The estrogen branch is demoted to minor."
+  },
+  {
+   "edges": [
+    "e_ca9",
+    "p8"
+   ],
+   "resolution": "No contradiction but deduplicated direction on n_ca9: e_ca9 (class directly inhibits CA IX enzyme activity, sign -1) and p8 (HIF-1alpha suppression downregulates CA IX expression, sign -1) act at different levels (catalytic inhibition vs expression) and reinforce; both retained in the secondary core."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "nicotinic-receptor-desensitisation-resensitisation-cycle#c1",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "nicotinic-receptor-desensitisation-resensitisation-cycle#c1",
+    "slug": "nicotinic-receptor-desensitisation-resensitisation-cycle",
+    "verdict": "WEAKENED",
+    "severity": "critical",
+    "polarity": "CONTRADICTS",
+    "evidence_id": "10.1038/nn1244",
+    "experiment_needed": "Measure absolute dopamine release and burst-to-single-pulse ratios across physiological firing patterns during clinically relevant nicotine exposure in dorsal striatum. Test whether the particular signals associated with akathisia decrease rather than merely change contrast.",
+    "also_in": [],
+    "stratum": "WEAKENED|critical"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Together",
+      "prompt_tokens": 1532,
+      "completion_tokens": 1550,
+      "reasoning_tokens": 0,
+      "billed_usd": 0.00084352,
+      "router_estimate_usd": 0.0010048,
+      "content_chars": 7741,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000844,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Akathisia arises when clinically relevant nicotine exposure selectively suppresses the high-frequency burst-driven phasic dopamine transients in dorsal striatum, while tonic single-pulse dopamine remains intact, producing a loss of the phasic/tonic ratio that the motor system reads as an unmet movement command (subjective urge) and dysregulated motor gating.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Explains why the phenotype is an urge-plus-restlessness combination rather than pure bradykinesia or pure tremor: the subjective component tracks the missing phasic prediction signal while motor output is gated by intact tonic dopamine, a dissociation the receptor-level alternatives do not produce.",
+        "fails_to_explain": "Does not account for the temporal signature — why akathisia appears after dose changes with a delay and persists after dechallenge — since burst suppression from nicotinic desensitisation should track receptor occupancy closely and reverse on clearance.",
+        "kills": "Observation that burst-to-single-pulse ratios in dorsal striatum are unchanged (or increased, not decreased) during clinically relevant nicotine exposure while akathisia is present.",
+        "experiment_prediction": "The quoted experiment would show absolute phasic dopamine amplitude decreased and burst/single-pulse ratio reduced, with single-pulse signals preserved, during clinically relevant nicotine concentrations.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Nicotine binding and subsequent desensitisation of nicotinic receptors on striatal dopamine terminals changes only the contrast between burst and single-pulse dopamine signals (sharpening one, blurring the other) without any absolute decrease in either; akathisia reflects downstream circuits misreading this altered contrast pattern, not a loss of dopamine signal.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for the temporal signature: desensitisation/resensitisation kinetics of nicotinic receptor subtypes on terminals naturally produce delayed onset and persistence beyond nicotine clearance, which the circuit-level loss-of-signal account does not.",
+        "fails_to_explain": "Does not explain the subjective urge component, since a contrast change without signal loss gives no obvious substrate for an aversive 'something must move' interoceptive state; it also predicts no absolute dopamine deficit, which is the crux the experiment tests.",
+        "kills": "Observation that absolute burst-evoked dopamine release is significantly decreased (not merely contrast-altered) during clinically relevant nicotine exposure.",
+        "experiment_prediction": "The quoted experiment would show absolute amplitudes preserved while burst/single-pulse ratios shift in either direction — the 'merely changes contrast' outcome the experiment is designed to exclude.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Akathisia is a homeostatic compensation: nicotine-induced phasic dopamine suppression triggers a compensatory upregulation of dorsal striatal dopamine release capacity and receptor sensitivity over hours to days; the akathisia phenotype is produced by this compensatory overshoot during the window before rebalancing, explaining delayed onset and dechallenge persistence.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely explains the full temporal signature — delayed onset after exposure begins and persistence after nicotine clears — because the phenotype is driven by the compensatory process, not by nicotine itself.",
+        "fails_to_explain": "The acute, dose-related cases of akathisia that appear within minutes to hours of a dose increase, which a homeostatic timescale cannot cover; it is a partial mechanism for the syndrome's full dose-response profile.",
+        "kills": "Observation that absolute burst dopamine is decreased and burst/single-pulse ratio reduced with no compensatory overshoot or rebound measurable at any time point during or after clinically relevant exposure.",
+        "experiment_prediction": "The quoted experiment would show an initial decrease in burst-driven release followed by a rebound/overshoot in absolute dopamine measures at later time points, with the akathisia-associated signals appearing during the overshoot phase rather than the suppression phase.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "Akathisia reflects a network-timing disruption: nicotine alters the phase relationship between burst-timed dopamine release and striatal oscillatory activity (e.g., beta/gamma rhythms), so dopamine arrives at the wrong phase of the motor network cycle; the absolute amount and ratio of dopamine are unchanged, but its timing relative to network state is pathological.",
+        "level": "network-timing",
+        "components": [
+          "motor output"
+        ],
+        "explains": "Explains why akathisia can occur without any net dopamine deficit and why it resembles restlessness rather than parkinsonism: the motor loop receives normal dopamine quantity but at functionally useless phases, producing ineffective movement updating and repeated re-attempts (restless motor output).",
+        "fails_to_explain": "The subjective urge component, which has no obvious substrate in a purely phase-timing account, and it makes no prediction about delayed onset or dechallenge persistence; partial on both subjective and temporal components.",
+        "kills": "Observation that burst/single-pulse ratios and absolute dopamine are decreased in phase-locked fashion with striatal oscillatory phase, i.e., that timing is intact and amplitude is the variable that changed.",
+        "experiment_prediction": "The quoted experiment would show absolute dopamine release and burst/single-pulse ratios within normal range, but dopamine transients occurring at abnormal phases relative to local field potential rhythms during clinically relevant nicotine exposure.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M5",
+        "statement": "A published-style hypothesis retained as an ordinary competitor: akathisia results from nicotinic receptor desensitisation on dopaminergic terminals reducing evoked dopamine release below a motor-threshold level, with the subjective urge arising from the mismatch between intended and executed movement programs.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "subjective urge"
+        ],
+        "explains": "Covers both the motor and subjective components via a single terminal-level deficit and is the baseline published-model framing against which the other mechanisms are measured.",
+        "fails_to_explain": "The delayed onset and dechallenge persistence of akathisia, which a simple receptor occupancy/release-reduction model does not predict; it is a partial mechanism on the temporal component.",
+        "kills": "Observation that absolute dopamine release is unchanged during clinically relevant nicotine exposure while akathisia is present.",
+        "experiment_prediction": "The quoted experiment would show decreased absolute burst-evoked dopamine release with burst/single-pulse ratio reduced proportionally, i.e., a uniform release deficit rather than a selective phasic loss.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Akathisia arises when clinically relevant nicotine exposure selectively suppresses the high-frequency burst-driven phasic dopamine transients in dorsal striatum, while tonic single-pulse dopamine remains intact, producing a loss of the phasic/tonic ratio that the motor system reads as an unmet movement command (subjective urge) and dysregulated motor gating.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Explains why the phenotype is an urge-plus-restlessness combination rather than pure bradykinesia or pure tremor: the subjective component tracks the missing phasic prediction signal while motor output is gated by intact tonic dopamine, a dissociation the receptor-level alternatives do not produce.\",\n      \"fails_to_explain\": \"Does not account for the temporal signature — why akathisia appears after dose changes with a delay and persists after dechallenge — since burst suppression from nicotinic desensitisation should track receptor occupancy closely and reverse on clearance.\",\n      \"kills\": \"Observation that burst-to-single-pulse ratios in dorsal striatum are unchanged (or increased, not decreased) during clinically relevant nicotine exposure while akathisia is present.\",\n      \"experiment_prediction\": \"The quoted experiment would show absolute phasic dopamine amplitude decreased and burst/single-pulse ratio reduced, with single-pulse signals preserved, during clinically relevant nicotine concentrations.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Nicotine binding and subsequent desensitisation of nicotinic receptors on striatal dopamine terminals changes only the contrast between burst and single-pulse dopamine signals (sharpening one, blurring the other) without any absolute decrease in either; akathisia reflects downstream circuits misreading this altered contrast pattern, not a loss of dopamine signal.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for the temporal signature: desensitisation/resensitisation kinetics of nicotinic receptor subtypes on terminals naturally produce delayed onset and persistence beyond nicotine clearance, which the circuit-level loss-of-signal account does not.\",\n      \"fails_to_explain\": \"Does not explain the subjective urge component, since a contrast change without signal loss gives no obvious substrate for an aversive 'something must move' interoceptive state; it also predicts no absolute dopamine deficit, which is the crux the experiment tests.\",\n      \"kills\": \"Observation that absolute burst-evoked dopamine release is significantly decreased (not merely contrast-altered) during clinically relevant nicotine exposure.\",\n      \"experiment_prediction\": \"The quoted experiment would show absolute amplitudes preserved while burst/single-pulse ratios shift in either direction — the 'merely changes contrast' outcome the experiment is designed to exclude.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Akathisia is a homeostatic compensation: nicotine-induced phasic dopamine suppression triggers a compensatory upregulation of dorsal striatal dopamine release capacity and receptor sensitivity over hours to days; the akathisia phenotype is produced by this compensatory overshoot during the window before rebalancing, explaining delayed onset and dechallenge persistence.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely explains the full temporal signature — delayed onset after exposure begins and persistence after nicotine clears — because the phenotype is driven by the compensatory process, not by nicotine itself.\",\n      \"fails_to_explain\": \"The acute, dose-related cases of akathisia that appear within minutes to hours of a dose increase, which a homeostatic timescale cannot cover; it is a partial mechanism for the syndrome's full dose-response profile.\",\n      \"kills\": \"Observation that absolute burst dopamine is decreased and burst/single-pulse ratio reduced with no compensatory overshoot or rebound measurable at any time point during or after clinically relevant exposure.\",\n      \"experiment_prediction\": \"The quoted experiment would show an initial decrease in burst-driven release followed by a rebound/overshoot in absolute dopamine measures at later time points, with the akathisia-associated signals appearing during the overshoot phase rather than the suppression phase.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"Akathisia reflects a network-timing disruption: nicotine alters the phase relationship between burst-timed dopamine release and striatal oscillatory activity (e.g., beta/gamma rhythms), so dopamine arrives at the wrong phase of the motor network cycle; the absolute amount and ratio of dopamine are unchanged, but its timing relative to network state is pathological.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"motor output\"],\n      \"explains\": \"Explains why akathisia can occur without any net dopamine deficit and why it resembles restlessness rather than parkinsonism: the motor loop receives normal dopamine quantity but at functionally useless phases, producing ineffective movement updating and repeated re-attempts (restless motor output).\",\n      \"fails_to_explain\": \"The subjective urge component, which has no obvious substrate in a purely phase-timing account, and it makes no prediction about delayed onset or dechallenge persistence; partial on both subjective and temporal components.\",\n      \"kills\": \"Observation that burst/single-pulse ratios and absolute dopamine are decreased in phase-locked fashion with striatal oscillatory phase, i.e., that timing is intact and amplitude is the variable that changed.\",\n      \"experiment_prediction\": \"The quoted experiment would show absolute dopamine release and burst/single-pulse ratios within normal range, but dopamine transients occurring at abnormal phases relative to local field potential rhythms during clinically relevant nicotine exposure.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M5\",\n      \"statement\": \"A published-style hypothesis retained as an ordinary competitor: akathisia results from nicotinic receptor desensitisation on dopaminergic terminals reducing evoked dopamine release below a motor-threshold level, with the subjective urge arising from the mismatch between intended and executed movement programs.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"subjective urge\"],\n      \"explains\": \"Covers both the motor and subjective components via a single terminal-level deficit and is the baseline published-model framing against which the other mechanisms are measured.\",\n      \"fails_to_explain\": \"The delayed onset and dechallenge persistence of akathisia, which a simple receptor occupancy/release-reduction model does not predict; it is a partial mechanism on the temporal component.\",\n      \"kills\": \"Observation that absolute dopamine release is unchanged during clinically relevant nicotine exposure while akathisia is present.\",\n      \"experiment_prediction\": \"The quoted experiment would show decreased absolute burst-evoked dopamine release with burst/single-pulse ratio reduced proportionally, i.e., a uniform release deficit rather than a selective phasic loss.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:09:52.374Z"
+}

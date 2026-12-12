@@ -1,0 +1,129 @@
+{
+ "patch_version": "1.0",
+ "compound": "LIPO-C",
+ "revise": [
+  {
+   "target": "p1",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "acute/phasic exposure (single dose; physiologic/transient rise in choline)",
+   "reason": "Make the acute-agonist vs chronic-desensitization split with p4 explicit, so the opposite-sign choline→α7-nAChR edges are disjoint by time course.",
+   "citations": [
+    {
+     "id": "PMID:9517478",
+     "title": "Choline Is a Selective Agonist of Alpha7 Nicotinic Acetylcholine Receptors in the Rat Brain Neurons",
+     "year": 1997
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "adequate folate/B12 cofactor supply; net homocysteine removal (remethylation)",
+   "reason": "Disambiguate from p17 (methionine-excess homocysteine production) so the opposite-sign effects on the homocysteine node are separated by condition.",
+   "citations": [
+    {
+     "id": "PMID:35589199",
+     "title": "Human B-Dependent Enzymes: Methionine Synthase and Methylmalonyl-CoA Mutase",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e6",
+   "e8",
+   "e10",
+   "e12",
+   "e20",
+   "e22",
+   "e23",
+   "e28",
+   "e29",
+   "e37",
+   "e38",
+   "e39"
+  ],
+  "secondary": [
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e7",
+   "e9",
+   "e11",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e21",
+   "e24",
+   "e25",
+   "e30",
+   "e34",
+   "e40",
+   "e42",
+   "e44",
+   "e45",
+   "e46",
+   "p1",
+   "p5",
+   "p7",
+   "p8",
+   "p12",
+   "p14",
+   "p15",
+   "p17"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e20",
+    "e21",
+    "p17"
+   ],
+   "resolution": "Homocysteine node carries opposite signs. e20 (MTR, -1) and e21 (BHMT, -1) now scoped to cofactor-adequate remethylation (homocysteine REMOVAL); p17 (methionine, +1) scoped to methionine excess/loading (homocysteine PRODUCTION via SAH hydrolysis). Net plasma homocysteine is the balance of methyl-donor load vs B12/folate/betaine cofactor supply — no sign change needed, kept as dose/cofactor-disjoint edges."
+  },
+  {
+   "edges": [
+    "p1",
+    "p4"
+   ],
+   "resolution": "Choline→α7-nAChR is agonist on acute exposure (p1, +1, now applies_when acute/phasic) but a negative modulator on chronic sustained exposure via receptor desensitization/downregulation (p4, -1, applies_when chronic/sustained ~30 µM). Separated by time course; both retained."
+  },
+  {
+   "edges": [
+    "p25",
+    "p31",
+    "p32"
+   ],
+   "resolution": "Choline effects on mood/affect diverge by model and developmental window. Perinatal/developmental supplementation is antidepressant-like and anxiolytic with strong convergent rodent support (p31 E3, p32 E3). Paradoxical mood worsening (p25) is an E6 hypothesis limited to acute cholinergic excess in affectively susceptible adults (adrenergic-cholinergic balance). Kept disjoint by condition; the beneficial E3 edges outrank the E6 hypothesis — p25 demoted to minor, p31/p32 retained (p31 secondary via retier? No: p31 minor), with the contradiction resolved by condition rather than retraction."
+  },
+  {
+   "edges": [
+    "e8",
+    "e16",
+    "p12",
+    "p17",
+    "p18"
+   ],
+   "resolution": "Methionine is biphasic. At nutritional/replete intake it feeds SAM for lipotropic PC synthesis (e8→e16, beneficial). At high loading it raises homocysteine (p17), drives oxidative hepatotoxicity (p18) and can exacerbate psychosis in schizophrenia via DNMT1 hypermethylation (p12). All excess-dose edges carry applies_when 'methionine excess/loading (>5x normal intake)', disjoint from the nutritional SAM pathway; no sign or grade change required."
+  },
+  {
+   "edges": [
+    "e41",
+    "p30"
+   ],
+   "resolution": "Fat-loss claims separated by product and route. e41 (systemic MIC blend → weight loss) remains an unsupported E0 vendor claim. p30 (local subcutaneous PC-deoxycholate mesotherapy → localized fat reduction) is a genuine E1 effect of a DIFFERENT product acting by adipocyte apoptosis, not systemic nutrient action. Disjoint by route/condition; neither validates the other, both retained with p30 kept minor to avoid implying LIPO-C efficacy."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "h1-occupancy-continuity-across-antipsychotic-switches",
+  "canonical_name": "Maintaining H1-occupancy continuity across antipsychotic switches to prevent arousal-rebound unmasking",
+  "aliases": [
+    "H1 handover planning",
+    "sedation-continuity switch design",
+    "antihistamine bridge at switch"
+  ],
+  "one_line": "When switching away from a highly H1-blocking antipsychotic, deliberately replacing its H1 occupancy through agent choice, overlap or a timed low-dose H1 bridge prevents the arousal rebound that otherwise masquerades as emergent akathisia and drives escalation.",
+  "system": "histaminergic",
+  "secondary_systems": [
+    "pharmacokinetic"
+  ],
+  "circuit_loci": [
+    "hypothalamus",
+    "prefrontal_dlpfc",
+    "thalamocortical_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "HRH1",
+      "name": "histamine receptor H1",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.5,
+      "note": "Helpful direction is deliberate continuity of central H1 antagonism across the handover, sized to the incumbent agent's contribution."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "Co-managed variable: switch arithmetic must track both occupancies so that arousal changes do not contaminate D2 attribution."
+    }
+  ],
+  "mechanism": {
+    "molecular": "High-H1-affinity agents (quetiapine, clozapine, olanzapine, chlorpromazine) occupy central H1 at therapeutic exposures; replacing them with H1-sparing agents drops occupancy faster than H1 receptor tone readjusts, producing a transient arousal step.",
+    "cellular": "Cortical and thalamic neurons accustomed to partial H1 dampening experience a sudden gain increase as occupancy falls.",
+    "circuit": "Lost H1 dampening unmasks full TMN drive onto cortex and thalamus within days, layering an arousal surge on top of the D2-occupancy transient inherent to any switch.",
+    "symptom": "The resulting hyperaroused restlessness is easily coded as new akathisia, prompting dose escalation or reversal of a correct switch; deliberate H1 continuity converts a confounded transition into a clean test of the replacement agent.",
+    "chain": [
+      "Baseline H1 occupancy from the incumbent agent is estimated from affinity and exposure data",
+      "The replacement agent's H1 contribution is projected and the deficit window mapped",
+      "Overlap dosing or a low-dose H1 bridge covers the projected deficit",
+      "Occupancy handover proceeds without an arousal step-change",
+      "Any emergent restlessness during the switch is now attributable to D2 dynamics alone"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "days",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Brain-synapse H1 occupancy is estimated rather than measured in routine care; deliberate H1 continuation prolongs sedation and can stack antimuscarinic-adjacent burden, and some switch 'rebound' attributed to H1 loss is actually noradrenergic or reflects the D2 transient itself."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 3,
+      "confidence": 0.5,
+      "rationale": "Switch windows are a leading acute-akathisia trigger, and removing the arousal confounder is one of the highest-yield preventive moves available, complementing the D2-focused switch-planning records already in the corpus."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.3,
+      "masking_only": true,
+      "rationale": "Prevents misreading tardive emergence during switches off sedating agents, but the underlying substrate management is unchanged and continued H1 blockade is itself sedative masking, hence the flag."
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Deprescribing a sedating agent recreates the same handover; planned H1 continuity, or a planned stop with explicit expectations, shapes whether withdrawal restlessness spirals into conversion."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Protects chronic patients from repeated transition shocks that re-amplify the cycle, without offering any restorative mechanism of its own."
+    }
+  },
+  "interventions": [
+    {
+      "name": "overlap cross-taper with explicit H1 accounting",
+      "kind": "procedural",
+      "availability": "prescription_common",
+      "notes": "Prescribing-design intervention: map both H1 and D2 occupancy trajectories across the handover"
+    },
+    {
+      "name": "doxepin low-dose bridge",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_common",
+      "route": "oral",
+      "bbb_penetration": "good",
+      "typical_dose_note": "3-6 mg nocturnally for the projected deficit window; descriptive only",
+      "selectivity_note": "H1-predominant at low dose, minimising added antimuscarinic load",
+      "half_life": "~8-25 h plus active metabolite"
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Discontinuation of strongly H1-active agents is followed by transient rebound insomnia and hyperarousal in case series, supporting occupancy-handover logic.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "quetiapine/olanzapine discontinuation-rebound literature (recall)",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.927Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "22579148",
+          "title": "A case of akathisia after switching from branded to generic high-dose olanzapine.",
+          "year": 2012,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.64, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.817Z",
+            "actual_title": "A case of akathisia after switching from branded to generic high-dose olanzapine.",
+            "title_similarity": null,
+            "cosine": 0.6431,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Extending rebound-handover logic to akathisia attribution follows from the documented H1 occupancy of the agents involved and the arousal sensitivity of restlessness.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from H1-binding and switch-outcome literature",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.927Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Prolonged sedation and impaired vigilance during the bridged window",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "shortest bridge compatible with the projected occupancy decay; morning-function checks"
+    },
+    {
+      "risk": "Antimuscarinic stacking if the bridge or overlap agent is first-generation antihistaminic",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "prefer H1-selective bridges; run the anticholinergic burden audit concurrently"
+    },
+    {
+      "risk": "Masking a genuine D2 problem during the switch by keeping the patient sedated",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive"
+      ],
+      "mitigation": "pair the bridge with structured BARS monitoring so motor signs are scored, not impressions"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "upstream_of",
+      "note": "The phenomenon record motivates the continuity plan developed here",
+      "confidence": 0.65
+    },
+    {
+      "slug": "switch-window-occupancy-transients",
+      "type": "synergy",
+      "note": "Joint D2-plus-H1 handover arithmetic during cross-tapers",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "cross-taper-to-low-affinity-d2-agent",
+      "type": "synergy",
+      "note": "Agent-choice records should carry H1 columns alongside D2-affinity columns",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "hrh1-upregulation-transition-rebound",
+      "type": "downstream_of",
+      "note": "H1 resensitisation biology defines the minimum bridge duration",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "dose-escalation-masking-of-tardive-akathisia",
+      "type": "compensates_for",
+      "note": "Clean, well-attributed transitions avert the escalation trap that contaminated switches create",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "intrinsic-antimuscarinic-buffering-agent-selection",
+      "type": "redundant_with",
+      "note": "Muscarinic-side counterpart of the same continuity logic",
+      "confidence": 0.45
+    },
+    {
+      "slug": "muscarinic-occupancy-continuity-across-antipsychotic-switches",
+      "type": "same_final_common_path",
+      "note": "The muscarinic handover runs in parallel with the H1 handover at the same switch; both windows co-occur and compound.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    }
+  ],
+  "biomarkers": [
+    "estimated central H1 occupancy from affinity-times-exposure calculation (research)",
+    "rebound-insomnia symptom diary across the handover",
+    "scheduled BARS scoring at switch milestones"
+  ],
+  "testable_predictions": [
+    "Switches from quetiapine to an H1-sparing agent with an H1 bridge show lower early akathisia incidence than unbridged switches in observational cohorts",
+    "Rebound arousal peaks 3-10 days post-drop, matching H1 resensitisation timelines rather than D2 washout",
+    "Bridged and unbridged switches differ in escalation events but not in underlying D2-occupancy metrics"
+  ],
+  "open_questions": [
+    "Half-life-adjusted H1 occupancy decay curves for the common high-H1 agents",
+    "Minimum bridge duration before autonomous H1 renormalisation takes over"
+  ],
+  "differential_notes": "Highest acute value because prevention beats rescue in the switch window; withdrawal-relevant through deprescribing handovers; tardive and chronic get protective-but-masking scores since continuity preserves sedation rather than repairing anything.",
+  "provenance": {
+    "created_at": "2026-08-27T05:51:41.995Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p9",
+    "domain": "gap-histaminergic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:25:18.960Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p12:gap-cholinergic"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_h1_occupancy_continuity_across_antipsychotic_switches",
+  "scores": {
+    "breadth_score": 22.4,
+    "confidence": 0.41,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 17.2,
+    "translational_readiness": 0.9,
+    "discovery_value": 16.3,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+3 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+3 T+1 W+2 C+1 | POS=7 NEG=0 breadth=2 raw=7x1.18=8.26 breadth_score=22.4 conf=0.41 evid=0.05(mechanistic_inference) contra=0 => composite=17.2 translational=0.9 discovery=16.3"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[akagrid backfill] attached PMID 22579148 to evidence[0] (case_series_human, cosine 0.64) - pending promotion to verified; top-3 candidates: 22579148, 16456219, 10091645"
+  ]
+}

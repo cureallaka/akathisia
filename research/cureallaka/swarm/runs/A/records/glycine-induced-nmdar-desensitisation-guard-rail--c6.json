@@ -1,0 +1,117 @@
+{
+  "id": "glycine-induced-nmdar-desensitisation-guard-rail#c6",
+  "pass": "A",
+  "round": "r1",
+  "registration": "swarm/curriculum/preregistration-passa-r1.json",
+  "registration_commit": "5ec3f19",
+  "seed": {
+    "id": "glycine-induced-nmdar-desensitisation-guard-rail#c6",
+    "slug": "glycine-induced-nmdar-desensitisation-guard-rail",
+    "verdict": "FALSIFIED",
+    "severity": "major",
+    "polarity": "CONTRADICTS",
+    "evidence_id": "10.1038/338425a0",
+    "experiment_needed": "Resolve within-application kinetics separately from changes after hours or days of exposure. Test whether any persistent adaptation survives washout and whether it reflects trafficking, expression, calcium-dependent regulation, or another mechanism rather than classical glycine-dependent desensitisation.",
+    "also_in": [],
+    "stratum": "FALSIFIED"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "Together",
+      "prompt_tokens": 1537,
+      "completion_tokens": 1411,
+      "reasoning_tokens": 21,
+      "billed_usd": 0.00077477,
+      "router_estimate_usd": 0.0009360499999999999,
+      "content_chars": 6638,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000775,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Prolonged glycine-site exposure drives receptor trafficking: glycine-bound NMDARs are internalised (or retained at the surface) via endocytic motifs, so a fraction of the functional receptor population changes location and persists there after ligand washout until slow re-insertion.",
+        "level": "receptor-level",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Accounts for persistence after washout with a delayed recovery time course (trafficking is slow), and for the loss of acute responsiveness during exposure that classical glycine-dependent desensitisation cannot, since desensitisation should reverse on washout within seconds to minutes.",
+        "fails_to_explain": "The subjective urge component of akathisia, which is unlikely to arise from a uniform change in receptor surface density; also does not predict any input-specificity — it should affect all NMDARs at the cell equally.",
+        "kills": "Washout with a trafficking-blocking manipulation (e.g. dynamin/pitstop-style blockade) abolishes the persistent component, or surface-labelling shows no change in receptor surface fraction despite the functional persistence.",
+        "experiment_prediction": "After washout, the persistent change tracks surface-expression measurements: total receptor number unchanged, surface fraction shifted, recovery coinciding with receptor re-insertion; a fast-perfusion protocol shows the acute phase recovering normally while a slow persistent component remains.",
+        "incompatible_with": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Glycine exposure triggers calcium-dependent regulation: NMDAR activation raises intracellular calcium, activating phosphatases/kinases (e.g. calcineurin/CaMK-type signalling) that covalently modify the receptor or its associated proteins, producing a persistent change in channel properties that outlasts ligand removal until dephosphorylation.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why the persistent change depends on exposure duration (hours-days of calcium entry accumulate modification) and why it survives washout — the modification is enzymatic, not ligand-bound. Also explains input-dependence if only active synapses are modified.",
+        "fails_to_explain": "Does not explain the subjective urge; also predicts the persistent change should be preventable by calcium chelation or kinase/phosphatase blockade during exposure, which if not observed leaves the mechanism without support.",
+        "kills": "Buffering intracellular calcium or blocking the relevant phosphatase/kinase during exposure eliminates the post-washout persistence entirely while leaving acute responses intact.",
+        "experiment_prediction": "Persistence after washout is abolished when exposure is performed with intracellular calcium buffered or signalling blockers present; the persistent component correlates with a measurable phosphorylation-state shift on receptor subunits.",
+        "incompatible_with": [
+          "M1",
+          "M3",
+          "M4"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "The apparent persistence is a network-timing phenomenon, not a cellular one: prolonged glycine-site modulation shifts the balance of excitatory/inhibitory drive in the motor circuit (e.g. via interneuron recruitment changes), and the circuit re-equilibrates slowly after washout, so single-cell receptor measurements look 'adapted' while the receptor itself is fully recovered.",
+        "level": "network-timing",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Uniquely offers a route to the subjective urge component, since circuit-level gain changes in motor/basal-ganglia loops are the kind of thing that could be experienced as restlessness. Also explains why the effect appears only after hours-days: it requires circuit reorganisation, not receptor chemistry.",
+        "fails_to_explain": "Predicts the persistent change should disappear in isolated-cell or slice preparations where the circuit is disrupted; if persistence is observed cell-autonomously, this mechanism is dead.",
+        "kills": "The persistent post-washout change survives in dissociated cells or pharmacologically isolated single neurons exposed to the same glycine protocol.",
+        "experiment_prediction": "In a within-application vs post-washout kinetic assay on intact circuits, the post-washout phase shows altered evoked synaptic responses (network-level measures: E/I ratio, spontaneous frequency) while single-cell responses to applied agonist are fully recovered; in dissociated-cell versions of the same assay the post-washout component is absent.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "The glycine-site 'desensitisation' signal is actually an artefact of non-neural or non-receptor variables: extracellular glycine is not fully washed out (adsorption to perfusion hardware/tissue, slow clearance from extracellular space), or the recording readout is contaminated by glial glycine transporters (GlyT) buffering ambient glycine, producing an apparent persistent agonist presence rather than receptor adaptation.",
+        "level": "non-neural",
+        "components": [
+          "temporal signature"
+        ],
+        "explains": "Explains a post-washout 'persistent change' with no receptor modification at all, and explains why the phenomenon might resist repeated washout — the reservoir is physical, not biological. Partial: covers only the temporal signature.",
+        "fails_to_explain": "Any genuine change in receptor properties; predicts no change in receptor pharmacology, surface expression, or phosphorylation, and no subjective-urge relevance unless ambient glycine is similarly disturbed in vivo.",
+        "kills": "Direct measurement of extracellular glycine (biosensor or mass-spec of perfusate/effluent) shows complete clearance at washout, and application of a glycine-site antagonist after washout shows the receptor is fully responsive with normal EC50.",
+        "experiment_prediction": "The post-washout component disappears when washout is performed with a glycine-transport blocker or with extended/albumin-coated perfusion lines; post-washout glycine-site antagonist application reveals normal receptor function, and measured effluent glycine remains elevated during the 'persistent' phase.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Prolonged glycine-site exposure drives receptor trafficking: glycine-bound NMDARs are internalised (or retained at the surface) via endocytic motifs, so a fraction of the functional receptor population changes location and persists there after ligand washout until slow re-insertion.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Accounts for persistence after washout with a delayed recovery time course (trafficking is slow), and for the loss of acute responsiveness during exposure that classical glycine-dependent desensitisation cannot, since desensitisation should reverse on washout within seconds to minutes.\",\n      \"fails_to_explain\": \"The subjective urge component of akathisia, which is unlikely to arise from a uniform change in receptor surface density; also does not predict any input-specificity — it should affect all NMDARs at the cell equally.\",\n      \"kills\": \"Washout with a trafficking-blocking manipulation (e.g. dynamin/pitstop-style blockade) abolishes the persistent component, or surface-labelling shows no change in receptor surface fraction despite the functional persistence.\",\n      \"experiment_prediction\": \"After washout, the persistent change tracks surface-expression measurements: total receptor number unchanged, surface fraction shifted, recovery coinciding with receptor re-insertion; a fast-perfusion protocol shows the acute phase recovering normally while a slow persistent component remains.\",\n      \"incompatible_with\": [\"M2\", \"M3\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Glycine exposure triggers calcium-dependent regulation: NMDAR activation raises intracellular calcium, activating phosphatases/kinases (e.g. calcineurin/CaMK-type signalling) that covalently modify the receptor or its associated proteins, producing a persistent change in channel properties that outlasts ligand removal until dephosphorylation.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why the persistent change depends on exposure duration (hours-days of calcium entry accumulate modification) and why it survives washout — the modification is enzymatic, not ligand-bound. Also explains input-dependence if only active synapses are modified.\",\n      \"fails_to_explain\": \"Does not explain the subjective urge; also predicts the persistent change should be preventable by calcium chelation or kinase/phosphatase blockade during exposure, which if not observed leaves the mechanism without support.\",\n      \"kills\": \"Buffering intracellular calcium or blocking the relevant phosphatase/kinase during exposure eliminates the post-washout persistence entirely while leaving acute responses intact.\",\n      \"experiment_prediction\": \"Persistence after washout is abolished when exposure is performed with intracellular calcium buffered or signalling blockers present; the persistent component correlates with a measurable phosphorylation-state shift on receptor subunits.\",\n      \"incompatible_with\": [\"M1\", \"M3\", \"M4\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"The apparent persistence is a network-timing phenomenon, not a cellular one: prolonged glycine-site modulation shifts the balance of excitatory/inhibitory drive in the motor circuit (e.g. via interneuron recruitment changes), and the circuit re-equilibrates slowly after washout, so single-cell receptor measurements look 'adapted' while the receptor itself is fully recovered.\",\n      \"level\": \"network-timing\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Uniquely offers a route to the subjective urge component, since circuit-level gain changes in motor/basal-ganglia loops are the kind of thing that could be experienced as restlessness. Also explains why the effect appears only after hours-days: it requires circuit reorganisation, not receptor chemistry.\",\n      \"fails_to_explain\": \"Predicts the persistent change should disappear in isolated-cell or slice preparations where the circuit is disrupted; if persistence is observed cell-autonomously, this mechanism is dead.\",\n      \"kills\": \"The persistent post-washout change survives in dissociated cells or pharmacologically isolated single neurons exposed to the same glycine protocol.\",\n      \"experiment_prediction\": \"In a within-application vs post-washout kinetic assay on intact circuits, the post-washout phase shows altered evoked synaptic responses (network-level measures: E/I ratio, spontaneous frequency) while single-cell responses to applied agonist are fully recovered; in dissociated-cell versions of the same assay the post-washout component is absent.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"The glycine-site 'desensitisation' signal is actually an artefact of non-neural or non-receptor variables: extracellular glycine is not fully washed out (adsorption to perfusion hardware/tissue, slow clearance from extracellular space), or the recording readout is contaminated by glial glycine transporters (GlyT) buffering ambient glycine, producing an apparent persistent agonist presence rather than receptor adaptation.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"temporal signature\"],\n      \"explains\": \"Explains a post-washout 'persistent change' with no receptor modification at all, and explains why the phenomenon might resist repeated washout — the reservoir is physical, not biological. Partial: covers only the temporal signature.\",\n      \"fails_to_explain\": \"Any genuine change in receptor properties; predicts no change in receptor pharmacology, surface expression, or phosphorylation, and no subjective-urge relevance unless ambient glycine is similarly disturbed in vivo.\",\n      \"kills\": \"Direct measurement of extracellular glycine (biosensor or mass-spec of perfusate/effluent) shows complete clearance at washout, and application of a glycine-site antagonist after washout shows the receptor is fully responsive with normal EC50.\",\n      \"experiment_prediction\": \"The post-washout component disappears when washout is performed with a glycine-transport blocker or with extended/albumin-coated perfusion lines; post-washout glycine-site antagonist application reveals normal receptor function, and measured effluent glycine remains elevated during the 'persistent' phase.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-14T19:08:40.111Z"
+}

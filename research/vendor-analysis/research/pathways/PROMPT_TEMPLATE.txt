@@ -1,0 +1,36 @@
+TASK: Build a single-compound biopharmacology mechanism graph for {{NAME}}.
+
+Catalog context (from a research-chemical vendor listing; the identification below may be wrong. Verify it independently, never adopt a claim below without a source, and record anything you could not confirm, or found wrong, in "catalog_check" and "warnings"):
+- Entry type: {{KIND}}
+- Catalog identification: {{MAPNOTE}}
+- Catalog status: {{STATUS}}
+
+Map it from molecule to phenotype at the most specific level the literature supports: every documented target (including metabolite-mediated, off-target, and dose- or route-specific actions), the exact coupling (G-protein subtype, channel subunit, kinase isoform, transcription factor), and the downstream cascade to cell type/circuit, phenotype, and clinical and adverse effects. Quantify (Ki/IC50/EC50/occupancy) wherever a value exists.
+
+Return EXACTLY ONE fenced ```json block and nothing else.
+
+RULES
+- Layers are fixed integers: 0 compound/formulation/route, 1 metabolites/active species, 2 primary molecular targets, 3 transducers/coupling, 4 second messengers/ion flux/transmitter levels, 5 kinases/enzymes/effectors, 6 transcription/translation/epigenetic, 7 cellular process, 8 cell type/tissue/circuit, 9 physiological/behavioral phenotype, 10 clinical & adverse effects. Never renumber; omit empty layers. Edges go from a lower or equal layer to a higher one unless feedback:true.
+- node.kind: compound, formulation, blend, mechanism_class, metabolite, active_species, target_protein, transducer, second_messenger, ion, kinase, enzyme, transcription_factor, gene, cellular_process, cell_tissue, circuit, phenotype, clinical_effect, adverse_effect, indication, placeholder.
+- edge.type: binds, agonist, partial_agonist, antagonist, inverse_agonist, pam, nam, inhibits_enzyme, activates_enzyme, substrate_of, metabolized_to, delivers, phosphorylates, dephosphorylates, channel_open, channel_block, transporter_inhibition, transporter_substrate, releases, increases_level, decreases_level, expression_up, expression_down, translocation, cleaves, upstream_activates, upstream_inhibits, causes, ameliorates, worsens, treats, adverse_effect, exemplar_of, component_of. sign: 1, -1 or 0.
+- Formulation/route nodes link to the compound with "delivers". Metabolizing enzymes go in the metabolized_to edge's "via" field, not as nodes.
+- Dose/route/concentration switching: separate edges with disjoint condition.applies_when.
+- Every edge has evidence {grade, species, system, citations, inferred}. grade: E1 human RCT/meta-analysis, E2 human mechanistic (PK/PET/biomarker), E3 in vivo animal, E4 in vitro/ex vivo, E5 computational, E6 inferred/no direct study, E0 unverified vendor claim. Each citation is {"id","title","year"}: id is "PMID:n" or "DOI:x" (or "LABEL:<drug>" for a regulatory label), title is the paper's exact title, so both can be checked; if unsure of the id, give null with the exact title. Valid only if citations is non-empty XOR (inferred:true AND grade in E5/E6/E0 AND notes explains why). Never E1-E4 without a citation. Never invent an ID or a paper; cite only sources you retrieved.
+- node.primary_id is a CURIE (PubChem:, ChEBI:, UniProt:, HGNC:, GO:, UBERON:, CL:, HP:, MONDO:, MedDRA:) or null; xrefs where known (GtoPdb for targets).
+- identity_status: verified, tentative, unverified, unknown. If the compound's identity or mechanism has no literature: zero target edges, one E0 edge to a placeholder node "no_verified_mechanism", explained in warnings; optionally a separate "hypothesized from parent/scaffold" branch whose edges are all E6 with inferred:true.
+- Blends: each constituent is its own layer-0 node linked by component_of to a blend node, keeping its own subgraph; emergent effects get blend_emergent:true.
+- Mechanism classes: the class is the layer-0 node (kind mechanism_class); precedent compounds link to it with exemplar_of.
+- Prodrugs: downstream edges start from the ACTIVE species node.
+- Pleiotropic or poorly defined mechanisms: parallel branches, each graded honestly, node mechanism_confidence "low".
+- Caps: at most 8 nodes per layer, 40 nodes, 60 edges; the rest goes in "overflow". Each edge has tier (primary/secondary/minor) and salience 0-1; primary = on the causal path to a clinical or defining effect with E1-E3 support. Collapse linear cascades with collapsed:true and hidden_members[] (ids of nodes placed in overflow.nodes).
+
+OUTPUT SHAPE
+{"schema_version":"1.2",
+ "compound":{"name","primary_id","xrefs","identity_status","class","modality","aliases":[]},
+ "summary":"2-3 plain sentences: the core mechanism",
+ "nodes":[{"id","label","layer","kind","primary_id","xrefs","identity_status","tier","mechanism_confidence","notes"}],
+ "edges":[{"id","source","target","type","sign","quant":{"metric","value","unit","assay","species"},"selectivity":{"fold","vs","note"},"condition":{"applies_when","route","dose_threshold"},"via","evidence":{"grade","species","system","citations":[{"id","title","year"}],"inferred"},"tier","salience","collapsed","hidden_members":[],"feedback","blend_emergent","notes"}],
+ "overflow":{"nodes":[],"edges":[]},
+ "catalog_check":{"identification":"confirmed|corrected|unconfirmed","corrections":[]},
+ "warnings":[]}
+Unknown fields -> null.

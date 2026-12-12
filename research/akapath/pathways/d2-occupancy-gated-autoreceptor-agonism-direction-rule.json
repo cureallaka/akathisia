@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "d2-occupancy-gated-autoreceptor-agonism-direction-rule",
+  "canonical_name": "Occupancy-gated direction rule for presynaptic D2 autoreceptor agonism",
+  "aliases": [
+    "state-contingent autoreceptor agonism",
+    "occupancy-conditional D2S agonism",
+    "postsynaptic-sparing autoreceptor dosing window",
+    "autoreceptor engagement window under partial blockade",
+    "presynaptic D2 autoreceptor agonism",
+    "talipexole presynaptic selectivity",
+    "preclamol mechanism",
+    "(-)-3-PPP presynaptic selectivity"
+  ],
+  "one_line": "State-gated routing rule for presynaptic D2 autoreceptor (D2S) agonism: the lever cuts dopamine firing, synthesis and release, which deepens the deficit under active postsynaptic D2 blockade (acute veto) but buffers D2 supersensitivity in tardive states and antipsychotic-deblockade windows; direction is adjudicated by occupancy state and dose window, not by the drug.",
+  "system": "dopaminergic",
+  "circuit_loci": [
+    "nigrostriatal_projection",
+    "dorsal_striatum",
+    "ventral_striatum_nacc",
+    "snc",
+    "vta",
+    "mesocortical_projection",
+    "prefrontal_dlpfc",
+    "striatopallidal_indirect"
+  ],
+  "targets": [
+    {
+      "symbol": "DRD2",
+      "name": "Dopamine receptor D2 (presynaptic D2S short-isoform autoreceptor pool)",
+      "kind": "receptor",
+      "direction": "partial_agonist",
+      "confidence": 0.85,
+      "note": "Selectivity for the presynaptic pool is dose- and receptor-reserve-dependent, not structural: D2S and D2L are the same protein differing only in splice insert."
+    },
+    {
+      "symbol": "TH",
+      "name": "Tyrosine hydroxylase",
+      "kind": "enzyme",
+      "direction": "enzyme_inhibitor",
+      "confidence": 0.7,
+      "note": "Autoreceptor-mediated reduction of TH Ser40 phosphorylation plus DOPA-dependent end-product feedback lower synthesis capacity."
+    },
+    {
+      "symbol": "KCNJ3",
+      "name": "GIRK1 (Kir3.1)",
+      "kind": "ion_channel",
+      "direction": "ion_channel_opener",
+      "confidence": 0.75,
+      "note": "Somatodendritic autoreceptor Gi/o beta-gamma opening of GIRK channels hyperpolarises dopamine neurons and slows firing."
+    },
+    {
+      "symbol": "KCNJ6",
+      "name": "GIRK2 (Kir3.2)",
+      "kind": "ion_channel",
+      "direction": "ion_channel_opener",
+      "confidence": 0.7,
+      "note": "GIRK2 co-assembles with GIRK1 in midbrain dopamine neurons; principal effector of autoreceptor-mediated firing inhibition."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Low-dose D2-family agonism at presynaptic D2S (short-isoform) autoreceptors: Gi/o-coupled inhibition of adenylyl cyclase, opening of somatodendritic GIRK (KCNJ3/KCNJ6) channels, reduced Ser40 phosphorylation of tyrosine hydroxylase via lowered PKA and DOPA-feedback tone, and reduced vesicular release probability at terminals. Selectivity over postsynaptic D2L is dose- and reserve-dependent, not structural.",
+    "cellular": "Dopamine neurons in SNc and VTA hyperpolarise and slow; terminal dopamine release per impulse falls; cytosolic TH capacity is throttled. With sustained agonism the autoreceptor brake itself desensitises (GRK/arrestin), fading the effect and creating a discontinuation rebound hazard.",
+    "circuit": "Reduced nigrostriatal and mesocortical dopamine delivery lowers drive on dorsal-striatal D1 direct-pathway MSNs and on prefrontal D1/D2 populations; in the dorsal striatum the reduced signal meets whatever postsynaptic D2 state is present - blockade-dominated (acute), supersensitive (tardive and deblockade windows) or remodelled (chronic) - and that state, not the lever, sets the sign of the circuit effect. In supersensitive states the dampened supply narrows the over-response propagating through the indirect pathway to GPe/STN output; in blockade-dominated states it simply deepens the deficit beneath the antagonist.",
+    "symptom": "In supersensitivity-dominant states the dampened supply narrows the over-response driving both the motor restlessness and the dysphoric urge, so both components can improve. In blockade-dominated states the same dampening deepens mesocortical hypodopaminergia and intensifies the subjective 'cannot tolerate being still' component while doing nothing postsynaptically - which is precisely the state the rule exists to detect and veto.",
+    "chain": [
+      "Assess or infer fractional postsynaptic D2 occupancy state",
+      "If occupancy is low or decaying (taper, fast-off agent, partial agonist), low-dose autoreceptor-preferring agonism engages terminal D2S receptors",
+      "Gi/o signalling lowers TH activity, vesicular release probability and impulse-dependent overflow",
+      "Phasic dopamine transients driving urge bursts shrink without added postsynaptic blockade",
+      "Motor restlessness amplitude falls while the subjective blockade-driver is left untouched",
+      "Low-dose autoreceptor-preferring D2 agonist occupies presynaptic D2S receptors (somatodendritic and terminal) before postsynaptic D2L.",
+      "Somatodendritic autoreceptor activation opens GIRK (KCNJ3/KCNJ6) channels, hyperpolarising and slowing nigrostriatal and mesocortical dopamine neuron firing.",
+      "Terminal autoreceptor activation reduces release probability and, via DOPA/TH Ser40 feedback, lowers tyrosine hydroxylase-dependent synthesis.",
+      "Effective presynaptic dopamine supply to dorsal striatum and prefrontal cortex falls within minutes to hours.",
+      "In supersensitivity-dominant states (tardive or deblockade windows) the reduced supply meets supersensitive postsynaptic D2 receptors with a smaller signal, buffering the over-response that drives restlessness.",
+      "In blockade-dominated states the same supply reduction deepens the functional deficit beneath the antagonist and worsens restlessness - the state the rule exists to detect and veto."
+    ],
+    "mode": "suppressive",
+    "acts_on_component": "motor",
+    "onset_estimate": "minutes to hours for the firing/GIRK arm; hours to days for the synthesis (TH) arm",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The autoreceptor-selective window may not exist under real-world human conditions: D2S and D2L are the same protein, so selectivity rests entirely on dose and receptor reserve rather than molecular specificity; chronic D2 blockade shifts the sensitivity of both receptor populations simultaneously; and in supersensitive striata expanded receptor reserve amplifies postsynaptic partial-agonist efficacy, collapsing the very window the rule depends on exactly where the lever is most wanted. No currently marketed agent has been shown to occupy the window reliably, every human trial of presynaptically selective agonists (preclamol, talipexole, low-dose apomorphine) targeted psychosis rather than akathisia, and sustained agonism desensitises the autoreceptor brake itself, adding a rebound hazard. The rule may therefore be an elegant routing structure around an effectively unavailable lever."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "Re-derivation after merging d2-autoreceptor-selective-agonism (status: merged) into this record. Chosen reading, stated for the record: the state-contingent direction rule is the canonical treatment of presynaptic D2 autoreceptor agonism, and this rating rates the rule's routing value, not the raw mechanism. The merged duplicate's acute verdict is preserved verbatim inside this rationale: under blockade-dominated acute akathisia the raw direction is -2, because autoreceptor agonism cuts firing (GIRK), synthesis (TH Ser40) and terminal release on top of postsynaptic D2 blockade - the same wrong direction as VMAT2 inhibition in acute - deepening mesocortical hypodopaminergia and the subjective component. The rule's acute output is therefore abstention, and its acute value is (a) vetoing a wrong-direction intervention and (b) identifying the single narrow legitimate window: postsynaptic-sparing autoreceptor-preferring dosing during a partial-agonist cross-taper, which is unproven. Rated +1 (routing/guard value, matching the corpus convention for abstention-heavy rules such as the VMAT2 hub and the presynaptic depletion safety corridor) rather than +2, because the vetoed error is rarely actionable with any marketed agent and no direct acute amelioration exists.",
+      "caveat": "Rating is the direction rule's routing value; the raw mechanism verdict under active blockade is -2 and is encoded as the rule's abstention output. The only acute-positive engagement is the postsynaptic-sparing window during a partial-agonist cross-taper, which is unproven.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "In supersensitivity-dominant tardive states the raw direction of presynaptic supply reduction is positive: the driver is supersensitive postsynaptic D2 receptors over-responding to normal dopamine, and cutting supply is the same logic that makes VMAT2 inhibition the only regulatory-grade tardive lever. The rule's tardive output is therefore a qualified engagement: it qualifies the autoreceptor lever as a second-line depletion option and gates it on two checks - receptor-reserve amplification (expanded reserve in supersensitive striatum raises postsynaptic partial-agonist efficacy and shrinks the autoreceptor-selective window exactly here) and the depletion safety corridor. Rated +2 rather than +3 because the lever is shallower, less titratable and shorter-lived than VMAT2 inhibition, has no tardive-akathisia-specific human evidence (the presynaptic-selectivity trials were in psychosis), and the rule's contribution is routing plus hazard-flagging rather than demonstrated amelioration. Not masking: supply reduction addresses the tardive driver rather than re-occupying D2.",
+      "caveat": "Engagement in tardive requires checking receptor-reserve amplification (receptor-reserve-amplified-partial-agonist-efficacy) and the depletion safety corridor; prefer VMAT2-directed depletion where available.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "The deblockade window is this rule's core positive use case and the reason withdrawal is rated above acute: on antipsychotic dose reduction or discontinuation the supersensitive receptor population meets normal dopamine, and reducing presynaptic supply across the window buffers the unmasking - the same direction that gives transient-vmat2-scaffolding-across-deblockade-window its high withdrawal rating. The rule's specific contributions are occupancy-gating the dose inside the autoreceptor-selective window (so postsynaptic spillover does not re-mask or destabilise), timing the lever to the window rather than to stable maintenance, and downward-shifting the window to account for post-blockade autoreceptor supersensitisation. Raised from +1 on re-derivation: the un-gated raw estimate undersold the window-specific value; it stays below the VMAT2 analogue because the lever is weaker and less selective and addresses none of the GABA-A, glutamatergic-rebound or noradrenergic components of the withdrawal syndrome.",
+      "caveat": "Applies to D2-antagonist withdrawal specifically; serotonergic, GABAergic and gabapentinoid withdrawal windows have no dopaminergic supply arm and are out of scope for this rule.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "Chronic akathisia is entrenchment - corticostriatal plasticity, PV-interneuron loss, neuroinflammation, HPA dysregulation and a sensitised insula-ACC interoceptive-salience network - and the lever is suppressive: it adds a presynaptic brake rather than restoring the system toward baseline. In subjective-dominant chronic cases, where the striatal driver has faded and salience-network gain sustains the torment, a dopaminergic supply lever predicts nothing. The rule's chronic value is the routing decision itself: qualify the lever only for motor-substrate-dominant chronic cases, cap expectations at symptomatic relief, and flag that sustained agonism installs its own autoreceptor desensitisation with discontinuation rebound. Rated +1 with masking_only true accordingly.",
+      "masking_only": true,
+      "caveat": "Motor-substrate-dominant chronic cases only (see chronic-akathisia-depletion-component-decoupling); subjective-dominant cases are predicted nonresponders."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Apomorphine (low-dose, autoreceptor-preferring)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "bbb_penetration": "good",
+      "notes": "Marketed for Parkinsonian off-epochs; the akathisia application is hypothetical and the selectivity window is dose- and timing-critical (descriptive only)."
+    },
+    {
+      "name": "Talipexole (B-HT 920)",
+      "kind": "small_molecule_drug",
+      "availability": "research_chemical_unapproved",
+      "bbb_penetration": "good",
+      "notes": "Autoreceptor-preferring profile characterised in animal pharmacology; not marketed."
+    },
+    {
+      "name": "Apomorphine (autoreceptor-probe / presynaptic-selective low dose)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "route": "subcutaneous",
+      "bbb_penetration": "good",
+      "typical_dose_note": "Descriptive only: the human autoreceptor-probe literature (growth-hormone-response challenge) uses sub-milligram subcutaneous doses, roughly an order of magnitude below anti-parkinsonian bolus dosing; presynaptic-selectivity claims rest on this dose separation.",
+      "selectivity_note": "Non-selective short-acting D1/D2 agonist; autoreceptor selectivity is purely dose- and time-dependent, with postsynaptic spillover at higher doses.",
+      "half_life": "approximately 30-60 minutes subcutaneous",
+      "notes": "The only clinically available agent that has actually been used to probe the human autoreceptor window; emetic and hypotensive at higher doses, and its akathisia relevance is entirely inferential."
+    },
+    {
+      "name": "Preclamol ((-)-3-PPP)",
+      "kind": "small_molecule_drug",
+      "availability": "research_chemical_unapproved",
+      "bbb_penetration": "good",
+      "selectivity_note": "Prototypical presynaptically selective D2 agonist of the 1980s selectivity programme; trialled in psychosis, never in akathisia.",
+      "notes": "Development abandoned; no current supply or regulatory status."
+    },
+    {
+      "name": "Terguride",
+      "kind": "small_molecule_drug",
+      "availability": "research_chemical_unapproved",
+      "bbb_penetration": "good",
+      "selectivity_note": "D2 partial agonist with a presynaptic-preferring profile at low doses; studied for hyperprolactinaemia and pulmonary hypertension, never for akathisia.",
+      "notes": "Partial agonism makes it the closest available chemotype to the rule's postsynaptic-sparing framing, but no akathisia data exist."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Low-dose apomorphine preferentially activates D2 autoreceptors before postsynaptic receptors in vivo, and presynaptic D2 occupancy by antagonists occludes autoreceptor agonist effects - jointly implying the sign of the intervention depends on occupancy state.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "acute"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from D2 autoreceptor pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.833Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "Autoreceptor-preferring compounds such as B-HT 920 reduce dopamine release at doses below those affecting postsynaptic measures in animal preparations.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "animal pharmacology literature (recalled, PMID unverified)",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.833Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "36522124",
+          "title": "Acetaminophen improves tardive akathisia induced by dopamine D2 receptor antagonists.",
+          "year": 2023,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.67, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Acetaminophen improves tardive akathisia induced by dopamine D2 receptor antagonists.",
+            "title_similarity": null,
+            "cosine": 0.6689,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Small double-blind human studies of the presynaptically selective D2 agonist preclamol ((-)-3-PPP) in psychosis established that autoreceptor-preferring dosing is tolerable and produces non-stimulant, hypodopaminergic-direction effects; antipsychotic efficacy was weak and inconsistent, which supports the existence of a dosing window while capping the lever's therapeutic depth.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "direction": "mixed",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Double-blind trial of preclamol ((-)-3-PPP) in schizophrenia",
+          "year": 1992,
+          "source_note": "recalled human psychopharmacology literature (Tamminga-group era trials); PMID not confidently recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.833Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "8996185",
+          "title": "Neurochemical characteristics of amisulpride, an atypical dopamine D2/D3 receptor antagonist with both presynaptic and limbic selectivity.",
+          "year": 1997,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.71, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Neurochemical characteristics of amisulpride, an atypical dopamine D2/D3 receptor antagonist with both presynaptic and limbic selectivity.",
+            "title_similarity": null,
+            "cosine": 0.7139,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "animal_adjacent",
+      "claim": "Single-unit and neurochemical studies show low-dose apomorphine and (-)-3-PPP inhibit substantia nigra/VTA dopamine neuron firing and dopamine release via somatodendritic and terminal autoreceptors at doses below those activating postsynaptic receptors, establishing the dose-dependent autoreceptor selectivity window the rule depends on.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Low-dose apomorphine inhibition of dopamine neuron firing via somatodendritic autoreceptors",
+          "source_note": "classic electrophysiology and neurochemistry literature (Aghajanian/Bunney/Carlsson era); PMID not confidently recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.833Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "1582449",
+          "title": "Chronic treatment with DAU 6215, a new 5-HT3 receptor antagonist, causes a selective decrease in the number of spontaneously active dopaminergic neurons in the rat ventral tegmental area.",
+          "year": 1992,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.71, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "rejected",
+            "checked_at": "2026-09-19T13:31:09.816Z",
+            "actual_title": "Chronic treatment with DAU 6215, a new 5-HT3 receptor antagonist, causes a selective decrease in the number of spontaneously active dopaminergic neurons in the rat ventral tegmental area.",
+            "title_similarity": null,
+            "cosine": 0.7104,
+            "retrieved_by": "akagrid-lit-index",
+            "adjudicated_by": "model:claude-consensus-2026-09-24",
+            "adjudicated_at": "2026-09-24",
+            "adjudication": "ON_TOPIC_NOT_SUPPORTING"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "The sign of presynaptic supply reduction for akathisia flips with postsynaptic D2 occupancy state - negative under active blockade, positive under supersensitivity - the state-contingent logic this rule encodes, by direct analogy to the VMAT2 evidence base in tardive syndromes.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": []
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Chronic D2 antagonist exposure alters presynaptic autoreceptor responsiveness (the post-blockade autoreceptor clamp), so the autoreceptor-selective dose window is itself state-dependent and must be re-located after chronic exposure rather than assumed stable.",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Altered presynaptic autoreceptor sensitivity after chronic neuroleptic exposure",
+          "source_note": "mechanistic inference aligned with the corpus record post-blockade-autoreceptor-supersensitivity-clamp; PMID not confidently recalled",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.833Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Loss of autoreceptor selectivity at higher doses produces postsynaptic agonism with psychiatric activation or psychotic exacerbation.",
+      "severity": "high",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "mitigation": "Strict low-dose ceiling and occupancy-state verification before any use."
+    },
+    {
+      "risk": "Repeated dosing desensitises autoreceptors, collapsing the therapeutic window and risking rebound overshoot.",
+      "severity": "moderate"
+    },
+    {
+      "risk": "Presynaptic damping during active taper could deepen hypodopaminergic dysphoria and slow renormalisation.",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal"
+      ]
+    },
+    {
+      "risk": "Under active postsynaptic D2 blockade, presynaptic supply reduction deepens the functional dopamine deficit and worsens acute akathisia - the exact error the rule vetoes.",
+      "severity": "high",
+      "phenotypes": [
+        "acute"
+      ],
+      "mitigation": "Abstain whenever blockade-dominated occupancy is established; the rule's acute output is abstention."
+    },
+    {
+      "risk": "Postsynaptic spillover above the autoreceptor window re-masks tardive signs or produces psychiatric activation and destabilisation.",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Dose titration against GH/prolactin and behavioural probes; stop at first postsynaptic signs."
+    },
+    {
+      "risk": "Receptor-reserve expansion in supersensitive striata amplifies partial-agonist postsynaptic efficacy, collapsing presynaptic selectivity precisely where the lever is most wanted.",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "mitigation": "Check the reserve-amplification caveat before engaging in tardive; prefer VMAT2-directed depletion."
+    },
+    {
+      "risk": "Sustained autoreceptor agonism desensitises the brake (GRK/arrestin), producing brake fade and discontinuation rebound.",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Time-limit exposure to the deblockade window; taper the agonist itself."
+    },
+    {
+      "risk": "Apomorphine-class adverse effects: nausea, hypotension, sedation; antiemetic co-prescription needed for tolerability.",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "note": "Pharmacology-level, not phenotype-specific."
+    }
+  ],
+  "biomarkers": [
+    "Predicted postsynaptic D2 occupancy from dose and affinity modelling",
+    "[11C]PHNO or [18F]fallypride occupancy estimate",
+    "Prolactin as D2-tone surrogate",
+    "FDOPA-PET turnover index",
+    "Apomorphine growth-hormone response as autoreceptor sensitivity readout",
+    "Apomorphine-evoked growth hormone response (autoreceptor probe dose-response curve; locates the selective window)",
+    "Plasma homovanillic acid (HVA) as dopamine-turnover readout - expected fall within hours of autoreceptor-preferring dosing",
+    "Eye-blink rate (D2-family index)",
+    "[11C]raclopride binding-potential shift (acute BPND rise signals reduced endogenous dopamine competition at D2)",
+    "[18F]DOPA PET Ki (synthesis-capacity arm)",
+    "Serum prolactin (non-specific D2-agonism readout via the tuberoinfundibular arm)"
+  ],
+  "testable_predictions": [
+    "In a partial-occupancy state (fast-off antipsychotic at trough), low-dose apomorphine should reduce evoked urge episodes without prolactin rise or subjective worsening, whereas the identical dose under high occupancy should worsen restlessness",
+    "The beneficial band should sit below roughly 50-60% predicted postsynaptic occupancy",
+    "Blunted apomorphine growth-hormone response after several days of dosing should predict loss of autoreceptor-selective effect",
+    "In blockade-dominated acute akathisia, autoreceptor-preferring low-dose apomorphine worsens BARS subjective-distress scores within 1-2 hours (the veto prediction).",
+    "During antipsychotic taper, a time-limited autoreceptor-preferring agonist reduces taper-emergent restlessness versus placebo with an inverted-U dose-response, with postsynaptic spillover (re-masking or stimulation) above the window.",
+    "The autoreceptor-selective dose window shifts downward after chronic D2 blockade: the apomorphine GH-response ED50 is lower post-exposure than pre-exposure within the same subject.",
+    "In supersensitive striatum, receptor-reserve expansion raises partial-agonist postsynaptic efficacy, measurable as reduced discriminability between autoreceptor-selective and postsynaptic doses on raclopride-displacement imaging.",
+    "Plasma HVA falls within 2-4 hours of autoreceptor-preferring dosing, preceding any behavioural effect."
+  ],
+  "open_questions": [
+    "Whether any clinically available agonist retains a usable autoreceptor selectivity window in humans",
+    "Behaviour of the rule under partial-agonist antipsychotics that occupy autoreceptors themselves",
+    "Minimum occupancy decay rate at which the tardive/withdrawal branch becomes usable",
+    "Does any currently marketed agent reliably occupy the human autoreceptor-selective window, or is the lever effectively unavailable?",
+    "How do chronic D2 blockade, partial-agonist maintenance and vesicular depletion each shift the human autoreceptor dose-response?",
+    "Can the lever be windowed to the deblockade period without postsynaptic spillover, and at what occupancy threshold does the window open?",
+    "Does autoreceptor desensitisation under sustained agonism create a discontinuation rebound analogous to the other brake-fade guard rails?"
+  ],
+  "differential_notes": "Acute (+1) is a routing rating, not a mechanism rating: the raw blockade-state verdict is negative (-2, carried from the merged duplicate) because presynaptic supply reduction on top of postsynaptic blockade deepens the deficit - the rule's acute output is therefore abstention, worth +1 for preventing a wrong-direction intervention and for the narrow cross-taper window it identifies. Tardive (+2) reflects the rule qualifying a second-line supply-reduction lever for supersensitivity-dominant states while flagging the reserve-amplification hazard; no tardive-akathisia evidence exists for the lever itself. Withdrawal (+2, raised from +1 on re-derivation) is where the rule has its clearest positive use: the deblockade window is exactly the state in which supply reduction is mechanistically right (same direction as VMAT2 scaffolding), and the rule adds dose-window discipline to a weaker lever. Chronic (+1, masking_only) keeps the lever suppressive and routed only to motor-substrate-dominant cases. The ratings differ because the D2 occupancy state - the rule's gating variable - differs by phenotype, and the rule's value is the gating itself.",
+  "interactions": [
+    {
+      "slug": "d2-autoreceptor-selective-agonism",
+      "type": "downstream_of",
+      "note": "The static mechanism record carries the unconditional pharmacology; this record supplies the occupancy gate that reconciles its divergent historical ratings.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "prerequisite_for",
+      "note": "Challenge phenotyping estimates the occupancy state that gates the rule.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "shares_target",
+      "note": "Same occupancy bookkeeping governs both causative-agent dosing and any autoreceptor experiment.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "transient-vmat2-scaffolding-across-deblockade-window",
+      "type": "compensates_for",
+      "note": "Alternative, heavier smoothing lever across the same deblockade window.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "tonic-phasic-dopamine-release-preferential-trimming",
+      "type": "same_final_common_path",
+      "note": "Both approaches trim phasic overflow preferentially.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-partial-agonist-emergent-akathisia",
+      "type": "opposes_in_phenotype",
+      "note": "Partial-agonist-installed functional antagonism occupies autoreceptors and closes the window this rule depends on.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "d2-autoreceptor-selective-agonism",
+      "type": "redundant_with",
+      "note": "Merged duplicate (status: merged). Its occupancy-conditional acute verdict (-2 under blockade) is carried into this record's acute rationale; this record is the single canonical treatment of presynaptic D2 autoreceptor agonism.",
+      "confidence": 1
+    },
+    {
+      "slug": "vmat2",
+      "type": "same_final_common_path",
+      "note": "Both are presynaptic supply-direction levers converging on effective dopamine tone; VMAT2 depletion is deeper and titratable, the autoreceptor lever shallower and window-limited.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "transient-vmat2-scaffolding-across-deblockade-window",
+      "type": "same_final_common_path",
+      "note": "The autoreceptor lever is a weaker candidate for the same deblockade-scaffold role; this rule gates when it could substitute.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "receptor-reserve-amplified-partial-agonist-efficacy",
+      "type": "shares_target",
+      "note": "Reserve expansion in supersensitive states raises postsynaptic partial-agonist efficacy and shrinks the autoreceptor-selective window - a mandatory check before engaging the lever in tardive.",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "post-blockade-autoreceptor-supersensitivity-clamp",
+      "type": "shares_target",
+      "note": "Chronic blockade sensitises the presynaptic autoreceptor population itself, shifting the selective dose window downward after withdrawal - the rule's window is state-dependent on both sides of the synapse.",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-occupancy-window-dose-individualisation",
+      "type": "prerequisite_for",
+      "note": "Occupancy estimation is prerequisite to gating the autoreceptor window; without an occupancy estimate the rule cannot adjudicate direction.",
+      "confidence": 0.8
+    },
+    {
+      "slug": "presynaptic-compensatory-overdrive-under-chronic-d2-blockade",
+      "type": "opposes_in_phenotype",
+      "note": "The compensatory presynaptic overdrive built under chronic blockade is what autoreceptor agonism would counter - but engaging it while blockade persists deepens the deficit; the rule vetoes this combination in acute.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "d2-partial-agonism-low-efficacy",
+      "type": "shares_target",
+      "note": "Under partial-agonist maintenance, endogenous-DA competition is reduced and the autoreceptor engagement calculus changes; the rule must be re-evaluated in that state.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "depletion-partial-agonist-occupancy-interaction",
+      "type": "shares_target",
+      "note": "Vesicular depletion plus partial-agonist maintenance removes endogenous full-agonist competition, altering both autoreceptor and postsynaptic occupancy - a three-way interaction the rule does not yet quantify.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "chronic-akathisia-depletion-component-decoupling",
+      "type": "downstream_of",
+      "note": "In chronic akathisia the rule routes the lever only to motor-substrate-dominant cases; subjective-dominant cases are predicted nonresponders.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "catecholamine-supply-enlargement-supersensitivity-guard-rail",
+      "type": "opposes_in_phenotype",
+      "note": "Complementary fences on opposite directions of the presynaptic supply axis: this rule fences supply reduction under blockade; the supply-enlargement guard rail fences supply enlargement under supersensitivity.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "presynaptic-depletion-safety-corridor",
+      "type": "same_final_common_path",
+      "note": "If engaged, the autoreceptor lever must operate inside the depletion safety corridor (floors, ceilings and exit rules).",
+      "phenotypes": [
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-sensitivity-challenge-stratification",
+      "type": "downstream_of",
+      "note": "The apomorphine GH/eye-blink challenge is the empirical instrument for locating the autoreceptor window and the D2 sensitivity state before routing.",
+      "confidence": 0.7
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-27T08:20:23.428Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p10",
+    "domain": "fix-contested-0._7ae6y-4",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-29T01:36:16.666Z",
+    "revision": 4,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p13:fix-contested-3._kgc9w-4",
+      "norm_20260828064223._h0g9i",
+      "run_20260826100454._pkxis_p17:fix-contested-8._pf5uz-5",
+      "norm_20260829013616._c7qxc",
+      "overnight-alias-adjudication"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_d2_occupancy_gated_autoreceptor_agonism_direction_rule",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.43,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 14.9,
+    "translational_readiness": 0.7,
+    "discovery_value": 14.1,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+1 T+2 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+2 W+2 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.43 evid=0.05(mechanistic_inference) contra=0 => composite=14.9 translational=0.7 discovery=14.1"
+  },
+  "review_notes": [
+    "[run_20260827185451._6m4yk] This record resolves a real contradiction between d2-autoreceptor-agonism-presynaptic and d2-autoreceptor-selective-agonism; both parent records should be annotated to point to it as the canonical direction rule.",
+    "[run_20260828011223._kgc9w] CONTRADICTION (medium): Two records describe presynaptic D2 autoreceptor agonism; d2-occupancy-gated-autoreceptor-agonism-direction-rule explicitly exists to reconcile 'the divergent acute ratings of the duplicate autoreceptor records', meaning at least two records carry conflicting acute ratings for one mechanism, and the reconciling record is currently a third parallel record rather than the canonical one. -> Mark d2-autoreceptor-selective-agonism status 'merged' into d2-occupancy-gated-autoreceptor-agonism-direction-rule, carrying its occupancy-conditional acute rating into the canonical record's rationale.",
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[cite-backfill] 3 human-tier claim(s) searched against PubMed with no defensible title match (3 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)",
+    "[run_20260828063308._pf5uz] Targets array contains literal duplicates (DRD2, TH, KCNJ3 twice).",
+    "[run_20260828063308._pf5uz] CONTRADICTION (low): Targets array contains literal duplicates (DRD2, TH, KCNJ3 appear twice). Minor data error but it will inflate heteromer/overlap detection and scoring weights that use target multiplicity. -> Deduplicate the targets array.",
+    "[run_20260829013538._dubpc] Deduplicate DRD2 in the targets array; the record correctly absorbs the retired `d2-autoreceptor-selective-agonism` — confirm the retired record's ratings are not double-counted anywhere.",
+    "[run_20260829013538._dubpc] CONTRADICTION (low): Target-list hygiene errors: `a2a-d2-heteromer-allosteric-targeting` lists ADORA2A and DRD2 twice each; `d2-occupancy-gated-autoreceptor-agonism-direction-rule` lists DRD2 twice; `coq10-electron-leak-reduction` lists coenzyme Q10 under three spellings plus a generic electron-transport-chain entry. -> Deduplicate the target arrays and normalise the CoQ10 spellings to one canonical term.",
+    "[overnight] removed colliding alias(es): D2S-selective agonism, low-dose apomorphine strategy, autoreceptor-preferring dopamine agonism, dopamine autoreceptor activation, D2 autoreceptor stimulation, B-HT 920 mechanism - alias-key uniqueness gate in npm run check; adjudicated unattended, rationale in runs/OVERNIGHT-REPORT.md",
+    "[genfix_20260829180601] CONTRADICTION #10 fixed-as-inconsistency (verified already repaired): targets array confirmed deduplicated - DRD2, TH, KCNJ3 and KCNJ6 each appear exactly once; the literal duplicates flagged by run_20260828063308 and run_20260829013538 were removed by the norm_20260829013616 normalisation pass. No further changes made here.",
+    "[run_20260829182601._tev6d] contest cleared: not re-flagged by latest review",
+    "[akagrid backfill] attached PMID 36522124 to evidence[1] (animal_adjacent, cosine 0.67) - pending promotion to verified; top-3 candidates: 36522124, 2906947, 32922732",
+    "[akagrid backfill] attached PMID 8996185 to evidence[2] (rct_human_adjacent, cosine 0.71) - pending promotion to verified; top-3 candidates: 8996185, 3858802, 2872945",
+    "[akagrid backfill] attached PMID 1582449 to evidence[3] (animal_adjacent, cosine 0.71) - pending promotion to verified; top-3 candidates: 1582449, 3858802, 20229306"
+  ],
+  "contraindications": [
+    "Active postsynaptic D2 blockade (blockade-dominated acute state) - the rule's primary veto",
+    "Concurrent monoamine oxidase inhibitors (apomorphine-class)",
+    "Severe cardiovascular instability or symptomatic hypotension (apomorphine-class)"
+  ]
+}

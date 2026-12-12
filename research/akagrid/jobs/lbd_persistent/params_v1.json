@@ -1,0 +1,54 @@
+{
+  "schema": "akagrid/lbd-params/v1",
+  "id": "lbd_params_v1",
+  "registered_for": "runs/HANDOFF-2026-09-25.md T2",
+  "corpus": {
+    "path": "out/lit/pubmed-2026-09-25-persistence/corpus.jsonl",
+    "tags": "out/lit/pubmed-2026-09-25-persistence/tags.json",
+    "registration": "jobs/lbd_persistent/queries_v1.json",
+    "note": "the whole fetched persistence corpus (T1 run 20260928T060013Z) is the background for every contrast"
+  },
+  "a_sets": {
+    "persistence_regex": "withdraw|discontinu|persist|chronic|tardive|protracted|after stopping|post-?withdrawal",
+    "regex_flags": "case-insensitive, searched in title + ' ' + abstract",
+    "A_strict": "records tagged Q1 whose title/abstract matches persistence_regex",
+    "A_broad": "A_strict union records tagged Q2, Q3 or Q4",
+    "report": "every result below is computed and reported for both A-sets"
+  },
+  "families": {
+    "chemicals_and_drugs": "a MeSH descriptor name that appears with a D-prefixed UI as NameOfSubstance in the ChemicalList of at least one PubmedArticle of the corpus (cached efetch XML; out/cache/eutils)",
+    "phenomena_and_processes": "NOT COMPUTED: no MeSH tree numbers are reachable from the corpus or the allowed hosts (brief correction BC-3)",
+    "b_families": ["chemicals_and_drugs"],
+    "c_families": ["chemicals_and_drugs"]
+  },
+  "exclusions": {
+    "by_construction": "check tags, geographic descriptors and publication types are not D-family and so never enter B or C",
+    "a_defining_descriptors": ["Akathisia, Drug-Induced", "Psychomotor Agitation", "Tardive Dyskinesia",
+                               "Restless Legs Syndrome", "Substance Withdrawal Syndrome"]
+  },
+  "b_terms": {
+    "min_support_a_docs": 5,
+    "association": "log-odds ratio with Haldane correction (+0.5 in every cell) of the 2x2 table: A-set docs vs corpus docs not in the A-set, indexed with B vs not",
+    "se": "sqrt(1/(a+.5) + 1/(b+.5) + 1/(c+.5) + 1/(d+.5))",
+    "keep_if": "LOR - 1.96 * SE > 0"
+  },
+  "c_terms": {
+    "family": "chemicals_and_drugs",
+    "not_in": "the kept B-terms of the same A-set, and the a_defining_descriptors",
+    "b_c_min_support_docs": 5,
+    "b_c_support_counted_over": "the whole corpus",
+    "min_kept_b_paths": 2,
+    "max_a_strict_cooccurrence_docs": 2,
+    "novelty_is_always_against": "A_strict (for both A-sets, as the brief states)"
+  },
+  "output": {
+    "per_c": "B-paths (B, A-B support, LOR and 95% interval, B-C support, up to 5 PMIDs per link), A_strict-C and A_broad-C co-occurrence counts",
+    "pmid_pick": "up to 5 PMIDs per link, highest PMID first (most recent), deterministic",
+    "approval_status": "not asserted (MeSH does not say; akafp's repurposing ledger holds it)",
+    "sort": "C-term, then B-term, alphabetically (Python str sort on the descriptor name); no score, no ranking, never called evidence",
+    "candidates_md": "for each A-set: every C-term with >= 3 B-paths in full (paths and PMIDs); C-terms with exactly 2 B-paths in a compact table without PMIDs; scores.json holds all counts",
+    "timestamps": "none; generated files carry the producing commit sha only"
+  },
+  "stop_the_line": "If no C-term has >= 3 B-paths meeting the support thresholds under A_broad, the method yields nothing at this corpus size: record STOP and end the approach.",
+  "verdict_values": ["STOP", "CONTINUE"]
+}

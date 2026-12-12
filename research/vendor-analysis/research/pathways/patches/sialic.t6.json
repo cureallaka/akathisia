@@ -1,0 +1,334 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_endotoxemia",
+   "label": "Endotoxemia / sepsis-associated liver dysfunction & hypotension",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0018591",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Post-treatment IV sialic acid in rat cecal-ligation-and-puncture/endotoxemia blunted the hypotensive response (~6 h) and reduced liver dysfunction. Single animal study; mechanism (possibly anti-inflammatory/glycocalyx-protective) not fully defined."
+  },
+  {
+   "id": "pn_ethanol",
+   "label": "Ethanol intoxication (behavioral decrements)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Direct compound-level data: sialic acid pretreatment attenuated ethanol-induced decrements in locomotion, nose-poke exploration and anxiety-like behavior, but NOT ethanol-induced hypothermia. First compound-specific (not polySia/ganglioside-only) Neu5Ac behavioral/anxiolytic signal in the graph."
+  },
+  {
+   "id": "pn_fas",
+   "label": "Fas (CD95) death receptor (sialoglycan-modulated)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P25445",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Terminal sialoglycans on human T-cell surface death receptors attenuate Fas-pathway signaling; desialylation sensitizes to Fas-mediated death. Cell-surface sialylation mechanism analogous to the SLC3A2/VGIC surface-glycan edges."
+  },
+  {
+   "id": "pn_tcell_apoptosis",
+   "label": "T-cell Fas-mediated apoptosis",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0070231",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Sialoglycan capping dampens extrinsic (Fas/CD95) apoptosis in human T cells, promoting survival; relevant to immune homeostasis and the broader immune-tolerance/cancer-escape branch."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p49",
+   "source": "n_neu5ac",
+   "target": "pn_endotoxemia",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "effect",
+    "value": "hypotension blunted ~6 h; reduced liver dysfunction",
+    "unit": null,
+    "assay": "rat CLP/endotoxemia, post-treatment IV",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute endotoxemia/sepsis; post-insult administration",
+    "route": "parenteral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "cecal ligation and puncture / endotoxemia",
+    "citations": [
+     {
+      "id": "PMID:19060786",
+      "title": "Sialic acid reduces acute endotoxemia-induced liver dysfunction in the rat",
+      "year": 2009
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct Neu5Ac therapeutic effect; single study, mechanism not fully resolved."
+  },
+  {
+   "id": "p50",
+   "source": "n_neu5ac",
+   "target": "pn_ethanol",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "effect",
+    "value": "attenuated locomotion/exploration/anxiety decrements; hypothermia unaffected",
+    "unit": null,
+    "assay": "rodent ethanol-challenge behavior",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "body temperature (no effect)",
+    "note": "dissociates behavioral from thermoregulatory intoxication"
+   },
+   "condition": {
+    "applies_when": "sialic acid pretreatment before ethanol",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "ethanol intoxication behavioral battery",
+    "citations": [
+     {
+      "id": "PMID:1672567",
+      "title": "Ganglioside or sialic acid attenuates ethanol-induced decrements in locomotion, nose-poke exploration, and anxiety, but not body temperature",
+      "year": 1991
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific Neu5Ac behavioral/anxiolytic data; consistent in direction with dietary anti-stress edge p36."
+  },
+  {
+   "id": "p51",
+   "source": "n_neu5ac",
+   "target": "pn_fas",
+   "type": "substrate_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "terminal sialoglycans on human T-cell death receptors",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "sialyltransferases",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "primary human T cells / cell culture",
+    "citations": [
+     {
+      "id": "PMID:41391766",
+      "title": "Sialoglycans on human T cells attenuate death programs executed through the Fas pathway",
+      "year": 2026
+     },
+     {
+      "id": "PMID:41000944",
+      "title": "Sialoglycans on human T cells attenuate death programs executed through the Fas pathway",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Published J Biol Chem 2026 (PMID:41391766) with bioRxiv 2025 preprint (PMID:41000944) of the same work."
+  },
+  {
+   "id": "p52",
+   "source": "pn_fas",
+   "target": "pn_tcell_apoptosis",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "receptor sialylation present",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "primary human T cells",
+    "citations": [
+     {
+      "id": "PMID:41391766",
+      "title": "Sialoglycans on human T cells attenuate death programs executed through the Fas pathway",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sialylation attenuates Fas apoptosis → T-cell survival; desialylation sensitizes."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p23",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "PSA-NCAM Colocalized With Cholecystokinin-Expressing Cells in the Hippocampus Is Involved in Mediating Antidepressant Efficacy",
+     "year": 2020
+    }
+   ],
+   "to": [
+    {
+     "id": null,
+     "title": "PSA-NCAM Colocalized With Cholecystokinin-Expressing Cells in the Hippocampus Is Involved in Mediating Antidepressant Efficacy",
+     "year": 2020
+    },
+    {
+     "id": "PMID:41269990",
+     "title": "Chronic social defeat stress impairs polysialic acid levels in the hippocampus of mice",
+     "year": 2025
+    }
+   ],
+   "reason": "Adds corroborating in vivo evidence that a depression-relevant stressor (chronic social defeat) lowers hippocampal polysialic acid, reinforcing the polySia-NCAM → mood branch. Does not change the edge's sign or grade (remains E3).",
+   "citations": [
+    {
+     "id": "PMID:41269990",
+     "title": "Chronic social defeat stress impairs polysialic acid levels in the hippocampus of mice",
+     "year": 2025
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:19060786",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct sialic acid administration in vivo (E3): post-treatment reduced endotoxemia-induced liver dysfunction and blunted hypotension in rats. New edge p49 to new node pn_endotoxemia (minor)."
+  },
+  {
+   "pmid": "PMID:1672567",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct sialic acid (not just ganglioside) in vivo (E3): attenuated ethanol-induced decrements in locomotion, exploration and anxiety but not hypothermia. First compound-specific Neu5Ac behavioral/anxiolytic signal; edge p50 to new node pn_ethanol (minor)."
+  },
+  {
+   "pmid": "PMID:41269990",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Animal (E3): chronic social defeat stress lowers hippocampal polysialic acid, corroborating the polySia-NCAM → mood/depression branch. Added as a citation to existing edge p23 rather than a new structure."
+  },
+  {
+   "pmid": "PMID:30931934",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Chicken hypothalamic fasting proteomics; sialic acid synthase appears only as one of many differentially abundant enzymes. No administration or action of Neu5Ac; does not transfer."
+  },
+  {
+   "pmid": "PMID:41082181",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative review of GNE myopathy. Reviews are not primary evidence, and the GNE-hyposialylation → muscle degeneration mechanism is already in the graph."
+  },
+  {
+   "pmid": "PMID:20555393",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Structural characterization of a Streptococcus suis capsular polysaccharide that contains Neu5Ac. Describes bacterial glycan composition, not a host-directed Neu5Ac mechanism; does not transfer."
+  },
+  {
+   "pmid": "PMID:17716880",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Total sialic acid measured only as an acute-phase/oxidative biomarker rising with acetaminophen toxicity; the tested agent is L-carnitine. Sialic acid is an outcome marker, not the acting compound."
+  },
+  {
+   "pmid": "PMID:41000944",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "bioRxiv preprint (E4) of the Fas-pathway work; sialoglycans on human T cells attenuate Fas-mediated apoptosis. Used as the preprint citation alongside the published version (edges p51/p52)."
+  },
+  {
+   "pmid": "PMID:37287562",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Small human OCD study measuring serum sialic acid as an antioxidant biomarker of oxidative metabolism. Observational biomarker association, no Neu5Ac administration or mechanism; does not establish an edge."
+  },
+  {
+   "pmid": "PMID:38093366",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "RCT of NeuroEPO plus in Alzheimer's; sialic acid is mentioned only as a structural property governing EPO half-life. The tested agent is a recombinant EPO variant, not Neu5Ac; does not transfer."
+  },
+  {
+   "pmid": "PMID:20486931",
+   "used": false,
+   "access": "title_only",
+   "reason": "Medicinal-chemistry study of plasma stability of sialic acid-derived α/δ-peptide mimetics. Synthetic peptide chemistry, not a biopharmacological action of Neu5Ac; does not transfer."
+  },
+  {
+   "pmid": "PMID:32123198",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Descriptive profiling of sialylated N-glycans during Toxoplasma infection. Observational glycomics, no Neu5Ac intervention or defined mechanism; nothing to add."
+  },
+  {
+   "pmid": "PMID:41391766",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Published J Biol Chem version (E4): sialoglycans on human T cells attenuate Fas-pathway death programs. New nodes pn_fas/pn_tcell_apoptosis and edges p51 (Neu5Ac → Fas sialylation) and p52 (Fas → apoptosis, upstream_inhibits)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

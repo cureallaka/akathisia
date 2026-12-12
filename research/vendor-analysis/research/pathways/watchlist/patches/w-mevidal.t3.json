@@ -1,0 +1,287 @@
+{
+ "patch_version": "1.0",
+ "compound": "Mevidalen",
+ "add_nodes": [
+  {
+   "id": "pn_sensor_daily_life",
+   "label": "Wrist-sensor-derived daily-life measurements: endpoint identities unresolved",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Represents the treatment-sensitive digital measurements reported in the 70-participant PRESENCE substudy, not a new anatomical mechanism. The retrieved abstract does not identify individual measurements or their directions; therefore this node is not equated with improved gait, reduced tremor, reduced bradykinesia, or reduced daytime sleep. Exact participant overlap with the previously cited digital substudies was not established.[112]"
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p17",
+   "source": "active_parent",
+   "target": "drd1",
+   "type": "pam",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Patient-derived mutant DRD1 variants tested in live-cell functional-rescue assays; exact substitutions and orthosteric co-treatment conditions were not recovered",
+    "route": "in vitro",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "Human DRD1 variants; assay host cell type not recovered",
+    "system": "Live-cell biosensor assays of patient-derived receptor variants; not established to be patient-derived cells",
+    "citations": [
+     {
+      "id": "PMID:41966088",
+      "title": "DRD1-driven infantile dystonia: towards a mechanism-informed framework for GPCR receptoropathies",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.9,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "The independently retrieved abstract explicitly reports that mevidalen substantially improved signaling in patient-derived DRD1 mutants. This extends the existing PAM relationship to a disease-associated mutant context, rather than identifying a new molecular target. The accessible text does not establish exact responsive variants, concentration, rescue magnitude, normalization to wild type, specific biosensor/transducer, or restoration of receptor expression or trafficking. Infantile DRD1-related dystonia is a preclinical therapeutic hypothesis, not a demonstrated mevidalen indication. The clinical improvements in two individuals followed levodopa/carbidopa, not mevidalen; those outcomes must not be transferred to this edge.[73]"
+  },
+  {
+   "id": "p18",
+   "source": "mevidalen",
+   "target": "pn_sensor_daily_life",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "The 70-participant wrist-worn multi-sensor substudy within PRESENCE; digital treatment effects detected at week 6 and persisting to week 12",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "Human",
+    "system": "Digital-measurement substudy nested within the randomized placebo-controlled PRESENCE trial",
+    "citations": [
+     {
+      "id": "PMID:36905719",
+      "title": "Wrist-worn sensor-based measurements for drug effect detection with small samples in people with Lewy Body Dementia",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.65,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "The parent trial compared placebo with 10, 30, and 75 mg study arms, but the retrieved abstract does not attribute the digital result to specific doses. It reports significant digital effects in 70 of 344 participants at weeks 6 and 12, while MDS-UPDRS Parts I–III total and ADCS-CGIC treatment effects were not significant within this small substudy. Sign 0 means that endpoint-specific direction was not recoverable, not that the study found no effect. E1 reflects randomized provenance, not confirmatory endpoint status or high certainty. Effect sizes, individual measures, multiplicity handling, and prespecification were not recovered. This is another analysis of PRESENCE, not an independent replication; no sample sizes are pooled with the previously cited actigraphy or application substudies.[112]"
+  }
+ ],
+ "revise": [
+  {
+   "target": "e05",
+   "field": "condition.applies_when",
+   "from": "Dopamine is present and activates the orthosteric site",
+   "to": "Wild-type recombinant human DRD1 pharmacology with dopamine present at the orthosteric site; disease-associated mutant rescue is represented separately by p17",
+   "reason": "Separates the established wild-type potency context from the newly retrieved mutant-rescue context. The existing 3 nM value must not be assigned to patient-derived mutants without their assay data.[33][73]",
+   "citations": [
+    {
+     "id": "DOI:10.1002/mds.28268",
+     "title": "Abstracts of the MDS Virtual Congress 2020",
+     "year": 2020
+    },
+    {
+     "id": "PMID:41966088",
+     "title": "DRD1-driven infantile dystonia: towards a mechanism-informed framework for GPCR receptoropathies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "drd1",
+   "field": "notes",
+   "from": "The only directly verified pharmacodynamic molecular target in the retrieved mevidalen literature. D5 selectivity is qualitative, not a verified numerical ratio.[2][30][136]",
+   "to": "DRD1 remains the directly verified pharmacodynamic target. New live-cell evidence supports mevidalen-enhanced signaling in patient-derived DRD1 mutants, without establishing a new target, universal variant rescue, or correction of receptor abundance or trafficking. Numerical D5 selectivity remains unresolved.[15][73]",
+   "reason": "Adds the new target-context finding while preserving the distinction between signaling rescue and expression rescue.",
+   "citations": [
+    {
+     "id": "PMID:41966088",
+     "title": "DRD1-driven infantile dystonia: towards a mechanism-informed framework for GPCR receptoropathies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "e36",
+   "field": "evidence.citations[0].id",
+   "from": null,
+   "to": "PMID:34859493",
+   "reason": "The PRESENCE identifier is now independently retrieved; DOI 10.1002/mds.28879 is also verified. The primary publication confirms the existing negative CoA and ADAS-cog13 interpretation. The review's Moderate-certainty wording does not justify reversing this edge.[122]",
+   "citations": [
+    {
+     "id": "PMID:34859493",
+     "title": "Safety and Efficacy of Mevidalen in Lewy Body Dementia: A Phase 2, Randomized, Placebo-Controlled Trial",
+     "year": 2022
+    }
+   ]
+  },
+  {
+   "target": "previous_patch",
+   "field": "searched_not_found[0].detail",
+   "from": "Searched the medical-literature index using mevidalen and LY3154207 with transcriptomics, proteomics, phosphoproteomics, immediate-early genes, FOS, FOSB, ARC, DRD1, GNAL, ADCY5, PPP1R1B, CREB, tyrosine hydroxylase, DOPA decarboxylase, MAO-A/B, COMT, tryptophan hydroxylase, choline acetyltransferase, and acetylcholinesterase. No compound-attributable primary expression or enzyme-regulation result was recovered. The new FOS edge is explicitly E6, not an experimental finding. Recombinant D1 cAMP potentiation is documented and must not be included in a blanket claim of no signaling data.[6][9]",
+   "to": "Qualification after the third-pass check: PMID:41966088 supplies additional mevidalen-specific live-cell evidence of signaling rescue in patient-derived DRD1 mutants. The same study describes mutation-associated trafficking and activation defects, but its retrieved abstract does not establish that mevidalen changes receptor expression or repairs trafficking. Thus the previous expression/synthesis negative remains an access-limited negative, not a claim that no cellular functional studies exist. The FOS edge remains E6.[73]",
+   "reason": "Clarifies the scope of the second-pass negative. Signaling rescue is now documented; expression or trafficking rescue by mevidalen remains unverified.",
+   "citations": [
+    {
+     "id": "PMID:41966088",
+     "title": "DRD1-driven infantile dystonia: towards a mechanism-informed framework for GPCR receptoropathies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "previous_patch",
+   "field": "searched_not_found[9].detail",
+   "from": "Searched for schizophrenia, depression, antidepressant or antipsychotic augmentation, small open-label studies, extension studies, and other psychiatric populations. No mevidalen-specific psychiatric trial was identified. ASP4345 randomized adjunctive psychiatric investigation was found and is explicitly segregated as a class precedent. Its phase IIa study NCT03557931 is mentioned in retrieved literature, but a primary quantitative phase II efficacy report was not recovered; no confirmatory class efficacy claim is made.[186][189][253]",
+   "to": "The prior absence of a retrieved mevidalen psychiatric-augmentation trial is not contradicted. However, the broader investigational-use audit was incomplete: PMID:41966088 supports a new preclinical therapeutic hypothesis for DRD1-related infantile dystonia through live-cell mutant signaling rescue. It does not report mevidalen treatment of affected patients, a pediatric safety study, or clinical dystonia efficacy. The reported human treatment observations concern levodopa/carbidopa.[73]",
+   "reason": "Corrects the omission of a nonpsychiatric, genotype-directed investigational application without promoting in vitro evidence to clinical efficacy.",
+   "citations": [
+    {
+     "id": "PMID:41966088",
+     "title": "DRD1-driven infantile dystonia: towards a mechanism-informed framework for GPCR receptoropathies",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "target": "previous_patch",
+   "field": "searched_not_found[13].detail",
+   "from": "The exact PRESENCE article title and its full-text clinical findings were repeatedly retrieved, but a certain PMID/DOI was not recovered; id therefore remains null. Also unresolved were the detailed mevidalen off-target panel, cocrystal coformer, intrinsic agonist Emax, binding Ki/Kd, and numerical absolute digital endpoint effects. No identifiers or values were reconstructed from neighboring records.",
+   "to": "Resolved in this pass: the PRESENCE primary publication is PMID:34859493, DOI:10.1002/mds.28879. The prior inability to identify it should no longer be treated as an outstanding gap. This identifier can normalize remaining null-ID citations with the matching PRESENCE title. Detailed off-target results, cocrystal coformer, intrinsic agonist Emax, binding Ki/Kd, and absolute digital effect estimates remain unrecovered in this audit.[122]",
+   "reason": "Replaces an obsolete bibliographic negative with a verified identifier; it does not claim that the remaining quantitative gaps were resolved.",
+   "citations": [
+    {
+     "id": "PMID:34859493",
+     "title": "Safety and Efficacy of Mevidalen in Lewy Body Dementia: A Phase 2, Randomized, Placebo-Controlled Trial",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [
+  {
+   "target": "p7",
+   "reason": "Capacity-pruning, not experimental refutation: remove this nondirectional E6 motivational/hedonic hypothesis to prioritize a directly observed compound-specific finding while preserving the main-graph edge cap. It did not establish an anti-anhedonic effect or a measured null effect. The separately qualified reinforcement hypothesis p6 remains.",
+   "citations": []
+  },
+  {
+   "target": "p8",
+   "reason": "Capacity-pruning, not experimental refutation: remove the nondirectional E6 systemic mood/anxiety hypothesis in favor of directly observed evidence. None of the nine supplied papers establishes mevidalen antidepressant or anxiolytic efficacy. This removal does not assert absence of such effects.",
+   "citations": []
+  },
+  {
+   "target": "pn_affective_response",
+   "reason": "Remove the now-unconnected hypothesis node after p8 is pruned, making room for the measured sensor endpoint without exceeding eight layer-9 nodes. With these replacements, the main graph retains 40 nodes and 60 edges; prior overflow content is unchanged.",
+   "citations": []
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Exact mutant identities, assay conditions, and magnitude of mevidalen rescue",
+   "detail": "Retrieved the indexed abstract of PMID:41966088 and searched for variant-level methods and results. Exact responsive substitutions, host cell line, biosensor identity, mevidalen concentration, orthosteric co-treatment, and numerical rescue were not recovered. The separate PMID:40311121 reports allosteric rescue of DRD1 variants but its retrieved abstract does not name the rescuing compounds; its T37K/L66F findings are therefore not assigned to mevidalen or imported as the variants in the Brain study.[73][74]"
+  },
+  {
+   "topic": "Mevidalen-mediated receptor expression or trafficking rescue",
+   "detail": "The Brain abstract distinguishes mutation-associated trafficking defects from impaired activation and separately reports mevidalen-associated signaling improvement. It does not attribute correction of trafficking or receptor abundance to mevidalen. No expression_up, translocation, pharmacological-chaperone, or receptor-synthesis edge is justified from the accessible text.[73]"
+  },
+  {
+   "topic": "Full endpoint specification for the 70-participant sensor substudy",
+   "detail": "Repeated searches retrieved the PMID:36905719 abstract but not endpoint-level full-text results. Individual digital features, measurement direction, dose-specific effects, effect sizes, device model, multiplicity handling, and exact overlap with earlier PRESENCE digital cohorts remain unresolved. Results from the 238-participant actigraphy analysis or other smartwatch studies were not substituted.[112][138]"
+  },
+  {
+   "topic": "Outcome supporting the review's Moderate-certainty assessment",
+   "detail": "PMID:37031010 was independently retrieved, but its mevidalen-specific evidence table and GRADE rationale were not recovered. The abstract says Moderate certainty for potential clinical effectiveness; it does not identify the exact supporting cognitive endpoint. This cannot be reinterpreted either as proof of broad cognitive efficacy or as a Moderate-certainty rating specifically of a null effect. The primary trial's failed CoA/ADAS-cog13 findings and the previously recorded exploratory spatial-working-memory signal remain separate.[113][122][39]"
+  },
+  {
+   "topic": "Mevidalen-specific pharmacology in the synthesis paper",
+   "detail": "PMID:35616270 describes synthesis of a mevidalen analogue, not a verified experiment on mevidalen itself. No actual-mevidalen affinity, signaling, expression, metabolic, clinical, or safety result was recovered from the accessible record.[96]"
+  },
+  {
+   "topic": "Additional mevidalen target, affinity, or RLS efficacy from the rotigotine-design paper",
+   "detail": "PMID:42853897 does contain a mevidalen-specific computational validation result: D1-receptor redocking RMSD 1.009 angstrom. This is E5 pose-reproduction evidence, not a binding energy, affinity, efficacy, or new target. Mevidalen D3 activity, RLS benefit, augmentation liability, ADMET improvement, and toxicity estimates were not established; the candidate-design results concern rotigotine derivatives.[94]"
+  },
+  {
+   "topic": "New primary cardiovascular mechanism from the 2026 review",
+   "detail": "PMID:42393412 describes mevidalen-associated blood-pressure elevation as an exception to common dopaminergic hemodynamic effects and identifies the explanation as unresolved. No new mevidalen experiment or established central-versus-peripheral mediator was recovered. Existing blood-pressure, pulse-rate, and vascular-event edges remain supported by their primary clinical studies, not upgraded by this narrative review.[95]"
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "37893474",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved; the mevidalen-specific full-text section was not recovered. This is a review, not primary experimental evidence. Its broad list of potentially beneficial agents neither establishes mevidalen cognitive efficacy nor assigns the listed neurotrophic, anti-inflammatory, mitochondrial, or expression mechanisms specifically to mevidalen. No edge added or upgraded.[125]"
+  },
+  {
+   "pmid": "36905719",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved; detailed full-text results were not recovered. Supports p18 at E1 because it reports treatment-sensitive digital measurements within a randomized trial substudy. The abstract supports detection at weeks 6 and 12, but not a particular motor/sleep endpoint, dose-specific benefit, or independent replication of PRESENCE.[112]"
+  },
+  {
+   "pmid": "35616270",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved. A synthetic chemistry paper producing a mevidalen analogue does not supply mevidalen pharmacology. Neither the analogue's properties nor those of michellamines transfer to mevidalen. No biological edge or E4 pharmacology grade is assigned.[96]"
+  },
+  {
+   "pmid": "41966088",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved; variant-level full text was not recovered. Supports the new E4 mutant-DRD1 signaling-rescue edge p17 and correction of the investigational-use audit. Does not support mevidalen-mediated expression/trafficking rescue, universal variant rescue, clinical dystonia treatment, or transfer of the patients' levodopa/carbidopa responses to mevidalen.[73]"
+  },
+  {
+   "pmid": "42853897",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved. Mevidalen was used for D1 docking-protocol validation, with redocking RMSD 1.009 angstrom: an E5 computational result, not new pharmacology. This is retained in the audit but does not warrant a duplicate binding edge or alteration of the experimentally supported PAM potency. Rotigotine-derivative D1/D3 scores, predicted toxicity, and RLS rationale do not transfer.[94]"
+  },
+  {
+   "pmid": "33920698",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Review record and abstract independently retrieved. It identifies LY3154207 as an investigational approach with insufficient evidence at that time. No new compound-specific primary result was recovered; no mechanism or efficacy edge is added, and the review is not graded as an experiment.[26]"
+  },
+  {
+   "pmid": "31378255",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Review record and mevidalen-related content retrieved. It identifies LY3154207 as a close DETQ analogue in clinical development, while its discussed preclinical behavioral and neurochemical evidence predominantly concerns DETQ. It does not independently establish mevidalen-specific acetylcholine/histamine release, expression changes, antidepressant effects, or chronic adaptation. No transfer of those findings and no primary-evidence upgrade.[27][28]"
+  },
+  {
+   "pmid": "37031010",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved. This trial-review/GRADE assessment is not a new mevidalen randomized experiment or a retrieved quantitative meta-analysis. The exact endpoint supporting its Moderate rating remains unresolved. No cognition edge is reversed or upgraded; the primary trial and exploratory digital cognitive substudy remain the relevant endpoint-specific evidence.[113][122][39]"
+  },
+  {
+   "pmid": "42393412",
+   "used": false,
+   "access": "retrieved",
+   "reason": "Indexed abstract independently retrieved. This narrative review provides context for the already represented blood-pressure increase but no new primary mevidalen result or established causal cardiovascular pathway. The word paradoxical does not establish an off-target mechanism, vasoconstrictor receptor interaction, or sympathetic activation edge.[95]"
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": ""
+}

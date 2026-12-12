@@ -1,0 +1,92 @@
+{
+ "schema": "mechmap/p5x-review/v1",
+ "authority": "owner-delegated (maintainer decision). Decided by Claude Opus 5.5, the orchestration session that issued the P5x brief; a model, not a human; the same family as seat J2",
+ "effect": "decisions sit on top of the P5x outputs, which are unchanged and stay reproducible by engine/run.py --check; the changed rules are engine-x-v2.json, run by a new engine package under a new registration (P5Y)",
+ "sources_read": [
+  "runs/P5X/REPORT.md, metrics.json, shortcut-paths.jsonl, gap-register.jsonl",
+  "HANDOFF-2026-10-06c.md section 10 (interpretations (a) to (q), LOG, final report)",
+  "registry/engine-x-v1.json, templates-v3.json, vocab-v3.json",
+  "https://www.guidetopharmacology.org/DATA/interactions.csv and ligand_id_mapping.csv headers (GtoPdb 2026.3, published 2026-09-16); its web services now need an API key, the bulk files do not"
+ ],
+ "measured": {
+  "store": "store/r3 (P3a's 77 cleared statements); pass 2 used 353 statements (TRAVERSE 307, CLEARED 46)",
+  "paths": "no full path for any question; 5 SHORTCUT paths in Q1 ACUTE, all one drug-to-construct R3 statement: haloperidol 4 (drug-induced parkinsonism +1; locomotor hyperactivity +1, -1, -1), clozapine 1 (locomotor hyperactivity +1); Q2 and Q3 none",
+  "gaps": "by full steps the starts reach L2 (13 start-states) or L3 (4); missing transitions L2>L3 and L3>L4; no LATE_WITHDRAWAL start (no adaptation with a lasting reversal)",
+  "queue": "no GATED statement lay on a candidate path, so nothing was judged and nothing spent",
+  "excluded": "UNLEVELLED_NODE 35 (statements touching a bare region or cell-population node), POLARITY 17 (null results and other non-SUPPORTS statements)",
+  "defect": "two haloperidol to locomotor-hyperactivity rows with sign -1 differ only in the context place of parallel statements; P5 says they are one path",
+  "starts": "raclopride is an A-seed drug, but ChEMBL records it only as BINDS on D2, so it was no Q1 start; no A-seed drug is an ADORA2A ligand, so Q3 started only from the receptor"
+ },
+ "design_error": "the orchestration session's P5x brief (P3) made any statement that skips a level a SHORTCUT. Level L5 (system variables) cannot be populated, since R3 quarantines a variable without a place and no SYSTEMIC place exists. So no full path could exist on any store. P3A-D8 said 'paths may skip a level, so an empty L5 blocks none of Q1 to Q3'; that held only for shortcut paths. Corrected by P5X-D4",
+ "decisions": [
+  {
+   "id": "P5X-D1",
+   "question": "null results are never traversed",
+   "decision": "KEEP_NOT_TRAVERSED; REPORT_BESIDE_PATHS",
+   "reason": "a null result asserts that no link was found, so traversing it would invent one. It is still evidence: each path step lists the cleared NULL_RESULT, CONTRADICTS and MIXED statements between the same two nodes, and the gap register lists cleared null results into a construct (for example DRD3 to locomotor hyperactivity: looked for, not found)"
+  },
+  {
+   "id": "P5X-D2",
+   "question": "bare region and cell-population nodes",
+   "decision": "READ_A_BARE_NODE_AS_ITS_OWN_ACTIVITY",
+   "rule": "a bare CL node is read as var:<CL>|<CL>|activity (L3) and a bare UBERON node as var:<UBERON>|<UBERON>|activity (L4), in EXCITES, INHIBITS_FIRING and RELEASES statements as subject and in PROJECTS_TO statements at both ends. PROJECTS_TO keeps vocab-v3's sign 0 (its sign comes from the transmitter), so a path through it has net sign UNKNOWN"
+  },
+  {
+   "id": "P5X-D3",
+   "question": "only L2 may repeat",
+   "decision": "L2_L3_AND_L4_MAY_REPEAT",
+   "reason": "circuits are chains within L4 (striatum to pallidum to subthalamus to output nuclei), and cell populations act on one another within L3 (interneurons on projection neurons). L1, L5 and L6 still do not repeat; levels still never decrease"
+  },
+  {
+   "id": "P5X-D4",
+   "question": "what counts as a full path",
+   "decision": "THREE_PATH_CLASSES (engine-x-v2.json path_classes)",
+   "rule": "FULL: visits L1, L2, L3 and L4 before the construct (L5 optional, since behaviour enters as constructs at L6 through the readout table). PARTIAL: visits at least one level between the start and L6 but misses one or more of L1 to L4, each missing level recorded. SHORTCUT: no level between the start and L6. Three tables, never mixed, never ranked",
+   "reason": "corrects the design error above, and shows how far each chain goes instead of filing every gap as a shortcut"
+  },
+  {
+   "id": "P5X-D5",
+   "question": "the place-split defect",
+   "decision": "MERGE_ON_NODE_SEQUENCE_AND_STEP_SIGNS",
+   "rule": "paths with the same node sequence and the same step signs are one path listing every parallel statement and every context place (P5 as written)"
+  },
+  {
+   "id": "P5X-D6",
+   "question": "start rules",
+   "decision": "WIDEN_BY_CURATED_ACTION",
+   "rule": "Q1 starts: any drug in the usable statements with an R1-ChEMBL ANTAGONIZES, INVERSE_AGONIZES or PARTIAL_AGONIZES statement on DRD2 or a family containing it, or a GtoPdb 2026.3 interaction at human DRD2 whose action is Antagonist, Inverse agonist or Partial agonist (bulk files; ChEMBL id from GtoPdb's ligand mapping). Q3 starts: ADORA2A, plus drugs with an R1-ChEMBL statement or a GtoPdb human ADORA2A interaction, with the start's sign (+1 for an agonist, -1 for an antagonist or inverse agonist). Each start records its basis (A_SEED, CHEMBL_MECHANISM, GTOPDB_ACTION)",
+   "limit": "GtoPdb only qualifies a start; it never adds an edge. A drug qualified only by GtoPdb reaches the map through its own cleared statements, so its paths are PARTIAL or SHORTCUT",
+   "reason": "raclopride is a D2 antagonist in curated pharmacology but a binding agent in ChEMBL, because ChEMBL records its use as a PET tracer; the A-seed list was P0's engagement sample, not a pharmacological boundary"
+  },
+  {
+   "id": "P5X-D7",
+   "question": "withdrawal states in Q2",
+   "decision": "ADD_EARLY_WITHDRAWAL",
+   "rule": "Q2 runs ADAPTED (as before), EARLY_WITHDRAWAL (the Q1 starts; EARLY_WITHDRAWAL and GENERIC statements; the drug's direct actions absent) and LATE_WITHDRAWAL (from ADAPTS objects with MONTHS_PLUS or IRREVERSIBLE_REPORTED reversal, as before)",
+   "reason": "32 early-withdrawal statements are now cleared, and withdrawal-emergent effects are part of what the maintainer asks about"
+  },
+  {
+   "id": "P5X-D8",
+   "question": "statements cleared with seat S",
+   "decision": "FLAG_CLEARED_J1_S (review-p3b-2026-10-07.json P3B-D2)"
+  },
+  {
+   "id": "P5X-D9",
+   "question": "widen R3 to SSRIs and calcium-channel blockers now",
+   "decision": "NOT_NOW",
+   "reason": "on this slice the bottleneck is the missing variable-level and lasting-adaptation statements, which P3c reads; more trigger classes would add more drug-to-behaviour shortcuts. Revisit when the D2 slice gives FULL or PARTIAL paths, with SSRIs as the first candidate class"
+  },
+  {
+   "id": "P5X-D10",
+   "question": "push",
+   "decision": "PUSH",
+   "how": "after the repository was confirmed private and a secret scan of the outgoing commits found nothing"
+  },
+  {
+   "id": "P5X-D11",
+   "question": "the next engine run",
+   "decision": "P5Y_ON_STORE_R3B (HANDOFF-2026-10-07.md); THEN_ON_STORE_R3C_AFTER_P3C",
+   "rule": "a new package MM/engine/v2/ implements engine-x-v2.json; engine/*.py stay as registered, so P5X stays reproducible"
+  }
+ ]
+}

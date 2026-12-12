@@ -1,0 +1,13 @@
+{
+  "schema": "mechmap/newdrug-label-amendment/v1",
+  "id": "NEWDRUGS-LABEL-A1",
+  "owner_instruction": "2026-10-05: box H1 (openFDA terms accepted on the maintainer's instruction); label data was proposed to settle the MIXED new-drug verdicts",
+  "applies_to_verdicts": ["MIXED"],
+  "source": "each drug's US prescribing label from openFDA, chosen by the fixed rule in tools/panel/labels.py; its adverse_reactions section",
+  "prompt": "registry/prompts/label-incidence-v1.txt (registry/prompts/incidence-check-v1.txt adapted to a label section)",
+  "panel": "J1, J2 and the registered arbiter, run through tools/panel/label-panel.mjs with the incidence-check task rules: P10 classes per seat in code; equal classes clear with that class; unequal classes go to the arbiter's class and stay INSUFFICIENT (load-bearing); P3 quotes checked against the section text; content_filter = abstention",
+  "verdict_rule": "label_verdict = ELEVATED if the label item is CLEARED with class HIGHER; NOT_ELEVATED if CLEARED with class NOT_HIGHER; otherwise UNRESOLVED (no US label, no adverse-reactions section, NOT_REPORTED, INDETERMINATE or not cleared). verdict_after_label = label_verdict when it is ELEVATED or NOT_ELEVATED, else MIXED. The abstract-based verdict in registry/newdrugs-v1.jsonl is never changed",
+  "why_one_label_counts": "a label's adverse-reaction table pools the placebo-controlled trials of the approval programme, so it is one pooled-RCT source",
+  "outputs": "registry/newdrugs-label-v1.jsonl; runs/P0/label-incidence/",
+  "registered_before": "any label text was fetched, read or judged"
+}

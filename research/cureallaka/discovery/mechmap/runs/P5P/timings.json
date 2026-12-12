@@ -1,0 +1,110 @@
+{
+ "label": "BUILD",
+ "measured": {
+  "cpu_count": 20,
+  "t_permutation": {
+   "bins": {
+    "0": 15,
+    "1": 3,
+    "2-3": 14,
+    "4-7": 7,
+    "8+": 4
+   },
+   "drugs_permuted": 43,
+   "median_s": 0.0335,
+   "runs_s": [
+    0.0348,
+    0.032,
+    0.0335
+   ]
+  },
+  "t_rewire_synth": {
+   "attempts": 14467,
+   "median_s": 0.017,
+   "real_classes": 38,
+   "real_distinct_edges": 1265,
+   "real_fixed_edges": 289,
+   "real_nodes_by_pool": {
+    "C": 32,
+    "D": 130,
+    "K": 7,
+    "P": 228,
+    "R": 187
+   },
+   "runs_s": [
+    0.017,
+    0.017,
+    0.028
+   ],
+   "successful_swaps": 12650,
+   "synthetic_distinct_edges": 1265,
+   "synthetic_seed": 1,
+   "target_swaps": 12650
+  },
+  "t_stat_real": {
+   "median_s": 41.579,
+   "runs_s": [
+    41.332,
+    41.579,
+    42.163
+   ]
+  },
+  "t_stat_real_components_only": {
+   "median_s": 38.389,
+   "runs_s": [
+    39.163,
+    38.389,
+    38.017
+   ]
+  },
+  "t_stat_slice": {
+   "2006-01-01": {
+    "build_s": 0.437,
+    "median_s": 0.046,
+    "runs_s": [
+     0.039,
+     0.046,
+     0.047
+    ],
+    "starts": 172,
+    "usable": 726
+   },
+   "2011-01-01": {
+    "build_s": 0.342,
+    "median_s": 0.365,
+    "runs_s": [
+     0.335,
+     0.434,
+     0.365
+    ],
+    "starts": 152,
+    "usable": 955
+   },
+   "2016-01-01": {
+    "build_s": 0.486,
+    "median_s": 2.136,
+    "runs_s": [
+     2.239,
+     2.136,
+     2.009
+    ],
+    "starts": 160,
+    "usable": 1216
+   }
+  },
+  "worker_warmup_s": 9.624,
+  "workers": 16
+ },
+ "proposed": {
+  "n_N1": 519,
+  "n_N1_rule": 519,
+  "n_N1_status": "PROPOSED",
+  "n_N2": 1000,
+  "n_N2_status": "PROPOSED",
+  "rule": "validation-v1 nulls: n_N1 = min(1000, floor(21600 / t_network)), t_network = t_rewire_synth + t_stat_real; below 200, 200 only when 200 x t_network <= 43200 s, else N1_INFEASIBLE; n_N2 = min(1000, floor(7200 / t_permutation)). PROPOSED: P5o registers them",
+  "t_network_s": 41.596
+ },
+ "registry": "validation-v1.json nulls",
+ "rule": "each time the median of 3 runs in seconds, on this machine, with the values discarded (P1); t_stat_real: the statistic (witness reach, components, exemplars) on the real pass-2 graph, every extended start, all 8 mapping sets; t_rewire_synth: one N1 rewiring (10 x edges successful swaps) of a SYNTHETIC graph with the real graph's per-class edge counts and node counts per level, seed 1; t_permutation: one N2 recount from the cached per-drug reach under a synthetic shuffle; t_stat_slice: the statistic on each sliced pool",
+ "schema": "mechmap/p5p/timings/v1"
+}

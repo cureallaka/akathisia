@@ -1,0 +1,517 @@
+{
+ "A_slice": {
+  "answer": "There is no single registered 'place set' file behind the cause: PLACE_NOT_IN_SLICE is the residual of the whole place chain. A place text gets that cause when the store's place lookup (v1 pools, then the v2 tables and cached OLS4 terms) leaves it UNRESOLVED with no registered class, and no place rule (p3d_places) resolves it. The registered slice proper is registry/r3-slice-v1.json resolution.regions + resolution.cell_populations (the v1 pools); the v2 steps add the verified adjective / abbreviation tables (registry/r3-resolution-v2.json via runs/P3B/tables-check.json), any UBERON term under brain and any CL term that OLS4 returned for the text (cached), the MSN grammar and the class table; r3-resolution-v3 place_rules add the four p3d rules. So the admitted place id space is open (any UBERON-under-brain or CL id OLS4 returns), not the 30 slice rows",
+  "engine_use_of_place": {
+   "context_region_cell": [
+    "tools/r3_store.py:304",
+    "tools/r3_store.py:305"
+   ],
+   "engine_v8_refs": {
+    "expression.py": [
+     "engine/v8/expression.py:44",
+     "engine/v8/expression.py:147"
+    ],
+    "graph8.py": [],
+    "report.py": [],
+    "run.py": [],
+    "search8.py": [],
+    "selftest.py": [],
+    "v8path.py": []
+   },
+   "graph_node_place": [
+    "engine/graph.py:83",
+    "engine/graph.py:121"
+   ],
+   "levels_from_place": [
+    "engine/levels.py:45",
+    "engine/levels.py:47"
+   ],
+   "place_rule": [
+    "engine/levels.py:89",
+    "engine/levels.py:101"
+   ],
+   "place_rule_doc": [
+    "engine/levels.py:17"
+   ],
+   "search_uses_place_after": [
+    "engine/search.py:90"
+   ],
+   "summary": "a place does three things in the engine: (1) it is part of a variable node's identity (var:<entity>|<place>|<measure>, r3_store.py var_id), so the same molecule measured in two places is two nodes; (2) it fixes the variable's level (CL:/pop: place -> L3, UBERON:/proj: place -> L4, whole organism -> L5); (3) the statement's context.cell_population or context.region becomes the edge's ctx_place, and the path place rule refuses a step that changes place unless its relation is PROJECTS_TO, RELEASES, EXCITES or INHIBITS_FIRING. A statement without a place on a measured end is never built (VARIABLE_WITHOUT_PLACE), so it reaches no node and no path",
+   "var_id": [
+    "tools/r3_store.py:146",
+    "tools/r3_store.py:147"
+   ]
+  },
+  "later_slice_files": {
+   "r3-slice-v2.json": {
+    "CL_ids": 0,
+    "UBERON_ids": 0,
+    "has_resolution_regions_or_cell_populations": false
+   },
+   "r3-slice-v3.json": {
+    "CL_ids": 0,
+    "UBERON_ids": 0,
+    "has_resolution_regions_or_cell_populations": false
+   },
+   "r3-slice-v4.json": {
+    "CL_ids": 0,
+    "UBERON_ids": 0,
+    "has_resolution_regions_or_cell_populations": false
+   },
+   "r3f-slice-v1.json": {
+    "CL_ids": 0,
+    "UBERON_ids": 0,
+    "has_resolution_regions_or_cell_populations": false
+   }
+  },
+  "later_slice_files_note": "no later slice file (r3-slice-v2..v4, r3f-slice-v1) registers a region or cell-population row; place resolution was extended in r3-resolution-v2 / v3 instead (named by the code's docstrings; those registry files were not opened)",
+  "rsi_v1_listing": {
+   "guard_closed": null,
+   "in_evaluation_layer": false,
+   "in_method_layer_text": false,
+   "in_read_only_inputs": false,
+   "verdict": "neither: rsi-v1.json names no slice file in either list; its method layer covers 'R1/R2/R3 extraction, resolution and readout mapping', which is where the slice's place rows act (the guard's closed list, tools/rsi1_guard.py REG_CLOSED, does not name it either)"
+  },
+  "slice_file": "discovery/mechmap/registry/r3-slice-v1.json (schema mechmap/r3-slice/v1)",
+  "slice_size": {
+   "cell_populations": 7,
+   "distinct_ids": 30,
+   "id_space": {
+    "CL": 7,
+    "UBERON": 23
+   },
+   "names_including_labels": 122,
+   "regions": 23,
+   "rows": 30,
+   "store_filter": "the store builds its v1 pools only from rows whose ids runs/P3A/slice-ids-check.json found OK (r3_resolve.py slice_rows); that check file is outside this audit's read list and was not opened, so the 30 are the registered rows, not the filtered ones"
+  },
+  "test_lines": {
+   "cause_assigned": [
+    "tools/rsi1_diagnose.py:362"
+   ],
+   "cause_rule_text": [
+    "tools/rsi1_diagnose.py:338"
+   ],
+   "place_chain_v2": [
+    "tools/r3b_resolve.py:566",
+    "tools/r3b_resolve.py:612"
+   ],
+   "replay_lookup_in_diagnosis": [
+    "tools/rsi1_diagnose.py:274"
+   ],
+   "store_place_lookup": [
+    "tools/r3d_store.py:108"
+   ],
+   "store_place_rules": [
+    "tools/r3d_store.py:115"
+   ],
+   "store_raises_UNRESOLVED_role_PLACE": [
+    "tools/r3d_store.py:119"
+   ],
+   "unresolved_class": [
+    "tools/r3b_resolve.py:345"
+   ],
+   "v1_pool_built_from_slice": [
+    "tools/r3_store.py:371"
+   ],
+   "v1_pool_place": [
+    "tools/r3_resolve.py:112",
+    "tools/r3_resolve.py:196",
+    "tools/r3_resolve.py:216"
+   ],
+   "variable_without_place": [
+    "tools/r3_store.py:261"
+   ]
+  }
+ },
+ "B_place_not_in_slice": {
+  "bucket_3_split_rule": "3a: the id has exactly one slice id among its ancestors through is_a and relationship: part_of in the cached uberon-basic.obo (transitive, the two mixed); 3b: none or several (3b_SEVERAL_ONE_MOST_SPECIFIC: several, but one is below all the others; 3b_NOT_IN_UBERON_SOURCE: a CL id or other id the UBERON file does not hold)",
+  "bucket_order": "a name takes the first bucket it meets: 1 normalisation alone -> exactly one slice entry (by the v1 pool's own whole-word matcher, r3_resolve.place_ids, over the r3-slice-v1 rows; steps tried case, +trailing parenthetical, +hyphen, +British spelling, +plural incl. Latin plurals, then all together); 2-4 the exact key (NFKC lower case, whitespace collapsed; also the p3d_places.norm form) in index-uberon.json and index-cl.json, ids pooled: 2 one id in the slice, 3 one id not in the slice, 4 two or more ids; 5 no exact hit; 6 RSI-1's PLACE_CLASS (assigned before 1-5, as RSI-1 partitions them)",
+  "buckets": {
+   "1_NORMALISES_TO_SLICE": {
+    "by_part": {
+     "r3e": 7
+    },
+    "by_role": {
+     "OBJECT": 7
+    },
+    "by_step": {
+     "case+plural": 7
+    },
+    "distinct_names": 2,
+    "distinct_names_all_rows_other_end_unresolved": 0,
+    "distinct_names_casefold": 2,
+    "examples": [
+     "striata",
+     "control rat striata"
+    ],
+    "examples_with_id": [
+     "control rat striata -> UBERON:0002435",
+     "striata -> UBERON:0002435"
+    ],
+    "other_end": {
+     "RESOLVED": 7
+    },
+    "rows": 7,
+    "rows_other_end_still_unresolved": 0
+   },
+   "3_INDEX_UNIQUE_NOT_IN_SLICE": {
+    "by_part": {
+     "r3e": 6
+    },
+    "by_role": {
+     "OBJECT": 5,
+     "SUBJECT": 1
+    },
+    "distinct_names": 4,
+    "distinct_names_all_rows_other_end_unresolved": 0,
+    "distinct_names_casefold": 4,
+    "examples": [
+     "cortex",
+     "Hip",
+     "serum",
+     "shell"
+    ],
+    "id_prefixes": {
+     "UBERON": 6
+    },
+    "obsolete_ids": 0,
+    "other_end": {
+     "RESOLVED": 5,
+     "UNRESOLVED": 1
+    },
+    "rows": 6,
+    "rows_other_end_still_unresolved": 1,
+    "slice_ancestor_histogram": {
+     "0": 6
+    },
+    "split": {
+     "3b_NO_SLICE_ANCESTOR": {
+      "by_part": {
+       "r3e": 6
+      },
+      "by_role": {
+       "OBJECT": 5,
+       "SUBJECT": 1
+      },
+      "distinct_ids": 4,
+      "distinct_names": 4,
+      "distinct_names_all_rows_other_end_unresolved": 0,
+      "distinct_names_casefold": 4,
+      "examples": [
+       "cortex",
+       "Hip",
+       "serum",
+       "shell"
+      ],
+      "examples_with_id": [
+       "Hip -> UBERON:0001464",
+       "cortex -> UBERON:0001851",
+       "serum -> UBERON:0001977",
+       "shell -> UBERON:0006612"
+      ],
+      "rows": 6,
+      "rows_other_end_still_unresolved": 1
+     }
+    }
+   },
+   "5_NO_HIT": {
+    "by_part": {
+     "r3e": 160,
+     "r3f": 3
+    },
+    "by_role": {
+     "OBJECT": 101,
+     "SUBJECT": 62
+    },
+    "distinct_names": 101,
+    "distinct_names_all_rows_other_end_unresolved": 19,
+    "distinct_names_casefold": 101,
+    "examples": [
+     "substantia nigra zona compacta neurones",
+     "lobules 9 and 10 of the cerebellum",
+     "any brain region examined",
+     "a region with tremor-related activity",
+     "adult rat SVZ-derived neural progenitors",
+     "hippocampus",
+     "CP",
+     "DFC",
+     "HIPP-CA1",
+     "HIPP-CA3"
+    ],
+    "normalisation_ambiguous": 0,
+    "other_end": {
+     "PLACE_UNRESOLVED": 6,
+     "RESOLVED": 128,
+     "UNRESOLVED": 29
+    },
+    "rows": 163,
+    "rows_other_end_still_unresolved": 35,
+    "variant_hit": {
+     "NONE": 162,
+     "UNIQUE_NOT_IN_SLICE": 1
+    }
+   },
+   "6_PLACE_CLASS": {
+    "by_class": {
+     "NON_ANATOMICAL": 84,
+     "PROCEDURE": 6,
+     "VAGUE": 4
+    },
+    "by_part": {
+     "r3e": 82,
+     "r3f": 12
+    },
+    "by_role": {
+     "OBJECT": 48,
+     "SUBJECT": 46
+    },
+    "distinct_names": 43,
+    "distinct_names_all_rows_other_end_unresolved": 18,
+    "distinct_names_casefold": 43,
+    "examples": [
+     "Chinese hamster ovary (CHO) cells",
+     "Sf9 cells",
+     "astrocyte processes",
+     "striatopallidal axon terminals",
+     "SH-SY5Y neuroblastoma cells",
+     "FSI axon terminals",
+     "corticostriatal terminals",
+     "cultured PC-12 cells",
+     "dopamine terminals",
+     "primary midbrain cell cultures"
+    ],
+    "other_end": {
+     "PLACE_UNRESOLVED": 17,
+     "RESOLVED": 53,
+     "UNRESOLVED": 24
+    },
+    "rows": 94,
+    "rows_other_end_still_unresolved": 41,
+    "shadow_bucket_if_not_a_class": {
+     "5_NO_HIT": 94
+    }
+   }
+  },
+  "other_end_all_rows": {
+   "PLACE_UNRESOLVED": 23,
+   "RESOLVED": 193,
+   "UNRESOLVED": 54
+  },
+  "other_end_code_order": {
+   "readout_first": [
+    "tools/r3d_store.py:149"
+   ],
+   "subject_then_object": [
+    "tools/r3b_store.py:199",
+    "tools/r3b_store.py:203"
+   ]
+  },
+  "other_end_replay_check_object_place_rows": {
+   "RESOLVED": 161
+  },
+  "other_end_rule": "'still unresolved' = the statement's other end does not pass in store rsi1: for UNRESOLVED_OBJECT_PLACE rows the subject end was built first and passed (code order), so 0; for UNRESOLVED_SUBJECT_PLACE rows whose object is a behaviour measure the readout was mapped before either end was built (r3d_store Builder4.record), so 0; for the rest the object entity is replayed through Resolver4 offline, and a resolved object whose own place text does not resolve counts as unresolved (PLACE_<state>)",
+  "place_not_in_slice_distinct_names": 107,
+  "place_not_in_slice_rows": 176,
+  "replay_causes": {
+   "PLACE_CLASS:NON_ANATOMICAL": 84,
+   "PLACE_CLASS:PROCEDURE": 6,
+   "PLACE_CLASS:VAGUE": 4,
+   "PLACE_NOT_IN_SLICE": 176
+  },
+  "rows_in_universe": 270,
+  "targets_json_distinct_names_before_rsi1": 105,
+  "targets_json_rows": 178,
+  "universe": "store rsi1 rows quarantined UNRESOLVED_SUBJECT_PLACE or UNRESOLVED_OBJECT_PLACE (the two reasons targets.json #8 lists), each replayed; the replay's cause follows tools/rsi1_diagnose.py cause_of (PLACE_CLASS when r3b_resolve.unresolved_class gives a class, PLACE_NOT_IN_SLICE otherwise)"
+ },
+ "C_variable_without_place": {
+  "alternative_counting_places_and_resolved_REGION_or_CELL_POPULATION_ends": {
+   "EXACTLY_ONE": 57,
+   "NONE": 60,
+   "TWO_OR_MORE": 114
+  },
+  "extraction_file_keys": [
+   "statements"
+  ],
+  "extraction_statement_keys": [
+   "claim_type",
+   "object",
+   "object.kind",
+   "object.measure",
+   "object.name",
+   "object.place",
+   "object.site",
+   "polarity",
+   "quote",
+   "regimen",
+   "relation",
+   "reversal",
+   "species",
+   "state",
+   "subject",
+   "subject.kind",
+   "subject.measure",
+   "subject.name",
+   "subject.place",
+   "subject.site",
+   "system"
+  ],
+  "figure_table_section": "NOT RECORDED: no stored extraction statement or file carries a figure, table, section or other locus field, so the 'shares the statement's figure/table/section' split cannot be made (all R3 extractions are abstract-only, record locus ABSTRACT)",
+  "rows": 231,
+  "rule": "distinct resolved place ids over every subject.place and object.place text in the same paper's stored extraction (the row's run's extract/<pmid>.json, all its statements, the row's own included), each resolved by the build's place chain and place rules (a LIST_SPLIT place gives each resolved part)",
+  "split": {
+   "EXACTLY_ONE": {
+    "by_end_lacking_place": {
+     "OBJECT": 54,
+     "SUBJECT": 32
+    },
+    "by_part": {
+     "r3e": 80,
+     "r3f": 6
+    },
+    "examples_row_ids": [
+     "P3A:11044595:5",
+     "P3A:11172060:11",
+     "P3A:11207379:0",
+     "P3A:11790403:2",
+     "P3A:12223546:6",
+     "P3A:12879207:1",
+     "P3A:15029471:8",
+     "P3A:15114432:1",
+     "P3A:15114432:4",
+     "P3A:20164301:1"
+    ],
+    "own_statement_other_end_names_that_place": 13,
+    "papers": 57,
+    "place_id_prefixes": {
+     "CL": 8,
+     "UBERON": 78
+    },
+    "rows": 86
+   },
+   "NONE": {
+    "by_end_lacking_place": {
+     "OBJECT": 54,
+     "SUBJECT": 17
+    },
+    "by_part": {
+     "r3e": 64,
+     "r3f": 7
+    },
+    "examples_row_ids": [
+     "P3A:11020123:7",
+     "P3A:11020123:7",
+     "P3A:12576184:0",
+     "P3A:12576184:3",
+     "P3A:12576184:4",
+     "P3A:12576184:5",
+     "P3A:15008806:0",
+     "P3A:15008806:1",
+     "P3A:15008806:3",
+     "P3A:1678501:6"
+    ],
+    "papers": 38,
+    "papers_with_unresolved_place_texts": 13,
+    "rows": 71
+   },
+   "TWO_OR_MORE": {
+    "by_end_lacking_place": {
+     "OBJECT": 50,
+     "SUBJECT": 24
+    },
+    "by_part": {
+     "r3e": 71,
+     "r3f": 3
+    },
+    "examples_row_ids": [
+     "P3A:10363818:1",
+     "P3A:10704492:0",
+     "P3A:10854268:2",
+     "P3A:10854268:3",
+     "P3A:10854268:4",
+     "P3A:10854268:5",
+     "P3A:10854268:6",
+     "P3A:10854268:7",
+     "P3A:12494400:11",
+     "P3A:12494400:12"
+    ],
+    "own_statement_other_end_has_one_resolved_place": 13,
+    "papers": 38,
+    "places_per_paper_histogram": {
+     "2": 54,
+     "3": 18,
+     "4": 2
+    },
+    "rows": 74
+   }
+  },
+  "targets_json_rows": 231,
+  "universe": "store rsi1 rows quarantined VARIABLE_WITHOUT_PLACE"
+ },
+ "command": "py -B discovery/mechmap/work/places-audit/audit.py",
+ "command_note": "every number below is printed by this one command (run from the repository root, offline, under tools/rsi1_guard.py network=False). The script lives in the gitignored work/places-audit/ and is not committed (the brief commits only this file); tool_sha256 pins the version that wrote this",
+ "cost": {
+  "model_calls": 0,
+  "network_requests": 0,
+  "usd": 0
+ },
+ "counts_only": "no sentence text; examples are place names as extracted (B) or row ids run:pmid:index (C)",
+ "inputs": {
+  "index_cl": {
+   "file": "discovery/mechmap/work/rsi3/index-cl.json",
+   "keys": 5762
+  },
+  "index_uberon": {
+   "file": "discovery/mechmap/work/rsi3/index-uberon.json",
+   "keys": 39751
+  },
+  "quarantine": {
+   "r3e": {
+    "file": "discovery/mechmap/work/rsi1/build/r3e/work/quarantine.jsonl",
+    "sha256_matches_store_rsi1_manifest": true
+   },
+   "r3f": {
+    "file": "discovery/mechmap/work/rsi1/build/r3f/work/quarantine.jsonl",
+    "sha256_matches_store_rsi1_manifest": true
+   }
+  },
+  "resolver": "the rsi1 build's Resolver4 per part (tools/rsi1_resolve.py build over r3e_store / r3f_store load_context(False)), names tables work/rsi1/names/<part>/ read, cap file copied to work/places-audit/; the r3e build's place rules (tools/p3d_places.PlaceRules); abbreviations as the store reads them (ctx abbrevs per pmid)",
+  "slice": "discovery/mechmap/registry/r3-slice-v1.json",
+  "store_rsi1_quarantine_counts_place_reasons": {
+   "r3e": {
+    "AMBIGUOUS_OBJECT_PLACE": 2,
+    "AMBIGUOUS_SUBJECT_PLACE": 2,
+    "UNRESOLVED_OBJECT_PLACE": 150,
+    "UNRESOLVED_SUBJECT_PLACE": 105,
+    "VARIABLE_WITHOUT_PLACE": 215
+   },
+   "r3f": {
+    "UNRESOLVED_OBJECT_PLACE": 11,
+    "UNRESOLVED_SUBJECT_PLACE": 4,
+    "VARIABLE_WITHOUT_PLACE": 16
+   }
+  },
+  "stored_extraction_index_check": {
+   "place:SAME": 270,
+   "var:SAME": 231
+  },
+  "stored_extractions": {
+   "P3A": "work/p3a/extract",
+   "P3C": "work/p3c/extract",
+   "P3E": "work/p3e/extract",
+   "P5N": "work/p5n/r3f/extract"
+  },
+  "uberon_source": {
+   "cache_file": "discovery/mechmap/work/cache/rsi3/0576406318ebf38e_uberon-basic.obo",
+   "obsolete_terms": 1096,
+   "sha256": "5e1eff802a4d99f7a072f6cd239f50cffdb70aec2b11e33edf00e66746a0a75b",
+   "sha256_matches_sources_json": true,
+   "terms_with_is_a_or_part_of": 15042,
+   "url": "https://purl.obolibrary.org/obo/uberon/uberon-basic.obo"
+  }
+ },
+ "schema": "mechmap/places-audit/v1",
+ "task": "places input audit for the places RSI cycle (targets.json #7 VARIABLE_WITHOUT_PLACE, #8 PLACE_NOT_IN_SLICE)",
+ "tool": "discovery/mechmap/work/places-audit/audit.py",
+ "tool_sha256": "8ebdf9c871d231dc95769cd452a5eb9fad20a9771b66085bdc466f844d6039ef"
+}

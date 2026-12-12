@@ -1,0 +1,86 @@
+{
+ "schema": "mechmap/rsi-review/v1",
+ "cycle": "RSI-3 (HANDOFF-2026-10-13c.md; commits 12d6772, e5fbf9c, 5640be7, aad931b, 27968c8, e278734, 00013d0)",
+ "authority": "rsi-v1.json adoption rule; owner delegation (2026-10-08) for method-layer decisions; spend needs an owner box. Decided by Claude Opus 5.5, the orchestration session, a model and not a human",
+ "verification_by_the_orchestrator": [
+  {
+   "fact": "store rebuild",
+   "command": "py -B discovery/mechmap/tools/rsi3_store.py --check",
+   "output": "rsi3_store --check: identical"
+  },
+  {
+   "fact": "baseline store unchanged",
+   "command": "py -B discovery/mechmap/tools/rsi1_store.py --check",
+   "output": "rsi1_store --check: identical"
+  },
+  {
+   "fact": "self-test",
+   "command": "py -B discovery/mechmap/tools/rsi3_selftest.py",
+   "output": "rsi3_selftest: PASS"
+  },
+  {
+   "fact": "report",
+   "command": "py -B discovery/mechmap/tools/rsi3_report.py --check",
+   "output": "rsi3_report --check: OK"
+  },
+  {
+   "fact": "M3 recount at 27968c8 (S3)",
+   "command": "set difference of json.dumps(sort_keys=True) lines of store/rsi1/statements-b.jsonl and store/rsi3/statements-b.jsonl",
+   "output": "2122 and 2190 lines; rsi1 lines missing or changed in rsi3: 0; new lines: 68 (all carry RSI3_CANDIDATE)"
+  },
+  {
+   "fact": "M5 precision at 27968c8 (S3): every new statement mapped back to its mention names (work/rsi3/build/{r3e,r3f}/work/mentions.jsonl)",
+   "command": "for each new statement, the uniprot:/fam: ids of its ends against names[SUBJECT|OBJECT]",
+   "output": "33 distinct name->id pairs; 32 right; 'FLI' -> FLII (uniprot:Q13045) wrong under 23 of 68 new statements. In those abstracts FLI is Fos-like immunoreactivity (a c-Fos readout); HGNC lists FLI as an alias symbol of FLII, MIN_LEN 3 and the OTHER_GENE guard pass it"
+  },
+  {
+   "fact": "M5 precision at e278734 (S4, after R-SHORT-ALIAS)",
+   "command": "every entry of runs/RSI-3/new-pairs.json read against its label and kind by the orchestrator",
+   "output": "55 pairs: 54 OK, 1 UNSURE (ACTH -> POMC, 0 rows), 0 WRONG; 23 pairs (18 ids) carry rows, summing to the 42 new statements (S5 correction C15 of the orchestrator's first count)"
+  }
+ ],
+ "metrics": {
+  "M1": "admitted 2122 -> 2164 (+42 RSI3_CANDIDATE, every one a PROTEIN or PROTEIN_FAMILY_OR_COMPLEX end resolved through HGNC or FamPlex; CL and UBERON admitted none). Before R-SHORT-ALIAS: +68",
+  "M2": "new statements exactly corroborated by an R1 record: share 0.0476 (S4) against a baseline of 0.0015; weak proxy, as in RSI-1, and not a working gate while the baseline is near 0 (method review #6, item 1)",
+  "M3": "0 regressions over the 2122 store/rsi1 statements; the 67 RSI1 candidates keep their keys",
+  "M4": "$0, 0 model calls, 11 network requests (10 at T0, 1 HGNC licence page at T2); 60,888,505 bytes downloaded; loop usage […]",
+  "M5": "new-pairs.json: 55 pairs, 0 WRONG, 1 UNSURE (0 rows) after R-SHORT-ALIAS; the rule removed 26 statements, 23 wrong (FLI) and 3 right (OTR -> OXTR 2, D1R -> DRD1 1)"
+ },
+ "decisions": [
+  {
+   "id": "RSI3-D1",
+   "decision": "DO NOT ADOPT resolver v5 as built (27968c8)",
+   "reason": "M1-M3 passed, but the orchestrator's M5 check found 'FLI' -> FLII under 34% of the new statements. Fixed by a general rule, never a per-name exception"
+  },
+  {
+   "id": "RSI3-D2",
+   "decision": "ADOPT resolver v5.1 (tools/rsi3_resolve.py with R-SHORT-ALIAS: an HGNC alias or previous symbol of 3 characters or fewer does not resolve) for the RSI method layer",
+   "reason": "M1 rises (+42), M2 is not below the baseline share, M3 is 0, and M5 finds no WRONG pair. The 42 statements stay RSI3_CANDIDATE and inert until the unchanged gate judges them. The 3 lost correct rows are the accepted cost; a later cycle may let a short alias containing a digit resolve"
+  },
+  {
+   "id": "RSI3-D3",
+   "decision": "Keep r2-admission-v1 unchanged; count RESOLVED_NOT_ROUTED (52 outcomes, 36 chebi: ids, 112 rows) for a later, costed list extension",
+   "reason": "a registered rule; a cycle never changes one"
+  },
+  {
+   "id": "RSI3-D4",
+   "decision": "JUDGE the 42 candidates under an owner box (estimated $0.53 at the P5N r3f rate of $0.012652 per item), together with RSI-1's 67 ($0.85)",
+   "status": "REQUESTED from the owner"
+  },
+  {
+   "id": "RSI3-D5",
+   "decision": "NEXT CYCLE RSI-4: drug identity. Map DRUG_VIA_CHEBI_ONLY mentions to ChEMBL parents through UniChem's ChEMBL-ChEBI whole-source mapping (one file), with the R-SHORT rule extended to ChEBI synonyms, the method review #6 precision flags F1-F3, and M6 connectivity",
+   "reason": "measured yield: on store/rsi1's diagnosed DRUG mentions, 65 names (216 rows) hit exactly one ChEBI id; UniChem maps 40 of them (150 rows) to exactly one ChEMBL id, and the 25 it does not map are mostly ChEBI role or class terms ('antipsychotics'). ChEMBL's chebi_par_id filter is ignored by the API (drug-identity audit, 10 of 10). Places (targets #7, #8) yield about 26 clean rows (runs/PLACES-AUDIT/audit.json) and code forms 0 of 10 sampled names, so neither is next"
+  },
+  {
+   "id": "RSI3-D6",
+   "decision": "C14 (--check compares gitignored work files): leave as is",
+   "reason": "every store --check in this program already needs the cached sources and a prior build; a fresh-clone check is a separate tooling item, not a cycle blocker"
+  },
+  {
+   "id": "RSI3-D7",
+   "decision": "PUSH after the standing checks",
+   "status": "this commit"
+  }
+ ]
+}

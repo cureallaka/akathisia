@@ -1,0 +1,38 @@
+{
+  "schema": "mechmap/routes/v1",
+  "spec": "SPEC.md §8 V-A and §17 (v1.3); registry/review-p2b-2026-10-05.json P2B-D1",
+  "status": "DRAFT (P2c)",
+  "rule": {
+    "TRAVERSE": "statements of the route are traversed in bulk (verification V1-V3 and templates-v3 rules still apply)",
+    "GATED": "a statement of the route enters a path only after the statement-check panel, under a passing calibration, has cleared it",
+    "PENDING": "not traversed until its measurement is registered and run"
+  },
+  "routes": [
+    {
+      "route": "R1-ChEMBL",
+      "state": "TRAVERSE",
+      "basis": "runs/P2B/chembl-check.json: 353 of 353 statements keep their record's action type, target and reference"
+    },
+    {
+      "route": "R1-UniProt-CA",
+      "state": "PENDING",
+      "basis": "P2c's deterministic check of side placement and direction; TRAVERSE when it reports 0 mismatches"
+    },
+    {
+      "route": "R1-SIGNOR",
+      "state": "PENDING",
+      "basis": "P2c re-measures it (va-v3.json); TRAVERSE at or above 0.90, else GATED"
+    },
+    {
+      "route": "R2",
+      "state": "GATED",
+      "basis": "runs/P2B/metrics.json: R2-V1 0.4733 and R2-V2 0.30 on fresh items under r2-admission-v1, floor 0.70"
+    },
+    {
+      "route": "R3",
+      "state": "GATED",
+      "basis": "by design: every R3 statement is judged before use"
+    }
+  ],
+  "next_version": "P2c writes routes-v2.json from its results; P5 reads the latest registered version"
+}

@@ -1,0 +1,505 @@
+{
+ "patch_version": "1.0",
+ "compound": "Clorgyline",
+ "add_nodes": [
+  {
+   "id": "pn_oxstress_prolif",
+   "label": "MAO-A-derived ROS / oxidative stress → vascular smooth-muscle proliferation",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006979",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "MAO-A on the outer mitochondrial membrane generates H2O2; in PAH this drives pulmonary vascular proliferation and oxidative stress. Clorgyline reduces both."
+  },
+  {
+   "id": "pn_pulm_vasc",
+   "label": "Pulmonary vasculature & right ventricle",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": null,
+   "xrefs": {
+    "note": "pulmonary arterial wall + RV myocardium"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "MAO-A expression increased in pulmonary vasculature of PAH patients and in SuHx rats; cardiac MAO-A increased in SuHx- and pulmonary-trunk-banding-induced RV failure."
+  },
+  {
+   "id": "pn_pah",
+   "label": "Investigational use in pulmonary arterial hypertension / RV failure",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {
+    "note": "MONDO pulmonary arterial hypertension"
+   },
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Preclinical only: clorgyline 10 mg/kg reduced RV afterload, pulmonary vascular remodeling, RV stiffness and reversed RV hypertrophy in SuHx rats; NO direct RV effect in pulmonary-trunk-banding model (benefit is vascular, not a direct inotropic/myocardial action)."
+  },
+  {
+   "id": "pn_meth_response",
+   "label": "Methamphetamine-induced hyperlocomotion / behavioral sensitization / reward (attenuated)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Clorgyline ATTENUATES the methamphetamine psychostimulant response — opposite direction to its enhancement of nicotine reinforcement (p32). Dose-dependent and partly MAO-independent: 0.1 mg/kg attenuates CPP/stereotypy with minimal monoamine-turnover change; 1 mg/kg blocks hyperlocomotion/sensitization via altered striatal/accumbal 5-HT and DA turnover; selegiline (MAO-B) inactive."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p34",
+   "source": "n_maoa",
+   "target": "pn_oxstress_prolif",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "pulmonary arterial hypertension (SuHx model); MAO-A overexpressed",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MAO-A-catalyzed H2O2/ROS generation",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/human",
+    "system": "SuHx rat lungs/RV + human PAH tissue",
+    "citations": [
+     {
+      "id": "PMID:33264068",
+      "title": "Increased MAO-A Activity Promotes Progression of Pulmonary Arterial Hypertension",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "MAO-A activity promotes the oxidative/proliferative phenotype; clorgyline (via e2 inhibition) reduces it."
+  },
+  {
+   "id": "p35",
+   "source": "pn_oxstress_prolif",
+   "target": "pn_pulm_vasc",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "PAH",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SuHx pulmonary vascular remodeling",
+    "citations": [
+     {
+      "id": "PMID:33264068",
+      "title": "Increased MAO-A Activity Promotes Progression of Pulmonary Arterial Hypertension",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.22,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Proliferation/oxidative stress drive pulmonary vascular remodeling and consecutive RV failure."
+  },
+  {
+   "id": "p36",
+   "source": "pn_pulm_vasc",
+   "target": "pn_pah",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SuHx hemodynamics/echocardiography",
+    "citations": [
+     {
+      "id": "PMID:33264068",
+      "title": "Increased MAO-A Activity Promotes Progression of Pulmonary Arterial Hypertension",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Untreated remodeling/RV dysfunction is the disease state clorgyline opposes."
+  },
+  {
+   "id": "p37",
+   "source": "n_clorgyline",
+   "target": "pn_pah",
+   "type": "treats",
+   "sign": -1,
+   "quant": {
+    "metric": "RV afterload / pulmonary vascular remodeling",
+    "value": null,
+    "unit": "reduced",
+    "assay": "RV catheterization + echocardiography, 10 mg/kg",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "SuHx PAH model; investigational/preclinical",
+    "route": "systemic",
+    "dose_threshold": "10 mg/kg"
+   },
+   "via": "MAO-A inhibition → reduced pulmonary vascular proliferation and oxidative stress",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SuHx PAH / PTB RV failure",
+    "citations": [
+     {
+      "id": "PMID:33264068",
+      "title": "Increased MAO-A Activity Promotes Progression of Pulmonary Arterial Hypertension",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Benefit is vascular — no direct RV effect in the afterload-independent pulmonary-trunk-banding model. Preclinical only, not a clinical indication."
+  },
+  {
+   "id": "p38",
+   "source": "n_clorgyline",
+   "target": "pn_meth_response",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "METH hyperlocomotion / CPP / stereotypy",
+    "value": null,
+    "unit": "attenuated (dose-dependent)",
+    "assay": "locomotion, conditioned place preference, stereotypy",
+    "species": "mouse/rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "selegiline (MAO-B)",
+    "note": "selegiline had no effect on METH hyperlocomotion"
+   },
+   "condition": {
+    "applies_when": "clorgyline pretreatment before methamphetamine; low dose (0.1 mg/kg) attenuates CPP/stereotypy with minimal turnover change",
+    "route": "SC/IP",
+    "dose_threshold": "0.1–1 mg/kg"
+   },
+   "via": "alteration of striatal/accumbal 5-HT (and DA) turnover; low-dose effect partly MAO-independent",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "methamphetamine behavioral pharmacology",
+    "citations": [
+     {
+      "id": "PMID:15664686",
+      "title": "Inhibition of Methamphetamine-Induced Hyperlocomotion in Mice by Clorgyline, a Monoamine Oxidase-a Inhibitor, Through Alteration of the 5-Hydroxytriptamine Turnover in the Striatum",
+      "year": 2005
+     },
+     {
+      "id": "PMID:16076014",
+      "title": "Repeated Clorgyline Treatment Inhibits Methamphetamine-Induced Behavioral Sensitization in Mice",
+      "year": 2005
+     },
+     {
+      "id": "PMID:19958817",
+      "title": "Low-Dose Pretreatment With Clorgyline Decreases the Levels of 3-Methoxy-4-Hydroxyphenylglycol in the Striatum and Nucleus Accumbens and Attenuates Methamphetamine-Induced Conditioned Place Preference in Rats",
+      "year": 2010
+     },
+     {
+      "id": "PMID:16791472",
+      "title": "Methamphetamine Reward in Mice as Assessed by Conditioned Place Preference Test With Supermex Sensors: Effect of Subchronic Clorgyline Pretreatment",
+      "year": 2006
+     },
+     {
+      "id": "PMID:16341934",
+      "title": "Effects of Monoamine Oxidase Inhibitors on Methamphetamine-Induced Stereotypy in Mice and Rats",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Opposite direction to nicotine (p32): clorgyline curbs amphetamine-type psychomotor activation but enhances nicotine reinforcement — distinct substrate interactions, not a contradiction. METH-CPP result is dose-specific (0.1 mg/kg attenuates; 1 and 10 mg/kg do not)."
+  },
+  {
+   "id": "p39",
+   "source": "n_maoa",
+   "target": "n_da",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "mPFC dopamine clearance velocity",
+    "value": null,
+    "unit": "30–50% inhibition",
+    "assay": "rotating-disk-electrode voltammetry, rat mPFC",
+    "species": "rat"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "striatum",
+    "note": "MAO contributes relatively more to DA clearance in the DAT-sparse mPFC than in striatum"
+   },
+   "condition": {
+    "applies_when": "medial prefrontal cortex (DAT/NET-sparse region)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "MAO-A inhibition slowing a non-uptake arm of DA clearance",
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "mPFC RDE voltammetry + microdialysis",
+    "citations": [
+     {
+      "id": "PMID:11150317",
+      "title": "Characterization of Extracellular Dopamine Clearance in the Medial Prefrontal Cortex: Role of Monoamine Uptake and Monoamine Oxidase Inhibition",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Region-specific disjoint arm of the DA-elevation branch (distinct from striatal e8): in mPFC, MAO is a quantitatively larger DA-clearance mechanism because DAT density is low; relevant to working-memory/schizophrenia DA signaling."
+  },
+  {
+   "id": "p40",
+   "source": "n_clorgyline",
+   "target": "n_maoa",
+   "type": "expression_down",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic intermittent hypoxia; human SH-SY5Y neuronal cells",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "SH-SY5Y cells (express MAO-A not MAO-B)",
+    "citations": [
+     {
+      "id": "PMID:28599322",
+      "title": "Monoamine Oxidase a Upregulated by Chronic Intermittent Hypoxia Activates Indoleamine 2,3-Dioxygenase and Neurodegeneration",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Clorgyline blocked the hypoxia-induced rise in MAO-A expression in human neuronal cells. The downstream IDO-1/kynurenine → serotonin-depletion/neurodegeneration cascade in this paper was demonstrated with the brain-selective inhibitor M30 (rat hippocampus), NOT clorgyline, so it is not attributed to clorgyline here."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p2",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:12243768",
+     "title": "Monoamine Oxidase Inhibitor-Induced Blockade of Locomotor Sensitization to Quinpirole: Role of Striatal Dopamine Uptake Inhibition",
+     "year": 2002
+    },
+    {
+     "id": "PMID:10972466",
+     "title": "A Switch Mechanism Between Locomotion and Mouthing Implicated in Sensitization to Quinpirole in Rats",
+     "year": 2000
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:12243768",
+     "title": "Monoamine Oxidase Inhibitor-Induced Blockade of Locomotor Sensitization to Quinpirole: Role of Striatal Dopamine Uptake Inhibition",
+     "year": 2002
+    },
+    {
+     "id": "PMID:10972466",
+     "title": "A Switch Mechanism Between Locomotion and Mouthing Implicated in Sensitization to Quinpirole in Rats",
+     "year": 2000
+    },
+    {
+     "id": "PMID:16758240",
+     "title": "Differential Effects of Clorgyline on Sensitization to Quinpirole in Rats Tested in Small and Large Environments",
+     "year": 2006
+    },
+    {
+     "id": "PMID:17573047",
+     "title": "Clorgyline-Induced Modification of Behavioral Sensitization to Quinpirole: Effects on Local Cerebral Glucose Utilization",
+     "year": 2007
+    },
+    {
+     "id": "PMID:9473123",
+     "title": "Monoamine Oxidase Inhibitor Sensitive Site Implicated in Sensitization to Quinpirole",
+     "year": 1997
+    }
+   ],
+   "reason": "Add three direct clorgyline-quinpirole papers: environment-dependence of the behavioral switch (resembles enhanced D1+D2 costimulation), the local-cerebral-glucose-utilization substrate (altered noradrenergic/serotonergic/limbic activity, esp. locus coeruleus and raphe magnus), and the original MQB-site implication — all strengthening the MQB→compulsive-switch edge.",
+   "citations": [
+    {
+     "id": "PMID:16758240",
+     "title": "Differential Effects of Clorgyline on Sensitization to Quinpirole in Rats Tested in Small and Large Environments",
+     "year": 2006
+    },
+    {
+     "id": "PMID:17573047",
+     "title": "Clorgyline-Induced Modification of Behavioral Sensitization to Quinpirole: Effects on Local Cerebral Glucose Utilization",
+     "year": 2007
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Clorgyline-alone enhancement of cocaine DARPP-32/D1-PKA signaling",
+   "detail": "PMID:23499958 (retrieved) showed DARPP-32 Thr34 potentiation only with COMBINED clorgyline (MAO-A) + pargyline (MAO-B) and only in the presence of cocaine; no clorgyline-alone effect on striatal DARPP-32 was isolated, so no edge added. Recorded as a tool-use/combination result."
+  },
+  {
+   "topic": "Clorgyline-specific reversal of reserpine-induced tremor/rigidity/hypokinesia",
+   "detail": "PMID:3670563 (excerpt only) lists clorgyline among MAOIs tested in the reserpine parkinsonism model but the excerpt does not report clorgyline's individual effect; could not attribute an antiparkinsonian/motor edge to clorgyline specifically."
+  },
+  {
+   "topic": "Clorgyline modulation of LPS/neuroinflammation-driven cortical neuromodulation",
+   "detail": "PMID:25890242 (excerpt only) used clorgyline as a confirmatory MAO-A tool showing LPS-induced MAO-A activity alters NE/5-HT dynamics; the pathogenic driver is LPS, not a distinct clorgyline mechanism, so no new edge added."
+  },
+  {
+   "topic": "Clorgyline as a functionally relevant sigma-1 ligand",
+   "detail": "PMID:7927262 (excerpt only) ranks clorgyline in a sigma-like/progesterone-binding-site affinity order in rat liver microsomes but gives no Ki and no CNS functional correlate; combined with the prior negative behavioral attribution (PMID:12652347), insufficient to add or upgrade a sigma edge."
+  },
+  {
+   "topic": "T1AM (3-iodothyronamine) metabolism/target shared with clorgyline",
+   "detail": "PMID:22889145 (excerpt only) uses clorgyline to probe T1AM pharmacology (memory/analgesia); findings are properties of T1AM/its metabolites, not clorgyline, and do not transfer per the compound-transfer rule."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "22889145",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Results describe T1AM (and its metabolites); clorgyline is only a metabolic-probe tool. Findings do not transfer to clorgyline."
+  },
+  {
+   "pmid": "37501771",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study of apigenin's antidepressant action on MAO-A; clorgyline not the test compound. No clorgyline-specific result."
+  },
+  {
+   "pmid": "23499958",
+   "used": false,
+   "access": "retrieved",
+   "reason": "DARPP-32 Thr34 potentiation required COMBINED clorgyline+pargyline plus cocaine; no clean clorgyline-alone effect to graft. Logged in searched_not_found."
+  },
+  {
+   "pmid": "11150317",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Clorgyline directly produced 30–50% inhibition of mPFC dopamine clearance (RDE voltammetry). Added region-specific edge p39 (MAO-A is a larger DA-clearance arm in the DAT-sparse mPFC)."
+  },
+  {
+   "pmid": "25890242",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Clorgyline used as confirmatory MAO-A tool in an LPS neuroinflammation model; no distinct clorgyline mechanism. Logged in searched_not_found."
+  },
+  {
+   "pmid": "3670563",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Excerpt lists clorgyline among MAOIs in reserpine model but gives no clorgyline-specific outcome; cannot attribute a motor edge."
+  },
+  {
+   "pmid": "28599322",
+   "used": true,
+   "access": "retrieved",
+   "reason": "In human SH-SY5Y cells, clorgyline blocked hypoxia-induced MAO-A expression increase — added edge p40 (E4). Downstream IDO/kynurenine cascade shown with M30 only, so not attributed to clorgyline."
+  },
+  {
+   "pmid": "16791472",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Clorgyline-specific METH CPP study; contributes to new phenotype node pn_meth_response and edge p38 (with corroborating clorgyline METH papers)."
+  },
+  {
+   "pmid": "7927262",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Rank-order sigma-like/progesterone-site binding in liver microsomes only; no Ki, no functional correlate, and sigma role already shown negative behaviorally. No edge."
+  },
+  {
+   "pmid": "33264068",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Direct clorgyline rat study: 10 mg/kg reduced RV afterload and pulmonary vascular remodeling via reduced proliferation/oxidative stress. Added PAH branch (nodes pn_oxstress_prolif, pn_pulm_vasc, pn_pah; edges p34–p37)."
+  },
+  {
+   "pmid": "17573047",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Clorgyline modifies quinpirole behavioral sensitization with altered local cerebral glucose utilization (LC, raphe, limbic); added as supporting citation to the MQB→compulsive-switch edge p2."
+  },
+  {
+   "pmid": "16758240",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Clorgyline's quinpirole switch is environment-modulated and resembles enhanced D1+D2 costimulation; added as supporting citation to p2."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

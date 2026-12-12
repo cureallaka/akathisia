@@ -1,0 +1,504 @@
+{
+ "patch_version": "1.0",
+ "compound": "Survodutide",
+ "add_nodes": [
+  {
+   "id": "pn_cirrhosis",
+   "label": "MASH-related / compensated-decompensated cirrhosis (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0004355",
+   "xrefs": {
+    "NCT": "NCT05296733"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Open-label phase I (N=24 Part B, 87.5% with MASH) in Child-Pugh A/B cirrhosis: liver fat, liver stiffness (LSM), ELF, PRO-C3 and body weight reduced after 28 wk; PK unchanged in cirrhosis (no dose adjustment). Phase III LIVERAGE-Cirrhosis (NCT06632457) ongoing."
+  },
+  {
+   "id": "pn_bi1820237",
+   "label": "BI 1820237 (long-acting NPY2R agonist)",
+   "layer": 0,
+   "kind": "compound",
+   "primary_id": null,
+   "xrefs": {
+    "NCT": "NCT05751226"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Peptidic PYY3-36-mimetic NPY2R agonist; studied alone and combined with survodutide (and separately with liraglutide). Added only as the co-agonist constituent of a survodutide combination."
+  },
+  {
+   "id": "pn_npy2r",
+   "label": "Neuropeptide Y receptor type 2 (NPY2R)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": "UniProt:P49146",
+   "xrefs": {
+    "HGNC": "NPY2R"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Gi-coupled Y2 receptor on hypothalamic NPY/AgRP neurons; anorexigenic. Target of the co-agonist, not of survodutide itself."
+  },
+  {
+   "id": "pn_combo",
+   "label": "Survodutide + BI 1820237 combination (NPY2R + GCGR/GLP-1R)",
+   "layer": 0,
+   "kind": "blend",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Preclinical fixed-combination concept; emergent synergistic weight loss beyond survodutide alone."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p22",
+   "source": "n3",
+   "target": "n20",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "paracetamol Cmax (gastric-emptying surrogate)",
+    "value": null,
+    "unit": "transient decrease, attenuating with continued dosing",
+    "assay": "paracetamol absorption test",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "acute/early dosing; effect diminishes, disappears or reverses with continued dose escalation (tachyphylaxis)",
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "phase I MRD PK/PD",
+    "citations": [
+     {
+      "id": "PMID:36527386",
+      "title": "Phase I studies of the safety, tolerability, pharmacokinetics and pharmacodynamics of the dual glucagon receptor/glucagon-like peptide-1 receptor agonist BI 456906",
+      "year": 2023
+     },
+     {
+      "id": "PMID:36974349",
+      "title": "A randomized Phase I study of the safety, tolerability, pharmacokinetics and pharmacodynamics of BI 456906, a dual glucagon receptor/glucagon-like peptide-1 receptor agonist, in healthy Japanese men with overweight/obesity",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human confirmation that survodutide delays gastric emptying but that this effect is TRANSIENT/desensitizing — corroborates the functional tachyphylaxis of the desensitization branch (p4), while glycemic/weight effects persist."
+  },
+  {
+   "id": "p23",
+   "source": "pn_bi1820237",
+   "target": "pn_npy2r",
+   "type": "agonist",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "NPY2R pharmacology / food intake",
+    "citations": [
+     {
+      "id": "PMID:40619099",
+      "title": "Novel NPY2R Agonist BI 1820237 Provides Synergistic Anti-Obesity Efficacy When Combined With the GCGR/GLP-1R Dual Agonist Survodutide",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Constituent mechanism of the co-agonist; dose-dependently reduced food intake/gastric emptying in lean mice."
+  },
+  {
+   "id": "p24",
+   "source": "n1",
+   "target": "pn_combo",
+   "type": "component_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "combination pharmacology",
+    "citations": [
+     {
+      "id": "PMID:40619099",
+      "title": "Novel NPY2R Agonist BI 1820237 Provides Synergistic Anti-Obesity Efficacy When Combined With the GCGR/GLP-1R Dual Agonist Survodutide",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Survodutide as a constituent of the preclinical combination."
+  },
+  {
+   "id": "p25",
+   "source": "pn_bi1820237",
+   "target": "pn_combo",
+   "type": "component_of",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "combination pharmacology",
+    "citations": [
+     {
+      "id": "PMID:40619099",
+      "title": "Novel NPY2R Agonist BI 1820237 Provides Synergistic Anti-Obesity Efficacy When Combined With the GCGR/GLP-1R Dual Agonist Survodutide",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NPY2R agonist constituent."
+  },
+  {
+   "id": "p26",
+   "source": "pn_combo",
+   "target": "n30",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "body-weight reduction (DIO mice)",
+    "value": 22,
+    "unit": "% combination vs 17% survodutide alone (p<0.01); +265% efficacy increase, ED50 11.7 nmol/kg",
+    "assay": "diet-induced obese mice, regression interaction analysis",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "combination with NPY2R agonist",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "DIO mouse body weight",
+    "citations": [
+     {
+      "id": "PMID:40619099",
+      "title": "Novel NPY2R Agonist BI 1820237 Provides Synergistic Anti-Obesity Efficacy When Combined With the GCGR/GLP-1R Dual Agonist Survodutide",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": true,
+   "notes": "Synergy is emergent: BI 1820237 alone produced no significant weight loss in DIO mice but amplified survodutide's effect. No human combination outcome data yet."
+  },
+  {
+   "id": "p27",
+   "source": "n1",
+   "target": "o2",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "phase I dose-escalation safety",
+    "citations": [
+     {
+      "id": "PMID:36974349",
+      "title": "A randomized Phase I study of the safety, tolerability, pharmacokinetics and pharmacodynamics of BI 456906, a dual glucagon receptor/glucagon-like peptide-1 receptor agonist, in healthy Japanese men with overweight/obesity",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Supplies the previously edge-less node o2: one Japanese phase I participant withdrew for amylase increase; consistent with the pancreatic-enzyme GLP-1-class signal (no adjudicated pancreatitis)."
+  },
+  {
+   "id": "p28",
+   "source": "n1",
+   "target": "pn_cirrhosis",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Child-Pugh A/B cirrhosis with overweight/obesity (investigational)",
+    "route": "subcutaneous",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label, non-randomized phase I",
+    "citations": [
+     {
+      "id": "PMID:38857788",
+      "title": "Efficacy, Tolerability and Pharmacokinetics of Survodutide, a Glucagon/Glucagon-Like Peptide-1 Receptor Dual Agonist, in Cirrhosis",
+      "year": 2024
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Exploratory: reduced liver fat, liver stiffness, ELF, PRO-C3, liver volume and body weight over 28 wk; graded E2 (small, uncontrolled). PK unaffected by cirrhosis."
+  }
+ ],
+ "revise": [
+  {
+   "target": "eo2",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Dose-response effects on HbA1c and bodyweight reduction of survodutide, a dual glucagon/GLP-1 receptor agonist, compared with placebo and open-label semaglutide in people with type 2 diabetes: a randomised clinical trial",
+     "year": 2024
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:36527386",
+     "title": "Phase I studies of the safety, tolerability, pharmacokinetics and pharmacodynamics of the dual glucagon receptor/glucagon-like peptide-1 receptor agonist BI 456906",
+     "year": 2023
+    },
+    {
+     "id": "PMID:36974349",
+     "title": "A randomized Phase I study of the safety, tolerability, pharmacokinetics and pharmacodynamics of BI 456906, a dual glucagon receptor/glucagon-like peptide-1 receptor agonist, in healthy Japanese men with overweight/obesity",
+     "year": 2023
+    },
+    {
+     "id": null,
+     "title": "Dose-response effects on HbA1c and bodyweight reduction of survodutide, a dual glucagon/GLP-1 receptor agonist, compared with placebo and open-label semaglutide in people with type 2 diabetes: a randomised clinical trial",
+     "year": 2024
+    }
+   ],
+   "reason": "Reinforce the GCGR target-engagement edge (survodutide→reduced plasma amino acids) with two independent phase I human PK/PD studies that directly measured dose-related declines in plasma alanine and tyrosine (most prominent) plus dose-dependent glucagon reduction, confirming simultaneous GCGR/GLP-1R engagement in humans.",
+   "citations": [
+    {
+     "id": "PMID:36527386",
+     "title": "Phase I studies of the safety, tolerability, pharmacokinetics and pharmacodynamics of the dual glucagon receptor/glucagon-like peptide-1 receptor agonist BI 456906",
+     "year": 2023
+    },
+    {
+     "id": "PMID:36974349",
+     "title": "A randomized Phase I study of the safety, tolerability, pharmacokinetics and pharmacodynamics of BI 456906, a dual glucagon receptor/glucagon-like peptide-1 receptor agonist, in healthy Japanese men with overweight/obesity",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p4",
+   "field": "evidence",
+   "from": {
+    "grade": "E4",
+    "species": "mixed",
+    "system": "INS-1 cells / transgenic mice",
+    "citations": [
+     {
+      "id": "PMID:15561912",
+      "title": "Chronic exposure to GLP-1R agonists promotes homologous GLP-1 receptor desensitization in vitro but does not attenuate GLP-1R-dependent glucose homeostasis in vivo",
+      "year": 2004
+     }
+    ],
+    "inferred": false
+   },
+   "to": {
+    "grade": "E2",
+    "species": "mixed",
+    "system": "INS-1 cells / transgenic mice + survodutide phase I gastric-emptying PD",
+    "citations": [
+     {
+      "id": "PMID:15561912",
+      "title": "Chronic exposure to GLP-1R agonists promotes homologous GLP-1 receptor desensitization in vitro but does not attenuate GLP-1R-dependent glucose homeostasis in vivo",
+      "year": 2004
+     },
+     {
+      "id": "PMID:36527386",
+      "title": "Phase I studies of the safety, tolerability, pharmacokinetics and pharmacodynamics of the dual glucagon receptor/glucagon-like peptide-1 receptor agonist BI 456906",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "reason": "Add survodutide-specific human in vivo evidence of functional tachyphylaxis: the delayed-gastric-emptying effect attenuated, disappeared or reversed with continued dose escalation, a clinical correlate of the desensitization branch — while weight/glucose effects persisted.",
+   "citations": [
+    {
+     "id": "PMID:36527386",
+     "title": "Phase I studies of the safety, tolerability, pharmacokinetics and pharmacodynamics of the dual glucagon receptor/glucagon-like peptide-1 receptor agonist BI 456906",
+     "year": 2023
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:39821928",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Subgroup efficacy modifier (females > males for weight/waist reduction); describes effect-modification, not a new molecule→phenotype mechanism. No new edge in this schema."
+  },
+  {
+   "pmid": "PMID:36527386",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Phase I human PK/PD (E2): dose-related falls in plasma alanine/tyrosine and glucagon confirm GCGR+GLP-1R target engagement (strengthens eo2); transient/desensitizing delayed gastric emptying supports p22 and p4."
+  },
+  {
+   "pmid": "PMID:37330144",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Narrative perspective/review, not primary evidence; oxyntomodulin-mimetic framing already captured in compound class."
+  },
+  {
+   "pmid": "PMID:42599381",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SYNCHRONIZE-CN design/baseline paper; no outcome or mechanism results."
+  },
+  {
+   "pmid": "PMID:38857788",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Open-label phase I in cirrhosis (E2): reductions in liver fat, LSM, ELF, PRO-C3 and body weight support new investigational indication node pn_cirrhosis (p28); PK unchanged in cirrhosis."
+  },
+  {
+   "pmid": "PMID:39495965",
+   "used": false,
+   "access": "retrieved",
+   "reason": "SYNCHRONIZE-1/-2 design paper; endpoints/design only, no results to graph."
+  },
+  {
+   "pmid": "PMID:36974349",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Japanese phase I (E2): reduced plasma alanine/glucagon (GCGR/GLP-1R engagement, strengthens eo2), transient delayed gastric emptying (p22), and an amylase-increase withdrawal supporting pancreatic-enzyme node o2 (p27)."
+  },
+  {
+   "pmid": "PMID:42219222",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SYNCHRONIZE-JP design/baseline paper; no results."
+  },
+  {
+   "pmid": "PMID:41187967",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SYNCHRONIZE-1 baseline-characteristics paper; no outcome data."
+  },
+  {
+   "pmid": "PMID:39453356",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "SYNCHRONIZE-CVOT rationale/design only; no cardiovascular outcome results yet to support an effect edge."
+  },
+  {
+   "pmid": "PMID:40963161",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review article (Cardiology in Review); not primary evidence."
+  },
+  {
+   "pmid": "PMID:40619099",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Animal combination study (E3): survodutide + NPY2R agonist BI 1820237 gave emergent synergistic weight loss (22% vs 17%; +265% efficacy). Supports blend node pn_combo and edges p23-p26 for the named member."
+  },
+  {
+   "pmid": "PMID:40557198",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Systematic review/meta-analysis of survodutide RCTs (E1) but abstract-level only; efficacy/weight/GI-AE conclusions duplicate meta-analysis evidence already cited (e.g., existing n30/n33/n34 edges). No new distinct quantitative edge extractable."
+  }
+ ],
+ "searched_not_found": [
+  {
+   "topic": "Human combination-trial outcomes for survodutide + NPY2R agonist",
+   "detail": "The survodutide+BI 1820237 synergy is mouse-only (PMID:40619099); the human phase I combination study (NCT05751226) was referenced as ongoing but no human efficacy/PD results for the survodutide combination were located. Edge p26 kept at E3."
+  },
+  {
+   "topic": "Dedicated survodutide cardiovascular or renal outcome results",
+   "detail": "Only the SYNCHRONIZE-CVOT design paper (PMID:39453356) was found; no completed CV/renal endpoint data for survodutide to support an outcome edge."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,364 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_drug_escalation",
+   "label": "Escalation of / compulsive-like motivation for drug intake (extended-access self-administration)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "high",
+   "notes": "Direct nor-BNI action: a single long-acting dose blocks escalation of and progressive-ratio motivation for heroin and methamphetamine, a compulsivity measure the earlier graph only implied [PMID:24305833][PMID:25762676]."
+  },
+  {
+   "id": "pn_withdrawal",
+   "label": "Opioid (morphine) withdrawal severity & withdrawal-induced conditioned place aversion",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "nor-BNI attenuates precipitated-withdrawal signs and the consequent CPA in two independent studies (systemic 20 mg/kg; i.c.v. 20-40 ug); the dorsal-hippocampal dynorphin/KOR upregulation is the substrate [PMID:25591478][PMID:36127507]. Distinct from the minority paradoxical-potentiation node pn_wd."
+  },
+  {
+   "id": "pn_cognition",
+   "label": "Cannabinoid (THC)-induced cognitive deficit",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "nor-BNI (and beta-FNA, but not naltrindole) attenuated THC-induced cognitive deficits, implicating KOR in cannabinoid cognitive impairment [PMID:21858449]."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p44",
+   "source": "n_cmpd",
+   "target": "pn_drug_escalation",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "escalation of methamphetamine intake under extended access; nor-BNI into NAc shell or systemic",
+    "route": "systemic/intra-NAc shell",
+    "dose_threshold": null
+   },
+   "via": "KOR antagonism (NAc shell)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "extended-access methamphetamine self-administration",
+    "citations": [
+     {
+      "id": "PMID:25762676",
+      "title": "κ Opioid receptors in the nucleus accumbens shell mediate escalation of methamphetamine intake",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific support for the SUD branch (previously class-level pn_sud_clin): nor-BNI attenuates psychostimulant intake escalation via NAc-shell KOR."
+  },
+  {
+   "id": "p45",
+   "source": "n_cmpd",
+   "target": "pn_drug_escalation",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "dose",
+    "value": 30,
+    "unit": "mg/kg single dose (long-acting)",
+    "assay": "extended-access heroin self-administration + progressive ratio",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "escalation of and motivation for heroin intake; single high dose given before extended access",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": "long-acting KOR antagonism",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "extended-access heroin self-administration, progressive-ratio reinforcement",
+    "citations": [
+     {
+      "id": "PMID:24305833",
+      "title": "Long-term antagonism of κ opioid receptors prevents escalation of and increased motivation for heroin intake",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Directly instantiates the catalog's 'long-acting, single-dose, weeks' claim in an addiction model: one dose reduced escalation and compulsive-like progressive-ratio responding."
+  },
+  {
+   "id": "p46",
+   "source": "n_cmpd",
+   "target": "n_kor",
+   "type": "antagonist",
+   "sign": -1,
+   "quant": {
+    "metric": "onset/duration",
+    "value": null,
+    "unit": "cumulative block of U50,488 analgesia by 20-30 d with 1 mg/kg repeated; single 1 mg/kg persists >=1 week",
+    "assay": "U50,488 antinociception (warm-water tail-withdrawal)",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "repeated low-dose (1 mg/kg) administration; effect accumulates; retained in ovariectomized mice (estrogen-independent)",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "cumulative KOR inactivation / antinociception",
+    "citations": [
+     {
+      "id": "PMID:30787880",
+      "title": "Repeated Administration of Norbinaltorphimine Produces Cumulative Kappa Opioid Receptor Inactivation",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific mechanistic support for the defining long-acting pharmacology: low repeated doses accumulate into slow, near-complete KOR inactivation; estrogen-independent (contrasts the estrogen-gated TIDA action in p7). Endpoints are existing core nodes, so no node added to core."
+  },
+  {
+   "id": "p47",
+   "source": "n_cmpd",
+   "target": "pn_withdrawal",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "dose",
+    "value": 20,
+    "unit": "mg/kg systemic (5 h pre) or 20-40 ug i.c.v.",
+    "assay": "naltrexone-precipitated morphine withdrawal + conditioned place aversion",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "KOR blockade before precipitated withdrawal/CPA pairing",
+    "route": "systemic or i.c.v.",
+    "dose_threshold": null
+   },
+   "via": "KOR antagonism (incl. dorsal hippocampus)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "precipitated morphine withdrawal, CPA",
+    "citations": [
+     {
+      "id": "PMID:25591478",
+      "title": "The kappa-opioid receptor antagonist, nor-binaltorphimine (nor-BNI), decreases morphine withdrawal and the consequent conditioned place aversion in rats",
+      "year": 2015
+     },
+     {
+      "id": "PMID:36127507",
+      "title": "Upregulation of dynorphin/kappa opioid receptor system in the dorsal hippocampus contributes to morphine withdrawal-induced place aversion",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Two independent studies show nor-BNI DECREASES morphine-withdrawal signs and withdrawal-induced CPA, the better-replicated direction; reconciles with the single-paradigm paradoxical potentiation in p36."
+  },
+  {
+   "id": "p48",
+   "source": "n_cmpd",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "naltrindole (delta, inactive)",
+    "note": "nor-BNI and beta-FNA attenuated the deficit; naltrindole did not"
+   },
+   "condition": {
+    "applies_when": "THC-induced cognitive deficit",
+    "route": "systemic",
+    "dose_threshold": null
+   },
+   "via": "KOR antagonism",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "object-recognition / cognitive task after THC",
+    "citations": [
+     {
+      "id": "PMID:21858449",
+      "title": "Involvement of opioid system in cognitive deficits induced by Δ9-tetrahydrocannabinol in rats",
+      "year": 2012
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Implicates KOR (dynorphin) downstream of cannabinoid cognitive impairment; a new nor-BNI phenotype branch not previously graphed."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p36",
+   "field": "notes",
+   "from": "Direction is paradoxical and timing-dependent: a separate study found nor-BNI DECREASES morphine withdrawal and its CPA [93].",
+   "to": "Minority paradoxical/timing-dependent finding. The better-replicated direction is attenuation: two independent studies (now graphed as p47, pn_withdrawal) show nor-BNI DECREASES morphine-withdrawal signs and withdrawal-induced CPA. p36 is retained only for the specific pretreatment paradigm in which potentiation was reported [PMID:25591478][PMID:36127507].",
+   "reason": "Two directly-on-compound studies establish the attenuation direction as predominant; constrain the paradoxical potentiation edge rather than letting the conflict stand unexplained.",
+   "citations": [
+    {
+     "id": "PMID:25591478",
+     "title": "The kappa-opioid receptor antagonist, nor-binaltorphimine (nor-BNI), decreases morphine withdrawal and the consequent conditioned place aversion in rats",
+     "year": 2015
+    },
+    {
+     "id": "PMID:36127507",
+     "title": "Upregulation of dynorphin/kappa opioid receptor system in the dorsal hippocampus contributes to morphine withdrawal-induced place aversion",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "p22",
+   "field": "notes",
+   "from": "Core implied consequence: improves reward learning rate without raising hedonic set-point; low abuse liability.",
+   "to": "Core implied consequence: improves reward learning rate without raising hedonic set-point; low abuse liability. Model-specific negative: nor-BNI (like the KOR agonist U69593) did NOT reverse acid/pain-induced depression of intracranial self-stimulation in rats, so the anti-anhedonic effect is not universal across depression-of-behavior models [PMID:32382785].",
+   "reason": "A direct negative tempers the breadth of the anti-anhedonia claim without overturning the stress/dependence-model evidence.",
+   "citations": [
+    {
+     "id": "PMID:32382785",
+     "title": "Effects of repeated treatment with monoamine-transporter-inhibitor antidepressants on pain-related depression of intracranial self-stimulation in rats",
+     "year": 2020
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "nor-BNI independent antipsychotic/sensorimotor-gating effect",
+   "detail": "PMID:19374836: nor-BNI used only as a tool to confirm the KOR agonist TRK-820 (nalfurafine) produced the antipsychotic-like effect in rat schizophrenia models; the effect is the agonist's, so no nor-BNI target/phenotype edge is supported."
+  },
+  {
+   "topic": "nor-BNI effect on pain-depressed reward (ICSS)",
+   "detail": "PMID:32382785: norbinaltorphimine did NOT block acid-induced depression of ICSS or body weight (neither did the KOR agonist U69593) — a model-specific negative; used only to add a caveat to p22, no new edge."
+  },
+  {
+   "topic": "nor-BNI effect on methamphetamine dopaminergic neurotoxicity",
+   "detail": "PMID:29467000: nor-BNI was a tool that reversed ginsenoside Re's KOR-mediated neuroprotection; the protective effect is ginsenoside's (other-compound), so no nor-BNI edge. Implies only that endogenous dynorphin/KOR tone can be neuroprotective."
+  },
+  {
+   "topic": "nor-BNI cardioprotection in myocardial ischemia/reperfusion",
+   "detail": "PMID:19608010: cardioprotection (reduced infarct size, CK/LDH, apoptosis) is the KOR agonist U50488H's effect, abolished by nor-BNI as a tool; no independent nor-BNI cardiac action shown, so no edge. Establishes a peripheral/cardiac KOR role only."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:19374836",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "nor-BNI used only to confirm the antipsychotic-like effect belongs to the KOR agonist TRK-820/nalfurafine; other-compound effect, does not transfer. No edge."
+  },
+  {
+   "pmid": "PMID:21858449",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI action: attenuated THC-induced cognitive deficits (delta antagonist naltrindole did not), implicating KOR. New node pn_cognition + edge p48 (E3)."
+  },
+  {
+   "pmid": "PMID:32382785",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Negative for nor-BNI — did not block pain-depressed ICSS. Used to add a caveat to p22; logged as model-specific negative, no new edge."
+  },
+  {
+   "pmid": "PMID:25762676",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI effect: selective KOR antagonist attenuated escalation of methamphetamine intake via NAc-shell KOR (E3). New node pn_drug_escalation + edge p44."
+  },
+  {
+   "pmid": "PMID:24305833",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI effect: single long-acting dose prevented escalation of and motivation (progressive ratio) for heroin (E3). Edge p45; instantiates the long-acting single-dose claim in addiction."
+  },
+  {
+   "pmid": "PMID:29467000",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "nor-BNI was a tool reversing ginsenoside Re's KOR-mediated neuroprotection; the effect is the other compound's. No nor-BNI edge."
+  },
+  {
+   "pmid": "PMID:30787880",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI study: repeated 1 mg/kg produces slowly accumulating, near-complete, estrogen-independent KOR inactivation persisting >=1 week (E3). Edge p46 to existing n_kor, supporting the defining long-acting pharmacology."
+  },
+  {
+   "pmid": "PMID:19608010",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Cardioprotection is the KOR agonist U50488H's effect, abolished by nor-BNI as a tool; no independent nor-BNI cardiac action. No edge."
+  },
+  {
+   "pmid": "PMID:36127507",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI effect: i.c.v. norBNI (20-40 ug) attenuated morphine-withdrawal-induced CPA; dorsal-hippocampal dynorphin/KOR substrate (E3). Supports pn_withdrawal/p47 and reconciles p36."
+  },
+  {
+   "pmid": "PMID:25591478",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct nor-BNI effect: 20 mg/kg decreased precipitated morphine-withdrawal signs and consequent CPA (E3). Supports pn_withdrawal/p47; establishes attenuation as the predominant direction vs p36."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

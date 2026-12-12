@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "aggregate-histaminergic-pharmacodynamic-burden-audit",
+  "canonical_name": "Aggregate histaminergic pharmacodynamic burden audit",
+  "aliases": [
+    "total H1 load reconciliation",
+    "histaminergic arousal-axis stacking audit",
+    "cumulative H1/H3/HDC/HNMT exposure review",
+    "sedative-buffer accounting"
+  ],
+  "one_line": "A structured reconciliation of total central histaminergic load - summed H1 antagonism, H3-active agents, HDC inhibitors, HNMT inhibitors and wake promoters - exposing hidden arousal-axis stacking and silent sedative-buffer erosion across prescriptions.",
+  "system": "histaminergic",
+  "secondary_systems": [
+    "pharmacokinetic",
+    "circadian_sleep"
+  ],
+  "circuit_loci": [
+    "hypothalamus",
+    "systemic_peripheral",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "Aggregate central H1 occupancy from co-prescriptions",
+      "kind": "physiological_process",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Summed affinity-weighted H1 antagonism across psychiatric, non-psychiatric and OTC agents."
+    },
+    {
+      "symbol": "HRH3",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.4,
+      "note": "H3-active agents (inverse agonists, agonists) move arousal in opposite directions; both tracked."
+    },
+    {
+      "symbol": "HDC",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.35,
+      "note": "HDC-inhibiting exposures lower histamine synthesis."
+    },
+    {
+      "symbol": "HNMT",
+      "kind": "enzyme",
+      "direction": "other",
+      "confidence": 0.35,
+      "note": "HNMT-inhibiting co-exposures raise CNS histamine tone."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each agent contributes affinity-weighted occupancy or enzyme-level perturbation; the audit sums vectors rather than counting drugs, so a quinoline antimalarial (HNMT inhibition), a wake promoter and three incidental H1 blockers register as one net arousal-axis displacement.",
+    "cellular": "Net H1 blockade below perception thresholds still lowers arousal-network gain cumulatively; conversely stacked pro-histaminergic exposures raise it.",
+    "circuit": "The summed vector determines how much arousal-buffer headroom remains before latent restlessness is expressed, and how fragile that buffer is to any switch or dose change.",
+    "symptom": "Audit outputs explain otherwise puzzling presentations: unexplained somnolence with paradoxical restlessness at trough times, late-emerging restlessness at unchanged doses, and disproportionate sensitivity to minor regimen changes.",
+    "chain": [
+      "inventory all H1-, H3-, HDC- and HNMT-active exposures including OTC and herbal sources",
+      "compute net arousal-axis displacement vector",
+      "identify stacking that erodes the sedative buffer or inflates arousal drive",
+      "simplify or re-time the offending agents",
+      "restore interpretability of the akathisia picture and prevent misattribution-driven escalation"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days to weeks after simplification",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Affinity-table summation is an estimate, not a measurement; H1 occupancy is not clinically assayable, sedation complaints are multifactorial, and audits find associations that require confirmatory dechallenge before causal weight is granted."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Occult H1 stacking (for example a sedating antipsychotic plus hydroxyzine plus an OTC sleep aid) distorts apparent dose-response and hides the true culprit; reconciliation restores attribution accuracy the same way the dopaminergic and noradrenergic audits do for their axes.",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Sedative masking is a recognised tardive trap; knowing the accumulated H1 buffer before any switch predicts unmasking severity and prevents abrupt buffer loss during transitions.",
+      "masking_only": true
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "During withdrawal the arousal system is hypersensitive; residual H1-active sedatives and any wake promoter dominate the net vector, and their staged removal or retention is a first-order determinant of the perceived withdrawal restlessness curve.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.4,
+      "rationale": "Chronic persistent presentations typically accumulate stacked sedatives over years; simplification improves sleep architecture, daytime function and interpretability, and removes iatrogenic fog that blocks every other mechanistic read.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured histaminergic load reconciliation (medication-review instrument)",
+      "kind": "deprescribing",
+      "availability": "nonpharmacological",
+      "notes": "Mirrors the ACB-scale approach: affinity-weighted summation across psychiatric, non-psychiatric, OTC and herbal sources, with net-vector reporting."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Affinity-weighted anticholinergic burden scales predict cumulative central effects from stacked prescriptions; the identical summation logic transfers to H1 occupancy, where multiple sub-threshold blockers compose into measurable sedation.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference by analogy to validated anticholinergic burden instruments",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-26T15:36:10.147Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_report_human",
+      "claim": "New-onset restless legs syndrome followed treatment with fexofenadine, a peripherally selective non-sedating antihistamine, and resolved on withdrawal - so restlessness can be produced by an agent that contributes essentially nothing to the central H1 occupancy this record's audit sums, undercutting central histaminergic load as the operative quantity.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "direction": "refutes",
+      "citations": [
+        {
+          "pmid": "41626088",
+          "title": "Restless Legs Syndrome Associated With Fexofenadine Use: A Case Report.",
+          "year": 2026,
+          "source_note": "[falsify-2026-09-25] Pass C, skeptic contract v1 (bears_on: core) - quote: \"Although fexofenadine is classified as a peripherally selective, nonsedating antihistamine, this report underscores that even second-generation agents may contribute to RLS in susceptible individuals.\"",
+          "verification": {
+            "state": "verified",
+            "checked_at": "2026-09-26T15:36:10.147Z",
+            "actual_title": "Restless Legs Syndrome Associated With Fexofenadine Use: A Case Report.",
+            "title_similarity": 1
+          },
+          "publication_types": [
+            "Journal Article"
+          ],
+          "design_class": "unresolved"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Aggressive de-sedation in a patient whose sleep already fragments can worsen restlessness faster than the buffer rebuilds.",
+      "severity": "low",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Sequence removals one agent at a time with hold rules, as in the multi-agent deprescribing sequencing record."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "noradrenergic-arousal-burden-audit",
+      "type": "synergy",
+      "note": "Parallel audits on the histaminergic and noradrenergic axes jointly reconstruct total arousal load.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "prerequisite_for",
+      "note": "The audit operationalises the masking/unmasking construct into a countable quantity.",
+      "confidence": 0.55
+    },
+    {
+      "slug": "histamine-dependent-wake-promoter-coexposure-audit",
+      "type": "redundant_with",
+      "note": "The wake-promoter audit is subsumed as the pro-arousal arm of this fuller reconciliation.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "first-generation-antihistamine-self-medication-covert-antimuscarinic-load",
+      "type": "upstream_of",
+      "note": "Self-medication discoveries feed directly into the summed vector.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "upstream_of",
+      "note": "Fade liability scales with the summed H1 load the audit computes.",
+      "confidence": 0.45
+    },
+    {
+      "slug": "multi-agent-deprescribing-sequencing",
+      "type": "compensates_for",
+      "note": "Supplies the ordering discipline for executing audit findings safely.",
+      "confidence": 0.45
+    }
+  ],
+  "biomarkers": [
+    "estimated summed H1 affinity score per regimen",
+    "tele-methylhistamine where available",
+    "sleep efficiency and interdaily stability indices before and after simplification"
+  ],
+  "testable_predictions": [
+    "Estimated H1 burden scores should correlate with observed sedation and with unmasking severity during antipsychotic switches.",
+    "Regimens above a burden threshold should show disproportionately higher akathisia incidence at equivalent D2 occupancy.",
+    "Prospective simplification guided by the audit should reduce BARS global scores in stacked chronic presentations without changing D2 exposure."
+  ],
+  "open_questions": [
+    "Can a validated weighting table for H1 affinity across common agents be assembled from existing binding data?",
+    "Should the audit report separate day-time and night-time vectors given chronopharmacological dosing?"
+  ],
+  "differential_notes": "Value concentrates where arousal-state interpretability matters: acute attribution, withdrawal hypersensitivity, and chronic polypharmacy fog. Tardive gains only through masking awareness, since the audit treats expression buffers, not the supersensitivity substrate.",
+  "provenance": {
+    "created_at": "2026-08-27T01:58:11.699Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p8",
+    "domain": "gap-histaminergic",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T01:58:11.699Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "falsify-2026-09-25"
+    ]
+  },
+  "status": "contested",
+  "id": "pw_aggregate_histaminergic_pharmacodynamic_burden_audit",
+  "scores": {
+    "breadth_score": 25.9,
+    "confidence": 0.44,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0.4,
+    "best_contradiction_tier": "case_report_human",
+    "composite": 20,
+    "translational_readiness": 0,
+    "discovery_value": 11.4,
+    "breadth": 3,
+    "harm_penalty": 0,
+    "signature": "A+2 T+1 W+2 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+1 W+2 C+2 | POS=7 NEG=0 breadth=3 raw=7x1.36=9.52 breadth_score=25.9 conf=0.44 evid=0.05(mechanistic_inference) contra=0.4(case_report_human) => composite=20 translational=0 discovery=11.4"
+  },
+  "review_notes": [
+    "[falsify-2026-09-25] WEAKENED: 1 contradicting finding(s) appended as direction=refutes evidence; 5 queries, 10 abstracts screened; see runs/falsify-2026-09-25/verdicts.json"
+  ]
+}

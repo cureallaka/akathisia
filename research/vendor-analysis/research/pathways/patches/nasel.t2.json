@@ -1,0 +1,819 @@
+{
+ "patch_version": "1.0",
+ "compound": "NA-Selank",
+ "add_nodes": [
+  {
+   "id": "pn_enkephalin",
+   "label": "Endogenous enkephalins (Met-/Leu-enkephalin) level",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Plasma enkephalin hydrolysis is inhibited by Selank; net rise in enkephalin tone inferred. Provides the mechanistic basis the catalog called 'enkephalin modulation'."
+  },
+  {
+   "id": "pn_ne",
+   "label": "Norepinephrine level (hypothalamus)",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:18357",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Selank increased hypothalamic NE in both BALB/c and C57Bl/6 mice; part of monoamine rebalancing."
+  },
+  {
+   "id": "pn_cort",
+   "label": "Corticosterone / HPA-axis output",
+   "layer": 4,
+   "kind": "second_messenger",
+   "primary_id": "ChEBI:16827",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Selank lowered corticosterone under chronic restraint stress; a hormone-level (HPA) effect not captured in first pass."
+  },
+  {
+   "id": "pn_nmda",
+   "label": "NMDA receptor (route-specific target)",
+   "layer": 2,
+   "kind": "target_protein",
+   "primary_id": null,
+   "xrefs": {
+    "GtoPdb": "455"
+   },
+   "identity_status": "tentative",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "Intranasal (but not i.p.) Selank increased hippocampal [3H]NMDA-associated binding sites; a route-dependent off-target not in first pass."
+  },
+  {
+   "id": "pn_bcl6",
+   "label": "Bcl6 (immune master transcription factor)",
+   "layer": 6,
+   "kind": "transcription_factor",
+   "primary_id": "UniProt:P41182",
+   "xrefs": {
+    "HGNC": "1001"
+   },
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Bcl6 and its target/corepressor genes altered by Selank and its fragments in mouse spleen; ties Selank's immune gene signature to a defined regulator."
+  },
+  {
+   "id": "pn_microbiota",
+   "label": "Gut obligate microflora",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0001045",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Selank restored stress-depleted colon microbiota (peripheral immunotropic + central action)."
+  },
+  {
+   "id": "pn_hepatoprot",
+   "label": "Hepatoprotection under chronic stress",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reduced hepatocyte degeneration/necrosis in chronic foot-shock stress; max effect at 300 ug/kg (inverted-U dose response)."
+  },
+  {
+   "id": "pn_paradox_anx",
+   "label": "Paradoxical anxiety worsening with course dosing (no stressor)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Repeated Selank as a course, absent chronic stress, shifted anxiety indicators toward deterioration (milder than diazepam); a time/context-dependent paradoxical effect."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_selank_active",
+   "target": "pn_enkephalin",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "plasma enkephalinase inhibition",
+    "value": 15,
+    "unit": "uM (IC50)",
+    "assay": "inhibition of enkephalin hydrolysis in human plasma",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "bacitracin/puromycin",
+    "note": "Selank more potent than bacitracin and puromycin"
+   },
+   "condition": {
+    "applies_when": "in vitro plasma; therapeutic inference",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "inhibition of enkephalin-degrading enzymes (enkephalinase)",
+   "evidence": {
+    "grade": "E4",
+    "species": "human",
+    "system": "in vitro plasma enzyme assay",
+    "citations": [
+     {
+      "id": "PMID:11550013",
+      "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.6,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Enzyme inhibition is directly measured (E4); the resulting rise in endogenous enkephalin tone is the proposed link to anxiolysis. This substantiates part of the catalog 'enkephalin' claim that was E0 in pass 1."
+  },
+  {
+   "id": "p2",
+   "source": "pn_enkephalin",
+   "target": "n_anxiolysis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "generalized anxiety with reduced endogenous enkephalinase inhibitor tone",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "delta/mu-opioidergic tone",
+   "evidence": {
+    "grade": "E6",
+    "species": "human",
+    "system": "clinical inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Protection of endogenous enkephalins hypothesized to contribute to anxiolysis; no direct opioid-receptor engagement by Selank shown."
+  },
+  {
+   "id": "p3",
+   "source": "n_selank_active",
+   "target": "pn_ne",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "hypothalamic NE",
+    "value": null,
+    "unit": "increase (both strains)",
+    "assay": "HPLC brain monoamines",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "0.3 mg/kg IP, open-field stress",
+    "route": "intraperitoneal",
+    "dose_threshold": "0.3 mg/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo neurochemistry",
+    "citations": [
+     {
+      "id": "PMID:19093364",
+      "title": "Effects of Heptapeptide Selank on the Content of Monoamines and Their Metabolites in the Brain of BALB/C and C57Bl/6 Mice: A Comparative Study",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Noradrenergic component of monoamine rebalancing."
+  },
+  {
+   "id": "p4",
+   "source": "n_selank_active",
+   "target": "n_da",
+   "type": "increases_level",
+   "sign": 0,
+   "quant": {
+    "metric": "DOPAC/HVA (DA turnover)",
+    "value": null,
+    "unit": "strain-opposite: up in C57Bl/6, down in BALB/c",
+    "assay": "HPLC frontal cortex/hippocampus",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "mouse strain",
+    "note": "direction of DA-turnover change is strain-dependent"
+   },
+   "condition": {
+    "applies_when": "0.3 mg/kg IP",
+    "route": "intraperitoneal",
+    "dose_threshold": "0.3 mg/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo neurochemistry",
+    "citations": [
+     {
+      "id": "PMID:19093364",
+      "title": "Effects of Heptapeptide Selank on the Content of Monoamines and Their Metabolites in the Brain of BALB/C and C57Bl/6 Mice: A Comparative Study",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct measurement of DA turnover (complements the inferred TH->DA edge e16); sign 0 because direction reverses by phenotype."
+  },
+  {
+   "id": "p5",
+   "source": "n_selank_active",
+   "target": "pn_cort",
+   "type": "decreases_level",
+   "sign": -1,
+   "quant": {
+    "metric": "serum corticosterone",
+    "value": null,
+    "unit": "decrease under chronic stress",
+    "assay": "chronic restraint stress model",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "80-750 ug/kg IP before stress",
+    "route": "intraperitoneal",
+    "dose_threshold": "80-750 ug/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:32651826",
+      "title": "Morphological Changes in the Large Intestine of Rats Subjected to Chronic Restraint Stress and Treated With Selank",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "HPA-axis dampening; a hormone-level effect absent from pass 1."
+  },
+  {
+   "id": "p6",
+   "source": "pn_cort",
+   "target": "n_anxiolysis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic stress",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Lowered corticosterone plausibly contributes to stress-protective/anxiolytic phenotype."
+  },
+  {
+   "id": "p7",
+   "source": "n_selank_active",
+   "target": "pn_nmda",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": {
+    "metric": "[3H]-associated NMDA binding sites (hippocampus)",
+    "value": null,
+    "unit": "increase",
+    "assay": "radioligand binding",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "intraperitoneal route",
+    "note": "intranasal raises hippocampal NMDA sites; i.p. instead raises frontal-cortex GABA-receptor sites"
+   },
+   "condition": {
+    "applies_when": "high-anxiety BALB/c",
+    "route": "intranasal",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo/ex vivo binding",
+    "citations": [
+     {
+      "id": "PMID:29787664",
+      "title": "Comparison of Pharmacological Effects of Heptapeptide Selank After Intranasal and Intraperitoneal Administration to BALB/c and C57Bl/6 Mice",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Route-dependent target engagement: intranasal recruits an NMDA/glutamatergic mechanism distinct from the i.p. GABAergic one."
+  },
+  {
+   "id": "p8",
+   "source": "pn_nmda",
+   "target": "n_nootropic",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "intranasal route",
+    "route": "intranasal",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NMDA-dependent plasticity is the presumed route-specific substrate for the nootropic effect."
+  },
+  {
+   "id": "p9",
+   "source": "n_selank_active",
+   "target": "pn_bcl6",
+   "type": "expression_up",
+   "sign": 0,
+   "quant": {
+    "metric": "inflammation genes altered",
+    "value": 34,
+    "unit": "of 84 (spleen); Bcl6 among them",
+    "assay": "qPCR mouse spleen",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "100 ug/kg IP",
+    "route": "intraperitoneal",
+    "dose_threshold": "100 ug/kg"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:21609736",
+      "title": "Expression of Inflammation-Related Genes in Mouse Spleen Under Tuftsin Analog Selank",
+      "year": 2011
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Broader (34/84) immune-gene signature than the 4 genes in pass 1; Bcl6 identified as a coordinating regulator."
+  },
+  {
+   "id": "p10",
+   "source": "pn_bcl6",
+   "target": "n_neuroinflam",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": "n/a",
+    "system": "inference",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Bcl6-coordinated immune gene shift inferred to contribute to anti-inflammatory tone."
+  },
+  {
+   "id": "p11",
+   "source": "n_selank_active",
+   "target": "pn_microbiota",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic restraint stress, 80-750 ug/kg",
+    "route": "intraperitoneal",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:31236882",
+      "title": "State of Colon Microbiota in Rats During Chronic Restraint Stress and Selank Treatment",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Restoration of stress-depleted obligate microflora."
+  },
+  {
+   "id": "p12",
+   "source": "n_selank_active",
+   "target": "pn_hepatoprot",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "hepatocyte damage",
+    "value": null,
+    "unit": "reduced; max at 300 ug/kg",
+    "assay": "chronic foot-shock stress histology",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "100-1000 ug/kg IP",
+    "route": "intraperitoneal",
+    "dose_threshold": "300 ug/kg optimal"
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo",
+    "citations": [
+     {
+      "id": "PMID:31243679",
+      "title": "Effect of Selank on Morphological Parameters of Rat Liver in Chronic Foot-Shock Stress",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Inverted-U dose-response (stress-limiting effect peaks mid-dose)."
+  },
+  {
+   "id": "p13",
+   "source": "n_selank_active",
+   "target": "pn_paradox_anx",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": {
+    "fold": null,
+    "vs": "diazepam",
+    "note": "worsening milder than with diazepam"
+   },
+   "condition": {
+    "applies_when": "repeated course dosing in absence of chronic stressor",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo behavior",
+    "citations": [
+     {
+      "id": "PMID:28280289",
+      "title": "Peptide Selank Enhances the Effect of Diazepam in Reducing Anxiety in Unpredictable Chronic Mild Stress Conditions in Rats",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Time/context-dependent paradoxical effect: course administration without a stressor shifted anxiety indicators toward deterioration."
+  },
+  {
+   "id": "p14",
+   "source": "n_selank_active",
+   "target": "n_anxiolysis",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "6-OHDA nigral dopaminergic lesion (DA neurons lost)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo behavior (6-OHDA PD model)",
+    "citations": [
+     {
+      "id": "PMID:28702721",
+      "title": "Peptides Semax and Selank Affect the Behavior of Rats With 6-OHDA Induced PD-like Parkinsonism",
+      "year": 2017
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anxiolysis preserved despite substantia nigra dopaminergic loss -> the core anxiolytic effect is not dopamine-dependent, arguing the GABA/enkephalin branches dominate."
+  }
+ ],
+ "revise": [
+  {
+   "target": "n_enk",
+   "field": "kind",
+   "from": "placeholder",
+   "to": "target_protein",
+   "reason": "Selank directly and dose-dependently inhibits plasma enkephalin-degrading enzyme activity (IC50 ~15 uM), so this is a real (if not molecularly resolved) target, not an unverified placeholder.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "n_enk",
+   "field": "label",
+   "from": "Enkephalinase / enkephalin modulation (unverified target)",
+   "to": "Enkephalin-degrading enzymes (enkephalinase; NEP/aminopeptidase, molecular identity unresolved)",
+   "reason": "Activity is demonstrated against plasma enkephalin hydrolysis; the specific peptidase (neprilysin vs aminopeptidase N) was not isolated.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "n_enk",
+   "field": "identity_status",
+   "from": "unverified",
+   "to": "tentative",
+   "reason": "Functional inhibition confirmed; exact enzyme identity still tentative.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "n_enk",
+   "field": "layer",
+   "from": 2,
+   "to": 5,
+   "reason": "Reclassified from a layer-2 target placeholder to a layer-5 enzyme/effector, consistent with 'enzyme' semantics in schema 1.2 (metabolic enzyme acted on by the compound).",
+   "citations": []
+  },
+  {
+   "target": "e42",
+   "field": "evidence.grade",
+   "from": "E0",
+   "to": "E4",
+   "reason": "Direct in vitro human-plasma enzyme-inhibition data now located; no longer an unverified vendor claim.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "e42",
+   "field": "evidence.citations",
+   "from": [],
+   "to": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ],
+   "reason": "Add the primary citation supporting enkephalinase inhibition.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "e42",
+   "field": "evidence.inferred",
+   "from": true,
+   "to": false,
+   "reason": "Now supported by a retrieved primary study rather than inference.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "e42",
+   "field": "quant",
+   "from": null,
+   "to": {
+    "metric": "IC50 (enkephalin hydrolysis)",
+    "value": 15,
+    "unit": "uM",
+    "assay": "human plasma enkephalinase inhibition",
+    "species": "human"
+   },
+   "reason": "Quantitative potency is available.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  },
+  {
+   "target": "e42",
+   "field": "tier",
+   "from": "minor",
+   "to": "secondary",
+   "reason": "With direct evidence and a clinical-mechanism hypothesis, this edge is a genuine secondary branch; recommend promoting from overflow into the main graph.",
+   "citations": []
+  },
+  {
+   "target": "e11",
+   "field": "notes",
+   "from": "Mixed up/down changes (sign 0); consistent with allosteric modulation rather than direct transcriptional drive.",
+   "to": "Mixed up/down changes (sign 0); consistent with allosteric modulation. In IMR-32 cells Selank alone changed no GABAergic mRNA, but Selank+GABA nearly fully suppressed GABA-induced changes and Selank+olanzapine amplified olanzapine's changes - a modulatory, non-additive interaction.",
+   "reason": "Add the in vitro combination findings that sharpen the mechanism (modulator, not direct transcriptional driver).",
+   "citations": [
+    {
+     "id": "PMID:28293190",
+     "title": "GABA, Selank, and Olanzapine Affect the Expression of Genes Involved in GABAergic Neurotransmission in IMR-32 Cells",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "catalog_check.identification",
+   "field": "identification",
+   "from": "unconfirmed",
+   "to": "corrected",
+   "reason": "Second pass resolves the key open item: the 'enkephalin' mechanism is now partially confirmed (enkephalinase inhibition, IC50 ~15 uM), converting a pass-1 E0 unverified claim into E4-supported. Remaining NA-Selank-specific gaps persist.",
+   "citations": [
+    {
+     "id": "PMID:11550013",
+     "title": "The Inhibitory Effect of Selank on Enkephalin-Degrading Enzymes as a Possible Mechanism of Its Anxiolytic Activity",
+     "year": 2001
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Direct monoamine-synthesis enzyme assays (tyrosine hydroxylase, tryptophan hydroxylase, MAO) for Selank",
+   "detail": "Searched Selank + TH/TPH/MAO activity or expression; only tissue monoamine content and metabolite ratios (DOPAC/HVA/5-HIAA) were found (PMID 19093364), never a direct enzyme measurement. The pass-1 TH edges (e15/e16) remain indirect and are not upgraded."
+  },
+  {
+   "topic": "Selank binding at opioid (mu/delta/kappa), serotonin, or dopamine receptors and at monoamine transporters (SERT/DAT/NET)",
+   "detail": "Searched receptor/transporter radioligand binding for Selank; no direct affinity data found. Serotonergic/dopaminergic effects remain neurochemical/gene-expression-level only; opioid effect is enzyme-mediated (enkephalinase), not receptor binding."
+  },
+  {
+   "topic": "Direct interferon (IFN-alpha/beta/gamma) induction by Selank",
+   "detail": "Searched Selank + interferon induction and Russian interferon-inducer literature; IFN-gamma/TNF induction is documented only for a tuftsin retro-inverso analog (PMID not for Selank), and Selank is not listed among named interferon inducers. No Selank-specific IFN data."
+  },
+  {
+   "topic": "Human pharmacovigilance, case reports, and formal toxicology/abuse-liability for Selank",
+   "detail": "Searched trials, case reports, FAERS-type signals, dependence/withdrawal, akathisia/EPS/dyskinesia, sleep, compulsivity, reward/anhedonia. None found for Selank specifically; safety literature reports near-absence of adverse events (likely reporting limitation) plus one preclinical paradoxical-anxiety signal (PMID 28280289)."
+  },
+  {
+   "topic": "Direct brain enkephalin / proenkephalin (PENK) level or in-silico docking for Selank",
+   "detail": "Searched for brain Met-/Leu-enkephalin level changes, PENK expression, and computational docking of Selank to NEP/APN or GABA-A; only the plasma enkephalinase functional assay (PMID 11550013) was found. The enkephalin-level rise (edge p1->p2) is therefore inferred (E6), not measured."
+  },
+  {
+   "topic": "PET/SPECT receptor occupancy in humans",
+   "detail": "Searched Selank + occupancy/PET/SPECT; only one human resting-state fMRI connectivity study exists (PMID 32342318, already in graph). No occupancy quantification available for any target."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

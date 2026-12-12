@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "serotonergic-incidental-arm-inventory-pre-deprescribing",
+  "canonical_name": "Incidental-arm inventory before serotonergic deprescribing",
+  "aliases": [
+    "pre-taper arm audit",
+    "hidden benefit inventory",
+    "multi-arm serotonergic agent decompose-before-remove",
+    "replacement planning before load reduction"
+  ],
+  "one_line": "Serotonergic agents carry incidental arms (5-HT2A antagonism, H1 sedation, alpha-2 blockade) that may be actively damping restlessness; a load-reduction plan treating the agent as pure SERT blockade deletes these arms silently and converts a benign taper into an unmasking event.",
+  "system": "serotonergic",
+  "secondary_systems": [
+    "pharmacokinetic",
+    "histaminergic",
+    "noradrenergic"
+  ],
+  "circuit_loci": [
+    "not_localised",
+    "locus_coeruleus"
+  ],
+  "targets": [
+    {
+      "symbol": "HTR2A",
+      "name": "5-HT2A receptor (incidental antagonism carried by mirtazapine-class and trazodone-class agents)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.5
+    },
+    {
+      "symbol": "HRH1",
+      "name": "Histamine H1 receptor (incidental sedating blockade)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.45
+    },
+    {
+      "symbol": "ADRA2A",
+      "name": "Alpha-2 adrenoceptor (mirtazapine incidental antagonism)",
+      "kind": "receptor",
+      "direction": "other",
+      "confidence": 0.4
+    },
+    {
+      "symbol": "SLC6A4",
+      "name": "Serotonin transporter (the arm deprescribing intends to touch)",
+      "kind": "transporter",
+      "direction": "other",
+      "confidence": 0.6
+    }
+  ],
+  "mechanism": {
+    "molecular": "Multi-arm serotonergic agents block 5-HT2A, H1 and alpha-2 receptors at clinical exposures alongside SERT inhibition; the akathisia-relevant question at deprescribing time is which of these arms is load-bearing, not merely what the agent is labelled for.",
+    "cellular": "Not applicable; this is a decision-layer record operating on prescribing logic rather than cell biology.",
+    "circuit": "Removing an agent that was incidentally braking 5-HT2A-mediated inhibition of striatal dopamine release, or H1/TMN arousal drive, can raise arousal-motor gain even as total serotonergic exposure falls.",
+    "symptom": "Without the inventory, a technically correct taper produces unexpected restlessness that gets blamed on withdrawal kinetics when the true cause is deletion of a protective incidental arm.",
+    "chain": [
+      "Enumerate every pharmacological arm of each serotonergic agent slated for removal",
+      "Classify each arm as protective, harmful or neutral for the patient's restlessness state",
+      "Decide replacement or deliberate acceptance for each protective arm",
+      "Schedule decrements only after replacements are stable",
+      "Attribute any mid-taper emergence against the arm ledger rather than defaulting to withdrawal kinetics"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "decision-time; effects manifest across the taper",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Incidental arms at usual doses are often too weak to matter, and over-engineered inventories may delay necessary deprescribing or invite unnecessary replacement prescriptions with their own liabilities."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "Re-derived with the alpha-2 arm explicitly inventoried: in acute presentations the inventory decomposes a mirtazapine-class co-agent into its 5-HT2A/H1 benefit arms and its dose-dependent alpha-2 harm arm before any taper, so removal sequencing does not strip covert 5-HT2A benefit while leaving an unrecognised alpha-2 surge; this is attribution infrastructure, hence +2 rather than a direct treatment rating.",
+      "masking_only": false,
+      "caveat": "Value realised only when the inventory actually gates the taper plan."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "In tardive contexts mirtazapine-class agents are common co-prescriptions; the inventory flags the alpha-2 arm as the least tardive-consequential arm (theoretical -1) so its removal is sequenced freely while 5-HT2A benefit is preserved or replaced.",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The alpha-2 arm is the inventory's highest-stakes withdrawal line: mirtazapine/mianserin cessation carries an alpha-2 autoreceptor-desensitisation surge (alpha2-autoreceptor-desensitisation-cessation-surge) alongside H1 and 5-HT2A rebound; inventorying all three before the taper prevents the surge being misread as relapse and answered by re-escalating the causative agent.",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "In chronic presentations the inventory prevents slow drift: incidental 5-HT2A/H1 arms are preserved through deprescribing while alpha-2-arm exposure depth is banded, protecting sleep architecture without installing counter-adaptation.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "structured medication-chart arm audit",
+      "kind": "procedural",
+      "availability": "nonpharmacological",
+      "notes": "Chart-based enumeration of receptor arms per agent followed by a replacement-or-accept decision; no drug involved."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Because mirtazapine-class agents combine SERT-independent 5-HT2A antagonism with H1 and alpha-2 blockade, their removal is pharmacologically heterogeneous in ways a pure-SERT taper model misses; the inventory operationalises this.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference from known receptor pharmacology",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.164Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Inventory paralysis delaying justified deprescribing, or replacement prescriptions introducing new liabilities",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "mitigation": "Time-box the audit; prefer non-pharmacological or already-tolerated replacements"
+    },
+    {
+      "risk": "An inventory that omits the alpha-2 arm produces an unanticipated noradrenergic surge during mirtazapine-class taper, misread as primary-illness relapse and answered with causative-agent re-escalation.",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Include ADRA2A exposure depth (dose band) as a mandatory inventory line; pair with alpha2-autoreceptor-desensitisation-cessation-surge."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "serotonergic-load-deprescribing",
+      "type": "prerequisite_for",
+      "note": "The inventory should run before any load-reduction plan is scheduled.",
+      "phenotypes": [
+        "withdrawal",
+        "acute"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "intrinsic-antimuscarinic-buffering-agent-selection",
+      "type": "same_final_common_path",
+      "note": "Cholinergic analogue: decomposing multi-arm agent properties before exposure change.",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "ht2a-antagonist-hypnotic-substitution",
+      "type": "compensates_for",
+      "note": "Supplies the replacement option when a protective 5-HT2A/H1 arm must be preserved.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "compensates_for",
+      "note": "Explicit H1-arm accounting prevents the switch-unmasking trap that record describes.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "multitarget-serotonin-heteroreceptor-antagonism",
+      "type": "shares_target",
+      "note": "Defines the multi-arm profile the inventory enumerates.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "alpha2-autoreceptor-desensitisation-cessation-surge",
+      "type": "upstream_of",
+      "note": "The alpha-2 arm's cessation dynamics are an inventory line-item.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "alpha2-adrenoceptor-antagonism",
+      "type": "shares_target",
+      "note": "ADRA2A is an inventoried arm; the standalone record supplies the worst-case ratings.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "ht2a-antagonist-hypnotic-substitution",
+      "type": "downstream_of",
+      "note": "The inventory gates hypnotic substitution choices.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "alpha2-occupancy-dose-band-separation",
+      "type": "downstream_of",
+      "note": "Exposure-depth banding is an inventory output.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "hrh1-upregulation-transition-rebound",
+      "type": "shares_target",
+      "note": "The H1 arm is an inventory line with its own rebound dynamics.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "htr2a-upregulation-withdrawal-rebound",
+      "type": "shares_target",
+      "note": "The 5-HT2A arm is an inventory line with its own rebound dynamics.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "redundant_with",
+      "note": "Sibling attribution instrument for taper-emergent restlessness.",
+      "confidence": 0.55
+    }
+  ],
+  "biomarkers": [
+    "Agent-by-agent receptor-affinity ledger",
+    "Serum anticholinergic activity where relevant",
+    "Pre/post-decrement Barnes subjective scores by arm removed"
+  ],
+  "testable_predictions": [
+    "Deprescribing plans preceded by an arm inventory show fewer unplanned restlessness flares than calendar-based plans",
+    "Mirtazapine removal without 5-HT2A replacement doubles restlessness flare rate in an at-risk cohort (predicted)",
+    "Arm-ledger attribution outperforms kinetic attribution for mid-taper emergence in multi-arm regimens"
+  ],
+  "open_questions": [
+    "At what dose do the incidental arms of each serotonergic agent become pharmacologically consequential?",
+    "Can the ledger be automated from receptor-affinity databases reliably enough for routine use?"
+  ],
+  "differential_notes": "The inventory's four ratings now explicitly include the alpha-2 arm as a line-item: acute +2 (attribution decomposition before taper), tardive +1 (alpha-2 arm flagged as least consequential), withdrawal +2 (the alpha-2 cessation surge is the highest-stakes unmasking), chronic +1 (band-drift protection). The ratings are unchanged from the prior values because the re-derivation confirms them once the alpha-2 arm is explicitly accounted for; what changes is that the arm is now named, capped by alpha2-adrenoceptor-antagonism, and linked to its cessation dynamics - the convergence reading across the contested cluster is dose-band conditionalism.",
+  "provenance": {
+    "created_at": "2026-08-27T07:16:59.123Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p9",
+    "domain": "fix-contested-4._2hu3v-5",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T22:47:15.295Z",
+    "revision": 2,
+    "scored_with": "score/1.2.0",
+    "enriched_by": [
+      "run_20260826100454._pkxis_p12:fix-contested-1._6m4yk-5"
+    ]
+  },
+  "status": "draft",
+  "id": "pw_serotonergic_incidental_arm_inventory_pre_deprescribing",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.52,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 15.5,
+    "translational_readiness": 0.8,
+    "discovery_value": 14.7,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+1 W+2 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.52 evid=0.05(mechanistic_inference) contra=0 => composite=15.5 translational=0.8 discovery=14.7"
+  },
+  "review_notes": [
+    "[run_20260827185451._6m4yk] CONTRADICTION (medium): The standalone alpha-2-antagonism record rates the alpha-2 arm as hazardous (A negative, W negative), yet mirtazapine, trazodone and the mirtazapine-class hypnotic-substitution record rate these agents with positive acute and tardive scores while explicitly acknowledging the same alpha-2 arm. The corpus's own multi-arm rule says the worst-case arm should cap the merged rating. -> Either lower hypnotic-dose mirtazapine/trazodone ratings to reflect the alpha-2 arm at antidepressant-dose exposure, or restrict their positive ratings explicitly to the hypnotic-dose band where alpha-2 occupancy is negligible (the doxepin multi-arm record already does this correctly).",
+    "[run_20260828011223._kgc9w] contest cleared: not re-flagged by latest review"
+  ]
+}

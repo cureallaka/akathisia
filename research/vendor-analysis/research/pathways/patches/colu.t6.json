@@ -1,0 +1,320 @@
+{
+ "patch_version": "1.0",
+ "compound": "Coluracetam",
+ "add_nodes": [
+  {
+   "id": "pn_cht1_colon_expr",
+   "label": "CHT1 (SLC5A7) protein expression — upregulated",
+   "layer": 6,
+   "kind": "gene",
+   "primary_id": "HGNC:14025",
+   "xrefs": [
+    {
+     "UniProt": "Q9GZV3"
+    }
+   ],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "First compound-specific, expression-level evidence for MKC-231: oral gavage UPREGULATED CHT1 protein expression in rat colon (Western blot) in two independent 2018 studies, with parallel elevation of ACh production. Demonstrated in peripheral/enteric tissue; whether the same protein-level upregulation underlies the central HACU effect is extrapolation, but it supplies a concrete candidate molecular basis for the previously unresolved durable CHT1 'regulation-system' adaptation (pn_cht1_regulation)."
+  },
+  {
+   "id": "pn_colon",
+   "label": "Colon — enteric cholinergic neurons / colonic smooth muscle",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0001155",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Peripheral target tissue in the two 2018 rat studies; enhanced CHT1-dependent ACh synthesis increases enteric cholinergic tone, affecting visceral nociception and colonic motility. Extends the previously CNS-only graph into a peripheral/GI branch."
+  },
+  {
+   "id": "pn_visceral_hyperalgesia",
+   "label": "Stress-induced visceral hyperalgesia (water-avoidance-stress model)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "WAS-rat visceral pain relieved by MKC-231 via colonic CHT1 upregulation and enhanced ACh production (PMID:30288092). Compound-specific analgesic phenotype distinct from the CNS cognitive branch."
+  },
+  {
+   "id": "pn_colonic_motility",
+   "label": "Increased colonic motility / contractility",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "MKC-231 enhanced colonic motility in control rats via CHT1 upregulation and elevated ACh (PMID:30347940). Mechanistically a peripheral pro-cholinergic effect; could plausibly manifest clinically as GI effects (cramping/diarrhea), though no AE study tested this."
+  },
+  {
+   "id": "pn_ibs",
+   "label": "Irritable bowel syndrome (preclinical/investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "CHT1/MKC-231 implicated preclinically in IBS-relevant visceral pain and dysmotility; no human data. Framed as mechanism-class / preclinical indication only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p7",
+   "source": "n_coluracetam",
+   "target": "pn_cht1_colon_expr",
+   "type": "expression_up",
+   "sign": 1,
+   "quant": {
+    "metric": "CHT1 protein (Western blot)",
+    "value": null,
+    "unit": "increased vs control",
+    "assay": "colonic tissue immunoblot",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral gavage, repeated dosing",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "WAS visceral-pain model and IBS colonic-motility model; colonic Western blot",
+    "citations": [
+     {
+      "id": "PMID:30288092",
+      "title": "Upregulation of the high-affinity choline transporter in colon relieves stress-induced hyperalgesia",
+      "year": 2018
+     },
+     {
+      "id": "PMID:30347940",
+      "title": "Role of High-affinity Choline Transporter 1 in Colonic Hypermotility in a Rat Model of Irritable Bowel Syndrome",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.55,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Addresses the expression-level gap flagged in the second pass: direct evidence that the compound raises CHT1 protein level (not only enhances uptake kinetics). Peripheral tissue; central extrapolation noted."
+  },
+  {
+   "id": "p8",
+   "source": "pn_cht1_colon_expr",
+   "target": "pn_colon",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "colonic ACh production",
+    "value": null,
+    "unit": "increased",
+    "assay": "tissue ACh measurement",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "after CHT1 upregulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "acetylcholine (enteric)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "colonic tissue",
+    "citations": [
+     {
+      "id": "PMID:30288092",
+      "title": "Upregulation of the high-affinity choline transporter in colon relieves stress-induced hyperalgesia",
+      "year": 2018
+     },
+     {
+      "id": "PMID:30347940",
+      "title": "Role of High-affinity Choline Transporter 1 in Colonic Hypermotility in a Rat Model of Irritable Bowel Syndrome",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Upregulated CHT1 raises enteric ACh synthesis, increasing cholinergic tone in colon."
+  },
+  {
+   "id": "p9",
+   "source": "pn_colon",
+   "target": "pn_visceral_hyperalgesia",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "water-avoidance-stress visceral pain",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "WAS visceral-pain model",
+    "citations": [
+     {
+      "id": "PMID:30288092",
+      "title": "Upregulation of the high-affinity choline transporter in colon relieves stress-induced hyperalgesia",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific peripheral analgesic effect on visceral/colonic pain, mediated by CHT1 upregulation and ACh."
+  },
+  {
+   "id": "p10",
+   "source": "pn_colon",
+   "target": "pn_colonic_motility",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "control and IBS-model rats",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "colonic motility model",
+    "citations": [
+     {
+      "id": "PMID:30347940",
+      "title": "Role of High-affinity Choline Transporter 1 in Colonic Hypermotility in a Rat Model of Irritable Bowel Syndrome",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pro-motility peripheral cholinergic effect; potential basis for GI adverse effects, though not studied as such."
+  },
+  {
+   "id": "p11",
+   "source": "n_coluracetam",
+   "target": "pn_ibs",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "preclinical visceral pain / dysmotility",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "WAS and IBS rat models",
+    "citations": [
+     {
+      "id": "PMID:30288092",
+      "title": "Upregulation of the high-affinity choline transporter in colon relieves stress-induced hyperalgesia",
+      "year": 2018
+     },
+     {
+      "id": "PMID:30347940",
+      "title": "Role of High-affinity Choline Transporter 1 in Colonic Hypermotility in a Rat Model of Irritable Bowel Syndrome",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Preclinical/investigational GI indication only; no human data. Direction is nuanced (analgesic but pro-motility), so flagged as mechanism-level, not a therapeutic recommendation."
+  }
+ ],
+ "revise": [
+  {
+   "target": "pn_cht1_regulation",
+   "field": "notes",
+   "from": "After 8-day repeated dosing, both HACU enhancement and cognitive benefit persist >=24 h despite MKC-231 being undetectable in brain, implying a lasting change in the choline-transporter regulation system; the molecular basis (trafficking/expression/epigenetic) is unresolved.",
+   "to": "After 8-day repeated dosing, both HACU enhancement and cognitive benefit persist >=24 h despite MKC-231 being undetectable in brain, implying a lasting change in the choline-transporter regulation system. The molecular basis was previously unresolved; two 2018 rat studies now show MKC-231 UPREGULATES CHT1 (SLC5A7) protein expression in colon (pn_cht1_colon_expr, PMID:30288092, PMID:30347940), providing a concrete candidate expression-level mechanism for the durable adaptation, pending direct confirmation in brain.",
+   "reason": "New compound-specific expression-level data give a candidate molecular basis for the previously 'unresolved' durable CHT1 adaptation; note it is peripheral and central confirmation is still lacking.",
+   "citations": [
+    {
+     "id": "PMID:30288092",
+     "title": "Upregulation of the high-affinity choline transporter in colon relieves stress-induced hyperalgesia",
+     "year": 2018
+    },
+    {
+     "id": "PMID:30347940",
+     "title": "Role of High-affinity Choline Transporter 1 in Colonic Hypermotility in a Rat Model of Irritable Bowel Syndrome",
+     "year": 2018
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [],
+ "verdicts": [
+  {
+   "pmid": "PMID:25467702",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review ('Ketamine and other potential glutamate antidepressants') that merely lists coluracetam among glutamate-modulating antidepressants. Reviews are not primary evidence and no mechanistic result is reported; it does not ground or change an edge. Consistent with the existing E5 computational AMPA edge but adds no primary support."
+  },
+  {
+   "pmid": "PMID:30288092",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct MKC-231 animal study (E3): oral MKC-231 relieved water-avoidance-stress visceral hyperalgesia by upregulating colonic CHT1 protein expression and enhancing ACh production. Supports new expression-level edge (p7), peripheral cholinergic branch (p8), and visceral analgesia phenotype (p9); informs revision of pn_cht1_regulation."
+  },
+  {
+   "pmid": "PMID:30347940",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Direct MKC-231 animal study (E3): enhanced colonic motility via CHT1 upregulation and elevated ACh in an IBS rat model. Supports expression edge (p7), peripheral branch (p8), colonic-motility phenotype (p10), and preclinical IBS indication (p11)."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

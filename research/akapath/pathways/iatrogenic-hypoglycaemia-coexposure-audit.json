@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "iatrogenic-hypoglycaemia-coexposure-audit",
+  "canonical_name": "Hidden glucose-lowering co-exposure audit (sulfonylureas, insulin mismatch, alcohol, quinolones, renal decline)",
+  "aliases": [
+    "glucose-lowering co-prescription audit",
+    "sulfonylurea hypoglycaemia screen",
+    "insulin dosing mismatch audit",
+    "quinolone dysglycaemia screen",
+    "hidden nadir source audit"
+  ],
+  "one_line": "Systematic audit of co-exposures that silently lower glucose - sulfonylureas with renal decline, basal-bolus mismatch, evening alcohol, fluoroquinolone dysglycaemia - as a source of counter-regulatory surges and neuroglycopenic restlessness.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "hpa_endocrine",
+    "other"
+  ],
+  "circuit_loci": [
+    "systemic_peripheral",
+    "other"
+  ],
+  "targets": [
+    {
+      "symbol": "ABCC8",
+      "name": "SUR1 (sulfonylurea target on pancreatic beta cells)",
+      "kind": "ion_channel",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Sulfonylurea closure of KATP channels drives insulin independently of glucose - the classic silent-nadir source, amplified by renal decline reducing drug clearance."
+    },
+    {
+      "symbol": "KCNJ11",
+      "name": "Kir6.2 (KATP pore, beta cell)",
+      "kind": "ion_channel",
+      "direction": "other",
+      "confidence": 0.5,
+      "note": "Same complex as ABCC8; the insulin-secretion gate the audit screens for pharmacological closure."
+    },
+    {
+      "symbol": "INS",
+      "name": "Exogenous insulin (basal-bolus timing and dose)",
+      "kind": "hormone",
+      "direction": "other",
+      "confidence": 0.6,
+      "note": "Dose-timing mismatch against meals and the dawn hepatic output is the commonest iatrogenic nadir source."
+    },
+    {
+      "symbol": "Alcohol-mediated hepatic gluconeogenesis inhibition",
+      "kind": "physiological_process",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.55,
+      "note": "Evening alcohol suppresses overnight gluconeogenesis; the helpful direction is removal or timing shift of the exposure."
+    },
+    {
+      "symbol": "Fluoroquinolone dysglycaemia (non-essential course exposure)",
+      "kind": "physiological_process",
+      "direction": "withdrawal_of_agent",
+      "confidence": 0.35,
+      "note": "Fluoroquinolones cause both hypo- and hyperglycaemia; a non-essential course is a screenable contributor."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Sulfonylureas close beta-cell KATP channels (ABCC8/KCNJ11) driving insulin secretion regardless of glucose; insulin dosing mismatch delivers insulin without matching carbohydrate; ethanol oxidation raises hepatic NADH and blocks gluconeogenesis; fluoroquinolones perturb beta-cell secretion via incompletely characterised mechanisms. Each produces glucose nadirs without an obvious external signature.",
+    "cellular": "Beta-cell insulin output and hepatic glucose output are decoupled from actual need; the counter-regulatory system then responds to an iatrogenic nadir rather than a physiological one.",
+    "circuit": "The resulting nadirs engage the counter-regulatory cascade (consolidated surge record) and the neural glucodetection route, adding episodic arousal load; when nadirs occur nocturnally they fragment sleep via the dedicated nocturnal record.",
+    "symptom": "Restlessness peaks time-locked to nadirs (mid-morning after a missed meal, mid-afternoon post-lunch overshoot, 3-5 am nocturnal dips), with adrenergic features (tremor, palpitations, sweating) that are misread as akathisia fluctuation; in blunted-warning patients the presentation is pure dysphoria.",
+    "chain": [
+      "Audit identifies a glucose-lowering co-exposure (sulfonylurea with renal decline, insulin mismatch, evening alcohol, quinolone course)",
+      "Co-exposure produces silent nadirs at predictable clock times",
+      "Nadirs trigger counter-regulatory surges and/or neuroglycopenic dysphoria",
+      "Surge-locked restlessness is misattributed to akathisia fluctuation or worsening",
+      "Removing or re-timing the co-exposure removes the nadir source and the surge-locked restlessness"
+    ],
+    "mode": "restorative",
+    "acts_on_component": "both",
+    "onset_estimate": "days (nadir removal is immediate once the co-exposure is corrected)",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The strongest objection: the audit's yield depends on the patient actually carrying a glucose-lowering co-exposure; in antipsychotic-treated populations without diabetes the base rate is low, and the akathisia link is one inferential step from the established link between hypoglycaemia and adrenergic symptoms. The audit can also generate false positives (normal glycaemic fluctuation read as pathology) and adds workload."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Acute windows often coincide with new co-prescriptions (quinolone courses, steroid courses with sliding-scale insulin, appetite disruption) and with initiation of metabolic treatment for antipsychotic-installed insulin resistance; finding and correcting a silent nadir source is a genuinely ameliorative, fully reversible move (+2).",
+      "masking_only": false
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.35,
+      "rationale": "Tardive substrate is not touched; the audit only trims episodic arousal amplification and misattribution risk in long-exposed patients, who commonly carry metabolic comorbidity and glucose-lowering treatment (+1).",
+      "masking_only": false
+    },
+    "withdrawal": {
+      "effect": 2,
+      "confidence": 0.45,
+      "rationale": "Withdrawal states concentrate the audit's highest-yield sources: alcohol cessation (gluconeogenesis inhibition and glycogen depletion), disrupted intake with fixed insulin doses, and renal-function transitions altering sulfonylurea and insulin clearance (+2).",
+      "masking_only": false
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.4,
+      "rationale": "In chronic states the audit removes a recurring surge/neuroglycopenia source feeding the sensitised salience network, but it is one contributor among many and the chronic yield is incremental (+1).",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Structured medication reconciliation for glucose-lowering agents (sulfonylureas, insulins, SGLT2 inhibitors) with renal-function check",
+      "kind": "deprescribing",
+      "availability": "prescription_common",
+      "bbb_penetration": "not_applicable",
+      "notes": "Descriptive: reconciliation against current eGFR and meal pattern; prescriber-level."
+    },
+    {
+      "name": "Alcohol-timing and quantity review",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "bbb_penetration": "not_applicable",
+      "notes": "Descriptive: evening alcohol is the classic overnight-nadir source."
+    },
+    {
+      "name": "Capillary glucose sampling during restlessness peaks",
+      "kind": "behavioural",
+      "availability": "otc_supplement",
+      "bbb_penetration": "not_applicable",
+      "notes": "Descriptive: point-of-care glucose at symptom onset is the cheapest discriminator."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "case_series_human",
+      "claim": "Sulfonylurea-associated hypoglycaemia is dose-, renal-function- and meal-dependent and frequently presents without warning; fluoroquinolones cause dysglycaemia including hypoglycaemia in susceptible patients.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "pharmacovigilance and clinical pharmacology literature on sulfonylurea and fluoroquinolone dysglycaemia",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.972Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Ethanol inhibits hepatic gluconeogenesis via altered NADH/NAD+ ratio and, with depleted glycogen, produces nocturnal hypoglycaemia in drinkers - textbook hepatometabolic physiology.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology (ethanol metabolism and gluconeogenesis)",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.972Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Deprescribing or re-timing glucose-lowering agents is a prescriber-level change with hyperglycaemia risk if done without monitoring.",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Any change anchored to glucose data and managed by the prescriber managing the diabetes regimen.",
+      "note": ""
+    },
+    {
+      "risk": "False-positive attribution: normal glycaemic variation read as pathology, diverting attention from the primary driver.",
+      "severity": "low",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Require time-locked symptom-nadir pairing before crediting the audit.",
+      "note": ""
+    }
+  ],
+  "contraindications": [
+    "Unilateral deprescribing of glucose-lowering agents without the diabetes prescriber"
+  ],
+  "interactions": [
+    {
+      "slug": "glycaemic-variability-catecholamine-surge-reduction",
+      "type": "upstream_of",
+      "note": "The audit finds the sources of the excursions the consolidated record trims.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "nocturnal-hypoglycaemia-sleep-fragmentation-window",
+      "type": "upstream_of",
+      "note": "Evening alcohol and basal-insulin mismatch are the audit's nocturnal-nadir sources.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "recurrent-hypoglycaemia-counterregulatory-blunting",
+      "type": "upstream_of",
+      "note": "The audit's sources are what install counter-regulatory blunting through recurrence.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "acute-renal-function-exposure-transients",
+      "type": "synergy",
+      "note": "Renal transitions change both psychotropic exposure and sulfonylurea/insulin clearance - the audit must run in parallel with the psychotropic exposure review.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "antipsychotic-installed-insulin-resistance-amplifier",
+      "type": "downstream_of",
+      "note": "Insulin resistance drives the initiation of glucose-lowering treatment whose hazards this audit screens.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "antibiotic-exposure-akathisia-attribution-checkpoint",
+      "type": "synergy",
+      "note": "Quinolone courses appear in both audits; the antibiotic checkpoint should include the dysglycaemia arm.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "metabolic-vitamin-deficiency-workup-panel",
+      "type": "redundant_with",
+      "note": "The workup panel's HbA1c screen is a static average; this audit is the dynamic co-exposure counterpart.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "glucocorticoid-catecholamine-facilitation",
+      "type": "synergy",
+      "note": "Steroid courses raise glucose, prompting insulin/sliding-scale starts whose nadirs this audit then finds - a two-step iatrogenic chain.",
+      "phenotypes": [
+        "acute"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Capillary glucose at restlessness peaks",
+    "CGM time-below-range and nadir clock-time distribution",
+    "eGFR alongside sulfonylurea/insulin regimen",
+    "HbA1c with variability discordance",
+    "Phosphatidylethanol or AUDIT-C for hidden alcohol exposure"
+  ],
+  "testable_predictions": [
+    "In akathisia patients carrying sulfonylurea or insulin therapy, restlessness peak clock-times will cluster at pharmacokinetically predicted nadir times.",
+    "Correcting an audited co-exposure without changing the causative psychotropic will reduce surge-locked restlessness peaks within one week.",
+    "Quinolone course initiation will be followed by a transient rise in glycaemic excursions and restlessness peaks in susceptible patients."
+  ],
+  "open_questions": [
+    "What proportion of antipsychotic-treated akathisia patients carry an auditable glucose-lowering co-exposure?",
+    "Do SGLT2 inhibitors (increasingly co-prescribed) produce restlessness-relevant euglycaemic patterns?"
+  ],
+  "differential_notes": "Acute and withdrawal get +2 because the audit's sources concentrate there (new co-prescriptions, alcohol change, renal transitions); tardive and chronic get +1 because the substrate is untouched and the yield is incremental amplifier-trimming in comorbid populations.",
+  "provenance": {
+    "created_at": "2026-08-27T23:05:21.100Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p12",
+    "domain": "fix-contested-1._6m4yk-6",
+    "revision": 1,
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T23:05:21.100Z",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_iatrogenic_hypoglycaemia_coexposure_audit",
+  "scores": {
+    "breadth_score": 19.2,
+    "confidence": 0.42,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 14.8,
+    "translational_readiness": 0.7,
+    "discovery_value": 14.1,
+    "breadth": 2,
+    "harm_penalty": 0,
+    "signature": "A+2 T+1 W+2 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+1 W+2 C+1 | POS=6 NEG=0 breadth=2 raw=6x1.18=7.08 breadth_score=19.2 conf=0.42 evid=0.05(mechanistic_inference) contra=0 => composite=14.8 translational=0.7 discovery=14.1"
+  },
+  "review_notes": [
+    "[cite-backfill] 1 human-tier claim(s) searched against PubMed with no defensible title match (1 had candidates below the 0.65 attach bar) - searched only; absence NOT demonstrated (claim-as-query recall measured at 6% on verified controls: runs/cite-recall-control-results.json)"
+  ]
+}

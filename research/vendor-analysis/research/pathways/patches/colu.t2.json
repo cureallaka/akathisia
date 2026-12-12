@@ -1,0 +1,342 @@
+{
+ "patch_version": "1.0",
+ "compound": "Coluracetam",
+ "add_nodes": [
+  {
+   "id": "pn_depressogenic",
+   "label": "Pro-cholinergic depressogenic / anhedonic / anxiogenic effect",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0000716",
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Mechanistic contradiction with the antidepressant development rationale: the cholinergic hypothesis of mood holds that RAISING central ACh (physostigmine, choline/deanol precursors, intra-VTA cholinomimetics) precipitates depression, anhedonia (reduced ICSS/sucrose preference) and anxiety, while antimuscarinics (scopolamine) are antidepressant. Since coluracetam increases ACh synthesis capacity, a paradoxical mood-worsening/anhedonic risk is plausible. Likely attenuated by coluracetam's state-dependence (HACU enhanced only in cholinergically impaired, not normal, neurons)."
+  },
+  {
+   "id": "pn_rem",
+   "label": "REM sleep modulation / vivid dreams",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Cholinergic tone is a primary driver of REM sleep; enhancing ACh availability plausibly increases REM duration/intensity and vivid dreaming. Compound-specific data absent; extrapolated from donepezil/carbachol REM data and consistent with anecdotal user reports of vivid dreams."
+  },
+  {
+   "id": "pn_cht1_regulation",
+   "label": "Durable CHT1 regulation-system adaptation (persists after drug clearance)",
+   "layer": 3,
+   "kind": "transducer",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "low",
+   "notes": "After 8-day repeated dosing, both HACU enhancement and cognitive benefit persist >=24 h despite MKC-231 being undetectable in brain, implying a lasting change in the choline-transporter regulation system; the molecular basis (trafficking/expression/epigenetic) is unresolved."
+  },
+  {
+   "id": "pn_visual",
+   "label": "Anecdotal visual/perceptual enhancement (color vividness, contrast)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": [],
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Reported only in nootropic user/forum and vendor sources; no controlled study. Mechanistically speculative (retinal/visual-pathway cholinergic tone); no MKC-231-specific ocular data exists."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_ach",
+   "target": "pn_depressogenic",
+   "type": "worsens",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sustained elevation of central/hippocampal ACh; intact cholinergic neurons",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/human",
+    "system": "hippocampal AChE knockdown/physostigmine models; corroborated by human physostigmine challenge and SPECT",
+    "citations": [
+     {
+      "id": "PMID:23401542",
+      "title": "Cholinergic Signaling in the Hippocampus Regulates Social Stress Resilience and Anxiety- And Depression-Like Behavior",
+      "year": 2013
+     },
+     {
+      "id": null,
+      "title": "Cholinergic regulation of mood: from basic and clinical studies to emerging therapeutics",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Edge is between generic entities (elevated ACh -> mood) and is directly studied; its application to coluracetam is by extrapolation. Represents the paradox that a HACU/ACh enhancer marketed as an antidepressant could instead be depressogenic in patients with intact cholinergic tone."
+  },
+  {
+   "id": "p2",
+   "source": "n_ach",
+   "target": "pn_rem",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "REM duration / number of REMs",
+    "value": null,
+    "unit": "increased",
+    "assay": "polysomnography (donepezil, placebo-controlled)",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "increased cholinergic availability",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "healthy-volunteer PSG (donepezil vs RS-86 vs placebo)",
+    "citations": [
+     {
+      "id": "PMID:16192980",
+      "title": "Differential Effects of the Muscarinic M1 Receptor Agonist RS-86 and the Acetylcholine-Esterase Inhibitor Donepezil on REM Sleep Regulation in Healthy Volunteers",
+      "year": 2006
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct evidence is for pro-cholinergic agents generally (donepezil enhanced REM duration/REMs; M1 agonism shortened REM latency); coluracetam-specific REM data absent."
+  },
+  {
+   "id": "p3",
+   "source": "n_coluracetam",
+   "target": "pn_visual",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "unregulated nootropic use",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E0",
+    "species": "human",
+    "system": "user-community / vendor anecdote",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.1,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "E0 vendor/forum-only claim of enhanced color/contrast perception; no primary literature located for coluracetam ocular or visual effects. Included per instruction to capture anecdotal AEs, graded E0."
+  },
+  {
+   "id": "p4",
+   "source": "n_coluracetam",
+   "target": "pn_cht1_regulation",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "HACU persistence after last dose",
+    "value": 24,
+    "unit": "hours (effect persists while drug undetectable)",
+    "assay": "synaptosomal HACU + brain drug-level measurement",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "repeated/chronic dosing (8 days, 1-3 mg/kg p.o.)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "AF64A water-maze + HACU time-course",
+    "citations": [
+     {
+      "id": "PMID:18461272",
+      "title": "MKC-231, a Choline-Uptake Enhancer: (1) Long-Lasting Cognitive Improvement After Repeated Administration in AF64A-treated Rats",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Observation (persistence) is E3; the interpretation as a change in the CHT1 'regulation system' is the authors' hypothesis."
+  },
+  {
+   "id": "p5",
+   "source": "pn_cht1_regulation",
+   "target": "n_recruit",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "after repeated dosing",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "HACU time-course",
+    "citations": [
+     {
+      "id": "PMID:18461272",
+      "title": "MKC-231, a Choline-Uptake Enhancer: (1) Long-Lasting Cognitive Improvement After Repeated Administration in AF64A-treated Rats",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sustained regulatory adaptation maintains surface CHT1/HACU beyond drug presence; layer 3->3 equal-layer edge."
+  },
+  {
+   "id": "p6",
+   "source": "n_coluracetam",
+   "target": "n_memory",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "ACUTE single oral dose (0.3-3 mg/kg)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "AF64A T-maze DNMTS; acute neurochemistry",
+    "citations": [
+     {
+      "id": "PMID:7710736",
+      "title": "MKC-231, a Choline Uptake Enhancer, Ameliorates Working Memory Deficits and Decreased Hippocampal Acetylcholine Induced by Ethylcholine Aziridinium Ion in Mice",
+      "year": 1994
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Documents time-dependence: acute single dosing did NOT improve memory deficits or reverse hippocampal ACh depletion in mice; efficacy required chronic dosing (contrast with e14). Disjoint condition from the chronic-dosing efficacy edge."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e7",
+   "field": "notes",
+   "from": "No direct effect on ChAT activity; increase is substrate-driven. ChAT placed in 'via' per schema.",
+   "to": "No direct effect on ChAT activity; increase is substrate-driven. ChAT placed in 'via' per schema. Time-dependence caveat: Murai 1994 (PMID:7710736) found ACUTE MKC-231 did NOT reverse hippocampal ACh depletion in mice; only chronic dosing did, whereas Takashina 2008 (PMID:18446264) reported reversal of basal ACh at 10 mg/kg p.o. in rats. Interpret the ACh-restoring effect as predominantly a chronic/repeated-dosing phenomenon.",
+   "reason": "Add cross-study time-dependence; acute vs chronic discrepancy was not captured.",
+   "citations": [
+    {
+     "id": "PMID:7710736",
+     "title": "MKC-231, a Choline Uptake Enhancer, Ameliorates Working Memory Deficits and Decreased Hippocampal Acetylcholine Induced by Ethylcholine Aziridinium Ion in Mice",
+     "year": 1994
+    }
+   ]
+  },
+  {
+   "target": "e14",
+   "field": "condition.applies_when",
+   "from": "AF64A lesion; repeated dosing more effective than acute",
+   "to": "AF64A lesion; CHRONIC/repeated dosing required (acute single dosing ineffective per PMID:7710736)",
+   "reason": "Sharpen from 'more effective' to 'required', consistent with acute-dose null result now added as p6.",
+   "citations": [
+    {
+     "id": "PMID:7710736",
+     "title": "MKC-231, a Choline Uptake Enhancer, Ameliorates Working Memory Deficits and Decreased Hippocampal Acetylcholine Induced by Ethylcholine Aziridinium Ion in Mice",
+     "year": 1994
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Russian / Eastern European literature on coluracetam",
+   "detail": "Searched for MKC-231/coluracetam in the context of Bulletin of Experimental Biology and Medicine, Advances in Gerontology and Neuroscience and Behavioral Physiology; none found. Compound is of Japanese (Mitsubishi Tanabe) origin and is not part of the peptide-bioregulator / Eastern-bloc literature, so this negative is expected."
+  },
+  {
+   "topic": "Direct retinal / glaucoma / optic-nerve study of coluracetam",
+   "detail": "Searched choline-transporter enhancer + retina/glaucoma/optic nerve; retrieved only generic choline/citicoline and unrelated agents (cutamesine). No MKC-231/coluracetam-specific ocular study exists; the anecdotal visual-enhancement claim (pn_visual) remains E0."
+  },
+  {
+   "topic": "Nicotinic acetylcholine receptor and other off-target binding",
+   "detail": "Only muscarinic ([3H]-QNB, [3H]-pirenzepine) and AChE were formally tested and were clean (PMID:8740080); nicotinic, monoamine transporter, and ion-channel binding for MKC-231 were not located. AMPA agonism remains computational only (existing e21, E5)."
+  },
+  {
+   "topic": "Active metabolites / biotransformation",
+   "detail": "No characterized active metabolite of coluracetam found; parent is treated as the active species. A metabolism hit returned by search (MK-8353) is an unrelated compound and was excluded."
+  },
+  {
+   "topic": "Human clinical-trial efficacy or safety (BCI-540 / depression / Alzheimer's)",
+   "detail": "No peer-reviewed randomized or open-label trial results for coluracetam in any indication were retrieved; the MDD/anxiety Phase 2a and AD data remain E0 (company/press-level). Existing e18/n_mdd unchanged."
+  },
+  {
+   "topic": "Pharmacovigilance, case reports, toxicology (adverse effects)",
+   "detail": "No case reports, spontaneous-report data, or formal toxicology for coluracetam located; the only toxicity hit (Z231) is an unrelated ABCA1 study. Human AE profile remains anecdotal E0 (existing e20)."
+  },
+  {
+   "topic": "Motor / extrapyramidal, reward/ICSS, and compulsivity effects of coluracetam",
+   "detail": "No compound-specific data. Peripheral cholinergic motor signs are unlikely given documented absence of tremor/salivation (e19) and state-dependent action; generic pro-cholinergic anhedonia/ICSS-suppression is captured indirectly via pn_depressogenic. No dedicated edges added beyond that."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

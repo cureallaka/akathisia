@@ -1,0 +1,105 @@
+{
+ "patch_version": "1.0",
+ "compound": "GCPII/PSMA (glutamate carboxypeptidase II) inhibitor",
+ "revise": [],
+ "retract": [
+  {
+   "target": "e_nmda",
+   "reason": "Superseded and redundant. This generic edge (type partial_agonist, sign 0) was the first-pass placeholder for NAAG's contested NMDAR activity. Patch 2 added two mechanistically specific, oppositely-signed edges on the same target node (nmda_r): p2 (PAM of synaptic GluN2A, +1) and p3 (NAM of extrasynaptic GluN2B, -1), each carrying the subunit/pH condition that resolves the apparent contradiction. Keeping e_nmda alongside them creates a third, sign-0 duplicate on the same source->target pair with no condition, so it is retracted in favor of p2/p3.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Differential Effects of N-Acetyl-Aspartyl-Glutamate on Synaptic and Extrasynaptic NMDA Receptors Are Subunit- And pH-dependent in the CA1 Region of the Mouse Hippocampus",
+     "year": 2015
+    },
+    {
+     "id": null,
+     "title": "NAAG Reduces NMDA Receptor Current in CA1 Hippocampal Pyramidal Neurons of Acute Slices and Dissociated Neurons",
+     "year": 2005
+    }
+   ]
+  }
+ ],
+ "add_nodes": [],
+ "add_edges": [],
+ "retier": {
+  "primary": [
+   "e_inh1",
+   "e_naag",
+   "e_glu_enz",
+   "e_glu_excito",
+   "e_np",
+   "e_np_clin",
+   "e_glu_analg",
+   "e_na",
+   "e_na_analg",
+   "e_analg_clin",
+   "p14",
+   "p16"
+  ],
+  "secondary": [
+   "e_mglur3",
+   "e_gio",
+   "e_camp",
+   "e_ex1",
+   "e_ex2",
+   "e_inh2",
+   "e_gbg",
+   "e_ca",
+   "e_glu_rec",
+   "e_glu_release_excito",
+   "e_mapk",
+   "e_tgfb",
+   "e_tgfb_np",
+   "e_pka",
+   "e_kchan",
+   "e_firing",
+   "e_cog",
+   "e_cog_clin",
+   "p24",
+   "p35",
+   "p38",
+   "p39",
+   "e_ppi",
+   "e_ppi_clin",
+   "p5",
+   "p15",
+   "p23",
+   "p34",
+   "p22",
+   "p26",
+   "e_anticonv",
+   "p28",
+   "p29",
+   "e_folate"
+  ]
+ },
+ "reconciled": [
+  {
+   "edges": [
+    "e_nmda",
+    "p2",
+    "p3"
+   ],
+   "resolution": "Opposite-sign actions of NAAG on the same NMDA-receptor node are real and condition-dependent, not an error: NAAG potentiates synaptic GluN2A-containing receptors (p2, PAM, +1) but non-competitively depresses extrasynaptic GluN2B-containing receptors (p3, NAM, -1), with both depressed at acidic/ischemic pH. The two specific edges already carry disjoint condition.applies_when, so they are retained; the generic sign-0 e_nmda is retracted as a duplicate (see retract). Both p2 and p3 remain minor-tier because the entire NMDAR branch is contested (Fricker 2009 found no NMDAR activity of purified NAAG)."
+  },
+  {
+   "edges": [
+    "p18",
+    "p19"
+   ],
+   "resolution": "mGluR3 agonism has opposite implied effects on affect depending on circuit, and both edges are honestly separated by condition. p18 (mglur3 worsens stress_affective, BLA->PFC stress-induced LTD, E3) and p19 (mglur3 ameliorates anxiolysis, class-extrapolated from mGluR2/3 orthosteric agonists, E6/inferred) are kept on distinct phenotype nodes and both held at minor tier, because the net human direction of raising NAAG on mood/anxiety is genuinely ambiguous (mGlu3 agonism and mGlu3 NAM/knockdown have both been reported anxiolytic/antidepressant). No sign change made; the divergence is documented rather than forced to agree."
+  },
+  {
+   "edges": [
+    "p14",
+    "p16",
+    "p17"
+   ],
+   "resolution": "Reward/dependence effects are dose- and endpoint-dissociated, not contradictory. At standard exposure GCPII inhibition is anti-reward/anti-relapse (p14 2-PMPA->antireward, p16 antireward->SUD; spares natural reward), whereas at high dose it paradoxically potentiates opioid-withdrawal severity while leaving dependence expression unaffected (p17, condition.applies_when = high dose, morphine dependence). The existing disjoint conditions (standard anti-reward vs high-dose pro-withdrawal) are retained; p14/p16 kept in the primary/secondary core and p17 demoted to minor as a dose-specific paradox."
+  }
+ ],
+ "_turn": "t4",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

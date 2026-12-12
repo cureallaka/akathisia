@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Pathway Graph</title>
+<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
+<script>
+/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
+   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
+   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
+(() => {
+  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
+    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
+    'akathisia-mpr.html': 'mpr-theme' };
+  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ok = t => t === 'light' || t === 'dark';
+  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
+  window.vaSetTheme = t => {
+    if (!ok(t)) return;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('va-theme', t); } catch { }
+  };
+})();
+</script>
+<!-- va-theme:end -->
+<script>/* inside the vendor map's right-click overlay: graph and detail panel only (set before first paint) */if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>
+:root{
+  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
+  --chip:#22221c; --hover:rgba(255,255,255,.05); --node:#1c1c18;
+  --warn:#fab219; --crit:#f07070;
+  --pos:#46b98c; --neg:#ec6a74; --neu:#8d8d85; --flag:#e0a526; --p2:#4fc3dc;
+  --k-mol:#e3a052; --k-tgt:#5d9ce6; --k-sig:#a97fd1; --k-nuc:#45b5a0; --k-cel:#6fb56b;
+  --k-tis:#c2b55a; --k-phe:#d97fa8; --k-cli:#8a9bd8; --k-adv:#e15d5d; --k-ph:#77776f;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
+  --chip:#f0f0ec; --hover:rgba(0,0,0,.04); --node:#ffffff;
+  --warn:#9a6700; --crit:#c02626;
+  --pos:#18845a; --neg:#c42b3c; --neu:#8a8a83; --flag:#a86b00; --p2:#0e7c93;
+  --k-mol:#c77a1e; --k-tgt:#2f73c9; --k-sig:#8455b8; --k-nuc:#1d8f7b; --k-cel:#3f8f3c;
+  --k-tis:#948515; --k-phe:#b8467c; --k-cli:#5065b8; --k-adv:#c23030; --k-ph:#8a8a83;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
+a{color:inherit}
+/* <mark> wraps every occurrence of the current search term in the side panel and the list */
+mark{background:rgba(250,178,25,.38);color:inherit;border-radius:2px;padding:0 1px}
+:root[data-theme="light"] mark{background:rgba(154,103,0,.25)}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer;padding:0 4px}
+label.chk input{height:auto;margin:0}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;flex:1;min-height:0}
+#list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+#lq{margin:12px 12px 6px;cursor:text}
+#lq::placeholder{color:var(--muted)}
+#lcount{font-size:11.5px;color:var(--muted);padding:0 14px 6px}
+#litems{overflow-y:auto;padding:0 6px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grp{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:14px 8px 4px}
+.it{display:flex;gap:8px;align-items:center;padding:3px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+.it:hover{background:var(--hover)}
+.it.on{background:var(--chip);font-weight:600}
+.it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it.pend{color:var(--muted)}
+.pip{width:7px;height:7px;border-radius:50%;flex:none;background:var(--pos)}
+.it.pend .pip{background:transparent;border:1px solid var(--muted)}
+.it.fail .pip{background:var(--crit)}
+.it.part .pip{background:var(--warn)}
+.it.p2 .pip{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--p2)}
+/* condition roll-up (mode 't'): role chips on compound rows, count in the concept header, methods line */
+.it .rl{font-size:10px;line-height:15px;padding:0 4px;border-radius:4px;border:1px solid var(--line);color:var(--muted);flex:none}
+.it .rl.a{color:var(--crit);border-color:var(--crit)}
+.grp .grpn{float:right;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
+.trlnote{font-size:11px;color:var(--muted);line-height:1.55;padding:10px 10px 2px}
+.trlnote b{color:var(--ink2)}
+#modeSel{margin:12px 12px 0;cursor:pointer}
+/* HYPOTHESIS LANE banner: on every view (maintainer rule for rendered artifacts) */
+#hypb{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;max-width:calc(100% - 24px);font-size:11.5px;line-height:1.4;padding:3px 10px;border-radius:8px;border:1px solid var(--warn);color:var(--warn);background:var(--panel);text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hypban{font-size:12px;line-height:1.5;padding:6px 10px;margin:0 0 10px;border-radius:8px;border:1px solid var(--warn);color:var(--warn)}
+.ak2st{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px;margin:6px 0 4px}
+.ak2st>span:nth-child(odd){color:var(--muted)}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+#svg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+#svg.drag{cursor:grabbing}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:24px;pointer-events:none}
+#legend{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--ink2);display:grid;grid-template-columns:auto auto;gap:3px 14px;max-width:calc(100% - 24px)}
+#legend.min{grid-template-columns:auto}
+#legend .lg{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#legend svg{flex:none}
+#legBtn{position:absolute;right:12px;bottom:12px;height:26px;font-size:12px}
+#side{position:relative;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 18px 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.k{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 6px}
+.k:first-child{margin-top:2px}
+h2{font-size:16px;font-weight:650;line-height:1.3;margin:0 32px 2px 0}
+.x{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;background:transparent;color:var(--muted);font-size:18px;line-height:1}
+.x:hover{background:var(--chip);color:var(--ink)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;margin:12px 0 0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.txt{font-size:13.5px;line-height:1.6}
+.small{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+ul.plain{margin:0;padding-left:18px;font-size:13px}
+ul.plain li{margin:3px 0}
+.al{display:inline-flex;align-items:center;gap:5px}
+.al.warn{color:var(--warn)}
+.al.crit{color:var(--crit)}
+.pill{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--ink2);line-height:20px;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:baseline;padding:4px 8px;margin:0 -8px;border-radius:7px;cursor:pointer;font-size:13px}
+.row:hover{background:var(--hover)}
+.row .nm{flex:1;min-width:0}
+.row .gr{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;flex:none;margin-right:2px;vertical-align:baseline}
+.cite{font-size:12.5px;margin:6px 0;padding-left:10px;border-left:2px solid var(--line)}
+.cite.bad{border-left-color:var(--crit)}
+.cite .st{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.cite .st.ok{color:var(--pos)}
+.cite .st.bad{color:var(--crit)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:12px}
+.bars .b{height:7px;border-radius:4px;background:var(--ink2);opacity:.55}
+/* graph */
+.col-h{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.col-bg{fill:var(--hover)}
+.nd rect.box{fill:var(--node);stroke:var(--line);stroke-width:1}
+.nd rect.bar{stroke:none}
+.nd text{fill:var(--ink);font-size:12px}
+.nd text.kd{fill:var(--muted);font-size:10px}
+.nd.hatch rect.box{stroke-dasharray:4 3;stroke:var(--muted)}
+/* search hits (the left filter's query): amber ring on matching node boxes, dashed amber ring at a
+   matching edge's midpoint; placed before .sel so an active selection keeps the ink outline */
+.nd.qhit rect.box{stroke:var(--warn);stroke-width:2.2}
+.ed .qring{fill:none;stroke:var(--warn);stroke-width:1.4;stroke-dasharray:3 2}
+.nd.sel rect.box{stroke:var(--ink);stroke-width:2}
+.nd.ovf{opacity:.6}
+.nd{cursor:pointer}
+.ed path.ln{fill:none}
+.ed path.hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}
+.ed.sel path.ln{stroke-width:3.5 !important}
+.dim{opacity:.12}
+.cond{fill:var(--panel);stroke:var(--warn);stroke-width:1.2}
+/* second pass */
+.nd.p2 rect.box{stroke:var(--p2);stroke-width:1.8}
+.nd.ret{opacity:.4}
+.nd.ret text:not(.kd){text-decoration:line-through}
+.bdg text{font-size:10px;font-weight:700;fill:var(--bg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pill.p2{background:var(--p2);color:var(--bg)}
+.p2t{margin:8px 0 10px;font-size:13px}
+.p2t .small{margin-top:3px;white-space:pre-line}
+details{margin:8px 0;font-size:13px}
+details summary{cursor:pointer;color:var(--ink2)}
+.vd{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px;margin:6px 0;padding-left:10px;border-left:2px solid var(--line)}
+.vd.used{border-left-color:var(--p2)}
+.rev{margin:6px 0 10px;padding-left:10px;border-left:2px solid var(--p2)}
+.rev.ret{border-left-color:var(--crit)}
+.akp{margin:8px 0 12px}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) 340px}#list{display:none}}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 45vh}#side{border-left:none;border-top:1px solid var(--line)}.hide-sm{display:none}#legend{display:none !important}#legBtn{display:none}}
+/* ---- Large UI (the "Aa" button; off by default). Everything above is the original compact UI. Large = wider side
+   panels with bigger text, and hovering an edge row or node link in the side panel highlights it in the graph. ---- */
+#uiBtn{font-weight:600}
+#uiBtn.on{border-color:var(--ink2)}
+@media(min-width:1181px){:root[data-ui="large"] .wrap{grid-template-columns:270px minmax(0,1fr) 400px}}
+@media(min-width:821px) and (max-width:1180px){:root[data-ui="large"] .wrap{grid-template-columns:minmax(0,1fr) 380px}}
+:root[data-ui="large"] #lcount{font-size:12.5px}
+:root[data-ui="large"] .grp{font-size:12px;margin:16px 8px 5px}
+:root[data-ui="large"] .it{gap:9px;padding:4px 8px;font-size:14.5px}
+:root[data-ui="large"] .pip{width:8px;height:8px}
+:root[data-ui="large"] #side{padding:18px 22px 30px;font-size:14.5px;line-height:1.5}
+:root[data-ui="large"] .k{font-size:12px;margin-top:24px;margin-bottom:8px}
+:root[data-ui="large"] .k:first-child{margin-top:2px}
+:root[data-ui="large"] h2{font-size:18px;margin-bottom:4px}
+:root[data-ui="large"] .meta{gap:8px 18px;font-size:14.5px;margin-top:16px}
+:root[data-ui="large"] .txt{font-size:14.5px;line-height:1.65}
+:root[data-ui="large"] .small{font-size:13.5px}
+:root[data-ui="large"] .note{font-size:13px;line-height:1.6;margin-top:20px}
+:root[data-ui="large"] ul.plain{font-size:14.5px}
+:root[data-ui="large"] ul.plain li{margin:4px 0}
+:root[data-ui="large"] .pill{font-size:12.5px;padding:0 8px;line-height:22px}
+:root[data-ui="large"] .row{gap:9px;padding:5px 8px;font-size:14.5px}
+:root[data-ui="large"] .row .gr{font-size:12.5px}
+:root[data-ui="large"] .sw{width:10px;height:10px}
+:root[data-ui="large"] .cite{font-size:13.5px;line-height:1.55;margin:8px 0;padding-left:11px}
+:root[data-ui="large"] .cite .st{font-size:11.5px}
+:root[data-ui="large"] .bars{gap:4px 10px;font-size:13px}
+:root[data-ui="large"] .bars .b{height:8px}
+:root[data-ui="large"] .p2t{margin-bottom:12px;font-size:14px}
+:root[data-ui="large"] details{margin:10px 0;font-size:14px}
+:root[data-ui="large"] .vd{gap:3px 10px;font-size:13.5px;line-height:1.55;margin:8px 0;padding-left:11px}
+:root[data-ui="large"] #legend{padding:9px 12px;font-size:12.5px}
+:root[data-ui="large"] .it .rl{font-size:11px;line-height:17px}
+:root[data-ui="large"] .trlnote{font-size:12px}
+:root[data-ui="large"] .grp .grpn{font-size:12px}
+/* ---- embedded in the vendor map's right-click overlay (?embed=1): no header and no compound list; the header's
+   choices (tier, evidence, direction, pass, legend) are the ones last made in the full viewer ---- */
+:root.embed header,:root.embed #list{display:none}
+/* see-through everywhere except the graph block (.graph-bg, drawn behind the lanes) and the detail panel */
+:root.embed,:root.embed body{background:transparent}
+:root.embed .graph-bg{fill:var(--bg);stroke:var(--line);stroke-width:1}
+:root.embed #svg{cursor:pointer}
+:root.embed #vp{cursor:grab}
+:root.embed #svg.drag,:root.embed #svg.drag #vp{cursor:grabbing}
+@media(min-width:821px){:root.embed .wrap{grid-template-columns:minmax(0,1fr) 360px}:root.embed[data-ui="large"] .wrap{grid-template-columns:minmax(0,1fr) 400px}}
+/* ---- export menu ("Export ▾" in the header): the vendor map's dropdown-panel pattern, palette variables
+   only (dark/light + compact/large); disabled like the other buttons while no compound is open ---- */
+#expWrap{position:relative}
+#expPanel{position:absolute;top:36px;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+#expPanel.open{display:block}
+#expPanel button{display:block;width:100%;text-align:left;background:transparent;font-size:13px;height:30px;padding:0 10px;border-radius:7px;white-space:nowrap}
+#expPanel button:hover{background:var(--hover)}
+/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
+.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
+:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
+.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
+.va-pages>nav.open{display:block}
+.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
+.va-pages a:hover{background:var(--hover)}
+.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
+.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
+.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
+.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
+/* va-pages:end */
+</style>
+</head>
+<body>
+<header>
+  <h1>Compound Pathway Graph</h1>
+  <div class="tools">
+    <button id="prev" title="Previous compound (,)" aria-label="Previous compound">‹</button>
+    <select id="pick" aria-label="Compound" style="max-width:230px"></select>
+    <button id="next" title="Next compound (.)" aria-label="Next compound">›</button>
+    <select id="tierSel" aria-label="Tiers shown">
+      <option value="3">All tiers</option>
+      <option value="2">Core (primary + secondary)</option>
+      <option value="1">Primary only</option>
+    </select>
+    <select id="evSel" aria-label="Evidence shown">
+      <option value="all">All evidence</option>
+      <option value="lit">Literature-backed only (E1–E4)</option>
+      <option value="human">Human evidence only (E1–E2)</option>
+    </select>
+    <select id="dirSel" aria-label="Layout direction">
+      <option value="tb">Top → down</option>
+      <option value="lr">Left → right</option>
+    </select>
+    <select id="passSel" aria-label="Which pass to show" title="First-pass graph, or with the second pass (blind audit + literature check) layered on">
+      <option value="both">First + second pass</option>
+      <option value="base">First pass only</option>
+      <option value="diff">Second-pass changes only</option>
+    </select>
+    <span id="expWrap">
+      <button id="expBtn" disabled title="Export the open compound's record, or the edge list of the graph currently on screen">Export ▾</button>
+      <div id="expPanel" aria-label="Export the open compound">
+        <button id="expRecBtn">Record (JSON)</button>
+        <button id="expEdgesBtn">Visible edges (CSV)</button>
+      </div>
+    </span>
+    <button id="uiBtn" aria-pressed="false" aria-label="Large UI">Aa</button>
+    <button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
+         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
+    <div class="va-pages" id="pgWrap">
+      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
+      <nav id="pgPanel" aria-label="All pages">
+        <a href="index.html">Start page</a>
+        <div class="pg-k">Catalog and mechanisms</div>
+        <a href="vendor-map.html">Vendor map</a>
+        <a href="pathways.html">Pathway viewer</a>
+        <a href="targets.html">Target browser</a>
+        <a href="dashboard.html">Evidence dashboard</a>
+        <a href="sweeps.html">Sweep topics</a>
+        <a href="pipeline.html">Pipeline board</a>
+        <div class="pg-k">Akathisia lane</div>
+        <a href="akathisia-v2.html">Akathisia evidence records</a>
+        <a href="claim-support.html">Claim support check<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-rank.html">Evidence-coverage rank (v3)<span class="pg-c pg-part">Partial</span></a>
+        <a href="akathisia-mpr.html">Mechanistic prior rank<span class="pg-c pg-hyp">Hypothesis</span></a>
+        <a href="akathisia-rank-v2.html">Rank v2 (old rubric)<span class="pg-c pg-sup">Superseded</span></a>
+        <a href="akathisia.html">First akathisia pass (t5)<span class="pg-c pg-arch">Archived</span></a>
+      </nav>
+    </div>
+    <script>
+    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
+    (() => {
+      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
+      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+      const set = open => {
+        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
+        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
+        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
+      };
+      b.addEventListener('click', () => set(!p.classList.contains('open')));
+      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
+      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
+    })();
+    </script>
+    <!-- va-pages:end -->
+  </div>
+</header>
+<div class="wrap">
+  <aside id="list">
+    <select id="modeSel" aria-label="Show compounds, conditions, the condition roll-up or the watchlist"><option value="c">Compounds</option><option value="k">Conditions (EPS map)</option><option value="t">Condition roll-up</option><option value="w">Watchlist (not on the map)</option></select>
+    <input id="lq" type="search" placeholder="Search compounds, targets, notes, conditions" aria-label="Filter compounds" autocomplete="off" spellcheck="false">
+    <div id="lcount"></div>
+    <div id="litems"></div>
+  </aside>
+  <div id="stage">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg"><defs id="defs"></defs><g id="vp"></g></svg>
+    <div id="hypb">HYPOTHESIS LANE · literature-derived mechanism map · not evidence, not treatment guidance</div>
+    <div id="empty"></div>
+    <div id="legend"></div>
+    <button id="legBtn">Legend</button>
+  </div>
+  <div id="side"></div>
+</div>
+<script>/* cache-busted so a reload always picks up newly extracted graphs; each compound's graph loads on demand. conditions.js (the EPS condition graphs), condition-rollup.js (the roll-up panel data, tools/build-condition-rollup.mjs) and watchlist/data/index.js (the watchlist compounds, pathways/watchlist/README.md) are optional */document.write('<script src="pathways/data/index.js?v='+Date.now()+'"><\/script><script src="pathways/data/conditions.js?v='+Date.now()+'"><\/script><script src="pathways/data/condition-rollup.js?v='+Date.now()+'"><\/script><script src="pathways/watchlist/data/index.js?v='+Date.now()+'"><\/script>');</script>
+<script>
+'use strict';
+const D = window.PATHWAYS || { items: [], search: {}, counts: {} };
+const DC = window.PATHWAYS_COND || { items: [], search: {}, counts: {}, joins: {} }; // EPS condition graphs (tools/build-conditions.mjs)
+// the vendor map's "Not on the map" compounds, run through the same four turns (pathways/watchlist/README.md)
+const DW = window.PATHWAYS_WATCHLIST || { items: [], search: {}, counts: {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// pipeline.html lane anchors are 'lane-' + this slug of the stage name (its own slug(), kept identical)
+const laneSlug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'stage';
+const NS = 'http://www.w3.org/2000/svg';
+const LAYER = ['Compound / route', 'Metabolites', 'Targets', 'Transducers', '2nd messengers / ions', 'Kinases / effectors', 'Transcription', 'Cellular process', 'Cell / tissue / circuit', 'Phenotype', 'Clinical & adverse'];
+// condition graphs (pathways/conditions/SCHEMA.md, cond-1.0) share these layer numbers: L0 holds causative and
+// treating drugs, L10 the condition itself; risk factors and hypotheses (layer null) get an extra lane, 11
+const LAYER_K = ['Drugs / exposures', 'Metabolites', 'Targets', 'Transducers', '2nd messengers / ions', 'Kinases / effectors', 'Transcription', 'Cellular process', 'Cell / tissue / circuit', 'Phenotype', 'Condition · subtypes · measures', 'Risk factors · hypotheses (no layer)'];
+const isCondId = id => String(id || '').startsWith('k:');
+const isWatchId = id => String(id || '').startsWith('w-'); // no catalog id has a dash (tools/build-watchlist-items.mjs)
+const layerName = l => (isCondId(cur) ? LAYER_K : LAYER)[l] || '';
+const GRADE = { E1: 'Human RCT / meta-analysis', E2: 'Human mechanistic (PK, PET, biomarker)', E3: 'In vivo animal', E4: 'In vitro / ex vivo', E5: 'Computational / predicted', E6: 'Inferred, no direct study', E0: 'Unverified vendor claim',
+  O1: 'Observational: meta-analysis / large cohort', O2: 'Observational: case-control', O3: 'Observational: cross-sectional / registry', O4: 'Pharmacovigilance signal (not causality)', O5: 'Case report / series' };
+// observational grades are human literature: kept by the "literature" and "human" evidence filters
+const GRANK = { E1: 1, E2: 2, E3: 3, E4: 4, E5: 5, E6: 6, E0: 7, O1: 2, O2: 2, O3: 2, O4: 2, O5: 2 };
+const TRANK = { primary: 1, secondary: 2, minor: 3 };
+const KGROUP = {
+  compound: 'mol', formulation: 'mol', blend: 'mol', mechanism_class: 'mol', metabolite: 'mol', active_species: 'mol',
+  target_protein: 'tgt', transducer: 'sig', second_messenger: 'sig', ion: 'sig', kinase: 'sig', enzyme: 'sig',
+  transcription_factor: 'nuc', gene: 'nuc', cellular_process: 'cel', cell_tissue: 'tis', circuit: 'tis',
+  phenotype: 'phe', clinical_effect: 'cli', indication: 'cli', adverse_effect: 'adv', placeholder: 'ph',
+  condition: 'adv', condition_subtype: 'adv', clinical_measure: 'cli', biomarker: 'phe', risk_factor: 'ph', hypothesis: 'ph'
+};
+const KNAME = { mol: 'Compound / metabolite', tgt: 'Molecular target', sig: 'Signaling / enzyme', nuc: 'Transcription / gene', cel: 'Cellular process', tis: 'Cell / tissue / circuit', phe: 'Phenotype', cli: 'Clinical effect / indication', adv: 'Adverse effect', ph: 'Placeholder' };
+const TYPE_TXT = t => String(t || '').replace(/_/g, ' ');
+const TURN = { t2: 'blind audit', t3: 'literature check', t4: 'finalize', t6: 'literature check (round 2)', t7: 'correction', r1: 'first independent run', r2: 'second independent run' };
+const TURN_TITLE = { t2: 'Blind audit', t3: 'Literature check', t4: 'Finalize', t6: 'Literature check, round 2', t7: 'Correction', r1: 'Other independent run (r1)', r2: 'Other independent run (r2)' };
+const changed = x => !!(x._p2 || x._rev || x._retracted);
+
+/* ---------- theme ---------- */
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch { } } };
+function applyTheme(t) { document.documentElement.dataset.theme = t; }
+// embedded in the vendor map's right-click overlay (?embed=1): the map passes its theme and UI size, Esc returns
+// to the map, and the header is hidden
+const QS = new URLSearchParams(location.search), EMBED = QS.get('embed') === '1';
+const toMap = msg => { try { parent.postMessage(msg, '*'); } catch { } };
+// the head's shared block has applied the reader's theme ('va-theme', dark unless they chose light); inside the
+// overlay the map's theme wins and nothing is stored. The toggle stores the choice for every page.
+if (EMBED) applyTheme(QS.get('theme') === 'light' ? 'light' : 'dark');
+$('#thm').onclick = () => vaSetTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- UI size ---------- */
+// compact (the original, default) or large: wider side panels with bigger text, plus side-panel hover highlighting
+// in the graph. Remembered under 'va-ui' (the vendor map uses the same key).
+const uiLarge = () => document.documentElement.dataset.ui === 'large';
+function applyUi(large) {
+  const h = document.documentElement, b = $('#uiBtn');
+  if (large) h.dataset.ui = 'large'; else delete h.dataset.ui;
+  b.classList.toggle('on', large); b.setAttribute('aria-pressed', String(large));
+  b.title = large ? 'Large UI: bigger panel text; hovering an edge row in the side panel highlights it in the graph. Click for the compact (original) UI.'
+    : 'Compact UI (original). Click for the large UI: bigger panel text, and hovering an edge row in the side panel highlights it in the graph.';
+}
+applyUi(EMBED && QS.has('ui') ? QS.get('ui') === 'large' : store.get('va-ui') === 'large');
+$('#uiBtn').onclick = () => {
+  const l = !uiLarge(); applyUi(l); store.set('va-ui', l ? 'large' : 'compact');
+  if (sideHover) { sideHover = null; paint(); }
+  clearTimeout(window._rt); window._rt = setTimeout(fit, 120); // the graph column changed width
+};
+
+/* ---------- id links ---------- */
+function idLink(curie) {
+  if (!curie) return '';
+  const s = String(curie).trim(), m = s.match(/^([A-Za-z_]+):(.+)$/);
+  if (!m) return esc(s);
+  let [, p, v] = m; const P = p.toUpperCase();
+  let url = null;
+  if (P === 'PUBCHEM') url = 'https://pubchem.ncbi.nlm.nih.gov/compound/' + encodeURIComponent(v.replace(/^CID:?/i, ''));
+  else if (P === 'CHEBI') url = 'https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:' + encodeURIComponent(v.replace(/^CHEBI:/i, ''));
+  else if (P === 'UNIPROT') url = 'https://www.uniprot.org/uniprotkb/' + encodeURIComponent(v);
+  else if (P === 'HGNC') url = 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:' + encodeURIComponent(v.replace(/^HGNC:/i, ''));
+  else if (P === 'GO') url = 'https://amigo.geneontology.org/amigo/term/GO:' + encodeURIComponent(v);
+  else if (P === 'UBERON' || P === 'CL') url = 'https://www.ebi.ac.uk/ols4/search?q=' + encodeURIComponent(P + ':' + v);
+  else if (P === 'HP' || P === 'HPO') url = 'https://hpo.jax.org/browse/term/HP:' + encodeURIComponent(v.replace(/^HP:/i, ''));
+  else if (P === 'MONDO') url = 'https://monarchinitiative.org/MONDO:' + encodeURIComponent(v);
+  else if (P === 'GTOPDB') url = 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=' + encodeURIComponent(v);
+  else if (P === 'DRUGBANK') url = 'https://go.drugbank.com/drugs/' + encodeURIComponent(v);
+  else if (P === 'CHEMBL') url = 'https://www.ebi.ac.uk/chembl/compound_report_card/' + encodeURIComponent(v) + '/';
+  else if (P === 'REACTOME') url = 'https://reactome.org/content/detail/' + encodeURIComponent(v);
+  else if (P === 'PMID') url = 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(v) + '/';
+  else if (P === 'DOI') url = 'https://doi.org/' + v;
+  else if (P === 'NCT') url = 'https://clinicaltrials.gov/study/NCT' + encodeURIComponent(v);
+  return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s) + '</a>' : esc(s);
+}
+function xrefHtml(x) {
+  if (!x || typeof x !== 'object') return '';
+  const parts = Object.entries(x).filter(([, v]) => v != null && v !== '').map(([k, v]) => {
+    // the condition graphs' join to vendor-map items (tools/build-conditions.mjs): open the compound
+    if (k === 'vendor_map') return 'vendor map: ' + String(v).split(',').map(id => '<a href="#' + esc(id) + '">' + esc(items.find(i => i.id === id)?.name || id) + '</a>').join(', ');
+    // xrefs given as a list (condition graphs) carry their own prefixes; array indices are not prefixes
+    const val = String(v); const cur = /^[A-Za-z][\w.-]*:/.test(val) || Array.isArray(x) ? val : k + ':' + val;
+    return idLink(cur);
+  });
+  return parts.join(' · ');
+}
+
+/* ---------- list + picker ---------- */
+// compounds, the EPS condition graphs and the watchlist compounds share one list; the mode select shows one kind at a time
+const items = D.items.concat(DC.items || [], DW.items || []);
+// watchlist compounds have no mechanism family: they group by their watchlist group
+const famOf = i => i.watchlist?.groupShort || (i.families && i.families[0]) || 'Other';
+const listOf = i => i.kind === 'condition' ? 'k' : isWatchId(i.id) ? 'w' : 'c'; // the roll-up ('t') lists catalog compounds
+let MODE = /^#k(:|%3A)/i.test(location.hash) ? 'k'
+  : /^#w(-|$)/i.test(location.hash) && (DW.items || []).length ? 'w'
+  : store.get('pw-mode') === 't' && window.PATHWAYS_ROLLUP ? 't'
+  : store.get('pw-mode') === 'k' && (DC.items || []).length ? 'k'
+  : store.get('pw-mode') === 'w' && (DW.items || []).length ? 'w' : 'c';
+let order = [], ready = [];
+function setMode(m) {
+  MODE = m; store.set('pw-mode', m); $('#modeSel').value = m;
+  const pool = items.filter(i => listOf(i) === (m === 't' ? 'c' : m));
+  ready = pool.filter(i => i.graph === 'ready');
+  order = pool.slice().sort((a, b) => famOf(a).localeCompare(famOf(b)) || a.name.localeCompare(b.name));
+  $('#pick').innerHTML = order.map(i => `<option value="${esc(i.id)}">${esc(i.name)}${i.graph === 'ready' ? '' : ' (pending)'}</option>`).join('');
+  $('#lq').placeholder = m === 'k' ? 'Search conditions, mechanisms, drugs' : m === 't' ? 'Search condition concepts, compounds' : m === 'w' ? 'Search watchlist compounds, targets, notes' : 'Search compounds, targets, notes, conditions';
+  const ps = $('#passSel').options; // for conditions the "second pass" is an independent second run (r2)
+  ps[0].text = m === 'k' ? 'Run 1 ∪ run 2' : 'First + second pass'; ps[1].text = m === 'k' ? 'Run 1 only' : 'First pass only'; ps[2].text = m === 'k' ? 'Run-2-only elements' : 'Second-pass changes only';
+}
+if (!(DC.items || []).length) $('#modeSel').querySelector('option[value="k"]').disabled = true;
+if (!(DW.items || []).length) $('#modeSel').querySelector('option[value="w"]').disabled = true; // build it: pathways/watchlist/README.md
+if (!window.PATHWAYS_ROLLUP) $('#modeSel').querySelector('option[value="t"]').disabled = true; // build it: node tools/build-condition-rollup.mjs
+$('#modeSel').onchange = e => { setMode(e.target.value); $('#lq').value = ''; go((ready[0] || order[0])?.id); };
+let cur = null;
+/* ---------- search highlighting ----------
+   The left filter's query does more than filter the list: matching nodes get an amber ring in the graph,
+   matching edges a dashed ring at their midpoint, every occurrence in the side panel is <mark>ed, and the
+   overview lists the matches. HITS is computed over the whole record (overflow included), so hits survive
+   tier/pass switches; nodes hidden by the current filters are counted but listed as hidden. */
+let LQ = '';
+const HITS = { n: new Set(), e: new Set() };
+const escQ = () => LQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// escape first, then wrap matches — <mark> is the only tag introduced, so this stays markup-safe
+const hl = s => { s = esc(s); return LQ && s ? s.replace(new RegExp(escQ(), 'gi'), m => '<mark>' + m + '</mark>') : s; };
+const hli = hl;
+function computeHits() {
+  HITS.n.clear(); HITS.e.clear();
+  if (!LQ || !REC) return;
+  const g = REC.merged || REC.base;
+  const hit = s => String(s ?? '').toLowerCase().includes(LQ);
+  for (const n of [...(g.nodes || []), ...(g.overflow?.nodes || [])])
+    if (hit(n.label) || hit(n.notes) || hit(TYPE_TXT(n.kind))) HITS.n.add(n.id);
+  for (const e of [...(g.edges || []), ...(g.overflow?.edges || [])])
+    if (hit(e.type) || hit(e.notes) || hit(e.condition?.applies_when) || hit(e.evidence?.notes)) HITS.e.add(e.id);
+}
+function updateSearch() {
+  LQ = $('#lq').value.trim().toLowerCase();
+  renderList();
+  computeHits();
+  draw(); // rebuilds the node/edge classes with hit markers; the layout is unchanged so no fit()
+  side();
+}
+function centerOnNode(n) {
+  const r = $('#svg').getBoundingClientRect();
+  T.x = r.width / 2 - (n._x + n._w / 2) * T.k;
+  T.y = r.height / 2 - (n._y + n._h / 2) * T.k;
+  applyT();
+}
+function renderList() {
+  const q = $('#lq').value.trim().toLowerCase();
+  if (MODE === 't' && window.PATHWAYS_ROLLUP) return renderTerms(q);
+  const match = i => {
+    if (!q) return true;
+    if ((i.name + ' ' + i.vendors.join(' ') + ' ' + i.families.join(' ')).toLowerCase().includes(q)) return true;
+    return (D.search?.[i.id] || DC.search?.[i.id] || DW.search?.[i.id] || '').includes(q); // node labels (second pass included)
+  };
+  const vis = order.filter(match);
+  let html = '', last = null;
+  for (const i of vis) {
+    if (famOf(i) !== last) { last = famOf(i); html += '<div class="grp">' + esc(last) + '</div>'; }
+    html += '<div class="it' + (i.graph === 'pending' ? ' pend' : '') + (i.graph === 'failed' ? ' fail' : '') + (i.partial ? ' part' : '') + (i.p2?.done ? ' p2' : '') + (cur === i.id ? ' on' : '') + '" data-id="' + esc(i.id) + '"' + (i.p2?.done ? ' title="Second pass done"' : '') + '><span class="pip"></span><span class="nm">' + hli(i.name) + '</span></div>';
+  }
+  $('#litems').innerHTML = html || '<div class="grp">No matches</div>';
+  $('#lcount').textContent = MODE === 'k' ? vis.length + ' of ' + order.length + ' conditions · ' + ready.length + ' graphs ready · two independent runs each'
+    : MODE === 'w' ? vis.length + ' of ' + order.length + ' watchlist compounds (no map node) · ' + ready.length + ' graphs ready · ' + (DW.counts.pass2 || 0) + ' with second pass · ' + (DW.counts.final || 0) + ' finalized'
+    : vis.length + ' of ' + order.length + ' items · ' + ready.length + ' graphs ready · ' + (D.counts.pass2 || 0) + ' with second pass';
+  $('#litems').querySelectorAll('.it').forEach(el => el.onclick = () => go(el.dataset.id));
+}
+/* ---------- condition roll-up (mode 't') ----------
+   Compounds grouped by the curated condition concepts of tools/condition-concepts.mjs, aggregated over all
+   merged graphs by tools/build-condition-rollup.mjs into data/condition-rollup.js. Per compound: role chips
+   (mechanically derived — T treats with human evidence (E1–E2/O), Tp treats preclinical-only, Tv vendor-claim
+   only, A adverse-side, P phenotype-only, W when-only) and, on hover, the exact matched labels with their
+   best edge grade. String matching is a hint, not a verdict; polarity lives in the node kind. Picking a row
+   fills the search with the concept, so its matching nodes land pre-highlighted in the opened graph. */
+const ROLE_TXT = { T: 'treats (human E1–E2/O evidence)', Tp: 'treats (preclinical/animal evidence only)', Tv: 'vendor claim only (E0)', A: 'adverse-side signal', P: 'phenotype/pathway layer only', W: 'when-only (edge condition mention)' };
+const KIND_ABBR = { indication: 'ind', clinical_effect: 'clin', adverse_effect: 'adv', phenotype: 'phen' };
+function renderTerms(q) {
+  const R = window.PATHWAYS_ROLLUP;
+  const byId = Object.fromEntries(items.filter(i => i.kind !== 'condition').map(i => [i.id, i]));
+  const known = R.concepts.filter(c => (R.byConcept[c.id] || {}).compounds?.length);
+  const themeOrd = []; for (const c of R.concepts) if (!themeOrd.includes(c.theme)) themeOrd.push(c.theme);
+  const sorted = known.slice().sort((a, b) => (themeOrd.indexOf(a.theme) - themeOrd.indexOf(b.theme)) || ((R.byConcept[b.id].counts.n || 0) - (R.byConcept[a.id].counts.n || 0)) || a.label.localeCompare(b.label));
+  const blocks = [];
+  let shown = 0, links = 0;
+  for (const c of sorted) {
+    const ent = R.byConcept[c.id];
+    const conceptHit = !q || c.label.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+    const rows = ent.compounds.filter(k => {
+      if (conceptHit) return true;
+      const it = byId[k.id]; if (!it) return false;
+      if ((it.name + ' ' + it.vendors.join(' ') + ' ' + it.families.join(' ')).toLowerCase().includes(q)) return true;
+      if (Object.values(k.labels || {}).some(ls => ls.some(l => String(l).toLowerCase().includes(q)))) return true;
+      return (k.when?.ex || []).some(x => String(x).toLowerCase().includes(q));
+    });
+    if (!rows.length) continue;
+    shown++; links += rows.length;
+    const cnt = ent.counts || {};
+    const stat = 'T ' + (cnt.T || 0) + ' · Tp ' + (cnt.Tp || 0) + ' · Tv ' + (cnt.Tv || 0) + ' · A ' + (cnt.A || 0) + ' · P ' + (cnt.P || 0) + ' · W ' + (cnt.W || 0);
+    blocks.push('<div class="grp" title="' + esc(c.theme + ' — ' + stat) + '">' + hli(c.theme + ' · ' + c.label) + '<span class="grpn">' + (rows.length === ent.compounds.length ? ent.compounds.length : rows.length + '/' + ent.compounds.length) + '</span></div>');
+    for (const k of rows) {
+      const it = byId[k.id]; if (!it) continue;
+      const chips = (k.roles || []).map(r => '<span class="rl' + (r === 'A' ? ' a' : '') + '" title="' + esc(ROLE_TXT[r] || r) + '">' + esc(r) + '</span>').join('');
+      const tip = Object.entries(k.labels || {}).flatMap(([kind, ls]) => ls.map(l => (KIND_ABBR[kind] || kind) + ': ' + l + (k.kinds[kind]?.g ? ' (' + k.kinds[kind].g + ')' : '')))
+        .concat((k.when?.ex || []).map(x => 'when: ' + x)).join('\n');
+      blocks.push('<div class="it' + (cur === k.id ? ' on' : '') + (it.graph === 'pending' ? ' pend' : '') + (it.graph === 'failed' ? ' fail' : '') + '" data-cid="' + esc(c.id) + '" data-id="' + esc(k.id) + '" title="' + esc(tip) + '"><span class="pip"></span><span class="nm">' + hli(it.name) + '</span>' + chips + '</div>');
+    }
+  }
+  $('#litems').innerHTML = '<div class="trlnote">Deterministic label roll-up over ' + Object.keys(R.perCompound || {}).length + ' graphs · <b>T</b> treats (human) · <b>Tp</b> preclinical · <b>Tv</b> vendor claim · <b>A</b> adverse · <b>P</b> phenotype · <b>W</b> when-only. Matching is a hint — hover a compound for its exact labels and grades.</div>' + (blocks.join('') || '<div class="grp">No matches</div>');
+  $('#lcount').textContent = shown + ' of ' + known.length + ' condition concepts · ' + links + ' compound links' + (q ? ' matching “' + q + '”' : '');
+  $('#litems').querySelectorAll('.it').forEach(el => el.onclick = () => {
+    const c = R.concepts.find(x => x.id === el.dataset.cid);
+    $('#lq').value = c ? c.label : '';
+    updateSearch(); go(el.dataset.id);
+  });
+}
+$('#lq').oninput = updateSearch;
+setMode(MODE);
+$('#pick').onchange = e => go(e.target.value);
+function step(d) { const k = order.findIndex(i => i.id === cur); const n = order[(k + d + order.length) % order.length]; go(n.id); }
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+document.addEventListener('keydown', e => {
+  if (e.target.matches?.('input,select,textarea')) return;
+  if (e.key === ',') step(-1); else if (e.key === '.') step(1);
+  else if (e.key === 'Escape') { if (EMBED) toMap({ type: 'pw-close' }); else { sel = null; paint(); side(); } }
+});
+// the map reopens the overlay on another compound without reloading the page
+if (EMBED) addEventListener('message', e => {
+  const m = e.data || {};
+  if (m.type !== 'pw-go' || e.source !== parent) return;
+  if (m.theme) applyTheme(m.theme);
+  if (m.ui) applyUi(m.ui === 'large');
+  // the overlay inherits the map's search term (condition deep search included) and passes it on every reopen
+  if (m.q != null && m.q !== $('#lq').value) { $('#lq').value = m.q; LQ = String(m.q).toLowerCase(); updateSearch(); }
+  if (m.id && m.id !== cur) go(m.id);
+});
+// inside the overlay, a link to another page (pipeline board, sweep digest, akathisia tables) replaces the
+// whole map window instead of loading that page inside the overlay frame; in-graph "#" links are untouched
+if (EMBED) document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || a.target || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.pathname === location.pathname) return;
+  e.preventDefault(); top.location.href = u.href;
+});
+
+/* ---------- graph model ---------- */
+// REC = {base, merged} for the open compound; G is whichever the pass selector shows
+let REC = null, G = null, VIS = null, sel = null, hoverId = null;
+let sideHover = null; // {t: 'n'|'e', id}: the node link or edge row under the pointer in the side panel
+let PASS = ['both', 'base', 'diff'].includes(store.get('pw-pass')) ? store.get('pw-pass') : 'both';
+$('#passSel').value = PASS;
+$('#passSel').onchange = e => { PASS = e.target.value; store.set('pw-pass', PASS); pickG(); build(); };
+function pickG() { G = !REC ? null : PASS === 'base' || !REC.merged ? REC.base : REC.merged; }
+const diffMode = () => PASS === 'diff' && !!REC?.merged && G === REC.merged;
+const opts = { tier: 3, ev: 'all' };
+// once a compound is finalized its core is primary + secondary, so that is the default view unless the viewer chose a tier
+// (key 'pw-tier2': a tier picked before the finalize pass re-tiered every graph no longer applies)
+let tierChosen = store.get('pw-tier2');
+if (tierChosen) { opts.tier = +tierChosen; $('#tierSel').value = tierChosen; }
+$('#tierSel').onchange = e => { opts.tier = +e.target.value; tierChosen = e.target.value; store.set('pw-tier2', tierChosen); build(); };
+function autoTier() {
+  if (tierChosen) return;
+  opts.tier = G && G === REC?.merged && (G.pass2?.turns || []).some(t => t.turn === 't4') ? 2 : 3;
+  $('#tierSel').value = String(opts.tier);
+}
+// remembered like the other header choices, so the embedded overlay (no header) shows the last-chosen filter
+if (['all', 'lit', 'human'].includes(store.get('pw-ev'))) { opts.ev = store.get('pw-ev'); $('#evSel').value = opts.ev; }
+$('#evSel').onchange = e => { opts.ev = e.target.value; store.set('pw-ev', opts.ev); build(); };
+
+function edgeShown(e) {
+  if ((TRANK[e.tier] || 2) > opts.tier) return false;
+  const g = e.evidence?.grade;
+  if (opts.ev === 'lit' && !(GRANK[g] <= 4 && e.evidence?.cite_ok !== false)) return false;
+  if (opts.ev === 'human' && !(GRANK[g] <= 2 && e.evidence?.cite_ok !== false)) return false;
+  return true;
+}
+function computeVisible() {
+  // risk factors and hypotheses have layer null in condition graphs: drawn in their own lane (11)
+  const lane = n => n.layer == null ? { layer: 11, _meta: true } : {};
+  const nodes = (G.nodes || []).map(n => ({ ...n, ...lane(n), _ovf: false }));
+  const edges = (G.edges || []).map(e => ({ ...e, _ovf: false }));
+  // what Snow left out to keep the first pass legible is all minor detail once finalized: shown with "All tiers"
+  if (opts.tier === 3) {
+    for (const n of G.overflow?.nodes || []) nodes.push({ ...n, ...lane(n), _ovf: true });
+    for (const e of G.overflow?.edges || []) edges.push({ ...e, _ovf: true });
+  }
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const diff = diffMode(); // only what the second pass added, revised or retracted (plus their endpoints)
+  const E = edges.filter(e => byId.has(e.source) && byId.has(e.target) && edgeShown(e) && (!diff || changed(e)));
+  const used = new Set(); E.forEach(e => { used.add(e.source); used.add(e.target); });
+  const N = nodes.filter(n => used.has(n.id) || n.layer === 0 || (diff && changed(n)));
+  return { N, E, byId: new Map(N.map(n => [n.id, n])) };
+}
+
+/* ---------- layout: fixed layer bands (rows top→down, or columns left→right), barycentric ordering ---------- */
+const LH = 15, PADY = 12, TOP = 44, HG = 14, RG = 58, CG = 76;
+let DIR = store.get('pw-dir') === 'lr' ? 'lr' : 'tb';
+$('#dirSel').value = DIR;
+$('#dirSel').onchange = e => { DIR = e.target.value; store.set('pw-dir', DIR); build(); };
+function wrap(label, max = 25, lines = 3) {
+  const words = String(label || '').split(/\s+/); const out = []; let line = '';
+  for (const w of words) {
+    if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim();
+  }
+  if (line) out.push(line);
+  if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].slice(0, max - 1) + '…'; }
+  return out.map(l => l.length > max + 6 ? l.slice(0, max + 5) + '…' : l);
+}
+function layout() {
+  const { N, E } = VIS;
+  const tb = DIR === 'tb', NW = tb ? 164 : 180;
+  const layers = [...new Set(N.map(n => n.layer))].sort((a, b) => a - b);
+  const ci = new Map(layers.map((l, i) => [l, i]));
+  const cols = layers.map(() => []);
+  N.forEach((n, i) => { n._c = ci.get(n.layer); n._i = i; n._lines = wrap(n.label, tb ? 22 : 25); n._w = NW; n._h = PADY + 14 + n._lines.length * LH; cols[n._c].push(n); });
+  cols.forEach(c => c.sort((a, b) => (TRANK[a.tier] || 2) - (TRANK[b.tier] || 2) || a._i - b._i));
+  const nb = new Map(N.map(n => [n.id, []]));
+  E.forEach(e => { if (e.source !== e.target) { nb.get(e.source).push(e.target); nb.get(e.target).push(e.source); } });
+  const pos = () => { const p = new Map(); cols.forEach(c => c.forEach((n, i) => p.set(n.id, (i + .5) / c.length))); return p; };
+  for (let it = 0; it < 6; it++) {
+    const fwd = it % 2 === 0;
+    const seq = fwd ? cols.map((_, i) => i) : cols.map((_, i) => cols.length - 1 - i);
+    for (const c of seq) {
+      const p = pos();
+      const bc = n => { const ns = nb.get(n.id).map(id => VIS.byId.get(id)).filter(m => m && (fwd ? m._c < c : m._c > c)); return ns.length ? ns.reduce((s, m) => s + p.get(m.id), 0) / ns.length : p.get(n.id); };
+      const vals = new Map(cols[c].map(n => [n.id, bc(n)]));
+      cols[c].sort((a, b) => vals.get(a.id) - vals.get(b.id));
+    }
+  }
+  if (tb) {
+    const rowH = cols.map(c => Math.max(...c.map(n => n._h)));
+    const rowW = cols.map(c => c.length * NW + (c.length - 1) * HG);
+    const W = Math.max(...rowW, 360);
+    const bands = []; let y = 0;
+    cols.forEach((c, k) => {
+      const top = y; y += 26;
+      let x = (W - rowW[k]) / 2;
+      c.forEach(n => { n._x = x; n._y = y + (rowH[k] - n._h) / 2; x += NW + HG; });
+      bands.push({ layer: layers[k], x: -12, y: top, w: W + 24, h: rowH[k] + 36 });
+      y += rowH[k] + 10 + RG;
+    });
+    return { layers, bands, W, H: y - RG, tb };
+  }
+  const colH = cols.map(c => c.reduce((s, n) => s + n._h, 0) + (c.length - 1) * HG);
+  const H = Math.max(...colH, 120);
+  const bands = [];
+  cols.forEach((c, k) => {
+    let y = TOP + (H - colH[k]) / 2;
+    c.forEach(n => { n._x = k * (NW + CG); n._y = y; y += n._h + HG; });
+    bands.push({ layer: layers[k], x: k * (NW + CG) - 8, y: 0, w: NW + 16, h: H + TOP + 20 });
+  });
+  return { layers, bands, W: layers.length * (NW + CG) - CG, H: H + TOP + 20, tb };
+}
+
+/* ---------- drawing ---------- */
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function markers() {
+  const defs = $('#defs'); defs.innerHTML = '';
+  const mk = (id, color, kind) => {
+    const m = document.createElementNS(NS, 'marker');
+    m.setAttribute('id', id); m.setAttribute('orient', 'auto'); m.setAttribute('markerUnits', 'userSpaceOnUse');
+    if (kind === 'bar') { m.setAttribute('viewBox', '0 0 4 14'); m.setAttribute('refX', '3'); m.setAttribute('refY', '7'); m.setAttribute('markerWidth', '4'); m.setAttribute('markerHeight', '14'); m.innerHTML = '<rect x="0" y="0" width="3" height="14" fill="' + color + '"/>'; }
+    else if (kind === 'dot') { m.setAttribute('viewBox', '0 0 8 8'); m.setAttribute('refX', '7'); m.setAttribute('refY', '4'); m.setAttribute('markerWidth', '8'); m.setAttribute('markerHeight', '8'); m.innerHTML = '<circle cx="4" cy="4" r="3.2" fill="' + color + '"/>'; }
+    else { m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5'); m.setAttribute('markerWidth', '10'); m.setAttribute('markerHeight', '10'); m.innerHTML = '<path d="M0,1 L10,5 L0,9 z" fill="' + color + '"/>'; }
+    defs.appendChild(m);
+  };
+  mk('m-pos', cssv('--pos'), 'arrow'); mk('m-neg', cssv('--neg'), 'bar'); mk('m-neu', cssv('--neu'), 'dot'); mk('m-flag', cssv('--flag'), 'arrow');
+  const pat = document.createElementNS(NS, 'pattern');
+  pat.setAttribute('id', 'hatch'); pat.setAttribute('width', '6'); pat.setAttribute('height', '6'); pat.setAttribute('patternUnits', 'userSpaceOnUse'); pat.setAttribute('patternTransform', 'rotate(45)');
+  pat.innerHTML = '<rect width="6" height="6" fill="' + cssv('--node') + '"/><line x1="0" y1="0" x2="0" y2="6" stroke="' + cssv('--line') + '" stroke-width="3"/>';
+  defs.appendChild(pat);
+}
+function edgeStyle(e) {
+  const g = e.evidence?.grade, bad = e.evidence?.cite_ok === false, sign = +e.sign;
+  let color = sign > 0 ? '--pos' : sign < 0 ? '--neg' : '--neu', mark = sign > 0 ? 'm-pos' : sign < 0 ? 'm-neg' : 'm-neu';
+  if (bad || g === 'E0') { color = '--flag'; if (sign >= 0) mark = 'm-flag'; }
+  const w = { E1: 2.8, E2: 2.3, E3: 1.9, E4: 1.6, O1: 2.3, O2: 1.9, O3: 1.6, O4: 1.4, O5: 1.4 }[g] || 1.4;
+  const dash = GRANK[g] <= 3 && !bad ? '' : g === 'E4' && !bad ? '6 4' : '2 4';
+  const op = { primary: 1, secondary: .78, minor: .5 }[e.tier] ?? .78;
+  if (e._retracted && G === REC?.merged) return { color: cssv('--crit'), mark: sign < 0 ? 'm-neg' : 'm-neu', w: 1.3, dash: '1 4', op: .5 };
+  return { color: cssv(color), mark, w, dash, op: e._ovf ? op * .6 : op };
+}
+function bez(p) { // p = [x0,y0,x1,y1,x2,y2,x3,y3] -> path + midpoint
+  const mx = (p[0] + 3 * p[2] + 3 * p[4] + p[6]) / 8, my = (p[1] + 3 * p[3] + 3 * p[5] + p[7]) / 8;
+  return { d: `M${p[0]},${p[1]} C${p[2]},${p[3]} ${p[4]},${p[5]} ${p[6]},${p[7]}`, mx, my };
+}
+function edgePath(e, s, t, k, n) {
+  const off = (k - (n - 1) / 2) * 7;
+  if (DIR === 'tb') {
+    const sx = s._x + s._w / 2 + off, tx = t._x + t._w / 2 + off;
+    if (s._c < t._c) {
+      const y1 = s._y + s._h, y2 = t._y - 4, dy = Math.max(26, (y2 - y1) * .5);
+      return bez([sx, y1, sx, y1 + dy, tx, y2 - dy, tx, y2]);
+    }
+    if (s._c === t._c) {
+      const b = 26 + Math.abs(sx - tx) * .08;
+      return bez([sx, s._y, sx, s._y - b, tx, t._y - b, tx, t._y - 4]);
+    }
+    const b = 70;
+    return bez([sx, s._y, sx + b, s._y - 50, tx + b, t._y + t._h + 50, tx, t._y + t._h + 4]);
+  }
+  const sy = s._y + s._h / 2 + off, ty = t._y + t._h / 2 + off;
+  if (s._c < t._c) {
+    const x1 = s._x + s._w, x2 = t._x - 4, dx = Math.max(40, (x2 - x1) * .5);
+    return bez([x1, sy, x1 + dx, sy, x2 - dx, ty, x2, ty]);
+  }
+  if (s._c === t._c) {
+    const x = s._x + s._w, b = 34 + Math.abs(sy - ty) * .12;
+    return bez([x, sy, x + b, sy, x + b, ty, x + 4, ty]);
+  }
+  const x1 = s._x, x2 = t._x + t._w + 4, b = 60;
+  return bez([x1, sy, x1 - b, sy + 40, x2 + b, ty + 40, x2, ty]);
+}
+let L = null;
+function draw() {
+  markers();
+  const vp = $('#vp'); vp.innerHTML = '';
+  if (!VIS) return;
+  L = layout();
+  const gCols = document.createElementNS(NS, 'g');
+  L.bands.forEach(b => {
+    const lab = b.layer === 11 ? esc(layerName(11)) : `L${b.layer} · ${esc(layerName(b.layer))}`;
+    gCols.insertAdjacentHTML('beforeend', `<rect class="col-bg" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10"/>` +
+      (L.tb ? `<text class="col-h" x="${b.x + 12}" y="${b.y + 17}">${lab}</text>` : `<text class="col-h" x="${b.x + b.w / 2}" y="22" text-anchor="middle">${lab}</text>`));
+  });
+  vp.appendChild(gCols);
+  const gE = document.createElementNS(NS, 'g'), gN = document.createElementNS(NS, 'g');
+  const pairs = new Map();
+  VIS.E.forEach(e => { const k = e.source + '>' + e.target; pairs.set(k, (pairs.get(k) || []).concat(e)); });
+  for (const e of VIS.E) {
+    const s = VIS.byId.get(e.source), t = VIS.byId.get(e.target);
+    const grp = pairs.get(e.source + '>' + e.target);
+    const p = edgePath(e, s, t, grp.indexOf(e), grp.length), st = edgeStyle(e);
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ed'); g.dataset.id = e.id;
+    const tip = `${s.label} → ${t.label}\n${TYPE_TXT(e.type)} · ${e.evidence?.grade || '?'}${e.condition?.applies_when ? '\nwhen: ' + e.condition.applies_when : ''}${e.evidence?.cite_ok === false ? '\n⚠ citations failed verification' : ''}`;
+    const b = p2Badge(e);
+    g.innerHTML = `<title>${esc(tip + (b ? '\n' + b.tip : ''))}</title><path class="ln" d="${p.d}" stroke="${st.color}" stroke-width="${st.w}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} opacity="${st.op}" marker-end="url(#${st.mark})"/><path class="hit" d="${p.d}"/>` +
+      (e.condition?.applies_when ? `<circle class="cond" cx="${p.mx}" cy="${p.my}" r="4.5"/>` : '') +
+      (b ? `<g class="bdg"><circle cx="${p.mx + (e.condition?.applies_when ? 13 : 0)}" cy="${p.my}" r="7" fill="var(${b.color})"/><text x="${p.mx + (e.condition?.applies_when ? 13 : 0)}" y="${p.my + .5}">${b.sym}</text></g>` : '') +
+      (HITS.e.has(e.id) ? `<circle class="qring" cx="${p.mx}" cy="${p.my}" r="7"/>` : '');
+    g.onclick = ev => { ev.stopPropagation(); sel = { t: 'e', id: e.id }; paint(); side(); };
+    gE.appendChild(g);
+  }
+  for (const n of VIS.N) {
+    const grp = KGROUP[n.kind] || 'ph';
+    const g = document.createElementNS(NS, 'g');
+    const unv = n.identity_status === 'unverified' || n.identity_status === 'unknown' || n.kind === 'placeholder';
+    const onM = G === REC?.merged; // second-pass markers only in the merged view
+    g.setAttribute('class', 'nd' + (unv ? ' hatch' : '') + (n._ovf ? ' ovf' : '') + (onM && n._p2 ? ' p2' : '') + (onM && n._retracted ? ' ret' : '') + (HITS.n.has(n.id) ? ' qhit' : '')); g.dataset.id = n.id;
+    const kd = (onM && n._p2 ? '+ ' : '') + (n.kind || '').replace(/_/g, ' ') + (n.mechanism_confidence === 'low' ? ' · low confidence' : '') + (n._ovf ? ' · overflow' : '') +
+      (onM && n._rev ? ' · revised' : '') + (onM && n._retracted ? ' · retracted' : '');
+    g.innerHTML = `<title>${esc(n.label + (n.notes ? '\n' + n.notes : ''))}</title>` +
+      `<rect class="box" x="${n._x}" y="${n._y}" width="${n._w}" height="${n._h}" rx="7" ${unv ? 'fill="url(#hatch)"' : ''}/>` +
+      `<rect class="bar" x="${n._x}" y="${n._y}" width="4" height="${n._h}" rx="2" fill="var(--k-${grp})"/>` +
+      `<text class="kd" x="${n._x + 12}" y="${n._y + 15}">${esc(kd)}</text>` +
+      n._lines.map((l, i) => `<text x="${n._x + 12}" y="${n._y + 30 + i * LH}">${esc(l)}</text>`).join('');
+    g.onclick = ev => { ev.stopPropagation(); sel = { t: 'n', id: n.id }; paint(); side(); };
+    g.onmouseenter = () => { hoverId = n.id; paint(); };
+    g.onmouseleave = () => { hoverId = null; paint(); };
+    gN.appendChild(g);
+  }
+  vp.appendChild(gE); vp.appendChild(gN);
+  // embedded overlay: the page is transparent, so one solid block behind the whole graph (lanes, the gaps
+  // between them, headers, curved edges) keeps it readable; it pans and zooms with the graph
+  if (EMBED) {
+    const bb = vp.getBBox(), pad = 14;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('class', 'graph-bg');
+    for (const [k, v] of Object.entries({ x: bb.x - pad, y: bb.y - pad, width: bb.width + 2 * pad, height: bb.height + 2 * pad, rx: 14 })) r.setAttribute(k, v);
+    vp.insertBefore(r, vp.firstChild);
+  }
+  paint();
+}
+// marker for an edge the second pass touched (merged view only); retraction outranks revision outranks addition
+function p2Badge(e) {
+  if (G !== REC?.merged) return null;
+  if (e._retracted) return { sym: '×', color: '--crit', tip: 'Retracted in second pass (' + TURN[e._retracted.turn] + ')' };
+  if (e._rev) return { sym: 'Δ', color: '--warn', tip: 'Revised in second pass: ' + e._rev.map(r => r.field).join(', ') };
+  if (e._p2) return { sym: '+', color: '--p2', tip: 'Added in second pass (' + TURN[e._p2] + ')' };
+  return null;
+}
+function lineage(id) {
+  const up = new Set([id]), dn = new Set([id]); let ch = true;
+  while (ch) { ch = false; for (const e of VIS.E) { if (dn.has(e.source) && !dn.has(e.target)) { dn.add(e.target); ch = true; } if (up.has(e.target) && !up.has(e.source)) { up.add(e.source); ch = true; } } }
+  return new Set([...up, ...dn]);
+}
+function paint() {
+  if (!VIS) return;
+  // what to light up: a node hovered in the graph, else a node or edge hovered in the side panel, else the selection
+  const hv = hoverId ? { t: 'n', id: hoverId } : sideHover || sel;
+  const focus = hv?.t === 'n' ? hv.id : null;
+  let keepN = null, keepE = null;
+  if (focus) { keepN = lineage(focus); keepE = new Set(VIS.E.filter(e => keepN.has(e.source) && keepN.has(e.target)).map(e => e.id)); }
+  else if (hv?.t === 'e') { const e = VIS.E.find(x => x.id === hv.id); if (e) { keepN = new Set([e.source, e.target]); keepE = new Set([e.id]); } }
+  document.querySelectorAll('#vp .nd').forEach(el => { el.classList.toggle('dim', !!keepN && !keepN.has(el.dataset.id)); el.classList.toggle('sel', sel?.t === 'n' && sel.id === el.dataset.id); });
+  document.querySelectorAll('#vp .ed').forEach(el => { el.classList.toggle('dim', !!keepE && !keepE.has(el.dataset.id)); el.classList.toggle('sel', sel?.t === 'e' && sel.id === el.dataset.id); });
+}
+
+/* ---------- pan / zoom ---------- */
+let T = { k: 1, x: 0, y: 0 };
+const applyT = () => $('#vp').setAttribute('transform', `translate(${T.x},${T.y}) scale(${T.k})`);
+function fit() {
+  if (!L) return;
+  const r = $('#svg').getBoundingClientRect();
+  if (EMBED) {
+    // the overlay shows the whole graph with clear see-through space above and below it, so it reads as a
+    // panel over the map; scroll to zoom in
+    const vm = Math.max(36, r.height * .07);
+    const k = Math.max(.2, Math.min((r.width - 40) / Math.max(L.W + 30, 1), (r.height - 2 * vm) / Math.max(L.H, 1), 1.1));
+    T = { k, x: (r.width - L.W * k) / 2, y: (r.height - L.H * k) / 2 };
+    applyT();
+    return;
+  }
+  const kw = (r.width - 40) / Math.max(L.W + 30, 1), kh = (r.height - 30) / Math.max(L.H, 1);
+  let k = Math.min(kw, kh, 1.25);
+  // too small to read: fit the cross axis and let the user pan along the flow axis
+  if (k < .62) k = Math.min(L.tb ? kw : kh, 1.25);
+  k = Math.max(k, .25);
+  T = { k, x: (r.width - L.W * k) / 2, y: (r.height - L.H * k) / 2 };
+  if (L.tb && L.H * k > r.height - 20) T.y = 16;
+  if (!L.tb && L.W * k > r.width - 20) T.x = 24;
+  applyT();
+}
+(function () {
+  const svg = $('#svg'); let drag = null, downOnGraph = true;
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const k2 = Math.min(3, Math.max(.15, T.k * Math.exp(-e.deltaY * .0015)));
+    T.x = mx - (mx - T.x) * k2 / T.k; T.y = my - (my - T.y) * k2 / T.k; T.k = k2; applyT();
+  }, { passive: false });
+  svg.addEventListener('pointerdown', e => { if (e.button !== 0) return; downOnGraph = !!e.target.closest?.('#vp'); drag = { x: e.clientX, y: e.clientY, tx: T.x, ty: T.y, moved: false }; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; svg.classList.add('drag'); } T.x = drag.tx + dx; T.y = drag.ty + dy; applyT(); });
+  svg.addEventListener('pointerup', e => { const was = drag?.moved; drag = null; svg.classList.remove('drag'); if (was) { svg.addEventListener('click', ev => ev.stopPropagation(), { capture: true, once: true }); } });
+  svg.addEventListener('click', () => {
+    if (EMBED && !downOnGraph) { toMap({ type: 'pw-close' }); return; } // a click on the see-through area returns to the map
+    if (sel) { sel = null; paint(); side(); }
+  });
+})();
+addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(fit, 120); });
+
+/* ---------- legend ---------- */
+function legend() {
+  const line = (c, w, dash, mark) => `<svg width="34" height="10"><line x1="1" y1="5" x2="${mark === 'bar' ? 30 : 26}" y2="5" stroke="${cssv(c)}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>${mark === 'bar' ? `<rect x="30" y="0" width="3" height="10" fill="${cssv(c)}"/>` : mark === 'dot' ? `<circle cx="29" cy="5" r="3" fill="${cssv(c)}"/>` : `<path d="M25,1 L33,5 L25,9 z" fill="${cssv(c)}"/>`}</svg>`;
+  const lg = [
+    [line('--pos', 2.2, '', 'arrow'), 'Activates / increases'], [line('--neg', 2.2, '', 'bar'), 'Inhibits / decreases'],
+    [line('--neu', 2, '', 'dot'), 'Binds / converts / belongs to'], [line('--flag', 1.6, '2 4', 'arrow'), 'Unverified or citation failed'],
+    [line('--neu', 2.8, ''), 'E1–E3 human or animal (thicker = stronger)'], [line('--neu', 1.6, '6 4'), 'E4 in vitro'],
+    [line('--neu', 1.4, '2 4'), 'E5–E6 predicted / inferred'], [`<svg width="34" height="10"><circle cx="17" cy="5" r="4" fill="${cssv('--panel')}" stroke="${cssv('--warn')}" stroke-width="1.2"/></svg>`, 'Dose / route condition'],
+  ];
+  const badge = (c, s) => `<svg width="34" height="14"><circle cx="17" cy="7" r="6.5" fill="${cssv(c)}"/><text x="17" y="7.5" font-size="10" font-weight="700" fill="${cssv('--bg')}" text-anchor="middle" dominant-baseline="central">${s}</text></svg>`;
+  if (REC?.merged && G === REC.merged) lg.push([badge('--p2', '+'), 'Added in second pass'], [badge('--warn', 'Δ'), 'Revised in second pass'], [badge('--crit', '×'), 'Retracted in second pass']);
+  const kinds = Object.entries(KNAME).map(([k, n]) => [`<svg width="34" height="10"><rect x="12" y="0" width="10" height="10" rx="2" fill="${cssv('--k-' + k)}"/></svg>`, n]);
+  $('#legend').innerHTML = lg.concat(kinds).map(([s, t]) => `<div class="lg">${s}<span>${esc(t)}</span></div>`).join('');
+}
+let legOn = store.get('pw-legend') !== '0';
+const syncLeg = () => { $('#legend').style.display = legOn ? '' : 'none'; $('#legBtn').textContent = legOn ? 'Hide legend' : 'Legend'; };
+$('#legBtn').onclick = () => { legOn = !legOn; store.set('pw-legend', legOn ? '1' : '0'); syncLeg(); };
+new MutationObserver(() => { legend(); if (VIS) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---------- side panel ---------- */
+const CLOSE = '<button class="x" data-close aria-label="Close">×</button>';
+function edgeRow(e, dir) {
+  const other = VIS.byId.get(dir === 'in' ? e.source : e.target);
+  const col = +e.sign > 0 ? '--pos' : +e.sign < 0 ? '--neg' : '--neu';
+  return `<div class="row" data-e="${esc(e.id)}"><span class="sw" style="background:var(${col})"></span><span class="nm">${dir === 'in' ? esc(other?.label) + ' → ' : '→ ' + esc(other?.label)} <span class="small">${esc(TYPE_TXT(e.type))}</span></span><span class="gr">${esc(e.evidence?.grade || '')}${e.evidence?.cite_ok === false ? ' ⚠' : ''}</span></div>`;
+}
+const CITE_OK = new Set(['verified', 'repaired', 'relevant', 'on_topic', 'label']);
+const CITE_TXT = { verified: 'verified: ID and title match', repaired: 'ID corrected from title', relevant: 'resolves, on topic', on_topic: 'resolves, compound-level', label: 'regulatory label', mismatch: 'ID points to a different paper', not_found: 'paper not found', no_overlap: 'resolves to an unrelated paper', unresolved: 'ID does not resolve' };
+function citeHtml(c) {
+  const ok = CITE_OK.has(c.status);
+  const fixed = c.status === 'repaired' && c.cite && c.cite !== c.id ? ` <span class="small">(Snow gave ${esc(c.cite)})</span>` : '';
+  const claimed = !ok && c.claimed_title && c.claimed_title !== c.title ? `<br><span class="small">claimed: ${esc(c.claimed_title)}</span>` : '';
+  return `<div class="cite${ok ? '' : ' bad'}"><span class="st ${ok ? 'ok' : 'bad'}">${esc(CITE_TXT[c.status] || c.status)}</span>${c.retrieved ? ' · <span class="small">in OE’s references</span>' : ''} · ${c.id ? idLink(c.id) : ''}${fixed}<br>${c.title ? esc(c.title) : '<span class="small">no resolved title</span>'}${c.journal || c.year ? `<br><span class="small">${esc(c.journal || '')}${c.year ? ' ' + esc(c.year) : ''}</span>` : ''}${claimed}</div>`;
+}
+function rawCiteHtml(c) {
+  const o = typeof c === 'object' && c ? c : { id: c };
+  const id = o.id ? String(o.id).replace(/^pmid:\s*/i, 'PMID:').replace(/^doi:\s*/i, 'DOI:') : null;
+  return `<div class="cite">${id ? idLink(id) : ''} ${o.title ? esc(o.title) : ''} <span class="small">(not yet checked)</span></div>`;
+}
+/* ---------- akathisia relevance (pass 3, fifth turn) ---------- */
+const AK_REL = { treats: 'treats', may_treat: 'may treat', causes: 'causes', worsens: 'worsens', both: 'causes and treats', none_known: 'no known link' };
+const u_ = s => String(s ?? '').replace(/_/g, ' ');
+// schema v2.1 (AKATHISIA_SCHEMA_V2_REGISTRATION.md, amendment): per-state evidence status + sourced findings,
+// no verdict or direction fields; asked in a fresh thread with a digest of this graph
+const AK2_STATES = [['acute', 'Acute'], ['tardive', 'Tardive'], ['withdrawal', 'Withdrawal / after stopping'], ['chronic_persistent', 'Chronic (over 3 months)']];
+const AK2_EV = { documented: 'documented', insufficient: 'insufficient data', studied_not_found: 'studied, not found', conflicting: 'conflicting', not_studied: 'not studied' };
+function ak2Html(ak) {
+  const flags = x => `${x.grade ? ' <span class="pill">' + esc(x.grade) + '</span>' : ''}${x.inferred ? ' <span class="al warn">inferred</span>' : ''}${x.cite_ok === false ? ' <span class="al crit">citations failed check</span>' : ''}`;
+  const src = x => (x.cite_audit || []).length || (x.citations || []).length ? `<details><summary>Sources</summary>${citesHtml(x)}</details>` : '';
+  const nodeChip = id => VIS?.byId.has(id) ? `<a href="#" data-n="${esc(id)}">${esc(VIS.byId.get(id).label)}</a>` : `<span class="small">${esc(id)}</span>`;
+  const ctx = c => c && typeof c === 'object' ? Object.entries(c).filter(([, v]) => v).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ') : '';
+  const obj = a => (Array.isArray(a) ? a : []).filter(x => x && typeof x === 'object');
+  const st = ak.states || {}, inv = obj(ak.eps_inventory), mech = obj(ak.mechanisms), bio = obj(ak.biomarkers), hum = obj(ak.human_reports), oq = obj(ak.open_questions);
+  const nf = k => obj(st[k]?.findings).length;
+  return `<div class="k">Akathisia &amp; EPS relevance · v${esc(ak.akathisia_version)}</div>` +
+    `<div class="hypban">HYPOTHESIS LANE — what the literature documents, as one Snow answer reports it, citation-checked. Not evidence of benefit or harm for any person; not treatment guidance.</div>` +
+    `<div class="ak2st">${AK2_STATES.map(([k, t]) => `<span>${t}</span><span><b>${esc(AK2_EV[st[k]?.evidence_status] || st[k]?.evidence_status || '—')}</b>${nf(k) ? ` · ${nf(k)} finding${nf(k) === 1 ? '' : 's'}` : ''}</span>`).join('')}</div>` +
+    AK2_STATES.map(([k, t]) => nf(k) ? `<details><summary>${t}: findings (${nf(k)})</summary>${obj(st[k].findings).map(f => `<div class="rev"><div class="txt">${hl(f.finding || '')}</div><div class="small">${flags(f)}${ctx(f.context) ? ' · ' + ctx(f.context) : ''}</div>${src(f)}</div>`).join('')}</details>` : '').join('') +
+    (inv.length ? `<details><summary>Movement-disorder inventory (${inv.filter(x => x.grade).length} documented${inv.some(x => !x.grade) ? `, ${inv.filter(x => !x.grade).length} with no relation located` : ''})</summary>${inv.map(x => `<div class="rev"><div class="small"><b>${hl(x.condition || '')}</b>${x.grade ? '' : ' <span class="pill">no relation located</span>'}${(x.states || []).length ? ' · ' + x.states.map(u_).join(', ') : ''}${flags(x)}</div><div class="txt">${hl(x.what_is_documented || '')}</div>${src(x)}</div>`).join('')}</details>` : '<div class="small">No movement-disorder relation documented.</div>') +
+    (mech.length ? `<div class="small" style="margin-top:8px"><b>Mechanisms (${mech.length})</b></div>` + mech.map(m => `<div class="rev"><div class="txt">${hl(m.chain || '')}</div><div class="small">${(m.states || []).map(s => '<span class="pill">' + esc(u_(s)) + '</span>').join(' ')}${flags(m)}${(m.node_ids || []).length ? ' · ' + m.node_ids.map(nodeChip).join(', ') : ''}</div>${src(m)}</div>`).join('') : '') +
+    (bio.length ? `<div class="small" style="margin-top:8px"><b>Biomarkers (${bio.length})</b></div>` + bio.map(b => `<div class="rev"><div class="txt"><b>${esc(b.marker || '')}</b>${b.measure ? ` <span class="small">(${esc(b.measure)})</span>` : ''}</div>${b.rationale ? `<div class="small">${hl(b.rationale)}</div>` : ''}<div class="small">${flags(b)}</div>${src(b)}</div>`).join('') : '') +
+    (hum.length ? `<details><summary>Human reports (${hum.length})</summary>${hum.map(h => `<div class="rev"><div class="small"><span class="pill">${esc(h.type || '')}</span>${flags(h)}</div><div class="txt">${hl(h.finding || '')}</div>${src(h)}</div>`).join('')}</details>` : '') +
+    (oq.length ? `<details><summary>Open questions (${oq.length})</summary>${oq.map(q => `<div class="rev"><div class="txt">${hl(q.question || '')}</div>${q.study_that_would_answer_it ? `<div class="small">Study: ${hl(q.study_that_would_answer_it)}</div>` : ''}</div>`).join('')}</details>` : '') +
+    (ak._summary ? `<div class="note">${hl(ak._summary)}</div>` : '') +
+    `<p class="note">${oeLink(ak._article_id, 'Source answer')} (a fresh thread given a digest of this graph) · <a href="akathisia-v2.html">all compounds (v2.1 / v2.2)</a></p>`;
+}
+function akHtml() {
+  const ak = REC?.merged?.akathisia;
+  if (!ak) return '';
+  if (String(ak.akathisia_version || '').startsWith('2.')) return ak2Html(ak);
+  const pill = (t, cls = '') => t ? `<span class="pill ${cls}">${esc(u_(t))}</span>` : '';
+  const flags = x => `${x.grade ? ' ' + pill(x.grade) : ''}${x.inferred ? ' <span class="al warn">inferred</span>' : ''}${x.cite_ok === false ? ' <span class="al crit">citations failed check</span>' : ''}`;
+  const src = x => (x.cite_audit || []).length || (x.citations || []).length ? `<details><summary>Sources</summary>${citesHtml(x)}</details>` : '';
+  const part = (title, p) => p && typeof p === 'object' ? `<div class="akp"><div class="small"><b>${title}</b> · ${pill(p.role)}${flags(p)}</div>${p.summary ? `<div class="txt">${hl(p.summary)}</div>` : ''}${src(p)}</div>` : '';
+  const nodeChip = id => VIS?.byId.has(id) ? `<a href="#" data-n="${esc(id)}">${esc(VIS.byId.get(id).label)}</a>` : `<span class="small">${esc(id)}</span>`;
+  const mech = (ak.mechanisms || []).filter(x => x && typeof x === 'object');
+  const bio = (ak.biomarkers || []).filter(x => x && typeof x === 'object');
+  const hum = (ak.human_reports || []).filter(x => x && typeof x === 'object');
+  const rp = ak.repurposing || {};
+  return `<div class="k">Akathisia relevance</div>` +
+    `<div class="small">${pill(AK_REL[ak.relation] || ak.relation, 'p2')} · confidence ${esc(ak.confidence || '?')}${rp.verdict ? ` · repurposing: <b>${esc(rp.verdict)}</b>` : ''}</div>` +
+    part('Persistent / post-withdrawal', ak.persistent) + part('Acute', ak.acute) +
+    (mech.length ? `<div class="small" style="margin-top:8px"><b>Mechanisms (${mech.length})</b></div>` + mech.map(m => `<div class="rev"><div class="txt">${hl(m.chain || '')}</div><div class="small">${pill(m.direction === 'anti' ? 'anti-akathisia' : m.direction === 'pro' ? 'pro-akathisia' : m.direction)} ${pill(m.relevance)}${flags(m)}${(m.node_ids || []).length ? ' · ' + m.node_ids.map(nodeChip).join(', ') : ''}</div>${src(m)}</div>`).join('') : '') +
+    (bio.length ? `<div class="small" style="margin-top:8px"><b>Biomarkers (${bio.length})</b></div>` + bio.map(b => `<div class="rev"><div class="txt"><b>${esc(b.marker || '')}</b>${b.measure ? ` <span class="small">(${esc(b.measure)})</span>` : ''}</div>${b.rationale ? `<div class="small">${hl(b.rationale)}</div>` : ''}<div class="small">${flags(b)}</div>${src(b)}</div>`).join('') : '') +
+    (rp.rationale || rp.test ? `<div class="small" style="margin-top:8px"><b>Repurposing</b> · ${pill(rp.verdict)}</div>${rp.rationale ? `<div class="txt">${hl(rp.rationale)}</div>` : ''}${rp.test ? `<div class="small">Test: ${hl(rp.test)}</div>` : ''}` : '') +
+    (hum.length ? `<details><summary>Human reports (${hum.length})</summary>${hum.map(h => `<div class="rev"><div class="small">${pill(h.type)}${flags(h)}</div><div class="txt">${hl(h.finding || '')}</div>${src(h)}</div>`).join('')}</details>` : '') +
+    (ak._summary ? `<div class="note">${hl(ak._summary)}</div>` : '') +
+    `<p class="note">${oeLink(ak._article_id, 'Source answer')} · <a href="akathisia.html">all compounds</a></p>`;
+}
+
+/* ---------- second pass ---------- */
+const oeLink = (id, txt) => id ? `<a href="https://www.openevidence.com/ask/${esc(id)}" target="_blank" rel="noopener">${esc(txt)}</a>` : '';
+function citesHtml(x) { return (x.cite_audit || []).length ? x.cite_audit.map(citeHtml).join('') : (x.citations || []).map(rawCiteHtml).join(''); }
+function revVal(v) {
+  if (v == null) return '<span class="small">none</span>';
+  if (Array.isArray(v)) return v.every(c => c && typeof c === 'object' && ('title' in c || 'id' in c)) ? `${v.length} citation${v.length === 1 ? '' : 's'}` : esc(v.join(', '));
+  if (typeof v === 'object') return esc(JSON.stringify(v));
+  return esc(String(v));
+}
+// what the second pass did to one node or edge
+function p2Block(el) {
+  if (G !== REC?.merged) return '';
+  let h = '';
+  if (el._p2) h += `<div class="k">Second pass</div><span class="pill p2">added by the ${esc(TURN[el._p2])}</span>`;
+  if (el._retracted) h += `<div class="k">Retracted in second pass</div><div class="rev ret"><span class="pill">${esc(TURN[el._retracted.turn])}</span><div class="txt">${esc(el._retracted.reason || '')}</div>${citesHtml(el._retracted)}</div>`;
+  if (el._rev?.length) h += `<div class="k">Revised in second pass (${el._rev.length})</div>` + el._rev.map(r =>
+    `<div class="rev"><div class="small"><b>${esc(r.field)}</b>: ${revVal(r.from)} → ${revVal(r.to)} <span class="pill">${esc(TURN[r.turn])}</span></div>${r.reason ? `<div class="txt">${esc(r.reason)}</div>` : ''}${citesHtml(r)}</div>`).join('');
+  return h;
+}
+// the overview's second-pass section: per-turn summary, paper verdicts, searched-but-not-found
+function pass2Html(it) {
+  const m = REC?.merged;
+  if (!m) return `<div class="k">Second pass</div><div class="small">Not run for this compound yet.</div>`;
+  const p2 = m.pass2 || { turns: [] };
+  const turns = p2.turns.map(t => `<div class="p2t"><b>${TURN_TITLE[t.turn] || t.turn}</b> · ` +
+    (t.turn === 't4'
+      ? `${t.counts.revise} revisions, ${t.counts.retract} retractions${t.counts.retier ? `, core re-tiered (${t.counts.retier.primary} primary, ${t.counts.retier.secondary} secondary edges)` : ''}${t.counts.reconciled ? `, ${t.counts.reconciled} conflicts reconciled` : ''}`
+      : `+${t.counts.add_nodes} nodes, +${t.counts.add_edges} edges, ${t.counts.revise} revisions, ${t.counts.retract} retractions${t.turn === 't3' || t.turn === 't6' ? `, ${t.counts.verdicts} papers judged` : ''}`) +
+    `${t.truncated ? ' · <span class="al warn">answer cut off (partial)</span>' : ''} · ${oeLink(t.article_id, 'answer')}` +
+    (t.summary ? `<div class="small">${hl(t.summary)}</div>` : '') + `</div>`).join('');
+  const rc = p2.reconciled || [];
+  const recon = rc.length ? `<details><summary>Conflicts reconciled (${rc.length})</summary><ul class="plain">${rc.map(r => `<li><span class="small">${esc((r.edges || []).join(', '))}</span><br>${hl(r.resolution || '')}</li>`).join('')}</ul></details>` : '';
+  const vd = p2.verdicts || [], used = vd.filter(v => v.used);
+  const verdicts = vd.length ? `<details><summary>Papers judged: ${used.length} used, ${vd.length - used.length} rejected</summary>` +
+    vd.map(v => `<div class="vd${v.used ? ' used' : ''}"><span>${v.used ? '✓' : '✗'}</span><span>${idLink('PMID:' + String(v.pmid).replace(/^PMID:/i, ''))} <span class="small">${esc(v.access || '')}</span><br><span class="small">${esc(v.reason || '')}</span></span></div>`).join('') + `</details>` : '';
+  const snf = (p2.searched_not_found || []);
+  const nf = snf.length ? `<details><summary>Searched but not found (${snf.length})</summary><ul class="plain">${snf.map(s => `<li><b>${esc(s.topic || '')}</b> <span class="small">(${esc(TURN[s.turn] || '')})</span><br><span class="small">${hl(s.detail || '')}</span></li>`).join('')}</ul></details>` : '';
+  const issues = [...(p2.conflicts || []), ...(p2.unresolved || [])];
+  const iss = issues.length ? `<details><summary>Patch items not applied (${issues.length})</summary><ul class="plain">${issues.map(x => `<li class="small">${esc(x.target || x.id || '')}: ${esc(x.what || x.why || '')}</li>`).join('')}</ul></details>` : '';
+  const hint = PASS === 'base' ? `<p class="note">Showing the first pass only. Switch the view to “First + second pass” to see these changes on the graph.</p>` : '';
+  // the literature turns (t3, redo t6) were fed by a PubMed sweep; sweeps.html carries its stored excerpts (catalog
+  // items only: a watchlist compound links its stored sweep record)
+  const sweepHref = it.watchlist ? `pathways/watchlist/audit/sweeps/${encodeURIComponent(it.id)}.json` : `sweeps.html#compounds/${encodeURIComponent(it.id)}`;
+  const sweep = p2.turns.some(t => t.turn === 't3' || t.turn === 't6') ? `<div class="small" style="margin-top:4px"><a href="${sweepHref}">PubMed sweep ${it.watchlist ? 'record (JSON)' : 'excerpts and topics'}</a> behind the literature turn</div>` : '';
+  return `<div class="k">Second pass</div>${turns}${sweep}${recon}${verdicts}${nf}${iss}${hint}`;
+}
+// the search-term matches inside the open compound's graph, listed at the top of the overview panel
+function matchHtml() {
+  const g = REC.merged || REC.base;
+  const all = new Map([...(g.nodes || []), ...(g.overflow?.nodes || [])].map(n => [n.id, n]));
+  const vis = [...HITS.n].filter(id => VIS.byId.has(id)), hid = [...HITS.n].filter(id => !VIS.byId.has(id));
+  return `<div class="k">Matches for “${esc(LQ)}” in this graph</div>` +
+    `<div class="small">${HITS.n.size} node${HITS.n.size === 1 ? '' : 's'}${hid.length ? ` · ${hid.length} hidden by the current tier/evidence filters` : ''} · ${HITS.e.size} edge mention${HITS.e.size === 1 ? '' : 's'} — click a row to jump to it</div>` +
+    vis.slice(0, 14).map(id => `<div class="row" data-n="${esc(id)}"><span class="sw" style="background:var(--warn)"></span><span class="nm">${hl(all.get(id)?.label || id)}</span><span class="gr">${esc(TYPE_TXT(all.get(id)?.kind))}</span></div>`).join('') +
+    (vis.length > 14 ? `<div class="small" style="margin:4px 0">… ${vis.length - 14} more (all marked on the graph)</div>` : '');
+}
+function overviewHtml() {
+  const it = items.find(i => i.id === cur);
+  if (G?.condition) return condOverviewHtml(it);
+  const wl = it.watchlist; // a watchlist compound: no vendor, no family, no map node
+  if (!G) {
+    return `<h2>${esc(it.name)}</h2><dl class="meta">` + (wl ? `<dt>Watchlist</dt><dd>${esc(wl.groupLabel)}</dd>`
+      : `<dt>Status</dt><dd>${esc(it.status)}</dd><dt>Sold by</dt><dd>${esc(it.vendors.join(', '))}</dd><dt>Family</dt><dd>${esc(it.families.join(', '))}</dd>`) + `</dl>` +
+      `<div class="k">${wl ? 'Watchlist note' : 'Vendor-map note'}</div><div class="txt">${hl(it.mapNote)}</div>` +
+      `<p class="note">${it.graph === 'failed' ? 'The OpenEvidence extraction for this item failed and needs a re-run.' : 'The pathway graph for this item has not been extracted yet.'}</p>`;
+  }
+  const c = G.compound || {};
+  const idst = c.identity_status;
+  const idHtml = idst === 'verified' ? 'verified' : `<span class="al ${idst === 'unknown' || idst === 'unverified' ? 'crit' : 'warn'}">${esc(idst || 'not stated')}</span>`;
+  const all = [...(G.edges || []), ...(G.overflow?.edges || [])];
+  const gc = {}; all.forEach(e => { const g = e.evidence?.grade || '?'; gc[g] = (gc[g] || 0) + 1; });
+  const mx = Math.max(1, ...Object.values(gc));
+  const bars = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E0'].filter(g => gc[g]).map(g => `<span>${g}</span><span class="b" style="width:${(gc[g] / mx * 100).toFixed(0)}%"></span><span>${gc[g]}</span>`).join('');
+  const cites = all.flatMap(e => e.evidence?.cite_audit || []);
+  const uniq = new Map(); cites.forEach(x => uniq.set(x.id || x.cite || x.claimed_title, x));
+  const cc = {}; [...uniq.values()].forEach(x => { const k = CITE_OK.has(x.status) ? 'ok' : 'bad'; cc[k] = (cc[k] || 0) + 1; if (x.status === 'repaired') cc.rep = (cc.rep || 0) + 1; if (x.retrieved) cc.oe = (cc.oe || 0) + 1; });
+  const bad = [...uniq.values()].filter(x => !CITE_OK.has(x.status));
+  const chk = G.catalog_check || {};
+  const warns = G.warnings || [];
+  const val = G.validation || { errors: [], warnings: [] };
+  const pv = G.provenance || {};
+  return `<h2>${esc(c.name || it.name)}</h2>` +
+    (G.summary ? `<div class="txt" style="margin-top:8px">${hl(G.summary)}</div>` : '') +
+    (LQ && REC && (HITS.n.size || HITS.e.size) ? matchHtml() : '') +
+    `<dl class="meta">` +
+    (c.class ? `<dt>Class</dt><dd>${esc(c.class)}</dd>` : '') +
+    (c.modality ? `<dt>Modality</dt><dd>${esc(c.modality)}</dd>` : '') +
+    `<dt>Identity</dt><dd>${idHtml}</dd>` +
+    (c.primary_id ? `<dt>ID</dt><dd>${idLink(c.primary_id)}</dd>` : '') +
+    (xrefHtml(c.xrefs) ? `<dt>Xrefs</dt><dd>${xrefHtml(c.xrefs)}</dd>` : '') +
+    ((c.aliases || []).length ? `<dt>Aliases</dt><dd>${esc(c.aliases.join(', '))}</dd>` : '') +
+    (wl ? `<dt>Watchlist</dt><dd>${esc(wl.groupLabel)} <span class="small">— not a vendor-map item</span></dd>`
+      : `<dt>Catalog</dt><dd>${esc(it.status)}${it.unverified ? ' · <span class="al warn">unverified</span>' : ''}</dd>` +
+      `<dt>Sold by</dt><dd>${esc(it.vendors.join(', '))}</dd>`) +
+    (it.pipelineStage ? `<dt>Pipeline</dt><dd><a href="pipeline.html#lane-${esc(laneSlug(it.pipelineStage))}" title="This stage’s lane on the Vendor A pipeline board">${esc(it.pipelineStage)} stage</a></dd>` : '') +
+    (VIS && (VIS.E.length < (G.edges || []).length || VIS.N.length < (G.nodes || []).length) ? `<dt>Showing</dt><dd>${VIS.N.length} nodes · ${VIS.E.length} edges${opts.tier === 2 && (G.pass2?.turns || []).some(t => t.turn === 't4') ? ' (finalized core)' : ''}</dd>` : '') +
+    `<dt>Graph</dt><dd>${(G.nodes || []).length} nodes · ${(G.edges || []).length} edges${(G.overflow?.nodes || []).length + (G.overflow?.edges || []).length ? ` · ${(G.overflow.nodes || []).length}/${(G.overflow.edges || []).length} in overflow` : ''}${G._truncated ? ` · <span class="al warn">partial: OpenEvidence cut this answer off; re-ask queued</span>` : ''}</dd>` +
+    `</dl>` + akHtml() +
+    ((G.overflow?.notes || []).length ? `<div class="k">Left out of the graph by Snow</div><ul class="plain">${G.overflow.notes.map(x => `<li>${hl(x)}</li>`).join('')}</ul>` : '') +
+    pass2Html(it) +
+    `<div class="k">Evidence mix (edges)</div><div class="bars">${bars}</div>` +
+    `<div class="k">Citation check</div><div class="small">${uniq.size ? `${uniq.size} distinct sources: ${cc.ok || 0} check out${cc.rep ? ` (${cc.rep} after ID correction)` : ''}, ${cc.bad || 0} failed${cc.oe ? ` · ${cc.oe} in OE’s own reference list` : ''}` : 'No citations checked yet.'}</div>` +
+    (bad.length ? bad.map(citeHtml).join('') : '') +
+    (chk.identification ? `<div class="k">${wl ? 'Watchlist-note check' : 'Vendor-map check'}</div><div class="small">Identification ${chk.identification === 'confirmed' ? 'confirmed' : `<span class="al warn">${esc(chk.identification)}</span>`}</div>${(chk.corrections || []).length ? `<ul class="plain">${chk.corrections.map(x => `<li>${esc(typeof x === 'string' ? x : JSON.stringify(x))}</li>`).join('')}</ul>` : ''}` : '') +
+    `<div class="k">${wl ? 'Watchlist note' : 'Vendor-map note'}</div><div class="small">${hl(it.mapNote)}</div>` +
+    (warns.length ? `<div class="k">OpenEvidence warnings</div><ul class="plain">${warns.map(w => `<li>${esc(typeof w === 'string' ? w : JSON.stringify(w))}</li>`).join('')}</ul>` : '') +
+    (val.errors.length || val.warnings.length ? `<div class="k">Schema check</div><ul class="plain">${val.errors.map(x => `<li class="al crit">${esc(x)}</li>`).join('')}${val.warnings.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+    `<p class="note">Extracted by ${esc(pv.model || 'OpenEvidence')}${pv.done_at ? ' on ' + esc(pv.done_at.slice(0, 10)) : ''}${pv.article_id ? ` · <a href="https://www.openevidence.com/ask/${esc(pv.article_id)}" target="_blank" rel="noopener">source answer</a>` : ''}. Click a node or edge for detail; hover a node to trace its lineage. ${REC?.merged?.akathisia ? 'This compound carries an akathisia evidence record below; the cross-compound table covers the vendor-map compounds (schema v2.1 / v2.2): <a href="akathisia-v2.html">table</a>' : wl ? 'Watchlist compounds without an akathisia record yet; the cross-compound table covers the vendor-map compounds (schema v2.1 / v2.2): <a href="akathisia-v2.html">cross-compound table</a>' : 'Akathisia evidence records cover every vendor-map compound (schema v2.1 / v2.2): <a href="akathisia-v2.html">cross-compound table</a>'}. Mechanism research only — not dosing or medical guidance.</p>`;
+}
+// a condition graph's overview (EPS condition map; pathways/conditions/SCHEMA.md)
+function condOverviewHtml(it) {
+  const c = G.condition || {}, pv = G.provenance || {}, rp = G.replication, jn = G.joins || {};
+  const all = [...(G.edges || []), ...(G.overflow?.edges || [])], nodes = [...(G.nodes || []), ...(G.overflow?.nodes || [])];
+  const focus = nodes.find(n => n.kind === 'condition' && n.focus);
+  const hyps = nodes.filter(n => n.kind === 'hypothesis'), subs = nodes.filter(n => n.kind === 'condition_subtype');
+  const gc = {}; all.forEach(e => { const g = e.evidence?.grade || '?'; gc[g] = (gc[g] || 0) + 1; });
+  const mx = Math.max(1, ...Object.values(gc));
+  const bars = ['E1', 'E2', 'E3', 'E4', 'O1', 'O2', 'O3', 'O4', 'O5', 'E5', 'E6', 'E0'].filter(g => gc[g]).map(g => `<span>${g}</span><span class="b" style="width:${(gc[g] / mx * 100).toFixed(0)}%"></span><span>${gc[g]}</span>`).join('');
+  const st = {}; all.forEach(e => { const s = e.evidence?.status || 'not stated'; st[s] = (st[s] || 0) + 1; });
+  const uniq = new Map(); all.flatMap(e => e.evidence?.cite_audit || []).forEach(x => uniq.set(x.id || x.cite || x.claimed_title, x));
+  const okN = [...uniq.values()].filter(x => CITE_OK.has(x.status)).length, bad = [...uniq.values()].filter(x => !CITE_OK.has(x.status));
+  const val = G.validation || { errors: [], warnings: [] };
+  const nodeLink = n => `<a href="#" data-n="${esc(n.id)}">${hl(n.label)}</a>`;
+  const run = r => `${esc(r.run)}: ${oeLink(r.article_id, 'answer')}${r.done_at ? ' · ' + esc(r.done_at.slice(0, 10)) : ''}${r.truncated ? ' · <span class="al warn">cut off (partial)</span>' : ''}`;
+  const snf = G.searched_not_found || [];
+  const vm = jn.vendor_map_items || [];
+  const tg = (jn.targets || []).filter(t => VIS?.byId.has(t.id)).slice(0, 8); // strongest molecular-target-level joins (build-conditions.mjs); only nodes the current tier shows, so every link lands
+  return `<div class="hypban">HYPOTHESIS LANE — a literature-derived condition map from OpenEvidence Snow. Not evidence and not treatment guidance; no dosing. Agreement between the two runs is model consistency, never truth.</div>` +
+    `<h2>${esc(c.name || it.name)}</h2>` +
+    (G.summary ? `<div class="txt" style="margin-top:8px">${hl(G.summary)}</div>` : '') +
+    (LQ && REC && (HITS.n.size || HITS.e.size) ? matchHtml() : '') +
+    `<dl class="meta">` +
+    (focus?.primary_id || c.primary_id ? `<dt>Anchor</dt><dd>${idLink(focus?.primary_id || c.primary_id)}${xrefHtml(focus?.xrefs || c.xrefs) ? ' · ' + xrefHtml(focus?.xrefs || c.xrefs) : ''}</dd>` : '') +
+    `<dt>Graph</dt><dd>${(G.nodes || []).length} nodes · ${(G.edges || []).length} edges${(G.overflow?.nodes || []).length + (G.overflow?.edges || []).length ? ` · ${(G.overflow.nodes || []).length}/${(G.overflow.edges || []).length} in overflow` : ''}</dd>` +
+    (VIS && (VIS.E.length < (G.edges || []).length || VIS.N.length < (G.nodes || []).length) ? `<dt>Showing</dt><dd>${VIS.N.length} nodes · ${VIS.E.length} edges</dd>` : '') +
+    `<dt>Runs</dt><dd>${(pv.runs || []).map(run).join('<br>')}</dd>` +
+    (rp ? `<dt>Replication</dt><dd>${rp.nodes_both} nodes and ${rp.edges_both} edges appear in both runs (base ${esc(rp.base_run)}: ${rp.nodes_base} nodes / ${rp.edges_base} edges; ${esc(rp.rep_run)}: ${rp.nodes_rep} / ${rp.edges_rep}) <span class="small">— model consistency, not truth; single-run elements stay shown</span></dd>` : '') +
+    `<dt>Joins</dt><dd>${vm.length ? `vendor-map items named among the drugs: ${vm.map(id => `<a href="#${esc(id)}">${esc(items.find(i => i.id === id)?.name || id)}</a>`).join(', ')}` : 'no vendor-map item named among the drugs'}<br>${jn.shared_id_nodes || 0} nodes share an ontology ID with ${jn.compounds_sharing || 0} compound graphs${jn.compounds_sharing_targets ? ` — ${jn.compounds_sharing_targets} of them via a molecular target` : ''}` +
+    (tg.length ? `<br>strongest mechanism joins: ${tg.map(t => `${nodeLink({ id: t.id, label: String(t.label || '').replace(/\s*\([^)]*\)\s*$/, '') })} <span class="small">→ ${t.n}</span>`).join(' · ')}` : '') +
+    `</dd>` +
+    `</dl>` +
+    (subs.length ? `<div class="k">Subtypes and course forms (${subs.length})</div>${subs.map(n => `<div class="small" style="margin:3px 0">${nodeLink(n)}${n.notes ? ` — ${hl(n.notes)}` : ''}</div>`).join('')}` : '') +
+    (hyps.length ? `<div class="k">Competing hypotheses (${hyps.length})</div>${hyps.map(n => `<div class="rev"><div class="small">${nodeLink(n)} <span class="pill">${esc(n.status || 'status not given')}</span></div>${n.summary ? `<div class="small">${hl(n.summary)}</div>` : ''}</div>`).join('')}` : '') +
+    (snf.length ? `<details><summary>Searched but not found (${snf.length})</summary><ul class="plain">${snf.map(s => `<li><b>${hl(s.topic || '')}</b>${s.run ? ' <span class="small">(run 2)</span>' : ''}<br><span class="small">${hl(s.detail || '')}</span></li>`).join('')}</ul></details>` : '') +
+    pass2Html(it) +
+    `<div class="k">Evidence mix (edges)</div><div class="bars">${bars}</div>` +
+    `<div class="small" style="margin-top:6px">Claim status: ${Object.entries(st).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</div>` +
+    `<div class="k">Citation check</div><div class="small">${uniq.size ? `${uniq.size} distinct sources: ${okN} check out, ${bad.length} failed` : 'No citations checked yet.'}</div>` + bad.map(citeHtml).join('') +
+    ((G.warnings || []).length ? `<div class="k">OpenEvidence warnings</div><ul class="plain">${G.warnings.map(w => `<li>${esc(typeof w === 'string' ? w : JSON.stringify(w))}</li>`).join('')}</ul>` : '') +
+    (val.errors.length || val.warnings.length ? `<div class="k">Schema check</div><ul class="plain">${val.errors.map(x => `<li class="al crit">${esc(x)}</li>`).join('')}${val.warnings.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+    `<p class="note">Scope asked: ${hl(it.mapNote || '')}</p>` +
+    `<p class="note">Condition graphs share the compound graphs' layer numbers (schema cond-1.0), so a target here is the same node as in a compound graph; risk factors and hypotheses sit in the last lane. Mechanism research only — not dosing or medical guidance.</p>`;
+}
+function nodeHtml(n) {
+  const ins = VIS.E.filter(e => e.target === n.id), outs = VIS.E.filter(e => e.source === n.id);
+  return CLOSE + `<h2>${hl(n.label)}</h2><dl class="meta">` +
+    `<dt>Kind</dt><dd><span class="sw" style="background:var(--k-${KGROUP[n.kind] || 'ph'})"></span> ${esc(TYPE_TXT(n.kind))}</dd>` +
+    `<dt>Layer</dt><dd>${n._meta ? esc(layerName(11)) : `L${n.layer} · ${esc(layerName(n.layer))}`}</dd>` +
+    (n.primary_id ? `<dt>ID</dt><dd>${idLink(n.primary_id)}</dd>` : '') +
+    (xrefHtml(n.xrefs) ? `<dt>Xrefs</dt><dd>${xrefHtml(n.xrefs)}</dd>` : '') +
+    (n.identity_status ? `<dt>Identity</dt><dd>${esc(n.identity_status)}</dd>` : '') +
+    (n.mechanism_confidence ? `<dt>Confidence</dt><dd>${esc(n.mechanism_confidence)}</dd>` : '') +
+    (n.tier ? `<dt>Tier</dt><dd>${esc(n.tier)}</dd>` : '') +
+    (n.status ? `<dt>Status</dt><dd>${esc(n.status)}</dd>` : '') + (n.summary ? `<dt>Summary</dt><dd>${hl(n.summary)}</dd>` : '') +
+    (n.modality ? `<dt>Modality</dt><dd>${esc(n.modality)}</dd>` : '') +
+    (n._rep != null || n._p2 === 'r2' ? `<dt>Runs</dt><dd>${n._rep ? 'in both independent runs' : n._p2 === 'r2' ? 'second run only' : 'first run only'} <span class="small">(model consistency, not truth)</span></dd>` : '') +
+    (n._join ? `<dt>Compound graphs</dt><dd>${n._join.n} share this ID: ${n._join.compounds.slice(0, 12).map(id => `<a href="#${esc(id)}">${esc(items.find(i => i.id === id)?.name || id)}</a>`).join(', ')}${n._join.n > 12 ? ' …' : ''}</dd>` : '') +
+    `</dl>` + p2Block(n) + (n.notes ? `<div class="k">Notes</div><div class="txt">${hl(n.notes)}</div>` : '') +
+    (ins.length ? `<div class="k">Inputs (${ins.length})</div>${ins.map(e => edgeRow(e, 'in')).join('')}` : '') +
+    (outs.length ? `<div class="k">Outputs (${outs.length})</div>${outs.map(e => edgeRow(e, 'out')).join('')}` : '');
+}
+function edgeHtml(e) {
+  const s = VIS.byId.get(e.source), t = VIS.byId.get(e.target), ev = e.evidence || {};
+  const q = e.quant && Object.values(e.quant).some(v => v != null) ? e.quant : null;
+  const sl = e.selectivity && Object.values(e.selectivity).some(v => v != null) ? e.selectivity : null;
+  const cd = e.condition && Object.values(e.condition).some(v => v != null) ? e.condition : null;
+  const signTxt = +e.sign > 0 ? 'increases / activates' : +e.sign < 0 ? 'decreases / inhibits' : 'neutral (binding, conversion, membership)';
+  const hidden = (e.hidden_members || []).map(id => (G.overflow?.nodes || []).find(n => n.id === id) || (G.nodes || []).find(n => n.id === id)).filter(Boolean);
+  return CLOSE + `<h2>${hl(s?.label)} → ${hl(t?.label)}</h2><dl class="meta">` +
+    `<dt>Type</dt><dd>${esc(TYPE_TXT(e.type))}</dd><dt>Sign</dt><dd>${esc(signTxt)}</dd>` +
+    (e.tier ? `<dt>Tier</dt><dd>${esc(e.tier)}${e.salience != null ? ' · salience ' + esc(e.salience) : ''}</dd>` : '') +
+    (q ? `<dt>Potency</dt><dd>${q.value == null ? esc((q.metric || 'value') + ' not reported') : esc([q.metric, q.value, q.unit].filter(v => v != null).join(' '))}${q.assay ? `<br><span class="small">${esc(q.assay)}</span>` : ''}${q.species ? ` <span class="small">(${esc(q.species)})</span>` : ''}</dd>` : '') +
+    (sl ? `<dt>Selectivity</dt><dd>${sl.fold != null ? esc(sl.fold) + '-fold' : ''}${sl.vs ? ' vs ' + esc(VIS.byId.get(sl.vs)?.label || sl.vs) : ''}${sl.note ? `<br><span class="small">${esc(sl.note)}</span>` : ''}</dd>` : '') +
+    (cd ? `<dt>Condition</dt><dd><span class="al warn">${esc(cd.applies_when || '')}</span>${cd.route ? `<br><span class="small">route: ${esc(cd.route)}</span>` : ''}${cd.dose_threshold ? `<br><span class="small">dose: ${esc(cd.dose_threshold)}</span>` : ''}${cd.dose ? `<br><span class="small">dose: ${esc(cd.dose)}</span>` : ''}${cd.duration ? `<br><span class="small">duration: ${esc(cd.duration)}</span>` : ''}${cd.population ? `<br><span class="small">population: ${esc(cd.population)}</span>` : ''}</dd>` : '') +
+    (e.via ? `<dt>Via</dt><dd>${esc(Array.isArray(e.via) ? e.via.join(', ') : e.via)}</dd>` : '') +
+    (e.feedback ? `<dt>Feedback</dt><dd>yes</dd>` : '') + (e.blend_emergent ? `<dt>Blend</dt><dd>emergent (combination) effect</dd>` : '') +
+    `</dl>` + p2Block(e) + `<div class="k">Evidence</div><dl class="meta">` +
+    `<dt>Grade</dt><dd>${esc(ev.grade || '?')} · ${esc(GRADE[ev.grade] || '')}${ev.cite_ok === false ? '<br><span class="al crit">Every citation failed verification — treat as unverified</span>' : ''}${ev.inferred ? '<br><span class="al warn">Inferred (no direct study)</span>' : ''}</dd>` +
+    (ev.status ? `<dt>Status</dt><dd>${esc(ev.status)}${ev.status === 'contested' || ev.status === 'refuted' ? ' <span class="al warn">not established</span>' : ''}</dd>` : '') +
+    (e.hypothesis_id && [].concat(e.hypothesis_id).length ? `<dt>Hypothesis</dt><dd>${[].concat(e.hypothesis_id).map(h => `<a href="#" data-n="${esc(h)}">${esc(VIS.byId.get(h)?.label || h)}</a>`).join(', ')}</dd>` : '') +
+    (e.effect && typeof e.effect === 'object' && Object.values(e.effect).some(v => v != null) ? `<dt>Effect</dt><dd>${esc([e.effect.measure, e.effect.value, e.effect.ci].filter(v => v != null).join(' · '))}</dd>` : '') +
+    (e._rep != null || e._p2 === 'r2' ? `<dt>Runs</dt><dd>${e._rep ? 'in both independent runs' : e._p2 === 'r2' ? 'second run only' : 'first run only'} <span class="small">(model consistency, not truth)</span></dd>` : '') +
+    (ev.species ? `<dt>Species</dt><dd>${esc(ev.species)}</dd>` : '') + (ev.system ? `<dt>System</dt><dd>${esc(ev.system)}</dd>` : '') + `</dl>` +
+    ((ev.cite_audit || []).length ? ev.cite_audit.map(citeHtml).join('') : (ev.citations || []).length ? ev.citations.map(rawCiteHtml).join('') : '<div class="small">No citation.</div>') +
+    (e.notes ? `<div class="k">Notes</div><div class="txt">${hl(e.notes)}</div>` : '') +
+    (hidden.length ? `<div class="k">Collapsed steps</div><ul class="plain">${hidden.map(n => `<li>${esc(n.label)} <span class="small">(L${n.layer})</span></li>`).join('')}</ul>` : '');
+}
+function side() {
+  const el = $('#side');
+  if (!sel) el.innerHTML = overviewHtml();
+  else if (sel.t === 'n') { const n = VIS.byId.get(sel.id); el.innerHTML = n ? nodeHtml(n) : overviewHtml(); }
+  else { const e = VIS.E.find(x => x.id === sel.id); el.innerHTML = e ? edgeHtml(e) : overviewHtml(); }
+  el.querySelectorAll('[data-e]').forEach(r => r.onclick = () => { sel = { t: 'e', id: r.dataset.e }; paint(); side(); });
+  el.querySelectorAll('[data-n]').forEach(a => a.onclick = ev => { ev.preventDefault(); sel = { t: 'n', id: a.dataset.n }; paint(); side(); const n = VIS?.byId.get(a.dataset.n); if (n) centerOnNode(n); });
+  const x = el.querySelector('[data-close]'); if (x) x.onclick = () => { sel = null; paint(); side(); };
+}
+// hovering a node link or an edge row in the side panel lights it up in the graph, as hovering the graph does
+$('#side').addEventListener('mouseover', ev => {
+  if (!uiLarge()) return; // a large-UI feature; the compact (original) UI has no panel hover
+  const el = ev.target.closest('[data-n],[data-e]');
+  const h = el ? (el.dataset.n ? { t: 'n', id: el.dataset.n } : { t: 'e', id: el.dataset.e }) : null;
+  if (h?.t !== sideHover?.t || h?.id !== sideHover?.id) { sideHover = h; paint(); }
+});
+$('#side').addEventListener('mouseleave', () => { if (sideHover) { sideHover = null; paint(); } });
+
+/* ---------- export (the open compound) ----------
+   "Record (JSON)" dumps REC exactly as pathways/data/c/<id>.js loaded it — base + merged, overflow included,
+   nothing re-derived or transformed — wrapped with the current filter state. "Visible edges (CSV)" dumps
+   exactly the edges of the visible graph: VIS.E, i.e. after the tier / evidence / pass filters (in diff mode
+   that is the second-pass changes only). "not stated" fills a missing sign/grade, as the page does where
+   applicable. Blob + object URL + a temporary download anchor; no libraries, no network. The control is
+   disabled while no record is open (syncExport, called from build()). */
+function csvCell(v) { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function exportRecordPayload() {
+  return {
+    exported_from: 'pathways.html',
+    compound: cur,
+    filters: { tier: opts.tier, pass: PASS, evidence: opts.ev, direction: DIR, search: LQ || null },
+    record: REC
+  };
+}
+function edgeViaOrQuant(e) {
+  if (e.via != null && e.via !== '' && !(Array.isArray(e.via) && !e.via.length)) return Array.isArray(e.via) ? e.via.join(', ') : String(e.via);
+  const q = e.quant;
+  if (q && Object.values(q).some(v => v != null)) return [q.metric, q.value, q.unit].filter(v => v != null).join(' ');
+  return '';
+}
+function edgeConditions(e) {
+  const cd = e.condition;
+  if (!cd || !Object.values(cd).some(v => v != null)) return '';
+  return [cd.applies_when,
+    cd.route ? 'route: ' + cd.route : '',
+    cd.dose_threshold ? 'dose threshold: ' + cd.dose_threshold : '',
+    cd.dose ? 'dose: ' + (typeof cd.dose === 'object' ? JSON.stringify(cd.dose) : cd.dose) : '',
+    cd.duration ? 'duration: ' + cd.duration : '',
+    cd.population ? 'population: ' + cd.population : ''].filter(Boolean).join(' · ');
+}
+function exportEdgesCsv() {
+  const rows = VIS ? VIS.E : [];
+  const head = ['source_id', 'source_label', 'source_layer', 'source_kind', 'target_id', 'target_label', 'target_layer', 'target_kind', 'type', 'sign', 'grade', 'tier', 'via_or_quant', 'conditions'];
+  const lines = [head.join(',')].concat(rows.map(e => {
+    const s = VIS.byId.get(e.source), t = VIS.byId.get(e.target);
+    return [e.source, s ? s.label : '', s ? s.layer : '', s ? s.kind : '',
+      e.target, t ? t.label : '', t ? t.layer : '', t ? t.kind : '',
+      e.type, e.sign == null || e.sign === '' ? 'not stated' : String(e.sign), e.evidence?.grade || 'not stated', e.tier || '',
+      edgeViaOrQuant(e), edgeConditions(e)].map(csvCell).join(',');
+  }));
+  return lines.join('\r\n');
+}
+function pwDownload(name, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const fnameId = () => String(cur || '').replace(/[^A-Za-z0-9._-]+/g, '_');
+function syncExport() { $('#expBtn').disabled = !REC; }
+$('#expBtn').onclick = e => { e.stopPropagation(); $('#expPanel').classList.toggle('open'); };
+document.addEventListener('click', e => { const w = $('#expWrap'); if (w && !w.contains(e.target)) $('#expPanel').classList.remove('open'); });
+$('#expRecBtn').onclick = () => { $('#expPanel').classList.remove('open'); pwDownload('pathways-' + fnameId() + '-record.json', JSON.stringify(exportRecordPayload(), null, 2), 'application/json'); };
+$('#expEdgesBtn').onclick = () => { $('#expPanel').classList.remove('open'); pwDownload('pathways-' + fnameId() + '-edges.csv', exportEdgesCsv(), 'text/csv'); };
+/* page-global builders, exposed for tools/test-export-browser.mjs */
+window.pwExportRecord = exportRecordPayload;
+window.pwExportEdgesCsv = exportEdgesCsv;
+window.pwSyncExport = syncExport;
+
+/* ---------- navigation ---------- */
+function build() {
+  sel = null; hoverId = null; sideHover = null;
+  autoTier();
+  VIS = G ? computeVisible() : null;
+  computeHits();
+  const st = items.find(i => i.id === cur)?.graph;
+  $('#empty').textContent = G ? (VIS.E.length || !diffMode() ? '' : 'The second pass changed nothing that passes the current filters.') :
+    st === 'failed' ? 'Extraction failed for this item.' : st === 'ready' ? 'Could not load this graph (' + recSrc(cur).split('?')[0] + ').' : 'Pathway not extracted yet.';
+  $('#empty').style.display = $('#empty').textContent ? 'flex' : 'none';
+  syncExport();
+  legend(); draw(); fit(); side();
+}
+// each compound's graphs live in pathways/data/c/<id>.js (watchlist: pathways/watchlist/data/c/<id>.js) and load
+// the first time it is opened
+const recSrc = id => isCondId(id) ? 'pathways/data/k/' + encodeURIComponent(id.slice(2)) + '.js?v=' + encodeURIComponent(DC.generated || '')
+  : isWatchId(id) ? 'pathways/watchlist/data/c/' + encodeURIComponent(id) + '.js?v=' + encodeURIComponent(DW.generated || '')
+  : 'pathways/data/c/' + encodeURIComponent(id) + '.js?v=' + encodeURIComponent(D.generated || '');
+function loadRec(id) {
+  if (window.PATHWAYS_G?.[id]) return Promise.resolve(window.PATHWAYS_G[id]);
+  return new Promise(res => {
+    const s = document.createElement('script');
+    s.src = recSrc(id);
+    s.onload = () => res(window.PATHWAYS_G?.[id] || null);
+    s.onerror = () => res(null);
+    document.head.appendChild(s);
+  });
+}
+async function go(id) {
+  if (!items.some(i => i.id === id)) id = (ready[0] || order[0])?.id;
+  if (!id) return;
+  const mWant = isCondId(id) ? 'k' : isWatchId(id) ? 'w' : (MODE === 't' ? 't' : 'c');
+  if (mWant !== MODE) setMode(mWant); // a link into the other list (the roll-up keeps its compound context)
+  cur = id;
+  $('#pick').value = id;
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  renderList();
+  const on = $('#litems .it.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  const rec = items.find(i => i.id === id)?.graph === 'ready' ? await loadRec(id) : null;
+  if (cur !== id) return; // the user moved on while it loaded
+  REC = rec; pickG();
+  build();
+}
+addEventListener('hashchange', () => {
+  const raw = location.hash.slice(1), qa = raw.indexOf('?q=');
+  if (qa >= 0) { // deep link carrying a pre-set search: #<id>?q=<term>
+    const qv = decodeURIComponent(raw.slice(qa + 3));
+    $('#lq').value = qv; LQ = qv.toLowerCase();
+    const id = decodeURIComponent(raw.slice(0, qa));
+    if (id && id !== cur) go(id); else updateSearch();
+  } else { const h = decodeURIComponent(raw); if (h && h !== cur) go(h); }
+});
+legend(); syncLeg();
+// opening deep link with a pre-set search (#<id>?q=<term>, or ?q= in the URL): the compound loads, then the
+// matches highlight (computeHits re-runs in build() once the record is in)
+const rawH = location.hash.slice(1), qAt = rawH.indexOf('?q=');
+const startId = qAt >= 0 ? decodeURIComponent(rawH.slice(0, qAt)) : decodeURIComponent(rawH);
+const startQ = qAt >= 0 ? decodeURIComponent(rawH.slice(qAt + 3)) : (QS.get('q') || '');
+if (startQ) { $('#lq').value = startQ; LQ = startQ.toLowerCase(); }
+go(startId || (ready[0] || order[0])?.id);
+</script>
+</body>
+</html>

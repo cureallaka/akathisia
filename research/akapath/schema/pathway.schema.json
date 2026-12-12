@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "akapath/pathway.schema.json",
+  "title": "Akathisia experimental pathway record",
+  "description": "One mechanism, rated against all four akathisia phenotypes. Enum members marked x-enum are resolved against schema/enums.json by tools/lib/validate.mjs. Fields marked required must be present; everything else should still be filled whenever the agent can support it, because unfilled fields are the main way this corpus loses value.",
+  "type": "object",
+  "required": [
+    "schema_version", "slug", "canonical_name", "one_line", "system",
+    "targets", "mechanism", "phenotype_ratings", "evidence", "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "description": "Assigned by the writer as pw_<slug>. Never invent." },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable kebab-case identity, mechanism-first not drug-first: 'adenosine-a2a-receptor-antagonism', never 'istradefylline'. This is the dedup key — check the census before choosing one."
+    },
+    "canonical_name": { "type": "string", "minLength": 4 },
+    "aliases": {
+      "type": "array", "items": { "type": "string" },
+      "description": "Every other name this mechanism travels under, including gene symbols, receptor shorthand and older nomenclature. Critical for dedup: 'mGlu5 NAM' and 'GRM5 negative allosteric modulation' must not become two files."
+    },
+    "one_line": { "type": "string", "minLength": 30, "maxLength": 400, "description": "Plain-language summary a non-specialist can follow. Appears in the census and the brain map." },
+
+    "system": { "type": "string", "x-enum": "systems" },
+    "secondary_systems": { "type": "array", "items": { "type": "string", "x-enum": "systems" } },
+    "circuit_loci": { "type": "array", "items": { "type": "string", "x-enum": "circuit_loci" } },
+
+    "targets": {
+      "type": "array", "minItems": 1,
+      "description": "The molecular handle(s). Use HGNC gene symbols where one exists.",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "kind", "direction"],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": { "type": "string", "description": "HGNC symbol (GRM5, ADORA2A, SLC18A2) or a precise named entity if no gene applies." },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "x-enum": "target_kinds" },
+          "direction": { "type": "string", "x-enum": "directions", "description": "Direction of modulation that is HELPFUL for akathisia, not the direction the causative drug acts in." },
+          "uniprot": { "type": ["string", "null"] },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "mechanism": {
+      "type": "object",
+      "required": ["molecular", "circuit", "symptom", "chain", "mode", "acts_on_component"],
+      "additionalProperties": false,
+      "description": "Four explicit levels of explanation. The chain is what the brain map renders, so each step must be a discrete causal claim, not a sentence fragment.",
+      "properties": {
+        "molecular": { "type": "string", "minLength": 40, "description": "Receptor/enzyme-level event." },
+        "cellular": { "type": "string", "description": "What changes in the neuron or glial cell." },
+        "circuit": { "type": "string", "minLength": 40, "description": "Effect on basal-ganglia / cortical / brainstem circuitry, named by locus." },
+        "symptom": { "type": "string", "minLength": 40, "description": "How that circuit change maps onto the lived symptom — inner restlessness, motor pacing, or both." },
+        "chain": {
+          "type": "array", "minItems": 2, "items": { "type": "string" },
+          "description": "Ordered causal steps from intervention to symptom relief. Each item one link. Rendered as brain-map edges."
+        },
+        "mode": { "type": "string", "x-enum": "mechanism_modes", "description": "restorative = moves the system toward baseline; suppressive = adds a second blockade on top of the first. Weighted in review, and central to the chronic phenotype." },
+        "acts_on_component": { "type": "string", "x-enum": "symptom_components" },
+        "onset_estimate": { "type": "string", "description": "Expected time to effect, e.g. 'minutes-hours', 'days', '2-6 weeks'." },
+        "reversibility": { "type": "string", "x-enum": "reversibility" },
+        "counter_argument": { "type": "string", "description": "The strongest reason this mechanism might not work. Required in spirit: a pathway with no stated counter-argument is treated as under-reasoned by the reviewer." }
+      }
+    },
+
+    "phenotype_ratings": {
+      "type": "object",
+      "required": ["acute", "tardive", "withdrawal", "chronic"],
+      "additionalProperties": false,
+      "description": "All four required. See docs/PHENOTYPES.md. 0 means neutral, not unknown.",
+      "properties": {
+        "acute":      { "$ref": "#/$defs/rating" },
+        "tardive":    { "$ref": "#/$defs/rating" },
+        "withdrawal": { "$ref": "#/$defs/rating" },
+        "chronic":    { "$ref": "#/$defs/rating" }
+      }
+    },
+
+    "interventions": {
+      "type": "array",
+      "description": "Concrete ways to engage the target. Empty is legitimate for a purely theoretical pathway - say so in open_questions rather than inventing a compound.",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "availability"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "type": "string", "x-enum": "intervention_kinds" },
+          "availability": { "type": "string", "x-enum": "availability" },
+          "route": { "type": "string" },
+          "bbb_penetration": { "type": "string", "x-enum": "bbb_penetration" },
+          "typical_dose_note": { "type": "string", "description": "Descriptive only, drawn from published study protocols. Never a recommendation." },
+          "selectivity_note": { "type": "string" },
+          "half_life": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "description": "At least one entry. A purely theoretical pathway still needs one entry at tier mechanistic_inference with citations: [].",
+      "items": {
+        "type": "object",
+        "required": ["tier", "claim", "citations"],
+        "additionalProperties": false,
+        "properties": {
+          "tier": { "type": "string", "x-enum": "evidence_tiers" },
+          "claim": { "type": "string", "minLength": 20, "description": "The specific claim this evidence supports, not a summary of the paper." },
+          "phenotypes": { "type": "array", "items": { "type": "string", "x-enum": "phenotypes" }, "description": "Which phenotype(s) this evidence bears on." },
+          "direction": { "type": "string", "enum": ["supports", "refutes", "mixed"] },
+          "sample_size": { "type": ["integer", "null"] },
+          "citations": {
+            "type": "array",
+            "description": "PMIDs are mechanically verified against PubMed. Emit a PMID only if you actually recall it; a wrong PMID is worse than none. Use pmid: null with a descriptive source instead when unsure.",
+            "items": {
+              "type": "object",
+              "required": ["pmid"],
+              "additionalProperties": false,
+              "properties": {
+                "pmid": { "type": ["string", "null"], "pattern": "^[0-9]{6,9}$" },
+                "title": { "type": "string", "description": "Title as recalled. Compared against the real PubMed record during verification." },
+                "year": { "type": ["integer", "null"] },
+                "source_note": { "type": "string", "description": "Use when pmid is null: 'textbook pharmacology', 'FDA label', 'mechanistic inference'." },
+                "verification": { "$ref": "#/$defs/verification" },
+                "publication_types": {
+                  "type": "array", "items": { "type": "string" },
+                  "description": "MEDLINE PublicationType list as returned by E-utilities. Written by tools/pubtype-audit.mjs and by the verification pass; never by an agent."
+                },
+                "design_class": {
+                  "type": "string", "x-enum": "design_classes",
+                  "description": "The strongest evidence_tier the publication types can support - a ceiling, not an endorsement. 'unresolved' means the paper is indexed only as Journal Article, which carries no design information. Derived from publication_types; never authored."
+                },
+                "design_class_source": {
+                  "type": "string",
+                  "description": "Where design_class came from: 'pubtype-map' when derived from the publication types by the tooling, or 'human:<initials>' / 'model:<id>' (owner-directed model review) when set by tools/apply-adjudication.mjs from the human's design-class decision. Never agent-authored."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "risks": {
+      "type": "array",
+      "description": "How this could hurt, including phenotype-specific harm. A pathway with a negative effect rating MUST carry a matching risk entry.",
+      "items": {
+        "type": "object",
+        "required": ["risk", "severity"],
+        "additionalProperties": false,
+        "properties": {
+          "risk": { "type": "string" },
+          "severity": { "type": "string", "x-enum": "risk_severity" },
+          "phenotypes": { "type": "array", "items": { "type": "string", "x-enum": "phenotypes" } },
+          "mitigation": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "contraindications": { "type": "array", "items": { "type": "string" } },
+
+    "interactions": {
+      "type": "array",
+      "description": "Edges to other pathways. Use the other pathway's slug from the census. Referencing a slug that does not exist yet is allowed and flagged as a dangling edge for the reviewer - it marks a pathway worth writing.",
+      "items": {
+        "type": "object",
+        "required": ["slug", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "type": { "type": "string", "x-enum": "interaction_types" },
+          "note": { "type": "string" },
+          "phenotypes": { "type": "array", "items": { "type": "string", "x-enum": "phenotypes" } },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+
+    "biomarkers": { "type": "array", "items": { "type": "string" }, "description": "Measurable readouts that would indicate this pathway is engaged - serum ferritin, prolactin, HRV, actigraphy, PET occupancy." },
+    "testable_predictions": { "type": "array", "items": { "type": "string" }, "description": "Falsifiable predictions. The most valuable field in the record for an experimental programme - a pathway that predicts nothing cannot be tested." },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "differential_notes": { "type": "string", "description": "Why the four phenotype ratings differ from each other, in prose. The reviewer checks this against docs/PHENOTYPES.md." },
+
+    "scores": {
+      "type": "object",
+      "description": "DERIVED. Computed by tools/lib/score.mjs; anything an agent writes here is discarded and recomputed.",
+      "additionalProperties": true,
+      "properties": {
+        "breadth_score": { "type": "number" },
+        "confidence": { "type": "number" },
+        "evidence_strength": { "type": "number" },
+        "composite": { "type": "number" },
+        "translational_readiness": { "type": "number" },
+        "discovery_value": { "type": "number" },
+        "breadth": { "type": "integer" },
+        "harm_penalty": { "type": "number" },
+        "explain": { "type": "string" }
+      }
+    },
+
+    "provenance": {
+      "type": "object",
+      "required": ["created_at", "model", "run_id"],
+      "additionalProperties": true,
+      "properties": {
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "model": { "type": "string" },
+        "run_id": { "type": "string" },
+        "domain": { "type": "string", "description": "Frontier slice that produced it." },
+        "revision": { "type": "integer" },
+        "enriched_by": { "type": "array", "items": { "type": "string" } },
+        "scored_with": { "type": "string" },
+        "grounding": { "type": "string", "const": "parametric_recall", "description": "No live retrieval is available to generators. Every claim originates as model recall and is only as good as the verification pass that follows." }
+      }
+    },
+
+    "status": { "type": "string", "x-enum": "statuses" },
+    "review_notes": { "type": "array", "items": { "type": "string" }, "description": "Appended by the reviewer agent. Generators must not write here." }
+  },
+
+  "$defs": {
+    "rating": {
+      "type": "object",
+      "required": ["effect", "confidence", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "type": "integer", "minimum": -3, "maximum": 5 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rationale": { "type": "string", "minLength": 25, "description": "Why this number for THIS phenotype specifically. Must reference the phenotype's own mechanism, not repeat the general mechanism." },
+        "caveat": { "type": ["string", "null"], "description": "Scope limit, e.g. 'applies only to benzodiazepine withdrawal'. Use this instead of averaging a distinction away." },
+        "masking_only": { "type": "boolean", "description": "True if relief is symptomatic without addressing the driver. Caps effect at +1." }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "x-enum": "verification_states" },
+        "checked_at": { "type": "string" },
+        "actual_title": { "type": ["string", "null"] },
+        "title_similarity": { "type": ["number", "null"] },
+        "cosine": {
+          "type": ["number", "null"],
+          "description": "Backfill provenance only: the dense-retrieval cosine (tools/akagrid-backfill.mjs, Qwen3-Embedding-0.6B) that attached this candidate. Written by the backfill tool, never by an agent; carries no scoring weight and is not read by the scorer."
+        },
+        "retrieved_by": {
+          "type": "string",
+          "description": "Backfill provenance only: which retrieval pass attached this candidate (e.g. 'akagrid-dense-qwen3-0.6b'). Written by the backfill tool, never by an agent; documentation, not evidence."
+        },
+        "adjudicated_by": {
+          "type": "string",
+          "description": "Adjudication provenance (tools/apply-adjudication.mjs): 'human:<initials>' from the downloaded decisions file, or 'model:<id>' for an owner-directed model review (2026-09-24). Written only by apply-adjudication.mjs."
+        },
+        "adjudicated_at": {
+          "type": "string",
+          "description": "When the human adjudication was applied (ISO date). Written only by apply-adjudication.mjs."
+        },
+        "adjudication": {
+          "type": "string",
+          "description": "The human's choice for this citation: SUPPORTS / ON_TOPIC_NOT_SUPPORTING / OFF_TOPIC (UNSURED items are left unchanged and carry no adjudication fields). Written only by apply-adjudication.mjs."
+        }
+      }
+    }
+  }
+}

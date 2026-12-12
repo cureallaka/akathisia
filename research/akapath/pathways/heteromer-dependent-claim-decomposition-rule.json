@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "heteromer-dependent-claim-decomposition-rule",
+  "canonical_name": "Heteromer-dependent therapeutic claim decomposition rule (rating governance)",
+  "aliases": [
+    "heteromer claim decomposition rule",
+    "monomer-arm exclusion rule for heteromer records",
+    "heteromer increment cap rule",
+    "heteromer rating hygiene rule"
+  ],
+  "one_line": "Family rule: every heteromer-dependent therapeutic claim must name the monomer arm that could fully explain the effect, cap the heteromer-specific increment at +1 in tardive and chronic with confidence at or below 0.2, and carry mode 'unclear' until endogenous native-tissue demonstration.",
+  "system": "other",
+  "circuit_loci": [
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "GPCR receptor heteromer complexes (class-level governance target)",
+      "kind": "other",
+      "direction": "other",
+      "confidence": 1,
+      "note": "Governance target mirroring gpcr-heteromer-scaffolding-hypothesis-guard-rail; no molecular handle."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Not a molecular mechanism: a rating-arithmetic rule that decomposes each heteromer-dependent claim into (a) the monomer arm that could fully explain the pharmacology and (b) the heteromer-specific increment, which alone may be scored.",
+    "cellular": "Not applicable at cellular level; the rule operates on record content, requiring the monomer arm to be named in the counter-argument and the increment to carry the caps.",
+    "circuit": "Not applicable at circuit level; the rule changes which claims survive review, not any brain circuit.",
+    "symptom": "No direct symptom effect; the rule's value is routing - it prevents direction errors and overrated claims from steering intervention selection, which is where its small rating contributions come from.",
+    "chain": [
+      "Each heteromer-dependent therapeutic record names the monomer arm that could fully explain its effect.",
+      "The heteromer-specific increment is scored separately, capped at +1 in tardive and chronic with confidence at or below 0.2.",
+      "Mode is set to 'unclear' unless endogenous native-tissue demonstration is explicitly argued in the record.",
+      "Records whose monomer arm fully explains the pharmacology are flagged for retirement rather than carried as dual copies."
+    ],
+    "mode": "unclear",
+    "acts_on_component": "unclear",
+    "counter_argument": "A decomposition rule could bury a genuinely heteromer-specific mechanism by capping it prematurely; the escape valve is the guard rail's native-tissue trigger, and records that demonstrate an endogenous human-tissue complex should be exempted explicitly by name rather than silently capped."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Routing value only: forcing monomer-arm attribution prevents acute-direction overreach where a combination's benefit is actually carried by one well-established arm, as with M4-PAM benefit being carried by the postsynaptic M4 monomer rather than any complex."
+    },
+    "tardive": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Routing value only: capped increments in tardive prevent heteromer scaffolding stories from steering supply-side or receptor-state programmes that the monomer arms already justify more cheaply."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.3,
+      "rationale": "Routing value only: withdrawal programmes built on heteromer claims would otherwise inherit unquantified increments; the rule routes withdrawal levers to the monomer arms with actual evidence."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.35,
+      "rationale": "Routing value only, and largest here: chronic is the phenotype where speculative restorative claims are most overweighted and where an honest 'unclear' mode plus caps protects the programme from building on scaffolding hypotheses."
+    }
+  },
+  "interventions": [],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Governance inference: rating rules that force monomer-arm attribution and cap unproven increments reduce direction-error risk in mechanism corpora; this follows the corpus convention set by the multi-arm worst-case union rating rule and the heteromer guard rail.",
+      "phenotypes": [],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "mechanistic inference; corpus-governance convention following gpcr-heteromer-scaffolding-hypothesis-guard-rail",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:33.937Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Over-capping could suppress a genuinely heteromer-specific mechanism before it is tested.",
+      "severity": "low",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Explicit exemption path: a record may argue native-tissue demonstration by name and the reviewer adjudicates.",
+      "note": "Escape valve is the guard rail's endogenous-expression trigger."
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "gpcr-heteromer-scaffolding-hypothesis-guard-rail",
+      "type": "prerequisite_for",
+      "note": "The guard rail's endogenous-expression evidence gate is the trigger condition this rating rule operationalises; the guard rail says when to believe a heteromer, this rule says how to score one.",
+      "confidence": 0.95
+    },
+    {
+      "slug": "multi-arm-worst-case-union-rating-rule",
+      "type": "shares_target",
+      "note": "Sibling rating-governance rule: that rule unions multi-arm exposures, this one decomposes heteromer claims into monomer arms.",
+      "confidence": 0.6
+    },
+    {
+      "slug": "d2-compartment-attribution-family-rule",
+      "type": "shares_target",
+      "note": "Sibling family rule; compartment attribution and monomer-arm attribution are complementary decomposition disciplines.",
+      "confidence": 0.5
+    },
+    {
+      "slug": "a2a-d2-heteromer-allosteric-targeting",
+      "type": "downstream_of",
+      "note": "Exemplar record repaired under this rule in the same pass.",
+      "confidence": 0.8
+    }
+  ],
+  "biomarkers": [
+    "Corpus-level: proportion of heteromer records carrying mode 'unclear' with tardive/chronic effect at or below +1 and confidence at or below 0.2"
+  ],
+  "testable_predictions": [
+    "Records repaired under this rule should show composite-score movement driven by confidence terms rather than by effect-sign flips.",
+    "Any future heteromer record with tardive or chronic effect above +1 should carry an explicit named native-tissue demonstration argument or be flagged at review."
+  ],
+  "open_questions": [
+    "Should the exemption threshold require human native-tissue demonstration or does replicated rodent acute-slice demonstration suffice?",
+    "Should retired dual-copy records leave alias redirects so interaction edges do not dangle?"
+  ],
+  "differential_notes": "All four ratings are routing value, not symptom effect, following the corpus convention for family rules; chronic carries the largest value because that is where speculative claims are most overweighted. The rule is deliberately mode 'unclear' - it is governance, not a restorative or suppressive mechanism.",
+  "provenance": {
+    "created_at": "2026-08-28T23:35:47.030Z",
+    "model": "glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p17",
+    "domain": "fix-contested-8._pf5uz-1",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-28T23:35:47.030Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "contested",
+  "id": "pw_heteromer_dependent_claim_decomposition_rule",
+  "scores": {
+    "breadth_score": 13.6,
+    "confidence": 0.32,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 9.9,
+    "translational_readiness": 0.5,
+    "discovery_value": 9.4,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+1 T+1 W+1 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+1 T+1 W+1 C+2 | POS=5 NEG=0 breadth=1 raw=5x1=5 breadth_score=13.6 conf=0.32 evid=0.05(mechanistic_inference) contra=0 => composite=9.9 translational=0.5 discovery=9.4"
+  },
+  "review_notes": [
+    "[run_20260829013538._dubpc] CONTRADICTION (medium): Three heteromer-dependent therapeutic records carry mechanism_mode 'restorative' (`hrh3-drd2-heteromer-attenuation`, `m4-d1-heteromer-striatonigral-modulation`, `a2a-cb1-heteromer-striatal-gain-control`). The corpus's own guard rail requires heteromer-dependent claims to carry mode 'unclear', a +1 cap in tardive/chronic and confidence <=0.2 until endogenous native-tissue demonstration. Compliant siblings (`drd2-chrm4-heteromer-cooperation`, `a2a-mglu5-heteromer-indirect-pathway-gain`, `cb1-d2-heteromer-striatal-gain-control`, `kor-mu-opioid-heteromer-dysphoric-arm`) show the intended pattern, making the three deviations unambiguous. -> Set mechanism_mode to 'unclear' on the three records and verify the +1/confidence<=0.2 caps are present in their (truncated) rating arrays.",
+    "[run_20260829182601._tev6d] CONTRADICTION (medium): The corpus's own guard rails cap heteromer-dependent claims at +1 with confidence ≤0.2 and mode 'unclear', yet roughly two-thirds of the ~20 heteromer records (e.g. cb1-d2-heteromer-striatal-gain-control, adenosine-a2a-d3-heteromer-ventral-striatal, ghrelin-ghsr-dopamine-heteromer-ventral, melatonin-mt1-dopamine-d1-heteromer-retinal-basal) carry status 'draft' rather than the governance-consistent 'contested' flag the two a2a heteromer records use. Enforcement is inconsistent across the family. -> Either apply the contested/capped status uniformly to all heteromer-dependent records, or add an explicit per-record field carrying the guard-rail cap so downstream scoring cannot treat a draft heteromer record as unconditioned."
+  ]
+}

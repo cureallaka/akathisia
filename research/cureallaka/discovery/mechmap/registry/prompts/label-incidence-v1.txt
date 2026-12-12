@@ -1,0 +1,15 @@
+You are reading the adverse reactions section of a US prescribing label to find out whether it reports how often akathisia occurred with one drug compared with placebo in placebo-controlled trials. Judge only the text below. Do not use outside knowledge.
+
+DRUG: {{DRUG}}
+
+Answer with one JSON object and nothing else:
+{"reported": true | false, "drug_rate_percent": <number or null>, "placebo_rate_percent": <number or null>, "significance": "SIGNIFICANTLY_HIGHER_WITH_DRUG" | "NOT_SIGNIFICANT" | "NOT_TESTED_OR_NOT_STATED", "design": "RCT" | "POOLED_RCTS" | "META_ANALYSIS" | "OTHER", "quote": "<one sentence or table row copied exactly from the section that states the akathisia comparison, or an empty string>"}
+
+Rules:
+- reported is true only if the section gives akathisia rates, or a test, for {{DRUG}} and for placebo from placebo-controlled trials. Otherwise reported is false and the other fields are null or NOT_TESTED_OR_NOT_STATED.
+- Give rates only as the section states them, as percentages of patients. If several indications, populations or doses are tabulated, use adults in the first indication listed, and the pooled {{DRUG}} column if one is given, else the highest dose.
+- significance: SIGNIFICANTLY_HIGHER_WITH_DRUG only if the section says the difference is statistically significant; NOT_SIGNIFICANT only if it says the difference is not significant; otherwise NOT_TESTED_OR_NOT_STATED.
+- design: POOLED_RCTS when the rates come from pooled placebo-controlled trials, RCT when they come from one trial, otherwise OTHER.
+
+LABEL: {{TITLE}}
+ADVERSE REACTIONS SECTION: {{ABSTRACT}}

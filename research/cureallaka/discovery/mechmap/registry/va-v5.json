@@ -1,0 +1,74 @@
+{
+  "schema": "mechmap/va/v5",
+  "spec": "SPEC.md §8 V-A and §17 (v1.5); registry/review-p2d-2026-10-06.json P2D-D1 to P2D-D4",
+  "status": "DRAFT (P3a)",
+  "supersedes": "va-v4.json for calibration and every later judging",
+  "prompt": "prompts/statement-check-v5.txt",
+  "arbiter_addendum": "prompts/arbiter-addendum-v1.txt",
+  "seats": "seats-v1.json as registered",
+  "load_bearing": false,
+  "fresh_papers_only": {
+    "rule": "no PMID that appears in any of these files enters calibration v5",
+    "files": [
+      "runs/P2/calibration-sc-v1.jsonl",
+      "runs/P2/va-sample-v1.jsonl",
+      "runs/P2B/calibration-sc-v2.jsonl",
+      "runs/P2B/va-sample-v2.jsonl",
+      "runs/P2C/calibration-sc-v3.jsonl",
+      "runs/P2C/va-sample-v3.jsonl",
+      "runs/P2D/calibration-sc-v4.jsonl",
+      "runs/P2D/va-sample-v4.jsonl"
+    ]
+  },
+  "rendering": {
+    "names": "each protein, family or small molecule is shown by its id label and, when one of its registered names occurs in the text (case-insensitive, whole word), followed by that name in quotes as the text writes it",
+    "registered_names": "proteins: UniProt gene name and synonyms, recommended, alternative and short protein names; families: the FamPlex or SIGNOR family name and its members' gene names; small molecules: ChEBI name and synonyms (OLS4)",
+    "site": "as va-v3.json site_equivalents",
+    "text_slot": [
+      "1: the curator sentence parts that name both entities (by any registered name)",
+      "2: else up to 3 sentences of the paper's open-access full text that name both entities, in document order (NCBI PMC through efetch; the PMCID read from the PubMed record)",
+      "3: else the title and abstract"
+    ],
+    "name_guard": "a registered name is shown only if it has at least 3 characters and is not the primary gene name of a different reviewed human UniProt entry (checked live per name, cached); checked 2026-10-06: UniProt lists TRAF2 among TANK's names, and TRAF2 is its own gene, so it is never shown for TANK",
+    "checked_2026_10_06": [
+      "SUN2 (Q9UH99) lists Rab5IP; TANK (Q92844) lists I-TRAF; PRKAR1A (P10644) does not list KAP0"
+    ]
+  },
+  "retired": "ACTIVE_FORM statements derived from SIGNOR's effect field are neither rendered nor drawn (P2D-D3)",
+  "site_equivalents": {
+    "rule": "as va-v3.json, plus the mature-chain position for a protein with a UniProt Signal feature: the site's position minus the signal length, labelled 'mature chain'",
+    "checked_2026_10_06": [
+      "EGFR P00533: Y1016 in the precursor is written Tyr-992 in the mature chain (signal peptide of 24 residues)"
+    ]
+  },
+  "calibration": {
+    "seed": 20261049,
+    "frame": "va-v4.json's calibration frame, minus fresh_papers_only, minus SIGNOR-derived ACTIVE_FORM statements, where a site statement is kept only if its text names the residue type at the site's position or at one of its listed equivalents (the prompt's own rule)",
+    "relation_verbs": "as va-v4.json",
+    "hedge_words": "as va-v4.json",
+    "word_rule": "as va-v4.json",
+    "pos": 36,
+    "neg_per_type": 6,
+    "types": [
+      "DIR",
+      "ENT",
+      "SIGN",
+      "SITE"
+    ],
+    "corruptions": "as va-v3.json (a SITE corruption moves off the equivalents list, mature chain included)",
+    "pos_rule": "one row per PMID",
+    "neg_rule": "further rows from the same frame, distinct PMIDs, never a POS PMID",
+    "minimum_distinct_pmids": 60,
+    "on_shortfall": "UNDERPOWERED, reported; never filled from another source",
+    "bars": "gate-v2.json opens_when"
+  },
+  "r3_specificity_diagnostic": {
+    "when": "after the R3 judging of P3a",
+    "items": "24 corruptions of R3 statements that both judges cleared, from distinct PMIDs, 6 per type: PLACE (another registered region or cell population not named in the abstract), STATE (ACUTE and ADAPTED swapped, or NAIVE made ADAPTED), SIGN, ENT",
+    "seed": 20261059,
+    "report": "not-cleared fraction per type; a diagnostic, never a gate"
+  },
+  "draw_method": "as va-v2.json",
+  "panel_shuffle_seed": 20261050,
+  "cap_usd": 5
+}

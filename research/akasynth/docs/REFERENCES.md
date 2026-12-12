@@ -1,0 +1,258 @@
+# References (machine-resolved)
+
+Every identifier below was resolved via NCBI E-utilities / Crossref by
+`tools/ground.mjs` (verification = record exists + title match, not fulltext reading).
+
+## Main-arm evidence (165 records)
+
+- **DOI:10.1016/j.euroneuro.2023.07.005** — The Mechanism of Akathisia - Comments on Wu et al. Eur Neuropsychopharmacol 2023;72:40–49 *European Neuropsychopharmacology* — first author Loonen, Anton J.M.
+- **DOI:10.1016/j.jphs.2022.10.006** — Acetaminophen improves tardive akathisia induced by dopamine D2 receptor antagonists *Journal of Pharmacological Sciences* — first author Nagaoka, Koki
+- **PMID:10350026** — Extrapyramidal syndromes in neuroleptic-treated patients: prevalence, risk factors, and association with tardive dyskinesia. *Journal of clinical psychopharmacology* (1999 Jun) — first author Muscettola G
+- **PMID:10448449** — Treatment of neuroleptic-induced akathisia with the 5-HT2 antagonist mianserin. Double-blind, placebo-controlled study. *The British journal of psychiatry : the journal of mental science* (1999 Mar)
+- **PMID:10688158** — Dopamine D2 receptor occupancy by olanzapine or risperidone in young patients with schizophrenia. *Psychiatry research* (1999 Nov 8) — first author Lavalaye J
+- **PMID:10731217** — The organization of networks within the orbital and medial prefrontal cortex of rats, monkeys and humans. *Cerebral cortex (New York, N.Y. : 1991)* (2000 Mar)
+- **PMID:10760378** — Serum iron and ferritin in acute neuroleptic akathisia. *Psychiatry research* (2000 Apr 10) — first author Hofmann M
+- **PMID:10762522** — Abnormalities in CSF concentrations of ferritin and transferrin in restless legs syndrome. *Neurology* (2000 Apr 25)
+- **PMID:11057521** — Increased dopamine D2 receptor binding after long-term treatment with antipsychotics in humans: a clinical PET study. *Psychopharmacology* (2000 Oct) — first author Silvestri S
+- **PMID:11152712** — Dopamine D-1/D-5 receptor activation is required for long-term potentiation in the rat neostriatum in vitro. *Journal of neurophysiology* (2001 Jan) — first author Kerr JN
+- **PMID:11229973** — Does fast dissociation from the dopamine d(2) receptor explain the action of atypical antipsychotics?: A new hypothesis. *The American journal of psychiatry* (2001 Mar)
+- **PMID:11303773** — Adenosine A2A receptor knockout mice are partially protected against drug-induced catalepsy. *Neuroreport* (2001 Apr 17) — first author El Yacoubi M
+- **PMID:114275** — Enhancement of self-stimulation behavior in rats and monkeys after chronic neuroleptic treatment: evidence for mesolimbic supersensitivity. *Brain research* (1979 Oct 12) — first author Seeger TF
+- **PMID:11470560** — D1 and D2 dopamine receptor mRNA expression in whole hemisphere sections of the human brain. *Journal of chemical neuroanatomy* (2001 Jul)
+- **PMID:11509198** — Iron deficiency decreases dopamine D1 and D2 receptors in rat brain. *Pharmacology, biochemistry, and behavior* (2001 Jul-Aug)
+- **PMID:11607047** — A review of the pharmacological and clinical profile of mirtazapine. *CNS drug reviews* (2001 Fall)
+- **PMID:11703457** — Catalepsy induced by a blockade of dopamine D1 or D2 receptors was reversed by a concomitant blockade of adenosine A(2A) receptors in the caudate-putamen of rats. *The European journal of neuroscience* (2001 Oct) — first author Hauber W
+- **PMID:12154366** — How do you feel? Interoception: the sense of the physiological condition of the body. *Nature reviews. Neuroscience* (2002 Aug)
+- **PMID:12404546** — A critical review of akathisia, and its possible association with suicidal behaviour. *Human psychopharmacology* (2001 Oct)
+- **PMID:12570226** — Neuroleptic-induced akathisia and violence: a review. *Journal of forensic sciences* (2003 Jan)
+- **PMID:12650948** — Serum iron levels in schizophrenic patients with or without akathisia. *European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology* (2003 Mar) — first author Kuloglu M
+- **PMID:12834887** — SCH 58261, a selective adenosine A2A receptor antagonist, decreases the haloperidol-enhanced proenkephalin mRNA expression in the rat striatum. *Brain research* (2003 Jul 11) — first author Wardas J
+- **PMID:12858135** — Restless legs syndrome and drug-induced akathisia in headache patients. *CNS spectrums* (2003 Jun) — first author Young WB
+- **PMID:1349458** — Randomized, double-blind, crossover, placebo-controlled comparison of propranolol and betaxolol in the treatment of neuroleptic-induced akathisia. *The American journal of psychiatry* (1992 May)
+- **PMID:1352165** — The Nithsdale schizophrenia surveys. IX: Akathisia, parkinsonism, tardive dyskinesia and plasma neuroleptic levels. *The British journal of psychiatry : the journal of mental science* (1992 Jun) — first author McCreadie RG
+- **PMID:1362369** — Relationship between iron status and chronic akathisia in an in-patient population with chronic schizophrenia. *The British journal of psychiatry : the journal of mental science* (1992 Dec) — first author Barnes TR
+- **PMID:14646611** — Prevalence and characteristics of subjective akathisia, objective akathisia, and mixed akathisia in chronic schizophrenic subjects. *Clinical neuropharmacology* (2003 Nov-Dec) — first author Kim JH
+- **PMID:15134573** — PET imaging of beta-adrenoceptors in human brain: a realistic goal or a mirage? *Current pharmaceutical design* (2004)
+- **PMID:15209837** — Early extrapyramidal side-effects as risk factors for later tardive dyskinesia: a prospective study. *The Australian and New Zealand journal of psychiatry* (2004 Jun) — first author Sachdev P
+- **PMID:1534178** — Selective D1- and D2-dopamine receptor blockade both induces akathisia in humans--a PET study with [11C]SCH 23390 and [11C]raclopride. *Psychopharmacology* (1992) — first author Farde L
+- **PMID:15385604** — Chronic haloperidol promotes corticostriatal long-term potentiation by targeting dopamine D2L receptors. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (2004 Sep 22) — first author Centonze D
+- **PMID:15505135** — Akathisia, restless legs and periodic limb movements in sleep in Parkinson's disease. *Neurology* (2004 Oct 26)
+- **PMID:15748841** — Deep brain stimulation for treatment-resistant depression. *Neuron* (2005 Mar 3)
+- **PMID:1604422** — Regional distribution and kinetics of haloperidol binding in human brain: a PET study with [18F]haloperidol. *Synapse (New York, N.Y.)* (1992 May) — first author Schlyer DJ
+- **PMID:16055761** — The neural basis of addiction: a pathology of motivation and choice. *The American journal of psychiatry* (2005 Aug)
+- **PMID:16476934** — Tetrabenazine as antichorea therapy in Huntington disease: a randomized controlled trial. *Neurology* (2006 Feb 14)
+- **PMID:16497273** — Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. *Biological psychiatry* (2006 Jun 1)
+- **PMID:1672456** — Acute drug-induced akathisia is not associated with low serum iron status. *Psychopharmacology* (1991) — first author Sachdev P
+- **PMID:1676049** — Serum iron and transferrin in acute neuroleptic induced akathisia. *Journal of neurology, neurosurgery, and psychiatry* (1991 Apr) — first author O'Loughlin V
+- **PMID:1681561** — Studies on the time course and efficacy of beta-blockers in neuroleptic-induced akathisia and the akathisia of idiopathic Parkinson's disease. *Psychopharmacology bulletin* (1991)
+- **PMID:1682986** — A clinical and polysomnographic comparison of neuroleptic-induced akathisia and the idiopathic restless legs syndrome. *Sleep* (1991 Aug) — first author Walters AS
+- **PMID:17187000** — Cerebellar and thalamic metabolic changes visualized by [18]-FDG-PET in olanzapine-induced acute akathisia. *Neuro endocrinology letters* (2006 Dec)
+- **PMID:17502777** — The effectiveness of intramuscular biperiden in acute akathisia: a double-blind, randomized, placebo-controlled study. *Journal of clinical psychopharmacology* (2007 Jun)
+- **PMID:17653532** — Receptor occupancy of mirtazapine determined by PET in healthy volunteers. *Psychopharmacology* (2007 Nov)
+- **PMID:17805218** — Akathisia: problem of history or concern of today. *CNS spectrums* (2007 Sep)
+- **PMID:17974927** — Chronic restlessness with antipsychotics. *The American journal of psychiatry* (2007 Nov)
+- **PMID:18055180** — Evolution of neuroleptic-induced extrapyramidal syndromes under long-term neuroleptic treatment. *Schizophrenia research* (2008 Mar) — first author Modestin J
+- **PMID:18083778** — Inverse agonist and neutral antagonist actions of antidepressants at recombinant and native 5-hydroxytryptamine2C receptors: differential modulation of cell surface expression and signal transduction. *Molecular pharmacology* (2008 Mar)
+- **PMID:18163034** — The ventral striatum as an interface between the limbic and motor systems. *CNS spectrums* (2007 Dec)
+- **PMID:18256852** — The structural basis for mapping behavior onto the ventral striatum and its subdivisions. *Brain structure & function* (2008 Sep)
+- **PMID:18272211** — Neurobehavioral mechanisms of impulsivity: fronto-striatal systems and functional neurochemistry. *Pharmacology, biochemistry, and behavior* (2008 Aug)
+- **PMID:18344731** — Antipsychotic-induced extrapyramidal side effects in bipolar disorder and schizophrenia: a systematic review. *Journal of clinical psychopharmacology* (2008 Apr)
+- **PMID:18594798** — The effects of adenosine A2A receptor antagonists on haloperidol-induced movement disorders in primates. *Psychopharmacology* (2008 Oct) — first author Varty GB
+- **PMID:18688210** — D2-receptor upregulation is dependent upon temporal course of D2-occupancy: a longitudinal [11C]-raclopride PET study in cats. *Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology* (2009 Feb) — first author Ginovart N
+- **PMID:18703671** — Cross-talk between dopaminergic and noradrenergic systems in the rat ventral tegmental area, locus ceruleus, and dorsal hippocampus. *Molecular pharmacology* (2008 Nov)
+- **PMID:19013457** — Diminished iron concentrations increase adenosine A(2A) receptor levels in mouse striatum and cultured human neuroblastoma cells. *Experimental neurology* (2009 Feb) — first author Gulyani S
+- **PMID:19289334** — Selective serotonin reuptake inhibitor-induced akathisia. *Journal of the American Pharmacists Association : JAPhA* (2009 Mar-Apr)
+- **PMID:19378382** — Akathisia and second-generation antipsychotic drugs. *Current opinion in psychiatry* (2009 May)
+- **PMID:19463269** — Adenosine antagonists reverse the cataleptic effects of haloperidol: implications for the treatment of Parkinson's disease. *Pharmacology, biochemistry, and behavior* (2009 May) — first author Trevitt J
+- **PMID:1979500** — Pharmacological characterization of tardive akathisia. *Biological psychiatry* (1990 Nov 1) — first author Sachdev P
+- **PMID:1980375** — Treatment of neuroleptic induced akathisia with the 5-HT2 antagonist ritanserin. *Psychopharmacology bulletin* (1990)
+- **PMID:20008446** — Evaluation of akathisia in patients with schizophrenia, schizoaffective disorder, or bipolar I disorder: a post hoc analysis of pooled data from short- and long-term aripiprazole trials. *Journal of psychopharmacology (Oxford, England)* (2010 Jul) — first author Kane JM
+- **PMID:20098527** — Safety and Tolerability of Adjunctive Aripiprazole in Major Depressive Disorder: A Pooled Post Hoc Analysis (studies CN138-139 and CN138-163). *Primary care companion to the Journal of clinical psychiatry* (2009) — first author Nelson JC
+- **PMID:20385128** — Up-regulation of striatal adenosine A(2A) receptors with iron deficiency in rats: effects on locomotion and cortico-striatal neurotransmission. *Experimental neurology* (2010 Jul) — first author Quiroz C
+- **PMID:20962239** — Distinct levels of dopamine denervation differentially alter striatal synaptic plasticity and NMDA receptor subunit composition. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (2010 Oct 20) — first author Paillé V
+- **PMID:21534957** — Microdialysis and mass spectrometric monitoring of dopamine and enkephalins in the globus pallidus reveal reciprocal interactions that regulate movement. *Journal of neurochemistry* (2011 Jul) — first author Mabrouk OS
+- **PMID:21845006** — Delayed-onset akathisia due to amisulpride. *Indian journal of pharmacology* (2011 Jul) — first author Atmaca M
+- **PMID:22037410** — The novel adenosine A2A antagonist Lu AA47070 reverses the motor and motivational effects produced by dopamine D2 receptor blockade. *Pharmacology, biochemistry, and behavior* (2012 Jan) — first author Collins LE
+- **PMID:22554779** — Brief mitochondrial inhibition causes lasting changes in motor behavior and corticostriatal synaptic physiology in the Fischer 344 rat. *Neuroscience* (2012 Jul 26) — first author Akopian G
+- **PMID:22825579** — Residual dopamine receptor desensitization following either high- or low-dose sub-chronic prior exposure to the atypical anti-psychotic drug olanzapine. *Psychopharmacology* (2013 Jan) — first author Dias FR
+- **PMID:22865512** — Tardive dyskinesia is caused by maladaptive synaptic plasticity: a hypothesis. *Movement disorders : official journal of the Movement Disorder Society* (2012 Sep 1) — first author Teo JT
+- **PMID:23129312** — Predictions not commands: active inference in the motor system. *Brain structure & function* (2013 May)
+- **PMID:23728612** — Histamine H₁ receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. *Psychopharmacology* (2013 Nov)
+- **PMID:23785153** — Acetylcholine encodes long-lasting presynaptic plasticity at glutamatergic synapses in the dorsal striatum after repeated amphetamine exposure. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (2013 Jun 19) — first author Wang W
+- **PMID:23838432** — A2A receptor antagonists do not induce dyskinesias in drug-naive or L-dopa sensitized rats. *Brain research bulletin* (2013 Sep) — first author Jones N
+- **PMID:24286228** — 5-HT2A receptor antagonists for the treatment of neuroleptic-induced akathisia: a systematic review and meta-analysis. *The international journal of neuropsychopharmacology* (2014 May)
+- **PMID:24480874** — Fluoxetine administered to juvenile monkeys: effects on the serotonin transporter and behavior. *The American journal of psychiatry* (2014 Mar) — first author Shrestha SS
+- **PMID:24692766** — Effectiveness and tolerability of istradefylline for the treatment of restless legs syndrome: an exploratory study in five female patients. *Current therapeutic research, clinical and experimental* (2007 Sep) — first author Decerce J
+- **PMID:25325577** — Asenapine-induced restless legs syndrome: differentiation from akathisia. *Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine* (2014 Dec 15) — first author McCall WV
+- **PMID:2549018** — Fluoxetine-induced akathisia: clinical and theoretical implications. *The Journal of clinical psychiatry* (1989 Sep)
+- **PMID:2563750** — 3H-spiperone binding sites in post-mortem brains from schizophrenic patients: relationship to neuroleptic drug treatment, abnormal movements, and positive symptoms. *Journal of neural transmission* (1989) — first author Kornhuber J
+- **PMID:2564626** — Opioids a better treatment for acute than tardive akathisia: possible role for the endogenous opiate system in neuroleptic-induced akathisia. *Medical hypotheses* (1989 Jan) — first author Walters AS
+- **PMID:2567492** — Tardive akathisia: an analysis of clinical features and response to open therapeutic trials. *Movement disorders : official journal of the Movement Disorder Society* (1989) — first author Burke RE
+- **PMID:2568156** — Regional, reversible ultrastructural changes in rat brain with chronic neuroleptic treatment. *Brain research* (1989 Jun 12) — first author Meshul CK
+- **PMID:2576321** — Akathisia: selective beta-blockers and rating instruments. *Psychopharmacology bulletin* (1989)
+- **PMID:26472552** — Lifelong Rodent Model of Tardive Dyskinesia-Persistence After Antipsychotic Drug Withdrawal. *Current topics in behavioral neurosciences* (2016) — first author Kostrzewa RM
+- **PMID:27068975** — Evidence for the heterotetrameric structure of the adenosine A2A-dopamine D2 receptor complex. *Biochemical Society transactions* (2016 Apr 15) — first author Casadó-Anguera V
+- **PMID:27600688** — Adenosine receptors as markers of brain iron deficiency: Implications for Restless Legs Syndrome. *Neuropharmacology* (2016 Dec) — first author Quiroz C
+- **PMID:27996006** — Astrocytes gate Hebbian synaptic plasticity in the striatum. *Nature communications* (2016 Dec 20) — first author Valtcheva S
+- **PMID:28115240** — Lower limb flexor reflex: Comparisons between drug-induced akathisia and restless legs syndrome. *Neuroscience letters* (2017 Feb 22) — first author Gunduz A
+- **PMID:2864031** — Akathisia variants and tardive dyskinesia. *Archives of general psychiatry* (1985 Sep) — first author Barnes TR
+- **PMID:28744562** — Alterations in glutamatergic signaling in the brain of dopamine supersensitivity psychosis and non-supersensitivity psychosis model rats. *Psychopharmacology* (2017 Oct) — first author Oda Y
+- **PMID:2877708** — A controlled assessment of propranolol in the treatment of neuroleptic-induced akathisia. *The British journal of psychiatry : the journal of mental science* (1986 Jul)
+- **PMID:2884371** — Low serum iron status and akathisia. *Lancet (London, England)* (1987 May 30) — first author Brown KW
+- **PMID:2884889** — Comparison of propranolol, sotalol, and betaxolol in the treatment of neuroleptic-induced akathisia. *The American journal of psychiatry* (1987 Jun)
+- **PMID:2903141** — Antipsychotic-withdrawal akathisia versus antipsychotic-induced akathisia: further evidence for the existence of tardive akathisia. *The Journal of clinical psychiatry* (1988 Nov) — first author Dufresne RL
+- **PMID:2904116** — Opioid responsiveness in patients with neuroleptic-induced akathisia. *Movement disorders : official journal of the Movement Disorder Society* (1986) — first author Walters A
+- **PMID:29053217** — Behavioral control by striatal adenosine A(2A) -dopamine D(2) receptor heteromers. *Genes, brain, and behavior* (2018 Apr) — first author Taura J
+- **PMID:29358902** — Pivotal Role of Adenosine Neurotransmission in Restless Legs Syndrome. *Frontiers in neuroscience* (2017) — first author Ferré S
+- **PMID:2966886** — Evidence for dopamine D-2 receptors on cholinergic interneurons in the rat caudate-putamen. *Life sciences* (1988)
+- **PMID:29686613** — Essential Control of the Function of the Striatopallidal Neuron by Pre-coupled Complexes of Adenosine A(2A)-Dopamine D(2) Receptor Heterotetramers and Adenylyl Cyclase. *Frontiers in pharmacology* (2018) — first author Ferré S
+- **PMID:29796037** — Effect of Vitamin B6 Versus Propranolol on Antipsychotic-Induced Akathisia: A pilot Comparative Double-blind Study. *Iranian journal of pharmaceutical research : IJPR* (2018 Winter)
+- **PMID:30142538** — Modulation of CaMKIIa-GluN2B interaction in levodopa-induced dyskinesia in 6-OHDA-lesioned Parkinson's rats. *Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie* (2018 Nov) — first author Wang XS
+- **PMID:30443794** — Incidence and predictors of acute akathisia in severely ill patients with first-episode schizophrenia treated with aripiprazole or risperidone: secondary analysis of an observational study. *Psychopharmacology* (2019 Feb) — first author Yoshimura B
+- **PMID:30449883** — Dopamine D(2) receptor occupancy of lumateperone (ITI-007): a Positron Emission Tomography Study in patients with schizophrenia. *Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology* (2019 Feb) — first author Vanover KE
+- **PMID:31229176** — Adenosine mechanisms and hypersensitive corticostriatal terminals in restless legs syndrome. Rationale for the use of inhibitors of adenosine transport. *Advances in pharmacology (San Diego, Calif.)* (2019) — first author Ferré S
+- **PMID:31376441** — Hyperactivity, dopaminergic abnormalities, iron deficiency and anemia in an in vivo opioid receptors knockout mouse: Implications for the restless legs syndrome. *Behavioural brain research* (2019 Nov 18) — first author Lyu S
+- **PMID:31744842** — Differences in GluN2B-Containing NMDA Receptors Result in Distinct Long-Term Plasticity at Ipsilateral versus Contralateral Cortico-Striatal Synapses. *eNeuro* (2019 Nov/Dec) — first author Li W
+- **PMID:32246399** — Comparative Tolerability of Dopamine D2/3 Receptor Partial Agonists for Schizophrenia. *CNS drugs* (2020 May)
+- **PMID:32259826** — Acute and Persistent Withdrawal Syndromes Following Discontinuation of Psychotropic Medications. *Psychotherapy and psychosomatics* (2020) — first author Cosci F
+- **PMID:32415847** — Antipsychotic Dose in Acute Schizophrenia: A Meta-analysis. *Schizophrenia bulletin* (2020 Dec 1) — first author Takeuchi H
+- **PMID:32424971** — Mu opioid receptor knockout mouse: Phenotypes with implications on restless legs syndrome. *Journal of neuroscience research* (2020 Aug) — first author Lyu S
+- **PMID:32444336** — Iron homeostasis alterations and risk for akathisia in patients treated with antipsychotics: A systematic review and meta-analysis of cross-sectional studies. *European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology* (2020 Jun) — first author Schoretsanitis G
+- **PMID:32910928** — The non-selective adenosine antagonist theophylline reverses the effects of dopamine antagonism on tremor, motor activity and effort-based decision-making. *Pharmacology, biochemistry, and behavior* (2020 Nov) — first author Pardo M
+- **PMID:33010795** — Decreased striatal adenosine A(2A)-dopamine D(2) receptor heteromerization in schizophrenia. *Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology* (2021 Feb) — first author Valle-León M
+- **PMID:33915374** — Cariprazine and akathisia, restlessness, and extrapyramidal symptoms in patients with bipolar depression. *Journal of affective disorders* (2021 Jun 1) — first author Citrome L
+- **PMID:33985651** — Akathisia and Restless Legs Syndrome: Solving the Dopaminergic Paradox. *Sleep medicine clinics* (2021 Jun) — first author Ferré S
+- **PMID:34339069** — Transcranial Magnetic Stimulation Exerts "Rejuvenation" Effects on Corticostriatal Synapses after Partial Dopamine Depletion. *Movement disorders : official journal of the Movement Disorder Society* (2021 Oct) — first author Natale G
+- **PMID:34364897** — Dopaminergic mechanisms underlying the expression of antipsychotic-induced dopamine supersensitivity in rats. *Neuropharmacology* (2021 Oct 1) — first author Servonnet A
+- **PMID:34566725** — Case Report: Changes in Regional Cerebral Blood Flow in Chronic Akathisia of a Depressed Patient Before and After Electroconvulsive Therapy Treatment. *Frontiers in psychiatry* (2021)
+- **PMID:35268590** — Brain Iron Deficiency Changes the Stoichiometry of Adenosine Receptor Subtypes in Cortico-Striatal Terminals: Implications for Restless Legs Syndrome. *Molecules (Basel, Switzerland)* (2022 Feb 23) — first author Rodrigues MS
+- **PMID:3555385** — Low- and conventional-dose maintenance therapy with fluphenazine decanoate. Two-year outcome. *Archives of general psychiatry* (1987 Jun) — first author Marder SR
+- **PMID:36170833** — Dopamine D2 receptors bidirectionally regulate striatal enkephalin expression: Implications for cocaine reward. *Cell reports* (2022 Sep 27) — first author Dai KZ
+- **PMID:36692170** — Emergence of restless legs syndrome during opioid discontinuation. *Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine* (2023 Apr 1) — first author McCarter SJ
+- **PMID:36736280** — Unique effect of clozapine on adenosine A(2A)-dopamine D(2) receptor heteromerization. *Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie* (2023 Apr) — first author Valle-León M
+- **PMID:36760795** — Enhancement of adenosine A(2A) signaling improves dopamine D(2) receptor antagonist-induced dyskinesia via β-arrestin signaling. *Frontiers in neuroscience* (2022) — first author Nagaoka K
+- **PMID:37002560** — DARPP-32 cells and neuropil define striosomal system and isolated matrix cells in human striatum. *The Journal of comparative neurology* (2023 Jun) — first author Arasaratnam CJ
+- **PMID:37075639** — Antipsychotic-induced akathisia in adults with acute schizophrenia: A systematic review and dose-response meta-analysis. *European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology* (2023 Jul) — first author Wu H
+- **PMID:37537284** — Antipsychotic dose, dopamine D2 receptor occupancy and extrapyramidal side-effects: a systematic review and dose-response meta-analysis. *Molecular psychiatry* (2023 Aug)
+- **PMID:37633259** — Review of the role of the endogenous opioid and melanocortin systems in the restless legs syndrome. *Brain : a journal of neurology* (2024 Jan 4) — first author Walters AS
+- **PMID:37864837** — Restless legs syndrome, neuroleptic-induced akathisia, and opioid-withdrawal restlessness: shared neuronal mechanisms? *Sleep* (2024 Mar 11) — first author Ferré S
+- **PMID:37954873** — In humans, striato-pallido-thalamic projections are largely segregated by their origin in either the striosome-like or matrix-like compartments. *Frontiers in neuroscience* (2023) — first author Funk AT
+- **PMID:38451521** — Drug Efficacy in the Treatment of Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-Analysis. *JAMA network open* (2024 Mar 4)
+- **PMID:38869177** — Comparative Efficacy and Acceptability of Treatment Strategies for Antipsychotic-Induced Akathisia: A Systematic Review and Network Meta-analysis. *Schizophrenia bulletin* (2026 Mar 7)
+- **PMID:38915684** — Striosomes Target Nigral Dopamine-Containing Neurons via Direct-D1 and Indirect-D2 Pathways Paralleling Classic Direct-Indirect Basal Ganglia Systems. *bioRxiv : the preprint server for biology* (2024 Jul 23) — first author Lazaridis I
+- **PMID:39622644** — Striosome Circuitry Stimulation Inhibits Striatal Dopamine Release and Locomotion. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (2025 Jan 22) — first author Okunomiya T
+- **PMID:40840435** — The Effects of Antipsychotic Dose Reduction on Movement Disorders and Cardiometabolic Indices in Patients Remitted from a First Episode of Psychosis. *Schizophrenia bulletin* (2026 Jul 3) — first author Liu Y
+- **PMID:40916717** — Dopamine D(2/3)R availability after discontinuation of antipsychotic treatment: a [(11)C]raclopride PET study in remitted first-episode psychosis patients. *Psychological medicine* (2025 Sep 8) — first author de Beer F
+- **PMID:41270158** — A striosomal accumbens pathway drives stereotyped behavior through an aversive Esr1+ hypothalamic-habenula circuit. *Science advances* (2025 Nov 21) — first author Contesse T
+- **PMID:41617886** — Decreased N-acetylaspartate plus N-acetyl-aspartyl-glutamate levels in the caudate of schizophrenia patients with tardive dyskinesia. *Scientific reports* (2026 Jan 30) — first author Yu T
+- **PMID:41750392** — Glutamate Metabotropic Receptors-Linked Postsynaptic Density Proteins: An Emergent Hub for Antipsychotics' Regulation of Synaptic Plasticity and Metaplasticity. *Biomolecules* (2026 Feb 19) — first author Barone A
+- **PMID:41998146** — Dopaminergic hypersensitivity of the opioid-responsive striatal-entopeduncular pathway in a rodent model of restless legs syndrome. *Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology* (2026 Sep) — first author Valle-León M
+- **PMID:42019954** — Aripiprazole‑induced akathisia associated with bilateral putaminal hypermetabolism on PET. *International clinical psychopharmacology* (2026 Sep 1)
+- **PMID:42349828** — The role of genetic variants and iron homeostasis in antipsychotic-induced akathisia: A systematic review and meta-analysis. *Progress in neuro-psychopharmacology & biological psychiatry* (2026 Jul 13)
+- **PMID:42580034** — Corticostriatal glutamate mechanisms underlying beta synchrony and motor deficits via striatal NMDA receptors in Parkinson's disease. *EBioMedicine* (2026 Sep) — first author Wang Z
+- **PMID:42621416** — Noninvasive Mapping of Striosome-Matrix Imbalance in Early Psychosis. *Biological psychiatry global open science* (2026 Sep) — first author Weerasekera A
+- **PMID:6139366** — Tardive akathisia. *The Journal of clinical psychiatry* (1983 Nov) — first author Weiner WJ
+- **PMID:7481574** — The epidemiology of drug-induced akathisia: Part I. Acute akathisia. *Schizophrenia bulletin* (1995)
+- **PMID:7559375** — Is there a rationale for iron supplementation in the treatment of akathisia? A review of the evidence. *The Journal of clinical psychiatry* (1995 Oct)
+- **PMID:7905347** — Serum iron abnormalities in neuroleptic-induced akathisia in schizophrenic patients. *The British journal of psychiatry : the journal of mental science* (1993 Nov) — first author Soni SD
+- **PMID:7909711** — Akathisia: prevalence and associated dysphoria in an in-patient population with chronic schizophrenia. *The British journal of psychiatry : the journal of mental science* (1994 Feb) — first author Halstead SM
+- **PMID:7979885** — Clinical characteristics and predisposing factors in acute drug-induced akathisia. *Archives of general psychiatry* (1994 Dec) — first author Sachdev P
+- **PMID:8552109** — Long latency postural reflexes are under supraspinal dopaminergic control. *Movement disorders : official journal of the Movement Disorder Society* (1995 Sep)
+- **PMID:8694168** — Akathisia following low-dose droperidol for antiemesis in day-case patients. *Anaesthesia* (1996 May) — first author Foster PN
+- **PMID:8831862** — Negative symptoms, cognitive dysfunction, tardive akathisia and tardive dyskinesia. *Acta psychiatrica Scandinavica* (1996 Jun) — first author Sachdev P
+- **PMID:8866769** — Positron emission tomography studies on D2 dopamine receptor occupancy and plasma antipsychotic drug levels in man. *International clinical psychopharmacology* (1995 Sep)
+- **PMID:8996206** — Persistent spontaneous oral dyskinesias in haloperidol-withdrawn rats neonatally lesioned with 6-hydroxydopamine: absence of an association with the Bmax for [3H]raclopride binding to neostriatal homogenates. *The Journal of pharmacology and experimental therapeutics* (1997 Jan) — first author Huang NY
+- **PMID:9169514** — Abnormal synaptic plasticity in the striatum of mice lacking dopamine D2 receptors. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (1997 Jun 15) — first author Calabresi P
+- **PMID:9316669** — A double-blind comparison of clonazepam and placebo in the treatment of neuroleptic-induced akathisia. *Clinical neuropharmacology* (1994 Jun)
+- **PMID:9323356** — The inter-relationships of tardive dyskinesia, parkinsonism, akathisia and tardive dystonia: the Curaçao Extrapyramidal Syndromes Study II. *Schizophrenia research* (1997 Aug 29) — first author van Harten PN
+- **PMID:9517914** — Case report: akathisia abolished by passive movement. *Acta psychiatrica Scandinavica* (1998 Feb)
+- **PMID:9538563** — A polysomnographic study on periodic limb movements in patients with restless legs syndrome and neuroleptic-induced akathisia. *Hiroshima journal of medical sciences* (1997 Dec) — first author Inami Y
+- **PMID:9566031** — Haloperidol-induced catalepsy is influenced by adenosine receptor antagonists. *Polish journal of pharmacology* (1997 Sep-Oct) — first author Malec D
+- **PMID:9748542** — Propranolol attenuates haloperidol-induced Fos expression in discrete regions of rat brain: possible brain regions responsible for akathisia. *Brain research* (1998 Aug 17)
+- **PMID:9777182** — Tardive dyskinesia and serum iron indices. *Biological psychiatry* (1998 Sep 15) — first author Wirshing DA
+
+## Blind-arm evidence (pre-2011 restricted; 79 records)
+
+- **PATENT:CA2367015A1** — undefined
+- **PATENT:EP1085875A1** — undefined
+- **PATENT:US6281207B1** — undefined
+- **PATENT:WO2007073325A1** — undefined
+- **PMID:1004597** — Evidence for dopamine receptors mediating sedation in the mouse brain. *Nature* (1976 Dec 9)
+- **PMID:10221640** — Nocturnal eating/drinking syndrome and neuroleptic-induced restless legs syndrome. *International clinical psychopharmacology* (1999 Jan)
+- **PMID:10760378** — Serum iron and ferritin in acute neuroleptic akathisia. *Psychiatry research* (2000 Apr 10)
+- **PMID:10762522** — Abnormalities in CSF concentrations of ferritin and transferrin in restless legs syndrome. *Neurology* (2000 Apr 25)
+- **PMID:1207728** — Identification of two related pentapeptides from the brain with potent opiate agonist activity. *Nature* (1975 Dec 18)
+- **PMID:12242538** — Iron metabolism and the risk of restless legs syndrome in an elderly general population--the MEMO-Study. *Journal of neurology* (2002 Sep)
+- **PMID:12363115** — Efficacy and safety of aripiprazole and haloperidol versus placebo in patients with schizophrenia and schizoaffective disorder. *The Journal of clinical psychiatry* (2002 Sep)
+- **PMID:12650948** — Serum iron levels in schizophrenic patients with or without akathisia. *European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology* (2003 Mar)
+- **PMID:12668290** — The locus coeruleus-noradrenergic system: modulation of behavioral state and state-dependent cognitive processes. *Brain research. Brain research reviews* (2003 Apr)
+- **PMID:12729864** — Aripiprazole in the treatment of schizophrenia: safety and tolerability in short-term, placebo-controlled trials. *Schizophrenia research* (2003 Jun 1)
+- **PMID:1346804** — Opioids excite dopamine neurons by hyperpolarization of local interneurons. *The Journal of neuroscience : the official journal of the Society for Neuroscience* (1992 Feb)
+- **PMID:1352165** — The Nithsdale schizophrenia surveys. IX: Akathisia, parkinsonism, tardive dyskinesia and plasma neuroleptic levels. *The British journal of psychiatry : the journal of mental science* (1992 Jun)
+- **PMID:13685365** — A survey of drug-induced extrapyramidal reactions. *JAMA* (1961 Mar 25)
+- **PMID:14402223** — Akathisia: the syndrome of motor restlessness. *The American journal of psychiatry* (1959 Oct)
+- **PMID:14974032** — Anticholinergics for neuroleptic-induced acute akathisia. *The Cochrane database of systematic reviews* (2004)
+- **PMID:1534178** — Selective D1- and D2-dopamine receptor blockade both induces akathisia in humans--a PET study with [11C]SCH 23390 and [11C]raclopride. *Psychopharmacology* (1992)
+- **PMID:15495022** — Central action beta-blockers versus placebo for neuroleptic-induced acute akathisia. *The Cochrane database of systematic reviews* (2004 Oct 18)
+- **PMID:16497273** — Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. *Biological psychiatry* (2006 Jun 1)
+- **PMID:1672456** — Acute drug-induced akathisia is not associated with low serum iron status. *Psychopharmacology* (1991)
+- **PMID:1695398** — Neurotransmitters and neuromodulators in the basal ganglia. *Trends in neurosciences* (1990 Jul)
+- **PMID:17502777** — The effectiveness of intramuscular biperiden in acute akathisia: a double-blind, randomized, placebo-controlled study. *Journal of clinical psychopharmacology* (2007 Jun)
+- **PMID:181681** — Catecholamine receptor agonists: effects on motor activity and rate of tyrosine hydroxylation in mouse brain. *Naunyn-Schmiedeberg's archives of pharmacology* (1976)
+- **PMID:1968470** — The pharmacologic treatment of neuroleptic-induced akathisia. *Journal of clinical psychopharmacology* (1990 Feb)
+- **PMID:2137000** — Striatal binding of 11C-NMSP studied with positron emission tomography in patients with persistent tardive dyskinesia: no evidence for altered dopamine D2 receptor binding. *Journal of neural transmission. General section* (1990)
+- **PMID:234073** — The many faces of akathisia. *Comprehensive psychiatry* (1975 Jan-Feb)
+- **PMID:2431427** — CSF levels of receptor-active endorphins in schizophrenic patients: correlations with symptomatology and monoamine metabolites. *Psychiatry research* (1986 Oct)
+- **PMID:2479133** — The functional anatomy of basal ganglia disorders. *Trends in neurosciences* (1989 Oct)
+- **PMID:2549018** — Fluoxetine-induced akathisia: clinical and theoretical implications. *The Journal of clinical psychiatry* (1989 Sep)
+- **PMID:2565586** — Neuroleptic-induced akathisia: a review. *Psychopharmacology* (1989)
+- **PMID:2567492** — Tardive akathisia: an analysis of clinical features and response to open therapeutic trials. *Movement disorders : official journal of the Movement Disorder Society* (1989)
+- **PMID:2574230** — Striatal dopamine D2 receptors in tardive dyskinesia: PET study. *Journal of neurology, neurosurgery, and psychiatry* (1989 Nov)
+- **PMID:2864031** — Akathisia variants and tardive dyskinesia. *Archives of general psychiatry* (1985 Sep)
+- **PMID:2864445** — Drug-induced akathisia: a review. *Journal of the Royal Society of Medicine* (1985 Sep)
+- **PMID:2877708** — A controlled assessment of propranolol in the treatment of neuroleptic-induced akathisia. *The British journal of psychiatry : the journal of mental science* (1986 Jul)
+- **PMID:2884371** — Low serum iron status and akathisia. *Lancet (London, England)* (1987 May 30)
+- **PMID:2885887** — Noradrenergic mechanisms in akathisia: treatment with propranolol and clonidine. *Psychopharmacology bulletin* (1987)
+- **PMID:2904116** — Opioid responsiveness in patients with neuroleptic-induced akathisia. *Movement disorders : official journal of the Movement Disorder Society* (1986)
+- **PMID:2908446** — Glutamate neurotoxicity and diseases of the nervous system. *Neuron* (1988 Oct)
+- **PMID:3070611** — High-dose naloxone in tardive dyskinesia. *Psychiatry research* (1988 Oct)
+- **PMID:3129124** — Behavioural deficits induced by an electrolytic lesion of the rat ventral mesencephalic tegmentum are corrected by a superimposed lesion of the dorsal noradrenergic system. *Brain research* (1988 Feb 2)
+- **PMID:3574697** — Flunarizine- and cinnarizine-induced extrapyramidal reactions. *Neurology* (1987 May)
+- **PMID:3822142** — Akathisia in idiopathic Parkinson's disease. *Neurology* (1987 Mar)
+- **PMID:3976927** — Suicide attempts associated with akathisia. *The American journal of psychiatry* (1985 Apr)
+- **PMID:4264755** — The pharmacology of tardive dyskinesias. *The American journal of psychiatry* (1973 Jan)
+- **PMID:4687585** — Opiate receptor: demonstration in nervous tissue. *Science (New York, N.Y.)* (1973 Mar 9)
+- **PMID:4744179** — Dopaminergic terminals in the rat cortex. *Science (New York, N.Y.)* (1973 Nov 2)
+- **PMID:5065530** — Morphine catalepsy in the rat: relation to striatal dopamine metabolism. *European journal of pharmacology* (1972 Jul)
+- **PMID:6103814** — Cerebral dopamine function in rats following withdrawal from one year of continuous neuroleptic administration. *European journal of pharmacology* (1980 May 2)
+- **PMID:6104342** — The pathophysiology of extrapyramidal side-effects of neuroleptic drugs. *Psychological medicine* (1980 Feb)
+- **PMID:6137254** — Clinical characteristics of akathisia. A systematic investigation of acute psychiatric inpatient admissions. *The British journal of psychiatry : the journal of mental science* (1983 Aug)
+- **PMID:6142657** — Propranolol in the treatment of neuroleptic-induced akathisia. *The American journal of psychiatry* (1984 Mar)
+- **PMID:626903** — Relationship between the locomotor hyperactivity induced by A10 lesions and the destruction of the fronto-cortical dopaminergic innervation in the rat. *Brain research* (1978 Feb 10)
+- **PMID:6320006** — Magnesium gates glutamate-activated channels in mouse central neurones. *Nature* (1984 Feb 2-8)
+- **PMID:6415508** — Effect of injections of 6-OHDA into either nucleus accumbens septi or frontal cortex on spontaneous and drug-induced activity. *Neuropharmacology* (1983 Sep)
+- **PMID:6999537** — From motivation to action: functional interface between the limbic system and the motor system. *Progress in neurobiology* (1980)
+- **PMID:7200209** — The mysterious motor function of the basal ganglia: the Robert Wartenberg Lecture. *Neurology* (1982 May)
+- **PMID:7597122** — Extrapyramidal side effects of clozapine and haloperidol. *Psychopharmacology* (1995 Mar)
+- **PMID:7822885** — A retrospective study of risk factors of akathisia in terminally ill patients. *Journal of pain and symptom management* (1994 Oct)
+- **PMID:7862817** — Intravenous benztropine and propranolol challenges in tardive akathisia. *Psychopharmacology* (1993)
+- **PMID:7979885** — Clinical characteristics and predisposing factors in acute drug-induced akathisia. *Archives of general psychiatry* (1994 Dec)
+- **PMID:7990849** — Akathisia in Parkinson's disease. *Movement disorders : official journal of the Movement Disorder Society* (1994 Sep)
+- **PMID:8085504** — Iron status and restless legs syndrome in the elderly. *Age and ageing* (1994 May)
+- **PMID:8100184** — Placebo response in refractory tardive akathisia. *Canadian journal of psychiatry. Revue canadienne de psychiatrie* (1993 May)
+- **PMID:8104097** — Intravenous benztropine and propranolol challenges in acute neuroleptic-induced akathisia. *Clinical neuropharmacology* (1993 Aug)
+- **PMID:8290678** — A controlled comparison of the effects of propranolol, benztropine, and placebo on akathisia: an interim analysis. *Psychopharmacology bulletin* (1993)
+- **PMID:8450998** — Low-dose apomorphine challenge in tardive akathisia. *Neurology* (1993 Mar)
+- **PMID:8474484** — Nocturnal akathisia in Parkinson's disease: treatment with clozapine. *Movement disorders : official journal of the Movement Disorder Society* (1993 Apr)
+- **PMID:8750894** — Dopamine D1 receptor, D2 receptor, proenkephalin A and substance P gene expression in the caudate nucleus of control and schizophrenic tissue: a quantitative cellular in situ hybridisation study. *Brain research. Molecular brain research* (1995 Nov)
+- **PMID:8829716** — Antipsychotic drug-induced dysphoria. *The British journal of psychiatry : the journal of mental science* (1995 Oct)
+- **PMID:8837914** — Abnormal movements in never-medicated Indian patients with schizophrenia. *The British journal of psychiatry : the journal of mental science* (1996 Feb)
+- **PMID:8909330** — Movement disorders associated with the serotonin selective reuptake inhibitors. *The Journal of clinical psychiatry* (1996 Oct)
+- **PMID:9269253** — Clozapine treatment for neuroleptic-induced tardive dyskinesia, parkinsonism, and chronic akathisia in schizophrenic patients. *The Journal of clinical psychiatry* (1997 Jul)
+- **PMID:9316669** — A double-blind comparison of clonazepam and placebo in the treatment of neuroleptic-induced akathisia. *Clinical neuropharmacology* (1994 Jun)
+- **PMID:9405575** — In vivo dopamine metabolism is altered in iron-deficient anemic rats. *The Journal of nutrition* (1997 Dec)
+- **PMID:9777182** — Tardive dyskinesia and serum iron indices. *Biological psychiatry* (1998 Sep 15)
+
+Fulltexts held on disk: see `sources/manifest.json` (main) and `blind/sources/manifest.json` (blind).
+Patent hypothesis nodes: `sources/patents.json` (T5, not evidence). akapath pool:
+`sources/akapath-pool.json` (T5 hypothesis pool, origin-tagged, not evidence).

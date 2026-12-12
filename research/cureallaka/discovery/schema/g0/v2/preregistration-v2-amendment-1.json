@@ -1,0 +1,29 @@
+{
+  "schema": "schema-g0-registration-amendment/v1",
+  "amends": "g0/v2/preregistration-v2.json (commit 37a0b65)",
+  "amendment": 1,
+  "problem": "OpenRouter returned HTTP 200 with an empty message and no usage block for some seat-J2 (anthropic/claude-opus-5.5) calls. swarm/router.mjs passes that through, and panel-v2.mjs treated it as an unparseable verdict (one retry, then CANNOT_DETERMINE), so J2 was effectively absent on those items.",
+  "affected_rows": {
+    "first_pass": {
+      "j2": 118
+    },
+    "repeat_pass": {
+      "j2": 10
+    }
+  },
+  "rule": "panel-v2.mjs --redo-empty: a verdict row is discarded and its item re-judged in full (J1, J2 and, on a split, the arbiter) when any seat final raw answer for that pass had empty content and no usage. The criterion reads transport metadata only, never a verdict. Discarded rows are kept in v2/runs/panel/verdicts-discarded.jsonl; their raw files are renamed *.discarded. Empty transport responses are now retried up to 5 times with back-off before the parser sees them. Genuine parse failures (non-empty but unparseable, 14 J2 answers) keep the registered one-retry rule and are not re-run.",
+  "cap_change": {
+    "from_usd": 15,
+    "to_usd": 20,
+    "reason": "room to re-judge the affected items; G0 total (v1 5.5325 + v2 at most 20) stays inside box A2 40"
+  },
+  "timing": "Written after both v2 passes completed and before any v2 metric, staging or summary table was computed. While checking that the run had started, the issuing session saw the final states of the first 9 rows; no other outcome was read.",
+  "tools_sha256_before": {
+    "tools/panel-v2.mjs": "c4379788c9fb93e37eec41de4000629cb4b5e56a6289a3d107a558d9f1116708",
+    "tools/v2lib.mjs": "ad335848a9ff6e1dac93157a822ac5f2c6d414e3f455272ce85f50dc4305497d"
+  },
+  "tools_sha256_after": {
+    "tools/panel-v2.mjs": "1089aaacd681f2a162e8c4a2a019598f76e52982600d866aa8111a8ca8c30cf4",
+    "tools/v2lib.mjs": "caa9e642824d089452a9418c413602f887f7cf8ae13a6af2940b1a914a4a7f8f"
+  }
+}

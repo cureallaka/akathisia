@@ -1,0 +1,940 @@
+{
+ "patch_version": "1.0",
+ "compound": "SANA",
+ "add_nodes": [
+  {
+   "id": "pn_ckmt1",
+   "label": "Mitochondrial creatine kinase U-type (CKMT1)",
+   "layer": 2,
+   "kind": "kinase",
+   "primary_id": "UniProt:P12532",
+   "xrefs": {
+    "HGNC": "CKMT1A"
+   },
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "moderate",
+   "notes": "SANA binds CKMT1, and CKMT1 knockdown interferes with SANA's effect in vivo. Binding + knockdown reported in the Res Sq 2023 preprint (PMID:37502859); the peer-reviewed Nat Metab paper (PMID:40527924) establishes the creatine-dependent energy-expenditure mechanism that CKMT1 serves. CKMT1 is the proposed direct metabolic target of SANA."
+  },
+  {
+   "id": "pn_ckmt2",
+   "label": "Mitochondrial creatine kinase S-type (CKMT2)",
+   "layer": 2,
+   "kind": "kinase",
+   "primary_id": "UniProt:P17540",
+   "xrefs": {
+    "HGNC": "CKMT2"
+   },
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "SANA binds CKMT2 (Res Sq 2023 preprint, PMID:37502859); no knockdown shown for CKMT2, so support is weaker than for CKMT1."
+  },
+  {
+   "id": "pn_futile_creatine_cycle",
+   "label": "Futile creatine cycle (creatine-dependent substrate cycling)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006601",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "primary",
+   "mechanism_confidence": "moderate",
+   "notes": "Creatine depletion ABOLISHES SANA's action (preprint PMID:37502859), establishing strict creatine dependence. Couples CKMT1/CKMT2 binding to creatine-dependent energy expenditure; operates independently of UCP1 and AMPK (PMID:40527924). GO:0006601 (creatine metabolic process) used as an approximate anchor."
+  },
+  {
+   "id": "pn_sana_safety",
+   "label": "Good safety and tolerability (SANA phase 1A/B)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "moderate",
+   "notes": "Randomized, double-blind, placebo-controlled phase 1A/B (ACTRN12622001519741): single ascending 200-800 mg in healthy lean volunteers; multiple ascending 200-400 mg/day x15 days in volunteers with overweight/obesity. Primary endpoint (safety/tolerability) met: good safety and tolerability (PMID:40527924)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p35",
+   "source": "sana",
+   "target": "pn_ckmt1",
+   "type": "binds",
+   "sign": 1,
+   "quant": {
+    "metric": "binding",
+    "value": "direct binding; CKMT1 knockdown interferes with effect in vivo",
+    "unit": null,
+    "assay": "target-engagement + in vivo knockdown",
+    "species": "mouse"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": null,
+    "note": "creatine depletion abolishes SANA's action, consistent with a creatine-kinase target"
+   },
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "biochemical binding + adipocyte/in vivo knockdown",
+    "citations": [
+     {
+      "id": "PMID:37502859",
+      "title": "A nitroalkene derivative of salicylate alleviates diet-induced obesity by activating creatine metabolism and non-shivering thermogenesis",
+      "year": 2023
+     },
+     {
+      "id": "PMID:40527924",
+      "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.8,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Binding + in vivo knockdown dependence are reported primarily in the preprint; the Nat Metab paper repeats the creatine-dependent mechanism. Proposed direct metabolic target of SANA."
+  },
+  {
+   "id": "p36",
+   "source": "sana",
+   "target": "pn_ckmt2",
+   "type": "binds",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "mouse",
+    "system": "biochemical binding",
+    "citations": [
+     {
+      "id": "PMID:37502859",
+      "title": "A nitroalkene derivative of salicylate alleviates diet-induced obesity by activating creatine metabolism and non-shivering thermogenesis",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Binding only; preprint-only finding, no CKMT2 knockdown reported."
+  },
+  {
+   "id": "p37",
+   "source": "pn_ckmt1",
+   "target": "pn_futile_creatine_cycle",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "mitochondrial creatine kinase phosphotransfer",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "adipose tissue, CKMT1 knockdown in vivo",
+    "citations": [
+     {
+      "id": "PMID:37502859",
+      "title": "A nitroalkene derivative of salicylate alleviates diet-induced obesity by activating creatine metabolism and non-shivering thermogenesis",
+      "year": 2023
+     },
+     {
+      "id": "PMID:40527924",
+      "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "CKMT1 knockdown interferes with SANA's in vivo effect (preprint); creatine dependence confirmed."
+  },
+  {
+   "id": "p38",
+   "source": "pn_futile_creatine_cycle",
+   "target": "increased_ee_thermogenesis",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "thermoneutrality; UCP1- and AMPK-independent",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "creatine-dependent energy expenditure",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "adipose tissue, diet-induced obesity",
+    "citations": [
+     {
+      "id": "PMID:40527924",
+      "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "primary",
+   "salience": 0.7,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Links the futile creatine cycle to energy expenditure; functions at thermoneutrality and independently of UCP1/AMPK."
+  },
+  {
+   "id": "p39",
+   "source": "sana",
+   "target": "pn_sana_safety",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "safety/tolerability",
+    "value": "good safety and tolerability (primary endpoint met)",
+    "unit": null,
+    "assay": "phase 1A/B RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "SAD 200-800 mg (lean); MAD 200-400 mg/day x15 days (overweight/obesity)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "randomized double-blind placebo-controlled phase 1A/B (ACTRN12622001519741)",
+    "citations": [
+     {
+      "id": "PMID:40527924",
+      "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "SANA's own clinical safety evidence; primary endpoint of the phase 1 trial."
+  }
+ ],
+ "revise": [
+  {
+   "target": "compound.name",
+   "field": "name",
+   "from": "SANA / MVD1 (putative 5-(2-nitroethenyl)salicylic acid)",
+   "to": "SANA (MVD1)",
+   "reason": "Identity settled; 'putative' no longer applies. SANA = MVD1 (Eolo Pharma), 2-hydroxy-5-(2-nitroethenyl)benzoic acid.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "compound.primary_id",
+   "field": "primary_id",
+   "from": null,
+   "to": "PubChem:54133300",
+   "reason": "Confirmed PubChem CID 54133300 (CAS 42571-07-3).",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "compound.class",
+   "field": "class",
+   "from": "salicylate / nitroalkene derivative (tentative)",
+   "to": "nitroalkene derivative of salicylate; first-in-class activator of creatine-dependent thermogenesis (CKMT1/CKMT2 binder) and activator of the immunoregulatory cation channel TMEM176B",
+   "reason": "Class now defined by verified mechanisms rather than structural inference.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    },
+    {
+     "id": "PMID:40691833",
+     "title": "Activation of the Immunoregulatory Cation Channel TMEM176B by a Nitroalkene Derivative of Salicylate Prolongs Graft Survival",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "summary",
+   "field": "summary",
+   "from": "(prior summary describing unverified identity / salicylate-scaffold inference)",
+   "to": "SANA (MVD1; 2-hydroxy-5-(2-nitroethenyl)benzoic acid, PubChem CID 54133300, CAS 42571-07-3) is a first-in-class nitroalkene derivative of salicylate that activates creatine-dependent thermogenesis: it binds the mitochondrial creatine kinases CKMT1/CKMT2 and enhances mitochondrial respiration and creatine-dependent energy expenditure in adipose tissue, independently of UCP1 and AMPK, reducing diet-induced obesity, liver steatosis and insulin resistance at doses up to 40-fold lower than salicylate. Separately, SANA activates the immunoregulatory cation channel TMEM176B, inducing HO-1 in conventional dendritic cells and expanding regulatory T cells to prolong allograft survival in rodents. A randomized, double-blind, placebo-controlled phase 1A/B trial (ACTRN12622001519741) found good safety and tolerability with beneficial effects on body weight and glucose within 2 weeks.",
+   "reason": "Rewrite so nothing implies the compound, MVD1 code, Nat Metab paper or trial could not be found, and so the mechanism reflects the primary data.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    },
+    {
+     "id": "PMID:37502859",
+     "title": "A nitroalkene derivative of salicylate alleviates diet-induced obesity by activating creatine metabolism and non-shivering thermogenesis",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "target": "catalog_check.corrections",
+   "field": "corrections",
+   "from": "[{note: 'MVD1 alias unconfirmed; Nat Metab 2025 paper and phase 1 trial not located'}]",
+   "to": [
+    {
+     "item": "identity",
+     "resolution": "Confirmed: SANA = MVD1 (Eolo Pharma), 2-hydroxy-5-(2-nitroethenyl)benzoic acid, PubChem CID 54133300, CAS 42571-07-3"
+    },
+    {
+     "item": "MVD1 code",
+     "resolution": "Confirmed as the Eolo Pharma development code for SANA"
+    },
+    {
+     "item": "Nat Metab 2025 paper",
+     "resolution": "Confirmed: PMID:40527924, Nat Metab 2025;7(8):1550-1569"
+    },
+    {
+     "item": "phase 1 trial",
+     "resolution": "Confirmed: ACTRN12622001519741, reported in PMID:40527924"
+    },
+    {
+     "item": "mechanism",
+     "resolution": "Confirmed: creatine-dependent thermogenesis via CKMT1/CKMT2 binding, UCP1/AMPK-independent; plus TMEM176B activation"
+    }
+   ],
+   "reason": "Remove all 'could not be found' corrections; record the confirmed identity and mechanism.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e31",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": "PMID:23817699",
+     "title": "Salicylate (salsalate) in patients with type 2 diabetes: a randomized trial",
+     "year": 2013
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ],
+   "reason": "e31 (SANA -> weight loss) must cite SANA's own phase 1 trial, not a salsalate trial in which body weight rose. Weight was a secondary/exploratory endpoint, so E2 by design.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e31",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E2",
+   "reason": "Confirmed E2: human benefit on body weight was a secondary/exploratory endpoint of a phase 1 safety trial, not a powered efficacy RCT.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p34",
+   "field": "evidence.grade",
+   "from": "E2",
+   "to": "E2",
+   "reason": "Confirmed E2: human glucose benefit was a secondary/exploratory endpoint of the phase 1A/B trial; citation already SANA-specific (PMID:40527924).",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e2",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "The exemplar_of link (SANA is a salicylate) is structurally true but must not imply SANA acts through salicylate's UCP1/AMPK/uncoupling pharmacology.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e2",
+   "field": "notes",
+   "from": "SANA has a verified salicylate core, but its actual mechanism is TMEM176B activation (PMID:40691833) and creatine-dependent thermogenesis that is explicitly INDEPENDENT of UCP1 and AMPK (PMID:40527924). The salicylate-scaffold AMPK/mitochondrial-uncoupling/IKKβ branches (e4, e6, e7, e20, e26) therefore do NOT represent SANA's mechanism and are retained only as class context.",
+   "to": "STRUCTURAL relationship only: SANA shares a salicylate core but does NOT act through salicylate's mechanism. SANA's effect is creatine-dependent (CKMT1/CKMT2), UCP1- and AMPK-independent (PMID:40527924). The AMPK (e6, e7), protonophoric-uncoupling (e4), UCP1-induction (e20) and IKKβ (e26) branches are salicylate/salsalate class context and are explicitly non-operative for SANA.",
+   "reason": "Make clear the exemplar link does not transfer mechanism.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e4",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Protonophoric uncoupling is salicylate-class only; SANA is UCP1/AMPK-independent and not a protonophore.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e4",
+   "field": "condition.applies_when",
+   "from": "salicylate-class compounds (e.g., salsalate) at clinical concentrations; NOT operative for SANA, whose thermogenesis is UCP1- and AMPK-independent",
+   "to": "salicylate/salsalate class only; NOT operative for SANA (creatine-dependent, UCP1/AMPK-independent thermogenesis, not protonophoric uncoupling)",
+   "reason": "Scope the uncoupling edge explicitly to the class.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e6",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "AMPK activation is a salicylate/salsalate finding; SANA acts independently of AMPK.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e6",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "salicylate/salsalate class only; NOT operative for SANA (AMPK-independent, PMID:40527924)",
+   "reason": "Scope AMPK activation to the class so SANA does not inherit it.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e7",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Downstream AMPK branch is salicylate-class; non-operative for SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e7",
+   "field": "condition.applies_when",
+   "from": null,
+   "to": "salicylate/salsalate class only; NOT operative for SANA (AMPK-independent, PMID:40527924)",
+   "reason": "Scope AMPK-downstream branch to the class.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "UCP1 induction via PKA is salicylate/salsalate-specific; SANA is UCP1-independent.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e20",
+   "field": "condition.applies_when",
+   "from": "salicylate-class compounds (salsalate) via PKA; SANA thermogenesis is UCP1-independent, so this UCP1-induction route is class context only",
+   "to": "salicylate/salsalate class only; NOT operative for SANA (UCP1-independent, PMID:40527924)",
+   "reason": "Scope UCP1 induction to the class.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "ampk",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "AMPK is part of the salicylate-class mechanism; SANA acts independently of AMPK, so the node is class context only.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "ampk",
+   "field": "notes",
+   "from": null,
+   "to": "Salicylate/salsalate target. NOT part of SANA's mechanism: SANA's thermogenesis is explicitly AMPK-independent (PMID:40527924). Retained as class context only.",
+   "reason": "Flag the node as non-operative for SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "ucp1",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "SANA's thermogenesis is UCP1-independent; node is class context only.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "ucp1",
+   "field": "notes",
+   "from": null,
+   "to": "NOT part of SANA's mechanism: SANA acts independently of UCP1 (PMID:40527924); its thermogenesis runs through the futile creatine cycle. Retained as salicylate-class context only.",
+   "reason": "Flag the node as non-operative for SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "pgc1a",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "PGC1α induction belongs to the salicylate/adrenergic thermogenic program, not SANA's demonstrated creatine-dependent, UCP1/AMPK-independent mechanism.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "pgc1a",
+   "field": "notes",
+   "from": null,
+   "to": "Not tested as part of SANA's mechanism; retained as salicylate-class/thermogenic-program context. SANA's demonstrated route is CKMT1/CKMT2-dependent futile creatine cycling (PMID:40527924).",
+   "reason": "Flag as class context.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "imm_uncoupling",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Inner-mitochondrial-membrane protonophoric uncoupling is salicylate-class; SANA is not a protonophore.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "imm_uncoupling",
+   "field": "notes",
+   "from": null,
+   "to": "Salicylate-class protonophoric uncoupling; NOT SANA's mechanism (UCP1/AMPK-independent creatine cycling, PMID:40527924). Class context only.",
+   "reason": "Flag as class context.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "uncoupled_respiration",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Downstream of salicylate protonophoric uncoupling; not SANA's pathway.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "uncoupled_respiration",
+   "field": "notes",
+   "from": null,
+   "to": "Salicylate-class uncoupled respiration; SANA instead enhances coupled mitochondrial respiration feeding creatine-dependent energy expenditure (PMID:40527924). Class context only.",
+   "reason": "Flag as class context.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "uncoupler_hyperthermia",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Hyperthermia from protonophoric uncoupling is a high-dose salicylate toxicology effect; not reported for SANA, whose phase 1 showed good tolerability.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "uncoupler_hyperthermia",
+   "field": "notes",
+   "from": null,
+   "to": "Salicylate-toxicology effect (uncoupling-driven hyperpyrexia); NOT a SANA finding. SANA phase 1A/B reported good safety/tolerability (PMID:40527924). Class context only.",
+   "reason": "Flag as class context, not SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p7",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Tinnitus is a salsalate RCT finding at ~3.5 g/day, not a SANA finding.",
+   "citations": [
+    {
+     "id": null,
+     "title": "Salsalate improves glycaemia in overweight persons with diabetes risk factors of stable statin-treated cardiovascular disease: A 30-month randomized placebo-controlled trial",
+     "year": 2017
+    }
+   ]
+  },
+  {
+   "target": "p7",
+   "field": "notes",
+   "from": "Direct human clinical adverse signal for the scaffold; reversible.",
+   "to": "SALSALATE data (~3.5 g/day), NOT SANA data. SANA's phase 1A/B (200-400 mg/day) reported good tolerability with no such signal described (PMID:40527924). Retained as salicylate-class context only.",
+   "reason": "Mark as salsalate, not SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p20",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Weight GAIN is a salsalate (3.5 g/day) RCT finding; SANA causes weight loss.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p20",
+   "field": "notes",
+   "from": "Salsalate-specific finding (weight gain in T2D, PMID:23817699); does NOT transfer to SANA, which is a distinct compound shown to cause weight LOSS in a phase 1 RCT (PMID:40527924). Retained only as salicylate-class context; the catalog weight-loss claim for SANA is now confirmed.",
+   "to": "SALSALATE data (3.5 g/day, T2D): weight GAIN (PMID:23817699). Does NOT transfer to SANA, which caused weight LOSS in its phase 1A/B RCT (PMID:40527924). Salicylate-class context only.",
+   "reason": "Keep as salsalate context, minor tier.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p21",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Hypoglycemia is a salsalate finding (mainly with sulfonylureas), not a SANA finding.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p21",
+   "field": "notes",
+   "from": "Mild hypoglycemia, mainly in sulfonylurea users.",
+   "to": "SALSALATE data (mild hypoglycemia, mainly in sulfonylurea users); not a SANA finding. SANA phase 1 reported good tolerability (PMID:40527924). Salicylate-class context only.",
+   "reason": "Mark as salsalate, not SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p22",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Reversible albuminuria is a salsalate finding, not a SANA finding.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p22",
+   "field": "notes",
+   "from": "Reversible increase in urinary albumin; eGFR unchanged.",
+   "to": "SALSALATE data (reversible increase in urinary albumin, eGFR unchanged); not a SANA finding. Salicylate-class context only (PMID:40527924 reports good SANA tolerability).",
+   "reason": "Mark as salsalate, not SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e35",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Salicylism is a high-dose salicylate toxicology effect, not reported for SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e35",
+   "field": "notes",
+   "from": null,
+   "to": "SALICYLATE toxicology (salicylism: tinnitus, acid-base disturbance, CNS effects at high systemic exposure); not a SANA finding. SANA phase 1A/B (200-400 mg/day) showed good safety/tolerability (PMID:40527924). Salicylate-class context only.",
+   "reason": "Mark as salicylate toxicology, not SANA.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "e26",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "IKKβ inhibition is a salicylate/salsalate anti-inflammatory mechanism not tested for SANA; keep as inferred class context.",
+   "citations": [
+    {
+     "id": "PMID:40527924",
+     "title": "A Nitroalkene Derivative of Salicylate, SANA, Induces Creatine-Dependent Thermogenesis and Promotes Weight Loss",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p1",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "GABA-A suppression is a salicylate-scaffold inference not tested for SANA.",
+   "citations": [
+    {
+     "id": "PMID:18078964",
+     "title": "The aspirin metabolite salicylate enhances neuronal excitation in rat hippocampal CA1 area through reducing GABAergic inhibition",
+     "year": 2008
+    }
+   ]
+  },
+  {
+   "target": "p9",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "TRPA1 agonism is a nitroalkene-class property not tested for SANA.",
+   "citations": [
+    {
+     "id": "PMID:19171673",
+     "title": "Nitrooleic acid, an endogenous product of nitrative stress, activates nociceptive sensory nerves via the direct activation of TRPA1",
+     "year": 2009
+    }
+   ]
+  },
+  {
+   "target": "p13",
+   "field": "tier",
+   "from": "secondary",
+   "to": "minor",
+   "reason": "Soluble epoxide hydrolase inhibition is a nitroalkene-class property not tested for SANA.",
+   "citations": [
+    {
+     "id": "PMID:35460669",
+     "title": "Allosteric regulation of the soluble epoxide hydrolase by nitro fatty acids: A combined experimental and computational approach",
+     "year": 2022
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Whether the Nat Metab paper (PMID:40527924) itself reports CKMT1/CKMT2 binding",
+   "detail": "Retrieved abstract confirms creatine-dependent energy expenditure and UCP1/AMPK independence but does not, in the abstract, explicitly restate the CKMT1/CKMT2 binding or the CKMT1 knockdown result. Those specific target-engagement findings are stated in the Res Sq 2023 preprint (PMID:37502859); the binding edges (p35/p36) are therefore graded E4 and flagged as preprint-sourced, with the published paper cited for the creatine-dependence mechanism."
+  },
+  {
+   "topic": "SANA-specific testing of salicylate/nitroalkene off-targets (GABA-A, TRPA1, sEH, KEAP1/NRF2, PPARγ, NF-κB, IKKβ)",
+   "detail": "No SANA primary paper tests these targets. All retained as minor, class-level context (edges e26, p1, p9, p13 and the KEAP1/NRF2, PPARγ, NF-κB branches); none demonstrated for SANA."
+  },
+  {
+   "topic": "SANA adverse effects beyond phase 1 tolerability",
+   "detail": "No SANA-specific adverse-effect data beyond the phase 1A/B good-safety report were found; salsalate/salicylate harms (tinnitus, weight gain, hypoglycemia, albuminuria, salicylism) are retained only as minor class context, explicitly labeled not-SANA."
+  }
+ ],
+ "_turn": "t7",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,159 @@
+{
+ "patch_version": "1.0",
+ "compound": "KLOW",
+ "add_nodes": [
+  {
+   "id": "pn_covid_aki",
+   "label": "COVID-19 (SARS-CoV-2)-associated acute kidney injury",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0100096",
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Candidate indication for KP1. Study linked Klotho deficiency to COVID-19-associated AKI and tested KP1 as therapy; preclinical. Mechanistically convergent with the existing ATAD3A/mitochondrial and TGF-β anti-fibrotic/anti-injury branches (p24, e14). Human efficacy not established."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p31",
+   "source": "kp1",
+   "target": "pn_covid_aki",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Klotho-deficient / SARS-CoV-2-associated AKI (preclinical)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/human cells",
+    "system": "COVID-19-associated AKI models; Klotho-deficiency models",
+    "citations": [
+     {
+      "id": "PMID:38239193",
+      "title": "Klotho-derived peptide KP1 ameliorates SARS-CoV-2-associated acute kidney injury",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.45,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "New, genuinely KP1-specific result from the mechanical search. Extends KP1's protective action to COVID-19-associated AKI, where Klotho deficiency is pathogenic. Grade E3 as the design (from excerpt) is cell + animal; could be partly E4. Not human interventional."
+  }
+ ],
+ "revise": [
+  {
+   "target": "p28",
+   "field": "evidence.citations",
+   "from": [
+    {
+     "id": null,
+     "title": "Klotho-derived peptide 1 ameliorates hepatic fibrosis induced by αKlotho deficiency and liver injury",
+     "year": 2025
+    }
+   ],
+   "to": [
+    {
+     "id": "PMID:41608630",
+     "title": "Klotho-derived peptide 1 ameliorates hepatic fibrosis induced by αKlotho deficiency and liver injury",
+     "year": 2026
+    }
+   ],
+   "reason": "The mechanical search confirmed the identifier and corrected year for the hepatic-fibrosis paper I had cited with id null in the previous patch (p28). It is a real, KP1-specific primary study (Int J Biol Sci 2026).",
+   "citations": [
+    {
+     "id": "PMID:41608630",
+     "title": "Klotho-derived peptide 1 ameliorates hepatic fibrosis induced by αKlotho deficiency and liver injury",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Confirmation that 'KLOW'/'Klow' PubMed hits are overwhelmingly a kinetic constant, not a compound",
+   "detail": "7 of 10 returned papers (PMID:7791095, 7910948, 40285365, 35930524, 37581005, 36796104, 41602453, 23643742) use 'Klow'/'kLOW'/'K_low' as a LOW-affinity dissociation/binding constant or a low-oxygen kinetic rate constant (dopamine transporter, D2 agonist N-0923, hemoglobin O2 affinity, NIRS muscle oxidative capacity, ferroelectric thermal ratio, space dosimetry). None refer to a klotho peptide. This reinforces the standing warning that no compound named 'KLOW' exists in the literature."
+  },
+  {
+   "topic": "KP1 human interventional data (re-checked against these papers)",
+   "detail": "Re-verified against the two KP1-relevant papers returned (hepatic fibrosis PMID:41608630; COVID-AKI PMID:38239193). Both are preclinical (cell/animal). The previous patch's searched_not_found entry stating no human interventional trials exist is NOT contradicted and still stands."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:7791095",
+   "used": false,
+   "access": "title_only",
+   "reason": "'KLOW: 292 ± 788 nM' is a LOW-affinity dissociation constant (K_low) for [3H]WIN 35,428/CFT binding to the dopamine transporter — a different compound and an affinity parameter, not the klotho peptide. No transfer."
+  },
+  {
+   "pmid": "PMID:7910948",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'Klow of 79 nM' is the low-affinity-state constant of the D2 agonist N-0923 at the D2 receptor. Different compound; 'Klow' is a binding constant, not KLOW. No transfer."
+  },
+  {
+   "pmid": "PMID:40285365",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'kLOW' is an NIRS-derived muscle O2 rate constant under low oxygenation in swimmers. Unrelated to klotho; coincidental string match."
+  },
+  {
+   "pmid": "PMID:41608630",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine KP1-specific primary study (TGF-β/HSC-driven hepatic fibrosis). Already represented as edge p28 in the prior patch with a null id; used here to confirm the identifier (PMID:41608630) and correct the year to 2026 via revise."
+  },
+  {
+   "pmid": "PMID:38239193",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Genuine KP1-specific primary study: KP1 for SARS-CoV-2-associated AKI with Klotho deficiency as pathogenic driver. Supports a new indication node (pn_covid_aki) and edge p31, graded E3 (cell + animal design)."
+  },
+  {
+   "pmid": "PMID:35930524",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review; 'kLOW' is an NIRS skeletal-muscle oxidative-capacity rate constant. Not primary evidence and not about klotho."
+  },
+  {
+   "pmid": "PMID:37581005",
+   "used": false,
+   "access": "title_only",
+   "reason": "Silicon dosimeter calibration in low-earth orbit; string match on 'low'. Entirely unrelated to klotho."
+  },
+  {
+   "pmid": "PMID:36796104",
+   "used": false,
+   "access": "title_only",
+   "reason": "Materials science: 'khigh/klow' is a thermal-conductivity switching ratio in PMN-PT crystals. Unrelated coincidental match."
+  },
+  {
+   "pmid": "PMID:41602453",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "'kHIGH/kLOW' are NIRS muscle O2 kinetic constants in a masters-athlete case study. Unrelated to klotho."
+  },
+  {
+   "pmid": "PMID:23643742",
+   "used": false,
+   "access": "title_only",
+   "reason": "Review; 'Klow' is a hemoglobin O2-affinity constant. Not primary evidence and not about the klotho peptide."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

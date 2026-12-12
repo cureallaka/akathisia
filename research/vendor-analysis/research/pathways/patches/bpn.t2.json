@@ -1,0 +1,705 @@
+{
+ "patch_version": "1.0",
+ "compound": "BPN14770 (zatolmilast)",
+ "add_nodes": [
+  {
+   "id": "pn_th",
+   "label": "Tyrosine hydroxylase (Ser40 phosphorylation)",
+   "layer": 5,
+   "kind": "enzyme",
+   "primary_id": "UniProt:P07101",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "cAMP/PKA phosphorylates TH-Ser40 at dopaminergic terminals; demonstrated for pan-PDE4 inhibitor rolipram, PDE4 being the relevant terminal isoform. Not directly tested for BPN14770."
+  },
+  {
+   "id": "pn_dopamine",
+   "label": "Dopamine synthesis / turnover (increased)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0042416",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Modeled as a process because the closed kind vocabulary has no 'neurotransmitter' node; represents striatal dopamine synthesis/turnover downstream of TH phosphorylation."
+  },
+  {
+   "id": "pn_gluA1",
+   "label": "AMPAR (GluA1) membrane insertion",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0032281",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "cAMP/PKA-driven GluA1 Ser845 phosphorylation and AMPAR trafficking; a plasticity substrate downstream of PDE4 inhibition."
+  },
+  {
+   "id": "pn_rcps",
+   "label": "Regional cerebral protein synthesis / translation (increased)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006412",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Directly measured with BPN14770 in vivo (L-[1-14C]leucine method): dose-dependent increase in rCPS in WT mice via cAMP-dependent translation; effect blunted in Fmr1-KO."
+  },
+  {
+   "id": "pn_sleep",
+   "label": "Increased sleep duration",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0002360",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "BPN14770 increased sleep duration in both WT and Fmr1-KO mice; potentially therapeutic (FXS sleep is disrupted) but could reflect sedation."
+  },
+  {
+   "id": "pn_hpa",
+   "label": "HPA-axis activation (elevated ACTH/corticosterone)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class endocrine effect: PDE4 inhibitors raise pituitary cAMP and drive ACTH/corticosterone. Context-dependent — PDE4D knockdown instead lowered stress-elevated corticosterone. Not measured for BPN14770."
+  },
+  {
+   "id": "pn_neuroinflam",
+   "label": "Neuroinflammation / microglial TNF-α (reduced)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0150076",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "PDE4 inhibitors broadly suppress microglial TNF-α via cAMP; no BPN14770-specific anti-neuroinflammatory study retrieved."
+  },
+  {
+   "id": "pn_mood",
+   "label": "Anxiety / depression / mood improvement",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "FXS phase 2 showed only numerical (non-significant) trends on ADAMS (all subscales) and ABC irritability. Mechanistically notable that PDE4D-selective inhibitors (unlike PDE4B) do NOT produce antidepressant/anxiolytic effects in rodents, so a robust mood effect is not expected."
+  },
+  {
+   "id": "pn_impulsivity",
+   "label": "Dopaminergic modulation of motor impulsivity",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Class effect: PDE4 inhibition alters premature responding via cortico-striatal dopamine (U-shaped), and modulates direct/indirect pathway output in SNr. Direction depends on baseline dopaminergic tone. Not tested for BPN14770."
+  },
+  {
+   "id": "pn_psych_ae",
+   "label": "Neuropsychiatric adverse effects (depression, anxiety, suicidality) — class",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0000716",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Established dose-dependent class liability of pan-PDE4 roflumilast; NOT observed with BPN14770 in the FXS phase 2 trial (no treatment-related psychiatric AE; no change in suicidal ideation)."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p1",
+   "source": "n_pka",
+   "target": "pn_th",
+   "type": "phosphorylates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dopaminergic terminals",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "striatum in vivo (rolipram)",
+    "citations": [
+     {
+      "id": "PMID:18923023",
+      "title": "Distinct Roles of PDE4 and PDE10A in the Regulation of cAMP/PKA Signaling in the Striatum",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Pan-PDE4 (rolipram) increases TH-Ser40 phosphorylation; BPN14770-specific action inferred, PDE4 being the terminal isoform."
+  },
+  {
+   "id": "p2",
+   "source": "pn_th",
+   "target": "pn_dopamine",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "striatal dopamine synthesis/turnover (rolipram)",
+    "citations": [
+     {
+      "id": "PMID:18923023",
+      "title": "Distinct Roles of PDE4 and PDE10A in the Regulation of cAMP/PKA Signaling in the Striatum",
+      "year": 2008
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class-level; PDE10A inhibition, by contrast, did not change TH/DA turnover."
+  },
+  {
+   "id": "p3",
+   "source": "pn_dopamine",
+   "target": "pn_impulsivity",
+   "type": "causes",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "dopamine-tone dependent",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "5-choice serial reaction time; SNr electrophysiology (roflumilast)",
+    "citations": [
+     {
+      "id": "PMID:29778625",
+      "title": "The Mediating Role of Phosphodiesterase Type 4 in the Dopaminergic Modulation of Motor Impulsivity",
+      "year": 2018
+     },
+     {
+      "id": "PMID:28924693",
+      "title": "Phosphodiesterase 4 Inhibition Affects Both the Direct and Indirect Pathway: An Electrophysiological Study Examining the Tri-Phasic Response in the Substantia Nigra Pars Reticulata",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign 0 because effect is bidirectional (increased premature responding with hyperdopaminergia, decreased with hypodopaminergia). Class effect, not tested for BPN14770."
+  },
+  {
+   "id": "p4",
+   "source": "n_pka",
+   "target": "pn_gluA1",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "neuronal live-cell imaging + computational model",
+    "citations": [
+     {
+      "id": "PMID:23986500",
+      "title": "ERK Regulation of Phosphodiesterase 4 Enhances Dopamine-Stimulated AMPA Receptor Membrane Insertion",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dopamine/ERK-inhibited PDE4 raises cAMP -> PKA -> DARPP-32/GluA1 -> AMPAR membrane insertion; PDE4-class node; BPN14770-specific inferred."
+  },
+  {
+   "id": "p5",
+   "source": "pn_gluA1",
+   "target": "n_ltp",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "rat",
+    "system": "synaptic AMPAR trafficking",
+    "citations": [
+     {
+      "id": "PMID:23986500",
+      "title": "ERK Regulation of Phosphodiesterase 4 Enhances Dopamine-Stimulated AMPA Receptor Membrane Insertion",
+      "year": 2013
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "AMPAR insertion strengthens synaptic transmission, a substrate of LTP."
+  },
+  {
+   "id": "p6",
+   "source": "n_pka",
+   "target": "pn_rcps",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": {
+    "metric": "regional cerebral protein synthesis",
+    "value": "dose-dependent increase",
+    "unit": null,
+    "assay": "L-[1-14C]leucine autoradiography",
+    "species": "mouse"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "wild-type > Fmr1-KO",
+    "route": "oral (dietary)",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "in vivo rCPS, WT and Fmr1-KO",
+    "citations": [
+     {
+      "id": "PMID:34411704",
+      "title": "Effects of Chronic Inhibition of Phosphodiesterase-4D on Behavior and Regional Rates of Cerebral Protein Synthesis in a Mouse Model of Fragile X Syndrome",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Direct BPN14770 study; effect on rCPS more apparent in WT than Fmr1-KO, suggesting genotype difference in cAMP-dependent translational regulation."
+  },
+  {
+   "id": "p7",
+   "source": "pn_rcps",
+   "target": "n_ltp",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: de novo protein synthesis is required for late-phase LTP and memory consolidation; no direct BPN14770 linkage study."
+  },
+  {
+   "id": "p8",
+   "source": "n_camp",
+   "target": "pn_sleep",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": "oral (dietary)",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "sleep-duration analysis, WT and Fmr1-KO",
+    "citations": [
+     {
+      "id": "PMID:34411704",
+      "title": "Effects of Chronic Inhibition of Phosphodiesterase-4D on Behavior and Regional Rates of Cerebral Protein Synthesis in a Mouse Model of Fragile X Syndrome",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Increased sleep duration in both genotypes; genotype-independent effect."
+  },
+  {
+   "id": "p9",
+   "source": "n_camp",
+   "target": "pn_hpa",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "systemic PDE4 inhibition",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "in vivo/in vitro HPA (denbufylline; diazepam-as-PDE4I)",
+    "citations": [
+     {
+      "id": "PMID:8894165",
+      "title": "Stimulation of the Hypothalamo-Pituitary-Adrenal Axis in the Rat by the Type 4 Phosphodiesterase (PDE-4) Inhibitor, Denbufylline",
+      "year": 1996
+     },
+     {
+      "id": "PMID:11498522",
+      "title": "Diazepam Increases the Hypothalamic-Pituitary-Adrenocortical (HPA) Axis Activity by a Cyclic AMP-dependent Mechanism",
+      "year": 2001
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Class endocrine effect acting mainly at the pituitary (ACTH/corticosterone rise, PKA-dependent). Context-dependent: prefrontal PDE4D knockdown instead reduced stress-elevated corticosterone (Wang 2015, Sci Rep). Not measured for BPN14770."
+  },
+  {
+   "id": "p10",
+   "source": "n_camp",
+   "target": "pn_neuroinflam",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: cAMP elevation suppresses microglial TNF-α; anti-inflammatory action is a well-documented pan-PDE4 class property (roflumilast/apremilast). No BPN14770-specific study retrieved."
+  },
+  {
+   "id": "p11",
+   "source": "pn_neuroinflam",
+   "target": "n_survival",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E6",
+    "species": null,
+    "system": "inferred",
+    "citations": [],
+    "inferred": true
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistic basis: reduced microglial TNF-α lowers glutamate excitotoxicity/apoptotic signaling, supporting neuronal survival."
+  },
+  {
+   "id": "p12",
+   "source": "n_camp",
+   "target": "pn_mood",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adult males with FXS",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "FXS phase 2, ADAMS/ABC caregiver scales (numerical trend only)",
+    "citations": [
+     {
+      "id": "PMID:33927413",
+      "title": "Inhibition of Phosphodiesterase-4d in Adults With Fragile X Syndrome: A Randomized, Placebo-Controlled, Phase 2 Clinical Trial",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Trends only (not significant). Rodent data show PDE4D-selective inhibition (D159687) lacks antidepressant/anxiolytic effects that PDE4B inhibition produces, so a robust primary mood effect is not mechanistically expected for BPN14770."
+  },
+  {
+   "id": "p13",
+   "source": "pn_mood",
+   "target": "n_fxs",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "adult males with FXS",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "FXS phase 2 exploratory outcomes",
+    "citations": [
+     {
+      "id": "PMID:33927413",
+      "title": "Inhibition of Phosphodiesterase-4d in Adults With Fragile X Syndrome: A Randomized, Placebo-Controlled, Phase 2 Clinical Trial",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anxiety/irritability component of FXS benefit; exploratory, non-significant trend."
+  },
+  {
+   "id": "p14",
+   "source": "n_class",
+   "target": "pn_psych_ae",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "OR psychiatric AE (roflumilast 500 µg vs placebo)",
+    "value": "2.13",
+    "unit": "odds ratio",
+    "assay": "FDA COPD safety pool",
+    "species": "human"
+   },
+   "selectivity": {
+    "fold": null,
+    "vs": "BPN14770",
+    "note": "Liability tied to pan-PDE4 (incl. PDE4B/monomeric-form) inhibition; BPN14770 state-dependent PDE4D selectivity appears to spare it"
+   },
+   "condition": {
+    "applies_when": "pan-PDE4 inhibition, higher dose",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "Cochrane meta-analysis / FDA safety pool (roflumilast)",
+    "citations": [
+     {
+      "id": null,
+      "title": "Phosphodiesterase-4 inhibitors for chronic obstructive pulmonary disease",
+      "year": 2020
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Depression/anxiety/insomnia and a suicidality signal are class labeled effects of roflumilast; NOT seen with BPN14770 in the FXS phase 2 (no treatment-related psychiatric AE; no change in suicidal ideation)."
+  }
+ ],
+ "revise": [
+  {
+   "target": "e28",
+   "field": "notes",
+   "from": "No GI/emesis adverse effects reported in the 30-patient FXS phase 2 trial.",
+   "to": "Human phase 2 (n=30, 25 mg BID): vomiting was among the most common TEAEs but with no meaningful difference vs placebo and no event judged treatment-related; supports low but nonzero emetic liability.",
+   "reason": "First pass overstated 'no emesis reported'; the trial actually listed vomiting as a common TEAE (balanced with placebo).",
+   "citations": [
+    {
+     "id": "PMID:33927413",
+     "title": "Inhibition of Phosphodiesterase-4d in Adults With Fragile X Syndrome: A Randomized, Placebo-Controlled, Phase 2 Clinical Trial",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "e28",
+   "field": "evidence.citations",
+   "from": "[Zhang 2018 mouse surrogate emesis only]",
+   "to": "[Zhang 2018 mouse surrogate emesis; Berry-Kravis 2021 phase 2 human TEAE data]",
+   "reason": "Add human tolerability evidence to the emesis edge.",
+   "citations": [
+    {
+     "id": "PMID:33927413",
+     "title": "Inhibition of Phosphodiesterase-4d in Adults With Fragile X Syndrome: A Randomized, Placebo-Controlled, Phase 2 Clinical Trial",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "target": "n_ad",
+   "field": "notes",
+   "from": "Preclinical protection against Abeta-induced deficits; clinical program in cognition/AD.",
+   "to": "Preclinical protection against Abeta-induced deficits; BPN14770 also advanced to phase 1 testing in healthy elderly and adults with age-associated memory impairment, positioning it for MCI/AD populations.",
+   "reason": "Add retrieved human early-phase clinical context for the cognition/AD program.",
+   "citations": [
+    {
+     "id": "PMID:28772081",
+     "title": "Investigational Phosphodiesterase Inhibitors in Phase I and Phase II Clinical Trials for Alzheimer's Disease",
+     "year": 2017
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Off-target receptor/enzyme/channel/transporter affinity",
+   "detail": "Searched off-target pharmacology; the primary source reports BPN14770 does NOT inhibit other PDEs (BPS Biosciences panel) or any GPCR, ion channel, or transporter (CEREP panel) at 10 µM — a documented negative rather than an unstudied gap. Only weak PDE4B activity (IC50 ~2124 nM) exists, already in the graph."
+  },
+  {
+   "topic": "BPN14770-specific in-silico docking",
+   "detail": "Searched computational/docking literature; found only general PDE4D docking/3D-QSAR studies of other chemotypes (rolipram, catechol/pyridazine analogs) and the autoinhibited PDE4 crystal structure. BPN14770 binding is characterized experimentally by X-ray crystallography (Gurney 2019, already cited); no compound-specific docking paper retrieved."
+  },
+  {
+   "topic": "Phase 3 zatolmilast results in fragile X syndrome",
+   "detail": "Searched for phase 3 FXS trial outcomes; retrieved DB returned only the phase 2 crossover (NCT03569631) and its secondary analyses (EEG N1, peak alpha frequency, ROC biomarker work). No phase 3 efficacy/safety results (e.g., adolescent/adult or pediatric programs) were retrievable."
+  },
+  {
+   "topic": "BPN14770/zatolmilast in dementia with Lewy bodies or Parkinson disease",
+   "detail": "Searched DLB/PD therapeutic-landscape reviews and trial tables (Lancet Neurology 2020 and 2025, DBS systematic review); PDE9 (E2027) and other PDE programs appear, but BPN14770/zatolmilast is not listed for DLB/PD in the retrieved sources."
+  },
+  {
+   "topic": "Russian / Eastern European (Bulletin of Experimental Biology and Medicine, Advances in Gerontology, Neuroscience and Behavioral Physiology)",
+   "detail": "Searched for expression/synthesis and hormone-level studies including translated Eastern-bloc journals; no BPN14770-specific reports found. This is expected — BPN14770 is a Western clinical-stage synthetic PDE4D NAM, absent from the peptide-bioregulator/geroprotector literature those journals emphasize."
+  },
+  {
+   "topic": "Pharmacovigilance, case reports, and formal toxicology",
+   "detail": "Searched for post-marketing signals, case reports, and tox data; the only adverse-event dataset retrieved is the phase 2 trial (vomiting/URI balanced with placebo; one unrelated SAE of septic olecranon bursitis with reversible transaminase rise). No post-marketing data exist (drug not approved); no case reports or dedicated toxicology retrieved."
+  },
+  {
+   "topic": "Active metabolite / hepatic metabolizing enzymes",
+   "detail": "Searched for metabolite-mediated activity and CYP pathways; no distinct active metabolite or specific metabolizing-enzyme identification for BPN14770 was retrieved, confirming the first-pass decision to omit layer 1."
+  }
+ ],
+ "verdicts": [],
+ "_turn": "t2",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

@@ -1,0 +1,119 @@
+{
+  "registration": "swarm curriculum r4, Pass-A round 2",
+  "brief": "swarm/HANDOFF-2026-10-16.md",
+  "registered_before_any_call": "This file is committed before the first model call; swarm/tools/run-a-r4.mjs --run refuses unless it is committed, unmodified and --check-identical.",
+  "input": {
+    "seeds": "swarm/curriculum/seeds-v2.json",
+    "sha256": "eb21db44410ab4ce082019e0175da4e1fca18101027b9385cefd90483da31a81",
+    "commit": "8539886",
+    "source": "swarm/runs/A/C/records",
+    "tool": "swarm/lib/curriculum.mjs v2 (shape r3a)",
+    "adoption": "seeds-v2.json was emitted by swarm/lib/curriculum.mjs v2 (shape r3a) from the r3 C-on-A records (input commit 8539886) and is adopted as r4's input under the maintainer's 2026-10-14 review delegation, the same basis as ADOPTION.md for r1; the sha256 pin above is the adoption record"
+  },
+  "selection": {
+    "prng": "mulberry32",
+    "seed": 20261016,
+    "n": 80,
+    "slug_cap": 2,
+    "falsified": "one seed from the FALSIFIED-verdict record (the inventory holds 8 FALSIFIED-verdict seeds from 1 record)",
+    "minimums": [],
+    "remainder_strata": null,
+    "realized": {
+      "FALSIFIED": 1,
+      "remainder INSUFFICIENT|critical": 1,
+      "remainder INSUFFICIENT|major": 2,
+      "remainder WEAKENED|critical": 3,
+      "remainder WEAKENED|major": 72,
+      "remainder WEAKENED|minor": 1
+    },
+    "by_verdict_severity": {
+      "FALSIFIED|critical": 1,
+      "INSUFFICIENT|critical": 1,
+      "INSUFFICIENT|major": 2,
+      "WEAKENED|critical": 3,
+      "WEAKENED|major": 72,
+      "WEAKENED|minor": 1
+    },
+    "distinct_slugs": 60,
+    "max_per_slug": 2,
+    "procedure": "One Fisher-Yates shuffle of seeds-v2.json's seeds (file order) driven by mulberry32(seed). Scanning the shuffled order: (1) one seed from the FALSIFIED-verdict record; (2) the minimums, in the order listed; (3) the remainder from remainder_strata. A slug (one r1 A record) is taken at most slug_cap times sheet-wide. The sheet lists the picks in file order. The minimums are the inventory's three largest minority strata, registered here before any call; the remainder draws from WEAKENED|major (744 available) first.",
+    "inventory": "seeds-v2: 876 seeds from 80 r3 C-on-A records over 80 r1 A-record slugs; WEAKENED|major 744, WEAKENED|critical 78, WEAKENED|minor 14, INSUFFICIENT|major 28, INSUFFICIENT|critical 4, FALSIFIED|major 5, FALSIFIED|critical 3; dedupe 0 (no collision across the r3 challenges)."
+  },
+  "sheet": {
+    "json": "swarm/curriculum/sheet-r4.json",
+    "json_sha256": "d048912e1d22493039d546c1090dbda8c227ba8ac7d46ead6bb01e685c2e4d95",
+    "md": "swarm/curriculum/sheet-r4.md",
+    "md_sha256": "dfea9d981bb7aa644f24cf9dd7a0d6a300c85d97702a42bb9c1df2a589cd1222",
+    "n": 80
+  },
+  "model": {
+    "tier": "cheap (TIER_CHEAP)",
+    "model": "z-ai/glm-5.3-flash",
+    "max_tokens": 16384,
+    "temperature": 0.6,
+    "reasoning": {
+      "effort": "low"
+    },
+    "seed": 20261016,
+    "usage_accounting": "OpenRouter usage.include = true; each call's billed usage.cost is the cost of record",
+    "pilot_rule": "Before the round, the first 3 sheet seeds run as a pilot under these settings (records kept under swarm/runs/A/r4/pilot/). If at least 2 of the 3 end with empty or unparseable content after their one retry, the whole round runs on deepseek/deepseek-v4.1-flash instead, with the identical prompt. Otherwise it runs on z-ai/glm-5.3-flash. Pilot calls count toward the cap. The cheap tier completed 83/83 Pass-A calls in r2 with zero content-filter hits.",
+    "fallback_model": "deepseek/deepseek-v4.1-flash"
+  },
+  "prompt": {
+    "builder": "swarm/passes/expand-r4.mjs buildMessages(seed)",
+    "hardenings": [
+      "r1's recorded review hardening (review-notes-r1.json): every mechanism's incompatible_with lists at least one other mechanism id, and kills is mandatory and never empty - both now stated in the instructions (expand.mjs itself stays byte-identical: the r1 registration pins its prompt)",
+      "the origin line says 'attacking the mechanisms drafted for the seed' because r4's seeds originate in C-on-A records, not pathway reviews",
+      "falsify-a.mjs carries r3's recorded challenge-schema hardening (exactly the seven keys) for the NEXT Pass-C round; it does not affect this Pass-A round"
+    ],
+    "contract": "agents/roles/scientist.md",
+    "contract_sha256": "76f6e126f65dc54e0459e7b748e781cedc1f2ba359e7abf2564dc8e61e512071",
+    "system_prompt_sha256": "0445d0c55e9eee29b12fec59eff6c90b67b5c59e5403931fb12bd0b27f783355",
+    "messages_sha256": "99f22b5ad7bc49386db2b4f51afdeff1821fff4feb930f533bea33b027975bcc",
+    "user_message": "the seed's experiment_needed verbatim as OPEN QUESTION, then an ORIGIN line (slug, verdict, severity) labelled context only, not a thesis to defend (P6)",
+    "phrase_checks": {
+      "find_evidence_outside_contract": 0
+    }
+  },
+  "run": {
+    "concurrency": "5 (at most 10)",
+    "retry": "one retry per seed, only on a transport error, empty content, or content with no parseable JSON object. No retry on a schema or compliance shortfall: that is a recorded finding, not a re-draw.",
+    "cap_stop": "Before each call the runner projects billed spend + (calls in flight + 1) x a per-call bound; it stops launching, finishes the calls in flight and checkpoints when the projection crosses $20.",
+    "checkpoint": "swarm/runs/A/r4/checkpoint.json (pilot: swarm/runs/A/r4/pilot/checkpoint.json); --run resumes from it",
+    "router_ledger": "router.mjs's own ledger lands at swarm/runs/A/router/swarm/ledger.json (estimate only; brief C2)"
+  },
+  "cost": {
+    "pricing_source": "router.mjs TIERS.cheap table (maintainer ruling 2026-10-02), an estimate. The September run found a router table 6x low for another model, so the round meters billed cost.",
+    "price_per_mtok_usd": {
+      "input": 0.15,
+      "output": 0.5
+    },
+    "basis": "input tokens from the 80 actual prompts (characters / 4 central, / 3 worst); output 6,000 tokens per call central (reasoning plus content, an assumption), the 16,384 max_tokens ceiling worst; worst also assumes every seed needs its retry. r2 basis: 83 cheap-tier calls billed $0.0639 (RUN-REPORT-r1.md).",
+    "prompt_chars": {
+      "min": 7205,
+      "max": 7510,
+      "total": 585432
+    },
+    "per_seed_usd": {
+      "central_max": 0.003282,
+      "worst_max": 0.017135
+    },
+    "total_usd": {
+      "central": 0.261958,
+      "worst": 1.369271
+    },
+    "cap_usd": 20,
+    "shrink_rule": "N shrinks if the central total exceeds $10",
+    "shrink_triggered": false
+  },
+  "success_criteria": {
+    "a": "Every record carries at least 2 mutually incompatible mechanisms (outcome COMPETING_MECHANISMS, >= 2 mechanisms, each naming at least one other listed mechanism in incompatible_with), or the contract's valid outcome ADEQUATELY_EXPLAINED_NO_COMPETITOR with a non-empty reason.",
+    "b": "Every mechanism has non-empty statement, explains, fails_to_explain and kills, and a level from: receptor-level, circuit-level, compensatory/homeostatic, network-timing, non-neural. The hardened prompt states both requirements; a shortfall remains a recorded finding, never a re-draw.",
+    "c": "Zero mechanism statements match /\\bclearly\\b|\\bstrongly suggests\\b|\\bwell[- ]established\\b/i.",
+    "d": "Billed spend for the round, pilot included, is at most $20.",
+    "judged": "In T4, as pass/fail compliance facts over all records (swarm/passes/expand-r4.mjs compliance()); a record that failed after its retry counts as failing (a) and (b). Not scores. A criterion that fails is a recorded finding, never a hidden repair."
+  },
+  "kill_condition_rule": "Every mechanism's kills field states the observation that would kill it (scientist.md: mandatory; Gate 0 enforces it on graph nodes).",
+  "no_self_grading": "T4 checks compliance only. Nothing is ranked, rated, deleted or rewritten; verdicts on substance come only from a later Pass C by a different role and model.",
+  "out_of_scope": "Pass B/C on the r4 records is a later brief with its own preregistration and cap."
+}

@@ -1,0 +1,33 @@
+{
+  "job": "lit-index",
+  "started_at_utc": "2026-09-19T03:46:19Z",
+  "ended_at_utc": "2026-09-19T06:01:25Z",
+  "akagrid_commit": "b9f001c0f3a5a61fdbf2612c8c45d30a77049450",
+  "budget_usd": 5.0,
+  "prices_verified": "2026-09-18",
+  "status": "error",
+  "platform": "modal",
+  "gpu": "L4",
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "sentence_transformers": "5.2.3",
+  "lane": "O (open data)",
+  "inputs": {
+    "corpus": "out/lit/pubmed-2026-09-18/corpus.jsonl",
+    "n_docs": 17003,
+    "gold": "out/lit/pubmed-2026-09-18/gold.json",
+    "queries": null,
+    "n_queries": 116,
+    "index": "pubmed-2026-09-18_Qwen3-Embedding-0.6B",
+    "k": 50
+  },
+  "params": {
+    "task_instruction": "Given a scientific claim about the mechanism, cause, or treatment of akathisia, retrieve the PubMed abstract that supports, tests, or contradicts it",
+    "max_seq_length": 1024,
+    "normalized": true
+  },
+  "cost_estimate_usd": 0.201,
+  "notes": "build_index (if --corpus) then search; eval locally with eval_recall.py",
+  "cost_actual_usd": 0.0,
+  "error": "container import failed: IndexError from module-level Path(__file__).resolve().parents[2] (/root/embed_index.py has no third parent); no GPU container ran",
+  "postmortem_2026-09-19": "Image build succeeded (cached for the retry). Fixed by computing the repo root lazily in a local-only helper in both Modal jobs. The local entrypoint's except block did not finalize this record, so RunRecord.finish was applied by hand; see the second postmortem line if the escape path is identified."
+}

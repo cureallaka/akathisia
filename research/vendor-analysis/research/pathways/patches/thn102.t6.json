@@ -1,0 +1,540 @@
+{
+ "patch_version": "1.0",
+ "add_nodes": [
+  {
+   "id": "pn_narcolepsy",
+   "label": "Narcolepsy / excessive daytime sleepiness (approved indication)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0011405",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "Core labeled modafinil indication; ESS reduction ~-6.9 in the pitolisant comparator RCT and improved fatigue/mood/QOL in dedicated narcolepsy RCT."
+  },
+  {
+   "id": "pn_microglia",
+   "label": "Microglia (activation state)",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "CL:0000129",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Modafinil suppresses sleep-deprivation-induced microglial activation (distinct from flecainide Iba1 reduction in pn_bbb_endothelium)."
+  },
+  {
+   "id": "pn_neuroinflammation",
+   "label": "Neuroinflammation (SD-induced)",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0150076",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Microglia-driven neuroinflammatory response in sleep deprivation; reduced by modafinil."
+  },
+  {
+   "id": "pn_anxiety_behavior",
+   "label": "Anxiety-like behavior (animal, context-dependent)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Context-dependent: anxiogenic on acute naive exposure (p52) but anxiolytic in sleep-deprivation/neuroinflammation and in drug-withdrawal models."
+  },
+  {
+   "id": "pn_addiction_broad",
+   "label": "Substance use disorder (amphetamine/nicotine; investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0002491",
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Animal evidence for reduced amphetamine preference and nicotine taking/seeking; complements human cocaine-use-disorder indication (pn_cocaine_ud)."
+  },
+  {
+   "id": "pn_overdose_tox",
+   "label": "Supratherapeutic exposure (tachycardia, agitation, insomnia, anxiety)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "medium",
+   "notes": "Poison-center retrospective: supratherapeutic modafinil generally benign, dominated by tachycardia, agitation, insomnia; not seen at THN102 clinical doses."
+  },
+  {
+   "id": "pn_icu",
+   "label": "ICU wakefulness / participation (investigational, observational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "verified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Small uncontrolled ICU case series; weak evidence only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p71",
+   "source": "modafinil",
+   "target": "pn_depression_aug",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "unipolar partial responders with hypersomnia",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label pilot augmentation study",
+    "citations": [
+     {
+      "id": "PMID:16208839",
+      "title": "Modafinil augmentation in depressed patients with partial response to antidepressants: a pilot study on self-reported symptoms covered by the Major Depression Inventory (MDI) and the Symptom Checklist (SCL-92)",
+      "year": 2005
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Uncontrolled pilot (E2 ceiling); supports the unipolar arm underlying meta-analysis edge p36."
+  },
+  {
+   "id": "p72",
+   "source": "modafinil",
+   "target": "pn_microglia",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sleep deprivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SD model, immunohistochemistry/behavior",
+    "citations": [
+     {
+      "id": "PMID:29599709",
+      "title": "Caffeine and Modafinil Ameliorate the Neuroinflammation and Anxious Behavior in Rats during Sleep Deprivation by Inhibiting the Microglia Activation",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Co-tested caffeine excluded as a separate compound; modafinil arm reported independently."
+  },
+  {
+   "id": "p73",
+   "source": "pn_microglia",
+   "target": "pn_neuroinflammation",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SD model",
+    "citations": [
+     {
+      "id": "PMID:29599709",
+      "title": "Caffeine and Modafinil Ameliorate the Neuroinflammation and Anxious Behavior in Rats during Sleep Deprivation by Inhibiting the Microglia Activation",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Microglial activation drives the SD neuroinflammatory response; modafinil's inhibition (p72) reduces it."
+  },
+  {
+   "id": "p74",
+   "source": "pn_neuroinflammation",
+   "target": "pn_anxiety_behavior",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "sleep deprivation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "SD model, anxiety assays",
+    "citations": [
+     {
+      "id": "PMID:29599709",
+      "title": "Caffeine and Modafinil Ameliorate the Neuroinflammation and Anxious Behavior in Rats during Sleep Deprivation by Inhibiting the Microglia Activation",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anti-neuroinflammatory route makes modafinil ANXIOLYTIC in SD, opposite to acute anxiogenic effect (p52) and the human anxiety AE (p26); contexts are disjoint (SD/neuroinflammation vs naive acute/clinical)."
+  },
+  {
+   "id": "p75",
+   "source": "modafinil",
+   "target": "pn_reward",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "reward anticipation, healthy humans",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "DAT inhibition / dopaminergic transmission",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "fMRI monetary incentive task (NAc BOLD)",
+    "citations": [
+     {
+      "id": "PMID:24682502",
+      "title": "Modafinil augments brain activation associated with reward anticipation in the nucleus accumbens",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human mechanistic support for the mesolimbic reward edge (p9), relevant to motivation and abuse liability."
+  },
+  {
+   "id": "p76",
+   "source": "modafinil",
+   "target": "pn_addiction_broad",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "amphetamine preference / withdrawal, young rats",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "dopaminergic targets in VTA and striatum",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "conditioned place preference + withdrawal anxiety",
+    "citations": [
+     {
+      "id": "PMID:30664970",
+      "title": "Modafinil reduces amphetamine preference and prevents anxiety-like symptoms during drug withdrawal in young rats: Involvement of dopaminergic targets in VTA and striatum",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Also prevents withdrawal anxiety-like behavior (another anxiolytic context, consistent with p74)."
+  },
+  {
+   "id": "p77",
+   "source": "modafinil",
+   "target": "pn_addiction_broad",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "nicotine taking/seeking, alcohol-preferring rats",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "nicotine self-administration/reinstatement",
+    "citations": [
+     {
+      "id": "PMID:25613829",
+      "title": "R-modafinil attenuates nicotine-taking and nicotine-seeking behavior in alcohol-preferring rats",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Tested with R-modafinil (armodafinil), the R-enantiomer of the modafinil racemate present in THN102; counted as a named active species."
+  },
+  {
+   "id": "p78",
+   "source": "wakefulness",
+   "target": "pn_narcolepsy",
+   "type": "treats",
+   "sign": 1,
+   "quant": {
+    "metric": "ESS reduction",
+    "value": -6.9,
+    "unit": "points (vs -3.4 placebo)",
+    "assay": "double-blind RCT",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "narcolepsy with EDS",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "double-blind randomized trials",
+    "citations": [
+     {
+      "id": "PMID:24107292",
+      "title": "Pitolisant versus placebo or modafinil in patients with narcolepsy: a double-blind, randomised trial",
+      "year": 2013
+     },
+     {
+      "id": "PMID:14647965",
+      "title": "Effect of modafinil on fatigue, mood, and health-related quality of life in patients with narcolepsy",
+      "year": 2004
+     }
+    ]
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Defining labeled indication; also improves fatigue/mood/QOL in narcolepsy."
+  },
+  {
+   "id": "p79",
+   "source": "modafinil",
+   "target": "pn_overdose_tox",
+   "type": "causes",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "supratherapeutic ingestion",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "retrospective poison-center review",
+    "citations": [
+     {
+      "id": "PMID:20358418",
+      "title": "A retrospective review of supratherapeutic modafinil exposures",
+      "year": 2010
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Overdose course generally mild; tachycardia/agitation/insomnia predominate."
+  },
+  {
+   "id": "p80",
+   "source": "wakefulness",
+   "target": "pn_icu",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "critically ill, daytime wakefulness",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "small uncontrolled ICU case series",
+    "citations": [
+     {
+      "id": "PMID:25716122",
+      "title": "The Use of Modafinil in the Intensive Care Unit",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Weak observational evidence only."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Direct THN102 (modafinil+flecainide) combination data in this batch",
+   "detail": "None of the 12 papers tested the combination; all are single-agent modafinil/R-modafinil or off-topic. No combination-specific edge derivable."
+  },
+  {
+   "topic": "Flecainide primary CNS/connexin evidence in this batch",
+   "detail": "No flecainide paper present in this list; prior flecainide-connexin-affinity negative stands uncontradicted."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:16208839",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Uncontrolled human augmentation pilot, graded E2 (small uncontrolled ceiling); supports unipolar depression augmentation (p71)."
+  },
+  {
+   "pmid": "PMID:29599709",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat E3; modafinil arm inhibits microglial activation → less neuroinflammation → anxiolytic in SD (p72-p74); reconciles context-dependent anxiety direction."
+  },
+  {
+   "pmid": "PMID:24107292",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Double-blind RCT E1; modafinil ESS -6.9 vs -3.4 placebo supports narcolepsy/EDS indication (p78). Pitolisant excluded as separate compound."
+  },
+  {
+   "pmid": "PMID:24682502",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Human fMRI mechanistic E2; NAc reward-anticipation augmentation supports mesolimbic reward edge (p75)."
+  },
+  {
+   "pmid": "PMID:20053252",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Prevalence/usage survey of residents, not a controlled exposure study; side-effect reporting too uncontrolled to support a mechanistic or AE edge."
+  },
+  {
+   "pmid": "PMID:30664970",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rat E3; reduced amphetamine preference and prevented withdrawal anxiety via VTA/striatal dopaminergic targets (p76)."
+  },
+  {
+   "pmid": "PMID:14647965",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Narcolepsy RCT E1; fatigue/mood/QOL improvement supports narcolepsy indication (added as second citation to p78)."
+  },
+  {
+   "pmid": "PMID:38467484",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review article; not primary evidence. Restates known DAT mechanism already in graph (e6)."
+  },
+  {
+   "pmid": "PMID:20358418",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Retrospective toxicology review, graded E2; supports supratherapeutic-exposure adverse profile (p79)."
+  },
+  {
+   "pmid": "PMID:25716122",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Small uncontrolled ICU case series, E2; weak support for ICU wakefulness use (p80), tiered minor."
+  },
+  {
+   "pmid": "PMID:25613829",
+   "used": true,
+   "access": "title_only",
+   "reason": "Rat E3 with R-modafinil (armodafinil), a named active enantiomer of the modafinil racemate; supports anti-addiction (nicotine) edge (p77)."
+  },
+  {
+   "pmid": "PMID:26469939",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Study of IL-1β-induced locomotor suppression as a fatigue method; does not test modafinil or flecainide — off-topic, results do not transfer."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

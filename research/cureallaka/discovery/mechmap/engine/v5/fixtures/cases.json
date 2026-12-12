@@ -1,0 +1,43 @@
+{
+ "_comment": "SYNTHETIC graphs for engine v5's self-test (HANDOFF-2026-10-08e T1). Every id is invented (T-*), except the real D2 (uniprot:P14416) and the marker gene FOS (uniprot:P01100), which the bridge rules name. Statement fields as engine v2's selftest record(): s, r, o, route (UCA traverse; CHEMBL traverse; SIGNOR and R2 GATED in pass 1; R3 cleared), ctx (region), cell (cell population), state, rev; plus `flag` and `flag_at` (where the SUFFICIENCY or NECESSITY flag is written: flags, labels.flags, derivation.flags or derivation.readout_relation).",
+ "v5_bare": {
+  "_case": "F4: a drug raises c-Fos in a population (marker bridge to the population's activity); the bare population CONTRIBUTES_TO two constructs, once in a region context, once with none; a bare region as object and subject; a bare-to-bare EXCITES off every path.",
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}, "M2": {"construct": "construct:T-K2"}, "M3": {"construct": "construct:T-K3"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-b5-00", "s": "chembl:T-H", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-b5-01", "s": "chembl:T-H", "r": "INCREASES_AMOUNT", "o": "var:uniprot:P01100|CL:T-IMSN|expression", "route": "R3", "cell": "CL:T-IMSN"},
+   {"id": "S-b5-02", "s": "CL:T-IMSN", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "ctx": "UBERON:T-NAC"},
+   {"id": "S-b5-03", "s": "CL:T-IMSN", "r": "CONTRIBUTES_TO", "o": "construct:T-K2", "route": "R3"},
+   {"id": "S-b5-04", "s": "uniprot:P14416", "r": "INHIBITS", "o": "UBERON:T-GP", "route": "UCA"},
+   {"id": "S-b5-05", "s": "UBERON:T-GP", "r": "CONTRIBUTES_TO", "o": "construct:T-K3", "route": "UCA"},
+   {"id": "S-b5-06", "s": "CL:T-A", "r": "EXCITES", "o": "CL:T-IMSN", "route": "UCA"}
+  ]
+ },
+ "v5_region": {
+  "_case": "A population's activity and firing rate measured in a region read as the population's activity, the region kept as context; the AMOUNT_TO_ENTITY binding takes a population placed in the bound region, never one placed elsewhere; EXPRESSED_IN and FORMS_COMPLEX stay context.",
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-r5-00", "s": "chembl:T-P", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-r5-01", "s": "uniprot:P14416", "r": "INHIBITS", "o": "var:CL:T-MSN|UBERON:T-STR|firing_rate", "route": "UCA"},
+   {"id": "S-r5-02", "s": "var:CL:T-MSN|CL:T-MSN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "UCA", "cell": "CL:T-MSN"},
+   {"id": "S-r5-03", "s": "chembl:T-Q", "r": "INCREASES_AMOUNT", "o": "var:uniprot:T-R|UBERON:T-STR|density", "route": "R3", "ctx": "UBERON:T-STR"},
+   {"id": "S-r5-04", "s": "uniprot:T-R", "r": "INHIBITS", "o": "var:CL:T-MSN|UBERON:T-STR|activity", "route": "UCA", "ctx": "UBERON:T-STR"},
+   {"id": "S-r5-05", "s": "uniprot:T-R", "r": "INHIBITS", "o": "var:CL:T-MSN|UBERON:T-OTHER|activity", "route": "UCA"},
+   {"id": "S-r5-06", "s": "uniprot:T-R", "r": "EXPRESSED_IN", "o": "CL:T-MSN", "route": "R3"},
+   {"id": "S-r5-07", "s": "uniprot:T-R", "r": "FORMS_COMPLEX", "o": "uniprot:T-S", "route": "UCA"},
+   {"id": "S-r5-08", "s": "uniprot:T-R", "r": "EXPRESSED_IN", "o": "UBERON:T-STR", "route": "UCA"}
+  ]
+ },
+ "v5_sn": {
+  "_case": "SUFFICIENCY and NECESSITY flags carried onto paths, wherever the store writes them; a flagged and an unflagged statement in parallel on one step.",
+  "bridge": {"c_terms": [{"c_term": "c:T-TERM", "mappings": {"M1": {"construct": "construct:T-K"}, "M2": {"construct": "construct:T-K2"}, "M3": {"construct": "construct:T-K3"}}}], "separability_endpoints": []},
+  "statements": [
+   {"id": "S-s5-00", "s": "chembl:T-S", "r": "ANTAGONIZES", "o": "uniprot:P14416", "route": "CHEMBL"},
+   {"id": "S-s5-01", "s": "uniprot:P14416", "r": "INHIBITS", "o": "var:CL:T-MSN|CL:T-MSN|activity", "route": "UCA", "cell": "CL:T-MSN"},
+   {"id": "S-s5-02", "s": "var:CL:T-MSN|CL:T-MSN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "R3", "flag": "SUFFICIENCY", "flag_at": "derivation.flags"},
+   {"id": "S-s5-03", "s": "var:CL:T-MSN|CL:T-MSN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K", "route": "UCA"},
+   {"id": "S-s5-04", "s": "CL:T-MSN", "r": "CONTRIBUTES_TO", "o": "construct:T-K2", "route": "R3", "flag": "NECESSITY", "flag_at": "labels.flags"},
+   {"id": "S-s5-05", "s": "var:CL:T-MSN|CL:T-MSN|activity", "r": "CONTRIBUTES_TO", "o": "construct:T-K3", "route": "R3", "flag": "SUFFICIENCY", "flag_at": "derivation.readout_relation"}
+  ]
+ }
+}

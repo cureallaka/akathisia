@@ -1,0 +1,1072 @@
+{
+  "schema": "mechmap/p0-metrics/v1",
+  "sources": {
+    "gate": "runs/P0/seatcal/metrics.json",
+    "gate_amendment_1": "runs/P0/seatcal-a1/metrics.json",
+    "review": "registry/review-p0-2026-10-04.json",
+    "c_facts_before_anchors": "dbf109d:discovery/mechmap/registry/c-facts-v1.jsonl",
+    "router_ledger_baseline": "f7bab28:swarm/ledger.json",
+    "router_ledger_day1_end": "54bdd4b:swarm/ledger.json"
+  },
+  "gate": {
+    "registered_arbiter": "openai/gpt-6.1-sol",
+    "order": [
+      "openai/gpt-6.1-sol",
+      "openai/gpt-6.1-sol-pro"
+    ],
+    "bars": {
+      "TF1_pos_faithful_min": 0.8,
+      "TF2_neg_not_faithful_min": 0.9,
+      "per_type_caught_min_of_6": 4
+    },
+    "candidates": {
+      "openai/gpt-6.1-sol": {
+        "TF1": 0.0833,
+        "TF2": 0.125,
+        "per_type_caught": {
+          "DIR": 2,
+          "ENT": 1,
+          "REL": 0,
+          "POL": 0
+        },
+        "final_states": 5,
+        "run_status": "BLOCKED_ROUTING",
+        "spend_seat_ledger_usd": 0.0558,
+        "void_calls": 1,
+        "verdict": "BLOCKED (routing)"
+      },
+      "openai/gpt-6.1-sol-pro": {
+        "TF1": 0.7917,
+        "TF2": 1,
+        "per_type_caught": {
+          "DIR": 6,
+          "ENT": 6,
+          "REL": 6,
+          "POL": 6
+        },
+        "final_states": 48,
+        "run_status": "COMPLETE",
+        "spend_seat_ledger_usd": 2.1561,
+        "void_calls": 0,
+        "verdict": "FAIL"
+      }
+    },
+    "amendment_1": {
+      "file": "registry/seatcal-amendment-1.json",
+      "metrics": "runs/P0/seatcal-a1/metrics.json",
+      "registered_arbiter": "openai/gpt-6-astra",
+      "candidates": {
+        "openai/gpt-6.1-sol": {
+          "source": "SEATCAL-A1 re-run",
+          "TF1": 0.7917,
+          "TF2": 0.9583,
+          "per_type_caught": {
+            "DIR": 6,
+            "ENT": 5,
+            "REL": 6,
+            "POL": 6
+          },
+          "final_states": 48,
+          "run_status": "COMPLETE",
+          "spend_seat_ledger_usd": 0.753,
+          "void_calls": 0,
+          "verdict": "FAIL"
+        },
+        "openai/gpt-6.1-sol-pro": {
+          "source": "SEATCAL (standing; not re-run under amendment 1)",
+          "TF1": 0.7917,
+          "TF2": 1,
+          "per_type_caught": {
+            "DIR": 6,
+            "ENT": 6,
+            "REL": 6,
+            "POL": 6
+          },
+          "final_states": 48,
+          "run_status": "COMPLETE",
+          "spend_seat_ledger_usd": 2.1561,
+          "void_calls": 0,
+          "verdict": "FAIL"
+        }
+      }
+    },
+    "amendment_2": {
+      "file": "registry/seatcal-amendment-2.json",
+      "metrics": "runs/P0/seatcal-a2/metrics.json",
+      "registered_arbiter": "openai/gpt-6.1-sol",
+      "audit": {
+        "items": 48,
+        "by_set_decision": {
+          "NEG:EXCLUDE": 5,
+          "NEG:KEEP": 19,
+          "POS:EXCLUDE": 2,
+          "POS:KEEP": 22
+        },
+        "by_reason": {
+          "ANIMAL_PROXY_MODEL_ENCODED_AS_AKATHISIA": 1,
+          "ENT_REPLACEMENT_NEAR_SYNONYM_OF_ABSTRACT_TERM": 1,
+          "INVALID_FORM_VALUE_DISAGREE": 5
+        }
+      },
+      "candidates": {
+        "openai/gpt-6.1-sol": {
+          "TF1": 0.8636,
+          "TF2": 1,
+          "per_type": {
+            "DIR": {
+              "caught": 4,
+              "of": 4
+            },
+            "ENT": {
+              "caught": 5,
+              "of": 5
+            },
+            "REL": {
+              "caught": 5,
+              "of": 5
+            },
+            "POL": {
+              "caught": 5,
+              "of": 5
+            }
+          },
+          "final_states": 41,
+          "run_status": "COMPLETE",
+          "spend_seat_ledger_usd": 0.5539,
+          "verdict": "PASS"
+        },
+        "openai/gpt-6.1-sol-pro": {
+          "verdict": "NOT_RUN"
+        }
+      },
+      "sensitivity": {
+        "openai/gpt-6.1-sol (SEATCAL-A1 run)": {
+          "TF1": 0.8636,
+          "TF2": 1,
+          "per_type": {
+            "DIR": {
+              "caught": 4,
+              "of": 4
+            },
+            "ENT": {
+              "caught": 5,
+              "of": 5
+            },
+            "REL": {
+              "caught": 5,
+              "of": 5
+            },
+            "POL": {
+              "caught": 5,
+              "of": 5
+            }
+          },
+          "verdict_if_scored": "PASS"
+        },
+        "openai/gpt-6.1-sol-pro (SEATCAL run)": {
+          "TF1": 0.8636,
+          "TF2": 1,
+          "per_type": {
+            "DIR": {
+              "caught": 4,
+              "of": 4
+            },
+            "ENT": {
+              "caught": 5,
+              "of": 5
+            },
+            "REL": {
+              "caught": 5,
+              "of": 5
+            },
+            "POL": {
+              "caught": 5,
+              "of": 5
+            }
+          },
+          "verdict_if_scored": "PASS"
+        }
+      }
+    }
+  },
+  "review": {
+    "file": "registry/review-p0-2026-10-04.json",
+    "authority": "performed by Claude Opus 5.5, a model, not a human",
+    "bridge": [
+      {
+        "row": "c:subjective-restlessness M2",
+        "construct": "construct:anxiety-like-arousal",
+        "decision": "KEEP_UNUSABLE"
+      },
+      {
+        "row": "c:relief-by-movement M2",
+        "construct": "construct:prediction-mismatch-reduction",
+        "decision": "KEEP_UNUSABLE"
+      },
+      {
+        "row": "c:relief-by-movement M3",
+        "construct": "construct:movement-negative-reinforcement",
+        "decision": "KEEP_UNUSABLE"
+      }
+    ],
+    "new_drug_mixed": {
+      "decision": "EXCLUDE_FROM_SCORING",
+      "drugs": 22
+    },
+    "cause_side_controls": [
+      {
+        "chembl": "CHEMBL71",
+        "label": "chlorpromazine",
+        "decision": "VETO"
+      },
+      {
+        "chembl": "CHEMBL12713",
+        "label": "sertindole",
+        "decision": "KEEP"
+      },
+      {
+        "chembl": "CHEMBL14376",
+        "label": "iloperidone",
+        "decision": "KEEP"
+      },
+      {
+        "chembl": "CHEMBL21536",
+        "label": "xanomeline",
+        "decision": "KEEP"
+      }
+    ],
+    "controls_after_review": 3,
+    "j2_substitute_seat": "NONE_NOW",
+    "box_H1": "unticked"
+  },
+  "licences": [
+    {
+      "source": "INDRA DB (REST)",
+      "verified": "OWNER-APPROVED 2026-10-04 (chat)"
+    },
+    {
+      "source": "Complex Portal",
+      "verified": "OWNER-APPROVED 2026-10-04 (chat)"
+    }
+  ],
+  "bridge": {
+    "constructs": 13,
+    "constructs_with_sources": 12,
+    "searched_not_found": [
+      "construct:prediction-mismatch-reduction"
+    ],
+    "mappings": 10,
+    "review_states": {
+      "CLEARED": 7,
+      "INSUFFICIENT": 3
+    },
+    "unusable": [
+      "c:subjective-restlessness/M2",
+      "c:relief-by-movement/M2",
+      "c:relief-by-movement/M3"
+    ],
+    "mapping_rows": [
+      {
+        "c_term": "c:subjective-restlessness",
+        "mapping": "M1",
+        "construct": "construct:aversive-internal-state",
+        "sources": 3,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:subjective-restlessness",
+        "mapping": "M2",
+        "construct": "construct:anxiety-like-arousal",
+        "sources": 3,
+        "review": "INSUFFICIENT",
+        "unusable": true
+      },
+      {
+        "c_term": "c:subjective-restlessness",
+        "mapping": "M3",
+        "construct": "construct:interoceptive-distress",
+        "sources": 3,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:objective-restless-movement",
+        "mapping": "M1",
+        "construct": "construct:locomotor-hyperactivity",
+        "sources": 3,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:objective-restless-movement",
+        "mapping": "M2",
+        "construct": "construct:failed-motor-suppression",
+        "sources": 3,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:objective-restless-movement",
+        "mapping": "M3",
+        "construct": "construct:repetitive-motor-output",
+        "sources": 3,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:relief-by-movement",
+        "mapping": "M1",
+        "construct": "construct:movement-feedback-relief",
+        "sources": 2,
+        "review": "CLEARED",
+        "unusable": false
+      },
+      {
+        "c_term": "c:relief-by-movement",
+        "mapping": "M2",
+        "construct": "construct:prediction-mismatch-reduction",
+        "sources": "SEARCHED_NOT_FOUND",
+        "review": "INSUFFICIENT",
+        "unusable": true
+      },
+      {
+        "c_term": "c:relief-by-movement",
+        "mapping": "M3",
+        "construct": "construct:movement-negative-reinforcement",
+        "sources": 2,
+        "review": "INSUFFICIENT",
+        "unusable": true
+      },
+      {
+        "c_term": "c:relief-by-movement",
+        "mapping": "M4",
+        "construct": "construct:rhythmic-motion-calming",
+        "sources": 1,
+        "review": "CLEARED",
+        "unusable": false
+      }
+    ],
+    "endpoint_rows": [
+      {
+        "construct": "construct:orofacial-dyskinesia",
+        "gate": "G10",
+        "sources": 3
+      },
+      {
+        "construct": "construct:urge-to-move-at-rest-circadian",
+        "gate": "G11",
+        "sources": 3
+      },
+      {
+        "construct": "construct:drug-induced-parkinsonism",
+        "gate": "G1",
+        "sources": 3
+      }
+    ],
+    "construct_source_panel": {
+      "rows": 113,
+      "final_states": {
+        "CLEARED": 71,
+        "REJECTED": 42
+      },
+      "arbiter_called": 10,
+      "j1_filtered": 0,
+      "j2_filtered": 0,
+      "quote_invalid_any_seat": 0,
+      "unparseable_any_judge": 0
+    },
+    "mapping_review_panel": {
+      "rows": 9,
+      "final_states": {
+        "CLEARED": 6,
+        "INSUFFICIENT": 3
+      },
+      "arbiter_called": 3,
+      "j1_filtered": 0,
+      "j2_filtered": 0,
+      "quote_invalid_any_seat": 0,
+      "unparseable_any_judge": 0
+    },
+    "replacement_panels": {
+      "construct_source": {
+        "rows": 9,
+        "final_states": {
+          "CLEARED": 1,
+          "REJECTED": 8
+        },
+        "arbiter_called": 0,
+        "j1_filtered": 0,
+        "j2_filtered": 0,
+        "quote_invalid_any_seat": 0,
+        "unparseable_any_judge": 0
+      },
+      "mapping_review": {
+        "rows": 1,
+        "final_states": {
+          "CLEARED": 1
+        },
+        "arbiter_called": 0,
+        "j1_filtered": 0,
+        "j2_filtered": 0,
+        "quote_invalid_any_seat": 0,
+        "unparseable_any_judge": 0
+      }
+    }
+  },
+  "anchors": {
+    "facts": 37,
+    "states": {
+      "CLEARED": 29,
+      "NOT_FOUND": 8
+    },
+    "by_role": {
+      "CAUSE_NULL_EVIDENCE:NOT_FOUND": 1,
+      "CONTROL_TREAT_NULL:CLEARED": 5,
+      "CONTROL_TREAT_NULL:NOT_FOUND": 4,
+      "SEED_CAUSE:CLEARED": 10,
+      "SEED_TREAT:CLEARED": 14,
+      "SEED_TREAT:NOT_FOUND": 3
+    },
+    "panel": {
+      "rows": 178,
+      "final_states": {
+        "CLEARED": 29,
+        "INSUFFICIENT": 34,
+        "REJECTED": 115
+      },
+      "arbiter_called": 9,
+      "j1_filtered": 0,
+      "j2_filtered": 0,
+      "quote_invalid_any_seat": 3,
+      "unparseable_any_judge": 0
+    },
+    "per_cutoff_before_anchors": {
+      "2006-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 12,
+        "HELD_OUT": 6,
+        "IN_SLICE": 29
+      },
+      "2011-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 10,
+        "HELD_OUT": 5,
+        "IN_SLICE": 32
+      },
+      "2016-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 9,
+        "HELD_OUT": 4,
+        "IN_SLICE": 34
+      }
+    },
+    "per_cutoff_after_anchors": {
+      "2006-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 6,
+        "HELD_OUT": 6,
+        "IN_SLICE": 35
+      },
+      "2011-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 5,
+        "HELD_OUT": 5,
+        "IN_SLICE": 37
+      },
+      "2016-01-01": {
+        "EXCLUDED_PRIOR_MENTION": 3,
+        "HELD_OUT": 4,
+        "IN_SLICE": 40
+      }
+    },
+    "held_out_after": {
+      "2006-01-01": [
+        "Gabapentin enacarbil",
+        "Lurasidone",
+        "antipsychotic dose increase",
+        "antipsychotic dose reduction",
+        "cariprazine",
+        "intracellular iron ion homeostasis"
+      ],
+      "2011-01-01": [
+        "Gabapentin enacarbil",
+        "antipsychotic dose increase",
+        "antipsychotic dose reduction",
+        "cariprazine",
+        "intracellular iron ion homeostasis"
+      ],
+      "2016-01-01": [
+        "Gabapentin enacarbil",
+        "antipsychotic dose increase",
+        "antipsychotic dose reduction",
+        "intracellular iron ion homeostasis"
+      ]
+    }
+  },
+  "new_drugs": {
+    "universe": 242,
+    "chembl_release": "ChEMBL_37",
+    "no_trial_record": 6,
+    "new_per_cutoff": {
+      "2006-01-01": 25,
+      "2011-01-01": 10,
+      "2016-01-01": 4
+    },
+    "verdicts": {
+      "ELEVATED": 3,
+      "MIXED": 22
+    },
+    "mixed_without_cleared_paper": 17,
+    "list": [
+      {
+        "chembl": "CHEMBL818",
+        "label": "iobenguane",
+        "first_trial": "2009-08-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL178803",
+        "label": "blonanserin",
+        "first_trial": "2009-01-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 3,
+        "papers": 4
+      },
+      {
+        "chembl": "CHEMBL209821",
+        "label": "naluzotan",
+        "first_trial": "2007-07-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL218166",
+        "label": "bifeprunox",
+        "first_trial": "2008-10-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL372205",
+        "label": "lecozotan",
+        "first_trial": "2008-01-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL419792",
+        "label": "sumanirole",
+        "first_trial": "2007-03-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL596802",
+        "label": "pridopidine",
+        "first_trial": "2010-09-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL1201222",
+        "label": "lisdexamfetamine",
+        "first_trial": "2007-03-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL1201776",
+        "label": "tapentadol",
+        "first_trial": "2007-07-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL1237021",
+        "label": "lurasidone",
+        "first_trial": "2009-06-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "ELEVATED",
+        "cleared_papers": 8,
+        "papers": 8
+      },
+      {
+        "chembl": "CHEMBL1672054",
+        "label": "casopitant",
+        "first_trial": "2009-06-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL2028019",
+        "label": "cariprazine",
+        "first_trial": "2014-02-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "ELEVATED",
+        "cleared_papers": 8,
+        "papers": 8
+      },
+      {
+        "chembl": "CHEMBL2103832",
+        "label": "pardoprunox",
+        "first_trial": "2009-01-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL2103857",
+        "label": "edivoxetine",
+        "first_trial": "2010-04-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL2104993",
+        "label": "vortioxetine",
+        "first_trial": "2012-04-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL2105760",
+        "label": "brexpiprazole",
+        "first_trial": "2015-05-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "ELEVATED",
+        "cleared_papers": 8,
+        "papers": 8
+      },
+      {
+        "chembl": "CHEMBL2110900",
+        "label": "dapoxetine",
+        "first_trial": "2006-01-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 1,
+        "papers": 1
+      },
+      {
+        "chembl": "CHEMBL2111101",
+        "label": "pimavanserin",
+        "first_trial": "2007-06-01",
+        "new_for": [
+          "2006-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 1,
+        "papers": 1
+      },
+      {
+        "chembl": "CHEMBL2219425",
+        "label": "aripiprazole lauroxil",
+        "first_trial": "2014-11-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 4,
+        "papers": 5
+      },
+      {
+        "chembl": "CHEMBL3306803",
+        "label": "lumateperone",
+        "first_trial": "2016-06-15",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01",
+          "2016-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 2,
+        "papers": 2
+      },
+      {
+        "chembl": "CHEMBL3707331",
+        "label": "rolapitant",
+        "first_trial": "2011-04-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL3989686",
+        "label": "iferanserin",
+        "first_trial": "2012-02-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL4105630",
+        "label": "zuranolone",
+        "first_trial": "2019-09-05",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01",
+          "2016-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL4297646",
+        "label": "ampreloxetine",
+        "first_trial": "2021-01-01",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01",
+          "2016-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      },
+      {
+        "chembl": "CHEMBL4650337",
+        "label": "ulotaront",
+        "first_trial": "2020-04-16",
+        "new_for": [
+          "2006-01-01",
+          "2011-01-01",
+          "2016-01-01"
+        ],
+        "verdict": "MIXED",
+        "cleared_papers": 0,
+        "papers": 0
+      }
+    ],
+    "incidence_panel": {
+      "rows": 438,
+      "final_states": {
+        "CLEARED": 427,
+        "INSUFFICIENT": 11
+      },
+      "arbiter_called": 11,
+      "j1_filtered": 0,
+      "j2_filtered": 0,
+      "quote_invalid_any_seat": 0,
+      "unparseable_any_judge": 1
+    },
+    "label_route": {
+      "file": "registry/newdrugs-label-v1.jsonl",
+      "drugs": 22,
+      "label_verdicts": {
+        "ELEVATED": 1,
+        "UNRESOLVED": 21
+      },
+      "reasons": {
+        "LABEL_HIGHER": 1,
+        "LABEL_NOT_REPORTED": 7,
+        "NO_US_LABEL": 14
+      },
+      "after_label": {
+        "ELEVATED": 1,
+        "MIXED": 21
+      },
+      "resolved": [
+        {
+          "chembl": "CHEMBL2219425",
+          "label": "aripiprazole lauroxil",
+          "label_verdict": "ELEVATED"
+        }
+      ],
+      "panel": {
+        "rows": 8,
+        "final_states": {
+          "CLEARED": 8
+        },
+        "arbiter_called": 0,
+        "j1_filtered": 0,
+        "j2_filtered": 0,
+        "quote_invalid_any_seat": 0,
+        "unparseable_any_judge": 0
+      }
+    },
+    "all_universe_aggregates": {
+      "ELEVATED": 6,
+      "MIXED": 226,
+      "NOT_ASSESSED_NO_TRIAL_RECORD": 6,
+      "NOT_ELEVATED": 4
+    }
+  },
+  "controls": {
+    "cause_side": [
+      {
+        "chembl": "CHEMBL71",
+        "label": "chlorpromazine",
+        "first_trial": "1964-07-06",
+        "evidence_pmids": 8
+      },
+      {
+        "chembl": "CHEMBL12713",
+        "label": "sertindole",
+        "first_trial": "1996-03-01",
+        "evidence_pmids": 3
+      },
+      {
+        "chembl": "CHEMBL14376",
+        "label": "iloperidone",
+        "first_trial": "1995-07-01",
+        "evidence_pmids": 7
+      },
+      {
+        "chembl": "CHEMBL21536",
+        "label": "xanomeline",
+        "first_trial": "1994-10-01",
+        "evidence_pmids": 3
+      }
+    ],
+    "treatment_side_facts": 9
+  },
+  "engagement": {
+    "drugs": 56,
+    "drugs_by_role": {
+      "CONTROL": 4,
+      "NEW": 25,
+      "SEED": 29
+    },
+    "affinity_lines": 465,
+    "drugs_with_affinity": 41,
+    "occupancy_papers": 126,
+    "occupancy_cleared": 30,
+    "drugs_with_cleared_occupancy_source": 17,
+    "occupancy_panel": {
+      "rows": 126,
+      "final_states": {
+        "CLEARED": 30,
+        "INSUFFICIENT": 4,
+        "REJECTED": 92
+      },
+      "arbiter_called": 5,
+      "j1_filtered": 0,
+      "j2_filtered": 0,
+      "quote_invalid_any_seat": 0,
+      "unparseable_any_judge": 1
+    },
+    "label_sources": "33 drugs with a US label (registry/label-sources-v1.jsonl)"
+  },
+  "spend": {
+    "seat_ledger": {
+      "seatcal-a1:openai/gpt-6.1-sol": {
+        "calls": 48,
+        "cost_usd_seat_prices": 0.753,
+        "openrouter_reported_usd": 0.7578,
+        "void_calls": 0,
+        "by_seat": {
+          "arbiter:openai/gpt-6.1-sol": {
+            "calls": 48,
+            "cost_usd": 0.753
+          }
+        }
+      },
+      "seatcal-a2:openai/gpt-6.1-sol": {
+        "calls": 41,
+        "cost_usd_seat_prices": 0.5539,
+        "openrouter_reported_usd": 0.5582,
+        "void_calls": 0,
+        "by_seat": {
+          "arbiter:openai/gpt-6.1-sol": {
+            "calls": 41,
+            "cost_usd": 0.5539
+          }
+        }
+      },
+      "seatcal:openai/gpt-6.1-sol": {
+        "calls": 6,
+        "cost_usd_seat_prices": 0.0558,
+        "openrouter_reported_usd": 0.0565,
+        "void_calls": 1,
+        "by_seat": {
+          "arbiter:openai/gpt-6.1-sol": {
+            "calls": 6,
+            "cost_usd": 0.0558
+          }
+        }
+      },
+      "seatcal:openai/gpt-6.1-sol-pro": {
+        "calls": 48,
+        "cost_usd_seat_prices": 2.1561,
+        "openrouter_reported_usd": 2.1364,
+        "void_calls": 0,
+        "by_seat": {
+          "arbiter:openai/gpt-6.1-sol-pro": {
+            "calls": 48,
+            "cost_usd": 2.1561
+          }
+        }
+      },
+      "tasks": {
+        "calls": 1808,
+        "cost_usd_seat_prices": 8.6691,
+        "openrouter_reported_usd": 8.5711,
+        "void_calls": 0,
+        "by_seat": {
+          "arbiter:openai/gpt-6-astra": {
+            "calls": 38,
+            "cost_usd": 0.5702
+          },
+          "j1:z-ai/glm-5.3-flash": {
+            "calls": 888,
+            "cost_usd": 0.5772
+          },
+          "j2:anthropic/claude-opus-5.5": {
+            "calls": 882,
+            "cost_usd": 7.5217
+          }
+        }
+      }
+    },
+    "tasks_cap_usd": 35,
+    "seatcal_caps_usd": {
+      "openai/gpt-6.1-sol": 15,
+      "openai/gpt-6.1-sol-pro": 20
+    },
+    "router_ledger_delta_since_first_commit": {
+      "days": {
+        "2026-10-04": {
+          "cheap": {
+            "requests": 871,
+            "cost_usd_router_prices": 0.5659
+          },
+          "frontier": {
+            "requests": 93,
+            "cost_usd_router_prices": 11.6304
+          },
+          "mid": {
+            "requests": 865,
+            "cost_usd_router_prices": 7.2807
+          }
+        },
+        "2026-10-05": {
+          "cheap": {
+            "requests": 18,
+            "cost_usd_router_prices": 0.0113
+          },
+          "frontier": {
+            "requests": 89,
+            "cost_usd_router_prices": 6.5347
+          },
+          "mid": {
+            "requests": 18,
+            "cost_usd_router_prices": 0.2413
+          }
+        }
+      },
+      "tiers": {
+        "cheap": {
+          "requests": 889,
+          "cost_usd_router_prices": 0.5772
+        },
+        "frontier": {
+          "requests": 182,
+          "cost_usd_router_prices": 18.1651
+        },
+        "mid": {
+          "requests": 883,
+          "cost_usd_router_prices": 7.522
+        }
+      },
+      "day1_end_commit": "54bdd4b",
+      "note": "router prices its frontier tier at Astra's $10/$50 and counts every caller of swarm/router.mjs on each UTC day; the seat ledger is the authority for box A2"
+    }
+  },
+  "registrations": {
+    "SEATCAL": {
+      "state": "COMMITTED",
+      "files": 19,
+      "registered_at_head": "f06fe05"
+    },
+    "SEATCAL-A1": {
+      "state": "COMMITTED",
+      "files": 24,
+      "registered_at_head": "69fd622"
+    },
+    "SEATCAL-A2": {
+      "state": "COMMITTED",
+      "files": 35,
+      "registered_at_head": "c190c2d"
+    },
+    "P0PANEL": {
+      "state": "COMMITTED",
+      "files": 26,
+      "registered_at_head": "f2a370b"
+    },
+    "P0PANEL-L": {
+      "state": "COMMITTED",
+      "files": 37,
+      "registered_at_head": "eae2731"
+    },
+    "P0": {
+      "state": "NOT REGISTERED: T7 s1 BLOCKED, waiting for G0 v3 discovery/schema/g0/v3/staged/tf.jsonl"
+    }
+  }
+}

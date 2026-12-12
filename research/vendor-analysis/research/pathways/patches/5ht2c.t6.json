@@ -1,0 +1,523 @@
+{
+ "patch_version": "1.0",
+ "compound": "5-HT2C receptor antagonist (mechanism class)",
+ "add_nodes": [
+  {
+   "id": "pn_apoptosis",
+   "label": "Neuronal apoptosis (caspase-3 / Bax-Bcl-2) — direction model-dependent",
+   "layer": 7,
+   "kind": "cellular_process",
+   "primary_id": "GO:0006915",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Agomelatine is ANTI-apoptotic in chemotherapy/inflammatory/aging neurotoxicity models (cisplatin, LPS, methotrexate, D-galactose) but PRO-apoptotic (caspase-3 up, neuron loss) in rotenone/6-OHDA Parkinson toxin models. A proposed 5-HT2C-linked mechanism is Gαi-2→cAMP/PKA activation with ASK1/JNK/p38 suppression (Lan 2022), but melatonergic/antioxidant actions confound attribution."
+  },
+  {
+   "id": "pn_cognition",
+   "label": "Memory / cognitive function (stress- and chemo-related deficits)",
+   "layer": 9,
+   "kind": "phenotype",
+   "primary_id": "HP:0100543",
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "medium",
+   "notes": "Agomelatine prevents/reverses cognitive deficits in CSDS, CUMS, cisplatin and aging models, linked to restored hippocampal BDNF exon IV, synaptic-plasticity markers and epigenetic enzymes. Mechanism is dual MT/5-HT2C, not purely 5-HT2C."
+  },
+  {
+   "id": "pn_ocd",
+   "label": "Obsessive-compulsive disorder (investigational / augmentation)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005618",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Agomelatine-specific. Open-label case series positive (Tzavellas 25367661: ~25% Y-BOCS reduction in SRI-refractory patients), but a double-blind placebo-controlled RCT of sertraline augmentation found NO benefit over placebo (Shokrani 2023). Any effect is attributed to circadian/motivational (melatonergic + frontocortical DA) actions, not clearly 5-HT2C."
+  },
+  {
+   "id": "pn_agom_gi_cns_ae",
+   "label": "Nausea / abnormal dreams (agomelatine; potentiated by CYP1A2 inhibition)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "MedDRA:10028813",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Agomelatine-specific. Reported in a retrospective chart review of antidepressant–OTC interactions: agomelatine + omeprazole (nausea, abnormal dreams) and + ibuprofen (anxiety, nausea). Omeprazole/fluvoxamine CYP1A2 inhibition raises agomelatine exposure (links to CYP1A2 metabolism edge p20). Chart-review evidence only."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p45",
+   "source": "n_agomelatine",
+   "target": "pn_bdnf",
+   "type": "increases_level",
+   "sign": 1,
+   "quant": {
+    "metric": "serum BDNF increase (responders, vs baseline)",
+    "value": null,
+    "unit": "ng/mL",
+    "assay": "serum ELISA (human); hippocampal IHC/Western (animal)",
+    "species": "human/rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing in MDD / chronic-stress models",
+    "route": "oral/i.p.",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label biomarker study (n=27) + rodent hippocampus",
+    "citations": [
+     {
+      "id": "PMID:26775293",
+      "title": "Agomelatine Increases BDNF Serum Levels in Depressed Patients in Correlation With the Improvement of Depressive Symptoms",
+      "year": 2016
+     },
+     {
+      "id": "PMID:21181122",
+      "title": "Modulation of Neuroplastic Molecules in Selected Brain Regions After Chronic Administration of the Novel Antidepressant Agomelatine",
+      "year": 2011
+     },
+     {
+      "id": "PMID:30193943",
+      "title": "Agomelatine-Induced Modulation of Brain-Derived Neurotrophic Factor (BDNF) in the Rat Hippocampus",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human serum BDNF rose with agomelatine, greater in patients with low baseline BDNF and marked anhedonia; animal data show hippocampal BDNF/FGF-2/Arc up-regulation. Compound-specific and MT/5-HT2C-dual, not pure 5-HT2C."
+  },
+  {
+   "id": "p46",
+   "source": "pn_bdnf",
+   "target": "n_antidep",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": null,
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "correlation of BDNF rise with symptom improvement",
+    "citations": [
+     {
+      "id": "PMID:26775293",
+      "title": "Agomelatine Increases BDNF Serum Levels in Depressed Patients in Correlation With the Improvement of Depressive Symptoms",
+      "year": 2016
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "BDNF increase correlated with HAM-D/anhedonia improvement; correlational, not proven causal."
+  },
+  {
+   "id": "p47",
+   "source": "n_agomelatine",
+   "target": "pn_apoptosis",
+   "type": "upstream_inhibits",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chemotherapy / inflammatory / aging neurotoxicity models (cisplatin, LPS, methotrexate, D-galactose)",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "Gαi-2–cAMP–PKA activation and ASK1/JNK/p38 suppression; antioxidant/anti-inflammatory (TNF, IL-6 down)",
+   "evidence": {
+    "grade": "E3",
+    "species": "rat/mouse/cell",
+    "system": "in vivo + HT-22 hippocampal cells",
+    "citations": [
+     {
+      "id": "PMID:33165734",
+      "title": "Agomelatine confers neuroprotection against cisplatin-induced hippocampal neurotoxicity",
+      "year": 2021
+     },
+     {
+      "id": "PMID:33791372",
+      "title": "Agomelatine Softens Depressive-Like Behavior through the Regulation of Autophagy and Apoptosis",
+      "year": 2021
+     },
+     {
+      "id": null,
+      "title": "Agomelatine rescues lipopolysaccharide-induced neural injury and depression-like behaviors via suppression of the Gαi-2-PKA-ASK1 signaling pathway",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Anti-apoptotic/neuroprotective branch; Lan 2022 proposes a 5-HT2C→Gαi-2 mechanistic link, but antioxidant/melatonergic actions co-contribute. Disjoint from the pro-apoptotic PD branch (p48)."
+  },
+  {
+   "id": "p48",
+   "source": "n_agomelatine",
+   "target": "pn_apoptosis",
+   "type": "causes",
+   "sign": 1,
+   "quant": {
+    "metric": "agomelatine dose",
+    "value": 40,
+    "unit": "mg/kg/day p.o. x18 d",
+    "assay": "caspase-3, protein oxidation, striatal neuron count, rotational/motor tests",
+    "species": "rat"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "rotenone (and 6-OHDA) Parkinson toxin models",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rat",
+    "system": "intranigral rotenone / 6-OHDA PD models",
+    "citations": [
+     {
+      "id": "PMID:30716425",
+      "title": "Effects of Agomelatine in Rotenone-Induced Parkinson's Disease in Rats",
+      "year": 2019
+     },
+     {
+      "id": "PMID:29458117",
+      "title": "Agomelatine's Effect on Circadian Locomotor Rhythm Alteration and Depressive-Like Behavior in 6-Ohda Lesioned Rats",
+      "year": 2018
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PARADOX/contradiction (disjoint condition from p47): in rotenone PD, agomelatine EXACERBATED toxicity — augmented apomorphine rotations, impaired motor coordination, raised caspase-3/protein oxidation, reduced striatal neurons; in 6-OHDA it worsened circadian rhythm and failed to protect or reverse anhedonia. Opposes the human PD motor-benefit edge (p50)."
+  },
+  {
+   "id": "p49",
+   "source": "n_agomelatine",
+   "target": "pn_cognition",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic-stress and chemotherapy cognitive-deficit models",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "hippocampal BDNF exon IV, synaptic-plasticity markers, epigenetic remodeling (HDAC2/6, MLL3)",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse/rat",
+    "system": "CSDS/CUMS/cisplatin; NOR, Morris water maze",
+    "citations": [
+     {
+      "id": "PMID:28374847",
+      "title": "Effect of agomelatine on memory deficits and hippocampal gene expression induced by chronic social defeat stress in mice",
+      "year": 2017
+     },
+     {
+      "id": "PMID:25423137",
+      "title": "Hippocampal and behavioral dysfunctions in a mouse model of environmental stress: normalization by agomelatine",
+      "year": 2014
+     },
+     {
+      "id": "PMID:33165734",
+      "title": "Agomelatine confers neuroprotection against cisplatin-induced hippocampal neurotoxicity",
+      "year": 2021
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Cognitive/memory benefit prevented stress- and chemo-induced deficits WITHOUT reversing the anxiety/social phenotype in CSDS (dissociation); Boulle 2014 shows agomelatine NORMALIZES (not simply raises) stress-altered plasticity-gene transcription."
+  },
+  {
+   "id": "p50",
+   "source": "n_agomelatine",
+   "target": "pn_motor_benefit",
+   "type": "ameliorates",
+   "sign": -1,
+   "quant": {
+    "metric": "UPDRS motor subscale change over 24 wk",
+    "value": null,
+    "unit": "p<0.0005 improvement",
+    "assay": "open-label, n=24, 6 mo; polysomnography",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "depression in Parkinson disease (human, no change in dopaminergic therapy)",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "uncontrolled 6-month study + nocturnal video-polysomnography",
+    "citations": [
+     {
+      "id": "PMID:26444951",
+      "title": "Agomelatine for Depression in Parkinson Disease: Additional Effect on Sleep and Motor Dysfunction",
+      "year": 2015
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Human PD-depression study: UPDRS motor, sleep and depression all improved (uncontrolled; possible sleep/circadian-mediated motor benefit). Directly CONTRADICTS the animal toxin-model worsening (p48) — reconciled by context: symptomatic benefit in human PD-depression vs direct dopaminergic neurotoxicity in rodent toxin models. Supports the class-level motor-benefit node at compound+human level."
+  },
+  {
+   "id": "p51",
+   "source": "n_agomelatine",
+   "target": "pn_ocd",
+   "type": "treats",
+   "sign": -1,
+   "quant": {
+    "metric": "Y-BOCS reduction (open-label)",
+    "value": 25,
+    "unit": "% mean, n=12 SRI-refractory",
+    "assay": "open-label case series",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "open-label augmentation of an SRI in treatment-resistant OCD",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "uncontrolled preliminary report",
+    "citations": [
+     {
+      "id": "PMID:25367661",
+      "title": "Agomelatine augmentation in obsessive compulsive disorder: a preliminary report",
+      "year": 2014
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Positive but uncontrolled; capped at E2. Must be read against the negative RCT (p52)."
+  },
+  {
+   "id": "p52",
+   "source": "n_agomelatine",
+   "target": "pn_ocd",
+   "type": "treats",
+   "sign": 0,
+   "quant": {
+    "metric": "Y-BOCS total, agomelatine vs placebo augmentation of sertraline",
+    "value": null,
+    "unit": "no significant Time×Treatment interaction (P=0.56)",
+    "assay": "double-blind RCT, n=65",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "randomized double-blind augmentation of sertraline in moderate-severe OCD",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "randomized double-blind placebo-controlled trial",
+    "citations": [
+     {
+      "id": null,
+      "title": "Agomelatine augmentation of sertraline in the treatment of moderate to severe obsessive-compulsive disorder: a randomized double-blinded placebo-controlled clinical trial",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "NEGATIVE RCT (sign 0): agomelatine added nothing over placebo augmentation of sertraline; both arms improved from sertraline. Supersedes the open-label positive signal (p51) for the augmentation question. Retrieved during this review, not in the supplied list."
+  },
+  {
+   "id": "p53",
+   "source": "n_agomelatine",
+   "target": "pn_agom_gi_cns_ae",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "co-use with CYP1A2 inhibitor (omeprazole) or ibuprofen",
+    "route": "oral",
+    "dose_threshold": null
+   },
+   "via": "CYP1A2-mediated increase in agomelatine exposure (omeprazole interaction)",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "retrospective chart review (pharmacovigilance)",
+    "citations": [
+     {
+      "id": "PMID:36133817",
+      "title": "Unprescribed and unnoticed: Retrospective chart review of adverse events of interactions between antidepressants and over-the-counter drugs",
+      "year": 2022
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Nausea and abnormal dreams (with omeprazole) and anxiety/nausea (with ibuprofen); chart-review level. Mechanistically links to the CYP1A2 metabolism edge (p20) — CYP1A2 inhibition raises agomelatine levels and AE risk."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "5-HT2C-selective tool compounds (SB-242084, RS-102221, SB-206553) on BDNF or apoptosis",
+   "detail": "Searched BDNF/neurotrophin and apoptosis endpoints; all positive expression/survival data in this paper set are agomelatine (MT/5-HT2C-dual) or GW117. No selective 5-HT2C antagonist was tested on BDNF or caspase signalling, so these edges are compound-specific and not clean 5-HT2C-mechanism edges."
+  },
+  {
+   "topic": "Whether agomelatine's OCD, PD-motor, cognitive and BDNF effects are 5-HT2C-mediated vs melatonergic",
+   "detail": "Searched for dismantling/receptor-blockade studies isolating the 5-HT2C contribution; none found. Reviews and the OCD RCT attribute effects largely to circadian/melatonergic resynchronization and frontocortical DA/NA enhancement, so 5-HT2C attribution remains unresolved (noted in node/edge notes)."
+  },
+  {
+   "topic": "Randomized controlled trial of agomelatine for Parkinson's disease motor or depressive symptoms",
+   "detail": "Searched beyond the supplied Avila open-label study; only small uncontrolled studies and case series (De Berardis) exist, plus a review. No RCT found, so p50 is capped at E2 and the human/animal motor contradiction cannot be resolved by trial-level data."
+  },
+  {
+   "topic": "Contradiction of a prior-patch negative",
+   "detail": "None of these papers overturns a prior searched_not_found entry. The agomelatine fibromyalgia/indication and adverse-effect findings extend, rather than reverse, earlier negatives; no new hERG/QT, seizure, or 5-HT2C PET-occupancy data appeared."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "25423137",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Agomelatine (named member) normalized stress-induced hippocampal plasticity-gene transcription (Bdnf, Neurod1, Igf1, Arc) and behavior in a mouse environmental-stress model (E3). Supports cognition edge p49 and the BDNF branch; note the effect is normalization of stress-elevated genes, not simple up-regulation."
+  },
+  {
+   "pmid": "30716425",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Agomelatine worsened motor outcomes and induced caspase-3 apoptosis/protein oxidation/striatal neuron loss in rotenone PD (E3). Added pro-apoptotic edge p48 and the pn_apoptosis node; creates the reconciled contradiction with the neuroprotection (p47) and human PD-motor (p50) edges."
+  },
+  {
+   "pmid": "33165734",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Agomelatine neuroprotective against cisplatin hippocampal toxicity — anti-apoptotic, anti-inflammatory (TNF/IL-6 down), antioxidant, improved memory (E3, in vivo + HT-22). Supports anti-apoptotic edge p47 and cognition edge p49."
+  },
+  {
+   "pmid": "28374847",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Agomelatine prevented CSDS-induced memory deficits and restored hippocampal BDNF exon IV, synaptic-plasticity and epigenetic-enzyme expression, WITHOUT reversing anxiety/social deficits (E3). Supports cognition edge p49 and documents the anxiety dissociation."
+  },
+  {
+   "pmid": "21358978",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Systematic/narrative review of agomelatine; reviews are excluded as primary evidence by the grading rules."
+  },
+  {
+   "pmid": "25367661",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Open-label case series (n=12, SRI-refractory OCD, ~25% Y-BOCS reduction); small uncontrolled human study capped at E2. Added investigational OCD indication (p51), explicitly paired with the negative RCT (p52)."
+  },
+  {
+   "pmid": "26444951",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Uncontrolled 6-month human study: agomelatine improved depression, sleep and UPDRS motor/EPS in PD (E2). Added human PD motor-benefit edge p50; reconciled against the opposite animal toxin-model finding (p48)."
+  },
+  {
+   "pmid": "33791372",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Agomelatine antidepressant-like effect via regulation of autophagy and apoptosis in an animal model (E3). Cited in anti-apoptotic edge p47 alongside the cisplatin and LPS mechanistic studies."
+  },
+  {
+   "pmid": "32535690",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "The distinctive finding is 17β-estradiol AUGMENTATION of agomelatine in OVX rats; agomelatine's own antidepressant/anxiolytic effect is already represented (e_agom_antidep, n_anxiolytic) and the estradiol interaction is not a compound-specific 5-HT2C edge. No new edge added."
+  },
+  {
+   "pmid": "36133817",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Retrospective chart review of antidepressant–OTC interactions reporting agomelatine nausea/abnormal dreams (with omeprazole) and anxiety/nausea (with ibuprofen); human observational, capped at E2. Added adverse-effect edge p53, mechanistically tied to CYP1A2 inhibition (p20)."
+  },
+  {
+   "pmid": "26775293",
+   "used": true,
+   "access": "retrieved",
+   "reason": "Human open-label biomarker study: agomelatine raised serum BDNF in correlation with symptom (and anhedonia) improvement (E2). Added agomelatine→BDNF (p45) and BDNF→antidepressant (p46), supported by animal hippocampal BDNF data."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

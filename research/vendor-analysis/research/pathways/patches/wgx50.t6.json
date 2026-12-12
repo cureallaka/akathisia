@@ -1,0 +1,281 @@
+{
+ "patch_version": "1.0",
+ "compound": "Lemairamin (WGX-50)",
+ "add_nodes": [
+  {
+   "id": "pn_cancer_hubgenes",
+   "label": "Cross-cancer hub-gene targets (breast cancer / NSCLC)",
+   "layer": 2,
+   "kind": "placeholder",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "unverified",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Transcriptomics-derived hub genes to which WGX-50 docked with favorable Vina scores in a cross-cancer in-silico study (PMID:42364337). Specific gene identities not extractable from the excerpt, so a placeholder target node is used; binding is computational only, no functional or cellular confirmation."
+  },
+  {
+   "id": "pn_cancer_bc_nsclc",
+   "label": "Breast cancer / non-small-cell lung carcinoma (investigational)",
+   "layer": 10,
+   "kind": "indication",
+   "primary_id": "MONDO:0005105",
+   "xrefs": {
+    "note": "MONDO:0005105 = breast carcinoma; NSCLC MONDO:0005233 also applies"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Proposed oncology indication derived purely from docking + transcriptomic hub-gene prioritization (PMID:42364337). No in-vitro, in-vivo, or clinical antitumor data for WGX-50; computational hypothesis only."
+  },
+  {
+   "id": "pn_gx50_vc_microcapsule",
+   "label": "GX-50 + vitamin C W1/O/W2 double-emulsion microcapsule",
+   "layer": 0,
+   "kind": "formulation",
+   "primary_id": null,
+   "xrefs": {},
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Co-encapsulated GX-50/vitamin C microcapsule prepared by double-emulsion complex coacervation (PMID:37733306). NAMING CAVEAT: that paper labels GX-50 'xanthoxylin'; xanthoxylin (2-hydroxy-4,6-dimethoxyacetophenone) is a structurally distinct compound, so the identity match to WGX-50/gx-50 is only tentative. Physicochemical characterization only; no pharmacology."
+  },
+  {
+   "id": "pn_zebrafish_devtox",
+   "label": "Zebrafish-embryo developmental toxicity (low)",
+   "layer": 10,
+   "kind": "adverse_effect",
+   "primary_id": "HP:0001263",
+   "xrefs": {
+    "note": "developmental abnormality; MedDRA null"
+   },
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Lemairamin is one of the synthesized zanthoxylamide protoalkaloids assessed in zebrafish embryos with favorable in-silico ADME-Tox and LOW in-vivo toxicity (PMID:30395926). The ~217 µM LC50 figure was reported for the protoalkaloid series; whether that exact value is lemairamin-specific is uncertain. Signal captured as a low/favorable developmental-toxicity datum, not a strong adverse effect."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p19",
+   "source": "wgx50",
+   "target": "pn_cancer_hubgenes",
+   "type": "binds",
+   "sign": 0,
+   "quant": {
+    "metric": "AutoDock Vina docking score",
+    "value": "favorable (top scores)",
+    "unit": "kcal/mol",
+    "assay": "molecular docking",
+    "species": "in silico"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "cross-cancer hub-gene docking",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "in silico",
+    "system": "transcriptomics-guided molecular docking (breast cancer, NSCLC)",
+    "citations": [
+     {
+      "id": "PMID:42364337",
+      "title": "From cross cancer transcriptomics to therapeutics: WGX-50 target hub genes in breast cancer and non-small cell lung carcinoma.",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.2,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Compound-specific docking of WGX-50 to prioritized cancer hub genes; binding affinity only, no functional validation."
+  },
+  {
+   "id": "p20",
+   "source": "pn_cancer_hubgenes",
+   "target": "pn_cancer_bc_nsclc",
+   "type": "treats",
+   "sign": -1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "computational therapeutic prediction",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E5",
+    "species": "in silico",
+    "system": "transcriptomics + docking",
+    "citations": [
+     {
+      "id": "PMID:42364337",
+      "title": "From cross cancer transcriptomics to therapeutics: WGX-50 target hub genes in breast cancer and non-small cell lung carcinoma.",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.18,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Predicted antitumor relevance from hub-gene engagement; entirely computational, no efficacy data."
+  },
+  {
+   "id": "p21",
+   "source": "pn_gx50_vc_microcapsule",
+   "target": "wgx50",
+   "type": "delivers",
+   "sign": 0,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "oral/nutraceutical microencapsulation",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E4",
+    "species": "in vitro",
+    "system": "double-emulsion complex-coacervation microcapsule characterization",
+    "citations": [
+     {
+      "id": "PMID:37733306",
+      "title": "Preparation and Characterization of GX-50 and Vitamin C Co-encapsulated Microcapsules by a Water-in-Oil-in-Water (W1/O/W2) Double Emulsion-Complex Coacervation Method.",
+      "year": 2023
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.15,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Formulation node delivering GX-50; tentative identity due to the paper's 'xanthoxylin' labeling. Physicochemical only."
+  },
+  {
+   "id": "p22",
+   "source": "wgx50",
+   "target": "pn_zebrafish_devtox",
+   "type": "adverse_effect",
+   "sign": 1,
+   "quant": {
+    "metric": "LC50 (protoalkaloid series)",
+    "value": "~217",
+    "unit": "µM",
+    "assay": "zebrafish embryo toxicity",
+    "species": "zebrafish"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "high-concentration embryo exposure",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "zebrafish",
+    "system": "zebrafish embryo in-vivo toxicity + in-silico ADME-Tox",
+    "citations": [
+     {
+      "id": "PMID:30395926",
+      "title": "Synthesis of zanthoxylamide protoalkaloids and their in silico ADME-Tox screening and in vivo toxicity assessment in zebrafish embryos.",
+      "year": 2019
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.25,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Lemairamin is a named member of the assessed series; toxicity was LOW/favorable. LC50 figure is series-level, lemairamin-specificity uncertain. Formalizes the toxicity datum previously held only in warnings."
+  }
+ ],
+ "revise": [],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Compound-specific antioxidant or Aβ-disaggregation assay for gx-50 in PMID:30332835",
+   "detail": "The N-phenethyl cinnamide SAR paper names gx-50 as background but, from the excerpt, the antioxidant/Aβ-disaggregating/memory-rescue assays are run on NEW derivatives; it could not be confirmed that gx-50 itself was in the activity tables, so no gx-50-specific antioxidant edge was added. gx-50 is itself an N-phenethyl cinnamamide, so the scaffold overlaps, but the transfer rule bars crediting derivative data to gx-50."
+  },
+  {
+   "topic": "Whether α7 docking (PMID:19442215) justifies a new edge beyond the existing compound-specific α7 interaction",
+   "detail": "gx-50 is listed among α7 nAChR-binding AD candidates by in-silico docking (E5). The graph already carries compound-specific α7 agonism/expression edges supported by functional in-vitro work (PMID:26836188) and the antinociception path, which are stronger than E5 docking; a duplicate weaker edge was not added. No class-only gap to fill here."
+  },
+  {
+   "topic": "Pharmacodynamic edge from the Sichuan-pepper genome assembly (PMID:34145765)",
+   "detail": "This paper identifies candidate plant biosynthesis genes for wgx-50/gx-50; it concerns biosynthetic origin/identity, not the compound's pharmacology in a target organism, so no mechanism edge is warranted. It does corroborate the natural Zanthoxylum origin and identity of WGX-50."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:42364337",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Compound-specific WGX-50 study: transcriptomics-guided molecular docking to breast-cancer/NSCLC hub genes with favorable Vina scores. Graded E5 (docking). Added placeholder target node + oncology indication node and edges p19/p20, both minor and explicitly computational-only."
+  },
+  {
+   "pmid": "PMID:37733306",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "GX-50 + vitamin C double-emulsion microcapsule formulation. Added as a layer-0 formulation node with a 'delivers' edge (p21, E4, minor). Flagged the 'xanthoxylin' naming caveat; identity only tentative."
+  },
+  {
+   "pmid": "PMID:30395926",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Lemairamin is a named member of the synthesized zanthoxylamide protoalkaloids with in-vivo zebrafish-embryo toxicity and in-silico ADME-Tox (E3). Formalized the previously warnings-only toxicity datum into node pn_zebrafish_devtox + edge p22 (minor), noting toxicity was low and the LC50 is series-level."
+  },
+  {
+   "pmid": "PMID:34145765",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Sichuan-pepper chromosome-level genome assembly identifying candidate biosynthesis genes for wgx-50/gx-50. Concerns plant biosynthetic origin/identity, not pharmacodynamics; no mechanism edge. Corroborates natural Zanthoxylum identity only."
+  },
+  {
+   "pmid": "PMID:30332835",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "N-phenethyl cinnamide derivative SAR paper; the antioxidant/Aβ-disaggregation/memory assays are on novel derivatives and the excerpt does not confirm gx-50 itself was assayed. Transfer rule bars crediting derivative data to gx-50, so no edge."
+  },
+  {
+   "pmid": "PMID:37239261",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of IL-10/β-endorphin microglial antinociception that lists lemairamin among IL-10-mediated analgesics. Reviews are not primary evidence; it corroborates but does not add to the existing α7→IL-10/β-endorphin→antinociception path (PMID:32184015). No new edge."
+  },
+  {
+   "pmid": "PMID:19442215",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "In-silico docking (E5) listing gx-50 among α7 nAChR-binding AD candidates. Compound-specific but redundant with and weaker than the existing functionally-supported α7 interaction edges; no duplicate added."
+  },
+  {
+   "pmid": "PMID:37919079",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Review of AD nanomedicine mentioning GX-50/curcumin-NP conjugates as a 'maybe' candidate. Review (not primary) plus speculative formulation; no primary evidence for a node or edge."
+  }
+ ],
+ "_turn": "t6",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

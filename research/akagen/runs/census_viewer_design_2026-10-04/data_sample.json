@@ -1,0 +1,2323 @@
+{
+ "banner": "HYPOTHESIS WING — census generation 1 screening shortlist scores (T3). Model-consistency values over banked sweep records; never evidence, never treatment guidance; a row here is a mechanism hypothesis to check, never a reason for any person to start, stop, or change a medication (AGENTS.md rules 1, 5).",
+ "generated_by": "engine/census/gen1_viewer.mjs",
+ "sources": {
+  "gen1/scores.json": "b08aaab26e18b82c99c3f9afd0ea929cf9eb5ae1d26909c0d369be299f578f96",
+  "gen1/inventory.json": "3f7475908a89905c2ae11df865ebda8282e34e936a24df43e82c0a5d6325e7ad",
+  "gen1/citations.json": "c2f39076422e72be604b98f5ff6e98c0cbc70e92212e2875ab0a714d5cf724e4",
+  "gen1/REGISTRATION.json": "50a0d92c158379d6ab572189a5a3faf96f9ac02e73c332bc437888b0bd578aec",
+  "models_snapshot.json": "4a908fc57d303dc47bcec614cfdb0ef308b6f43f399dcb1e68b8d96207d170d6",
+  "model_families_DRAFT.json": "cafdd4f477e61e05828753f968fbbd3c7951e26c9adc09a1ad36dfb3f601480f"
+ },
+ "phen_order": [
+  "chronic_persistent",
+  "withdrawal",
+  "tardive",
+  "acute"
+ ],
+ "definitions": {
+  "D1": "**D1 Unit.** A row is a tranche `cell_id` (502 rows). Never key by gene alone.",
+  "D2": "**D2 Repeat assignment.** Run `…_sweep_r1` is repeat 1 and `…_sweep_r2` is repeat 2. A re-ask run (`engine/runs/*_census_reask_*`) belongs to the repeat of the sweep ask it replaces. That ask is the ledger entry with the same `cell_id`, a sweep ask_id, current status `failed`, and `asked_at` earlier than the re-ask's. If this does not resolve to exactly one repeat, the re-ask is UNASSIGNED: excluded and logged.",
+  "D3": "**D3 Format validity** (the pilot format gate's rules, applied per record): exactly one record; `target_id` equals the tranche gene; all 10 slugs from `models_snapshot.json` present (case-insensitive); every model × phenotype `effect` numeric in −5..+5 (a null is tolerated only if that model's `why` records an abstention; measured count 0); `conf` in 0..1; `persistence_term.relation` present; `falsifier` non-empty; the producing ask is profile `osler` with `template_version` `census_target_v3`.",
+  "D4": "**D4 Selection.** For each (row, repeat), use the format-valid record from the **earliest** `asked_at`. A re-extraction (`_recover` files) inherits its original ask's `asked_at`. Later format-valid records are listed as `superseded_valid` and never used. If no format-valid record exists, the (row, repeat) is MISSING.",
+  "D5": "**D5 Per row × phenotype × repeat.** `m` = the mean of the models' effects, zeros included (a tolerated null is left out of the denominator). `verdict` = the sign rule of v2's `verdictOf`. Signal cells are those with |effect| ≥ 1. Fewer than 2 signal cells → `abstain`; more negative than positive → `beneficial`; more positive → `harmful`; a tie → `split`. Confidence is reported as the mean `conf` of the signal cells and is never used.",
+  "D6": "**D6 Stability.** A row × phenotype is STABLE iff both repeats are present, their verdicts are equal, and the verdict is `beneficial` or `harmful`.",
+  "D7": "**D7 Row value.** `M` = (m_r1 + m_r2) / 2 when both repeats are present; otherwise it is undefined.",
+  "D8": "**D8 Null floor.** Per phenotype, `T` is the nearest-rank 95th percentile of |M| over the reservoir rows that have an M. Sort ascending and take the element at 1-based rank ceil(0.95 · n); report n. Reservoir rows are **not** filtered by stability.",
+  "D9": "**D9 Screening shortlist** (per phenotype). A rated row is listed when all three hold: it is STABLE, |M| > T (strict), and the sign of M agrees with the verdict (beneficial ↔ M < 0, harmful ↔ M > 0). Beneficial rows go on the **RELIEF** list and harmful rows on the **WORSEN** list; both are mechanism hypotheses. A row may appear under several phenotypes.",
+  "D10": "**D10 Flags** (reported only; they never change membership): `DIRECTION_PAIR`: when both directions of an open gene are on the same phenotype's shortlist, `SAME_SIGN` or `OPPOSITE_SIGN`. Same-sign RELIEF is the main prior-reading diagnostic. `FAMILY_SUPPORT`: k / n, where n is the DRAFT families with a non-abstain family verdict and k is those whose verdict equals the row's. The family verdict is the D5 sign rule over the members' signal cells, both repeats pooled. `BOARD`: the D5 `m` restricted to each board's models, averaged over the two repeats. `PERSISTENCE`: `persistence_term.relation` in r1 and r2. `CAP_EXCEEDED`: more than 3 distinct census ask_ids for the cell_id in the ledger. `DIRECTION_SOURCE`: `chosen` or `open`, plus any provenance tag `directions_v2.json` carries for that row (for example an owner-example tag), copied as-is. `CITES`: added by T5.",
+  "D11": "**D11 Sensitivity analyses** (own section; they never change the primary list). For each, report the shortlist size per phenotype and its overlap with the primary list: S1: T computed over STABLE reservoir rows only; S2: v2's `mean_signal_effect` used in place of `m`; S3: each board on its own, with board `m` and a board-specific floor computed the same way.",
+  "D12": "**D12 Headline diagnostics** (reported first): (a) per phenotype, the rated rows with |M| > T, against the reservoir's own count above T; (b) the stability rate, rated versus reservoir; (c) the count of `SAME_SIGN` pairs; (d) control calibration: the 7 step-0 cells' M from the osler repeats (D3–D7 applied to `…_census_step0`; repeat = the \"repeat N\" in each step-0 tranche ask's `why_now`), against each phenotype's T with their verdicts. Reported only. The expected outcomes stay in `pilot_v1.json` and are not restated.",
+  "display_rule": "**Display rule.** Tables are sorted **alphabetically by gene**, never by M. The registration puts any ranking out of scope."
+ },
+ "families_lens": "DRAFT lens: families and boards come from model_families_DRAFT.json (read-only, never registered). Family and board values are exploratory consistency lenses, never evidence, never voted across.",
+ "citations_note": {
+  "banner": "HYPOTHESIS WING — citation EXISTENCE pass over the shortlisted rows' citations (T5, owner box N1). Existence of a cited RECORD is not support and not evidence (AGENTS.md rules 4, 5). Counts only; no citation titles.",
+  "partial": true,
+  "partial_reason": "crossref_cap",
+  "summary": {
+   "entries": 1493,
+   "given": 1493,
+   "pmid_given": 0,
+   "resolved_strict": 387,
+   "title_mismatch": 13,
+   "weak": 73,
+   "unresolvable": 30,
+   "unparseable": 11,
+   "inference_markers": 50,
+   "unchecked": 929
+  }
+ },
+ "models": [
+  {
+   "slug": "accumbens-core-shell-mismatch",
+   "label": "Accumbens core/shell mismatch (Loonen & Stahl 2011, + 2023 author update)",
+   "one_line": "Akathisia = ventral-striatal dopaminergic hypofunction producing a compensatory noradrenergic overdrive of the accumbens SHELL (the only subregion with beta-adrenergic input), creating a shell/core activity mismatch that is experienced as dysphoric urge-to-move.",
+   "persistence": {
+    "predicts_outlasting_drug": "no",
+    "role": "initiation-only",
+    "provenance": "NONE"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "fail",
+    "G3": "fail",
+    "G4": "pass",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "fail",
+    "G8": "partial",
+    "G9": "pass",
+    "G10": "partial",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "adenosine-a2a-d2-gain-control",
+   "label": "Adenosine A2A-D2 gain control: heteromer stoichiometry, not receptor density, sets the akathisia threshold",
+   "one_line": "Adenosine A2A receptors form heterotetramers with D2 receptors on striatopallidal neurons and set the gain of D2 signalling, so the motor state produced by D2 blockade depends on adenosinergic tone - which iron status changes by shifting A1/A2A stoichiometry rather than by changing D2 receptor number.",
+   "persistence": {
+    "predicts_outlasting_drug": "underdetermined",
+    "role": "initiation-only",
+    "provenance": "EXTRAPOLATED_FROM:schizophrenia-postmortem-striatum"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "partial",
+    "G3": "pass",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "partial",
+    "G8": "pass",
+    "G9": "partial",
+    "G10": "partial",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "corticostriatal-plasticity-maintenance",
+   "label": "Corticostriatal plasticity as maintenance: an encoded synaptic change that outlasts the drug that induced it",
+   "one_line": "Dopaminergic tone sets the direction of plasticity at corticostriatal synapses, so sustained D2 blockade locks those synapses into NMDA-receptor-dependent potentiation - and because a synaptic change is a state rather than an occupancy, it can persist for months after the drug is cleared, which is what distinguishes this account from every receptor-occupancy model in this corpus.",
+   "persistence": {
+    "predicts_outlasting_drug": "yes",
+    "role": "both",
+    "provenance": "RODENT_ONLY"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "fail",
+    "G3": "pass",
+    "G4": "fail",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "pass",
+    "G8": "fail",
+    "G9": "partial",
+    "G10": "fail",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "dopamine-error-inverted-u",
+   "label": "Inverted-U dopamine-error model: acute and tardive as opposite limbs",
+   "one_line": "Akathisia occurs whenever effective nigrostriatal/limbic dopamine tone departs from an inverted-U optimum in either direction; acute D2 blockade puts the system on the deficient limb (improves on withdrawal), while chronic blockade drives D2 supersensitivity that overshoots the optimum onto the excess limb (tardive, depleter-responsive, worsens on withdrawal).",
+   "persistence": {
+    "predicts_outlasting_drug": "yes",
+    "role": "both",
+    "provenance": "DIRECT_HUMAN_AKATHISIA"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "partial",
+    "G3": "pass",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "pass",
+    "G8": "partial",
+    "G9": "partial",
+    "G10": "fail",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "indirect-pathway-msn-imbalance",
+   "label": "Indirect-pathway MSN imbalance with thalamo-cerebellar readout",
+   "one_line": "Akathisia is an urge-generating prediction error produced when the striatal direct/indirect MSN balance is unbalanced in either direction, read out as thalamo-cerebellar metabolic signature; acute akathisia is a reversible pharmacological imbalance of that circuit while tardive akathisia is a structural sensitization/loss within the enkephalinergic (preproenkephalin) MSN population, which is why the same circuit flips its drug response.",
+   "persistence": {
+    "predicts_outlasting_drug": "yes",
+    "role": "both",
+    "provenance": "DIRECT_HUMAN_AKATHISIA"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "pass",
+    "G3": "pass",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "pass",
+    "G8": "partial",
+    "G9": "partial",
+    "G10": "partial",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "noradrenergic-interoceptive-gain",
+   "label": "Interoceptive noradrenergic gain",
+   "one_line": "Akathisia's urge is amplified — and in part generated — by beta-adrenergic interoceptive afference from a hyperaroused sympathetic periphery being incorporated into body-awareness, which is why beta-blockers of either receptor subtype relieve it regardless of whether they penetrate the brain.",
+   "persistence": {
+    "predicts_outlasting_drug": "underdetermined",
+    "role": "underdetermined",
+    "provenance": "NONE"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "partial",
+    "G3": "partial",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "fail",
+    "G7": "fail",
+    "G8": "fail",
+    "G9": "fail",
+    "G10": "partial",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "sensorimotor-prediction-mismatch",
+   "label": "Sensorimotor prediction mismatch",
+   "one_line": "Akathisia is the felt output of a persistent sensorimotor prediction error generated in a parietal-cingulate comparator: the brain predicts somatosensory consequences that never arrive, the unresolved mismatch is experienced as an urge, and movement — especially passively generated movement — temporarily extinguishes it.",
+   "persistence": {
+    "predicts_outlasting_drug": "underdetermined",
+    "role": "underdetermined",
+    "provenance": "NONE"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "pass",
+    "G3": "partial",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "partial",
+    "G8": "fail",
+    "G9": "partial",
+    "G10": "pass",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "serotonergic-5ht2a-overdrive",
+   "label": "5-HT2A cortical overdrive",
+   "one_line": "Akathisia is driven by serotonergic signal imbalance in which excess 5-HT2A/5-HT2C-mediated cortical and striatal excitation disrupts dopaminergic motor regulation; drugs that antagonize 5-HT2A relieve it, and drugs that raise synaptic serotonin through other receptors provoke it.",
+   "persistence": {
+    "predicts_outlasting_drug": "underdetermined",
+    "role": "underdetermined",
+    "provenance": "NONE"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "fail",
+    "G3": "partial",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "partial",
+    "G8": "fail",
+    "G9": "partial",
+    "G10": "partial",
+    "G11": "partial"
+   }
+  },
+  {
+   "slug": "striatal-iron-d2-coupling",
+   "label": "Striatal iron-D2 coupling: competing deficiency and deposition stories",
+   "one_line": "Akathisia arises when iron-dysregulated striatal dopaminergic signaling drops below an initiation threshold — deficiency lowering D2 receptor availability (peripheral-iron story) versus neuroleptic-driven chelation and basal-ganglia iron deposition poisoning dopaminergic signaling from the other direction (Gold-Lenox counter-story) — with both arms carried, not harmonized.",
+   "persistence": {
+    "predicts_outlasting_drug": "yes",
+    "role": "both",
+    "provenance": "DIRECT_HUMAN_AKATHISIA"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "partial",
+    "G3": "partial",
+    "G4": "partial",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "pass",
+    "G8": "pass",
+    "G9": "partial",
+    "G10": "partial",
+    "G11": "fail"
+   }
+  },
+  {
+   "slug": "striatal-mu-opioid-striosomal-signalling",
+   "label": "Striatal mu-opioid / striosomal signalling: enkephalin tone in the patch compartment as the akathisia state",
+   "one_line": "Loss of D2 signalling raises enkephalin tone and shifts activity in the mu-opioid-receptor-rich striosome compartment, whose noncanonical direct and indirect pathways control nigral dopamine release, locomotion and an aversive hypothalamic-habenular output — so the urge-to-move and its dysphoria are a compartment-level imbalance that opioid agonism relieves.",
+   "persistence": {
+    "predicts_outlasting_drug": "no",
+    "role": "initiation-only",
+    "provenance": "NONE"
+   },
+   "gates": {
+    "G1": "partial",
+    "G2": "fail",
+    "G3": "partial",
+    "G4": "pass",
+    "G5": "partial",
+    "G6": "partial",
+    "G7": "fail",
+    "G8": "pass",
+    "G9": "partial",
+    "G10": "partial",
+    "G11": "fail"
+   }
+  }
+ ],
+ "families": [
+  {
+   "id": "fam_dopamine-striatal-core",
+   "board": "dopamine-striatal",
+   "members": [
+    "indirect-pathway-msn-imbalance",
+    "dopamine-error-inverted-u"
+   ]
+  },
+  {
+   "id": "fam_dopamine-striatal-compartment-modulators",
+   "board": "dopamine-striatal",
+   "members": [
+    "accumbens-core-shell-mismatch",
+    "adenosine-a2a-d2-gain-control"
+   ]
+  },
+  {
+   "id": "fam_iron",
+   "board": "all-others",
+   "members": [
+    "striatal-iron-d2-coupling"
+   ]
+  },
+  {
+   "id": "fam_opioid-striosomal",
+   "board": "all-others",
+   "members": [
+    "striatal-mu-opioid-striosomal-signalling"
+   ]
+  },
+  {
+   "id": "fam_serotonergic",
+   "board": "all-others",
+   "members": [
+    "serotonergic-5ht2a-overdrive"
+   ]
+  },
+  {
+   "id": "fam_noradrenergic-interoceptive",
+   "board": "all-others",
+   "members": [
+    "noradrenergic-interoceptive-gain"
+   ]
+  },
+  {
+   "id": "fam_sensorimotor-prediction",
+   "board": "all-others",
+   "members": [
+    "sensorimotor-prediction-mismatch"
+   ]
+  },
+  {
+   "id": "fam_plasticity-maintenance",
+   "board": "all-others",
+   "members": [
+    "corticostriatal-plasticity-maintenance"
+   ]
+  }
+ ],
+ "phenotypes": {
+  "chronic_persistent": {
+   "T": 1,
+   "reservoir_n": 60,
+   "reservoir_above_T": 3,
+   "rated_above_T": 45,
+   "stability": {
+    "rated_stable": 286,
+    "rated_both": 439,
+    "reservoir_stable": 31,
+    "reservoir_both": 60
+   },
+   "relief": 5,
+   "worsen": 40,
+   "same_sign_pairs": 2,
+   "controls": [
+    {
+     "id": "T:ADRB1@antagonism",
+     "M": -0.5,
+     "m1": -0.5,
+     "m2": -0.5,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ADRB2@antagonism",
+     "M": -0.6,
+     "m1": -0.6,
+     "m2": -0.6,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ALDH5A1@inhibition",
+     "M": 0.75,
+     "m1": 1.1,
+     "m2": 0.4,
+     "v1": "harmful",
+     "v2": "harmful",
+     "above": false
+    },
+    {
+     "id": "T:CHRM1@antagonism",
+     "M": -0.5,
+     "m1": -0.6,
+     "m2": -0.4,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:HTR1B@agonism",
+     "M": -1.25,
+     "m1": -1.3,
+     "m2": -1.2,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:HTR1D@agonism",
+     "M": -1.05,
+     "m1": -1.4,
+     "m2": -0.7,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:HTR2A@antagonism",
+     "M": -1,
+     "m1": -1.1,
+     "m2": -0.9,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    }
+   ]
+  },
+  "withdrawal": {
+   "T": 0.3,
+   "reservoir_n": 60,
+   "reservoir_above_T": 2,
+   "rated_above_T": 84,
+   "stability": {
+    "rated_stable": 105,
+    "rated_both": 439,
+    "reservoir_stable": 3,
+    "reservoir_both": 60
+   },
+   "relief": 5,
+   "worsen": 65,
+   "same_sign_pairs": 2,
+   "controls": [
+    {
+     "id": "T:ADRB1@antagonism",
+     "M": -0.15,
+     "m1": 0.2,
+     "m2": -0.5,
+     "v1": "harmful",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ADRB2@antagonism",
+     "M": -0.25,
+     "m1": -0.1,
+     "m2": -0.4,
+     "v1": "abstain",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ALDH5A1@inhibition",
+     "M": -0.15,
+     "m1": -0.2,
+     "m2": -0.1,
+     "v1": "beneficial",
+     "v2": "abstain",
+     "above": false
+    },
+    {
+     "id": "T:CHRM1@antagonism",
+     "M": 0.1,
+     "m1": 0.3,
+     "m2": -0.1,
+     "v1": "harmful",
+     "v2": "abstain",
+     "above": false
+    },
+    {
+     "id": "T:HTR1B@agonism",
+     "M": -0.25,
+     "m1": 0,
+     "m2": -0.5,
+     "v1": "abstain",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:HTR1D@agonism",
+     "M": -0.1,
+     "m1": -0.1,
+     "m2": -0.1,
+     "v1": "abstain",
+     "v2": "abstain",
+     "above": false
+    },
+    {
+     "id": "T:HTR2A@antagonism",
+     "M": -0.55,
+     "m1": -0.4,
+     "m2": -0.7,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    }
+   ]
+  },
+  "tardive": {
+   "T": 1.15,
+   "reservoir_n": 60,
+   "reservoir_above_T": 3,
+   "rated_above_T": 53,
+   "stability": {
+    "rated_stable": 307,
+    "rated_both": 439,
+    "reservoir_stable": 23,
+    "reservoir_both": 60
+   },
+   "relief": 4,
+   "worsen": 49,
+   "same_sign_pairs": 2,
+   "controls": [
+    {
+     "id": "T:ADRB1@antagonism",
+     "M": -0.85,
+     "m1": -1,
+     "m2": -0.7,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ADRB2@antagonism",
+     "M": -0.75,
+     "m1": -0.6,
+     "m2": -0.9,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:ALDH5A1@inhibition",
+     "M": 0.7,
+     "m1": 1.3,
+     "m2": 0.1,
+     "v1": "harmful",
+     "v2": "harmful",
+     "above": false
+    },
+    {
+     "id": "T:CHRM1@antagonism",
+     "M": -0.5,
+     "m1": -0.5,
+     "m2": -0.5,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:HTR1B@agonism",
+     "M": -1.4,
+     "m1": -1.4,
+     "m2": -1.4,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:HTR1D@agonism",
+     "M": -1,
+     "m1": -1.3,
+     "m2": -0.7,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:HTR2A@antagonism",
+     "M": -1.25,
+     "m1": -1.2,
+     "m2": -1.3,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    }
+   ]
+  },
+  "acute": {
+   "T": 1.1,
+   "reservoir_n": 60,
+   "reservoir_above_T": 3,
+   "rated_above_T": 93,
+   "stability": {
+    "rated_stable": 327,
+    "rated_both": 439,
+    "reservoir_stable": 17,
+    "reservoir_both": 60
+   },
+   "relief": 23,
+   "worsen": 70,
+   "same_sign_pairs": 1,
+   "controls": [
+    {
+     "id": "T:ADRB1@antagonism",
+     "M": -1.25,
+     "m1": -1.5,
+     "m2": -1,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:ADRB2@antagonism",
+     "M": -1.35,
+     "m1": -1.4,
+     "m2": -1.3,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:ALDH5A1@inhibition",
+     "M": 0.7,
+     "m1": 1.2,
+     "m2": 0.2,
+     "v1": "harmful",
+     "v2": "harmful",
+     "above": false
+    },
+    {
+     "id": "T:CHRM1@antagonism",
+     "M": -0.95,
+     "m1": -0.7,
+     "m2": -1.2,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": false
+    },
+    {
+     "id": "T:HTR1B@agonism",
+     "M": -1.85,
+     "m1": -1.9,
+     "m2": -1.8,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:HTR1D@agonism",
+     "M": -1.4,
+     "m1": -1.3,
+     "m2": -1.5,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    },
+    {
+     "id": "T:HTR2A@antagonism",
+     "M": -1.85,
+     "m1": -1.9,
+     "m2": -1.8,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "above": true
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "T:APC@decrease",
+   "gene": "APC",
+   "pert": "decrease",
+   "role": "null-reservoir-control",
+   "dir": "null_reservoir (embedded negative control)",
+   "layer": "unclassified_neighbour",
+   "tier": 2,
+   "uniprot": "P25054",
+   "asks": 2,
+   "cap": false,
+   "r1": "USED",
+   "r2": "USED",
+   "ph": {
+    "chronic_persistent": {
+     "M": 0.5,
+     "m1": 0.6,
+     "m2": 0.4,
+     "v1": "harmful",
+     "v2": "harmful",
+     "st": true,
+     "ls": null,
+     "pair": null,
+     "fam": "2/2",
+     "bd": 0.5,
+     "bo": 0.5,
+     "p1": "drives",
+     "p2": "underdetermined"
+    },
+    "withdrawal": {
+     "M": 0.05,
+     "m1": 0.1,
+     "m2": 0,
+     "v1": "abstain",
+     "v2": "abstain",
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": 0,
+     "bo": 0.083,
+     "p1": "drives",
+     "p2": "underdetermined"
+    },
+    "tardive": {
+     "M": 0.3,
+     "m1": 0.5,
+     "m2": 0.1,
+     "v1": "harmful",
+     "v2": "abstain",
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": "2/2",
+     "bd": 0.25,
+     "bo": 0.333,
+     "p1": "drives",
+     "p2": "underdetermined"
+    },
+    "acute": {
+     "M": 0.25,
+     "m1": 0.4,
+     "m2": 0.1,
+     "v1": "harmful",
+     "v2": "abstain",
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": "2/2",
+     "bd": 0.25,
+     "bo": 0.25,
+     "p1": "drives",
+     "p2": "underdetermined"
+    }
+   },
+   "cites": null
+  },
+  {
+   "id": "T:ARC@decrease",
+   "gene": "ARC",
+   "pert": "decrease",
+   "role": "rated",
+   "dir": "open (both directions)",
+   "layer": "plasticity",
+   "tier": 2,
+   "uniprot": "Q7LC44",
+   "asks": 2,
+   "cap": false,
+   "r1": "USED",
+   "r2": "USED",
+   "ph": {
+    "chronic_persistent": {
+     "M": -1.2,
+     "m1": -1,
+     "m2": -1.4,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "st": true,
+     "ls": "RELIEF",
+     "pair": "OPPOSITE_SIGN",
+     "fam": "5/5",
+     "bd": -1.25,
+     "bo": -1.167,
+     "p1": "reverses",
+     "p2": "reverses"
+    },
+    "withdrawal": {
+     "M": -0.1,
+     "m1": -0.1,
+     "m2": -0.1,
+     "v1": "abstain",
+     "v2": "abstain",
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": "0/1",
+     "bd": 0,
+     "bo": -0.167,
+     "p1": "reverses",
+     "p2": "reverses"
+    },
+    "tardive": {
+     "M": -0.75,
+     "m1": -0.7,
+     "m2": -0.8,
+     "v1": "beneficial",
+     "v2": "beneficial",
+     "st": true,
+     "ls": null,
+     "pair": null,
+     "fam": "5/5",
+     "bd": -0.75,
+     "bo": -0.75,
+     "p1": "reverses",
+     "p2": "reverses"
+    },
+    "acute": {
+     "M": -0.05,
+     "m1": -0.1,
+     "m2": 0,
+     "v1": "abstain",
+     "v2": "abstain",
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": 0,
+     "bo": -0.083,
+     "p1": "reverses",
+     "p2": "reverses"
+    }
+   },
+   "cites": {
+    "given": 14,
+    "pmid_given": 0,
+    "resolved_strict": 3,
+    "title_mismatch": 1,
+    "weak": 2,
+    "unresolvable": 0,
+    "unparseable": 0,
+    "inference_markers": 0,
+    "unchecked": 8
+   }
+  },
+  {
+   "id": "T:CAMK2B@increase",
+   "gene": "CAMK2B",
+   "pert": "increase",
+   "role": "rated",
+   "dir": "open (both directions)",
+   "layer": "plasticity",
+   "tier": 2,
+   "uniprot": "Q13554",
+   "asks": 2,
+   "cap": false,
+   "r1": "USED",
+   "r2": "USED",
+   "ph": {
+    "chronic_persistent": {
+     "M": 1.55,
+     "m1": 1.5,
+     "m2": 1.6,
+     "v1": "harmful",
+     "v2": "harmful",
+     "st": true,
+     "ls": "WORSEN",
+     "pair": "OPPOSITE_SIGN",
+     "fam": "7/7",
+     "bd": 1.625,
+     "bo": 1.5,
+     "p1": "drives",
+     "p2": "drives"
+    },
+    "withdrawal": {
+     "M": 1,
+     "m1": 1.2,
+     "m2": 0.8,
+     "v1": "harmful",
+     "v2": "harmful",
+     "st": true,
+     "ls": "WORSEN",
+     "pair": null,
+     "fam": "5/5",
+     "bd": 1,
+     "bo": 1,
+     "p1": "drives",
+     "p2": "drives"
+    },
+    "tardive": {
+     "M": 1.35,
+     "m1": 1.2,
+     "m2": 1.5,
+     "v1": "harmful",
+     "v2": "harmful",
+     "st": true,
+     "ls": "WORSEN",
+     "pair": null,
+     "fam": "7/7",
+     "bd": 1.375,
+     "bo": 1.333,
+     "p1": "drives",
+     "p2": "drives"
+    },
+    "acute": {
+     "M": 1.2,
+     "m1": 1.1,
+     "m2": 1.3,
+     "v1": "harmful",
+     "v2": "harmful",
+     "st": true,
+     "ls": "WORSEN",
+     "pair": null,
+     "fam": "6/6",
+     "bd": 1.375,
+     "bo": 1.083,
+     "p1": "drives",
+     "p2": "drives"
+    }
+   },
+   "cites": {
+    "given": 20,
+    "pmid_given": 0,
+    "resolved_strict": 5,
+    "title_mismatch": 0,
+    "weak": 2,
+    "unresolvable": 1,
+    "unparseable": 0,
+    "inference_markers": 2,
+    "unchecked": 10
+   }
+  },
+  {
+   "id": "T:HAMP@decrease",
+   "gene": "HAMP",
+   "pert": "decrease",
+   "role": "rated",
+   "dir": "open (both directions)",
+   "layer": null,
+   "tier": null,
+   "uniprot": null,
+   "asks": 2,
+   "cap": false,
+   "r1": "MISSING",
+   "r2": "MISSING",
+   "ph": {
+    "chronic_persistent": {
+     "M": null,
+     "m1": null,
+     "m2": null,
+     "v1": null,
+     "v2": null,
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": null,
+     "bo": null,
+     "p1": null,
+     "p2": null
+    },
+    "withdrawal": {
+     "M": null,
+     "m1": null,
+     "m2": null,
+     "v1": null,
+     "v2": null,
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": null,
+     "bo": null,
+     "p1": null,
+     "p2": null
+    },
+    "tardive": {
+     "M": null,
+     "m1": null,
+     "m2": null,
+     "v1": null,
+     "v2": null,
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": null,
+     "bo": null,
+     "p1": null,
+     "p2": null
+    },
+    "acute": {
+     "M": null,
+     "m1": null,
+     "m2": null,
+     "v1": null,
+     "v2": null,
+     "st": false,
+     "ls": null,
+     "pair": null,
+     "fam": null,
+     "bd": null,
+     "bo": null,
+     "p1": null,
+     "p2": null
+    }
+   },
+   "cites": null
+  }
+ ],
+ "detail": {
+  "T:ARC@decrease": {
+   "repeats": [
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r1",
+     "ask": "2026-10-02_census_sweep_r1_354",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r1/cells/T_ARC_decrease/claims/2026-10-02_census_sweep_r1_354_gemini.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r1_354.md",
+      "layer": "plasticity",
+      "tier": 2,
+      "uniprot": "Q7LC44",
+      "target_name": null,
+      "perturbation_text": "decrease of this target's activity",
+      "species_system": "rodent",
+      "persistence": {
+       "relation": "reverses",
+       "species": "rodent",
+       "why": "Arc is required to consolidate/maintain NMDAR-dependent corticostriatal potentiation [5][6][14], so decreasing it would unlock rather than entrench a drug-outlasting plasticity state (inference)."
+      },
+      "direction_note": "Direction is non-trivial — D2 blockade (the akathisia-causing signature) UPREGULATES striatal Arc [3][9][13], so decreasing Arc opposes the drug's molecular fingerprint and is scored relieving in plasticity models; but Arc's dual role (LTP maintenance vs LTD/AMPAR endocytosis and homeostatic scaling [5][11]) means the sign could invert if loss of Arc instead disinhibits excitatory drive.",
+      "falsifier": "Striatal Arc knockdown/knockout failing to attenuate D2-antagonist-induced akathisia-like/locomotor behavior and failing to prevent persistence of corticostriatal potentiation would refute this claim set.",
+      "why_verbatim": "Decreasing ARC is a predominantly plasticity-level, drug-outlasting lever that is scored as relieving (most strongly chronic_persistent) in the three plasticity/indirect-pathway models where Arc executes D2-blockade-driven corticostriatal potentiation, near-neutral in the acute transmitter-dynamic models, and modestly relieving but non-persistent in the striosomal mu-opioid model.",
+      "citations": [
+       {
+        "id": "Waters et al., 2014, J Neural Transm",
+        "title": "dopaminergic stabilizers enhance cortico-striatal Arc, D2 blockade increases striatal Arc",
+        "year": null
+       },
+       {
+        "id": "Zhang & Bramham, 2021, Eur J Neurosci (PMID 32888346)",
+        "title": "Arc in long-term synaptic plasticity",
+        "year": null
+       },
+       {
+        "id": "Chen et al., 2023, Mol Neurobiol (PMID 37338805)",
+        "title": "Arc LTP maintenance/LTD AMPAR endocytosis",
+        "year": null
+       },
+       {
+        "id": "Gong et al., 2020, Neurobiol Learn Mem (PMID 31904548)",
+        "title": "striatal Arc in striatopallidal vs striatonigral motor learning",
+        "year": null
+       },
+       {
+        "id": "Wang & Pickel, 2004, J Neurosci Res",
+        "title": "Arc coexpressed with MOR in caudate-putamen",
+        "year": null
+       },
+       {
+        "id": "Ziółkowska et al., 2005, J Neurosci Res",
+        "title": "morphine/MOR induces striatal Arc",
+        "year": null
+       },
+       {
+        "id": "Kim et al., 2018, Exp Mol Med",
+        "title": "Arc homeostatic scaling and AMPAR trafficking.",
+        "year": null
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         -1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.2,
+         0.2
+        ],
+        "why": "No identified route linking Arc to accumbens shell β-adrenergic/noradrenergic overdrive; only a weak downstream plasticity tie to any persistent component (inference)."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.25,
+         0.2,
+         0.25,
+         0.2
+        ],
+        "why": "Arc sits downstream of D2-gated corticostriatal glutamate/NMDA tone [3][7], so lowering it could blunt gain-set plasticity but not acute A2A-D2 heterotetramer signalling (inference)."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         -3,
+         -1,
+         -2,
+         0
+        ],
+        "c": [
+         0.5,
+         0.35,
+         0.45,
+         0.4
+        ],
+        "why": "D2 blockade raises striatal Arc [3][9][13] and Arc executes NMDAR-dependent corticostriatal potentiation/AMPAR trafficking [5][6][11]; removing it should prevent the locked potentiation this model says persists."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.3,
+         0.25,
+         0.3,
+         0.3
+        ],
+        "why": "Arc is a readout of dopamine/NMDA tone rather than a determinant of acute nigrostriatal tone [3][7], so reducing it barely moves the inverted-U acutely but may ease the plasticity-maintained tail (inference)."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         -2,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.4,
+         0.25,
+         0.35,
+         0.3
+        ],
+        "why": "Arc is preferentially induced in striatopallidal (indirect-pathway) MSNs during learning [14] and after D2 antagonism [3], so lowering it could rebalance maladaptive indirect-pathway plasticity over time (inference)."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.15,
+         0.15,
+         0.15,
+         0.15
+        ],
+        "why": "No identified mechanistic bridge between Arc and peripheral β-adrenergic interoceptive afference (inference)."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.25,
+         0.15,
+         0.2,
+         0.2
+        ],
+        "why": "Arc could in principle shape the cortical/parietal comparator via AMPAR scaling [5][10], but no direct evidence ties it to this predictive-coding mismatch (inference)."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.15,
+         0.15
+        ],
+        "why": "No identified route from Arc to 5-HT2A/2C cortical-striatal excitation; speculative only via downstream glutamatergic plasticity (inference)."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         -1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.2,
+         0.2
+        ],
+        "why": "Arc does not set iron-dependent D2 availability or the initiation threshold; link is only via downstream glutamatergic plasticity (inference)."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         0,
+         0,
+         -1,
+         -1
+        ],
+        "c": [
+         0.25,
+         0.25,
+         0.3,
+         0.3
+        ],
+        "why": "Arc coexpresses with MOR in striosomal dendrites [12] and is MOR/MAPK-inducible [4][15], so reducing it may dampen enkephalin-driven striosomal plasticity, but this model does not persist."
+       }
+      }
+     }
+    },
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r2",
+     "ask": "2026-10-02_census_sweep_r2_354",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r2/cells/T_ARC_decrease/claims/2026-10-02_census_sweep_r2_354_recover.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r2_354.md",
+      "layer": "plasticity",
+      "tier": 2,
+      "uniprot": "Q7LC44",
+      "target_name": null,
+      "perturbation_text": "decrease of this target's activity",
+      "species_system": "rodent",
+      "persistence": {
+       "relation": "reverses",
+       "species": "rodent",
+       "why": "As a plasticity effector whose D2-blockade-driven rise maintains NMDA-dependent corticostriatal potentiation, decreasing Arc would tend to unlock rather than entrench a maladaptive state [3][10][11]."
+      },
+      "direction_note": "Direction is non-trivial — Arc rises with D2 blockade, so decreasing it is a counter-move; it is near-neutral acutely (does not alter DA tone) but potentially relieving for persistence/chronic phenotypes by blocking plasticity consolidation.",
+      "falsifier": "Genetic or pharmacological reduction of striatal Arc that fails to attenuate (or that worsens) D2-antagonist-induced corticostriatal potentiation and the chronic motor-restlessness readout would refute this claim set.",
+      "why_verbatim": "Decreasing ARC is a plasticity-level counter-move to D2 blockade that is essentially neutral acutely across most models but conditionally relieving in the plasticity-maintenance, indirect-pathway, serotonergic, and striosomal models for late/chronic phenotypes, with its clearest predicted benefit — and a persistence-reversing role — under the corticostriatal-plasticity-maintenance model.",
+      "citations": [
+       {
+        "id": "Waters et al., 2014, J Neural Transm",
+        "title": "dopaminergic stabilizers enhance cortico-striatal Arc",
+        "year": 2014
+       },
+       {
+        "id": "Daberkow et al., 2007, Eur J Neurosci",
+        "title": "Arc in striatal efferent neurons",
+        "year": 2007
+       },
+       {
+        "id": "Wang & Pickel, 2004, J Neurosci Res",
+        "title": "Arc co-expressed with MOR in caudate-putamen",
+        "year": 2004
+       },
+       {
+        "id": "Ziółkowska et al., 2005, J Neurosci Res",
+        "title": "morphine/MOR induces striatal Arc",
+        "year": 2005
+       },
+       {
+        "id": "Serres et al., 2012, Neuropharmacology",
+        "title": "α2-blockade induces Arc via glutamate receptors",
+        "year": 2012
+       },
+       {
+        "id": "Zhang & Bramham, 2021, Eur J Neurosci",
+        "title": "Arc in bidirectional synaptic plasticity",
+        "year": 2021
+       },
+       {
+        "id": "Kim et al., 2018, Exp Mol Med",
+        "title": "Arc, AMPAR trafficking and homeostatic plasticity",
+        "year": 2018
+       },
+       {
+        "id": "Mottarlini et al., 2024, Curr Neuropharmacol",
+        "title": "psychotropic drugs converge on Arc",
+        "year": 2024
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         -1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.18,
+         0.1,
+         0.12,
+         0.12
+        ],
+        "why": "No identified link between Arc and β-adrenergic shell overdrive; only a weak downstream-plasticity route in chronic phase (inference) [13]."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.22,
+         0.15,
+         0.2,
+         0.15
+        ],
+        "why": "Arc sits downstream of D2 tone, so lowering it could blunt the plasticity read-out of A2A-D2 gain, but model is underdetermined on persistence [3][8]."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         -3,
+         -1,
+         -2,
+         0
+        ],
+        "c": [
+         0.4,
+         0.3,
+         0.35,
+         0.2
+        ],
+        "why": "D2 blockade raises striatal Arc and drives NMDA-dependent corticostriatal potentiation; reducing the Arc effector would oppose the locked-in potentiation this model holds responsible [3][10][11]."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.22,
+         0.15,
+         0.18,
+         0.15
+        ],
+        "why": "Arc does not set nigrostriatal DA tone itself, so acute inverted-U position is unchanged; only indirect plasticity effects late (inference) [8]."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         -2,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.3,
+         0.2,
+         0.25,
+         0.2
+        ],
+        "why": "Arc is induced in both striatopallidal (PPE+) and striatonigral MSNs; lowering it would shift direct/indirect plasticity balance, direction uncertain [15]."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         -1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.18,
+         0.1,
+         0.12,
+         0.12
+        ],
+        "why": "α2-blockade induces central Arc, but this model's urge is peripheral-sympathetic interoceptive, which Arc does not govern [5][13]."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.18,
+         0.15
+        ],
+        "why": "Arc supports cortical plasticity underlying prediction learning, so reduced Arc might degrade the comparator over time; model underdetermined on persistence (inference) [6][11]."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         -1,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.25,
+         0.18,
+         0.25,
+         0.2
+        ],
+        "why": "5-HT2A drives AMPA-dependent Arc induction, so lowering Arc blunts the downstream excitatory plasticity read-out of 5-HT2A overdrive [5][17]."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         -1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.2,
+         0.1,
+         0.15,
+         0.15
+        ],
+        "why": "Arc is downstream of D2 availability, not iron/D2 initiation threshold, so reducing it does not restore sub-threshold DA signalling; faint chronic plasticity effect (inference) [3]."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         -2,
+         0,
+         -1,
+         0
+        ],
+        "c": [
+         0.3,
+         0.2,
+         0.25,
+         0.2
+        ],
+        "why": "Arc is co-expressed with MOR in striosomes and induced by MOR/enkephalin signalling, so lowering it could dampen striosomal plasticity shifts from raised enkephalin tone [4][9][12][16]."
+       }
+      }
+     }
+    }
+   ]
+  },
+  "T:CAMK2B@increase": {
+   "repeats": [
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r1",
+     "ask": "2026-10-02_census_sweep_r1_306",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r1/cells/T_CAMK2B_increase/claims/2026-10-02_census_sweep_r1_306_gemini.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r1_306.md",
+      "layer": "plasticity",
+      "tier": 2,
+      "uniprot": "Q13554",
+      "target_name": null,
+      "perturbation_text": "increase of this target's activity",
+      "species_system": "rodent",
+      "persistence": {
+       "relation": "drives",
+       "species": "rodent",
+       "why": "CaMKIIβ autophosphorylation and GluN2B-anchored LTP maintenance make increased activity a substrate for self-sustaining corticostriatal potentiation that could outlast the causative agent [1][6][14]."
+      },
+      "direction_note": "Direction is non-trivial—increased CaMKIIβ raises MSN excitatory drive and locks in potentiation (worsening), yet its D2R and inverted-U effects could theoretically relieve if baseline tone sits on the excess limb; net sign is model-dependent.",
+      "falsifier": "Selectively increasing CaMKIIβ activity in striatal MSNs (e.g., constitutively active T287D βCaMKII) fails to shift corticostriatal potentiation, MSN direct/indirect balance, or akathisia-like restlessness, and does not outlast the intervention.",
+      "why_verbatim": "Increasing CaMKIIβ activity is hypothesized to worsen akathisia-severity chiefly through the plasticity-maintenance and indirect-pathway-imbalance models—where it drives and sustains maladaptive corticostriatal potentiation—with weaker, direction-uncertain effects across the D2-gain, inverted-U, iron, and opioid-striosomal models and no identified serotonergic route.",
+      "citations": [
+       {
+        "id": "Yasuda, 2022, Nat Rev Neurosci",
+        "title": "CaMKII central organizer of plasticity [1]",
+        "year": 2022
+       },
+       {
+        "id": "Klug, 2012, PLoS One",
+        "title": "CaMKII inhibition and MSN excitability [2]",
+        "year": 2012
+       },
+       {
+        "id": "Zhang, 2014, Sci Rep",
+        "title": "CaMKII–D2R interaction in LID [3][9][12]",
+        "year": 2014
+       },
+       {
+        "id": "Nicoll, 2023, Physiol Rev",
+        "title": "synaptic memory and CaMKII [6][8]",
+        "year": 2023
+       },
+       {
+        "id": "Pasek, 2015, Mol Cell Neurosci",
+        "title": "striatal CaMKII regulation [7]",
+        "year": 2015
+       },
+       {
+        "id": "Cai, 2023, Cell Rep",
+        "title": "CaMKIIβ isoform roles in LTP [14]",
+        "year": 2023
+       },
+       {
+        "id": "Kourrich, 2012, J Neurosci",
+        "title": "striatal αCaMKII and reward sensitization [16]",
+        "year": 2012
+       },
+       {
+        "id": "Koch, 1997, J Neurochem",
+        "title": "CaMKII and MOR desensitization [13]",
+        "year": 1997
+       },
+       {
+        "id": "Lou, 1999, Mol Pharmacol",
+        "title": "βCaMKII overshoot in morphine withdrawal [17]",
+        "year": 1999
+       },
+       {
+        "id": "inference for noradrenergic/serotonergic/sensorimotor routes.",
+        "title": "",
+        "year": null
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.25,
+         0.2,
+         0.2,
+         0.15
+        ],
+        "why": "Autonomous CaMKII in NAc shell lowers shell MSN firing and gates reward/arousal plasticity [16]; a shell noradrenergic-overdrive route is inference, and this model does not persist (persists:no), capping chronic weight."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.25,
+         0.2,
+         0.2,
+         0.2
+        ],
+        "why": "CaMKIIα/β binds the D2R third intracellular loop and modulates D2 signalling [3][12], so raising kinase activity could reset A2A–D2 gain, but direction on motor state is underdetermined (inference)."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         4,
+         2,
+         3,
+         2
+        ],
+        "c": [
+         0.6,
+         0.35,
+         0.45,
+         0.4
+        ],
+        "why": "CaMKII is the core maintainer of NMDAR-dependent potentiation via GluN2B binding and T286 autophosphorylation [1][6][14]; increasing CaMKIIβ activity would deepen the locked-in corticostriatal LTP this model invokes (persists:yes), worst in chronic_persistent."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         2,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.3,
+         0.2,
+         0.25,
+         0.2
+        ],
+        "why": "CaMKII shapes dopaminergic transmission and is implicated in levodopa-induced dyskinesia [3][9], but whether increased activity moves tone up or down the inverted-U is undetermined (inference); persists:yes lifts chronic slightly."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         3,
+         2,
+         2,
+         2
+        ],
+        "c": [
+         0.4,
+         0.3,
+         0.35,
+         0.3
+        ],
+        "why": "CaMKII sets the MSN excitability rheostat—its inhibition cuts excitatory drive and raises intrinsic excitability [2][7], so increased activity would shift direct/indirect MSN balance, the urge-generating variable (persists:yes)."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.15,
+         0.12,
+         0.12,
+         0.12
+        ],
+        "why": "No identified route links CaMKIIβ to peripheral beta-adrenergic interoceptive gain; any CNS contribution is speculative (inference), persistence underdetermined."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.15,
+         0.12,
+         0.12,
+         0.12
+        ],
+        "why": "CaMKII-dependent cortical plasticity could in principle alter a parietal-cingulate comparator, but no specific evidence connects the target to sensorimotor prediction error (inference), underdetermined."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.12,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "No CaMKIIβ–5-HT2A/2C mechanistic link was identified in retrieved literature; no plausible route, low confidence reflects sparse data not confident neutrality."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.18,
+         0.15
+        ],
+        "why": "CaMKII–D2R interaction could alter D2 availability/signalling near an initiation threshold [3][12], but no iron-coupling evidence for this kinase (inference); persists:yes gives minor chronic weight."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         1,
+         2,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.3,
+         0.2,
+         0.2
+        ],
+        "why": "CaMKII phosphorylates MOR Ser261/266 driving agonist desensitization [13], and βCaMKII shows selective overshoot during opioid withdrawal [17], so increased activity most plausibly perturbs striosomal enkephalin/MOR tone on withdrawal; model persists:no."
+       }
+      }
+     }
+    },
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r2",
+     "ask": "2026-10-02_census_sweep_r2_306",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r2/cells/T_CAMK2B_increase/claims/2026-10-02_census_sweep_r2_306_gemini.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r2_306.md",
+      "layer": "plasticity",
+      "tier": 2,
+      "uniprot": "Q13554",
+      "target_name": null,
+      "perturbation_text": "increase of this target's activity",
+      "species_system": "rodent",
+      "persistence": {
+       "relation": "drives",
+       "species": "rodent",
+       "why": "CAMK2B up-regulation would promote NMDAR-dependent potentiation maintenance and CaMKII–D2R plastic interactions (linked to levodopa-dyskinesia), a maladaptive state that could outlast the agent, shown mainly in mouse/rat [6][12][16]."
+      },
+      "direction_note": "Under the inverted-U model the sign is baseline-contingent: the same CAMK2B increase could relieve if tone is sub-optimal or worsen if supra-optimal — effect direction is not fixed.",
+      "falsifier": "Selective striatal/cerebellar CAMK2B gain-of-function (constitutively active or over-expressed) that fails to alter akathisia-like restlessness and fails to enhance corticostriatal/MSN LTP maintenance or CaMKII–D2R interaction would refute this claim set.",
+      "why_verbatim": "Increasing CAMK2B activity is rated most robustly pro-akathisia and persistence-driving under the corticostriatal-plasticity-maintenance and indirect-pathway models (where it deepens an LTP/MSN-imbalance lock), moderately worsening under D2-gain and mu-opioid/striosomal models, direction-ambiguous under the inverted-U model, and only weakly/indirectly engaged by the noradrenergic, 5-HT2A, iron, an",
+      "citations": [
+       {
+        "id": "PMID 36056211, Yasuda 2022, Nat Rev Neurosci",
+        "title": "CaMKII central organizer of plasticity",
+        "year": 2022
+       },
+       {
+        "id": "Zhang 2014, Sci Rep",
+        "title": "CaMKII–D2R interaction in levodopa dyskinesia",
+        "year": 2014
+       },
+       {
+        "id": "PMID 38151481, Villalobos-Escobedo 2024, Eur J Neurosci",
+        "title": "CaMKII modulation of D2/D3 striatopallidal signalling",
+        "year": 2024
+       },
+       {
+        "id": "PMID 26255006, Pasek 2015, Mol Cell Neurosci",
+        "title": "CaMKII regulation in striatal MSNs",
+        "year": 2015
+       },
+       {
+        "id": "Nicoll & Schulman 2023, Physiol Rev",
+        "title": "CaMKIIβ in LTP",
+        "year": 2023
+       },
+       {
+        "id": "PMID 9326307, Koch 1997, J Neurochem",
+        "title": "CaMKII desensitizes mu-opioid receptor",
+        "year": 1997
+       },
+       {
+        "id": "PMID 10051541, Lou 1999, Mol Pharmacol",
+        "title": "CaMKIIβ overshoot on morphine withdrawal",
+        "year": 1999
+       },
+       {
+        "id": "Kool 2016, Sci Rep",
+        "title": "CAMK2B in locomotion",
+        "year": 2016
+       },
+       {
+        "id": "PMID 15970592, Turner 2005, JBC",
+        "title": "calmodulin–5-HT2A",
+        "year": 2005
+       },
+       {
+        "id": "inference for uncited mechanistic bridges.",
+        "title": "",
+        "year": null
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.15,
+         0.2
+        ],
+        "why": "CaMKII sits downstream of Ca²⁺/β-adrenergic synaptic signaling generally, but no shell-specific noradrenergic bridge is identified; model's persists:no caps the chronic cell (inference) [1]."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         1,
+         1,
+         2,
+         2
+        ],
+        "c": [
+         0.25,
+         0.2,
+         0.3,
+         0.3
+        ],
+        "why": "CaMKII binds the D2R third intracellular loop and modulates D2–Gαi/cAMP gain on striatopallidal neurons, so increased activity could skew D2-set motor state; persistence underdetermined [2][7][12]."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         4,
+         2,
+         3,
+         2
+        ],
+        "c": [
+         0.5,
+         0.35,
+         0.45,
+         0.4
+        ],
+        "why": "CaMKII (including the β isoform) is the core NMDAR→GluN2B-dependent LTP maintenance engine; raising activity would deepen the potentiation lock this model says outlasts the drug (persists:yes) [1][6][16]."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         2,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.3,
+         0.15,
+         0.2,
+         0.2
+        ],
+        "why": "CaMKII shapes striatal dopamine-dependent plasticity, but inverted-U means a given CaMKII increase could worsen or relieve depending on baseline tone — direction non-trivial (inference) [1][10]."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         3,
+         1,
+         2,
+         2
+        ],
+        "c": [
+         0.35,
+         0.25,
+         0.3,
+         0.3
+        ],
+        "why": "CaMKII is differentially gated by striatal Ca²⁺ channels in MSNs and regulates D2/D3 striatopallidal output, so increased activity would push direct/indirect balance, worsening the urge-generating error (persists:yes) [7][10]."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         1,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.15,
+         0.2
+        ],
+        "why": "only a generic central-plasticity bridge to this peripheral β-adrenergic interoceptive model is identifiable; persistence underdetermined (inference) [1]."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         2,
+         1,
+         1,
+         1
+        ],
+        "c": [
+         0.25,
+         0.15,
+         0.2,
+         0.2
+        ],
+        "why": "CaMKII underlies the cortical/cerebellar plasticity a parietal-cingulate comparator would rely on, but no direct comparator link is cited; persistence underdetermined [1][3]."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         1,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.15,
+         0.2
+        ],
+        "why": "calmodulin binds 5-HT2A and regulates its coupling/phosphorylation, but a CaMKII-β-specific route is not established, so any effect is weak/indirect; persistence underdetermined [15]."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         1,
+         0,
+         1,
+         0
+        ],
+        "c": [
+         0.2,
+         0.15,
+         0.15,
+         0.15
+        ],
+        "why": "no identified mechanistic bridge between CAMK2B and iron-dependent D2 availability beyond shared Ca²⁺ signaling; near-null with low confidence (inference) [10]."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         1,
+         2,
+         2,
+         2
+        ],
+        "c": [
+         0.2,
+         0.3,
+         0.3,
+         0.3
+        ],
+        "why": "CaMKII phosphorylates mu-opioid receptor Ser261/266 driving desensitization, and CaMKIIβ specifically overshoots on opioid withdrawal, so increased activity shifts enkephalin/striosomal tone — but model's persists:no limits the chronic cell [4][14][19]."
+       }
+      }
+     }
+    }
+   ]
+  },
+  "T:HAMP@decrease": {
+   "repeats": [
+    {
+     "status": "MISSING",
+     "run": "2026-10-02_census_sweep_r1",
+     "ask": "2026-10-02_census_sweep_r1_269",
+     "superseded": [],
+     "errors": [
+      {
+       "run": "2026-10-02_census_sweep_r1",
+       "ask_id": "2026-10-02_census_sweep_r1_269",
+       "claims_file": "engine/runs/2026-10-02_census_sweep_r1/cells/T_HAMP_decrease/claims/2026-10-02_census_sweep_r1_269_gemini.json",
+       "errors": [
+        "missing_slugs:sensorimotor-prediction-mismatch"
+       ]
+      }
+     ],
+     "rec": null
+    },
+    {
+     "status": "MISSING",
+     "run": "2026-10-02_census_sweep_r2",
+     "ask": "2026-10-02_census_sweep_r2_269",
+     "superseded": [],
+     "errors": [
+      {
+       "run": "2026-10-02_census_sweep_r2",
+       "ask_id": "2026-10-02_census_sweep_r2_269",
+       "claims_file": "engine/runs/2026-10-02_census_sweep_r2/cells/T_HAMP_decrease/claims/2026-10-02_census_sweep_r2_269_gemini.json",
+       "errors": [
+        "missing_slugs:striatal-mu-opioid-striosomal-signalling"
+       ]
+      }
+     ],
+     "rec": null
+    }
+   ]
+  },
+  "T:APC@decrease": {
+   "repeats": [
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r1",
+     "ask": "2026-10-02_census_sweep_r1_499",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r1/cells/T_APC_decrease/claims/2026-10-02_census_sweep_r1_499_gemini.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r1_499.md",
+      "layer": "unclassified_neighbour",
+      "tier": 2,
+      "uniprot": "P25054",
+      "target_name": null,
+      "perturbation_text": "decrease of this target's activity",
+      "species_system": "rodent",
+      "persistence": {
+       "relation": "drives",
+       "species": "rodent",
+       "why": "APC loss produces sustained β-catenin accumulation with enhanced LTP and immature spines, a maladaptive plasticity state that could outlast an acute trigger [19][8][20]."
+      },
+      "direction_note": "Direction is non-trivial — APC loss perturbs dopamine/serotonin distribution and corticostriatal plasticity but the sign of any akathisia effect is not fixed by current data, so \"decrease\" is not reliably relieving or worsening across models.",
+      "falsifier": "Targeted APC knockdown/loss in corticostriatal or striatal circuits fails to alter D2-blockade-induced akathisia-like behavior and produces no β-catenin-dependent change in corticostriatal plasticity.",
+      "why_verbatim": "Decreasing APC has no committed role in most dopaminergic/adenosine/opioid/iron akathisia models, but under the plasticity-maintenance model (and, weakly, the dopamine inverted-U, MSN-imbalance, and 5-HT2A models) its β-catenin–driven synaptic effects give it a conditional, persistence-driving but direction-uncertain place.",
+      "citations": [
+       {
+        "id": "Mohn et al., 2014, Molecular Psychiatry",
+        "title": "APC deletion, cognitive/autism-like disabilities and synaptic β-catenin/LTP changes",
+        "year": 2014
+       },
+       {
+        "id": "Onouchi et al., 2014, Molecular Brain",
+        "title": "Apc C-terminal deletion, schizophrenia-related phenotypes and altered dopamine/serotonin",
+        "year": 2014
+       },
+       {
+        "id": "Shimomura et al., 2007, European Journal of Neuroscience",
+        "title": "APC required for PSD-95/AMPA receptor clustering",
+        "year": 2007
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "no identified link between APC/Wnt-β-catenin and shell β-adrenergic noradrenergic overdrive (inference)."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "no evidence APC modulates A2A–D2 heterotetramer gain on striatopallidal neurons (inference)."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         2,
+         1,
+         2,
+         1
+        ],
+        "c": [
+         0.35,
+         0.2,
+         0.3,
+         0.2
+        ],
+        "why": "APC loss raises β-catenin and enhances canonical-Wnt-dependent potentiation/immature spines in forebrain incl. striatum, a bias toward the model's plasticity-lock that could worsen late/persistent akathisia [19][8][3]."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         1,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.15,
+         0.1,
+         0.15,
+         0.15
+        ],
+        "why": "APC C-terminal deletion alters brain dopamine distribution, a nonspecific route that could displace dopamine tone from the inverted-U optimum in either direction [4]."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         1,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.1,
+         0.15,
+         0.15
+        ],
+        "why": "APC loss alters striatal β-catenin and excitatory synapse number/maturation, plausibly unbalancing direct/indirect MSN output but direction unspecified [3][19]."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "no identified route from APC to peripheral sympathetic/β-adrenergic interoceptive gain (inference)."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "APC shapes cortical synaptic maturation generally, but no specific tie to a parietal-cingulate comparator prediction error (inference)[19]."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         1,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.15,
+         0.1,
+         0.15,
+         0.15
+        ],
+        "why": "APC C-terminal deletion also alters brain serotonin distribution, a weak nonspecific route to 5-HT2A/2C imbalance [4]."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "no identified relationship between APC and striatal iron handling or D2 availability threshold (inference)."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.1,
+         0.1,
+         0.1
+        ],
+        "why": "no evidence APC shifts enkephalin tone or striosomal mu-opioid compartment signalling (inference)."
+       }
+      }
+     }
+    },
+    {
+     "status": "USED",
+     "run": "2026-10-02_census_sweep_r2",
+     "ask": "2026-10-02_census_sweep_r2_499",
+     "superseded": [],
+     "errors": [],
+     "rec": {
+      "file": "engine/runs/2026-10-02_census_sweep_r2/cells/T_APC_decrease/claims/2026-10-02_census_sweep_r2_499_gemini.json",
+      "extractor": "google/gemini-3.8-flash",
+      "source_answer": "2026-10-02_census_sweep_r2_499.md",
+      "layer": "unclassified_neighbour",
+      "tier": 2,
+      "uniprot": "P25054",
+      "target_name": null,
+      "perturbation_text": "decrease of this target's activity",
+      "species_system": "not-stated",
+      "persistence": {
+       "relation": "underdetermined",
+       "species": "not-stated",
+       "why": "Only a speculative plasticity-scaffold route (via the persists:yes plasticity model) could plausibly outlast exposure, but no data commit APC to driving or reversing a maladaptive striatal state; inference."
+      },
+      "direction_note": "Direction is non-trivial under plasticity/inverted-U/MSN-balance models: decreasing APC could shift synaptic potentiation either way depending on baseline Wnt/beta-catenin tone, so a worsening sign is assumed but not established.",
+      "falsifier": "Striatal-specific APC loss-of-function (or Wnt/beta-catenin disruption) in a validated model produces no change in corticostriatal potentiation, MSN direct/indirect balance, or akathisia-like hyperkinetic/urge behavior.",
+      "why_verbatim": "Across the ten models APC-decrease has no confidently identified akathisia route except a weak, undetermined-direction plasticity-scaffold bridge under the corticostriatal-plasticity-maintenance (and marginally the inverted-U and MSN-imbalance) models, with all other models returning explicit near-zero.",
+      "citations": [
+       {
+        "id": "inference",
+        "title": "",
+        "year": null
+       }
+      ],
+      "models": {
+       "accumbens-core-shell-mismatch": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.08,
+         0.06,
+         0.08,
+         0.08
+        ],
+        "why": "No mechanistic bridge from APC/Wnt loss to shell beta-adrenergic noradrenergic overdrive; inference only."
+       },
+       "adenosine-a2a-d2-gain-control": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.07,
+         0.06,
+         0.07,
+         0.07
+        ],
+        "why": "No identified link between APC and A2A-D2 heterotetramer gain-setting on striatopallidal MSNs; inference."
+       },
+       "corticostriatal-plasticity-maintenance": {
+        "e": [
+         2,
+         0,
+         1,
+         1
+        ],
+        "c": [
+         0.2,
+         0.1,
+         0.18,
+         0.18
+        ],
+        "why": "APC scaffolds beta-catenin/cytoskeleton at synapses, so reduced APC could bias NMDA-dependent corticostriatal potentiation toward the model's locked-in plastic state — inference, not akathisia-specific."
+       },
+       "dopamine-error-inverted-u": {
+        "e": [
+         1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.1,
+         0.08,
+         0.09,
+         0.1
+        ],
+        "why": "APC could perturb striatal synaptic tone and nudge the inverted-U, but direction of dopamine-tone shift is undetermined; inference."
+       },
+       "indirect-pathway-msn-imbalance": {
+        "e": [
+         1,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.11,
+         0.08,
+         0.09,
+         0.1
+        ],
+        "why": "APC-dependent cytoskeletal/Wnt effects could in principle shift direct/indirect MSN balance, but sign is unspecified; inference."
+       },
+       "noradrenergic-interoceptive-gain": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.06,
+         0.05,
+         0.06,
+         0.06
+        ],
+        "why": "No route from APC to peripheral sympathetic/beta-adrenergic interoceptive gain; inference."
+       },
+       "sensorimotor-prediction-mismatch": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.07,
+         0.05,
+         0.06,
+         0.06
+        ],
+        "why": "No identified bridge from APC to parietal-cingulate comparator prediction error; inference."
+       },
+       "serotonergic-5ht2a-overdrive": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.06,
+         0.05,
+         0.06,
+         0.06
+        ],
+        "why": "No mechanistic link between APC and 5-HT2A/2C cortical-striatal excitation; inference."
+       },
+       "striatal-iron-d2-coupling": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.07,
+         0.06,
+         0.07,
+         0.07
+        ],
+        "why": "No identified connection between APC and striatal iron handling or D2 availability; inference."
+       },
+       "striatal-mu-opioid-striosomal-signalling": {
+        "e": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "c": [
+         0.08,
+         0.06,
+         0.07,
+         0.07
+        ],
+        "why": "No bridge from APC to enkephalin tone or striosomal mu-opioid compartment signalling; inference."
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "_note": "SAMPLE: 5 of 502 rows (full file is 5.3 MB). rows[] and detail{} have the same shape for every row. definitions = REGISTRATION.json D1-D12 + display_rule verbatim."
+}

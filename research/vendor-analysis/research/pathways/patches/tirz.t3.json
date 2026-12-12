@@ -1,0 +1,579 @@
+{
+ "patch_version": "1.0",
+ "compound": "Tirzepatide",
+ "add_nodes": [
+  {
+   "id": "pn_qol",
+   "label": "Improved health-related quality of life / patient-reported outcomes",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "verified",
+   "tier": "secondary",
+   "mechanism_confidence": "high",
+   "notes": "SURMOUNT-1: significant HRQoL/PRO improvement vs placebo; largely weight-mediated."
+  },
+  {
+   "id": "pn_hs",
+   "label": "Hidradenitis suppurativa improvement (investigational)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": "MONDO:0006559",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Open-label single-center proof-of-concept (uncontrolled, E2 ceiling); anti-inflammatory + weight-loss rationale."
+  },
+  {
+   "id": "pn_cud",
+   "label": "Reduced cocaine taking / motivation / seeking (cocaine use disorder, investigational)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Rodent only; attenuated cocaine-evoked mesolimbic dopamine and self-administration/seeking."
+  },
+  {
+   "id": "pn_smi",
+   "label": "Improved outcomes in schizophrenia-spectrum disorders (reduced mortality/hospitalization/suicidal behavior)",
+   "layer": 10,
+   "kind": "clinical_effect",
+   "primary_id": null,
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Single retrospective cohort (n=3618); association only, confounding by indication/healthy-adherer bias likely. Counters a-priori suicidality/anhedonia concern."
+  },
+  {
+   "id": "pn_microbiota",
+   "label": "Gut microbiome / enterohepatic bile-acid axis modulation",
+   "layer": 8,
+   "kind": "cell_tissue",
+   "primary_id": "UBERON:0000160",
+   "xrefs": null,
+   "identity_status": "tentative",
+   "tier": "minor",
+   "mechanism_confidence": "low",
+   "notes": "Diabetic-mouse: shifted microbiota composition and bile-acid metabolism accompanying hepatic steatosis relief; causality vs weight/food-intake not isolated."
+  }
+ ],
+ "add_edges": [
+  {
+   "id": "p42",
+   "source": "n_tzp",
+   "target": "pn_mood",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "chronic dosing; depression-like model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "unpredictable-chronic-mild-stress paradigm",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "UCMS behavioral depression model",
+    "citations": [
+     {
+      "id": "PMID:42131414",
+      "title": "Evaluating the antidepressant effects of tirzepatide on unpredictable chronic mild stress-induced depression in Swiss Albino mice",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Supports the chronic-anxiolytic/antidepressant arm of the biphasic pn_mood node (low-impact journal, animal-only)."
+  },
+  {
+   "id": "p43",
+   "source": "n_weight",
+   "target": "pn_qol",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E1",
+    "species": "human",
+    "system": "RCT (SURMOUNT-1)",
+    "citations": [
+     {
+      "id": "PMID:39497468",
+      "title": "Association between weight reduction achieved with tirzepatide and quality of life in adults with obesity: Results from the SURMOUNT-1 study",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "secondary",
+   "salience": 0.5,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Dose/weight-loss-magnitude related HRQoL gain."
+  },
+  {
+   "id": "p44",
+   "source": "pn_inflam_down",
+   "target": "pn_hs",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "investigational, uncontrolled",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "anti-inflammatory action",
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label single-center proof-of-concept",
+    "citations": [
+     {
+      "id": "PMID:41329144",
+      "title": "An Open-Label, Single-Center Proof of Concept Study Evaluating the Efficacy and Safety of Tirzepatide for Moderate to Severe Hidradenitis Suppurativa",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "No control arm; E2 ceiling per design."
+  },
+  {
+   "id": "p45",
+   "source": "n_weight",
+   "target": "pn_hs",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "obesity-associated HS",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "open-label proof-of-concept",
+    "citations": [
+     {
+      "id": "PMID:41329144",
+      "title": "An Open-Label, Single-Center Proof of Concept Study Evaluating the Efficacy and Safety of Tirzepatide for Moderate to Severe Hidradenitis Suppurativa",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Weight-mediated contribution cannot be separated from direct anti-inflammatory effect in this design."
+  },
+  {
+   "id": "p46",
+   "source": "pn_vta_da",
+   "target": "pn_cud",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": null,
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "attenuated cocaine-evoked accumbal dopamine",
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "cocaine self-administration / microdialysis",
+    "citations": [
+     {
+      "id": "PMID:41875498",
+      "title": "Tirzepatide attenuates mesolimbic cocaine-evoked dopamine levels and reduces cocaine taking, motivation and seeking behaviours in male rodents",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Mechanistically parallel to the AUD/nicotine mesolimbic branch; male rodents only."
+  },
+  {
+   "id": "p47",
+   "source": "n_tzp",
+   "target": "pn_cud",
+   "type": "treats",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "investigational",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "rodent",
+    "system": "operant cocaine behaviors",
+    "citations": [
+     {
+      "id": "PMID:41875498",
+      "title": "Tirzepatide attenuates mesolimbic cocaine-evoked dopamine levels and reduces cocaine taking, motivation and seeking behaviours in male rodents",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Reduced taking, motivation (progressive ratio) and seeking; no human data."
+  },
+  {
+   "id": "p48",
+   "source": "n_tzp",
+   "target": "pn_smi",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": {
+    "metric": "outcome",
+    "value": null,
+    "unit": "reduced mortality/hospitalization/suicidal behavior",
+    "assay": "1-yr retrospective cohort, n=3618",
+    "species": "human"
+   },
+   "selectivity": null,
+   "condition": {
+    "applies_when": "schizophrenia-spectrum disorder",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E2",
+    "species": "human",
+    "system": "retrospective cohort",
+    "citations": [
+     {
+      "id": "PMID:41389474",
+      "title": "Association between tirzepatide use and risk of mortality, hospitalization, and suicidal behavior in patients with schizophrenia spectrum disorders: A one-year retrospective cohort study of 3618 patients",
+      "year": 2026
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.4,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Association only; provides observational counter-evidence to the hypothesized anhedonia/suicidality signal (p14/p15)."
+  },
+  {
+   "id": "p49",
+   "source": "n_tzp",
+   "target": "pn_neuroprotect",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "Parkinson's-disease model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "promotion of mitochondrial homeostasis",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "PD model",
+    "citations": [
+     {
+      "id": "PMID:40886502",
+      "title": "GLP-1/GIP dual agonist tirzepatide alleviates mice model of Parkinson's disease by promoting mitochondrial homeostasis",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "PD-model benefit; contrasts with negative AD-model data (see revise on pn_neuroprotect)."
+  },
+  {
+   "id": "p50",
+   "source": "n_tzp",
+   "target": "pn_microbiota",
+   "type": "upstream_activates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": null,
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "diabetic mice, 16S + bile-acid metabolomics",
+    "citations": [
+     {
+      "id": "PMID:39752752",
+      "title": "Dual GIP and GLP-1 receptor agonist tirzepatide alleviates hepatic steatosis and modulates gut microbiota and bile acid metabolism in diabetic mice",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.35,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Sign 1 denotes modulation; weight/intake confounding not excluded."
+  },
+  {
+   "id": "p51",
+   "source": "pn_microbiota",
+   "target": "pn_liver",
+   "type": "ameliorates",
+   "sign": 1,
+   "quant": null,
+   "selectivity": null,
+   "condition": {
+    "applies_when": "diabetic model",
+    "route": null,
+    "dose_threshold": null
+   },
+   "via": "bile-acid signaling",
+   "evidence": {
+    "grade": "E3",
+    "species": "mouse",
+    "system": "diabetic hepatic steatosis",
+    "citations": [
+     {
+      "id": "PMID:39752752",
+      "title": "Dual GIP and GLP-1 receptor agonist tirzepatide alleviates hepatic steatosis and modulates gut microbiota and bile acid metabolism in diabetic mice",
+      "year": 2025
+     }
+    ],
+    "inferred": false
+   },
+   "tier": "minor",
+   "salience": 0.3,
+   "collapsed": false,
+   "hidden_members": [],
+   "feedback": false,
+   "blend_emergent": false,
+   "notes": "Adds a gut-liver axis contributor to the existing hepatic-steatosis/MASH branch."
+  }
+ ],
+ "revise": [
+  {
+   "target": "pn_neuroprotect",
+   "field": "notes",
+   "from": "Preclinical only (APP/PS1, PD models); BDNF up, NLRP3/GFAP down, brain glucose metabolism improved.",
+   "to": "CONFLICTING preclinical evidence. Parkinson's-disease models show benefit (mitochondrial homeostasis; PMID:40886502), and some AD models report BDNF up / NLRP3-GFAP down. However, a rigorous study in 5XFAD and APP/PS1 mice found NO effect of tirzepatide (or semaglutide) on plaque burden, IBA1+/GFAP+ glia, or neurobehavioral/cognitive testing despite metabolic improvement (PMID:39216535). Net Alzheimer-pathology benefit is therefore unsupported; no human neurodegeneration RCT exists.",
+   "reason": "Second-pass negative primary study directly contradicts the AD-neuroprotection claim; node must reflect conflict rather than uniform benefit.",
+   "citations": [
+    {
+     "id": "PMID:39216535",
+     "title": "The GLP-1 medicines semaglutide and tirzepatide do not alter disease-related pathology, behaviour or cognitive function in 5XFAD and APP/PS1 mice",
+     "year": 2024
+    },
+    {
+     "id": "PMID:40886502",
+     "title": "GLP-1/GIP dual agonist tirzepatide alleviates mice model of Parkinson's disease by promoting mitochondrial homeostasis",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p31",
+   "field": "notes",
+   "from": "No human neurodegeneration RCT for tirzepatide.",
+   "to": "No human neurodegeneration RCT for tirzepatide. Preclinical neuroprotection is model-dependent and contradicted in AD models: a controlled 5XFAD/APP/PS1 study found no change in plaque, gliosis, behavior or cognition (PMID:39216535). Retain at low confidence.",
+   "reason": "Flag conflicting negative AD evidence against the BDNF->neuroprotection edge.",
+   "citations": [
+    {
+     "id": "PMID:39216535",
+     "title": "The GLP-1 medicines semaglutide and tirzepatide do not alter disease-related pathology, behaviour or cognitive function in 5XFAD and APP/PS1 mice",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "target": "e37",
+   "field": "notes",
+   "from": "FDA-approved OSA indication (weight-mediated).",
+   "to": "FDA-approved OSA indication. SURMOUNT-OSA showed pAHI improvement significant vs baseline as early as Week 4, and investigators note the relative contribution of weight loss versus other (possibly weight-independent) effects remains undetermined — so a purely weight-mediated edge may be incomplete.",
+   "reason": "SURMOUNT-OSA time-course analysis adds a possible non-weight-mediated component and an early-onset detail.",
+   "citations": [
+    {
+     "id": "PMID:41135142",
+     "title": "Tirzepatide for sleep-disordered breathing in SURMOUNT-OSA: Time course and association with body weight",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "target": "p14",
+   "field": "notes",
+   "from": "No causal human signal; RCT/pharmacovigilance do not confirm. Added at E6 because mechanism (phasic DA attenuation) plausibly predicts anhedonia, flagged in EASO/EFAD consensus.",
+   "to": "No causal human signal; RCT/pharmacovigilance do not confirm, and a retrospective schizophrenia-spectrum cohort found REDUCED suicidal behavior with tirzepatide (PMID:41389474), providing observational counter-evidence. Retained at E6 only as a mechanism-implied hypothesis (phasic-DA attenuation; rimonabant analogy).",
+   "reason": "New observational human data weigh against the hypothesized anhedonia/suicidality edge; keep but explicitly counter-weighted.",
+   "citations": [
+    {
+     "id": "PMID:41389474",
+     "title": "Association between tirzepatide use and risk of mortality, hospitalization, and suicidal behavior in patients with schizophrenia spectrum disorders: A one-year retrospective cohort study of 3618 patients",
+     "year": 2026
+    }
+   ]
+  }
+ ],
+ "retract": [],
+ "searched_not_found": [
+  {
+   "topic": "Sleep (OSA time-course / weight-independence)",
+   "detail": "Prior patch said only weight-mediated OSA data existed; REFINED — SURMOUNT-OSA time-course analysis (PMID:41135142) now shows early (Week 4) pAHI improvement and raises but does not resolve a possible weight-independent component. Still no primary data on insomnia or sleep architecture per se."
+  },
+  {
+   "topic": "Gambling/compulsive shopping, akathisia/EPS/dyskinesia, off-target receptor affinity, Russian-language bioregulator literature, active metabolites",
+   "detail": "None of the 12 supplied papers address these; prior-patch negatives stand uncorrected."
+  },
+  {
+   "topic": "Social-media / infodemiology adverse-event signal",
+   "detail": "PMID:40706081 (Facebook GLP-1 RA posts) reviewed but provides no tirzepatide-specific, quantifiable AE finding beyond class-level anecdote (E0); no new edge anchored."
+  }
+ ],
+ "verdicts": [
+  {
+   "pmid": "PMID:39216535",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Rigorous E3 negative study in two AD mouse models directly contradicts the first-pass AD-neuroprotection claim; used to revise pn_neuroprotect and p31 to reflect conflicting evidence."
+  },
+  {
+   "pmid": "PMID:42131414",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific E3 UCMS depression model supports the chronic-antidepressant arm of pn_mood (edge p42); low-impact journal, animal-only, so minor tier."
+  },
+  {
+   "pmid": "PMID:41135142",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SURMOUNT-OSA E1 time-course sub-analysis refines e37 (early Week-4 effect; weight-independence undetermined). No new node needed — OSA already in graph."
+  },
+  {
+   "pmid": "PMID:41820035",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Clinical practice guideline on OSA, not primary evidence and not specific to tirzepatide; reviews/guidelines excluded."
+  },
+  {
+   "pmid": "PMID:39497468",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "SURMOUNT-1 E1 PRO analysis supports a new weight-mediated HRQoL clinical-effect node (pn_qol, edge p43)."
+  },
+  {
+   "pmid": "PMID:40706081",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Social-media infodemiology (E0), class-level, no quantifiable tirzepatide-specific AE; existing E0 anecdotal edges already capture anecdotal signal."
+  },
+  {
+   "pmid": "PMID:41329144",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Open-label uncontrolled human proof-of-concept (E2 ceiling) supports a new investigational HS indication (pn_hs, edges p44/p45)."
+  },
+  {
+   "pmid": "PMID:41875498",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific E3 rodent study of cocaine-evoked mesolimbic dopamine/behavior supports a new cocaine-use-disorder branch (pn_cud, edges p46/p47)."
+  },
+  {
+   "pmid": "PMID:41389474",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Retrospective human cohort (E2) supports pn_smi (edge p48) and provides observational counter-evidence revising the anhedonia/suicidality hypothesis (p14)."
+  },
+  {
+   "pmid": "PMID:39921911",
+   "used": false,
+   "access": "excerpt_only",
+   "reason": "Compounding-pharmacy HEOR analysis in a low-rigor journal; physical-function preservation already captured by p36 notes; not reliable primary evidence."
+  },
+  {
+   "pmid": "PMID:40886502",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific E3 Parkinson's-disease model (mitochondrial homeostasis) supports pn_neuroprotect for PD (edge p49) and informs the conflicting-evidence revision."
+  },
+  {
+   "pmid": "PMID:39752752",
+   "used": true,
+   "access": "excerpt_only",
+   "reason": "Tirzepatide-specific E3 diabetic-mouse study supports a new gut-microbiota/bile-acid axis node feeding the hepatic-steatosis branch (pn_microbiota, edges p50/p51)."
+  }
+ ],
+ "_turn": "t3",
+ "_article_id": "<id>",
+ "_summary": "[answer text omitted]"
+}

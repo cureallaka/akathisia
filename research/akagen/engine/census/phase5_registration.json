@@ -1,0 +1,58 @@
+{
+  "schema": "akagen-census-phase5-registration/v1",
+  "registered_utc": "2026-10-02",
+  "registered_by": "owner directives of 2026-10-02 (draft v2 items 1-8 + pre-step-0 directives + step-0 acceptance + post-step-0 schedule)",
+  "lane": "HYPOTHESIS WING — the registered Phase-5 configuration. Research hypothesis-generation only; not evidence, not treatment guidance.",
+  "universe": {
+    "targets_file": "census/targets-v2.json",
+    "rules_file": "census/rules_v2.json",
+    "freeze_file": "census/FREEZE-2026-10-02.v2.json",
+    "rated": 258,
+    "null_reservoir": 263,
+    "reservoir_sample": { "n": 30, "seed": 20261002, "tool": "engine/census/sample_null_reservoir.mjs", "status": "seed registered (maintainer-delegated)" }
+  },
+  "directions": {
+    "file": "engine/census/directions_v2.json",
+    "rule": "Tier 1 keeps ChEMBL-derived directions where the curated action types agree (58 rows); every other row is OPEN and is rated in BOTH directions; no direction screen (retired, never run)",
+    "open_direction_pair": {
+      "decrease": "decrease of this target's activity (the inhibition-class perturbation: antagonists, inverse agonists, inhibitors, blockers, negative allosteric modulators, depleters)",
+      "increase": "increase of this target's activity (the agonism/activation-class perturbation: agonists, activators, positive allosteric modulators)",
+      "ask_short_form": { "decrease": "decrease of this target's activity", "increase": "increase of this target's activity" },
+      "note": "the pair is the registered meaning; the ask renders the ask_short_form (the definitional tail is registered here and the linked-drug line shows the classes concretely) — the short form must remain a prefix of the definition, checked by the planner; a target-specific nuance lives in the ask's linked-drug line and the record's direction_note"
+    }
+  },
+  "template": { "file": "census_target_v3.md", "version": "census_target_v3", "frozen_for_generation_1": true, "note": "any template change restarts the probe discipline (v1-v3 + three probes are the precedent)" },
+  "semantics": {
+    "signal_bearing_cell": "|effect| >= 1 — confidence is REPORTED only, never a gate (draft v2 item 3)",
+    "stability": "agreement across repeat runs on ONE profile (unanimous verdicts across that profile's registered repeats) — profiles are separate instruments, not replicates; cross-profile agreement is a diagnostic only, never pooled or voted (draft v2 item 2, owner rule (c) replaced by the repeat-run rule)",
+    "families": { "file": "engine/census/model_families_DRAFT.json", "status": "owner-corrected 2026-10-02 (iron and opioid-striosomal own families, G8/G11; dopamine board = 4 models in 2 families); aggregation lens only — loaded by the scorer behind --families-explicit-draft until formally registered", "boards": ["dopamine-striatal", "all-others"] },
+    "output_gating": "generation 1 produces a SCREENING SHORTLIST; 'surfaced' requires repeat-run stability + family-level robustness + the adversarial pass (still HELD — nothing can surface in generation 1)"
+  },
+  "calibration": {
+    "standing_checks": ["CTL-1-mirtazapine-5ht2a", "CTL-2-propranolol-beta", "CTL-3-biperiden-route-split", "CTL-6-vitamin-b6 (EXPECTED_UNCOMPUTABLE)"],
+    "weak_nulls": {
+      "ids": ["CTL-4-zolmitriptan-null", "CTL-5-valproate-null"],
+      "status": "WEAK NULLS — reported, never gating (owner relabel 2026-10-02)",
+      "reason": "in the 2024 NMA (PMID 38451521) zolmitriptan and valproate were 'not significant', NOT shown ineffective; 'not significant' at this trial base is a weak null, not a demonstrated zero. The only zolmitriptan RCT (PMID 19342206, n=33, double-blind vs propranolol, no placebo) found it as effective as propranolol. CTL-5 is partial by construction (ALDH5A1 inhibition is valproate's only curated mechanism record).",
+      "evidence": "engine/census/step0_analysis.json (FAIL repeat-stable in all six profile-repeats under osler and sackett); (a) framing-artifact vs (b) real-signal remains OPEN — the weak-null relabel means the deviation is measured and reported, not adjudicated",
+      "template_note": "the template is NOT anchored to compound outcomes (maintainer directive; draft v2 item 3 stands)"
+    },
+    "evidence_note": "engine/census/step0_analysis.json; (a) vs (b) remains OPEN; the template is NOT anchored to compound outcomes"
+  },
+  "step0": { "registration": "engine/census/step0_registration.json", "executed": "2026-10-02, 42/42 asks, zero aborts", "result": "repeat agreement osler 96% / sackett 81% / snow 64%; null retest FAIL in all six profile-repeats", "analysis": "engine/census/step0_analysis.json" },
+  "sweep": {
+    "profile": "osler",
+    "profile_selection_evidence": "step 0 selects it: highest same-profile repeat agreement (96% vs 81%/64%) on the calibration cells, cheapest wall-clock (~109 s/ask measured), and the null-control behaviour is equally deviant on every profile (96%-agreement osler fails them too), so the sweep gains nothing from a less repeat-stable profile",
+    "repeat_count": "2 REPEATS (owner pick, 2026-10-02): 502 grid rows per repeat -> 1,004 asks (the earlier 518/1,036/1,554 figures predate the GNAS collapse; 4 UniProt isoform rows share one gene symbol and are merged)",
+    "excluded_cells": "the 7 control cells are at their registered 9-ask lifetime (step 0 IS their measurement) — the sweep planner refuses them BY GENE (ADRB1/ADRB2/CHRM1 are OPEN in directions_v2; a direction-keyed exclusion would have missed them)",
+    "grid_rows_per_repeat": "502 (computed from files: 51 chosen-direction rows + 200 rated-open rows x 2 + 30 reservoir-sample rows x 2; GNAS collapsed 4 UniProt isoform rows -> 1 gene cell, recorded on each tranche)",
+    "shortlist_floor": {
+      "rule": "a row reaches the screening shortlist only if its mean effect on that phenotype EXCEEDS the 95th percentile of |mean| across the 60 reservoir-sample rows (same phenotype, same repeat-stability rule) — the reservoir is the census's real null; effect size alone is not enough, the row must also clear the measured null band",
+      "status": "registered pre-run (maintainer directive 2026-10-02); implementation lands with the sweep analysis tooling",
+      "why": "the embedded negative controls measure the model's prior; a shortlist that does not clear the reservoir's own effect-size band is reading the prior as signal"
+    },
+    "run_schedule": "owner OK 2026-10-02 (replaces the night ramp): run day and night; first invocation --cap 50, then check.mjs green, then continuous with --day-budget 600 (account asks in the last 24 h from ~/.openevidence-mcp/db/oe.sqlite ask_log, read-only; at >= 600 wait and re-check every 15 min, logging each check); serial osler, pace 75 s, abort on two consecutive failures, a 429 stops the run (never a retry loop)"
+  },
+  "runner_discipline": "serial asks, pace >= 75 s, the engine's permanent-abort contract; nightly invocations use run.mjs --cap <n> with crash-resume",
+  "not_in_scope_of_this_registration": ["the adversarial pass (held)", "any composite score or ranking (the scorer emits values and flags only)", "Phase 2 (owner-run OE replication)", "census edits beyond the registered v2 amendment"]
+}

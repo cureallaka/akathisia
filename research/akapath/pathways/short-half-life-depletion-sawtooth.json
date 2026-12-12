@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "short-half-life-depletion-sawtooth",
+  "canonical_name": "Interdose depletion-depth sawtooth from short elimination half-life of VMAT2-inhibitor active moieties",
+  "aliases": [
+    "tetrabenazine interdose oscillation",
+    "depletion trough phenomenon",
+    "HTBZ half-life sawtooth",
+    "vesicular refill oscillation",
+    "depletion interdose fluctuation"
+  ],
+  "one_line": "Short elimination half-lives of tetrabenazine-class active moieties make vesicular depletion depth oscillate between doses, producing peak-window parkinsonian overshoot alternating with trough-window symptom rebound; longer-half-life moieties or divided dosing flatten the sawtooth.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "dorsal_striatum",
+    "nigrostriatal_projection"
+  ],
+  "targets": [
+    {
+      "symbol": "SLC18A2",
+      "kind": "transporter",
+      "direction": "other",
+      "note": "Occupancy and vesicular content oscillate with active-moiety plasma concentration."
+    },
+    {
+      "symbol": "Active-moiety elimination half-life of VMAT2 inhibitors",
+      "kind": "physiological_process",
+      "direction": "other",
+      "note": "The kinetic parameter whose magnitude sets sawtooth amplitude."
+    }
+  ],
+  "mechanism": {
+    "molecular": "VMAT2 occupancy tracks plasma concentration of the active moieties; with half-lives of only a few hours, occupancy falls substantially between doses, vesicular uptake partially recovers, and vesicular dopamine content refills until the next dose re-deepens depletion.",
+    "cellular": "Terminal vesicular content cycles between depleted and partially refilled states on a dosing-period timescale, with cytosolic synthesis running continuously into a refill sink whose size oscillates.",
+    "circuit": "Nigrostriatal output oscillates between a trough state (relative dopaminergic repletion, symptom rebound) and a peak state (deep depletion, parkinsonian overshoot), with cycle amplitude proportional to half-life and dose.",
+    "symptom": "Patients report clock-locked fluctuation: restlessness or akathisia-like discomfort emerging in the hours before the next dose and heaviness or slowness after dosing, a pattern easily misread as worsening tardive akathisia and answered with escalation that deepens the peak overshoot.",
+    "chain": [
+      "Short-half-life active moieties produce large interdose swings in VMAT2 occupancy",
+      "Vesicular content partially refills in the trough and is re-depleted at each peak",
+      "Nigrostriatal output oscillates between rebound and overshoot states",
+      "Symptoms fluctuate clock-locked to the dosing interval",
+      "Half-life-matched agent selection or divided dosing flattens the oscillation and stabilises the depletion programme"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "days for pattern recognition, with immediate effect on flattening once dosing is reshaped",
+    "reversibility": "fully_reversible",
+    "counter_argument": "Vesicular refill kinetics may be slow enough relative to even short half-lives that content does not meaningfully refill between doses, in which case the sawtooth is a plasma phenomenon without a vesicular correlate; the clinical fluctuation could also reflect receptor-state oscillation rather than supply oscillation."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 0,
+      "confidence": 0.65,
+      "rationale": "Smoothing the kinetics of a depleting agent does not engage the postsynaptic D2-blockade driver of acute akathisia; the record is exposure-shape bookkeeping for a class that is wrong-direction acutely, hence neutral rather than positive."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.6,
+      "rationale": "In tardive akathisia the depletion lever is best-evidence, and sawtooth flattening (longer-half-life moieties, divided dosing) stabilises response and removes the clock-locked fluctuation that drives misattribution and escalation - an enabling +2 on the lever."
+    },
+    "withdrawal": {
+      "effect": 1,
+      "confidence": 0.5,
+      "rationale": "During scaffold-style depletion across a taper, a sawtooth adds oscillation to an already unstable deblockade window; flattening modestly helps but the dominant withdrawal channels (glutamatergic rebound, noradrenergic surge) are untouched."
+    },
+    "chronic": {
+      "effect": 1,
+      "confidence": 0.45,
+      "rationale": "Chronic depletion therapy benefits from stable depth, but the record's chronic value is indirect and unproven; low confidence."
+    }
+  },
+  "interventions": [
+    {
+      "name": "Longer-half-life VMAT2-inhibitor moiety selection (deutetrabenazine, valbenazine)",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "half_life": "active-moiety half-lives of roughly 8-22 hours depending on agent, versus a few hours for immediate tetrabenazine metabolites",
+      "notes": "Descriptive: agent selection by kinetic profile, drawn from published pharmacokinetics."
+    },
+    {
+      "name": "Divided dosing of short-half-life agents",
+      "kind": "small_molecule_drug",
+      "availability": "prescription_specialist",
+      "notes": "Descriptive: frequency increase to reduce peak-trough amplitude, per published tetrabenazine titration practice."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "VMAT2 occupancy follows active-moiety plasma kinetics, so short half-lives produce interdose occupancy troughs and partial vesicular refill; the pharmacokinetic basis is label-documented half-life data.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "direction": "supports",
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "FDA label pharmacokinetics for tetrabenazine, deutetrabenazine and valbenazine",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-24T01:14:34.174Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Misreading trough-window rebound as tardive worsening and escalating depletion dose, deepening peak-window parkinsonian overshoot",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Clock-locked symptom diary before any escalation; depletion-emergent-restlessness-attribution-checkpoint"
+    }
+  ],
+  "interactions": [
+    {
+      "slug": "inter-dose-trough-amplitude-smoothing",
+      "type": "same_final_common_path",
+      "note": "Same sawtooth logic applied to antipsychotic exposure; this record is the depletion-side counterpart.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "vmat2-offset-kinetics-rebound-shape",
+      "type": "shares_target",
+      "note": "Both records concern depletion kinetics; offset kinetics governs discontinuation, this record the interdose cycle.",
+      "confidence": 0.7
+    },
+    {
+      "slug": "vmat2-depletion-restlessness-initiation-cessation-windows",
+      "type": "compensates_for",
+      "note": "Flattening the sawtooth reduces the trough-window misattribution hazard.",
+      "confidence": 0.65
+    },
+    {
+      "slug": "cyp2d6-depletion-agent-exposure-correction",
+      "type": "upstream_of",
+      "note": "Exposure-magnitude correction upstream of exposure-shape smoothing.",
+      "confidence": 0.6
+    }
+  ],
+  "biomarkers": [
+    "Clock-locked symptom diary relative to dose time",
+    "Trough versus peak timed motor-task scores",
+    "Platelet vesicular monoamine uptake sampled at trough and peak as a peripheral depletion-depth surrogate"
+  ],
+  "testable_predictions": [
+    "Tardive-syndrome symptom scores on short-half-life VMAT2 inhibitors correlate with time-since-dose, with worst scores immediately predose; switching to a longer-half-life moiety at equivalent daily exposure abolishes the time-locked component.",
+    "Platelet monoamine uptake sampled at trough versus peak differs significantly on short-half-life regimens and not on long-half-life regimens."
+  ],
+  "open_questions": [
+    "Whether vesicular content actually refills within a dosing interval at therapeutic doses or the fluctuation is purely receptor-side",
+    "Whether once-daily valbenazine fully flattens the cycle or introduces its own accumulation overshoot"
+  ],
+  "differential_notes": "Acute 0 (exposure-shape bookkeeping on a wrong-direction class), tardive +2 (stabilises the best-evidence lever), withdrawal +1 and chronic +1 (indirect stabilisation of depletion programmes in those phenotypes).",
+  "provenance": {
+    "created_at": "2026-08-27T15:46:14.884Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "run_20260826100454._pkxis_p11",
+    "domain": "fix-contested-5._h6wrc-0",
+    "grounding": "parametric_recall",
+    "updated_at": "2026-08-27T15:46:14.884Z",
+    "revision": 1,
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "id": "pw_short_half_life_depletion_sawtooth",
+  "scores": {
+    "breadth_score": 10.9,
+    "confidence": 0.54,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 8.9,
+    "translational_readiness": 0.4,
+    "discovery_value": 8.4,
+    "breadth": 1,
+    "harm_penalty": 0,
+    "signature": "A+0 T+2 W+1 C+1",
+    "scorer": "score/1.2.0",
+    "explain": "A+0 T+2 W+1 C+1 | POS=4 NEG=0 breadth=1 raw=4x1=4 breadth_score=10.9 conf=0.54 evid=0.05(mechanistic_inference) contra=0 => composite=8.9 translational=0.4 discovery=8.4"
+  }
+}

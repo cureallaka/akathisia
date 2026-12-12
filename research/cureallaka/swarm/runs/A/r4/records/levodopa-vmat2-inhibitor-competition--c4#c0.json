@@ -1,0 +1,117 @@
+{
+  "id": "levodopa-vmat2-inhibitor-competition#c4#c0",
+  "pass": "A",
+  "round": "r4",
+  "registration": "swarm/curriculum/preregistration-passa-r4.json",
+  "registration_commit": "5816891",
+  "seed": {
+    "id": "levodopa-vmat2-inhibitor-competition#c4#c0",
+    "slug": "levodopa-vmat2-inhibitor-competition#c4",
+    "verdict": "WEAKENED",
+    "severity": "major",
+    "polarity": "INSUFFICIENT",
+    "evidence_id": null,
+    "experiment_needed": "Within each clinical population separately, compare combination exposure with appropriate monotherapy and untreated or standard-care comparators. Prespecify additive and multiplicative interaction tests, distinguish akathisia from dyskinesia, parkinsonism, restless legs, and anxiety, and audit actual attribution and prescribing errors.",
+    "also_in": [],
+    "stratum": "remainder WEAKENED|major"
+  },
+  "epistemic": "SPECULATIVE",
+  "model": "z-ai/glm-5.3-flash",
+  "status": "OK",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": null,
+      "finish_reason": "stop",
+      "served_model": "z-ai/glm-5.3-flash",
+      "served_provider": "BaseTen",
+      "prompt_tokens": 1600,
+      "completion_tokens": 1270,
+      "reasoning_tokens": 0,
+      "billed_usd": 0.000875,
+      "router_estimate_usd": 0.000875,
+      "content_chars": 6220,
+      "usable": true
+    }
+  ],
+  "billed_usd": 0.000875,
+  "response": {
+    "outcome": "COMPETING_MECHANISMS",
+    "mechanisms": [
+      {
+        "id": "M1",
+        "statement": "Pharmacodynamic summation: the two agents independently increase dopaminergic tone or receptor occupancy at the same striatal circuit nodes, and the combination pushes those nodes past a threshold that neither reaches alone; akathisia risk is a threshold phenomenon, so co-exposure behaves as a dose-additive interaction rather than a new mechanism.",
+        "level": "receptor-level",
+        "components": [
+          "subjective urge",
+          "motor output"
+        ],
+        "explains": "Explains why the combination is risky even when each drug is individually sub-threshold, without requiring any new interaction pathway; also explains dose-dependence within each monotherapy arm.",
+        "fails_to_explain": "Partial: says little about the temporal signature (why onset may lag exposure or persist after washout), and treats subjective urge as a direct readout of receptor occupancy, which it is not obviously.",
+        "kills": "If interaction tests show the combination risk is significantly super-multiplicative (synergistic beyond dose-additivity) after correcting for actual exposure, a pure additive-threshold story is dead.",
+        "experiment_prediction": "In the population comparison, combination risk would exceed monotherapy risk roughly as predicted by additive (or at most modestly multiplicative) scaling of each drug's monotherapy effect; interaction term small or absent.",
+        "incompatible_with": [
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M2",
+        "statement": "Pharmacokinetic interaction: one agent alters the metabolism, protein binding, or transport of the other (e.g., CYP or transporter competition), so the combination produces supratherapeutic exposure to one drug that monotherapy never reaches; the 'interaction' is a prescribing/pharmacokinetics artifact, not a pharmacodynamic one.",
+        "level": "non-neural",
+        "components": [
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why combination risk can look synergistic even with no shared receptor target, and predicts that measured (not prescribed) dose is the real driver; also explains abrupt onset when the kinetic interaction accumulates.",
+        "fails_to_explain": "Partial: does not address why the subjective urge component appears at exposures that monotherapy patients sometimes tolerate at higher prescribed doses, and says nothing about cases where measured levels are normal.",
+        "kills": "If therapeutic drug monitoring or validated exposure estimates show combination cases have blood levels within the range seen in monotherapy patients who remain asymptomatic, the kinetic story is dead.",
+        "experiment_prediction": "After auditing actual attribution and measured exposure, the apparent interaction would shrink or vanish once corrected for actual systemic exposure; multiplicative interaction would be explained by exposure elevation, not receptor synergy.",
+        "incompatible_with": [
+          "M1",
+          "M3"
+        ]
+      },
+      {
+        "id": "M3",
+        "statement": "Circuit-level imbalance: the combination disrupts the balance between direct and indirect striatal pathways (or between striatal and pallidal output) in a way neither drug does alone, producing a distinct circuit state whose output is the restless motor signature; the combination creates a qualitatively different circuit regime, not just more of the same signal.",
+        "level": "circuit-level",
+        "components": [
+          "subjective urge",
+          "motor output",
+          "temporal signature"
+        ],
+        "explains": "Explains why the combination can produce a syndrome that neither monotherapy produces even at high dose, and why the phenotype may not resemble either drug's typical monotherapy side-effect profile; addresses urge and motor output together as outputs of one circuit state.",
+        "fails_to_explain": "Partial: does not explain dose-dependence within monotherapy arms, and gives no account of why the temporal signature sometimes persists after drug withdrawal if the circuit state is purely drug-driven.",
+        "kills": "If the phenotype of combination-exposed cases is indistinguishable (on structured differentiation) from high-dose monotherapy phenotypes of either drug alone, the 'qualitatively new circuit state' claim is dead.",
+        "experiment_prediction": "Combination-exposed cases would show a phenotype profile (urge/motor/timing pattern) that clusters separately from monotherapy and untreated comparators even after matching on dose and exposure; interaction tests would show super-additive risk.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M4"
+        ]
+      },
+      {
+        "id": "M4",
+        "statement": "Compensatory/homeostatic failure: each drug alone triggers a homeostatic adaptation (receptor upregulation, presynaptic compensation) that offsets its own perturbation; the combination disrupts the compensatory system itself, so the adaptation fails and the unbuffered perturbation surfaces as akathisia, with onset lagging exposure by the timescale of compensation.",
+        "level": "compensatory/homeostatic",
+        "components": [
+          "subjective urge",
+          "temporal signature"
+        ],
+        "explains": "Explains the delayed onset and the persistence after dechallenge (compensation, once broken, does not immediately restore), which neither M1 nor M2 accounts for; also explains why combination risk rises with duration, not just dose.",
+        "fails_to_explain": "Partial: says little about the immediate motor output component in cases with onset within hours, and does not predict which compensatory pathway is the relevant one without further specification.",
+        "kills": "If combination-exposed cases show onset tightly locked to first dose with no lag, and dechallenge produces immediate full resolution in all cases, the homeostatic-failure story is dead.",
+        "experiment_prediction": "In the population comparison, combination risk would rise with co-exposure duration beyond what dose-scaling predicts, and dechallenge behaviour in combination cases would show persistence or delayed resolution relative to monotherapy cases at matched dose.",
+        "incompatible_with": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "no_competitor_reason": ""
+  },
+  "raw": "```json\n{\n  \"outcome\": \"COMPETING_MECHANISMS\",\n  \"mechanisms\": [\n    {\n      \"id\": \"M1\",\n      \"statement\": \"Pharmacodynamic summation: the two agents independently increase dopaminergic tone or receptor occupancy at the same striatal circuit nodes, and the combination pushes those nodes past a threshold that neither reaches alone; akathisia risk is a threshold phenomenon, so co-exposure behaves as a dose-additive interaction rather than a new mechanism.\",\n      \"level\": \"receptor-level\",\n      \"components\": [\"subjective urge\", \"motor output\"],\n      \"explains\": \"Explains why the combination is risky even when each drug is individually sub-threshold, without requiring any new interaction pathway; also explains dose-dependence within each monotherapy arm.\",\n      \"fails_to_explain\": \"Partial: says little about the temporal signature (why onset may lag exposure or persist after washout), and treats subjective urge as a direct readout of receptor occupancy, which it is not obviously.\",\n      \"kills\": \"If interaction tests show the combination risk is significantly super-multiplicative (synergistic beyond dose-additivity) after correcting for actual exposure, a pure additive-threshold story is dead.\",\n      \"experiment_prediction\": \"In the population comparison, combination risk would exceed monotherapy risk roughly as predicted by additive (or at most modestly multiplicative) scaling of each drug's monotherapy effect; interaction term small or absent.\",\n      \"incompatible_with\": [\"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"statement\": \"Pharmacokinetic interaction: one agent alters the metabolism, protein binding, or transport of the other (e.g., CYP or transporter competition), so the combination produces supratherapeutic exposure to one drug that monotherapy never reaches; the 'interaction' is a prescribing/pharmacokinetics artifact, not a pharmacodynamic one.\",\n      \"level\": \"non-neural\",\n      \"components\": [\"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why combination risk can look synergistic even with no shared receptor target, and predicts that measured (not prescribed) dose is the real driver; also explains abrupt onset when the kinetic interaction accumulates.\",\n      \"fails_to_explain\": \"Partial: does not address why the subjective urge component appears at exposures that monotherapy patients sometimes tolerate at higher prescribed doses, and says nothing about cases where measured levels are normal.\",\n      \"kills\": \"If therapeutic drug monitoring or validated exposure estimates show combination cases have blood levels within the range seen in monotherapy patients who remain asymptomatic, the kinetic story is dead.\",\n      \"experiment_prediction\": \"After auditing actual attribution and measured exposure, the apparent interaction would shrink or vanish once corrected for actual systemic exposure; multiplicative interaction would be explained by exposure elevation, not receptor synergy.\",\n      \"incompatible_with\": [\"M1\", \"M3\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"statement\": \"Circuit-level imbalance: the combination disrupts the balance between direct and indirect striatal pathways (or between striatal and pallidal output) in a way neither drug does alone, producing a distinct circuit state whose output is the restless motor signature; the combination creates a qualitatively different circuit regime, not just more of the same signal.\",\n      \"level\": \"circuit-level\",\n      \"components\": [\"subjective urge\", \"motor output\", \"temporal signature\"],\n      \"explains\": \"Explains why the combination can produce a syndrome that neither monotherapy produces even at high dose, and why the phenotype may not resemble either drug's typical monotherapy side-effect profile; addresses urge and motor output together as outputs of one circuit state.\",\n      \"fails_to_explain\": \"Partial: does not explain dose-dependence within monotherapy arms, and gives no account of why the temporal signature sometimes persists after drug withdrawal if the circuit state is purely drug-driven.\",\n      \"kills\": \"If the phenotype of combination-exposed cases is indistinguishable (on structured differentiation) from high-dose monotherapy phenotypes of either drug alone, the 'qualitatively new circuit state' claim is dead.\",\n      \"experiment_prediction\": \"Combination-exposed cases would show a phenotype profile (urge/motor/timing pattern) that clusters separately from monotherapy and untreated comparators even after matching on dose and exposure; interaction tests would show super-additive risk.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M4\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"statement\": \"Compensatory/homeostatic failure: each drug alone triggers a homeostatic adaptation (receptor upregulation, presynaptic compensation) that offsets its own perturbation; the combination disrupts the compensatory system itself, so the adaptation fails and the unbuffered perturbation surfaces as akathisia, with onset lagging exposure by the timescale of compensation.\",\n      \"level\": \"compensatory/homeostatic\",\n      \"components\": [\"subjective urge\", \"temporal signature\"],\n      \"explains\": \"Explains the delayed onset and the persistence after dechallenge (compensation, once broken, does not immediately restore), which neither M1 nor M2 accounts for; also explains why combination risk rises with duration, not just dose.\",\n      \"fails_to_explain\": \"Partial: says little about the immediate motor output component in cases with onset within hours, and does not predict which compensatory pathway is the relevant one without further specification.\",\n      \"kills\": \"If combination-exposed cases show onset tightly locked to first dose with no lag, and dechallenge produces immediate full resolution in all cases, the homeostatic-failure story is dead.\",\n      \"experiment_prediction\": \"In the population comparison, combination risk would rise with co-exposure duration beyond what dose-scaling predicts, and dechallenge behaviour in combination cases would show persistence or delayed resolution relative to monotherapy cases at matched dose.\",\n      \"incompatible_with\": [\"M1\", \"M2\", \"M3\"]\n    }\n  ],\n  \"no_competitor_reason\": \"\"\n}\n```",
+  "timestamp": "2026-10-16T03:04:30.828Z"
+}

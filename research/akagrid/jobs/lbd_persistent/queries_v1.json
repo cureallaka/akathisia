@@ -1,0 +1,31 @@
+{
+  "schema": "akagrid/lbd-queries/v1",
+  "id": "queries_v1",
+  "registered_for": "runs/HANDOFF-2026-09-25.md T1",
+  "lane": "O (open literature; PubMed E-utilities)",
+  "db": "pubmed",
+  "sub_query_cap": 25000,
+  "union_cap": 60000,
+  "sub_queries": [
+    {"id": "Q1", "name": "akathisia",
+     "query": "akathisia[tiab] OR akathisia[mh]"},
+    {"id": "Q2", "name": "tardive syndromes",
+     "query": "\"tardive dyskinesia\"[tiab] OR \"tardive syndrome*\"[tiab] OR \"tardive akathisia\"[tiab]"},
+    {"id": "Q3", "name": "psychotropic withdrawal/discontinuation",
+     "query": "(\"protracted withdrawal\"[tiab] OR \"post-acute withdrawal\"[tiab] OR \"discontinuation syndrome\"[tiab] OR \"withdrawal syndrome\"[tiab]) AND (antidepress*[tiab] OR SSRI[tiab] OR SNRI[tiab] OR benzodiazepine*[tiab] OR antipsychotic*[tiab] OR neuroleptic*[tiab])"},
+    {"id": "Q4", "name": "supersensitivity",
+     "query": "\"dopamine supersensitivity\"[tiab] OR \"supersensitivity psychosis\"[tiab] OR \"receptor supersensitivity\"[tiab]"},
+    {"id": "Q5", "name": "restless legs",
+     "query": "\"restless legs\"[tiab] OR \"restless legs syndrome\"[mh]"},
+    {"id": "Q6", "name": "benzodiazepine receptor plasticity",
+     "query": "benzodiazepine*[tiab] AND (withdrawal[tiab] OR tolerance[tiab]) AND (\"GABA-A\"[tiab] OR GABAA[tiab] OR \"GABA(A)\"[tiab])"}
+  ],
+  "union_rule": "(Q1) OR (Q2) OR (Q3) OR (Q4) OR (Q5) OR (Q6), each sub-query wrapped in parentheses, in id order",
+  "fallbacks": {
+    "rule": "Decided on esearch counts only, before any fetch. A sub-query whose count exceeds sub_query_cap takes F1; if still above, F2 on top of F1; if still above, it is excluded and the exclusion is logged (never truncated). If the union exceeds union_cap, F1 then F2 are applied to the largest remaining sub-query, one at a time, until it fits. Every applied fallback is recorded in meta.json.",
+    "F1": "restrict to publication years 2000-2026: (<query>) AND (2000[dp] : 2026[dp])",
+    "F2": "restrict field tags [tiab] -> [ti] (MeSH [mh] terms unchanged)"
+  },
+  "tagging": "Each fetched record is tagged with every sub-query whose PubMed id set (esearch, date-windowed below 10,000 ids per call, cached) contains it. Union of the tag sets vs the fetched set is reported both ways.",
+  "request_rules": "E-utilities only; >= 2.5 s between requests; tool=akathisia-research-program; no email or API key; every response body cached under out/cache/eutils/ keyed by sha256 of the full request; T1 request target <= 450 of the round's 900."
+}

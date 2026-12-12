@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pw_symptomatic_masking_overlay_ledger",
+  "slug": "symptomatic-masking-overlay-ledger",
+  "canonical_name": "Unified symptomatic-masking overlay ledger across stacked programmes (cumulative masker register and scheduled unmasking windows)",
+  "aliases": [
+    "cumulative masking ledger",
+    "masker register",
+    "pseudo-relapse ledger",
+    "stacked-overlay accounting instrument",
+    "unmasking window scheduler"
+  ],
+  "one_line": "A programme-level register that tracks every active symptomatic masker - beta-blocker, H1-sedative, dose-escalation occupancy, muscarinic anticholinergic and H1-tolerance rows - as one cumulative masking load, so a stacked programme can schedule deliberate single-system unmasking windows instead of discovering pseudo-relapses and misreading them as worsening.",
+  "system": "pharmacokinetic",
+  "secondary_systems": [
+    "nonpharmacological",
+    "noradrenergic",
+    "histaminergic",
+    "cholinergic",
+    "dopaminergic"
+  ],
+  "circuit_loci": [
+    "locus_coeruleus",
+    "basal_forebrain",
+    "dorsal_striatum",
+    "not_localised"
+  ],
+  "targets": [
+    {
+      "symbol": "Cumulative masking load (summed signed mask fraction across active overlay systems)",
+      "kind": "physiological_process",
+      "direction": "behavioural",
+      "confidence": 0.6,
+      "note": "The ledger's aggregate: individual governance sees one bridge; the ledger sees the stack. Pseudo-relapse risk scales with cumulative load and with the number of concurrently active adaptation clocks."
+    },
+    {
+      "symbol": "HRH1",
+      "name": "Histamine H1 receptor (occupancy and signalling-tolerance rows)",
+      "kind": "receptor",
+      "direction": "receptor_upregulation",
+      "confidence": 0.55,
+      "note": "Two distinct H1 rows: occupancy masking (low-potency agents) and signalling tolerance (sedative fade under stable exposure) - fade makes the same dose a smaller masker each week."
+    },
+    {
+      "symbol": "ADRB1",
+      "name": "Beta-adrenoceptors (co-prescription masking row)",
+      "kind": "receptor",
+      "direction": "receptor_upregulation",
+      "confidence": 0.5,
+      "note": "Beta row: chronic CNS-penetrant blockade suppresses expressed akathisia while beta-adrenoceptor upregulation primes the unmasking on discontinuation."
+    },
+    {
+      "symbol": "CHRM1",
+      "name": "Central muscarinic receptors (anticholinergism row)",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.5,
+      "note": "Muscarinic row: masks, aggravates the tardive substrate underneath, and rebounds as a transient flare on withdrawal - three ledger entries in one exposure."
+    },
+    {
+      "symbol": "DRD2",
+      "name": "Striatal D2 occupancy (dose-escalation masking row)",
+      "kind": "receptor",
+      "direction": "antagonist",
+      "confidence": 0.6,
+      "note": "The escalation row: re-raised occupancy re-blocks supersensitive receptors, masking tardive akathisia while reinstating the driver - the only row whose mask itself worsens the substrate."
+    },
+    {
+      "symbol": "Unmasking window schedule (calendar-anchored single-system exits)",
+      "kind": "physiological_process",
+      "direction": "behavioural",
+      "confidence": 0.6,
+      "note": "The ledger's output: one system at a time, spaced beyond the exited system's adaptation half-life, with attribution rules pre-registered."
+    }
+  ],
+  "mechanism": {
+    "molecular": "Each of the four systems masks through a different receptor-level event - beta-adrenoceptor antagonism blunting noradrenergic expression, H1 inverse agonism lowering arousal tone, muscarinic blockade suppressing cholinergic-dominant expression, and D2 re-occupancy re-blocking supersensitive receptors - and each installs its own counter-adaptation on a known timescale: beta upregulation, H1 upregulation with signalling fade, muscarinic supersensitivity with a rebound flare, and deepened D2 upregulation. The ledger records, per masker, the mechanism class, expected mask magnitude, adaptation clock and predicted unmasking window, then sums them into a cumulative load index.",
+    "cellular": "Receptor adaptation proceeds independently under each co-prescribed masker, so a programme can carry three counter-adaptation processes at once while every individual agent looks properly governed; the ledger's innovation is purely informational - making the sum visible where no single record sees it.",
+    "circuit": "Masked circuits stay dysregulated underneath the mask: the striatal driver, LC gain and salience attribution continue while expression is suppressed, so the programme's apparent stability is a sum of masks rather than a repaired system. Scheduled unmasking windows re-expose the true state in controlled, spaced, attributable slices.",
+    "symptom": "Patients experience pseudo-relapses when an unplanned masker change (switch, discontinuation, interaction, fade) reveals the underlying restlessness, which is then misread as new worsening and answered with escalation - installing the next mask. The ledger converts those discoveries into scheduled events with pre-registered attribution rules, so emergence inside a window is read as unmasking first.",
+    "chain": [
+      "Register every active and historical masker as a row: agent, mechanism class (beta / H1-occupancy / H1-tolerance / muscarinic / D2-escalation / other), start date, dose, expected mask magnitude",
+      "For each row, attach its adaptation clock (beta upregulation, H1 fade, muscarinic supersensitivity, D2 supersensitivity deepening) and its predicted unmasking half-life",
+      "Compute the cumulative masking load and flag stacks: any programme carrying three or more concurrent masker rows, or any row whose mask itself worsens the substrate (the escalation row)",
+      "Schedule unmasking windows: one system at a time, spaced beyond the slowest active adaptation half-life, ordered by the affinity-ranked unmasking sequence and executed by proportional taper mechanics",
+      "Pre-register attribution rules for each window: emergence inside a window is read as unmasking first, relapse second, with the taper-phase emergence taxonomy as the classification scheme and the escalation guard as the enforcement",
+      "During each window, track the dissociation signature: objective BARS components flat while subjective scores transiently rise indicates unmasking; both rising across windows indicates true worsening",
+      "Close each window: either the mask stays retired (substrate visible and stable) or the row re-registers with a fresh governance milestone and the load index is updated",
+      "Feed every masker decision back into the programme record (chronic package, subtype package, maintenance strategy) so sequencing accounts for the mask, not just the mechanism"
+    ],
+    "mode": "mixed",
+    "acts_on_component": "both",
+    "onset_estimate": "immediate as an instrument; benefit accrues over the programme's duration as unmasking windows complete",
+    "reversibility": "fully_reversible",
+    "counter_argument": "The ledger's central quantity - cumulative masking load - has no validated units and no empirical dose-response, so the instrument risks pseudo-precision: a number that looks like risk assessment but encodes little beyond 'more co-prescription is worse'. Masking magnitude per system is itself unmeasured, unmasking-versus-relapse attribution has imperfect inter-rater reliability even with the taxonomy, and deliberately removing three maskers from a fragile patient is a real crisis-generation procedure dressed as housekeeping. There is also a failure mode in the opposite direction: a ledger that frames masking as pure liability can strip relief patients genuinely need, since some masking is the only thing keeping a maintenance-constrained patient functional, and documentation-heavy governance instruments are precisely the ones busy settings quietly abandon."
+  },
+  "phenotype_ratings": {
+    "acute": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The acute window is where stacking starts - a benzodiazepine bridge plus propranolol plus a sedating antihistamine for sleep is ordinary practice, each defensible alone, none individually hazardous. The ledger is what makes the three-way stack visible as a masking load with three adaptation clocks, and it prevents the classic acute failure: relief followed by an unplanned unmasking that reads as treatment failure and triggers escalation of the causative drug.",
+      "caveat": "Instrument value only - the ledger removes no symptoms and repairs nothing; its +2 is realised entirely through prevented misattribution and Creep."
+    },
+    "tardive": {
+      "effect": 2,
+      "confidence": 0.55,
+      "rationale": "The escalation row is a tardive-specific trap: dose increases mask tardive akathisia while reinstating the occupancy floor that deepens the substrate, so a programme without load visibility escalates almost by default when emergence appears. The ledger's scheduled occupancy-reduction windows and flat-objective-signature rule are the practical counter to the trap; capped at +2 because the ledger's tardive contribution is harm prevention on the trajectory, not substrate repair.",
+      "caveat": "Realises its value only inside a programme that intends to reduce occupancy; in a deliberately maintenance-fixed strategy the escalation row is recorded but not exited."
+    },
+    "withdrawal": {
+      "effect": 3,
+      "confidence": 0.55,
+      "rationale": "The withdrawal window is where the ledger earns its keep: counter-adaptation unmasking, taper emergence and overlay exits all produce emergence events that look identical to withdrawal worsening, and the misreading drives re-escalation that converts a self-limiting state into a dependence cycle - the iatrogenic route into chronicity. Pre-registered attribution rules and spaced single-system windows directly protect the conversion route the conversion-prevention record names.",
+      "caveat": "Highest value where overlays were actually used; a withdrawal with no masker rows on the ledger gains little."
+    },
+    "chronic": {
+      "effect": 2,
+      "confidence": 0.5,
+      "rationale": "Chronic stacked programmes accumulate sedative and anticholinergic load over months - H1 fade makes dose creep look like need, anticholinergic burden fragments the sleep the chronic package depends on, and unplanned unmaskings masquerade as progression of the supposedly permanent syndrome. The ledger keeps the substrate visible and schedules the unmasking the chronic package needs before its restorative layers can be honestly assessed; capped at +2 because it is instrumentation with no restorative mechanism of its own. Deliberately not marked masking_only: the ledger supplies no symptomatic relief of its own for the cap to apply to - its credit is prevented misattribution, the opposite of masking.",
+      "masking_only": false
+    }
+  },
+  "interventions": [
+    {
+      "name": "Masking ledger register (row per masker: agent, class, dose, dates, adaptation clock, predicted unmasking window)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "The core instrument; a structured chart entry or registry field, reviewed at every programme milestone."
+    },
+    {
+      "name": "Cumulative masking load review at programme milestones",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "Stack flag when three or more concurrent masker rows are active, or when the escalation row is present."
+    },
+    {
+      "name": "Scheduled single-system unmasking window with pre-registered attribution rules",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "One system per window, spaced beyond its adaptation half-life; safety protocol active; escalation prohibited during the window."
+    },
+    {
+      "name": "Dissociation-signature tracking during windows (BARS objective versus subjective split)",
+      "kind": "behavioural",
+      "availability": "nonpharmacological",
+      "notes": "The flat-objective / rising-subjective signature is the ledger's operational test for unmasking versus true worsening."
+    }
+  ],
+  "evidence": [
+    {
+      "tier": "mechanistic_inference",
+      "claim": "Each overlay class installs receptor-level counter-adaptation on a characterised timescale - beta upregulation, H1 fade under stable occupancy, muscarinic supersensitivity, deepened D2 upregulation - so cumulative load and unmasking windows are computable from known pharmacology even though no trial has measured the sum.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic",
+        "tardive"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "source_note": "textbook pharmacology of receptor adaptation; no PMIDs confidently recalled and none guessed",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.630Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        }
+      ]
+    },
+    {
+      "tier": "case_series_human",
+      "claim": "Antipsychotic switch and discontinuation literature describes emergence phenomena during cross-tapers and after sedating-agent withdrawal that were frequently misattributed to the new regimen or to relapse, consistent with unmasked akathisia being mistaken for new worsening.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Antipsychotic cross-taper and discontinuation-emergent movement phenomenon literature",
+          "year": null,
+          "source_note": "switch-literature case series; specific PMIDs not confidently recalled - omitted rather than guessed",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.630Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "12106521",
+          "title": "[Akathisia due to risperidone withdrawal: two clinical cases].",
+          "year": 2002,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.76, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "[Akathisia due to risperidone withdrawal: two clinical cases].",
+            "title_similarity": null,
+            "cosine": 0.7573,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    },
+    {
+      "tier": "rct_human_adjacent",
+      "claim": "Structured deprescribing and taper-support interventions in adjacent fields (benzodiazepine deprescribing trials) improve cessation outcomes versus usual care, grounding the ledger's premise that deliberate, scheduled exits beat unplanned ones.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "direction": "supports",
+      "sample_size": null,
+      "citations": [
+        {
+          "pmid": null,
+          "title": "Benzodiazepine deprescribing randomised trials",
+          "year": null,
+          "source_note": "deprescribing trial literature; PMIDs omitted rather than guessed",
+          "verification": {
+            "state": "no_pmid",
+            "checked_at": "2026-09-28T09:07:22.630Z",
+            "actual_title": null,
+            "title_similarity": null
+          }
+        },
+        {
+          "pmid": "36920968",
+          "title": "\"Stabilise-reduce, stabilise-reduce\": A survey of the common practices of deprescribing services and recommendations for future services.",
+          "year": 2023,
+          "source_note": "[akagrid backfill] dense retrieval (Qwen3-Embedding-0.6B over 17,003 PubMed abstracts), cosine 0.70, rank 1; candidate for human promotion - NOT counted toward evidence_strength until promoted",
+          "verification": {
+            "state": "backfilled",
+            "checked_at": "2026-09-19T13:31:09.821Z",
+            "actual_title": "\"Stabilise-reduce, stabilise-reduce\": A survey of the common practices of deprescribing services and recommendations for future services.",
+            "title_similarity": null,
+            "cosine": 0.7021,
+            "retrieved_by": "akagrid-lit-index"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Deliberate unmasking windows can precipitate a crisis or suicidal escalation in fragile patients",
+      "severity": "high",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "One system per window; safety protocol active throughout; proportional taper with plateau-hold; rescue plan pre-registered before the window opens"
+    },
+    {
+      "risk": "Pseudo-precision: the cumulative load index has no validated units, inviting false confidence in a number that encodes little",
+      "severity": "moderate",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "mitigation": "Treat the index as a stack flag, not a risk score; decisions cite the row-level adaptation clocks, not the aggregate alone"
+    },
+    {
+      "risk": "A ledger framed as anti-masking can strip relief that maintenance-constrained patients genuinely need",
+      "severity": "moderate",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "mitigation": "Rows record without obligating exit; no masker is withdrawn while the primary driver is uncontrolled; hold rules outrank sunset dates"
+    },
+    {
+      "risk": "Documentation burden exceeds real-world capacity and the register quietly lapses, leaving the instrument aspirational",
+      "severity": "low",
+      "mitigation": "Attach rows to existing review events; automate from prescribing data where possible"
+    },
+    {
+      "risk": "Attribution inside windows is still fallible - unmasking and true relapse can coexist, and over-attributing to unmasking delays necessary escalation",
+      "severity": "moderate",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "mitigation": "Cross-window trend rule: two consecutive windows with rising objective components force re-attribution to true worsening"
+    }
+  ],
+  "contraindications": [
+    "Opening an unmasking window while the primary driver is uncontrolled or during active suicidality",
+    "Running two unmasking windows concurrently or closer than the slower adaptation half-life",
+    "Applying load-index arithmetic to single-agent programmes where the stack flag is the only meaningful output"
+  ],
+  "interactions": [
+    {
+      "slug": "time-limited-symptomatic-overlay-governance",
+      "type": "prerequisite_for",
+      "note": "Governance covers individual bridges with exit rules; the ledger consumes those governed rows and adds what governance cannot see - the sum across a stacked programme.",
+      "phenotypes": [
+        "acute",
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "slug": "beta-blocker-co-prescription-masking-unmasking",
+      "type": "downstream_of",
+      "note": "Row 1 source record: the beta row's mask magnitude and beta-upregulation clock come from this record.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "beta-adrenoceptor-upregulation-on-discontinuation",
+      "type": "downstream_of",
+      "note": "Row 1's adaptation clock: upregulation kinetics set the beta row's predicted unmasking window.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "h1-occupancy-sedative-masking-unmasking",
+      "type": "downstream_of",
+      "note": "Row 2 source record: occupancy masking by low-potency agents and the switch-reveal dynamics.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "h1-signalling-tolerance-sedative-fade-under-stable-exposure",
+      "type": "downstream_of",
+      "note": "Row 3 source record: fade makes a stable dose a shrinking masker, so dose creep looks like clinical need - the ledger's sneakiest row.",
+      "phenotypes": [
+        "chronic",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "hrh1-upregulation-transition-rebound",
+      "type": "downstream_of",
+      "note": "Rows 2-3's shared adaptation clock for unmasking-window placement.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "h1-occupancy-continuity-across-antipsychotic-switches",
+      "type": "synergy",
+      "note": "The ledger decides per programme whether H1 continuity is kept (stability) or deliberately broken (a scheduled unmasking window during a cross-taper).",
+      "phenotypes": [
+        "acute",
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "dose-escalation-masking-of-tardive-akathisia",
+      "type": "downstream_of",
+      "note": "Row 4 source record: the escalation trap - the only row whose mask worsens the substrate it hides; the ledger flags it as a self-reinforcing row.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "slug": "postsynaptic-d2-supersensitivity-tardive",
+      "type": "shares_target",
+      "note": "The substrate the escalation row masks and deepens; keeping it visible across scheduled occupancy-reduction windows is the ledger's tardive purpose.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "muscarinic-anticholinergism",
+      "type": "downstream_of",
+      "note": "Row 5 source record: masks, aggravates the tardive substrate beneath, and rebounds as a transient flare on withdrawal - three ledger behaviours in one exposure.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "muscarinic-supersensitivity-rebound-on-anticholinergic-taper",
+      "type": "downstream_of",
+      "note": "Row 5's rebound clock: predicts the transient flare window during muscarinic exits.",
+      "phenotypes": [
+        "chronic",
+        "tardive"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "anticholinergic-burden-deprescribing",
+      "type": "synergy",
+      "note": "The muscarinic row's exit lever; the ledger supplies the window schedule and attribution rules, deprescribing supplies the mechanics.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "restlessness-misattribution-escalation-guard",
+      "type": "synergy",
+      "note": "The enforcement rule inside windows: emergence is read as unmasking first and escalation is prohibited until attribution completes.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "taper-phase-emergence-attribution",
+      "type": "shares_target",
+      "note": "The attribution taxonomy is the ledger's classification column: unmasking versus rebound versus relapse versus chronification.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "slug": "multi-arm-affinity-ranked-unmasking-sequence",
+      "type": "synergy",
+      "note": "Supplies the ordering rule for multi-receptor tapers: which arm exits first in a scheduled sequence of windows.",
+      "phenotypes": [
+        "withdrawal",
+        "tardive"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "hyperbolic-proportional-dose-tapering",
+      "type": "prerequisite_for",
+      "note": "Window execution mechanics: proportional reduction preserves receptor-unmasking proportionality.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "switch-window-occupancy-transients",
+      "type": "synergy",
+      "note": "Cross-tapers and switches create involuntary unmasking events; the ledger pre-registers them as unplanned windows with their own attribution rules.",
+      "phenotypes": [
+        "acute",
+        "tardive",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "cytochrome-interaction-unmasking-review",
+      "type": "synergy",
+      "note": "PK interactions change masker exposure silently - an involuntary row edit the ledger must detect (inhibitor added, mask deepens; inducer added, mask thins).",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "propranolol-cyp2d6-exposure-interaction",
+      "type": "synergy",
+      "note": "Row-1-specific PK hazard: CYP2D6 interactions silently change the beta masker's exposure and its window.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "long-half-life-cyp-inhibition-washout-transient",
+      "type": "synergy",
+      "note": "Delayed exposure transients (norfluoxetine-class) create unmasking events weeks after the triggering change - the ledger's long-clock rows.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "smoking-cessation-dual-arm-akathisia-unmasking",
+      "type": "synergy",
+      "note": "CYP1A2 de-induction is a real-world involuntary unmasking event with a two-arm signature; ledger rows must anticipate it.",
+      "phenotypes": [
+        "acute",
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "gaba-a-subunit-reconfiguration-reversal",
+      "type": "synergy",
+      "note": "GABAergic bridging rows are inherited from the governance record; GABA-A recoupling kinetics set the benzodiazepine row's unmasking window when that class is registered.",
+      "phenotypes": [
+        "withdrawal"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "sedating-antihistamine-multi-arm-attribution",
+      "type": "synergy",
+      "note": "One sedating agent can carry H1, muscarinic and 5-HT2A arms simultaneously - the ledger decomposes it into separate rows so unmasking is attributable.",
+      "phenotypes": [
+        "acute",
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "first-generation-antihistamine-self-medication-covert-antimuscarinic-load",
+      "type": "synergy",
+      "note": "Covert OTC maskers are invisible rows; the ledger's audit step asks specifically about them.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "short-half-life-depletion-sawtooth",
+      "type": "synergy",
+      "note": "A depletion bridge's own sawtooth is a fluctuating masker row; interdose troughs can look like emergence and trigger the escalation the ledger exists to prevent.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "slug": "presynaptic-depletion-safety-corridor",
+      "type": "synergy",
+      "note": "Parallel governance instrument: corridors bound supply-side levers while the ledger bounds maskers; programmes run both.",
+      "phenotypes": [
+        "tardive"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "slug": "withdrawal-to-chronic-conversion-prevention",
+      "type": "synergy",
+      "note": "The iatrogenic dependence route into chronicity runs through unmasked misattribution; the ledger and the conversion-prevention record close the same trap from opposite ends.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "mandatory-antipsychotic-maintenance-akathisia-strategy",
+      "type": "synergy",
+      "note": "The maintenance strategy's layered adjuncts are exactly the stack the ledger was built to see; its escalation row is managed under the strategy's own trade-off ordering.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "chronic-subjective-dominant-integrated-protocol",
+      "type": "synergy",
+      "note": "The chronic subjective programme registers every bridge it uses as a ledger row, so its restorative layers are assessed against true state rather than masked state.",
+      "phenotypes": [
+        "chronic"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "slug": "rls-overlap-akathisia-subtype-protocol",
+      "type": "synergy",
+      "note": "The subtype ladder's alpha2delta and mu-agonist rungs register as ledger rows with their dependence and sedation adaptation clocks.",
+      "phenotypes": [
+        "chronic",
+        "withdrawal"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "akathisia-emergent-suicidality-safety-protocol",
+      "type": "prerequisite_for",
+      "note": "Deliberate unmasking windows open only with the safety protocol active - emergence distress is a foreseeable window event.",
+      "phenotypes": [
+        "withdrawal",
+        "chronic"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "slug": "multilayer-tardive-response-tracking-panel",
+      "type": "synergy",
+      "note": "Objective per-layer tracking gives the windows their flat-objective signature readout, separating unmasking from true worsening.",
+      "phenotypes": [
+        "tardive",
+        "chronic"
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "biomarkers": [
+    "Masker exposure log (agent, class, dose, dates, PRN count)",
+    "Cumulative masking load index (stack flag at three or more concurrent rows)",
+    "Serum anticholinergic burden scale and cognitive side-effect screen (muscarinic row)",
+    "Tele-methylhistamine / H1-occupancy panel (H1 rows, per the histaminergic phenotyping record)",
+    "Weekly BARS objective-versus-subjective split (dissociation signature during windows)",
+    "Actigraphy and sleep-efficiency metrics during window weeks",
+    "Pupillometry or HRV for the beta row's noradrenergic unmasking"
+  ],
+  "testable_predictions": [
+    "Stacked-programme cohorts keeping the ledger show fewer misattribution-driven antipsychotic escalations during emergence events than matched usual-care controls, with the difference concentrated in programmes carrying three or more concurrent masker rows",
+    "Emergence events inside scheduled unmasking windows peak on the exited system's adaptation half-life and resolve without re-escalation in the majority of cases, whereas unplanned masker changes produce emergence that recurs without a clock - the temporal signature separating unmasking from relapse",
+    "During single-system windows, objective BARS components stay flat while subjective scores transiently rise (the unmasking signature); windows showing rising objective components across two consecutive attempts predict true worsening and correctly justify re-escalation",
+    "Retrospective chart audit finds cumulative masker count correlates with delayed recognition of tardive akathisia onset, a dose-response for the masking hypothesis that the escalation row formalises"
+  ],
+  "open_questions": [
+    "Can the cumulative masking load index ever be calibrated against a measurable outcome, or should it remain a binary stack flag?",
+    "What is the minimum spacing between single-system unmasking windows that keeps attribution clean in multi-row programmes?",
+    "Should the ledger extend rows to alpha2delta, opioid and cannabis-class maskers, or do their dependence clocks make them governance-only?",
+    "Does window-based unmasking improve long-term outcomes versus continuous masking in maintenance-constrained patients who never intend to exit?",
+    "Can prescribing-system automation keep the register alive where manual documentation demonstrably lapses?"
+  ],
+  "differential_notes": "Withdrawal earns the top rating because it is where unmasking, taper emergence and overlay exits all collide and misattribution there drives the iatrogenic conversion into chronicity. Acute gets +2 as pure prevention - the stack starts there and early misattribution escalates the causative drug. Tardive gets +2 for the escalation row's harm prevention on the trajectory, not substrate repair. Chronic gets +2 as programme instrumentation with no restorative mechanism of its own, and deliberately not flagged masking_only: the ledger relieves nothing symptomatically, so the masking cap has nothing to bite on - crediting it beyond +2 would dress bookkeeping up as treatment.",
+  "provenance": {
+    "created_at": "2026-08-29T18:03:03.6229036Z",
+    "model": "z-ai/glm-5.3-flash",
+    "run_id": "overnight-2-convergence-b",
+    "generated_by": "overnight-2-convergence-b",
+    "revision": 1,
+    "domain": "convergence-derived-integrated-protocol-set-b",
+    "grounding": "parametric_recall",
+    "scored_with": "score/1.2.0"
+  },
+  "status": "draft",
+  "scores": {
+    "breadth_score": 54,
+    "confidence": 0.54,
+    "evidence_strength": 0.05,
+    "best_evidence_tier": "mechanistic_inference",
+    "contradiction_strength": 0,
+    "best_contradiction_tier": null,
+    "composite": 44,
+    "translational_readiness": 2.2,
+    "discovery_value": 41.8,
+    "breadth": 4,
+    "harm_penalty": 0,
+    "signature": "A+2 T+2 W+3 C+2",
+    "scorer": "score/1.2.0",
+    "explain": "A+2 T+2 W+3 C+2 | POS=9 NEG=0 breadth=4 raw=9x1.54+6=19.86 breadth_score=54 conf=0.54 evid=0.05(mechanistic_inference) contra=0 => composite=44 translational=2.2 discovery=41.8"
+  },
+  "review_notes": [
+    "[akagrid backfill] attached PMID 12106521 to evidence[1] (case_series_human, cosine 0.76) - pending promotion to verified; top-3 candidates: 12106521, 30858641, 12473962",
+    "[akagrid backfill] attached PMID 36920968 to evidence[2] (rct_human_adjacent, cosine 0.70) - pending promotion to verified; top-3 candidates: 36920968, 40526204, 41925612",
+    "[falsify-2026-09-23] SURVIVED_SEARCHED: 6 queries, 11 abstracts screened; see runs/falsify-2026-09-23/verdicts.json"
+  ]
+}
