@@ -32,11 +32,11 @@ const CHROME = [
 if (!CHROME) { console.error("No Chrome or Edge found."); process.exit(1); }
 
 const exists = (p) => existsSync(join(ROOT, "dist", p, "index.html"));
-const PAGES = ["/", "/treatments/", ...["acute", "chronic", "withdrawal", "tardive", "families"].map((v) => `/treatments/${v}/`).filter(exists),
+const PAGES = ["/", "/candidates/", "/candidates/5ht2c-neutral-antagonism/", "/candidates/vmat2-inhibition/", "/engine/", "/treatments/", ...["acute", "chronic", "withdrawal", "tardive", "families"].map((v) => `/treatments/${v}/`).filter(exists),
   "/worse/", "/causes/", "/reports/", ...["/reports/mirtazapine/", "/reports/aripiprazole/", "/reports/gaba/"].filter(exists),
   "/method/", "/research/", "/no-such-page/"];
-const VIEWERS = ["/viewers/brainmap/", "/viewers/engine/", "/viewers/census/", "/viewers/schema/#src=both&v=map", "/viewers/vendormap/", "/viewers/evidence/"];
-const REMOVED = ["about", "help", "card", "for-families", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
+const VIEWERS = ["/viewers/brainmap/", "/viewers/engine/", "/viewers/census/", "/viewers/schema/#src=both&v=map", "/viewers/evidence/"];
+const REMOVED = ["about", "help", "card", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
 const VIEWS = [{ w: 320, h: 720, mobile: true }, { w: 390, h: 844, mobile: true }, { w: 1280, h: 800, mobile: false }];
 const SCHEMES = ["light", "dark"]; // the site has one (dark) scheme: both must render it
 // The page background the build's stylesheet ends on (a theme sets it last).
@@ -207,20 +207,28 @@ async function main() {
     await flush(`${path} 200% zoom`);
   }
 
-  // ---------- 2. the home page ----------
-  console.log("Home");
+  // ---------- 2. the home page and the engine ----------
+  console.log("Home and engine");
   await view({ w: 1280, h: 800, mobile: false }, "dark");
   await s("Emulation.setScriptExecutionDisabled", { value: true });
   await go("/");
-  const home = await evaluate(`({ rows: document.querySelectorAll('.hero .mrow').length,
-    bars: [...document.querySelectorAll('.hero .mrow svg.bar')].filter(b => b.getBoundingClientRect().width > 100).length,
-    maps: [...document.querySelectorAll('.map-grid .map')].map(a => [a.querySelector('.map-name').textContent, a.getAttribute('href')]) })`);
-  console.log(`  without JS: ${home.rows} rows, maps ${home.maps.map((m) => m[0]).join(", ")}`);
-  if (home.rows < 8 || home.bars !== home.rows) fail(`home: patient-report rows ${home.rows}, drawn bars ${home.bars}`);
-  if (home.maps.map((m) => m[0]).join("|") !== "Brain map|Mechanism map|Target ideas|Schema map|Vendor map|Evidence records") fail(`home maps: ${home.maps.map((m) => m[0]).join(", ")}`);
-  if (home.maps.map((m) => m[1]).join("|") !== VIEWERS.join("|")) fail(`home map links: ${home.maps.map((m) => m[1]).join(", ")}`);
+  // The hunt grid: every row has four drawn cells, and the table fits without a sideways scroll.
+  const home = await evaluate(`({ rows: document.querySelectorAll('table.grid tbody tr').length,
+    cells: [...document.querySelectorAll('table.grid td.s span[aria-hidden]')].filter(c => c.getBoundingClientRect().width >= 20).length,
+    nums: document.querySelectorAll('.hunt-n li').length, cands: document.querySelectorAll('.cands .cand').length,
+    wide: document.querySelector('table.grid').getBoundingClientRect().width > document.querySelector('.tablewrap').clientWidth + 1, maps: document.querySelectorAll('.map').length })`);
+  console.log(`  without JS: ${home.rows} grid rows, ${home.cells} cells drawn, ${home.nums} numbers, ${home.cands} candidate cards`);
+  if (home.rows !== 11 || home.cells !== 44) fail(`home grid: ${home.rows} rows, ${home.cells} cells drawn`);
+  if (home.nums !== 5) fail(`home: ${home.nums} numbers on the first screen`);
+  if (home.cands < 3) fail(`home: ${home.cands} candidate cards`);
+  if (home.wide) fail("home: the grid scrolls sideways at 1280");
+  if (home.maps) fail("home: research maps belong on /engine/");
   await s("Emulation.setScriptExecutionDisabled", { value: false });
-  await go("/");
+  if (SHOTS) { await go("/"); await shot("home-1280.png", false); }
+  await go("/engine/");
+  const lab = await evaluate(`({ maps: [...document.querySelectorAll('.map-grid .map')].map(a => [a.querySelector('.map-name').textContent, a.getAttribute('href')]) })`);
+  if (lab.maps.map((m) => m[0]).join("|") !== "Brain map|Mechanism map|Target ideas|Schema map|Evidence records") fail(`lab maps: ${lab.maps.map((m) => m[0]).join(", ")}`);
+  if (lab.maps.map((m) => m[1]).join("|") !== VIEWERS.join("|")) fail(`lab map links: ${lab.maps.map((m) => m[1]).join(", ")}`);
   // Every figure loads at 1280x800 (scrolled into view, since they load lazily).
   const imgs = await evaluate(`(async () => {
     const out = [];
@@ -232,10 +240,9 @@ async function main() {
     scrollTo(0, 0);
     return out;
   })()`);
-  if (imgs.length !== 6) fail(`home: ${imgs.length} map figures, expected 6`);
-  for (const [alt, w, h] of imgs) if (w !== 1280 || h !== 800) fail(`home figure "${alt}" is ${w}x${h}`);
-  if (SHOTS) await shot("home-1280.png", false);
-  await flush("home");
+  if (imgs.length !== 5) fail(`lab: ${imgs.length} map figures, expected 5`);
+  for (const [alt, w, h] of imgs) if (w !== 1280 || h !== 800) fail(`lab figure "${alt}" is ${w}x${h}`);
+  await flush("home and lab");
 
   // ---------- 3. the viewers, as served ----------
   console.log("Viewers");

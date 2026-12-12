@@ -11,7 +11,8 @@
 // "coming soon", pages over their word budget, and, for the patient-report data: a count under
 // 10 in the data or on any page, any shown number that differs from the data, a hidden count
 // that can be worked out, a "%" or ranking words or quotation marks on the data pages.
-// The home page: the patient-report block with real rows, then the six maps in order, each with a 1280x800 figure.
+// The home page and /candidates/: the hunt grid, row by row and cell by cell, against data/hunt/register.json; the
+// numbers on the first screen; a page per candidate. /engine/: the five research maps in order, each with a 1280x800 figure.
 // The viewers (/viewers/<name>/) are exempt from the page rules (inline code, word budgets) but
 // may hold only .html and .js files, load nothing from other hosts and use no network APIs.
 // Everywhere: _headers that differ from the two policies, files that must not ship or are over
@@ -154,7 +155,7 @@ const assetPaths = files.map(rel).filter((r) => r.startsWith("/assets/"));
 if (!assetPaths.every((p) => /\.[0-9a-f]{10}\.[a-z0-9]+$/.test(p))) fail("/assets", "every file under /assets/ must be fingerprinted");
 
 // ---------- redirects: internal targets that exist, no page shadowed, every removed page covered ----------
-const REMOVED = ["about", "help", "card", "for-families", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
+const REMOVED = ["about", "help", "card", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
 const redirectsText = existsSync(join(DIST, "_redirects")) ? readFileSync(join(DIST, "_redirects"), "utf8") : "";
 const redirected = new Map();
 for (const raw of redirectsText.split(/\r?\n/)) {
@@ -174,10 +175,14 @@ const scriptPage = (p) => p === "/" || p === "/reports/" || p === "/research/" |
 const EXTERNAL_HOSTS = new Set(["pubmed.ncbi.nlm.nih.gov", "clinicaltrials.gov", "github.com"]);
 // Prose only: generated data lists (between <!--data--> markers) are not counted. Half of the
 // budgets before the 2026-12-12 rebuild.
-const BUDGET = { "/": 135, "/method/": 325, "/worse/": 60, "/causes/": 45, "/reports/": 30, "/research/": 30, "/404.html": 60 };
-const budgetFor = (p) => BUDGET[p] ?? (p.startsWith("/treatments/") ? 60 : p.startsWith("/reports/") ? 45 : undefined);
-const DATA_PAGE = (p) => p === "/" || p.startsWith("/treatments/") || p.startsWith("/reports/") || p === "/worse/" || p === "/causes/";
-const CRISIS = /\b(988|crisis|helplines?|hotlines?|emergenc(y|ies)|suicid\w*|samaritans|lifeline|help now)\b/i;
+// /method/ carries the hand checks behind every corpus number, so it gets a little more.
+const BUDGET = { "/": 150, "/method/": 420, "/worse/": 60, "/causes/": 45, "/reports/": 30, "/research/": 30, "/404.html": 60,
+  "/candidates/": 60, "/engine/": 80 };
+const budgetFor = (p) => BUDGET[p] ?? (p.startsWith("/treatments/") ? 60 : p.startsWith("/reports/") ? 45 : p.startsWith("/candidates/") ? 20 : undefined);
+// The patient-report pages. The hunt pages (/, /candidates/) rank candidates on purpose, by the register's own scores.
+const DATA_PAGE = (p) => p.startsWith("/treatments/") || p.startsWith("/reports/") || p === "/worse/" || p === "/causes/";
+// No helpline or crisis-line copy. Counting what people wrote (wanting to die among it) is data, not crisis copy.
+const CRISIS = /\b(988|crisis|helplines?|hotlines?|samaritans|lifeline|help now|call now|text now)\b/i;
 
 const htmlFiles = files.filter((f) => f.endsWith(".html") && !isViewer(rel(f)));
 const viewerHtml = files.filter((f) => f.endsWith(".html") && isViewer(rel(f)));
@@ -194,7 +199,10 @@ function resolveInternal(path) {
 }
 
 const attrRe = /\s(src|href|action|formaction|srcset|poster|data|xlink:href)\s*=\s*"([^"]*)"/gi;
-const stripData = (html) => html.replace(/<!--data-->[\s\S]*?<!--\/data-->/g, " ");
+// Generated data and the people's own words (anonymized excerpts) are not the site's copy: word budgets and
+// voice rules apply to what the site itself says.
+const stripVoices = (html) => html.replace(/<!--voices-->[\s\S]*?<!--\/voices-->/g, " ");
+const stripData = (html) => stripVoices(html.replace(/<!--data-->[\s\S]*?<!--\/data-->/g, " "));
 const words = (html) => (stripData(html).replace(/<template[\s\S]*?<\/template>/g, " ").replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ")
   .replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").match(/[A-Za-z0-9À-ɏ][^\s]*/g) || []).length;
 
@@ -303,7 +311,7 @@ for (const f of htmlFiles) {
 
   // Voice.
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-  const text = main.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&");
+  const text = stripVoices(main).replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&");
   if (/!/.test(text)) fail(where, "exclamation mark in page text");
   if (/\bdraft\b|coming soon/i.test(text)) fail(where, '"draft" or "coming soon" in page text');
   const bodyText = stripData(html.slice(html.indexOf("<body"))).replace(/<[^>]+>/g, " ");
@@ -312,6 +320,13 @@ for (const f of htmlFiles) {
   const n = words(main);
   wordReport.push([page, n]);
   if (budgetFor(page) && n > budgetFor(page) * 1.1) fail(where, `${n} words, budget about ${budgetFor(page)}`);
+
+  // The people's own words: anonymized excerpts only. No links, handles, emails or phone numbers.
+  for (const m of html.matchAll(/<!--voices-->([\s\S]*?)<!--\/voices-->/g)) {
+    const v = m[1].replace(/<[^>]+>/g, " ");
+    const bad = v.match(/https?:|www\.|\.com\b|@[A-Za-z0-9_]|[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d ()-]{8,}\d|\bu\/[A-Za-z0-9_-]{3,}/i);
+    if (bad) fail(where, `the people's words contain "${bad[0]}": links, handles, emails and numbers stay out`);
+  }
 
   // Patient-report numbers: never a count under 10, anywhere.
   for (const m of main.matchAll(/<span class="n" data-f="[^"]*">([^<]*)<\/span>/g)) {
@@ -324,15 +339,16 @@ for (const f of htmlFiles) {
   if (DATA_PAGE(page)) {
     if (/%/.test(text)) fail(where, "a percentage on a data page");
     if (/\b(top|best|ranked|ranking|winners?|most effective)\b|[★☆⭐]/i.test(text)) fail(where, "ranking words on a data page");
-    if (/[“”„«»]/.test(text) || /<(q|blockquote)[\s>]/i.test(main)) fail(where, "quotation marks or quotes on a data page");
+    if (/[“”„«»]/.test(text) || /<(q|blockquote)[\s>]/i.test(stripVoices(main))) fail(where, "quotation marks or quotes outside the people's own words");
   }
   if (/fixture-banner/.test(html) && !process.argv.includes("--fixture")) fail(where, "built from the FAKE fixture data");
 }
 
 // ---------- the home page ----------
-const CARDS = [["Patient reports", "cureallaka", "/reports/"], ["Brain map", "akapath", "/viewers/brainmap/"], ["Mechanism map", "akagen", "/viewers/engine/"],
+// The research maps, on /engine/. The vendor map was taken off the site on 2026-12-12.
+const CARDS = [["Brain map", "akapath", "/viewers/brainmap/"], ["Mechanism map", "akagen", "/viewers/engine/"],
   ["Target ideas", "akagen", "/viewers/census/"], ["Schema map", "cureallaka", "/viewers/schema/#src=both&v=map"],
-  ["Vendor map", "vendor-analysis", "/viewers/vendormap/"], ["Evidence records", "vendor-analysis", "/viewers/evidence/"]];
+  ["Evidence records", "vendor-analysis", "/viewers/evidence/"]];
 function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
   if (buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP") {
     const kind = buf.toString("latin1", 12, 16);
@@ -345,20 +361,39 @@ function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
 }
 {
   const home = existsSync(join(DIST, "index.html")) ? readFileSync(join(DIST, "index.html"), "utf8") : "";
-  // The patient reports first, with real rows, then the six maps as figures, in order.
-  const hero = (home.match(/<section class="hero"[\s\S]*?<\/section>/) || [""])[0];
-  if (!/<h2[^>]*><a href="\/reports\/">Patient reports<\/a><\/h2>/.test(hero)) fail("/", "the patient-report block is missing");
-  if ((hero.match(/<li class="mrow">/g) || []).length < 8) fail("/", "the patient-report block shows fewer than 8 rows");
-  const maps = [...home.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
-  const want = CARDS.slice(1);
-  if (maps.map((m) => m[3]).join("|") !== want.map((c) => c[0]).join("|")) fail("/", `maps are ${maps.map((m) => m[3]).join(", ")}, expected ${want.map((c) => c[0]).join(", ")}`);
+  const read1 = (p) => { const f = join(DIST, p, "index.html"); return existsSync(f) ? readFileSync(f, "utf8") : ""; };
+  // The hunt: every grid row and cell against the register, a page per seated candidate, and the first-screen numbers.
+  const REGd = JSON.parse(readFileSync(join(ROOT, "data", "hunt", "register.json"), "utf8").replace(/^﻿/, ""));
+  const seated = REGd.entries.filter((e) => !e.excluded_from_scoring && !e.folded_into);
+  const SIGNS = { "+": "plus", "+cond": "cond", "0": "zero", "-": "minus", "-cond": "mcond" };
+  for (const [where, html] of [["/", home], ["/candidates/", read1("candidates")]]) {
+    const rows = [...html.matchAll(/<tr(?: class="top")?><th scope="row"><a href="\/candidates\/([^/"]+)\/">[\s\S]*?<\/tr>/g)];
+    if (rows.length !== seated.length) fail(where, `the grid has ${rows.length} rows, the register seats ${seated.length}`);
+    for (const m of rows) {
+      const e = seated.find((x) => x.id === m[1]);
+      if (!e) { fail(where, `grid row ${m[1]} is not a seated candidate`); continue; }
+      const cells = [...m[0].matchAll(/<td class="s s-([a-z]+)">/g)].map((c) => c[1]);
+      const want = ["A", "W", "C", "T"].map((k) => SIGNS[e.stage_cells[k].sign]);
+      if (cells.join() !== want.join()) fail(where, `grid row ${e.id} shows ${cells.join()}, the register says ${want.join()}`);
+      if (!read1(`candidates/${e.id}`)) fail(where, `no page for ${e.id}`);
+    }
+  }
+  const full = seated.map((e) => ["A", "W", "C", "T"].filter((k) => e.stage_cells[k].sign === "+").length);
+  if (!home.includes(`>${full.filter((n) => n === 4).length} of ${seated.length}</span>`)) fail("/", "the all-four count does not match the register");
+  if (!home.includes(`>${Math.max(...full)} of 4</span>`)) fail("/", "the most-forms count does not match the register");
+  if (!home.includes(`<span class="n">${REGd.kill_ledger.length.toLocaleString("en-US")}</span><span class="what">ideas killed`)) fail("/", "the ruled-out count does not match the register");
+  if (!/<p class="hope split-line">/.test(home)) fail("/", "the acute/tardive split line is missing");
+  const lab = read1("engine");
+  const maps = [...lab.matchAll(/<li><a class="map" href="([^"]*)"><span class="map-fig">(<img [^>]*>)?<\/span><span class="map-name">([^<]*)<\/span>/g)];
+  const want = CARDS;
+  if (maps.map((m) => m[3]).join("|") !== want.map((c) => c[0]).join("|")) fail("/engine/", `maps are ${maps.map((m) => m[3]).join(", ")}, expected ${want.map((c) => c[0]).join(", ")}`);
   maps.forEach((m, i) => {
     if (!want[i]) return;
-    if (unesc(m[1]) !== want[i][2]) fail("/", `map ${m[3]} links to ${unesc(m[1])}, expected ${want[i][2]}`);
+    if (unesc(m[1]) !== want[i][2]) fail("/engine/", `map ${m[3]} links to ${unesc(m[1])}, expected ${want[i][2]}`);
     const img = ((m[2] || "").match(/src="([^"]+)"/) || [])[1];
-    if (!img) { fail("/", `map ${m[3]} has no figure`); return; }
+    if (!img) { fail("/engine/", `map ${m[3]} has no figure`); return; }
     const f = join(DIST, img);
-    if (!existsSync(f)) { fail("/", `map ${m[3]}: ${img} missing`); return; }
+    if (!existsSync(f)) { fail("/engine/", `map ${m[3]}: ${img} missing`); return; }
     const buf = readFileSync(f);
     const dim = imageSize(buf);
     if (!dim || dim[0] !== 1280 || dim[1] !== 800) fail(img, `figure is ${dim ? dim.join("x") : "of unknown size"}, expected 1280x800`);
@@ -549,8 +584,6 @@ compared += compare("/causes/", causesN, (r) => r.key, causeExp);
   }
 }
 const home = pageHtml("/") || "";
-const homePeople = (home.match(/data-f="people_counted">([^<]*)</) || [])[1];
-if (homePeople !== fmt(C.meta.people_counted)) fail("/", `people counted shows "${homePeople}", data says ${C.meta.people_counted}`);
 compared++;
 
 // The look-up pages: one per treatment or cause row, each block checked against the data.

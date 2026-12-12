@@ -80,8 +80,8 @@ const HEADERS = `# Cloudflare static-assets response headers for akathisia.ai (w
 `;
 
 // Old addresses: pages that were removed, and the first version's, all land on the home page.
-const REMOVED = ["about", "help", "card", "for-families", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
-const REDIRECTS = REMOVED.flatMap((p) => [[`/${p}/`, "/"], [`/${p}`, "/"]]);
+const REMOVED = ["about", "help", "card", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
+const REDIRECTS = [...REMOVED.flatMap((p) => [[`/${p}/`, "/"], [`/${p}`, "/"]]), ["/viewers/vendormap/", "/engine/"], ["/viewers/vendormap", "/engine/"], ["/lab/", "/engine/"], ["/lab", "/engine/"], ["/for-families/", "/"], ["/for-families", "/"]];
 
 // ---------- helpers ----------
 const read = (p) => readFileSync(p, "utf8");
@@ -158,6 +158,71 @@ const TYPE_ORDER = ["acute", "tardive", "withdrawal", "chronic"];
 const SHOWN_TYPES = [...TYPES].sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
 const VIEW_TYPES = SHOWN_TYPES.filter((t) => TROWS.some((r) => typeRow(r, t)));
 
+// The names people know a drug by (US first, then UK/EU where it differs). Public brand names only.
+const BRANDS = {
+  aripiprazole: "Abilify", lurasidone: "Latuda", quetiapine: "Seroquel", metoclopramide: "Reglan, Maxolon",
+  sertraline: "Zoloft, Lustral", escitalopram: "Lexapro, Cipralex", prochlorperazine: "Compazine, Stemetil",
+  olanzapine: "Zyprexa", clonazepam: "Klonopin, Rivotril", droperidol: "Inapsine", mirtazapine: "Remeron",
+  risperidone: "Risperdal", venlafaxine: "Effexor", fluoxetine: "Prozac", lorazepam: "Ativan", haloperidol: "Haldol",
+  cariprazine: "Vraylar, Reagila", gabapentin: "Neurontin", duloxetine: "Cymbalta", paliperidone: "Invega",
+  diazepam: "Valium", citalopram: "Celexa, Cipramil", alprazolam: "Xanax", paroxetine: "Paxil, Seroxat",
+  ziprasidone: "Geodon", pregabalin: "Lyrica", ciprofloxacin: "Cipro", lamotrigine: "Lamictal", trazodone: "Desyrel",
+  promethazine: "Phenergan", bupropion: "Wellbutrin", amitriptyline: "Elavil", buspirone: "Buspar",
+  propranolol: "Inderal", diphenhydramine: "Benadryl", benztropine: "Cogentin", hydroxyzine: "Vistaril, Atarax",
+  clonidine: "Catapres", cyproheptadine: "Periactin", trihexyphenidyl: "Artane", zolpidem: "Ambien",
+  biperiden: "Akineton", ropinirole: "Requip", amphetamine: "Adderall", procyclidine: "Kemadrin", naltrexone: "Revia",
+  amantadine: "Symmetrel", guanfacine: "Intuniv, Tenex", pramipexole: "Mirapex", zopiclone: "Imovane",
+  acetaminophen: "Tylenol", baclofen: "Lioresal", metoprolol: "Lopressor", valbenazine: "Ingrezza",
+  eszopiclone: "Lunesta", oxycodone: "OxyContin", doxylamine: "Unisom", tizanidine: "Zanaflex",
+  buprenorphine: "Subutex", famotidine: "Pepcid", hydromorphone: "Dilaudid",
+};
+const brandOf = (key) => BRANDS[key] || "";
+
+// ---------- what people wrote: counts, their own words and timelines, read from the raw posts ----------
+// data/corpus holds counts only (counts.json), and trimmed, anonymized excerpts and arcs in the writers' own
+// words (voices.json). Nothing in it names a person, a place or a post.
+const CORPUS_DIR = join(DATA, "corpus");
+const corpusJson = (f) => JSON.parse(read(join(CORPUS_DIR, f)).replace(/^﻿/, ""));
+const CORPUS = corpusJson("counts.json");
+// The people's own words and the followed timelines are not on the site now; their blocks stay for later use.
+const VOICES = existsSync(join(CORPUS_DIR, "voices.json")) ? corpusJson("voices.json") : { themes: [], arcs: [] };
+const ARCS = VOICES.arcs || [];
+const FOLLOWED = existsSync(join(CORPUS_DIR, "followed.json")) ? corpusJson("followed.json") : [];
+function cval(key) {
+  const v = CORPUS.themes && CORPUS.themes[key];
+  if (!Number.isInteger(v)) fail(`data/corpus/counts.json: no count for ${key}`);
+  return v;
+}
+const cn = (key) => Number(cval(key)).toLocaleString("en-US");
+// A strict count: writers telling their own story, checked by hand on a sample. Some are floors ("at least").
+// Shown as "at least" the 95% floor of the hand check, rounded down to tens.
+function sval(key) {
+  const s = CORPUS.strict && CORPUS.strict[key];
+  if (!s || !Number.isInteger(s.floor_95)) fail(`data/corpus/counts.json: no checked count for ${key}`);
+  return s;
+}
+const floorOf = (key) => { const f = sval(key).floor_95; return f >= 20 ? Math.floor(f / 10) * 10 : f; };
+const sn = (key) => `at least ${floorOf(key).toLocaleString("en-US")}`;
+// A "wrote about" count is shown only where 9 or 10 of 10 checked posts were about the theme.
+const ln = (key) => { const s = sval(key); if (s.loose_true < 9) fail(`${key}: only ${s.loose_true} of ${s.loose_checked} checked fit, so show it as "at least"`); return cn(key); };
+// Rows that calmed it for some and trapped others. Shown on every list and report page they appear on.
+const TRAP_FAMILY = {
+  benzodiazepine: () => "Can calm it for a while. Trouble came with longer use: tolerance, and withdrawal that brought it back.",
+  antipsychotic: () => "Antipsychotics are the commonest cause of akathisia. Some found relief in a different one; others got worse.",
+  opioid: () => "Habit-forming. Stopping can bring it back.",
+};
+const TRAP_KEY = {
+  alcohol: "Short relief. Habit-forming, and the crash after can bring it back.",
+  kratom: "Short relief. Habit-forming, and stopping can bring it back.",
+  nicotine: "Short relief. Habit-forming.",
+  amphetamine: "A stimulant. Habit-forming.",
+};
+function trapNote(t) {
+  if (!t) return "";
+  const s = TRAP_KEY[t.key] || (TRAP_FAMILY[t.family] && TRAP_FAMILY[t.family]());
+  return s ? `<p class="trap">${esc(s)}</p>` : "";
+}
+const brandTag = (key) => (BRANDS[key] ? ` <span class="brand">${esc(BRANDS[key])}</span>` : "");
 const KIND_LABEL = { medicine: "Medicine", supplement: "Supplement", "non-drug": "Non-drug", other: "Other" };
 const KIND_CHIP = { medicine: "Medicines", supplement: "Supplements", "non-drug": "Non-drug", other: "Other" };
 const TYPE_LABEL = { acute: "Acute", chronic: "Chronic", withdrawal: "Withdrawal", tardive: "Tardive" };
@@ -249,11 +314,11 @@ function treatmentRow(r, view, { link = true } = {}) {
   const fam = r.family && FAMILY.get(r.family) ? FAMILY.get(r.family).label : "";
   const main = r.variant_of && TROWS.find((x) => x.key === r.variant_of);
   const k = [r.label, KIND_LABEL[r.kind], fam].join(" ").toLowerCase();
-  const name = link ? `<a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}</a>` : `<span class="trow-name">${esc(r.label)}</span>`;
+  const name = link ? `<a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}${brandTag(r.key)}</a>` : `<span class="trow-name">${esc(r.label)}${brandTag(r.key)}</span>`;
   return `<li class="trow" data-key="${esc(r.key)}" data-kind="${esc(r.kind)}" data-k="${esc(k)}">` +
     `<div class="trow-head">${name}<span class="trow-n">${num(o.n, "n")}<span class="unit"> people</span></span></div>` +
     (main ? `<span class="trow-meta">Second spelling of ${esc(main.label)}. One person may be in both.</span>` : "") +
-    bar(o, T_ORDER) + counts(o, T_ORDER) + `</li>`;
+    bar(o, T_ORDER) + counts(o, T_ORDER) + trapNote(r) + `</li>`;
 }
 function familyRow(f) {
   const members = [...new Set((f.members || []).map((m) => TLABEL.get(m) || humanize(m)))].map(esc);
@@ -261,7 +326,7 @@ function familyRow(f) {
   return `<li class="trow" data-key="${esc(f.key)}" id="fam-${esc(slugify(f.key))}">` +
     `<div class="trow-head"><span class="trow-name">${esc(f.label)}</span><span class="trow-n">${num(f.n, "n")}<span class="unit"> people</span></span></div>` +
     (members.length ? `<span class="trow-meta">${members.join(", ")}${more}</span>` : "") +
-    bar(f, T_ORDER) + counts(f, T_ORDER) + `</li>`;
+    bar(f, T_ORDER) + counts(f, T_ORDER) + (TRAP_FAMILY[f.key] ? `<p class="trap">${esc(TRAP_FAMILY[f.key]())}</p>` : "") + `</li>`;
 }
 function causeRow(r) {
   const s = r.stopped;
@@ -271,8 +336,295 @@ function causeRow(r) {
   if (s && s.n !== null) stop = bar(s, S_ORDER) + counts(s, S_ORDER, "stopped.", `${num(s.n, "stopped.n")} stopped or lowered it:`);
   else if ((s && s.n === null) || r.stopped_status === "hidden") stop = `<p class="sub">Fewer than 10 described stopping it.</p>`;
   return `<li class="trow" data-key="${esc(r.key)}">` +
-    `<div class="trow-head"><a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}</a><span class="trow-n">${num(r.n, "n")}<span class="unit"> named it</span></span></div>` +
+    `<div class="trow-head"><a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}${brandTag(r.key)}</a><span class="trow-n">${num(r.n, "n")}<span class="unit"> named it as the cause</span></span></div>` +
     stop + `</li>`;
+}
+
+// ---------- the patient pages: blocks drawn from the community totals ----------
+// What it felt like, from the AI summaries (out of everyone who described it).
+function feltShouts(limit = 99) {
+  const items = DROWS.slice(0, limit).map((d) => `<li>${num(d.n, "n")}<span class="what">${esc(d.label)}</span></li>`).join("");
+  return dataRegion(`<ul class="shouts">${items}</ul><p class="out-of">Counted by AI, out of ${num(C.descriptors.universe_n, "universe_n")} people whose posts described how it felt.</p>`);
+}
+// Causes of some classes, each with what happened after stopping or lowering it.
+function causeMini(r) {
+  const s = r.stopped;
+  const stop = s && s.n !== null ? bar(s, S_ORDER) + counts(s, S_ORDER, "stopped.", `${num(s.n, "stopped.n")} stopped or lowered it:`) : `<p class="sub">Too few described stopping it to count.</p>`;
+  return `<li class="trow" data-key="${esc(r.key)}"><div class="trow-head"><a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}${brandTag(r.key)}</a>` +
+    `<span class="trow-n">${num(r.n, "n")}<span class="unit"> named it as the cause</span></span></div>${stop}</li>`;
+}
+function namedOf(classes, keys = []) {
+  const rows = CROWS.filter((r) => classes.includes(r.class) || keys.includes(r.key));
+  return dataRegion(`<ol class="tlist">${rows.map((r) => `<li class="trow" data-key="${esc(r.key)}"><div class="trow-head"><a class="trow-name" href="${reportUrl(r.key)}">${esc(r.label)}${brandTag(r.key)}</a>` +
+    `<span class="trow-n">${num(r.n, "n")}<span class="unit"> named it as the cause</span></span></div></li>`).join("")}</ol>`);
+}
+function causesOf(classes, keys = []) {
+  const rows = CROWS.filter((r) => classes.includes(r.class) || keys.includes(r.key));
+  return dataRegion(`<ol class="tlist">${rows.map(causeMini).join("")}</ol>`);
+}
+// The split people keep describing: stopping an antipsychotic was mostly followed by better;
+// stopping an antidepressant, a benzodiazepine or a gabapentinoid leaned worse.
+function splitStop() {
+  const withStop = (r) => r.stopped && r.stopped.n !== null;
+  const left = CROWS.filter((r) => r.class === "antipsychotic" && withStop(r) && r.key !== "antipsychotic_class").slice(0, 6);
+  const right = CROWS.filter((r) => ["ssri", "antidepressant"].includes(r.class)).filter(withStop).filter((r) => !/_class$/.test(r.key)).slice(0, 6);
+  return `<div class="split"><div class="good"><h3>Antipsychotics</h3><p>Stopping or switching was more often followed by better than worse. Quetiapine, often taken for sleep, is the exception.</p>${dataRegion(`<ol class="tlist tlist-sm">${left.map(causeMini).join("")}</ol>`)}</div>` +
+    `<div class="bad"><h3>Antidepressants</h3><p>Stopping, especially fast, leaned worse. Benzos and gabapentin are on the <a href="/started/stopping/">stopping page</a>.</p>${dataRegion(`<ol class="tlist tlist-sm">${right.map(causeMini).join("")}</ol>`)}</div></div>`;
+}
+// ---------- blocks drawn from the raw posts (data/corpus) ----------
+const VOICE_THEMES = new Map((VOICES.themes || []).map((th) => [th.id, th]));
+const SOURCE_WORD = { facebook: "Facebook group", reddit: "Reddit" };
+function voicesBlock(id, n, tone = "") {
+  const th = VOICE_THEMES.get(id);
+  if (!th) fail(`voices.json has no theme ${id}`);
+  return voiceList((th.excerpts || []).slice(0, n ? Number(n) : undefined), tone, id);
+}
+// Chosen excerpts, "theme.index,theme.index".
+function pickBlock(spec, tone = "") {
+  const list = spec.split(",").map((s) => {
+    const [id, i] = s.trim().split(".");
+    const x = VOICE_THEMES.get(id) && VOICE_THEMES.get(id).excerpts[Number(i)];
+    if (!x) fail(`voices.json has no excerpt ${s}`);
+    return x;
+  });
+  return voiceList(list, tone, spec);
+}
+function voiceList(list, tone, what) {
+  if (!list.length) fail(`no excerpts for ${what}`);
+  const li = list.map((x) => `<li><figure class="voice"><blockquote><p>${esc(x.text)}</p></blockquote>` +
+    `<figcaption>${esc(SOURCE_WORD[x.source] || "")}${x.year ? `, ${esc(String(x.year))}` : ""}</figcaption></figure></li>`).join("");
+  return `<!--voices--><ul class="voices${tone ? ` ${tone}` : ""}">${li}</ul><!--/voices-->`;
+}
+const svgBar = (frac, cls = "") => `<svg class="track${cls ? ` ${cls}` : ""}" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="${Math.max(frac * 1000, 4).toFixed(1)}" height="10"/></svg>`;
+// What the people who got out said did it.
+function creditedBlock(limit = 12) {
+  const rows = (CORPUS.recovery && CORPUS.recovery.credited || []).slice(0, limit);
+  if (!rows.length) fail("counts.json: recovery.credited is empty");
+  const max = Math.max(...rows.map((r) => r.writers));
+  return dataRegion(`<ul class="credit">${rows.map((r) => `<li${r.mixed ? ' class="mixed"' : ""}><span class="what">${esc(r.what)}</span><span class="n">${fmt(r.writers)}</span>${svgBar(r.writers / max)}</li>`).join("")}</ul>`);
+}
+// How long it lasted, for people who got out and said. Optionally for one way it started.
+const startOf = (path) => (path ? (CORPUS.recovery.by_start || {})[path] : null);
+// How long it lasted: times read by hand from recovery posts picked at random. A chart only for 20 or more.
+function durChart(buckets) {
+  const max = Math.max(...buckets.map((b) => b.n), 1);
+  return `<ol class="dur">${buckets.map((b) => `<li><span class="n">${fmt(b.n)}</span>` +
+    `<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="${(100 - (b.n / max) * 100).toFixed(1)}" width="10" height="${((b.n / max) * 100).toFixed(1)}"/></svg>` +
+    `<span class="when">${esc(b.bucket)}</span></li>`).join("")}</ol>`;
+}
+const under = (s, labels) => s.buckets.filter((b) => labels.includes(b.bucket)).reduce((a, b) => a + b.n, 0);
+function durationBlock(path) {
+  const s = path ? (CORPUS.recovery.by_start || {})[path] : CORPUS.recovery.duration_hand;
+  if (!s || s.basis !== "hand") fail(`counts.json: no hand-read durations for ${path || "all"}`);
+  const r = CORPUS.recovery;
+  if (!path) return dataRegion(`${durChart(s.buckets)}<p class="out-of">${fmt(s.n)} people who got better and said how long. To get these, ${esc(r.duration_note)}</p>`);
+  const three = under(s, ["Under 1 month", "1 to 3 months"]);
+  const words = `We read ${fmt(s.labelled)} recovery posts from people who started this way, by hand. ${fmt(s.n)} said how long: ${fmt(three)} under three months, ${fmt(under(s, r.over_two_years))} over two years.`;
+  if (!s.show || s.n < 20) return dataRegion(`<p class="plain">${words}</p>`);
+  return dataRegion(`${durChart(s.buckets)}<p class="out-of">${words} Half were better within ${esc(String(s.median_months))} months.</p>`);
+}
+// One shot or pill: the single-dose stories, read by hand.
+function singleDose() {
+  const s = CORPUS.recovery.single_dose;
+  const all = under(s, ["Under 1 month"]);
+  if (all !== s.n) fail("single-dose wording assumes everyone who said how long was under a month");
+  return dataRegion(`<p class="hope">Of ${fmt(s.labelled)} single-dose stories we read by hand, all ${fmt(s.n)} who said how long said the worst was over within a month. ` +
+    `<span class="n">At least ${fmt(CORPUS.recovery.er_benadryl_cogentin_days_floor)}</span> said Benadryl or Cogentin ended it within days. ${fmt(s.came_back)} said it came back later.</p>`);
+}
+// The line on the first screen: of those who said how long, how many were out by six months, how many took over two years.
+function hopeBlock() {
+  const s = CORPUS.recovery.duration_hand;
+  const early = under(s, CORPUS.recovery.within_six_months), late = under(s, CORPUS.recovery.over_two_years);
+  return dataRegion(`<p class="hope">People get out. We read ${fmt(s.labelled)} recovery posts at random, by hand. Of the <span class="n">${fmt(s.n)}</span> that said how long, <span class="n">${fmt(early)}</span> were better within six months. ${fmt(late)} took more than two years.</p>`);
+}
+// Big numbers with what they count.
+function shouts(items, hot = false) {
+  const big = (k, mode) => (mode === "strict" ? sn(k).replace(/^at least /, `<span class="floor">at least</span> `) : ln(k));
+  return dataRegion(`<ul class="shouts${hot ? " hot" : ""}">${items.map(([k, what, mode]) => `<li><span class="n">${big(k, mode)}</span><span class="what">${esc(what)}</span></li>`).join("")}</ul>` +
+    `<p class="out-of">People, out of ${Number(CORPUS.writers_total).toLocaleString("en-US")} who wrote in the group and on Reddit.</p>`);
+}
+const FELT_SHOUTS = [["torture", "called it torture, hell, or worse than death", "loose"], ["terror_waking", "felt terror, dread or doom", "strict"],
+  ["pacing", "wrote about pacing or rocking", "loose"], ["will_it_end", "asked whether it would ever end", "strict"]];
+const WORSE_SHOUTS = [["cold_turkey", "wrote about stopping cold turkey or too fast", "loose"], ["raised", "had their own dose raised or drugs added; hundreds more warned others", "strict"],
+  ["dismissed", "were told it was anxiety, panic, relapse, psychosis, or in their head", "strict"], ["benzo_trap", "wrote of their own benzo tolerance, dependence or withdrawal", "strict"]];
+const LONG_SHOUTS = [["waves", "wrote about windows and waves", "loose"], ["sensitive_after", "wrote about being left sensitive to everything", "loose"], ["came_back", "said their own came back", "strict"], ["lives_lost", "wrote about lost jobs, partners, homes or years", "loose"]];
+// After stopping: what the people who got out named, by how it started.
+function creditFor(path) {
+  const rows = (CORPUS.recovery.credit_by_start || {})[path];
+  if (!rows) fail(`counts.json: no recovery.credit_by_start.${path}`);
+  const get = (id) => { const r = rows.items.find((x) => x.id === id); if (!r) fail(`credit_by_start.${path} has no ${id}`); return r.writers; };
+  return { n: rows.n, get };
+}
+function stopCredit() {
+  const c = creditFor("stopping");
+  const taper = c.get("slow_taper");
+  return dataRegion(`<p class="hope">Of ${fmt(c.n)} who wrote that they got better after stopping, the most common thing named was getting off it and waiting: <span class="n">${fmt(c.get("off_and_wait"))}</span>. ` +
+    `${fmt(c.get("back_on_switch_or_lower"))} went back on, switched or lowered a drug.${taper < 10 ? " A few named a slow taper." : ` ${fmt(taper)} named a slow taper.`} Many named nothing at all.</p>`);
+}
+function yearsCredit() {
+  const y = CORPUS.recovery.years;
+  if (!y || !Number.isInteger(y.n)) fail("counts.json: no recovery.years");
+  const rows = y.credited.filter((r) => r.writers >= 10);
+  const max = Math.max(...rows.map((r) => r.writers));
+  return dataRegion(`<p class="hope">${fmt(y.n)} people here wrote that they got better after more than two years.</p><p class="out-of">The time named in the post, leaving out spans like “years ago”. About 1 in 5 such posts are not full recoveries.</p>` +
+    `<p class="sub">What they named alongside their recovery:</p><ul class="credit">${rows.map((r) => `<li${r.mixed ? ' class="mixed"' : ""}><span class="what">${esc(r.what)}</span><span class="n">${fmt(r.writers)}</span>${svgBar(r.writers / max)}</li>`).join("")}</ul>`);
+}
+// Timelines: one writer's own words in time order. First, where 36 writers followed at random were at their last post.
+const END_WORD = { out: "Got out", part: "Partly better", back: "It came back", in: "Still in it" };
+function followedLine(path) {
+  const list = path ? FOLLOWED.filter((a) => a.path === path) : FOLLOWED;
+  if (!list.length) fail(`followed.json has no arcs for ${path}`);
+  const by = (e) => list.filter((a) => a.end === e).length;
+  const who = path ? `Of the writers we followed at random, ${list.length} started this way.` : `We followed ${list.length} writers, picked at random, post by post.`;
+  return `<p class="hope hope-plain">${who} At their last post, <span class="n">${by("out")}</span> had got out, ${by("part")} ${by("part") === 1 ? "was" : "were"} partly better, and <span class="n bad">${by("in")}</span> ${by("in") === 1 ? "was" : "were"} still in it.</p>`;
+}
+// The 36 followed at random, paraphrased by us: no quotes, so they are data, not the writers' words.
+function followedArcs(path) {
+  // In the order they were drawn (the two draws interleaved), so no outcome comes first.
+  const list = path ? FOLLOWED.filter((a) => a.path === path) : FOLLOWED;
+  const li = list.map((a) => `<li><span class="arc-end ${esc(a.end)}">${esc(END_WORD[a.end])}</span> <span class="arc-what">${esc(a.drug_class || "")}</span>` +
+    `<ol class="arc">${a.steps.map((s) => `<li><span class="m">${esc(s.m)}</span>${esc(s.t)}</li>`).join("")}</ol></li>`).join("");
+  const ul = `<ul class="arcs">${li}</ul>`;
+  return dataRegion(path ? `<details class="arcs-more"><summary>Read these ${list.length} timelines</summary>${ul}</details>` : ul);
+}
+const monthWord = (m) => (m === 0 ? "Start" : m < 12 ? `Month ${m}` : m % 12 === 0 ? `Year ${m / 12}` : `Month ${m}`);
+function arcsBlock(path) {
+  const rank = { in: 0, back: 1, part: 2, out: 3 };
+  const list = (path === "all" ? ARCS : ARCS.filter((a) => a.path === path)).slice().sort((a, b) => rank[a.end] - rank[b.end]);
+  if (!list.length) fail(`voices.json has no arcs for ${path}`);
+  const li = list.map((a) => `<li><span class="arc-end ${esc(a.end)}">${esc(END_WORD[a.end] || a.end)}</span> <span class="arc-what">${esc(SOURCE_WORD[a.source] || "")}</span>` +
+    `<ol class="arc">${a.steps.map((s) => `<li><span class="m">${monthWord(s.month)}</span>${esc(s.text)}</li>`).join("")}</ol></li>`).join("");
+  return `<!--voices--><ul class="arcs">${li}</ul><!--/voices-->`;
+}
+// The hand checks behind every corpus number, for /method/.
+function checksTable() {
+  const L = CORPUS.theme_labels || {};
+  const rows = Object.entries(CORPUS.strict || {}).map(([k, s]) => `<tr><th scope="row">${esc(L[k] || k)}</th><td>${fmt(s.loose)} <span class="out-of">(${s.loose_true} of ${s.loose_checked} right)</span></td>` +
+    `<td>${fmt(s.strict)} <span class="out-of">(${s.true} of ${s.checked} right)</span></td><td>${s.loose_true >= 9 ? fmt(s.loose) : sn(k)}</td></tr>`).join("");
+  if (!rows) fail("counts.json: no checked counts for the method table");
+  return dataRegion(`<div class="tablewrap"><table class="checks"><thead><tr><th scope="col">Theme</th><th scope="col">Matched the words</th><th scope="col">Their own story</th><th scope="col">Shown as</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+// ---------- the hunt: the akalist register, as published in research/akalist ----------
+const HUNT_DIR = join(DATA, "hunt");
+const huntJson = (f) => JSON.parse(read(join(HUNT_DIR, f)).replace(/^﻿/, ""));
+const REG = huntJson("register.json"), HSCORES = huntJson("scores.json"), PROG = huntJson("program.json");
+const FORMS = [["A", "Acute", "days to weeks after a drug starts or goes up"], ["W", "Withdrawal", "after a drug is lowered or stopped"],
+  ["C", "Chronic", "lasting for months on the drug"], ["T", "Tardive", "late and lasting, after long use"]];
+const SIGN = { "+": ["plus", "Expected to help", "✓"], "+cond": ["cond", "Helps a subgroup", "◐"], "0": ["zero", "No call yet", "·"],
+  "-": ["minus", "Expected to make it worse", "✕"], "-cond": ["mcond", "May make it worse in some states", "!"] };
+const POLE = { motor: "Aims at the restless body", subjective: "Aims at the inner dread", both: "Aims at the body and the dread" };
+const VEC = [["v0_tardive_heavy", "tardive-heavy"], ["flat", "even"], ["acute_weighted", "acute-heavy"]];
+const SEATED = REG.entries.filter((e) => !e.excluded_from_scoring && !e.folded_into);
+for (const e of SEATED) {
+  if (!PROG.labels[e.id]) fail(`data/hunt/program.json: no label for ${e.id}`);
+  if (!POLE[e.pole]) fail(`register: ${e.id} has pole ${e.pole}`);
+  for (const [k] of FORMS) { const c = e.stage_cells[k]; if (!c || !SIGN[c.sign]) fail(`register: ${e.id} form ${k} has sign ${c && c.sign}`); }
+}
+const fullOf = (e) => FORMS.filter(([k]) => e.stage_cells[k].sign === "+").length;
+const partOf = (e) => FORMS.filter(([k]) => e.stage_cells[k].sign === "+cond").length;
+const ranksOf = (id) => VEC.map(([v]) => {
+  const r = (HSCORES.vectors[v] || { rows: [] }).rows.find((x) => x.id === id);
+  if (!r) fail(`data/hunt/scores.json: no ${v} row for ${id}`);
+  return r.rank_protected;
+});
+const HUNT = SEATED.slice().sort((a, b) => fullOf(b) - fullOf(a) || partOf(b) - partOf(a) || Math.max(...ranksOf(a.id)) - Math.max(...ranksOf(b.id)));
+const BEST = Math.max(...SEATED.map(fullOf));
+const shortName = (e) => e.name.replace(/\s*\(.*\)$/, "").replace(/^Maintenance axis - /, "Maintenance: ").replace("alpha2delta-1", "α2δ-1");
+const candUrl = (e) => `/candidates/${e.id}/`;
+const cellOf = (e, k) => { const [cls, text, glyph] = SIGN[e.stage_cells[k].sign]; return { cls, text, glyph }; };
+function formChips(e) {
+  return `<ul class="chips" aria-label="Which forms it should reach">${FORMS.map(([k, label]) => { const c = cellOf(e, k);
+    return `<li class="s-${c.cls}"><span class="g" aria-hidden="true">${c.glyph}</span>${label}<span class="sr">: ${c.text}</span></li>`; }).join("")}</ul>`;
+}
+function huntGrid() {
+  const head = FORMS.map(([, label, what]) => `<th scope="col"><span class="f">${label}</span><span class="fw">${esc(what)}</span></th>`).join("");
+  const rows = HUNT.map((e) => `<tr${fullOf(e) === BEST ? ' class="top"' : ""}><th scope="row"><a href="${candUrl(e)}">${esc(shortName(e))}</a><span class="lbl">${esc(PROG.labels[e.id])}</span></th>` +
+    FORMS.map(([k, label]) => { const c = cellOf(e, k); return `<td class="s s-${c.cls}"><span aria-hidden="true">${c.glyph}</span><span class="sr">${label}: ${c.text}</span></td>`; }).join("") +
+    `<td class="cov"><b>${fullOf(e)}</b>/4</td></tr>`).join("");
+  const legend = Object.values(SIGN).filter(([cls]) => HUNT.some((e) => FORMS.some(([k]) => cellOf(e, k).cls === cls)))
+    .map(([cls, text, glyph]) => `<li class="s-${cls}"><span class="g" aria-hidden="true">${glyph}</span>${esc(text)}</li>`).join("");
+  return dataRegion(`<div class="tablewrap"><table class="grid"><thead><tr><th scope="col">Candidate</th>${head}<th scope="col">Forms</th></tr></thead><tbody>${rows}</tbody></table></div><ul class="legend">${legend}</ul>`);
+}
+function huntSplit() {
+  const acute = SEATED.filter((e) => e.stage_cells.A.sign === "+"), tard = SEATED.filter((e) => e.stage_cells.T.sign === "+");
+  if (acute.some((e) => tard.includes(e))) fail("the split line says nothing covers both acute and tardive, but the register now has one");
+  return dataRegion(`<p class="hope split-line">Nothing expected to help <b>acute</b> akathisia (${acute.length} candidates) is expected to help <b>tardive</b> (${tard.length}). The one compound has to bridge that.</p>`);
+}
+function huntNumbers() {
+  const commits = PROG.wings.reduce((a, w) => a + (w.commits || 0), 0);
+  const all4 = SEATED.filter((e) => fullOf(e) === 4).length;
+  const items = [[`${all4} of ${SEATED.length}`, "candidates cover all four forms", true], [`${BEST} of 4`, "the most any candidate covers", false],
+    [fmt(REG.kill_ledger.length), "ideas killed, each with the reason", false], [fmt(PROG.pathway_records), "pathway records scored and citation-checked", false],
+    [fmt(commits), `commits since ${new Date(PROG.start + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`, false]];
+  return dataRegion(`<ul class="shouts hunt-n">${items.map(([n, what, hot]) => `<li${hot ? ' class="hot"' : ""}><span class="n">${esc(n)}</span><span class="what">${esc(what)}</span></li>`).join("")}</ul>`);
+}
+function candCard(e, extra = "") {
+  return `<li class="cand"><a class="cand-name" href="${candUrl(e)}">${esc(shortName(e))}</a><p class="cand-what">${esc(PROG.labels[e.id])}. ${esc(POLE[e.pole])}.</p>${formChips(e)}` +
+    `${extra}<p class="kill"><span>Dies if</span> ${esc(e.kill_condition)}</p></li>`;
+}
+function huntLeaders() {
+  const top = HUNT.filter((e) => fullOf(e) === BEST);
+  const steady = SEATED.slice().sort((a, b) => Math.max(...ranksOf(a.id)) - Math.max(...ranksOf(b.id)))[0];
+  const sr = ranksOf(steady.id);
+  return dataRegion(`<ul class="cands">${top.map((e) => candCard(e, e === steady ? `<p class="steady">Top ${Math.max(...sr)} under all three scorings.</p>` : "")).join("")}</ul>` +
+    (top.includes(steady) ? "" : `<p class="plain">Steadiest across the three scorings: <a href="${candUrl(steady)}">${esc(shortName(steady))}</a>, never below rank ${Math.max(...sr)}.</p>`));
+}
+function huntMaint() {
+  const m = HUNT.filter((e) => /^maintenance/.test(e.axis && e.axis.name));
+  if (m.length < 1) fail("register: no maintenance-axis entries");
+  return dataRegion(`<ul class="cands">${m.map((e) => candCard(e)).join("")}</ul>`);
+}
+function huntNext() {
+  const seq = REG.experiment_sequence, plain = PROG.next_plain || [];
+  if (plain.length !== seq.length) fail(`data/hunt/program.json: next_plain has ${plain.length} lines, the register queues ${seq.length}`);
+  return dataRegion(`<ol class="next">${seq.map((x, i) => `<li><b>${esc(plain[i])}</b><span class="tech">${esc(x.name)}</span></li>`).join("")}</ol>`);
+}
+function huntDead(limit) {
+  const list = limit ? REG.kill_ledger.slice(0, limit) : REG.kill_ledger;
+  return dataRegion(`<ul class="dead">${list.map((x) => `<li><b>${esc(x.object)}</b><span class="kind">${esc(x.kind)}</span><span class="why">${esc(x.cause)}</span></li>`).join("")}</ul>` +
+    (limit && REG.kill_ledger.length > limit ? `<p class="more"><a href="/candidates/#ruled-out">All ${fmt(REG.kill_ledger.length)} ruled out</a></p>` : ""));
+}
+function huntGaps() {
+  const plain = PROG.gaps_plain || {};
+  return dataRegion(`<ul class="gaps">${REG.declared_gaps.map((g) => { if (!plain[g.id]) fail(`data/hunt/program.json: no plain name for gap ${g.id}`);
+    return `<li><b>${esc(plain[g.id])}</b><span class="kind">${esc(g.status)}</span></li>`; }).join("")}</ul>`);
+}
+function huntWings() {
+  return dataRegion(`<ol class="wings">${PROG.wings.map((w) => `<li><span class="wn">${esc(w.name)}</span><span class="ww">${esc(w.what)}</span>` +
+    `<span class="wm">Since ${esc(new Date(w.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }))}${w.commits ? ` · ${fmt(w.commits)} commits` : ""} · <a href="${esc(SITE.repo)}/tree/main/research/${esc(w.id)}" rel="noopener noreferrer">code</a></span></li>`).join("")}</ol>`);
+}
+function huntList() { return dataRegion(`<ul class="cands">${HUNT.map((e) => candCard(e)).join("")}</ul>`); }
+function candBody(e) {
+  const forms = FORMS.map(([k, label, what]) => { const c = cellOf(e, k);
+    return `<li class="form s-${c.cls}"><span class="g" aria-hidden="true">${c.glyph}</span><b>${label}</b><span class="fw">${esc(what)}</span><span class="v">${esc(c.text)}</span><span class="note">${esc(e.stage_cells[k].note || "")}</span></li>`; }).join("");
+  const r = ranksOf(e.id);
+  const ex = e.experiment || {};
+  return dataRegion(`<p class="crumb"><a href="/candidates/">Candidates</a></p><h1>${esc(shortName(e))}</h1>` +
+    `<p class="lead-sub">${esc(PROG.labels[e.id])}. <span>${esc(POLE[e.pole])}.</span></p><p class="hyp">A hypothesis being tested, not a treatment.</p>` +
+    `<section class="sec"><h2>Which forms it should reach: ${fullOf(e)} of 4</h2><ul class="forms">${forms}</ul></section>` +
+    `<section class="sec"><h2>The idea</h2><p class="plain">${esc(e.mechanism)}</p></section>` +
+    `<section class="sec"><h2>How it would be tested</h2><p class="plain">${esc(ex.name || "")}</p>${ex.floor ? `<p class="tech">${esc(ex.floor)}</p>` : ""}<p class="tech">Probe in the register: ${esc(e.probe)}</p></section>` +
+    `<section class="sec"><h2>What could go wrong</h2><p class="plain">${esc(e.liability)}</p></section>` +
+    `<section class="sec"><h2>What would kill it</h2><p class="kill big"><span>Dies if</span> ${esc(e.kill_condition)}</p></section>` +
+    `<section class="sec"><h2>Where it ranks</h2><ul class="ranks">${VEC.map(([, w], i) => `<li><span class="n">${r[i]}</span><span class="what">of ${SEATED.length}, ${esc(w)} scoring</span></li>`).join("")}</ul>` +
+    `<p class="tech">Scores come from a deterministic engine, <code>tools/score.mjs</code> in research/akalist. Its weights are provisional until anchored.</p></section>` +
+    `<p class="more"><a href="/candidates/">All candidates</a> · <a href="/engine/">How the engine works</a></p>`);
+}
+function huntPages() {
+  return HUNT.map((e) => ({ file: `candidates/${e.id}`, path: candUrl(e), title: `${shortName(e)}: a candidate in the akathisia hunt`, class: "cand-page", scripts: "",
+    description: `${shortName(e)} as a candidate for akathisia: ${PROG.labels[e.id]}. Which of the four forms it should reach, how it would be tested, and what would kill it.`, body: candBody(e) }));
+}
+
+// The research maps, on /engine/.
+function labBlock() {
+  const fig = (c) => { const s = ASSET.get(`shots/${c.key}.webp`); return s ? `<img src="${s}" alt="Part of the ${esc(c.title)}" loading="lazy" width="1280" height="800">` : ""; };
+  return `<ul class="map-grid">${CARDS.map((c) => `<li><a class="map" href="${esc(c.href)}"><span class="map-fig">${fig(c)}</span>` +
+    `<span class="map-name">${esc(c.title)}</span><span class="map-desc">${c.desc()}</span></a></li>`).join("")}</ul>`;
+}
+// What people with one kind of akathisia tried, most tried first.
+function typedTop(type, limit = 8) {
+  const rows = TROWS.filter((r) => !r.variant_of && typeRow(r, type)).sort((a, b) => typeRow(b, type).n - typeRow(a, type).n).slice(0, limit);
+  return dataRegion(`<ol class="tlist">${rows.map((r) => treatmentRow(r, type)).join("")}</ol>`);
 }
 
 // ---------- assets ----------
@@ -309,21 +661,23 @@ if (existsSync(SHOTS)) for (const f of readdirSync(SHOTS).filter((f) => /\.(webp
 // ---------- the shared header ----------
 // One bar on every page and every viewer: the wordmark, the four page links, and a Maps menu.
 const VIEWER_NAMES = { brainmap: "Brain map", engine: "Mechanism map", census: "Target ideas", schema: "Schema map",
-  vendormap: "Vendor map", evidence: "Evidence records" };
+  evidence: "Evidence records" };
 const VIEWER_HREF = { schema: "/viewers/schema/#src=both&v=map" };
-const NAV = [["/reports/", "A to Z"], ["/treatments/", "Tried"], ["/causes/", "Causes"], ["/research/", "Research"], ["/method/", "Method"]];
+const NAV = [["/candidates/", "Candidates"], ["/engine/", "The engine"], ["/research/", "Research"], ["/reports/", "Patient data"]];
+const MORE = [["/treatments/", "What people tried"], ["/causes/", "What caused it"], ["/method/", "Method"]];
 function chromeHeader(current, name) {
   const cur = (h) => (h === current ? ' aria-current="page"' : "");
   const links = NAV.map(([h, l]) => `<a href="${h}"${cur(h)}>${l}</a>`).join("");
+  const more = MORE.map(([h, l]) => `<a href="${h}"${cur(h)}>${l}</a>`).join("");
   const maps = Object.entries(VIEWER_NAMES).map(([k, n]) => {
     const h = `/viewers/${k}/`;
     return `<a href="${esc(VIEWER_HREF[k] || h)}"${cur(h)}>${esc(n)}</a>`;
   }).join("");
   return `<header class="pt-head"><a class="pt-mark" href="/"><svg class="pt-glyph" viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8.5c2 0 2.4-5 4.3-5s2.2 9 4.4 9 2.3-11 4.6-11 2.1 12 4.4 12 2.2-8 4.2-8 1.8 3 3.1 3"/></svg><span>akathisia.ai</span></a>` +
     (name ? `<span class="pt-sep" aria-hidden="true">/</span><span class="pt-name">${esc(name)}</span>` : "") +
-    `<nav class="pt-nav" aria-label="Main">${links}<details class="pt-menu${String(current).startsWith("/viewers/") ? " pt-on" : ""}"><summary><span class="pt-wide">Maps</span><span class="pt-narrow">Menu</span></summary><div class="pt-pop">` +
-    `<div class="pt-pages"><div class="pt-k">Pages</div>${links}</div><div class="pt-k">Maps</div>` +
-    `<a href="/"${cur("/")}>All, side by side</a>${maps}</div></details></nav></header>`;
+    `<nav class="pt-nav" aria-label="Main">${links}<details class="pt-menu${String(current).startsWith("/viewers/") || MORE.some(([h]) => h === current) ? " pt-on" : ""}"><summary><span class="pt-wide">More</span><span class="pt-narrow">Menu</span></summary><div class="pt-pop">` +
+    `<div class="pt-pages"><div class="pt-k">Pages</div>${links}</div>${more}` +
+    (String(current).startsWith("/viewers/") || current === "/engine/" ? `<div class="pt-k">Research maps</div>${maps}` : "") + `</div></details></nav></header>`;
 }
 
 // ---------- the viewers: copied, then given the site's header and colours ----------
@@ -371,11 +725,8 @@ const LAYOUT = partial("layout.html");
 const FOOTER = partial("footer.html").replace("{{repo}}", esc(SITE.repo));
 const BANNER = SOURCE.isFixture ? `<p class="fixture-banner">Test build. The patient-report numbers on this site are fake.</p>` : "";
 
-// ---------- the home page ----------
-// The patient reports, then one figure per map, in this order. A figure is assets/shots/<key>.webp (1280x800).
+// ---------- the lab: one figure per research map. A figure is assets/shots/<key>.webp (1280x800). ----------
 const CARDS = [
-  { key: "reports", project: "cureallaka", title: "Patient reports", href: "/reports/",
-    desc: () => `What ${num(C.meta.people_counted, "people_counted")} people said caused it, helped, or made it worse.` },
   { key: "brainmap", project: "akapath", title: "Brain map", href: "/viewers/brainmap/",
     desc: () => "1,225 pathways and 1,326 targets by body system." },
   { key: "engine", project: "akagen", title: "Mechanism map", href: "/viewers/engine/",
@@ -384,8 +735,6 @@ const CARDS = [
     desc: () => "Gene candidates by state, then the acute effect map." },
   { key: "schema", project: "cureallaka", title: "Schema map", href: "/viewers/schema/#src=both&v=map",
     desc: () => "Drugs, receptors, regions and symptoms around akathisia, colored by claim." },
-  { key: "vendormap", project: "vendor-analysis", title: "Vendor map", href: "/viewers/vendormap/",
-    desc: () => "242 research-chemical items on 18 mechanism families. Store names withheld; not a buying guide." },
   { key: "evidence", project: "vendor-analysis", title: "Evidence records", href: "/viewers/evidence/",
     desc: () => "241 compounds, with cited findings per state." },
 ];
@@ -393,25 +742,8 @@ for (const c of CARDS) {
   const m = c.href.match(/^\/viewers\/([a-z0-9-]+)\//);
   if (m && !VIEWER_KEYS.includes(m[1])) fail(`card ${c.key} points at a missing viewer: ${c.href}`);
 }
-for (const k of VIEWER_KEYS) if (!CARDS.some((c) => c.href.startsWith(`/viewers/${k}/`))) fail(`viewer ${k} has no card on the home page`);
+for (const k of VIEWER_KEYS) if (!CARDS.some((c) => c.href.startsWith(`/viewers/${k}/`))) fail(`viewer ${k} has no card on /engine/`);
 
-function homeBlock() {
-  const rep = CARDS[0];
-  const mrow = (r, o, cats, n = o.n) => `<li class="mrow"><div class="mrow-head"><a class="mrow-name" href="${reportUrl(r.key)}">${esc(r.label)}</a>` +
-    `<span class="mrow-n">${num(n, "n")}</span></div>${bar(o, cats)}</li>`;
-  const tried = TROWS.filter((r) => !r.variant_of).slice(0, 6).map((r) => mrow(r, r, T_ORDER)).join("");
-  const caused = CROWS.filter((r) => r.stopped && r.stopped.n !== null).slice(0, 6).map((r) => mrow(r, r.stopped, S_ORDER, r.n)).join("");
-  const sw = (c, w) => `<span class="c"><i class="sw ${c}" aria-hidden="true"></i>${w}</span>`;
-  const hero = `<section class="hero" aria-labelledby="h-rep"><div class="hero-intro"><div><h2 id="h-rep" class="hero-title"><a href="${rep.href}">${esc(rep.title)}</a></h2>` +
-    `<p class="hero-desc">${rep.desc()}</p></div><p class="mlegend">${sw("o-bad", "worse")}${sw("o-good", "helped or better")}${sw("o-none", "no change")}${sw("o-unclear", "unclear")}${sw("o-rest", "not broken down")}</p>` +
-    `</div>` +
-    `<div class="hero-col"><h3 class="mhead">Most tried <span>people</span></h3><p class="msub">Bars: after trying it.</p>${DATA_OPEN}<ol class="mini">${tried}</ol>${DATA_CLOSE}<p class="more"><a href="/treatments/">All ${TROWS.length}</a> · <a href="/worse/">What made it worse</a></p></div>` +
-    `<div class="hero-col"><h3 class="mhead">Named as the cause <span>people</span></h3><p class="msub">Bars: how they were after stopping it.</p>${DATA_OPEN}<ol class="mini">${caused}</ol>${DATA_CLOSE}<p class="more"><a href="/causes/">All ${CROWS.length}</a></p></div></section>`;
-  const fig = (c) => { const s = ASSET.get(`shots/${c.key}.webp`); return s ? `<img src="${s}" alt="Part of the ${esc(c.title)}" loading="lazy" width="1280" height="800">` : ""; };
-  const maps = CARDS.slice(1).map((c) => `<li><a class="map" href="${esc(c.href)}"><span class="map-fig">${fig(c)}</span>` +
-    `<span class="map-name">${esc(c.title)}</span><span class="map-desc">${c.desc()}</span></a></li>`).join("");
-  return hero + `<section class="maps" aria-labelledby="h-maps"><div class="maps-head"><h2 id="h-maps">Maps</h2><span class="pt-note">Hypothesis · not medical advice</span></div><ul class="map-grid">${maps}</ul></section>`;
-}
 // ---------- research page ----------
 function cite(pmid, label) {
   if (!RECORDS.has(pmid)) fail(`PMID ${pmid} is not in the checked records`);
@@ -512,8 +844,8 @@ function treatmentViews(page) {
     description: `What ${fmt(TREAT_PEOPLE)} people with akathisia reported about each treatment they tried: how many tried it, and how many said it helped, changed nothing, was unclear, or made it worse.` }];
   for (const t of VIEW_TYPES) views.push({ view: t, path: `/treatments/${t}/`, title: `What people with ${t} akathisia tried`,
     description: `Treatments tried by people whose akathisia could be called ${t}, with how many said each one helped, changed nothing, was unclear, or made it worse.` });
-  if (FAMILIES.length) views.push({ view: "families", path: "/treatments/families/", title: "What people tried, by drug family", scripts: "",
-    description: "Treatments grouped by drug family, such as beta blockers or benzodiazepines, with how many people tried each family and what they said happened." });
+  if (FAMILIES.length) views.push({ view: "families", path: "/treatments/families/", title: "What people tried, by drug class", scripts: "",
+    description: "Treatments grouped by drug class, such as beta blockers or benzodiazepines, with how many people tried each class and what they said happened." });
   views.push({ view: "worse", path: "/worse/", title: "What people said made it worse", scripts: "",
     description: "Treatments that people with akathisia said made it worse or could not tolerate, sorted by how many said so, with how many tried each one." });
   return views.map((v) => ({ ...page, ...v }));
@@ -524,7 +856,7 @@ function viewsBlock(current) {
   // Two groups: who (everyone, or one kind of akathisia), then how the list is arranged.
   const who = [["all", "/treatments/", "All"], ...VIEW_TYPES.map((t) => [t, `/treatments/${t}/`, TYPE_LABEL[t]])];
   const how = [["worse", "/worse/", "Worse first"]];
-  if (FAMILIES.length) how.push(["families", "/treatments/families/", "Families"]);
+  if (FAMILIES.length) how.push(["families", "/treatments/families/", "Drug classes"]);
   const ul = (items, label) => `<ul aria-label="${label}">${items.map(([k, href, l]) =>
     `<li><a href="${href}"${k === current ? ' aria-current="page"' : ""}>${esc(l)}</a></li>`).join("")}</ul>`;
   return `<nav class="views" aria-label="Views of this list">${ul(who, "Who")}${ul(how, "Arranged")}</nav>`;
@@ -542,7 +874,7 @@ function filterBlock(rows) {
 function viewIntro(view) {
   if (view === "all") return `<p class="lead">What ${num(TREAT_PEOPLE, "people_reporting_treatments")} people tried, and what happened. Sorted by how many tried each.</p>`;
   if (view === "worse") return `<p class="lead">Sorted by how many said it made them worse, or stopped it for side effects.</p>`;
-  if (view === "families") return `<p class="lead">A person counts once per family.</p>`;
+  if (view === "families") return `<p class="lead">A person counts once per class.</p>`;
   return `<p class="lead">Only people typed as ${esc(view)}, about 1 in 8. The rules miss some acute and withdrawal cases.</p>`;
 }
 function treatmentsList(view) {
@@ -569,7 +901,7 @@ const DOWNLOADS = [
   ["akathisia-causes.csv", "What caused it",
     () => csv(["key", "name", "class", "people_named_it", "stopped_or_lowered", ...STOP_CATS.map((c) => `after_stopping_${c}`)],
       CROWS.map((r) => [r.key, r.label, r.class || "", r.n, r.stopped ? r.stopped.n : null, ...STOP_CATS.map((c) => (r.stopped ? r.stopped[c] : null))]))],
-  ["akathisia-families.csv", "Drug families",
+  ["akathisia-families.csv", "Drug classes",
     () => csv(["key", "name", "people", "worse", "helped", "no_change", "unclear"],
       FAMILIES.map((f) => [f.key, f.label, f.n, f.worse, f.helped, f.no_change, f.unclear]))],
   ["akathisia-feelings.csv", "How it felt",
@@ -598,7 +930,7 @@ function reportBody(e) {
   const fam = t && t.family && FAMILY.get(t.family) && FAMILY.get(t.family).n !== null ? FAMILY.get(t.family) : null;
   const metaBits = [t ? KIND_LABEL[t.kind] : (c && c.class ? (CLASS_LABEL[c.class] || humanize(c.class)) : "Medicine"), fam ? fam.label : ""].filter(Boolean);
   out.push(`<p class="kicker" data-entry="${esc(e.key)}">${metaBits.map(esc).join(" · ")}</p>`);
-  out.push(`<h1>${esc(e.label)}</h1>`);
+  out.push(`<h1>${esc(e.label)}${brandTag(e.key)}</h1>`);
   out.push(CAVEAT);
   out.push(DATA_OPEN);
   if (c) {
@@ -613,7 +945,7 @@ function reportBody(e) {
   }
   if (t) {
     out.push(`<section class="blk" data-b="tried" id="tried"><h2><span class="big">${num(t.n, "n")}</span> tried it for akathisia</h2>` +
-      bar(t, T_ORDER) + counts(t, T_ORDER) +
+      bar(t, T_ORDER) + counts(t, T_ORDER) + trapNote(t) +
       (Number.isInteger(t.changed_other_things) ? `<p class="note">${num(t.changed_other_things, "changed_other_things")} were also coming off the drug that caused it.</p>` : "") +
       `</section>`);
     const typed = SHOWN_TYPES.filter((ty) => typeRow(t, ty));
@@ -666,7 +998,6 @@ function renderBody(page, body) {
   const blocks = {
     research: researchBlock,
     repo: () => esc(SITE.repo),
-    home: homeBlock,
     people: () => num(C.meta.people_counted, "people_counted"),
     viewtitle: () => esc(page.title),
     viewintro: () => viewIntro(page.view),
@@ -681,19 +1012,62 @@ function renderBody(page, body) {
     platforms: platformsBlock,
     daterange: () => `${esc(longDate(C.meta.date_range && C.meta.date_range.from))} to ${esc(longDate(C.meta.date_range && C.meta.date_range.to))}`,
     dataversion: () => `Data exported ${esc(longDate(C.meta.generated_utc))}, version ${esc(String(C.meta.source_commit).slice(0, 12))}.`,
+    hope: hopeBlock,
+    credited: () => creditedBlock(),
+    durations: () => durationBlock(),
+    splitstop: splitStop,
+    felt: () => feltShouts(),
+    feltcorpus: () => shouts(FELT_SHOUTS),
+    longshouts: () => shouts(LONG_SHOUTS),
+    stopcredit: stopCredit,
+    yearscredit: yearsCredit,
+    erfear: () => `${sn("er_fear").replace(/^./, (c) => c.toUpperCase())} people here wrote that they feared the ER, a hospital or a psych ward: being called anxious or psychotic, and given more of the drug.`,
+    singledose: singleDose,
+    huntgrid: huntGrid, huntsplit: huntSplit, huntnumbers: huntNumbers, huntleaders: huntLeaders, huntmaint: huntMaint,
+    huntnext: huntNext, huntdead: () => huntDead(), huntdeadtop: () => huntDead(6), huntgaps: huntGaps, huntwings: huntWings, huntlist: huntList,
+    huntcount: () => fmt(SEATED.length),
+    creditline: () => { const rows = CORPUS.recovery.credited.filter((r) => !r.mixed).slice(0, 5);
+      return dataRegion(`<p class="plain">What people who got out named most: ${rows.map((r) => `${esc(r.what.charAt(0).toLowerCase() + r.what.slice(1))} (${fmt(r.writers)})`).join(", ")}.</p>`); },
+    checks: checksTable,
+    durationhow: () => { const s = CORPUS.recovery.duration_note; if (!s) fail("counts.json: no recovery.duration_note"); return esc(s); },
+    worsecorpus: () => shouts(WORSE_SHOUTS, true),
+    lab: labBlock,
+    writers: () => Number(CORPUS.writers_total).toLocaleString("en-US"),
+    followed: () => followedLine(),
+    followedarcs: () => followedArcs(),
+    recovered: () => `${Number(CORPUS.recovery.real_low).toLocaleString("en-US")} to ${Number(CORPUS.recovery.real_high).toLocaleString("en-US")}`,
+  };
+  const argBlocks = {
+    voices: (id, n) => voicesBlock(id, n),
+    voicesout: (id, n) => voicesBlock(id, n, "out"),
+    voicesdark: (id, n) => voicesBlock(id, n, "dark"),
+    pick: (spec) => pickBlock(spec),
+    pickout: (spec) => pickBlock(spec, "out"),
+    pickdark: (spec) => pickBlock(spec, "dark"),
+    corpus: (k) => cn(k),
+    recovery: (k) => Number(CORPUS.recovery[k]).toLocaleString("en-US"),
+    durations: (path) => durationBlock(path),
+    arcs: (path) => arcsBlock(path),
+    followed: (path) => followedLine(path),
+    followedarcs: (path) => followedArcs(path),
+    namedof: (classes, keys) => namedOf(classes.split(","), keys ? keys.split(",") : []),
+    creditn: (label) => { const r = CORPUS.recovery.credited.find((x) => x.what === label); if (!r) fail(`no credit row ${label}`); return fmt(r.writers); },
+    typed: (type) => typedTop(type),
+    causesof: (classes, keys) => causesOf(classes.split(","), keys ? keys.split(",") : []),
   };
   return body.replace(/\{\{([a-z]+)(?::([^}|]+)(?:\|([^}]+))?)?\}\}/g, (all, name, arg, label) => {
     if (name === "pmid") return cite(arg, label);
     if (name === "nct") return citeTrial(arg, label);
     if (arg === undefined && blocks[name]) return blocks[name]();
+    if (arg !== undefined && argBlocks[name]) return argBlocks[name](arg, label);
     fail(`${page.file}: unknown placeholder ${all}`);
   });
 }
 
-const ORDER = ["index.html", "treatments.html", "causes.html", "reports.html", "method.html", "research.html", "404.html"];
+const ORDER = ["index.html", "candidates.html", "engine.html", "treatments.html", "causes.html", "reports.html", "method.html", "research.html", "404.html"];
 const files = readdirSync(join(SRC, "pages")).filter((f) => f.endsWith(".html"));
 for (const f of files) if (!ORDER.includes(f)) fail(`page ${f} is not in ORDER`);
-const pages = [...ORDER.map(parsePage).flatMap((p) => (p.views === "treatments" ? treatmentViews(p) : [p])), ...reportPages()];
+const pages = [...ORDER.map(parsePage).flatMap((p) => (p.views === "treatments" ? treatmentViews(p) : [p])), ...reportPages(), ...huntPages()];
 {
   const seen = new Set();
   for (const p of pages) { if (seen.has(p.path)) fail(`two pages at ${p.path}`); seen.add(p.path); }
@@ -701,12 +1075,12 @@ const pages = [...ORDER.map(parsePage).flatMap((p) => (p.views === "treatments" 
 }
 
 export function words(html) {
-  const text = html.replace(/<!--data-->[\s\S]*?<!--\/data-->/g, " ").replace(/<template[\s\S]*?<\/template>/g, " ")
+  const text = html.replace(/<!--data-->[\s\S]*?<!--\/data-->/g, " ").replace(/<!--voices-->[\s\S]*?<!--\/voices-->/g, " ").replace(/<template[\s\S]*?<\/template>/g, " ")
     .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
   return (text.match(/[A-Za-z0-9À-ɏ][^\s]*/g) || []).length;
 }
 
-const navSection = (p) => (p.startsWith("/treatments/") ? "/treatments/" : p.startsWith("/reports/") ? "/reports/" : p);
+const navSection = (p) => (p.startsWith("/treatments/") ? "/treatments/" : p.startsWith("/reports/") ? "/reports/" : p.startsWith("/candidates/") ? "/candidates/" : p);
 const report = [];
 for (const page of pages) {
   const [main, after = ""] = page.body.split("<!--after-->");

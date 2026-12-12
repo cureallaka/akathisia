@@ -33,7 +33,6 @@ const TARGETS = [
   ["engine", "/viewers/engine/", 4000],
   ["census", "/viewers/census/", 4000],
   ["schema", "/viewers/schema/#src=both&v=map", 4000],
-  ["vendormap", "/viewers/vendormap/", 6000],
   ["evidence", "/viewers/evidence/", 3000],
 ];
 

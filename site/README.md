@@ -1,31 +1,36 @@
 # akathisia.ai
 
-The home page shows the patient reports first, as real rows and bars, then the six maps as figures,
-each opening a viewer.
+The public face of the akathisia research program: the hunt for one compound that works across every form of
+akathisia (acute, withdrawal, chronic, tardive). Built from the program's candidate register
+(`research/akalist`) and the posts of about 11,800 people with akathisia.
 
-1. **Patient reports** (cureallaka): what about 7,800 people in a large Facebook akathisia support
-   group and on r/Akathisia reported, as totals: `/reports/<slug>/` per drug or remedy, `/treatments/`,
-   `/worse/`, `/causes/`, and `/method/`.
-2. **Brainmap** (akapath), 3. **Engine map** (akagen), 4. **Census viewer** (akagen, v8),
-   5. **Schema viewer** (cureallaka), 6. **Vendor map** and 7. **Evidence records** (vendor-analysis):
-   standalone viewers under `/viewers/<name>/`. The vendor map's store names are withheld (Vendor A-F),
-   with no prices, sourcing leads or watchlist; the evidence records carry no answer summaries.
+- **Home:** the hunt. How many candidates cover all four forms (none yet), the grid of who covers what, the
+  closest candidates, the lines that go after what keeps it going, the next experiments, what has been ruled
+  out, the holes in the map, and the engine's wings.
+- **`/candidates/`** and **`/candidates/<id>/`:** every seated candidate: the four forms, the idea, how it would be
+  tested, what could go wrong, what would kill it, and its rank under the register's three scorings.
+- **`/engine/`:** the wings in the order data flows through them, and the research maps as standalone viewers
+  under `/viewers/<name>/`. The vendor map was taken off the site on 2026-12-12.
+- **Patient data:** `/reports/<slug>/` per drug or remedy, `/treatments/`, `/worse/`, `/causes/`, `/method/`.
 
 Static HTML and CSS, no third-party requests, no cookies, no tracking. Node 22+, no npm packages.
 
-**Rules:** short lines only (word budgets in `tools/check.mjs`), no crisis or helpline copy, one
-light scheme (warm paper, serif headings; every colour is a token in `assets/css/chrome.css`, and the
-viewers draw with the same tokens). Every data list uses the same row (name, people, one stacked bar, worse first). Never a
-count under 10; a hidden cell is shown only as one dashed "not broken down" segment. Every total is also a CC0
-download under `/download/`.
+**Rules:** one dark scheme (every colour is a token in `assets/css/chrome.css`); word budgets for the
+site's own prose in `tools/check.mjs`; no crisis-line or helpline copy. Candidates are hypotheses being
+tested, never treatments; every grid cell is checked against `data/hunt/register.json`. The AI-counted
+patient bars never show a count under 10. Brand names are shown beside generic names.
 
 ## Layout
 
 - `src/pages/`, `src/partials/`: pages and the shared layout.
-- `assets/`: CSS, scripts, favicon, `shots/` (the home page's map figures, made by `tools/screenshots.mjs` only).
-- `viewers/<name>/`: the six viewers as published (privacy-scrubbed; don't edit their content).
+- `assets/`: CSS, scripts, favicon, `shots/` (the lab's map figures, made by `tools/screenshots.mjs` only).
+- `viewers/<name>/`: the five viewers as published (privacy-scrubbed; don't edit their content).
 - `data/`: checked PubMed and ClinicalTrials.gov records for `/research/`.
-- `data/community/`: the totals, written by `tools/export-community.py`. Don't edit by hand.
+- `data/community/`: the AI-counted totals, written by `tools/export-community.py`. Don't edit by hand.
+- `data/hunt/`: the candidate register and its scores, copied from `research/akalist/data/` (`register.json`,
+  `scores.json`), and `program.json`: the wings, a commit-count snapshot, and a plain label for each candidate.
+- `data/corpus/counts.json`: counts re-read from the raw posts (by `tools/corpus-counts.py`, then
+  `tools/corpus-to-site.py`). Numbers only.
 - `tools/fixtures/community/`: fake data in the same shape.
 
 ## Build, check, preview
