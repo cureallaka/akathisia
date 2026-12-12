@@ -1,0 +1,47 @@
+/* viewers.css: puts each viewer in the site's colours. Every viewer keeps its own variable names;
+   these rules point them at the shared tokens (chrome.css). The build sets data-pointer="<key>" and
+   data-theme="dark" on each viewer's <html> and links this file after the viewer's own styles, so a
+   rule here wins over the viewer's :root rules of the same weight. */
+
+:root[data-pointer] { color-scheme: dark; }
+:root[data-pointer] body { font-family: var(--pt-font); }
+:root[data-pointer] ::selection { background: #1f6feb66; color: #fff; }
+:root[data-pointer] * { scrollbar-color: var(--pt-line-2) transparent; }
+
+/* Controls with no style of their own take the shared one (zero weight: a viewer's own rule wins). */
+:where(:root[data-pointer]) :where(button, select, input[type="search"], input[type="text"]) {
+  height: var(--pt-ctl); padding: 0 10px; border: 1px solid var(--pt-line); border-radius: var(--pt-radius);
+  background: var(--pt-panel-2); color: var(--pt-text); font: 13px/1 var(--pt-font);
+}
+:where(:root[data-pointer]) :where(input[type="range"]) { accent-color: var(--pt-accent); }
+:where(:root[data-pointer]) :where(a) { color: var(--pt-accent); }
+:where(:root[data-pointer]) :where(:focus-visible) { outline: 2px solid var(--pt-accent); outline-offset: 2px; }
+
+/* ---------- each viewer's own variables, pointed at the tokens ---------- */
+:root[data-pointer="brainmap"] {
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --muted: var(--pt-text-2); --line: var(--pt-line);
+  --accent: var(--pt-accent); --pos: #3fb950; --neg: #ff7b72; --chip: var(--pt-panel-2);
+}
+:root[data-pointer="census"] {
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --panel2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: #c9d1d9;
+  --muted: var(--pt-text-2); --line: var(--pt-line); --chip: var(--pt-panel-2); --hover: rgba(177, 186, 196, .08);
+  --sel: rgba(56, 139, 253, .15); --warn: var(--pt-note-text); --rel: #3fb950; --wor: #f0883e; --mix: #d29922;
+  --none: var(--pt-text-3); --band: rgba(177, 186, 196, .05); --grid: #21262d; --focus: var(--pt-accent);
+}
+:root[data-pointer="engine"] {
+  --bg: var(--pt-bg); --surface: var(--pt-panel); --surface2: var(--pt-panel-2); --border: var(--pt-line);
+  --fg: var(--pt-text); --muted: var(--pt-text-2); --edge: #6e7681; --amber: var(--pt-note-text); --ring: #ffffff;
+  --accent: var(--pt-accent); --shadow: 0 10px 30px rgba(1, 4, 9, .55);
+}
+:root[data-pointer="evidence"], :root[data-pointer="vendormap"] {
+  --bg: var(--pt-bg); --panel: var(--pt-panel); --ink: var(--pt-text); --ink2: #c9d1d9; --muted: var(--pt-text-2);
+  --line: var(--pt-line); --chip: var(--pt-panel-2); --hov: #1c2129; --hover: rgba(177, 186, 196, .08);
+  --warn: var(--pt-note-text); --crit: #ff7b72;
+}
+:root[data-pointer="evidence"] { --p2: #39c5cf; --pos: #3fb950; --c-doc: #3fb950; --c-con: #d29922; --c-ins: #39c5cf; --c-snf: var(--pt-text-3); }
+:root[data-pointer="schema"] {
+  --bg: var(--pt-bg); --surface: var(--pt-panel); --surface2: var(--pt-panel-2); --ink: var(--pt-text); --ink2: #c9d1d9;
+  --muted: var(--pt-text-2); --chrome: var(--pt-text-3); --line: var(--pt-line); --line2: var(--pt-line-2);
+  --hover: rgba(177, 186, 196, .08); --selbg: rgba(56, 139, 253, .15); --ring: rgba(88, 166, 255, .35);
+  --glass: rgba(22, 27, 34, .92); --shadow: 0 6px 24px rgba(1, 4, 9, .55); --node: #8b949e;
+}

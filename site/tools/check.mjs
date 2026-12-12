@@ -331,8 +331,8 @@ for (const f of htmlFiles) {
 }
 
 // ---------- the home gallery ----------
-const CARDS = [["Patient reports", "cureallaka", "/reports/"], ["Brainmap", "akapath", "/viewers/brainmap/"], ["Engine map", "akagen", "/viewers/engine/"],
-  ["Census viewer", "akagen", "/viewers/census/"], ["Schema viewer", "cureallaka", "/viewers/schema/#src=both&v=map"],
+const CARDS = [["Patient reports", "cureallaka", "/reports/"], ["Brain map", "akapath", "/viewers/brainmap/"], ["Mechanism map", "akagen", "/viewers/engine/"],
+  ["Target ideas", "akagen", "/viewers/census/"], ["Schema map", "cureallaka", "/viewers/schema/#src=both&v=map"],
   ["Vendor map", "vendor-analysis", "/viewers/vendormap/"], ["Evidence records", "vendor-analysis", "/viewers/evidence/"]];
 function imageSize(buf) { // WebP (VP8, VP8L, VP8X) and PNG
   if (buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP") {

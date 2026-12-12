@@ -1,60 +1,63 @@
 <!doctype html>
 <!--
-  akagen hypothesis map — viewer template (v2, 2026-09-20).
+  akagen hypothesis map — viewer template (akathisia.ai skin, round 2: 2026-12-12).
   Offline, dependency-free, single file. build_graph.py replaces the two
   markers below (graph payload, plain-language catalog) and writes graph.html.
 
-  What the picture means: symptoms are pinned in a ring; each idea sits near
-  the symptoms the AI runs proposed it explains. Idea size = how many runs
-  mentioned it (agreement between runs, not evidence). Colour = body system as
-  reported. Amber ring = runs disagreed on direction. Nothing else is encoded.
+  What the picture means: symptoms are pinned in a ring; each mechanism sits near
+  the symptoms the AI runs proposed it explains. Mechanism size = how many runs
+  named it (agreement between runs, not evidence). Colour = body system as
+  reported. Light outer ring = runs disagreed on direction. Compound classes are
+  grey squares. Entries with no links sit in a band under the ring.
 
   Layout is computed once, deterministically, at load (no live physics).
   The canvas repaints only on interaction; nothing runs while idle.
+  Every canvas colour is read from the CSS variables below (readColors).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>akagen · hypothesis map</title>
+<meta name="color-scheme" content="dark">
+<title>Mechanism map · akathisia.ai</title>
 <style>
   :root {
     color-scheme: dark;
-    --bg: #15171B;
-    --surface: #1E2126;
-    --surface2: #272B31;
-    --border: #353A42;
-    --fg: #E6E8EC;
-    --muted: #9AA2AD;
-    --edge: #6E7683;
-    --amber: #F3B43E;
-    --ring: #FFFFFF;
-    --accent: #7CB8F5;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  }
-  :root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #F3F4F6;
-    --surface: #FFFFFF;
-    --surface2: #EDEFF2;
-    --border: #D3D7DE;
-    --fg: #1B1F26;
-    --muted: #5D6673;
-    --edge: #A3AAB5;
-    --amber: #B0741A;
-    --ring: #1B1F26;
-    --accent: #1F6FB2;
-    --shadow: 0 10px 30px rgba(20, 30, 40, .14);
+    /* The viewer's own names. On the site viewers.css points them at the shared tokens; the values
+       here are the same tokens, so the file also looks right opened on its own. */
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --fg: #e6edf3;
+    --muted: #9da7b3;
+    --accent: #58a6ff;
+    --shadow: 0 10px 30px rgba(1, 4, 9, .55);
+    --border2: var(--pt-line-2, #3d444d);
+    --body: #c9d1d9;
+    --faint: var(--pt-text-3, #8b949e);
+    --accent-fill: var(--pt-accent-fill, #132c4a);
+    --hover: rgba(177, 186, 196, .08);
+    --font: var(--pt-font, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif);
+    --ctl: 32px;
+    /* Canvas colours (read by the script): the eight category hues, labels, halo, edges, selection, flag. */
+    --c1: var(--pt-k7, #8f8cf6); --c2: var(--pt-k2, #39c5cf); --c3: var(--pt-k1, #3fb950); --c4: var(--pt-k3, #d2a8ff);
+    --c5: var(--pt-k6, #d9c45a); --c6: var(--pt-k5, #ff7b72); --c7: var(--pt-k4, #db61a2); --c8: var(--pt-k8, #8b949e);
+    --label: #c9d1d9;
+    --halo: var(--pt-bg, #0d1117);
+    --line-c: var(--pt-text-3, #8b949e);
+    --sel: var(--pt-accent, #58a6ff);
+    --flag: var(--pt-text, #e6edf3);
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { height: 100%; margin: 0; overflow: hidden; }
   body {
-    background: var(--bg);
-    color: var(--fg);
-    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    background: var(--bg); color: var(--fg);
+    font: 14px/1.5 var(--font);
   }
+  body > .pt-head { flex: none; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
@@ -68,242 +71,302 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     box-shadow: var(--shadow);
   }
 
-  /* ---------- canvas ---------- */
+  /* ---------- controls: the site's one control style ---------- */
+  .ctl {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+    height: var(--ctl); padding: 0 12px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface2); color: var(--fg); font-size: 13px; line-height: 1; white-space: nowrap;
+  }
+  .ctl:hover { border-color: var(--border2); }
+  .ctl[aria-pressed="true"], .ctl[aria-expanded="true"] { background: var(--accent-fill); border-color: var(--accent); }
+
+  /* ---------- toolbar: one row under the site header ----------
+     search · runs group · Filters · space · stats · About · the notice (last) */
+  #top {
+    position: relative; z-index: 20; flex: none;
+    display: flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 7px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  #searchWrap { position: relative; flex: 0 1 240px; min-width: 150px; }
+  #search {
+    width: 100%; height: var(--ctl); padding: 0 8px 0 10px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface2); color: var(--fg); font-size: 13px;
+  }
+  #search:hover { border-color: var(--border2); }
+  #search:focus { border-color: var(--accent); }
+  #search::placeholder { color: var(--faint); }
+  #search::-webkit-search-cancel-button { filter: invert(.7); cursor: pointer; }
+  #results {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; width: max(100%, 380px);
+    max-height: min(60vh, 480px); overflow: auto; overscroll-behavior: contain;
+    list-style: none; margin: 0; padding: 6px;
+  }
+  #results li.note { padding: 8px 10px; color: var(--muted); font-size: 12.5px; }
+  .r-btn {
+    display: flex; align-items: center; gap: 9px; width: 100%; min-height: 32px; height: auto;
+    text-align: left; padding: 6px 8px; border: 0; background: transparent;
+    border-radius: 6px; color: var(--fg); font-size: 13px; line-height: 1.35;
+  }
+  .r-btn:hover { background: var(--surface2); }
+  .r-btn:focus-visible { background: var(--surface2); outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+  .r-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .r-meta { color: var(--faint); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #runsGroup { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+  .bar-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+  .seg {
+    display: inline-flex; flex: none; height: var(--ctl); overflow: hidden;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface2);
+  }
+  .seg:hover { border-color: var(--border2); }
+  .seg button {
+    height: 100%; min-width: 34px; padding: 0 9px; border: 0; border-right: 1px solid var(--border); border-radius: 0;
+    background: transparent; color: var(--fg); font-size: 13px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { background: var(--hover); }
+  .seg button[aria-pressed="true"] { background: var(--accent-fill); box-shadow: inset 0 0 0 1px var(--accent); }
+  .seg button:focus-visible { outline-offset: -2px; }
+
+  /* Filters: one button and a popover in the header Maps menu's style. */
+  #filtWrap { position: relative; flex: none; }
+  #filtersToggle::after {
+    content: ""; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  #pop {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 344px;
+    max-height: min(72vh, 600px); overflow: auto; overscroll-behavior: contain; padding: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 12px 32px rgba(1, 4, 9, .6);
+  }
+  .pop-h { margin: 16px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  .pop-h:first-child { margin-top: 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tg {
+    display: inline-flex; align-items: center; gap: 7px; height: var(--ctl); padding: 0 10px;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface2); color: var(--fg);
+    font-size: 13px; line-height: 1; text-align: left; white-space: nowrap;
+  }
+  .tg:hover { border-color: var(--border2); }
+  .tg[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent); }
+  .tg .dot { width: 10px; height: 10px; }
+  .filtering .sys:not([aria-pressed="true"]) { opacity: .6; }
+  /* Link chips are on by default: "on" looks like a plain chip, "off" is struck through. */
+  .edge-chip[aria-pressed="true"] { background: var(--surface2); border-color: var(--border); }
+  .edge-chip[aria-pressed="true"]:hover { border-color: var(--border2); }
+  .edge-chip[aria-pressed="false"] { color: var(--faint); }
+  .edge-chip[aria-pressed="false"] .ln { opacity: .3; }
+  .edge-chip[aria-pressed="false"] .tx { text-decoration: line-through; }
+  .pop-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+
+  .grow { flex: 1 1 0; min-width: 0; }
+  /* The stats sit in the toolbar when they fit there, otherwise at the foot of the key (placeCounts). */
+  #counts {
+    flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums;
+  }
+  #key #counts { display: block; margin-top: 6px; overflow: visible; white-space: normal; line-height: 1.45; }
+  #top .pt-note { flex: none; white-space: nowrap; cursor: default; }
+  .flag-mark {
+    width: 9px; height: 9px; margin: 0 3px; border-radius: 50%; flex: none; background: var(--faint);
+    box-shadow: 0 0 0 1.5px var(--surface2), 0 0 0 3px var(--flag);
+  }
+  .ln { width: 22px; height: 0; border-top: 2px solid var(--line-c); flex: none; }
+  .ln.dash { border-top-style: dashed; }
+  .ln.dots { border-top-style: dotted; }
+  .ic { width: 22px; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  .dot { display: inline-block; border-radius: 50%; flex: none; }
+  .dot.sym { width: 14px; height: 14px; background: var(--fg); }
+  .dot.sq { border-radius: 2px; }
+  .hollow-mark { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--faint); flex: none; }
+  .scale .dot { background: var(--faint); }
+
+  /* ---------- the map (full bleed) and the right sidebar ---------- */
+  #main {
+    position: relative; flex: 1 1 auto; min-height: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr);
+  }
+  #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
   #map {
-    position: fixed; inset: 0; width: 100%; height: 100%;
+    position: absolute; inset: 0; width: 100%; height: 100%;
     display: block; touch-action: none; cursor: grab; outline-offset: -3px;
   }
   #map.grabbing { cursor: grabbing; }
   #map.pointing { cursor: pointer; }
 
-  /* ---------- top bar ---------- */
-  #top {
-    position: fixed; z-index: 4; top: 12px; left: 12px; right: 12px;
-    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px;
-    pointer-events: none;
-  }
-  #top > * { pointer-events: auto; }
-  body.has-panel #top { right: 404px; }
-  #brand { padding: 7px 14px 8px; }
-  #brand .wing {
-    display: block; font-size: 10.5px; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--muted); line-height: 1.2;
-  }
-  #brand h1 { font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
-  #searchWrap { position: relative; flex: 0 1 320px; min-width: 200px; }
-  #search {
-    width: 100%; padding: 9px 34px 9px 13px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
-  }
-  #search::placeholder { color: var(--muted); }
-  #searchClear {
-    position: absolute; right: 6px; top: 6px; width: 28px; height: 28px;
-    border: 0; background: transparent; border-radius: 8px; color: var(--muted); font-size: 16px;
-  }
-  #searchClear:hover { background: var(--surface2); color: var(--fg); }
-  #results {
-    position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 6;
-    max-height: min(52vh, 480px); overflow: auto; overscroll-behavior: contain;
-    list-style: none; padding: 6px;
-  }
-  #results li.note { padding: 8px 10px; color: var(--muted); font-size: 12.5px; }
-  .r-btn {
-    display: flex; align-items: center; gap: 9px; width: 100%;
-    text-align: left; padding: 7px 9px; border: 0; background: transparent;
-    border-radius: 8px; color: var(--fg);
-  }
-  .r-btn:hover, .r-btn:focus-visible { background: var(--surface2); outline: none; }
-  .r-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .r-meta { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
-  #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .seg { display: inline-flex; overflow: hidden; }
-  .seg button {
-    padding: 8px 11px; border: 0; background: transparent; color: var(--muted);
-    border-right: 1px solid var(--border); font-size: 12.5px; min-width: 38px;
-  }
-  .seg button:last-child { border-right: 0; }
-  .seg button:hover { color: var(--fg); }
-  .seg button[aria-pressed="true"] { background: var(--surface2); color: var(--fg); font-weight: 600; }
-  .seg-label { padding: 8px 4px 8px 12px; font-size: 12px; color: var(--muted); border-right: 0 !important; cursor: default; }
-  .seg-label:hover { color: var(--muted); }
-  .chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 7px 12px; border-radius: 999px; font-size: 12.5px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--fg);
-    box-shadow: var(--shadow);
-  }
-  .chip:hover { background: var(--surface2); }
-  .chip[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); font-weight: 600; }
-  #clearFilters { border-style: dashed; box-shadow: none; }
-  #about {
-    margin-left: auto; padding: 8px 13px; border-radius: 999px;
-    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
-    color: var(--amber); white-space: nowrap;
-  }
-  #about:hover { background: var(--surface2); }
-  .short { display: none; }
-
-  /* ---------- legend bar ---------- */
-  #legend {
-    position: fixed; z-index: 4; left: 12px; right: 12px; bottom: 12px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
-    padding: 8px 14px; font-size: 12.5px; max-height: 34vh; overflow: auto;
-  }
-  body.has-panel #legend { right: 404px; }
-  .lg { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .lg .muted { font-size: 12px; }
-  .dot { display: inline-block; border-radius: 50%; flex: none; }
-  .dot.sym { width: 16px; height: 16px; background: var(--fg); }
-  .amber-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 2px var(--amber); flex: none; }
-  .hollow-mark { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; }
-  .scale { display: inline-flex; align-items: center; gap: 3px; }
-  .scale .dot { background: var(--muted); }
-  #sysChips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  .sys {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px;
-    border-radius: 999px; border: 1px solid transparent; background: transparent;
-    color: var(--fg); font-size: 12px; line-height: 1.3;
-  }
-  .sys:hover { background: var(--surface2); }
-  .sys[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); }
-  #legend.filtering .sys:not([aria-pressed="true"]) { opacity: .5; }
-  .sys .dot { width: 10px; height: 10px; }
-  #counts { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
-  #zoom { display: inline-flex; gap: 4px; }
-  #legendToggle { display: none; box-shadow: none; padding: 5px 10px; }
-  #zoom button {
-    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
-    background: transparent; color: var(--fg); font-size: 15px; line-height: 1; padding: 0;
-  }
-  #zoom button.wide { width: auto; padding: 0 10px; font-size: 12.5px; }
-  #zoom button:hover { background: var(--surface2); }
-
-  /* ---------- detail panel ---------- */
-  #panel {
-    position: fixed; z-index: 5; top: 12px; right: 12px; bottom: 12px; width: 380px;
+  /* Zoom: one joined vertical group, bottom right of the map. */
+  #zoom {
+    position: absolute; z-index: 4; right: 12px; bottom: 12px; width: 40px;
     display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface2);
   }
-  .panel-head {
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--border);
+  #zoom:hover { border-color: var(--border2); }
+  #zoom button {
+    height: var(--ctl); padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+    background: transparent; color: var(--fg); font-size: 13px; line-height: 1;
   }
-  #panelEyebrow { flex: 1; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .panel-head button {
-    border: 1px solid var(--border); background: transparent; border-radius: 8px;
-    padding: 5px 10px; font-size: 12.5px; color: var(--fg);
+  #zoom button:last-child { border-bottom: 0; }
+  #zoom button:hover { background: var(--hover); }
+  #zoom button:focus-visible { outline-offset: -2px; }
+  #zoom .z { font-size: 17px; }
+  #keyBtn { display: none; }
+  #keyBtn::after {
+    content: ""; width: 6px; height: 6px; border: solid var(--muted); border-width: 1.5px 0 0 1.5px;
+    transform: translateY(2px) rotate(45deg);
   }
-  .panel-head button:hover { background: var(--surface2); }
-  .panel-head button[aria-pressed="true"] { border-color: var(--fg); background: var(--surface2); }
-  #panelClose { width: 32px; padding: 5px 0; font-size: 15px; }
-  #panelBody { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 20px 28px; }
-  #panelBody h2 { font-size: 19px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+
+  #side {
+    position: relative; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 16px; border-left: 1px solid var(--border); background: var(--bg);
+    color: var(--body); font-size: 13px; line-height: 1.45;
+  }
+  .k { margin: 20px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  .k.first { margin-top: 0; }
+  .key { list-style: none; padding: 0; margin: 0; }
+  .key li {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+    min-height: 28px; padding: 3px 0; border-bottom: 1px solid var(--border);
+  }
+  .key li:last-child { border-bottom: 0; }
+  .key .n { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .key .sub { display: block; color: var(--faint); font-size: 12px; }
+  #key .flag-mark { box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--flag); }
+  .hint { margin-top: 16px; color: var(--faint); font-size: 12px; }
+  .x {
+    position: absolute; top: 10px; right: 10px; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; padding: 0;
+    border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 18px; line-height: 1;
+  }
+  .x:hover { border-color: var(--border2); color: var(--fg); }
+  #keyClose { display: none; }
+
+  /* ---------- details (in the sidebar) ---------- */
+  .panel-head { display: flex; align-items: center; gap: 8px; min-height: 28px; margin: -4px 34px 10px 0; }
+  #panelEyebrow { flex: 1; min-width: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  #isolateBtn { height: 28px; padding: 0 10px; font-size: 12.5px; }
+  #panelBody { color: var(--body); font-size: 13px; }
+  #panelTitle:focus { outline: none; }
+  #panelBody h2 { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--fg); overflow-wrap: anywhere; }
   .asgiven { color: var(--muted); font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; }
   .summary {
-    font-size: 14.5px; line-height: 1.5; padding: 10px 13px; margin: 12px 0 0;
-    background: var(--surface2); border-radius: 10px;
+    font-size: 13px; line-height: 1.5; padding: 10px 12px; margin: 12px 0 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--body);
   }
-  .facts { display: grid; gap: 7px; margin-top: 14px; font-size: 13.5px; }
+  .facts { display: grid; gap: 7px; margin-top: 14px; font-size: 13px; }
   .fact { display: flex; align-items: center; gap: 9px; }
-  .fact.amber { color: var(--amber); }
+  .fact.flag { color: var(--fg); }
+  .fact.flag .flag-mark { box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--flag); }
   .fact .sub { color: var(--muted); font-size: 12px; }
+  .fact.stack { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .fact.stack .sub { display: block; }
+  .fact.stack .sub:empty { display: none; }
   .runs { display: inline-flex; gap: 3px; flex: none; }
-  .runs i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fg); display: inline-block; }
-  .runs i.on { background: var(--fg); }
-  section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-  section h3 {
-    font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 9px; font-weight: 600;
+  .runs i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; }
+  .runs i.on { background: var(--muted); }
+  #panelBody section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  #panelBody section h3 {
+    font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 9px; font-weight: 600;
   }
   .note { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin-top: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip-link {
-    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 8px;
-    border-radius: 999px; border: 1px solid var(--border); background: transparent;
-    color: var(--fg); font-size: 12.5px; text-align: left;
+    display: inline-flex; align-items: center; gap: 7px; min-height: var(--ctl); height: auto; padding: 5px 10px 5px 8px;
+    border-radius: 6px; border: 1px solid var(--border); background: var(--surface2);
+    color: var(--fg); font-size: 13px; line-height: 1.3; text-align: left;
   }
-  .chip-link:hover { background: var(--surface2); }
+  .chip-link:hover { border-color: var(--border2); }
   .run-dir { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; }
   .quote {
-    margin: 0 0 12px; padding: 9px 13px; border-left: 3px solid var(--border);
+    margin: 0 0 12px; padding: 8px 12px; border-left: 2px solid var(--border2);
     background: transparent; font-size: 13px; line-height: 1.5;
   }
   .quote p { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .quote .src { color: var(--muted); font-size: 11.5px; margin-top: 5px; }
-  details { margin: 6px 0; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  summary { cursor: pointer; font-size: 13px; }
-  details[open] summary { margin-bottom: 8px; }
+  .quote .src { color: var(--muted); font-size: 12px; margin-top: 5px; }
+  #panelBody details { margin: 6px 0; border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; }
+  #panelBody summary { cursor: pointer; font-size: 13px; color: var(--fg); }
+  #panelBody details[open] summary { margin-bottom: 8px; }
   .cites { padding-left: 18px; font-size: 12.5px; }
   .cites li { margin: 5px 0; overflow-wrap: anywhere; }
-  .cites .src { color: var(--muted); font-size: 11.5px; }
+  .cites .src { color: var(--muted); font-size: 12px; }
   .kv { display: grid; grid-template-columns: 1fr; gap: 2px 12px; font-size: 12.5px; margin: 0; }
   .kv dt { color: var(--muted); margin-top: 7px; }
   .kv dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
   .group-h { font-size: 12px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
   .idea-row {
-    display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px;
-    border: 0; background: transparent; border-radius: 8px; color: var(--fg); text-align: left;
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--ctl); height: auto; padding: 6px 8px;
+    border: 0; background: transparent; border-radius: 6px; color: var(--fg); font-size: 13px; text-align: left;
   }
-  .idea-row:hover, .idea-row:focus-visible { background: var(--surface2); outline: none; }
+  .idea-row:hover { background: var(--surface2); }
+  .idea-row:focus-visible { background: var(--surface2); outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
   .idea-row .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
   .btn {
-    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
-    background: transparent; color: var(--fg); font-size: 13px;
+    height: var(--ctl); padding: 0 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--fg); font-size: 13px;
   }
-  .btn:hover { background: var(--surface2); }
+  .btn:hover { border-color: var(--border2); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .guide { padding-left: 0; list-style: none; display: grid; gap: 9px; font-size: 13.5px; }
+  .guide { padding-left: 0; list-style: none; display: grid; gap: 9px; font-size: 13px; }
   .guide li { display: flex; gap: 10px; align-items: flex-start; }
-  .guide .ic { width: 22px; flex: none; display: flex; justify-content: center; margin-top: 4px; }
-  .toggle { display: flex; align-items: center; gap: 9px; font-size: 13.5px; margin: 8px 0; }
+  .guide .ic { width: 22px; margin-top: 4px; }
+  .toggle { display: flex; align-items: center; gap: 9px; font-size: 13px; margin: 8px 0; }
+  .toggle input { accent-color: var(--accent); }
   .keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
-  kbd {
-    font: 12px ui-monospace, Menlo, monospace; padding: 1px 6px; border-radius: 6px;
+  #panelBody kbd {
+    font: 12px var(--font); padding: 1px 6px; border-radius: 4px;
     border: 1px solid var(--border); background: var(--surface2); color: var(--fg);
   }
   .run-list { list-style: none; padding: 0; font-size: 12.5px; }
-  .run-list li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
-  .warn { color: var(--amber); font-size: 12.5px; margin-top: 8px; }
+  .run-list li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+  .warn { color: var(--fg); font-weight: 600; font-size: 12.5px; margin-top: 8px; }
 
-  /* ---------- tooltip, notice ---------- */
+  /* ---------- tooltip, empty-state card ---------- */
   #tooltip {
-    position: fixed; left: 0; top: 0; z-index: 8; pointer-events: none;
-    max-width: min(320px, calc(100vw - 24px)); padding: 9px 12px; font-size: 12.5px;
-    line-height: 1.4; will-change: transform;
+    position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none;
+    max-width: min(320px, calc(100% - 24px)); padding: 8px 11px; font-size: 12.5px;
+    line-height: 1.4; color: var(--body); will-change: transform;
   }
-  #tooltip .t { font-weight: 600; font-size: 13px; }
+  #tooltip .t { font-weight: 600; font-size: 13px; color: var(--fg); }
   #tooltip .m { color: var(--muted); }
   #tooltip .s { margin-top: 4px; }
-  #tooltip .a { color: var(--amber); margin-top: 3px; }
+  #tooltip .a { color: var(--fg); margin-top: 3px; }
   #notice {
-    position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    padding: 16px 20px; text-align: center; max-width: min(460px, calc(100vw - 40px));
+    position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 16px 20px; text-align: center; max-width: min(460px, calc(100% - 40px));
   }
   #notice p { margin-bottom: 10px; overflow-wrap: anywhere; }
 
-  /* ---------- small screens ---------- */
+  /* ---------- tablet: the toolbar may take two rows ---------- */
+  @media (max-width: 1100px) {
+    #top { flex-wrap: wrap; row-gap: 8px; }
+  }
+  /* ---------- phone: key and details become bottom sheets ---------- */
   @media (max-width: 760px) {
-    #brand h1 { display: none; }
-    #brand { padding: 9px 12px; }
-    #searchWrap { flex: 1 1 100%; order: 3; }
-    #filters { order: 2; }
-    #about { font-size: 10px; padding: 8px 10px; }
-    .long { display: none; }
-    .short { display: inline; }
-    #legendToggle { display: inline-flex; }
-    #legend.collapsed > .lg, #legend.collapsed > #sysChips { display: none; }
-    #legend.collapsed #counts { flex-basis: auto; margin-left: 0; }
-    body.has-panel #top, body.has-panel #legend { right: 12px; }
-    #legend { gap: 6px 12px; padding: 8px 12px; max-height: 26vh; }
-    #counts { margin-left: 0; flex-basis: 100%; }
-    #panel {
-      top: auto; left: 12px; right: 12px; bottom: 12px; width: auto;
-      height: 56vh; max-height: calc(100dvh - 140px);
+    #top { gap: 8px; padding: 8px 12px; }
+    #searchWrap { order: 1; flex: 1 1 140px; min-width: 0; }
+    #filtWrap { order: 2; position: static; }
+    #about { order: 3; }
+    #runsGroup { order: 4; flex: 1 1 100%; }
+    #runsGroup .seg { flex: 1 1 auto; min-width: 0; }
+    .seg button { flex: 1 1 auto; min-width: 0; padding: 0 4px; font-size: 12.5px; }
+    .grow, #top #counts { display: none; }
+    #top .pt-note { position: absolute; left: 12px; top: calc(100% + 8px); z-index: 5; pointer-events: none; }
+    #results { width: 100%; }
+    #pop { left: 12px; right: 12px; width: auto; }
+    #main { grid-template-columns: minmax(0, 1fr); }
+    #side {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; display: none; max-height: 62%;
+      border-left: 0; border-top: 1px solid var(--border); border-radius: 12px 12px 0 0;
+      background: var(--surface); box-shadow: 0 -10px 28px rgba(1, 4, 9, .55);
     }
-    body.has-panel #legend { display: none; }
+    body.key-open #side, body.has-panel #side { display: block; }
+    #side .summary { background: var(--bg); }
+    #key .flag-mark, .fact.flag .flag-mark { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--flag); }
+    #keyClose { display: grid; }
+    #keyBtn { display: inline-flex; position: absolute; z-index: 4; left: 12px; bottom: 12px; }
+    body.key-open #keyBtn, body.has-panel #keyBtn, body.key-open #zoom, body.has-panel #zoom { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { scroll-behavior: auto !important; }
@@ -311,69 +374,92 @@
 </style>
 </head>
 <body>
+<h1 class="sr-only">Mechanism map</h1>
 <p id="mapHelp" class="sr-only">
-  A map of hypotheses proposed by AI runs. Symptoms sit in a ring; ideas sit near the symptoms they were
+  A map of hypotheses proposed by AI runs. Symptoms sit in a ring; mechanisms sit near the symptoms they were
   proposed to explain. Drag to pan, scroll to zoom, click a circle for details. Press slash to search,
   F to fit everything, plus and minus to zoom, arrow keys to pan, Escape to step back.
-  The search results and detail panel work without the canvas.
+  The search results and the details work without the canvas.
 </p>
-<canvas id="map" tabindex="0" role="application" aria-label="Hypothesis map" aria-describedby="mapHelp"></canvas>
 
-<header id="top">
-  <div id="brand" class="card">
-    <span class="wing"><span class="long">akagen · hypothesis wing</span><span class="short">akagen</span></span>
-    <h1>Mechanism families the consultations proposed for akathisia</h1>
-  <p class="hypothesis-line" style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">HYPOTHESIS WING — a model-consistency map. Nothing here is evidence, and nothing is a reason to start, stop or change a medication.</p>
-  </div>
+<div id="top">
   <div id="searchWrap">
-    <label for="search" class="sr-only">Search ideas and symptoms</label>
-    <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search ideas and symptoms…   /" aria-controls="results" disabled>
-    <button id="searchClear" type="button" aria-label="Clear search" hidden>×</button>
+    <label for="search" class="sr-only">Search mechanisms and symptoms</label>
+    <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search mechanisms and symptoms" aria-controls="results" aria-keyshortcuts="/" disabled>
     <ul id="results" class="card" aria-label="Search results" hidden></ul>
   </div>
-  <div id="filters">
-    <div id="minRuns" class="seg card" role="group" aria-label="Show ideas mentioned by at least this many runs"></div>
-    <button id="conflictOnly" class="chip" type="button" aria-pressed="false" title="Only ideas where the runs disagreed on direction">
-      <span class="amber-mark" aria-hidden="true"></span><span class="long">Disagreements only</span><span class="short">Disagreed</span>
-    </button>
-    <button id="clearFilters" class="chip" type="button" hidden>Clear filters</button>
+  <div id="runsGroup">
+    <span class="bar-label" id="runsLabel">Runs naming it</span>
+    <div id="minRuns" class="seg" role="group" aria-labelledby="runsLabel"></div>
   </div>
-  <button id="about" class="card" type="button" aria-controls="panel"><span class="long">Hypothesis · not evidence · about</span><span class="short">Not evidence · about</span></button>
-</header>
-
-<aside id="legend" class="card" aria-label="Legend and filters">
-  <button id="legendToggle" class="chip" type="button" aria-expanded="false" aria-controls="legend">Legend</button>
-  <span class="lg"><span class="dot sym" aria-hidden="true"></span>Explanandum</span>
-  <span class="lg"><span id="sizeScale" class="scale" aria-hidden="true"></span><span id="sizeText">Family · size = consultations that named it</span></span>
-  <span class="lg"><span class="amber-mark" aria-hidden="true"></span>Consultations disagreed</span>
-  <span class="lg" id="hollowLegend" hidden><span class="hollow-mark" aria-hidden="true"></span>No citations given</span>
-  <span class="lg muted">Edges:</span>
-  <div id="edgeChips" role="group" aria-label="Filter by edge kind">
-    <button class="sys edge-chip" type="button" data-edge="explains" aria-pressed="true"><span class="dot" style="background:#8A929E" aria-hidden="true"></span>explains</button>
-    <button class="sys edge-chip" type="button" data-edge="chain" aria-pressed="true"><span class="dot" style="background:#A98BF5" aria-hidden="true"></span>chain (backtrace)</button>
-    <button class="sys edge-chip" type="button" data-edge="serves" aria-pressed="true"><span class="dot" style="background:#7BC96F" aria-hidden="true"></span>serves (compound→family)</button>
+  <div id="filtWrap">
+    <button id="filtersToggle" class="ctl" type="button" aria-expanded="false" aria-controls="pop">Filters</button>
+    <div id="pop" role="group" aria-label="Filters" hidden>
+      <div class="pop-h" id="sysHead">Body system</div>
+      <div id="sysChips" class="chip-row" role="group" aria-labelledby="sysHead"></div>
+      <div class="pop-h" id="edgeHead">Links</div>
+      <div id="edgeChips" class="chip-row" role="group" aria-labelledby="edgeHead">
+        <button class="tg edge-chip" type="button" data-edge="explains" aria-pressed="true"><span class="ic" aria-hidden="true"><span class="ln"></span></span><span class="tx">Explains a symptom</span></button>
+        <button class="tg edge-chip" type="button" data-edge="chain" aria-pressed="true"><span class="ic" aria-hidden="true"><span class="ln dash"></span></span><span class="tx">Leads to a mechanism</span></button>
+        <button class="tg edge-chip" type="button" data-edge="serves" aria-pressed="true"><span class="ic" aria-hidden="true"><span class="ln dots"></span></span><span class="tx">Compound class to mechanism</span></button>
+      </div>
+      <div class="pop-h" id="showHead">Runs</div>
+      <div class="chip-row" role="group" aria-labelledby="showHead">
+        <button id="conflictOnly" class="tg" type="button" aria-pressed="false"><span class="flag-mark" aria-hidden="true"></span>Only where runs disagreed</button>
+      </div>
+      <div class="pop-foot"><button id="clearFilters" class="ctl" type="button" hidden>Clear filters</button></div>
+    </div>
   </div>
-  <span class="lg muted">Colour = body system:</span>
-  <div id="sysChips" role="group" aria-label="Filter by body system"></div>
+  <span class="grow" aria-hidden="true"></span>
   <span id="counts"></span>
-  <span id="zoom">
-    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
-    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
-    <button id="fit" type="button" class="wide" title="Fit everything (F)">Fit</button>
-  </span>
-</aside>
+  <button id="about" class="ctl" type="button" aria-controls="side" aria-expanded="false">About</button>
+  <span class="pt-note" title="Hypothesis map · not evidence">Hypothesis · not medical advice</span>
+</div>
 
-<aside id="panel" class="card" aria-labelledby="panelTitle" hidden>
-  <div class="panel-head">
-    <span id="panelEyebrow"></span>
-    <button id="isolateBtn" type="button" aria-pressed="false" title="Hide everything except this and its connections" hidden>Isolate</button>
-    <button id="panelClose" type="button" aria-label="Close panel">×</button>
-  </div>
-  <div id="panelBody"></div>
-</aside>
+<div id="main">
+  <main id="stage">
+    <canvas id="map" tabindex="0" role="application" aria-label="Hypothesis map" aria-describedby="mapHelp"></canvas>
+    <div id="zoom" role="group" aria-label="Zoom">
+      <button id="zoomIn" class="z" type="button" aria-label="Zoom in">+</button>
+      <button id="zoomOut" class="z" type="button" aria-label="Zoom out">−</button>
+      <button id="fit" type="button" title="Fit everything (F)">Fit</button>
+    </div>
+    <button id="keyBtn" class="ctl" type="button" aria-expanded="false" aria-controls="side">Key</button>
+    <div id="tooltip" class="card" role="tooltip" hidden></div>
+    <div id="notice" class="card" hidden><p id="noticeText"></p><button id="noticeBtn" class="btn" type="button" hidden></button></div>
+  </main>
 
-<div id="tooltip" class="card" role="tooltip" hidden></div>
-<div id="notice" class="card" hidden><p id="noticeText"></p><button id="noticeBtn" class="btn" type="button" hidden></button></div>
+  <aside id="side" aria-label="Key and details">
+    <div id="key">
+      <button id="keyClose" class="x" type="button" aria-label="Close key">×</button>
+      <div class="k first">Nodes</div>
+      <ul class="key">
+        <li><span class="ic" aria-hidden="true"><span class="dot sym"></span></span><span>Symptom</span><span class="n" id="nSym"></span></li>
+        <li><span id="sizeScale" class="ic scale" aria-hidden="true"></span><span>Mechanism<span class="sub" id="sizeText"></span></span><span class="n" id="nMech"></span></li>
+        <li id="cmpKey"><span class="ic" aria-hidden="true"><span class="dot sq" style="width:9px;height:9px;background:var(--c8)"></span></span><span>Compound class</span><span class="n" id="nCmp"></span></li>
+        <li><span class="ic" aria-hidden="true"><span class="flag-mark"></span></span><span>Runs disagreed on direction</span><span class="n" id="nFlag"></span></li>
+        <li id="hollowLegend" hidden><span class="ic" aria-hidden="true"><span class="hollow-mark"></span></span><span>No citations given</span><span class="n"></span></li>
+      </ul>
+      <div class="k">Links</div>
+      <ul class="key">
+        <li><span class="ic" aria-hidden="true"><span class="ln"></span></span><span>Explains a symptom</span><span class="n"></span></li>
+        <li><span class="ic" aria-hidden="true"><span class="ln dash"></span></span><span>Leads to another mechanism</span><span class="n"></span></li>
+        <li><span class="ic" aria-hidden="true"><span class="ln dots"></span></span><span>Compound class to mechanism</span><span class="n"></span></li>
+      </ul>
+      <div class="k">Color · body system</div>
+      <ul class="key" id="sysKey"></ul>
+      <p class="hint">Select a node for details.</p>
+    </div>
+    <div id="panel" aria-labelledby="panelTitle" hidden>
+      <button id="panelClose" class="x" type="button" aria-label="Close details">×</button>
+      <div class="panel-head">
+        <span id="panelEyebrow"></span>
+        <button id="isolateBtn" class="ctl" type="button" aria-pressed="false" title="Hide everything except this and its links" hidden>Isolate</button>
+      </div>
+      <div id="panelBody"></div>
+    </div>
+  </aside>
+</div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <input id="file" type="file" accept=".json,application/json" hidden>
 
@@ -386,19 +472,25 @@
 
   // ------------------------------------------------------------ constants
   const KIND_NAME = {
-    "mechanism": "Mechanism family", "symptom": "Explanandum (descriptor)", "compound": "Compound class",
+    "mechanism": "Mechanism", "symptom": "Symptom", "compound": "Compound class",
     "pathway-import": "Imported pathway", "corpus-evidence": "Corpus signal"
   };
-  const PALETTE = ["#5B9EE6", "#3FBFAE", "#7BC96F", "#A98BF5", "#EC7BA9", "#F0806A", "#79D3F0", "#C39A6B"];
-  const GRAY = "#8A929E";
+  // Colours come from the CSS (readColors): seven named body systems take --c1..--c7, everything
+  // else shares --c8 grey (past seven systems the rest are grouped into "other").
+  let PALETTE = [], GRAY = "";
   const UNKNOWN_SYSTEM = new Set(["", "unknown", "other", "none", "null", "n/a", "na", "unspecified",
     "unassigned", "unclassified", "not specified", "not supplied", "mixed"]);
   const OTHER_KEY = "\u0000other";
   const SYMPTOM_R = 15;
   const TAU = Math.PI * 2;
   const MIN_ZOOM = 0.12, MAX_ZOOM = 3.2;
-  const FONT_STACK = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  let FONT_STACK = "system-ui, sans-serif";
   const DIM = 0.22;
+  // Map labels wrap to at most two lines of about this width (px); the tooltip and details show the full text.
+  const LINE_W = 210, LINE_W_PHONE = 160;
+  // At the default view only the symptoms, the band's group label and this many mechanisms are labelled;
+  // more labels appear as you zoom in.
+  const LABELS_AT_FIT = 7, LABELS_AT_FIT_PHONE = 3;
 
   // ------------------------------------------------------------ helpers
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -407,7 +499,7 @@
   const uniq = a => Array.from(new Set(a));
   const text = v => (v === null || v === undefined || v === "" ? "not supplied"
     : typeof v === "object" ? JSON.stringify(v) : String(v));
-  const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+  const plural = (n, word) => n + " " + (n === 1 ? word : /[^aeiou]y$/.test(word) ? word.slice(0, -1) + "ies" : /(s|x|ch|sh)$/.test(word) ? word + "es" : word + "s");
   function hash32(s) {
     let h = 2166136261;
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -441,7 +533,10 @@
   const canvas = $("map"), ctx = canvas.getContext("2d");
   const panel = $("panel"), panelBody = $("panelBody"), panelEyebrow = $("panelEyebrow");
   const isolateBtn = $("isolateBtn"), tooltip = $("tooltip"), searchInput = $("search");
-  const results = $("results"), live = $("live"), legend = $("legend");
+  const results = $("results"), live = $("live"), keyEl = $("key"), side = $("side"), stage = $("stage");
+  const pop = $("pop"), zoomEl = $("zoom"), keyBtn = $("keyBtn"), noteEl = document.querySelector("#top .pt-note");
+  const narrowQuery = window.matchMedia("(max-width: 760px)");
+  const compactQuery = window.matchMedia("(max-width: 1100px)");
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reducedMotion = motionQuery.matches;
 
@@ -452,12 +547,14 @@
   let systemList = [], systemColor = new Map();
   let N = 0, X, Y, SX, SY, visible, match, focusMask, onScreen, onScreenCount = 0;
   let labelOrder = [], anchorList = [], ringRadius = 300;
+  // Entries with no links at all sit in a tidy band under the ring (layoutBand), with one group label.
+  let bandList = [], band = { x: 0, y: 0, mech: 0, cmp: 0 }, fitZ = 1;
   let selected = -1, hovered = -1, focusIdx = -1, isolate = false, panelMode = null;
   const cam = { x: 0, y: 0, z: 1 };
-  let tween = null, W = 1, H = 1, dpr = 1, raf = 0;
+  let tween = null, W = 1, H = 1, dpr = 1, raf = 0, OX = 0, OY = 0; // OX/OY: the stage's top-left on screen
   const filters = { systems: new Set(), min: 1, conflict: false };
   const edgeKindsOn = new Set(["explains", "chain", "serves"]); // v1.1 edge kinds (legend chips toggle)
-  let query = [], plain = true, theme = "dark", C = {};
+  let query = [], plain = true, C = {};
   let pointer = null, drag = null, pinch = null, autoFit = true;
   const pointers = new Map();
   const widthCache = new Map();
@@ -465,24 +562,18 @@
   const buckets = [];
   const placedBoxes = [];
   let counts = { ideas: 0, shown: 0, symptoms: 0 };
-  let statsLine = "";
+  let statusText = "", conflictCount = 0;
 
-  // ------------------------------------------------------------ theme
+  // ------------------------------------------------------------ colours (dark only, from the CSS)
   function readColors() {
     const s = getComputedStyle(document.documentElement);
     const g = name => s.getPropertyValue(name).trim();
-    C = { bg: g("--bg"), fg: g("--fg"), muted: g("--muted"), edge: g("--edge"), amber: g("--amber"), ring: g("--ring"), gray: GRAY };
+    PALETTE = [1, 2, 3, 4, 5, 6, 7].map(k => g("--c" + k));
+    GRAY = g("--c8");
+    C = { bg: g("--bg"), fg: g("--fg"), label: g("--label"), halo: g("--halo"), edge: g("--line-c"),
+      sel: g("--sel"), flag: g("--flag"), gray: GRAY, muted: g("--muted") };
+    FONT_STACK = g("--font") || FONT_STACK;
   }
-  function setTheme(next, persist) {
-    theme = next === "light" ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    if (persist) { try { localStorage.setItem("akagen-map-theme", theme); } catch (e) { /* private mode */ } }
-    readColors();
-    if (panelMode === "about") renderAbout(false);
-    schedule();
-  }
-  try { const t = localStorage.getItem("akagen-map-theme"); if (t === "light" || t === "dark") theme = t; } catch (e) { /* ignore */ }
-  document.documentElement.dataset.theme = theme;
 
   // ------------------------------------------------------------ data
   function validate(d) {
@@ -526,14 +617,16 @@
       const L = lang[s.id] || {};
       const runs = uniq(arr(s.run_ids).filter(r => typeof r === "string"));
       const systems = uniq(arr(s.systems).filter(r => typeof r === "string"));
-      const plainLabel = typeof L.label === "string" && L.label ? L.label : s.label;
+      // Compound classes carry a label cut at 80 characters and the whole name in `name`: show the whole name.
+      const fullLabel = typeof s.name === "string" && s.name.length > s.label.length && s.name.indexOf(s.label) === 0 ? s.name : s.label;
+      const plainLabel = typeof L.label === "string" && L.label ? L.label : fullLabel;
       const summary = typeof L.summary === "string" ? L.summary : "";
       const search = [s.label, plainLabel, summary, s.target || "", systems.join(" "), arr(s.aliases).join(" "),
         arr(s.why_quotes).map(q => q && q.text || "").join(" "),
         arr(s.citations).map(c => c && c.text || "").join(" ")].join("\n").toLowerCase();
       return {
-        id: s.id, kind: s.kind, label: s.label, plain: plainLabel, summary: summary,
-        title: (s.label + " " + plainLabel).toLowerCase(),
+        id: s.id, kind: s.kind, label: fullLabel, plain: plainLabel, summary: summary,
+        title: (fullLabel + " " + plainLabel).toLowerCase(),
         systems: systems, runs: runs,
         // v1.1 (U51): compound classes have no consultation basis (run_ids is
         // empty by design) — they size by their registry block count instead.
@@ -547,7 +640,8 @@
     systemList = []; systemColor = new Map();
     names.forEach(name => {
       if (UNKNOWN_SYSTEM.has(name.trim().toLowerCase())) return;
-      systemColor.set(name, systemList.length % PALETTE.length);
+      if (systemList.length >= PALETTE.length) return; // past seven named systems: grouped with "other"
+      systemColor.set(name, systemList.length);
       systemList.push(name);
     });
     nodes.forEach(n => {
@@ -574,8 +668,11 @@
     SX = new Float32Array(N); SY = new Float32Array(N);
     visible = new Uint8Array(N); match = new Uint8Array(N).fill(1);
     focusMask = new Uint8Array(N); onScreen = new Int32Array(N);
-    labelOrder = nodes.map((_, i) => i).sort((a, b) =>
-      (nodes[a].kind === "symptom" ? 0 : 1) - (nodes[b].kind === "symptom" ? 0 : 1) ||
+    // Label priority: symptoms, then linked mechanisms by how many runs named them, then the rest
+    // (compound classes size by registry blocks, not runs, so they never outrank a mechanism).
+    const lrank = i => nodes[i].kind === "symptom" ? 0 : !adj[i].length ? 3 : nodes[i].kind === "compound" ? 2 : 1;
+    nodes.forEach((n, i) => { n.lr = lrank(i); });
+    labelOrder = nodes.map((_, i) => i).sort((a, b) => lrank(a) - lrank(b) ||
       nodes[b].n - nodes[a].n || nodes[b].deg - nodes[a].deg || a - b);
     counts.symptoms = nodes.filter(n => n.kind === "symptom").length;
     // v1.1 added a third kind (compound); N - symptoms folded all 83 compound
@@ -585,11 +682,10 @@
     // v1.1: status semantics visible at a glance (r2 review) — replicated /
     // contested / proposed from meta.hypothesis_status_counts, plus the
     // direction-conflict count among families.
+    // Shown in About (This snapshot), not in the main view.
     const st = G.meta && G.meta.hypothesis_status_counts ? G.meta.hypothesis_status_counts : null;
-    const conflicts = G.meta && typeof G.meta.direction_conflict_families === "number" ? G.meta.direction_conflict_families : nodes.filter(n => n.kind === "mechanism" && n.conflict).length;
-    statsLine = st ? st.replicated + " replicated · " + st.contested + " contested · " + st.proposed + " proposed · " +
-      conflicts + " with direction conflicts · agreement is not evidence" : "agreement is not evidence";
-    if (G.meta && typeof G.meta.disclaimer === "string") { /* banner text lives in meta; shown in About */ }
+    conflictCount = G.meta && typeof G.meta.direction_conflict_families === "number" ? G.meta.direction_conflict_families : nodes.filter(n => n.kind === "mechanism" && n.conflict).length;
+    statusText = st ? st.replicated + " replicated · " + st.contested + " contested · " + st.proposed + " proposed" : "";
 
     computeLayout();
     selected = -1; hovered = -1; focusIdx = -1; isolate = false;
@@ -645,9 +741,12 @@
       }
     }
     anchorList = order;
-    const m = order.length, others = N - m;
+    let others = 0; // the entries that will sit inside the ring (the unlinked ones go to the band)
+    for (let i = 0; i < N; i++) if (!isAnchor[i] && adj[i].length) others++;
     ringRadius = Math.max(220, 34 * Math.sqrt(Math.max(1, others)) + 100);
-    const weights = order.map(i => nodes[i].deg + 3);
+    // Each symptom gets an arc in proportion to its links, with a floor so unlinked symptoms do not bunch up.
+    const avgDeg = order.reduce((a, i) => a + nodes[i].deg, 0) / Math.max(1, order.length);
+    const weights = order.map(i => nodes[i].deg + Math.max(3, avgDeg * 0.6));
     const total = weights.reduce((a, b) => a + b, 0);
     const angle = new Float64Array(N);
     let acc = 0;
@@ -689,15 +788,39 @@
         placed[i] = 1;
       }
     }
-    let isoCount = 0;
-    for (let i = 0; i < N; i++) if (!placed[i]) isoCount++;
-    let isoIndex = 0;
-    for (let i = 0; i < N; i++) {
-      if (placed[i]) continue;
-      const a = Math.PI / 2 + (isoIndex++ - (isoCount - 1) / 2) * 0.16, rr = ringRadius + 70;
-      X[i] = Math.cos(a) * rr; Y[i] = Math.sin(a) * rr;
-    }
-    relax(isAnchor);
+    // Whatever is still unplaced has no path to a symptom: it goes in the band under the ring.
+    bandList = [];
+    for (let i = 0; i < N; i++) if (!placed[i]) bandList.push(i);
+    layoutBand();
+    const fixed = Uint8Array.from(isAnchor);
+    bandList.forEach(i => { fixed[i] = 1; });
+    relax(fixed);
+  }
+  // A neat block of rows under the ring, as wide as the ring: mechanisms first (by body system, then
+  // by how many runs named them), then compound classes. Position carries no meaning inside the band.
+  function layoutBand() {
+    band = { x: 0, y: 0, mech: 0, cmp: 0 };
+    if (!bandList.length) return;
+    const SP = 34;
+    const rank = i => (nodes[i].kind === "compound" ? 2 : nodes[i].kind === "symptom" ? 0 : 1);
+    bandList.sort((a, b) => rank(a) - rank(b) || (nodes[a].ci < 0 ? 99 : nodes[a].ci) - (nodes[b].ci < 0 ? 99 : nodes[b].ci) ||
+      nodes[b].n - nodes[a].n || cmp(nodes[a].label, nodes[b].label));
+    const maxCols = Math.max(6, Math.floor((2 * ringRadius) / SP));
+    const rows = Math.ceil(bandList.length / maxCols), cols = Math.ceil(bandList.length / rows);
+    const x0 = -((cols - 1) * SP) / 2, y0 = ringRadius + 170;
+    bandList.forEach((i, k) => { X[i] = x0 + (k % cols) * SP; Y[i] = y0 + Math.floor(k / cols) * SP; });
+    band.x = x0 - nodes[bandList[0]].r; band.y = y0 - 44;
+    band.mech = bandList.filter(i => nodes[i].kind === "mechanism").length;
+    band.cmp = bandList.filter(i => nodes[i].kind === "compound").length;
+  }
+  // "No links · 37 mechanisms · 67 compound classes"; under a filter, "5 of 37 mechanisms".
+  function bandText(shownOnly) {
+    let m = band.mech, c = band.cmp, o = bandList.length - band.mech - band.cmp;
+    let vm = 0, vc = 0, vo = 0;
+    bandList.forEach(i => { if (!visible[i]) return; if (nodes[i].kind === "mechanism") vm++; else if (nodes[i].kind === "compound") vc++; else vo++; });
+    const part = (v, n, one, many) => !n || (shownOnly && !v) ? "" : (shownOnly && v < n ? v + " of " : "") + n + " " + (n === 1 ? one : many);
+    const parts = [part(vm, m, "mechanism", "mechanisms"), part(vc, c, "compound class", "compound classes"), part(vo, o, "other", "other")].filter(Boolean);
+    return "No links · " + parts.join(" · ");
   }
   function forPairs(cell, fn) {
     const cells = new Map(), inv = 1 / cell;
@@ -792,15 +915,18 @@
     cam.z = tween.fz * Math.pow(tween.tz / tween.fz, e);
     if (t >= 1) tween = null;
   }
+  // The free part of the stage (stage coordinates). On a desktop the sidebar sits beside the map, so
+  // that is the whole map; on a phone it is clear of the notice, the Key and zoom buttons and an open sheet.
   function viewBox() {
-    const top = $("top").getBoundingClientRect().bottom + 14;
-    const legendTop = legend.hidden || getComputedStyle(legend).display === "none" ? H : legend.getBoundingClientRect().top;
-    const box = { left: 18, top: top, right: W - 18, bottom: Math.min(H - 18, legendTop - 12) };
-    if (panelMode && !panel.hidden) {
-      const pr = panel.getBoundingClientRect();
-      if (W > 760) box.right = Math.max(box.left + 120, pr.left - 18);
-      else box.bottom = Math.max(box.top + 120, pr.top - 12);
+    const box = { left: 16, top: 16, right: W - 16, bottom: H - 16 };
+    if (narrowQuery.matches) {
+      box.top = 44; box.bottom = H - 56;
+      if (getComputedStyle(side).display !== "none") {
+        const r = side.getBoundingClientRect();
+        box.bottom = Math.min(box.bottom, r.top - OY - 12);
+      }
     }
+    if (box.right - box.left < 120) box.right = box.left + 120;
     if (box.bottom - box.top < 120) box.bottom = box.top + 120;
     return box;
   }
@@ -812,17 +938,23 @@
       if (X[i] < minX) minX = X[i]; if (X[i] > maxX) maxX = X[i];
       if (Y[i] < minY) minY = Y[i]; if (Y[i] > maxY) maxY = Y[i];
     }
-    const margin = list.length > 3 ? 44 : 120;
+    const margin = list.length > 3 ? 30 : 120;
     minX -= margin; maxX += margin; minY -= margin; maxY += margin;
     const box = viewBox();
-    const aw = Math.max(80, box.right - box.left), ah = Math.max(80, box.bottom - box.top);
+    // Screen room for the two-line symptom labels outside the ring: wide on a desktop, almost none on a
+    // phone (there a label that does not fit is left out, and shows on tap).
+    const wide = list.length > 3 && !narrowQuery.matches;
+    const padX = wide ? clamp((box.right - box.left) * 0.19, 8, LINE_W + 14) : 4, padY = wide ? 26 : 4;
+    const aw = Math.max(80, box.right - box.left - 2 * padX), ah = Math.max(80, box.bottom - box.top - 2 * padY);
     const z = clamp(Math.min(aw / (maxX - minX), ah / (maxY - minY)), MIN_ZOOM, 2.2);
     flyTo({ z: z, x: (box.left + box.right) / 2 - (minX + maxX) / 2 * z, y: (box.top + box.bottom) / 2 - (minY + maxY) / 2 * z }, animate ? 380 : 0);
+    return z;
   }
   function fitAll(animate) {
     const list = [];
     for (let i = 0; i < N; i++) if (visible[i]) list.push(i);
-    fitNodes(list, animate);
+    const z = fitNodes(list, animate);
+    if (!isolate && z) fitZ = z;
     autoFit = !isolate;
   }
   function centerOn(i) {
@@ -838,10 +970,13 @@
   }
   function resize() {
     const pw = W, ph = H;
-    W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+    const r = stage.getBoundingClientRect();
+    OX = r.left; OY = r.top;
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     cam.x += (W - pw) / 2; cam.y += (H - ph) / 2;
+    placeCounts();
     if (autoFit && N) fitAll(false);
     schedule();
   }
@@ -883,7 +1018,7 @@
     }
     if (tween) schedule();
   }
-  function strokeEdges(pred, alpha, width, color) {
+  function strokeEdges(pred, alpha, width, color, dash) {
     let any = false;
     ctx.beginPath();
     for (let k = 0; k < edges.length; k++) {
@@ -894,10 +1029,10 @@
       if ((ax < 0 && bx < 0) || (ax > W && bx > W) || (ay < 0 && by < 0) || (ay > H && by > H)) continue;
       ctx.moveTo(ax, ay); ctx.lineTo(bx, by); any = true;
     }
-    if (any) { ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke(); }
+    if (any) { ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.strokeStyle = color; ctx.setLineDash(dash || []); ctx.stroke(); }
   }
-  const EDGE_COLOR = { explains: null, chain: "#A98BF5", serves: "#7BC96F" };
-  const edgeColorOf = (e) => EDGE_COLOR[e.src.kind] || C.edge;
+  // Edge kinds share one grey and differ by line: explains solid, chain dashed, serves dotted.
+  const EDGE_DASH = { explains: [], chain: [5, 4], serves: [0.1, 3.4] };
   const edgeAll = () => true;
   const edgeActive = e => e.u === focusIdx || e.v === focusIdx;
   const edgeInactive = e => e.u !== focusIdx && e.v !== focusIdx;
@@ -905,29 +1040,32 @@
   const edgeUnmatched = e => !(match[e.u] && match[e.v]);
   function drawEdges() {
     ctx.lineCap = "round";
-    const strokeByKind = (pred, alpha, width) => {
-      // v1.1: chain and serves get their own colours; explains keeps the theme edge colour.
+    const strokeByKind = (pred, alpha, width, color) => {
       for (const kind of ["explains", "chain", "serves"]) {
         if (!edgeKindsOn.has(kind)) continue;
-        const color = EDGE_COLOR[kind] || C.edge;
-        strokeEdges((e) => e.src.kind === kind && pred(e), alpha, width, color);
+        strokeEdges((e) => e.src.kind === kind && pred(e), alpha, width, color, EDGE_DASH[kind]);
       }
     };
     if (focusIdx >= 0) {
-      strokeByKind(edgeInactive, 0.05, 1);
-      strokeByKind(edgeActive, 0.8, 1.6);
+      strokeByKind(edgeInactive, 0.05, 1, C.edge);
+      strokeByKind(edgeActive, 0.7, 1.5, C.label);
     } else if (query.length) {
-      strokeByKind(edgeUnmatched, 0.04, 1);
-      strokeByKind(edgeMatched, 0.35, 1);
-    } else strokeByKind(edgeAll, 0.2, 1);
+      strokeByKind(edgeUnmatched, 0.04, 1, C.edge);
+      strokeByKind(edgeMatched, 0.3, 1, C.edge);
+    } else strokeByKind(edgeAll, 0.2, 1, C.edge);
+    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
   }
+  // On-screen radius, with a floor so the body-system colour stays readable when zoomed out.
+  function screenR(i) { return Math.max(nodes[i].kind === "symptom" ? 4 : 2.4, nodes[i].r * cam.z); }
+  // Compound classes are squares (grey, like "mixed or other" mechanisms, so the shape tells them apart).
   function circlePath(i, r) {
+    if (nodes[i].kind === "compound") { const s = r * 0.9; ctx.rect(SX[i] - s, SY[i] - s, s * 2, s * 2); return; }
     ctx.moveTo(SX[i] + r, SY[i]);
     ctx.arc(SX[i], SY[i], r, 0, TAU);
   }
   function drawNodes() {
-    const z = cam.z, nb = PALETTE.length + 2, light = theme === "light";
+    const z = cam.z, nb = PALETTE.length + 3; // slots: grey, the seven hues, compound squares, symptoms
     while (buckets.length < nb * 2) buckets.push([]);
     for (let b = 0; b < nb * 2; b++) buckets[b].length = 0;
     let anyHollow = false, anyConflict = false;
@@ -935,7 +1073,7 @@
       const i = onScreen[k], n = nodes[i];
       if (n.conflict) anyConflict = true;
       if (n.kind !== "symptom" && !n.cited) { anyHollow = true; continue; }
-      const slot = n.kind === "symptom" ? nb - 1 : n.ci + 1;
+      const slot = n.kind === "symptom" ? nb - 1 : n.kind === "compound" ? nb - 2 : n.ci + 1;
       buckets[(isDim(i) ? nb : 0) + slot].push(i);
     }
     for (let b = 0; b < nb * 2; b++) {
@@ -943,11 +1081,10 @@
       if (!list.length) continue;
       const slot = b % nb, dim = b >= nb;
       ctx.globalAlpha = dim ? DIM : 1;
-      ctx.fillStyle = slot === nb - 1 ? C.fg : slot === 0 ? C.gray : PALETTE[slot - 1];
+      ctx.fillStyle = slot === nb - 1 ? C.fg : slot === 0 || slot === nb - 2 ? C.gray : PALETTE[slot - 1];
       ctx.beginPath();
-      for (let k = 0; k < list.length; k++) circlePath(list[k], nodes[list[k]].r * z);
+      for (let k = 0; k < list.length; k++) circlePath(list[k], screenR(list[k]));
       ctx.fill();
-      if (light && slot !== nb - 1) { ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.lineWidth = 1; ctx.stroke(); }
     }
     if (anyHollow) {
       ctx.lineWidth = 1.6;
@@ -956,33 +1093,33 @@
         if (n.kind === "symptom" || n.cited) continue;
         ctx.globalAlpha = isDim(i) ? DIM : 1;
         ctx.strokeStyle = n.ci < 0 ? C.gray : PALETTE[n.ci];
-        ctx.beginPath(); circlePath(i, Math.max(1, n.r * z - 0.8)); ctx.stroke();
+        ctx.beginPath(); circlePath(i, Math.max(1.6, screenR(i) - 0.8)); ctx.stroke();
       }
     }
     if (anyConflict) {
-      ctx.strokeStyle = C.amber;
-      ctx.lineWidth = Math.max(1.5, Math.min(3, 2 * z));
+      ctx.strokeStyle = C.flag;
+      ctx.lineWidth = Math.max(1.25, Math.min(2.5, 1.6 * z));
       for (let pass = 0; pass < 2; pass++) {
-        ctx.globalAlpha = pass ? DIM : 1;
+        ctx.globalAlpha = pass ? DIM : 0.85;
         ctx.beginPath();
         let any = false;
         for (let k = 0; k < onScreenCount; k++) {
           const i = onScreen[k];
           if (!nodes[i].conflict || (isDim(i) ? 1 : 0) !== pass) continue;
-          circlePath(i, nodes[i].r * z + 3); any = true;
+          circlePath(i, screenR(i) + 3); any = true;
         }
         if (any) ctx.stroke();
       }
     }
     ctx.globalAlpha = 1;
     if (hovered >= 0 && hovered !== selected && visible[hovered]) {
-      ctx.strokeStyle = C.ring; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.7;
-      ctx.beginPath(); circlePath(hovered, nodes[hovered].r * z + (nodes[hovered].conflict ? 6.5 : 3.5)); ctx.stroke();
+      ctx.strokeStyle = C.sel; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.75;
+      ctx.beginPath(); circlePath(hovered, screenR(hovered) + (nodes[hovered].conflict ? 6.5 : 3.5)); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     if (selected >= 0 && visible[selected]) {
-      ctx.strokeStyle = C.ring; ctx.lineWidth = 2.5;
-      ctx.beginPath(); circlePath(selected, nodes[selected].r * z + (nodes[selected].conflict ? 7 : 4.5)); ctx.stroke();
+      ctx.strokeStyle = C.sel; ctx.lineWidth = 2.5;
+      ctx.beginPath(); circlePath(selected, screenR(selected) + (nodes[selected].conflict ? 7 : 4.5)); ctx.stroke();
     }
   }
   function measure(label, font) {
@@ -999,12 +1136,15 @@
     return false;
   }
   function placeLabel(i, font, fontPx, important, isAnchor, color) {
-    const label = labelOf(i), w = measure(label, font) + 8, h = fontPx + 6;
-    const z = cam.z, r = nodes[i].r * z + (nodes[i].conflict ? 6 : 3), x = SX[i], y = SY[i];
-    const right = { x: x + r + 2, y: y - h / 2, w: w, h: h };
-    const left = { x: x - r - 2 - w, y: y - h / 2, w: w, h: h };
-    const below = { x: x - w / 2, y: y + r + 1, w: w, h: h };
-    const above = { x: x - w / 2, y: y - r - 1 - h, w: w, h: h };
+    const lines = mapLabelOf(i, font), lineH = fontPx + 3;
+    let tw = 0;
+    for (let k = 0; k < lines.length; k++) tw = Math.max(tw, measure(lines[k], font));
+    const w = tw + 8, h = lines.length * lineH + 4;
+    const z = cam.z, r = screenR(i) + (nodes[i].conflict ? 6 : 3), x = SX[i], y = SY[i];
+    const right = { x: x + r + 2, y: y - h / 2, w: w, h: h, al: "left" };
+    const left = { x: x - r - 2 - w, y: y - h / 2, w: w, h: h, al: "right" };
+    const below = { x: x - w / 2, y: y + r + 1, w: w, h: h, al: "center" };
+    const above = { x: x - w / 2, y: y - r - 1 - h, w: w, h: h, al: "center" };
     let list;
     if (isAnchor) {
       const ox = x - cam.x, oy = y - cam.y;
@@ -1022,22 +1162,52 @@
       box = right; box.x = clamp(box.x, 4, W - box.w - 4); box.y = clamp(box.y, 4, H - box.h - 4);
     }
     placedBoxes.push(box);
-    ctx.globalAlpha = 0.72; ctx.fillStyle = C.bg;
-    ctx.fillRect(box.x, box.y, box.w, box.h);
-    ctx.globalAlpha = 1; ctx.fillStyle = color; ctx.font = font;
-    ctx.fillText(label, box.x + 4, box.y + box.h / 2);
+    drawText(lines, box, lineH, font, color);
     return true;
+  }
+  function drawText(lines, box, lineH, font, color) {
+    const al = box.al || "left";
+    const tx = al === "left" ? box.x + 4 : al === "right" ? box.x + box.w - 4 : box.x + box.w / 2;
+    ctx.globalAlpha = 1; ctx.font = font; ctx.textAlign = al;
+    ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = C.halo;
+    for (let k = 0; k < lines.length; k++) {
+      const ty = box.y + 2 + lineH * (k + 0.5);
+      ctx.strokeText(lines[k], tx, ty);
+      ctx.fillStyle = color;
+      ctx.fillText(lines[k], tx, ty);
+    }
+    ctx.textAlign = "left";
+  }
+  // The band's one group label, above its first row.
+  function drawBandLabel(font) {
+    if (!bandList.length) return;
+    let any = false;
+    for (let k = 0; k < bandList.length; k++) if (visible[bandList[k]]) { any = true; break; }
+    if (!any) return;
+    const label = bandText(true), w = measure(label, font) + 8, h = 18;
+    const box = { x: band.x * cam.z + cam.x - 4, y: band.y * cam.z + cam.y - h / 2, w: w, h: h, al: "left" };
+    if (box.x > W || box.y > H || box.x + w < 0 || box.y + h < 0) return;
+    placedBoxes.push(box);
+    drawText([label], box, 14, font, C.muted || C.label);
   }
   function drawLabels() {
     const z = cam.z;
-    const fontPx = clamp(Math.round(13 * z), 12, 20);
+    const fontPx = 12;
     const normal = fontPx + "px " + FONT_STACK, bold = "600 " + (fontPx + 0.5) + "px " + FONT_STACK;
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
     placedBoxes.length = 0;
+    // What floats over the map is a no-go area for labels.
+    for (const card of [zoomEl, keyBtn, noteEl, side]) {
+      if (!card || card.hidden || !card.offsetParent) continue;
+      const r = card.getBoundingClientRect();
+      if (r.right < OX || r.left > OX + W || r.bottom < OY || r.top > OY + H) continue;
+      placedBoxes.push({ x: r.left - OX - 6, y: r.top - OY - 6, w: r.width + 12, h: r.height + 12 });
+    }
+    drawBandLabel("600 12px " + FONT_STACK);
     for (let k = 0; k < anchorList.length; k++) {
       const i = anchorList[k];
       if (!visible[i]) continue;
-      const r = nodes[i].r * z + 2;
+      const r = screenR(i) + 2;
       placedBoxes.push({ x: SX[i] - r, y: SY[i] - r, w: r * 2, h: r * 2 });
     }
     const done = new Uint8Array(N);
@@ -1048,39 +1218,89 @@
       for (let k = 0; k < a.length; k++) {
         const j = a[k];
         if (!visible[j] || done[j]) continue;
-        placeLabel(j, nodes[j].kind === "symptom" ? bold : normal, fontPx, false, nodes[j].kind === "symptom", C.fg);
+        placeLabel(j, nodes[j].kind === "symptom" ? bold : normal, fontPx, false, nodes[j].kind === "symptom", C.label);
         done[j] = 1;
       }
     }
-    const onlyAnchors = z < 0.42;
-    let budget = 220;
-    for (let k = 0; k < labelOrder.length && budget > 0; k++) {
+    // Symptoms always; then the mechanisms most runs named, a few at the default view and more as you zoom in.
+    const atFit = narrowQuery.matches ? LABELS_AT_FIT_PHONE : LABELS_AT_FIT;
+    const zr = z / Math.max(1e-6, fitZ);
+    let budget = zr <= 1.15 ? atFit : Math.min(220, Math.round(atFit * Math.pow(zr, 2.6)));
+    for (let k = 0; k < labelOrder.length; k++) {
       const i = labelOrder[k];
       if (done[i] || !visible[i] || isDim(i)) continue;
       const anchor = nodes[i].kind === "symptom";
-      if (onlyAnchors && !anchor) break;
+      if (!anchor && budget <= 0) break;
+      if (nodes[i].lr >= 2 && zr < 1.6) break; // compound classes and the band: only once zoomed in
       if (SX[i] < -40 || SX[i] > W + 40 || SY[i] < -40 || SY[i] > H + 40) continue;
-      if (placeLabel(i, anchor ? bold : normal, fontPx, false, anchor, anchor ? C.fg : C.muted)) budget--;
+      if (placeLabel(i, anchor ? bold : normal, fontPx, false, anchor, C.label) && !anchor) budget--;
     }
     ctx.globalAlpha = 1;
   }
 
   // ------------------------------------------------------------ text helpers
   function labelOf(i) { return plain ? nodes[i].plain : nodes[i].label; }
+  const clipCache = new Map();
+  // A map label: whole, wrapped to at most two lines; only a name too long for two lines ends in "…".
+  function mapLabelOf(i, font) {
+    const s = labelOf(i), maxW = narrowQuery.matches ? LINE_W_PHONE : LINE_W;
+    const key = font + "\u0001" + maxW + "\u0001" + s;
+    let v = clipCache.get(key);
+    if (v !== undefined) return v;
+    const wrap = text => {
+      const words = text.split(/\s+/).filter(Boolean), out = [""];
+      let k = 0;
+      for (; k < words.length; k++) {
+        const L = out.length - 1, next = out[L] ? out[L] + " " + words[k] : words[k];
+        if (!out[L] || measure(next, font) <= maxW) out[L] = next;
+        else if (out.length < 2) out.push(words[k]);
+        else break;
+      }
+      return { lines: out, whole: k >= words.length };
+    };
+    let r = wrap(s), lines = r.lines;
+    if (!r.whole) {
+      // Too long for two lines: end at the last clause break (: ; , or a bracket) that fits, if the
+      // phrase before it has three words or more; otherwise at the last word that fits. Then "…".
+      const breaks = [];
+      s.replace(/[:;,]\s|\s[(–—]|\s-\s/g, (m, at) => { breaks.push(at); return m; });
+      let done = false;
+      for (let b = breaks.length - 1; b >= 0 && !done; b--) {
+        const head = s.slice(0, breaks[b]).trim();
+        if (head.split(/\s+/).length < 3) break;
+        const h = wrap(head + "…");
+        if (h.whole) { lines = h.lines; done = true; }
+      }
+      if (!done) {
+        let last = lines[lines.length - 1];
+        while (last.indexOf(" ") > 0 && measure(last + "…", font) > maxW) last = last.slice(0, last.lastIndexOf(" "));
+        lines[lines.length - 1] = last.replace(/[\s,;:.·\/(+–—-]+$/, "") + "…";
+      }
+    }
+    // A single word wider than a line (rare): cut it by characters.
+    v = lines.map(line => {
+      if (measure(line, font) <= maxW * 1.2) return line;
+      let t = line;
+      while (t.length > 4 && measure(t + "…", font) > maxW) t = t.slice(0, -1);
+      return t + "…";
+    });
+    clipCache.set(key, v);
+    return v;
+  }
   function kindName(k) { return KIND_NAME[k] || k; }
   function shortRun(id) { const k = id.lastIndexOf("/"); return k >= 0 ? id.slice(k + 1) : id; }
   function runsText(n) {
-    if (!runsCount) return "No consultations registered, so agreement cannot be shown";
-    if (n.kind === "compound") return "Registry block count: " + n.n + " · compound-class hypotheses have no consultation basis";
-    if (n.kind === "symptom") return plural(n.deg, "family") + " proposed to explain it";
-    if (!n.n) return "Not named by any registered consultation";
-    return "Named by " + n.n + " of " + runsCount + " independent consultations" + (n.n === 1 ? " (single consultation)" : "");
+    if (!runsCount) return "No AI runs registered, so agreement cannot be shown";
+    if (n.kind === "compound") return "Size: " + plural(n.n, "registry block") + " · compound classes are not drawn from the AI runs";
+    if (n.kind === "symptom") return plural(n.deg, "mechanism") + " proposed to explain it";
+    if (!n.n) return "Not named in any registered AI run";
+    return "Named in " + n.n + " of " + runsCount + " independent AI runs";
   }
   function metaOf(i) {
     const n = nodes[i];
-    if (n.kind === "compound") return "Compound class · " + plural(n.n, "registry block");
-    if (n.kind === "symptom") return "Explanandum · " + plural(n.deg, "family");
-    return (n.kind === "mechanism" ? "" : kindName(n.kind) + " · ") + (runsCount ? n.n + " of " + runsCount + " consultations" : "");
+    if (n.kind === "compound") return "Compound class";
+    if (n.kind === "symptom") return "Symptom · " + plural(n.deg, "mechanism");
+    return (n.kind === "mechanism" ? "" : kindName(n.kind) + " · ") + (runsCount ? n.n + " of " + runsCount + " runs" : "");
   }
   function sourceLine(refs) {
     const byRun = new Map();
@@ -1101,7 +1321,8 @@
     dot.style.width = d + "px"; dot.style.height = d + "px";
     dot.style.background = n.kind === "symptom" ? "var(--fg)" : n.cited ? colorOf(n) : "transparent";
     if (n.kind !== "symptom" && !n.cited) dot.style.border = "1.5px solid " + colorOf(n);
-    if (n.conflict) dot.style.boxShadow = "0 0 0 2px var(--amber)";
+    if (n.kind === "compound") dot.style.borderRadius = "2px";
+    if (n.conflict) dot.style.boxShadow = "0 0 0 1.5px var(--surface), 0 0 0 3px var(--flag)";
     if (extra) dot.style.marginLeft = extra;
     return dot;
   }
@@ -1114,16 +1335,20 @@
   function announce(msg) { live.textContent = msg; }
 
   // ------------------------------------------------------------ legend, filters, counts
+  // The key (sidebar, static) and the filter chips (Filters popover).
   function buildLegend() {
-    const chips = $("sysChips");
-    chips.replaceChildren();
+    const chips = $("sysChips"), sysKey = $("sysKey");
+    chips.replaceChildren(); sysKey.replaceChildren();
+    const mech = nodes.filter(n => n.kind === "mechanism");
     const addChip = (label, color, key) => {
-      const b = el("button", { class: "sys", type: "button", "aria-pressed": String(filters.systems.has(key)), onclick: () => {
+      const b = el("button", { class: "tg sys", type: "button", "aria-pressed": String(filters.systems.has(key)), onclick: () => {
         if (filters.systems.has(key)) filters.systems.delete(key); else filters.systems.add(key);
         applyFilters(); runSearch();
-      } }, el("span", { class: "dot", style: "background:" + color, "aria-hidden": "true" }), label);
+      } }, el("span", { class: "dot", "aria-hidden": "true", style: "background:" + color }), label);
       b.dataset.key = key;
       chips.appendChild(b);
+      sysKey.appendChild(el("li", null, el("span", { class: "ic", "aria-hidden": "true" }, el("span", { class: "dot", style: "width:10px;height:10px;background:" + color })),
+        el("span", { text: label }), el("span", { class: "n", text: String(mech.filter(n => n.sysKey === key).length) })));
     };
     systemList.forEach(name => addChip(name, PALETTE[systemColor.get(name)], name));
     // v1.1 edge-kind filter chips (explains / chain / serves)
@@ -1132,34 +1357,40 @@
         const k = b.dataset.edge;
         if (edgeKindsOn.has(k)) edgeKindsOn.delete(k); else edgeKindsOn.add(k);
         b.setAttribute("aria-pressed", String(edgeKindsOn.has(k)));
-        schedule();
+        applyFilters();
       };
       b.setAttribute("aria-pressed", String(edgeKindsOn.has(b.dataset.edge)));
     });
     // U51: compounds carry no system, so the "other / unspecified" chip exists
     // only when a FAMILY actually lacks a specified system — not merely because
     // the compound layer is present.
-    if (nodes.some(n => n.kind === "mechanism" && n.sysKey === OTHER_KEY)) addChip("other / unspecified", GRAY, OTHER_KEY);
+    // Grey mechanisms: several body systems, or none named.
+    if (nodes.some(n => n.kind === "mechanism" && n.sysKey === OTHER_KEY)) addChip("Mixed or other", GRAY, OTHER_KEY);
     const scale = $("sizeScale");
     scale.replaceChildren();
     [1, Math.max(1, runsCount)].forEach(n => {
       const d = Math.round(radiusFor(n) * 1.4);
       scale.appendChild(el("span", { class: "dot", style: "width:" + d + "px;height:" + d + "px" }));
     });
-    $("sizeText").textContent = runsCount ? "Family · size = how many of the " + runsCount + " independent consultations named it" : "Family";
-    $("hollowLegend").hidden = !nodes.some(n => n.kind !== "symptom" && !n.cited); // hollow = no citations given; applies to families AND compound classes
+    $("sizeText").textContent = runsCount ? "Size: AI runs that named it, of " + runsCount : "";
+    $("nSym").textContent = String(counts.symptoms);
+    $("nMech").textContent = String(counts.ideas);
+    $("nCmp").textContent = String(counts.compounds);
+    $("cmpKey").hidden = !counts.compounds;
+    $("nFlag").textContent = String(conflictCount);
+    $("hollowLegend").hidden = !nodes.some(n => n.kind !== "symptom" && !n.cited); // hollow = no citations given; applies to mechanisms AND compound classes
     const seg = $("minRuns");
     seg.replaceChildren();
-    seg.appendChild(el("span", { class: "seg-label", text: "Consults" }));
     let steps = [];
     if (runsCount <= 6) { for (let k = 1; k <= runsCount; k++) steps.push(k); }
     else steps = uniq([1, 2, 3, 5, Math.ceil(runsCount / 2), runsCount].filter(k => k <= runsCount)).sort((a, b) => a - b);
     if (!steps.length) steps = [1];
     if (!steps.includes(filters.min)) filters.min = 1;
+    // "Runs naming it": show mechanisms named in at least this many of the AI runs.
     steps.forEach(k => {
       seg.appendChild(el("button", { type: "button", "data-min": String(k), "aria-pressed": String(filters.min === k),
-        title: k === 1 ? "All ideas" : "Ideas mentioned by at least " + k + " runs",
-        text: k === 1 ? "All" : (k === runsCount ? String(k) : k + "+"),
+        title: k === 1 ? "Every mechanism, however many runs named it" : k === runsCount ? "Only mechanisms named in all " + runsCount + " AI runs" : "Mechanisms named in at least " + k + " of the " + runsCount + " AI runs",
+        text: k === 1 ? "Any" : (k === runsCount ? "All " + k : k + "+"),
         onclick: () => { filters.min = k; applyFilters(); runSearch(); } }));
     });
   }
@@ -1192,21 +1423,35 @@
     counts.shown = shown;
     if (hovered >= 0 && !visible[hovered]) { hovered = -1; hideTooltip(); }
     const active = filters.systems.size > 0 || filters.min > 1 || filters.conflict;
-    $("clearFilters").hidden = !active;
-    legend.classList.toggle("filtering", filters.systems.size > 0);
+    $("clearFilters").hidden = !(active || edgeKindsOn.size < 3);
+    $("sysChips").classList.toggle("filtering", filters.systems.size > 0);
     document.querySelectorAll("#sysChips .sys").forEach(b => b.setAttribute("aria-pressed", String(filters.systems.has(b.dataset.key))));
     document.querySelectorAll("#minRuns button[data-min]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.min) === filters.min)));
     $("conflictOnly").setAttribute("aria-pressed", String(filters.conflict));
-    $("counts").textContent = (active || iso ? shown + " of " + counts.ideas : counts.ideas) + " families · " +
-      plural(counts.compounds, "compound class") + " visible · " +
-      plural(counts.symptoms, "explanandum") + " · " + plural(runsCount, "independent consultation") + " · " +
-      (statsLine || "agreement is not evidence");
-    if (N && !shown && !iso) showNotice("No families match the current filters.", "Clear filters", clearFilters);
+    const countText = (active || iso ? shown + " of " + counts.ideas : counts.ideas) + " mechanisms · " +
+      plural(counts.symptoms, "symptom") + " · " + runsCount + " AI " + (runsCount === 1 ? "run" : "runs");
+    $("counts").textContent = countText;
+    $("counts").title = countText;
+    // The Filters button counts what is set inside its popover (the runs group shows its own state).
+    const nActive = filters.systems.size + (filters.conflict ? 1 : 0) + (3 - edgeKindsOn.size);
+    $("filtersToggle").textContent = nActive ? "Filters · " + nActive : "Filters";
+    placeCounts();
+    if (N && !shown && !iso) showNotice("No mechanisms match the current filters.", "Clear filters", clearFilters);
     else if (N) $("notice").hidden = true;
     schedule();
   }
+  // The stats sit in the toolbar; when the row is too narrow they move to the foot of the key.
+  const countsEl = $("counts"), countsHome = $("top");
+  function placeCounts() {
+    const toKey = () => { if (countsEl.parentNode !== keyEl) keyEl.appendChild(countsEl); };
+    if (compactQuery.matches) { toKey(); return; }
+    if (countsEl.parentNode !== countsHome) countsHome.insertBefore(countsEl, $("about"));
+    if (countsEl.scrollWidth > countsEl.clientWidth + 1) toKey();
+  }
   function clearFilters() {
     filters.systems.clear(); filters.min = 1; filters.conflict = false;
+    ["explains", "chain", "serves"].forEach(k => edgeKindsOn.add(k));
+    document.querySelectorAll("#edgeChips .edge-chip").forEach(b => b.setAttribute("aria-pressed", "true"));
     applyFilters(); runSearch();
   }
   function showNotice(message, buttonLabel, action) {
@@ -1226,7 +1471,6 @@
       for (let t = 0; t < query.length; t++) if (!nodes[i].search.includes(query[t])) { ok = 0; break; }
       match[i] = ok;
     }
-    $("searchClear").hidden = !q;
     renderResults();
     schedule();
   }
@@ -1273,14 +1517,25 @@
     updateHash();
     schedule();
   }
+  // The sidebar shows the key until something is selected (or About is open), then the details.
   function openPanel(mode) {
-    panelMode = mode; panel.hidden = false;
+    panelMode = mode; panel.hidden = false; keyEl.hidden = true;
+    setKeyOpen(false);
     document.body.classList.add("has-panel");
+    side.scrollTop = 0;
   }
   function closePanel() {
-    panelMode = null; panel.hidden = true;
+    panelMode = null; panel.hidden = true; keyEl.hidden = false;
     document.body.classList.remove("has-panel");
     $("about").setAttribute("aria-expanded", "false");
+    side.scrollTop = 0;
+    schedule();
+  }
+  // Phone: the Key button opens the key as a bottom sheet.
+  function setKeyOpen(open) {
+    document.body.classList.toggle("key-open", open);
+    keyBtn.setAttribute("aria-expanded", String(open));
+    schedule();
   }
   function updateHash() {
     const h = selected >= 0 ? "#node=" + encodeURIComponent(nodes[selected].id) : "";
@@ -1302,7 +1557,7 @@
   function renderNodePanel() {
     const i = selected, n = nodes[i], s = n.src;
     openPanel("node");
-    panelEyebrow.textContent = kindName(n.kind) + " · hypothesis, not evidence";
+    panelEyebrow.textContent = kindName(n.kind);
     isolateBtn.hidden = false;
     isolateBtn.textContent = isolate ? "Show all" : "Isolate";
     isolateBtn.setAttribute("aria-pressed", String(isolate));
@@ -1316,12 +1571,12 @@
   function renderIdeaBody(i, out) {
     const n = nodes[i], s = n.src;
     const facts = el("div", { class: "facts" });
-    facts.appendChild(el("div", { class: "fact" }, runDots(n.n), el("span", null, runsText(n), " ", el("span", { class: "sub", text: "· agreement between runs, not evidence" }))));
+    facts.appendChild(el("div", { class: "fact stack" }, el("span", null, runsText(n), el("span", { class: "sub", text: n.kind === "compound" ? "" : "Agreement between runs, not evidence" })), n.kind === "compound" ? null : runDots(n.n)));
     if (n.systems.length) facts.appendChild(el("div", { class: "fact" }, ideaDot({ kind: n.kind, n: 3, ci: n.ci, cited: true, conflict: false }), el("span", { text: "Body system as reported: " + n.systems.join(", ") })));
-    if (n.conflict) facts.appendChild(el("div", { class: "fact amber" }, el("span", { class: "amber-mark", "aria-hidden": "true" }), el("span", { text: "The runs disagreed on the direction of this effect" })));
+    if (n.conflict) facts.appendChild(el("div", { class: "fact flag" }, el("span", { class: "flag-mark", "aria-hidden": "true" }), el("span", { text: "The runs disagreed on the direction of this effect" })));
     else if (s.direction) facts.appendChild(el("div", { class: "fact" }, el("span", { class: "muted", text: "Direction as given:" }), el("span", { text: String(s.direction) })));
-    if (!n.cited) facts.appendChild(el("div", { class: "fact" }, el("span", { class: "hollow-mark", "aria-hidden": "true" }), el("span", { class: "muted", text: "No citations were given for this idea" })));
-    if (runsCount && n.n > runsCount) facts.appendChild(el("p", { class: "warn", text: "Data check: this idea lists more runs than the registry has. The count is shown as supplied." }));
+    if (!n.cited) facts.appendChild(el("div", { class: "fact" }, el("span", { class: "hollow-mark", "aria-hidden": "true" }), el("span", { class: "muted", text: "No citations were given for this " + (n.kind === "compound" ? "compound class" : "mechanism") })));
+    if (runsCount && n.n > runsCount) facts.appendChild(el("p", { class: "warn", text: "Data check: this entry lists more runs than the registry has. The count is shown as supplied." }));
     out.push(facts);
 
     const symptoms = adj[i].filter(j => nodes[j].kind === "symptom");
@@ -1373,7 +1628,7 @@
 
     const tests = section("What the runs said would test it");
     const t1 = el("details");
-    t1.appendChild(el("summary", { text: "What would weaken this idea" }));
+    t1.appendChild(el("summary", { text: "What would weaken it" }));
     t1.appendChild(el("p", { text: text(s.test) }));
     tests.appendChild(t1);
     const inter = arr(s.intervention_directions).filter(v => typeof v === "string");
@@ -1390,10 +1645,10 @@
   function renderSymptomBody(i, out) {
     const n = nodes[i];
     const ideas = adj[i].filter(j => nodes[j].kind !== "symptom");
-    out.push(el("p", { class: "note", style: "margin-top:12px;font-size:13.5px;color:var(--fg)",
-      text: plural(ideas.length, "idea") + " proposed to explain it across " + plural(runsCount, "AI run") + ". Grouped by how many runs mentioned each idea; agreement is not evidence." }));
+    out.push(el("p", { class: "note", style: "margin-top:12px;font-size:13px;color:var(--body)",
+      text: plural(ideas.length, "mechanism") + " proposed to explain it across " + plural(runsCount, "AI run") + ". Grouped by how many runs named each; agreement is not evidence." }));
     const sec = section(null);
-    if (!ideas.length) sec.appendChild(el("p", { class: "muted", text: "No ideas link to this symptom in the current data." }));
+    if (!ideas.length) sec.appendChild(el("p", { class: "muted", text: "No mechanisms link to this symptom in the current data." }));
     const groups = new Map();
     ideas.forEach(j => { const k = nodes[j].n; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(j); });
     Array.from(groups.keys()).sort((a, b) => b - a).forEach(k => {
@@ -1403,7 +1658,7 @@
         const m = nodes[j];
         sec.appendChild(el("button", { class: "idea-row", type: "button", onclick: () => select(j, { center: true, focusTitle: true }) },
           ideaDot(m), el("span", { class: "lbl", text: labelOf(j) }),
-          m.conflict ? el("span", { class: "muted", style: "font-size:11.5px;color:var(--amber)", text: "disagreed" }) : null));
+          m.conflict ? el("span", { class: "muted", style: "font-size:12px", text: "disagreed" }) : null));
       });
     });
     out.push(sec);
@@ -1434,8 +1689,8 @@
     runRegistry.forEach(r => { const p = String(r && r.profile || "").trim(); if (p) counts[p] = (counts[p] || 0) + 1; });
     const keys = Object.keys(counts).sort();
     if (!keys.length || !runsCount) return "";
-    if (keys.length === 1) return " Every consultation ran on one OE profile (" + keys[0] + ").";
-    return " The denominator pools OE profiles (" + keys.map(k => k + " " + counts[k]).join(" + ") + " = " + runsCount + " consultations): a family named once by each profile counts as named twice — see runs/AGREEMENT-STRATIFIED-2026-09-21.md.";
+    if (keys.length === 1) return " Every run used the same model profile.";
+    return " The " + runsCount + " runs pool " + keys.length + " model profiles (" + keys.map(k => counts[k]).sort((a, b) => b - a).join(" + ") + " runs): a mechanism named once under each profile counts as named twice.";
   }
   function renderAbout(focusTitle) {
     openPanel("about");
@@ -1448,11 +1703,11 @@
     const how = section("How to read it");
     const guide = el("ul", { class: "guide" });
     const item = (icon, body) => guide.appendChild(el("li", null, el("span", { class: "ic", "aria-hidden": "true" }, icon), el("span", { text: body })));
-    item(el("span", { class: "dot sym" }), "Symptoms are the large light circles, pinned in a ring. Each idea sits near the symptoms the runs proposed it explains. Distance and position carry no other meaning.");
-    item(el("span", { class: "dot", style: "width:14px;height:14px;background:var(--muted)" }), "Idea size shows how many of the " + (runsCount || "N") + " AI runs mentioned it." + profilePoolNote() + " Runs can share the same bias, so agreement is consistency between runs, not evidence.");
-    item(el("span", { class: "dot", style: "width:12px;height:12px;background:" + PALETTE[0] }), "Colour is the body system the runs assigned. Grey means other, mixed or unspecified.");
-    item(el("span", { class: "amber-mark" }), "An amber ring means the runs disagreed about the direction of the effect. Disagreement is kept, never averaged away.");
-    item(el("span", { class: "hollow-mark" }), "A hollow circle would mean an idea with no citations given. Citations are listed as given and are not verified here.");
+    item(el("span", { class: "dot sym" }), "Symptoms are the large light circles, pinned in a ring. Each mechanism sits near the symptoms the runs proposed it explains. Distance and position carry no other meaning. Entries with no links sit in the band below the ring.");
+    item(el("span", { class: "dot", style: "width:14px;height:14px;background:var(--muted)" }), "Mechanism size shows how many of the " + (runsCount || "N") + " AI runs named it." + profilePoolNote() + " Runs can share the same bias, so agreement is consistency between runs, not evidence.");
+    item(el("span", { class: "dot", style: "width:12px;height:12px;background:" + PALETTE[0] }), "Colour is the body system the runs assigned. Grey means mixed, other or unspecified. Grey squares are compound classes.");
+    item(el("span", { class: "flag-mark", style: "box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--flag)" }), "A light outer ring means the runs disagreed about the direction of the effect. Disagreement is kept, never averaged away.");
+    item(el("span", { class: "hollow-mark" }), "A hollow circle would mean an entry with no citations given. Citations are listed as given and are not verified here.");
     how.appendChild(guide);
     out.push(how);
 
@@ -1460,34 +1715,33 @@
     if (meta) {
       const dl = el("dl", { class: "kv" });
       const kv = (k, v) => { dl.appendChild(el("dt", { text: k })); dl.appendChild(el("dd", { text: v })); };
-      kv("Built", text(meta.generated_at));
-      kv("Ideas · symptoms · links", counts.ideas + " · " + counts.symptoms + " · " + edges.length);
-      kv("Sources", String(arr(meta.sources).length));
+      kv("Built", text(meta.generated_at || meta.generated_at_utc));
+      kv("Mechanisms · compound classes · symptoms · links", counts.ideas + " · " + counts.compounds + " · " + counts.symptoms + " · " + edges.length);
+      if (statusText) kv("Mechanism status as given", statusText);
+      kv("Runs disagreed on direction", plural(conflictCount, "mechanism"));
+      kv("Not linked to anything", bandList.length ? bandText().replace(/^No links · /, "") : "none");
       snap.appendChild(dl);
       if (runRegistry.length) {
         const pCounts = {};
         runRegistry.forEach(r => { const p = String(r && r.profile || "").trim(); if (p) pCounts[p] = (pCounts[p] || 0) + 1; });
         const pKeys = Object.keys(pCounts).sort();
-        const pMix = pKeys.length ? (pKeys.length === 1 ? "single OE profile (" + pKeys[0] + ")" : "pooled across OE profiles: " + pKeys.map(k => k + " " + pCounts[k]).join(" + ")) : "";
-        snap.appendChild(el("p", { class: "note", text: "Registered consultations (the agreement denominator is " + runsCount + (pMix ? " · " + pMix : "; profile mix not recorded in this build") + "):" }));
+        const pMix = pKeys.length ? (pKeys.length === 1 ? "one model profile (" + pKeys[0] + ")" : "model profiles " + pKeys.map(k => k + " " + pCounts[k]).join(" + ")) : "";
+        snap.appendChild(el("p", { class: "note", text: "The " + runsCount + " AI runs" + (pMix ? " · " + pMix : "") + ":" }));
         const ul = el("ul", { class: "run-list" });
         runRegistry.forEach(r => ul.appendChild(el("li", null, el("span", { text: shortRun(r.id), title: r.id }), el("span", { class: "muted", text: (r.profile ? String(r.profile) : "profile not supplied") + (r.completed_at ? " · " + r.completed_at : "") }))));
         snap.appendChild(ul);
       }
       if (runRegistry.length !== runsCount) snap.appendChild(el("p", { class: "warn", text: "Data check: the registry lists " + runRegistry.length + " runs but the denominator is " + runsCount + ". The supplied denominator is used." }));
-      if (arr(meta.diagnostics).length) snap.appendChild(el("p", { class: "warn", text: plural(meta.diagnostics.length, "builder diagnostic") + " recorded in build_report.json." }));
+      if (arr(meta.diagnostics).length) snap.appendChild(el("p", { class: "warn", text: plural(meta.diagnostics.length, "builder diagnostic") + " recorded." }));
       if (langNote) snap.appendChild(el("p", { class: "note", text: "Plain-language titles: " + langNote }));
     }
     out.push(snap);
 
     const view = section("View");
-    const seg = el("div", { class: "seg card", role: "group", "aria-label": "Colour theme", style: "box-shadow:none;display:inline-flex" });
-    ["dark", "light"].forEach(t => seg.appendChild(el("button", { type: "button", "aria-pressed": String(theme === t), text: t === "dark" ? "Dark" : "Light", onclick: () => setTheme(t, true) })));
-    view.appendChild(seg);
     const tech = el("input", { type: "checkbox", id: "techNames" });
     tech.checked = !plain;
     tech.addEventListener("change", () => { plain = !tech.checked; widthCache.clear(); renderResults(); schedule(); announce(plain ? "Plain-language titles." : "Technical titles."); });
-    view.appendChild(el("label", { class: "toggle", for: "techNames" }, tech, "Show technical titles on the map (the plain wording is a display aid; the panel always shows both)"));
+    view.appendChild(el("label", { class: "toggle", for: "techNames" }, tech, "Show technical titles on the map (the details always show both)"));
     const row = el("div", { class: "btn-row" });
     row.appendChild(el("button", { class: "btn", type: "button", text: "Open a graph JSON…", onclick: () => $("file").click() }));
     row.appendChild(el("button", { class: "btn", type: "button", text: "Reset layout", onclick: () => { if (!N) return; computeLayout(); fitAll(true); announce("Layout reset."); } }));
@@ -1497,7 +1751,7 @@
 
     const keys = section("Keyboard");
     const grid = el("div", { class: "keys" });
-    [["/", "search"], ["Esc", "step back: results, panel, selection, filters"], ["F", "fit everything"], ["+ / −", "zoom"], ["Arrows", "pan when the map has focus"]].forEach(([k, d]) => {
+    [["/", "search"], ["Esc", "step back: results, details, selection, filters"], ["F", "fit everything"], ["+ / −", "zoom"], ["Arrows", "pan when the map has focus"]].forEach(([k, d]) => {
       grid.appendChild(el("kbd", { text: k })); grid.appendChild(el("span", { text: d }));
     });
     keys.appendChild(grid);
@@ -1552,9 +1806,9 @@
   }
   canvas.addEventListener("pointerdown", e => {
     if (!N) return;
-    canvas.focus({ preventScroll: true });
+    canvas.focus({ preventScroll: true, focusVisible: false });
     hideResults();
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    pointers.set(e.pointerId, { x: (e.clientX - OX), y: (e.clientY - OY) });
     if (pointers.size === 2) {
       const pts = Array.from(pointers.values());
       pinch = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, z: cam.z, mx: (pts[0].x + pts[1].x) / 2, my: (pts[0].y + pts[1].y) / 2 };
@@ -1562,14 +1816,14 @@
     }
     if (e.button !== 0) return;
     tween = null;
-    const hit = hitTest(e.clientX, e.clientY);
-    drag = { id: e.pointerId, node: hit, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
+    const hit = hitTest((e.clientX - OX), (e.clientY - OY));
+    drag = { id: e.pointerId, node: hit, sx: (e.clientX - OX), sy: (e.clientY - OY), lx: (e.clientX - OX), ly: (e.clientY - OY), moved: false };
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     canvas.classList.add("grabbing");
     hideTooltip();
   });
   canvas.addEventListener("pointermove", e => {
-    pointer = { x: e.clientX, y: e.clientY };
+    pointer = { x: (e.clientX - OX), y: (e.clientY - OY) };
     if (pointers.has(e.pointerId)) pointers.set(e.pointerId, pointer);
     if (pinch && pointers.size >= 2) {
       const pts = Array.from(pointers.values());
@@ -1582,16 +1836,16 @@
       schedule(); return;
     }
     if (drag && drag.id === e.pointerId) {
-      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
+      if (!drag.moved && Math.hypot((e.clientX - OX) - drag.sx, (e.clientY - OY) - drag.sy) > 4) drag.moved = true;
       if (drag.moved) {
-        if (drag.node >= 0) { X[drag.node] = (e.clientX - cam.x) / cam.z; Y[drag.node] = (e.clientY - cam.y) / cam.z; }
-        else { cam.x += e.clientX - drag.lx; cam.y += e.clientY - drag.ly; autoFit = false; }
+        if (drag.node >= 0) { X[drag.node] = ((e.clientX - OX) - cam.x) / cam.z; Y[drag.node] = ((e.clientY - OY) - cam.y) / cam.z; }
+        else { cam.x += (e.clientX - OX) - drag.lx; cam.y += (e.clientY - OY) - drag.ly; autoFit = false; }
         schedule();
       }
-      drag.lx = e.clientX; drag.ly = e.clientY;
+      drag.lx = (e.clientX - OX); drag.ly = (e.clientY - OY);
       return;
     }
-    setHover(hitTest(e.clientX, e.clientY));
+    setHover(hitTest((e.clientX - OX), (e.clientY - OY)));
     updateTooltip();
   });
   function endPointer(e, cancelled) {
@@ -1616,9 +1870,9 @@
     e.preventDefault();
     if (!N) return;
     const mult = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
-    zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY * mult, -600, 600) * 0.0014));
+    zoomAt((e.clientX - OX), (e.clientY - OY), Math.exp(-clamp(e.deltaY * mult, -600, 600) * 0.0014));
   }, { passive: false });
-  canvas.addEventListener("dblclick", e => { if (N) zoomAt(e.clientX, e.clientY, 1.6); });
+  canvas.addEventListener("dblclick", e => { if (N) zoomAt((e.clientX - OX), (e.clientY - OY), 1.6); });
 
   // ------------------------------------------------------------ controls
   searchInput.addEventListener("input", runSearch);
@@ -1638,16 +1892,20 @@
     const next = k + (e.key === "ArrowDown" ? 1 : -1);
     if (next < 0) searchInput.focus(); else if (next < buttons.length) buttons[next].focus();
   });
-  $("searchClear").addEventListener("click", () => { clearSearch(); searchInput.focus(); });
   $("conflictOnly").addEventListener("click", () => { filters.conflict = !filters.conflict; applyFilters(); runSearch(); });
-  $("clearFilters").addEventListener("click", clearFilters);
+  $("clearFilters").addEventListener("click", () => { clearFilters(); $("filtersToggle").focus(); });
   $("fit").addEventListener("click", () => fitAll(true));
-  $("legendToggle").addEventListener("click", () => {
-    const open = legend.classList.toggle("collapsed") === false;
-    $("legendToggle").setAttribute("aria-expanded", String(open));
-    if (autoFit && N) fitAll(false);
+  // Filters: a popover under its button; a click outside or Escape closes it.
+  function setFiltersOpen(open) {
+    pop.hidden = !open;
+    $("filtersToggle").setAttribute("aria-expanded", String(open));
+  }
+  $("filtersToggle").addEventListener("click", () => setFiltersOpen(pop.hidden));
+  document.addEventListener("pointerdown", e => {
+    if (!pop.hidden && !$("filtWrap").contains(e.target)) setFiltersOpen(false);
   });
-  if (window.innerWidth <= 760) legend.classList.add("collapsed");
+  keyBtn.addEventListener("click", () => setKeyOpen(!document.body.classList.contains("key-open")));
+  $("keyClose").addEventListener("click", () => { setKeyOpen(false); keyBtn.focus(); });
   $("zoomIn").addEventListener("click", () => zoomAt(W / 2, H / 2, 1.3));
   $("zoomOut").addEventListener("click", () => zoomAt(W / 2, H / 2, 1 / 1.3));
   $("about").addEventListener("click", () => {
@@ -1682,10 +1940,12 @@
     });
   });
   function escapeStep() {
+    if (!pop.hidden) { setFiltersOpen(false); $("filtersToggle").focus(); return; }
     if (!results.hidden) { hideResults(); return; }
     if (document.activeElement === searchInput && searchInput.value) { clearSearch(); return; }
     if (selected >= 0) { clearSelection(); canvas.focus({ preventScroll: true }); return; }
     if (panelMode) { closePanel(); canvas.focus({ preventScroll: true }); return; }
+    if (document.body.classList.contains("key-open")) { setKeyOpen(false); keyBtn.focus(); return; }
     if (query.length) { clearSearch(); return; }
     if (filters.systems.size || filters.min > 1 || filters.conflict) { clearFilters(); announce("Filters cleared."); return; }
   }
@@ -1709,7 +1969,15 @@
   });
   const onMotion = e => { reducedMotion = e.matches; };
   if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotion); else motionQuery.addListener(onMotion);
-  window.addEventListener("resize", resize);
+  // The stage changes size with the window and with the toolbar.
+  if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(stage);
+  else window.addEventListener("resize", resize);
+  // Phone and desktop wrap labels to different widths: refit when the layout switches.
+  // The full placeholder does not fit the phone's search box.
+  const setPlaceholder = () => { searchInput.placeholder = narrowQuery.matches ? "Search the map" : "Search mechanisms and symptoms"; };
+  setPlaceholder();
+  const onNarrow = () => { setPlaceholder(); if (!narrowQuery.matches) setKeyOpen(false); if (autoFit && N) fitAll(false); schedule(); };
+  if (narrowQuery.addEventListener) narrowQuery.addEventListener("change", onNarrow); else narrowQuery.addListener(onNarrow);
   window.addEventListener("blur", () => { if (drag) { drag = null; canvas.classList.remove("grabbing"); } pointers.clear(); pinch = null; pointer = null; setHover(-1); hideTooltip(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
 
@@ -1725,7 +1993,7 @@
       showNotice("The embedded graph could not be read: " + err.message, "Open a graph JSON…", () => $("file").click());
     }
   } else {
-    showNotice("No graph is embedded in this file. Build one with build_graph.py or open a graph JSON.", "Open a graph JSON…", () => $("file").click());
+    showNotice("No graph is embedded in this file. Open a graph JSON.", "Open a graph JSON…", () => $("file").click());
   }
 })();
 </script>

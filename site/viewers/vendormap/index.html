@@ -4,249 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research-Chemical Vendor Map</title>
-<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
-<script>
-/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
-   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
-   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
-(() => {
-  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
-    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
-    'akathisia-mpr.html': 'mpr-theme' };
-  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
-  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const ok = t => t === 'light' || t === 'dark';
-  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
-  window.vaSetTheme = t => {
-    if (!ok(t)) return;
-    document.documentElement.dataset.theme = t;
-    try { localStorage.setItem('va-theme', t); } catch { }
-  };
-})();
-</script>
-<!-- va-theme:end -->
 <style>
+/* Colours come from the site's shared tokens (--pt-*, chrome.css); the viewer's own names point at them. */
 :root{
-  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
-  --chip:#22221c; --hover:rgba(255,255,255,.05);
-  --warn:#fab219; --crit:#f07070;
+  --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --ink2:#c9d1d9; --muted:#9da7b3; --line:#30363d;
+  --chip:#21262d; --hover:rgba(177,186,196,.08);
+  --vm-warn:#f0883e; --vm-crit:#f0883e;
+  --vm-chev:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239da7b3' stroke-width='1.5'/%3E%3C/svg%3E");
   color-scheme:dark;
 }
-:root[data-theme="light"]{
-  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
-  --chip:#f0f0ec; --hover:rgba(0,0,0,.04);
-  --warn:#9a6700; --crit:#c02626;
-  color-scheme:light;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-header{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
-.title{display:flex;align-items:baseline;gap:12px;min-width:0}
-h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
-.sub{color:var(--muted);font-size:12.5px}
-.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
-button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
-button:hover,select:hover,input:hover{border-color:var(--line)}
-:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
-#q{width:240px;cursor:text}
-#q::placeholder{color:var(--muted)}
-#vendWrap{position:relative}
-#vendPanel{position:absolute;top:36px;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:250px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
-#vendPanel.open{display:block}
-.vrow{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:13px}
-.vrow:hover{background:var(--hover)}
-.vrow input{height:auto;margin:0;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--pt-font);font-variant-numeric:tabular-nums;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body>.pt-head{flex:none}
+
+/* ---- toolbar, one row: search · Color by · Filters · (space) · stats · the notice, last ---- */
+.bar{flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;
+  border-bottom:1px solid var(--line);background:var(--bg)}
+.grow{flex:1 1 auto;min-width:0}
+.stats{color:var(--pt-text-2);font-size:12.5px;white-space:nowrap;margin-right:4px}
+.bar .pt-note{flex:none;white-space:nowrap}
+.lab,.pk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--pt-text-3);white-space:nowrap}
+.bar .lab{margin-left:8px}
+button,select,input[type="search"]{font:13px/1 var(--pt-font);color:var(--pt-text);background-color:var(--pt-panel-2);
+  border:1px solid var(--line);border-radius:var(--pt-radius);height:var(--pt-ctl);padding:0 12px;margin:0;cursor:pointer;white-space:nowrap}
+button:hover,select:hover,input[type="search"]:hover{border-color:var(--pt-line-2)}
+button[aria-pressed="true"],button[aria-expanded="true"]{background-color:var(--pt-accent-fill);border-color:var(--pt-accent)}
+:focus-visible{outline:2px solid var(--pt-accent);outline-offset:2px}
+select{-webkit-appearance:none;appearance:none;padding:0 30px 0 10px;background-image:var(--vm-chev);background-repeat:no-repeat;
+  background-position:right 11px center;background-size:10px 6px}
+select option{background:var(--pt-panel);color:var(--pt-text)}
+#q{width:240px;padding:0 10px;cursor:text}
+#q::placeholder{color:var(--pt-text-3)}
+#q::-webkit-search-cancel-button{filter:invert(.7)}
+/* segment groups: joined buttons, the pressed one in the accent */
+.seg{display:inline-flex}
+.seg button{border-radius:0;margin-left:-1px;padding:0 12px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button:hover,.seg button[aria-pressed="true"]{position:relative;z-index:1}
+/* Filters: a button and its pop-up (the header's Maps menu look) */
+.mw{position:relative;display:inline-flex}
+#fltBtn{display:inline-flex;align-items:center;gap:8px}
+#fltBtn::after{content:"";width:6px;height:6px;border:solid var(--pt-text-2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:30;display:none;width:288px;padding:14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6)}
+.pop.open{display:block}
+.pop .pk{margin:16px 0 6px}
+.pop .pk:first-child{margin-top:0}
+.pop select{width:100%}
+.pop .seg{display:flex}
+.pop .seg button{flex:1;min-width:0;padding:0 6px}
+.pcolor{display:none}
+.vrow{display:flex;gap:10px;align-items:center;min-height:32px;padding:0 8px;margin:0 -8px;border-radius:5px;cursor:pointer;font-size:13px}
+.vrow:hover{background:var(--pt-panel-2)}
+.vrow input{width:15px;height:15px;margin:0;cursor:pointer;accent-color:var(--pt-accent)}
 .vrow .nm{white-space:nowrap}
-.vrow .cnt{margin-left:auto;padding-left:12px;font-size:12px;color:var(--muted)}
-.vrow.off .nm{color:var(--muted)}
-#vendReset{display:block;width:100%;margin-top:4px;background:transparent;color:var(--muted);text-align:left;font-size:12px;height:28px;padding:0 8px}
-#vendReset:hover{color:var(--ink)}
-/* ---- export menu ("Export ▾"): mirrors the vendor menu's button + anchored-panel pattern; the panel's
-   entries are plain buttons. Palette variables only, so both themes and both UI densities are covered. ---- */
-#expWrap{position:relative}
-#expPanel{position:absolute;top:36px;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:200px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
-#expPanel.open{display:block}
-#expPanel button{display:block;width:100%;text-align:left;background:transparent;font-size:13px;height:30px;padding:0 10px;border-radius:7px}
-#expPanel button:hover{background:var(--hover)}
-/* HYPOTHESIS LANE line: the project's standing rule is a banner on every rendered artifact; here it is one
-   unobtrusive amber line that sits on its own wrapped row above the title inside the header */
-.hyp{flex:0 0 100%;font-size:11px;line-height:1.45;color:var(--warn);letter-spacing:.02em}
-:root[data-ui="large"] .hyp{font-size:12px}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 42vh}#side{border-left:none;border-top:1px solid var(--line)}}
-@media(max-width:700px){#hdrStats{display:none}#q{width:150px}}
-#cv{width:100%;height:100%;display:block;cursor:grab;min-width:0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vrow .cnt{margin-left:auto;padding-left:12px;font-size:12px;color:var(--pt-text-3)}
+.vrow.off .nm{color:var(--pt-text-3)}
+#vendAll{margin-top:6px;width:100%}
+
+/* ---- the map (full bleed) and the right sidebar (key, or the details of what is selected) ---- */
+.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
+.stage{position:relative;min-width:0;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #cv:active{cursor:grabbing}
-#side{position:relative;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 18px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.k{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:22px 0 6px}
-.k:first-child{margin-top:2px}
-h2{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;line-height:1.3;margin:0 32px 2px 0}
-.x{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;background:transparent;color:var(--muted);font-size:18px;line-height:1}
-.x:hover{background:var(--chip);color:var(--ink)}
+/* zoom: one joined stack at the canvas's bottom right */
+.zoom{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column}
+.zoom button{width:36px;height:32px;padding:0;border-radius:0;margin-top:-1px;display:grid;place-items:center;font-size:17px;line-height:1}
+.zoom button:first-child{border-radius:6px 6px 0 0;margin-top:0}
+.zoom button:last-child{border-radius:0 0 6px 6px;font-size:12.5px}
+.zoom button:hover{position:relative;z-index:1}
+#side{position:relative;border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px;font-size:13px;color:var(--ink2);scrollbar-width:thin}
+.k{font-size:11px;font-weight:400;color:var(--pt-text-3);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 6px}
+#side>.k:first-child,#side>.x:first-child+.k,#side>p:first-child+.k,#key .k:first-child{margin-top:0}
+h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.35;margin:2px 36px 2px 0;color:var(--ink)}
+.sub{color:var(--pt-text-2);font-size:13px}
+.x{position:absolute;top:10px;right:10px;width:32px;padding:0;display:grid;place-items:center;border-color:transparent;background-color:transparent;color:var(--pt-text-2);font-size:18px}
+.x:hover{background-color:var(--pt-panel-2);border-color:var(--line);color:var(--ink)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin:14px 0 0}
-.meta dt{color:var(--muted)}
-.meta dd{margin:0}
+.meta dt{color:var(--pt-text-2)}
+.meta dd{margin:0;color:var(--ink)}
 .lnk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border-bottom:1px solid transparent}
-.lnk:hover{border-bottom-color:currentColor}
-.mech{font-size:13.5px;line-height:1.6}
-.row{display:flex;gap:9px;align-items:flex-start;padding:4px 8px;margin:0 -8px;border-radius:7px;cursor:pointer;font-size:13px}
+.lnk:hover{border-bottom-color:var(--pt-accent)}
+.meta .lnk{align-items:flex-start}
+.meta .lnk .dia{margin-top:.48em}
+.meta .lnk .vh{margin-top:.14em}
+.mech{font-size:13px;line-height:1.6;color:var(--ink2)}
+.row{display:flex;gap:9px;align-items:flex-start;padding:4px 8px;margin:0 -8px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--ink)}
 .row:hover{background:var(--hover)}
 .row .nm{flex:1;min-width:0}
 .row .dot,.row .dia{margin-top:6px}
-.row .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.row .vh{margin-top:2px}
+.row .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pt-text-3);white-space:nowrap;margin-top:1px}
 .row .ic{width:12px;height:12px}
-.row.off{opacity:.45}
+.row.off{opacity:.5}
+/* family colour groups: a sub-heading over their families in the key */
+.grp{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--pt-text-2);margin:10px 0 2px}
+.grp .sw{width:10px;height:3px;border-radius:2px;flex:none}
 /* <mark> wraps occurrences of the current search term in names and text; .snip shows the context under a row */
-mark{background:rgba(250,178,25,.38);color:inherit;border-radius:2px;padding:0 1px}
-:root[data-theme="light"] mark{background:rgba(154,103,0,.25)}
-.snip{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+mark{background:rgba(88,166,255,.24);color:var(--pt-text);border-radius:2px;padding:0 1px}
+.snip{display:block;font-size:12px;color:var(--pt-text-3);margin-top:1px;line-height:1.4}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-.dot.lg{width:11px;height:11px}
-.dot.hub{width:13px;height:13px;margin:0 -2.5px}
-.dia{display:inline-block;width:7px;height:7px;background:var(--muted);transform:rotate(45deg);flex:none;margin:0 1px}
+/* a vendor: its letter in a disc, as its hub on the map (neutral, or in its colour while dots go by vendor) */
+.vh{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:var(--pt-panel-2);
+  box-shadow:inset 0 0 0 1.5px var(--pt-c8);font:600 9.5px/1 var(--pt-font);color:var(--pt-text)}
+.vh.c{box-shadow:none;color:var(--pt-bg)}
+.vh.lg{width:20px;height:20px;font-size:11px}
+.dia{display:inline-block;width:7px;height:7px;background:var(--pt-c8);transform:rotate(45deg);flex:none;margin:0 1px}
 h2 .dia{width:9px;height:9px}
 .al{display:inline-flex;align-items:center;gap:5px}
-.al.warn{color:var(--warn)}
-.al.crit{color:var(--crit)}
+.al.warn{color:var(--vm-warn)}
+.al.crit{color:var(--vm-crit)}
 .ic{width:13px;height:13px;flex:none}
-.key div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2);padding:2px 0}
-.note{font-size:12px;color:var(--muted);line-height:1.55;margin:18px 0 0}
-a.lnk{color:inherit;text-decoration:none;font-size:13px}
-/* ---- watchlist ("Not on the map"): a collapsed reference block at the end of the overview sidebar. Its rows have
-   no map nodes, so they stay plain text — no hover/selection wiring and no wiring into the map's node search. ---- */
-#wl{margin:20px 0 0;border-top:1px solid var(--line)}
-#wl summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:7px 0}
-#wl summary::-webkit-details-marker{display:none}
-#wl summary:hover{color:var(--ink)}
-#wl .wlTw{font-size:9px}
-#wl[open] .wlTw{transform:rotate(90deg)}
-#wl .wlBadge{margin-left:auto;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:0 7px;font-size:10.5px;line-height:16px;color:var(--ink2)}
-#wl .wlSub{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
-#wl .k{margin:15px 0 4px}
-.wlr{padding:5px 0}
-.wln{font-size:13px;line-height:1.45;color:var(--ink);font-weight:650}
-.wlRes{font-weight:400}
-.wlArr{color:var(--muted)}
-.wld{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px}
-.wlFix b{color:var(--warn);font-weight:600}
-.wlFix a.lnk{font-size:inherit;text-decoration:underline}
-/* pathway overlay (right-click a compound): fullscreen and see-through. The embedded page draws only the graph
-   block and its detail panel solid; everywhere else shows the dimmed map, and a click there returns to it */
-#pwOverlay{position:fixed;inset:0;z-index:50;background:rgba(6,6,4,.62)}
-:root[data-theme="light"] #pwOverlay{background:rgba(20,20,16,.38)}
+.key div{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);padding:2px 0}
+.key .dot,.key .dia{margin:0 4px}
+.note{font-size:12px;color:var(--pt-text-3);line-height:1.55;margin:16px 0 0}
+#key>summary{display:none}
+/* pathway overlay: switched off (openPathway returns at once); kept so the markup stays as it was */
+#pwOverlay{position:fixed;inset:0;z-index:50;background:rgba(1,4,9,.62)}
 #pwOverlay[hidden]{display:none}
 .pw-panel{width:100%;height:100%}
-/* the frame keeps the map's color-scheme (dark/light, matching the embedded page's): a mismatch makes browsers
-   paint the frame opaque */
 #pwFrame{display:block;width:100%;height:100%;border:0;background:transparent}
-/* ---- Large UI (the "Aa" button; off by default). Everything above is the original compact UI. Large = a wider
-   side panel with bigger text, and hovering a panel row highlights that vendor/family/compound on the map. ---- */
-#uiBtn{font-weight:600}
-#uiBtn.on{border-color:var(--ink2)}
-@media(min-width:861px){:root[data-ui="large"] .wrap{grid-template-columns:minmax(0,1fr) 384px}}
-:root[data-ui="large"] #side{padding:18px 22px 28px;font-size:14.5px;line-height:1.5}
-:root[data-ui="large"] .k{font-size:12px;margin-top:24px;margin-bottom:8px}
-:root[data-ui="large"] .k:first-child{margin-top:2px}
-:root[data-ui="large"] h2{gap:9px;font-size:18px;margin-bottom:4px}
-:root[data-ui="large"] .meta{gap:8px 18px;font-size:14.5px;margin-top:16px}
-:root[data-ui="large"] .mech{font-size:14.5px;line-height:1.65}
-:root[data-ui="large"] .row{gap:10px;padding:5px 8px;font-size:14.5px}
+/* ---- Larger text (Filters › Text size; off by default): bigger sidebar text, and hovering a sidebar row
+   highlights that vendor/family/compound on the map ---- */
+:root[data-ui="large"] #side{font-size:14.5px;line-height:1.5}
+:root[data-ui="large"] .k{font-size:12px;margin-top:22px;margin-bottom:8px}
+:root[data-ui="large"] h2{gap:9px;font-size:17px;margin-bottom:4px}
+:root[data-ui="large"] .sub,:root[data-ui="large"] .meta,:root[data-ui="large"] .mech,:root[data-ui="large"] .row{font-size:14.5px}
+:root[data-ui="large"] .meta{gap:8px 18px;margin-top:16px}
+:root[data-ui="large"] .mech{line-height:1.65}
+:root[data-ui="large"] .row{gap:10px;padding:5px 8px}
 :root[data-ui="large"] .row .dot,:root[data-ui="large"] .row .dia{margin-top:7.5px}
+:root[data-ui="large"] .row .vh{margin-top:3px}
 :root[data-ui="large"] .row .st{font-size:13px;margin-top:1.5px}
-:root[data-ui="large"] .row .ic{width:13px;height:13px}
+:root[data-ui="large"] .grp{font-size:13px}
 :root[data-ui="large"] .key div{font-size:14px;padding:3px 0}
-:root[data-ui="large"] .note{font-size:13px;line-height:1.6;margin-top:20px}
-:root[data-ui="large"] a.lnk{font-size:14.5px}
-:root[data-ui="large"] #side .dot:not(.lg):not(.hub){width:9px;height:9px}
-:root[data-ui="large"] #side .dia{width:8px;height:8px}
-:root[data-ui="large"] #side h2 .dia{width:9px;height:9px}
-/* watchlist ("Not on the map") at the larger density */
-:root[data-ui="large"] #wl summary{font-size:12px;gap:9px;padding:8px 0}
-:root[data-ui="large"] #wl .wlBadge{font-size:11.5px;line-height:18px;border-radius:10px;padding:0 8px}
-:root[data-ui="large"] #wl .wlSub{font-size:13px}
-:root[data-ui="large"] #wl .k{margin:17px 0 5px}
-:root[data-ui="large"] .wlr{padding:6px 0}
-:root[data-ui="large"] .wln{font-size:14.5px}
-:root[data-ui="large"] .wld{font-size:12.5px;line-height:1.5;margin-top:2px}
-/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
-.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
-:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
-.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
-.va-pages>nav.open{display:block}
-.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
-.va-pages a:hover{background:var(--hover)}
-.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
-.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
-.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
-.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
-/* va-pages:end */
+:root[data-ui="large"] .note{font-size:13px;line-height:1.6}
+
+/* ---- narrower screens ---- */
+@media(max-width:1100px){.stats{display:none}}
+@media(max-width:900px){#q{width:212px}}
+/* phone: search and Filters in the toolbar (Color by moves into Filters), the notice over the map's top left,
+   a Key button at the bottom left that opens the key; details open as a bottom sheet */
+@media(max-width:760px){
+  .bar{padding:8px 12px}
+  #q{flex:1 1 auto;width:auto;min-width:0}
+  .bar>.lab,.bar>.seg,.grow,.stats{display:none}
+  .bar .pt-note{position:absolute;left:12px;top:calc(100% + 8px);z-index:5;pointer-events:none}
+  .mw{position:static}
+  .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px);max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto}
+  .pcolor{display:block}
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  #side{position:absolute;left:0;right:0;bottom:0;max-height:58%;z-index:10;border-left:0;border-top:1px solid var(--line);
+    border-radius:12px 12px 0 0;background:var(--panel);box-shadow:0 -10px 28px rgba(1,4,9,.55)}
+  #side.empty{left:12px;right:auto;bottom:12px;max-width:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 8px 24px rgba(1,4,9,.5)}
+  #key>summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;list-style:none;cursor:pointer;
+    color:var(--ink);font-size:13px;background:var(--panel)}
+  #key>summary::-webkit-details-marker{display:none}
+  #key>summary::after{content:"";width:6px;height:6px;border:solid var(--pt-text-2);border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
+  #key[open]>summary::after{transform:translateY(-2px) rotate(225deg)}
+  #key>div{padding:4px 14px 12px;width:min(300px,calc(100vw - 24px))}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="hyp">HYPOTHESIS LANE · literature-derived mechanism map · not evidence, not treatment guidance</div>
-  <div class="title">
-    <h1>Research-Chemical Vendor Map</h1>
-    <span class="sub" id="hdrStats"></span>
+<div class="bar" id="bar">
+  <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search compounds or targets" aria-label="Search compounds, targets, vendors, families">
+  <span class="lab" id="colLab">Color by</span>
+  <div class="seg" role="group" aria-labelledby="colLab">
+    <button type="button" data-color="family" aria-pressed="true">Family</button>
+    <button type="button" data-color="vendor" aria-pressed="false">Vendor</button>
   </div>
-  <div class="tools">
-    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search compounds, targets, vendors, conditions" aria-label="Search">
-    <span id="vendWrap">
-      <button id="vendBtn">Vendors ▾</button>
-      <div id="vendPanel"></div>
-    </span>
-    <select id="typeSel" aria-label="Item type">
-      <option value="all">All items</option>
-      <option value="prod">Products only</option>
-      <option value="pipe">Pipeline only</option>
-      <option value="flag">Unverified only</option>
-    </select>
-    <select id="colorSel" aria-label="Color dots by">
-      <option value="family">Color: family</option>
-      <option value="vendor">Color: vendor</option>
-    </select>
-    <span id="expWrap">
-      <button id="expBtn" title="Download the current view (the items on the map right now) as CSV or JSON">Export ▾</button>
-      <div id="expPanel" aria-label="Export current view">
-        <button id="expCsvBtn">Export view (CSV)</button>
-        <button id="expJsonBtn">Export view (JSON)</button>
+  <span class="mw" id="fltWrap">
+    <button id="fltBtn" type="button" aria-expanded="false" aria-controls="fltPop">Filters</button>
+    <div id="fltPop" class="pop" role="group" aria-label="Filters">
+      <div class="pcolor">
+        <div class="pk" id="colLab2">Color by</div>
+        <div class="seg" role="group" aria-labelledby="colLab2">
+          <button type="button" data-color="family" aria-pressed="true">Family</button>
+          <button type="button" data-color="vendor" aria-pressed="false">Vendor</button>
+        </div>
       </div>
-    </span>
-    <button id="uiBtn" aria-pressed="false" aria-label="Large UI">Aa</button>
-    <button id="thmBtn" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
-    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
-         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
-    <div class="va-pages" id="pgWrap">
-      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
-      <nav id="pgPanel" aria-label="All pages">
-        <a href="/viewers/vendormap/">Vendor map</a>
-        <a href="/viewers/evidence/">Akathisia evidence records</a>
-        <a href="/">All viewers</a>
-      </nav>
+      <div class="pk" id="vendLab">Vendors</div>
+      <div id="vendList" role="group" aria-labelledby="vendLab"></div>
+      <div class="pk"><label for="typeSel">Show</label></div>
+      <select id="typeSel">
+        <option value="all">All items</option>
+        <option value="prod">Products only</option>
+        <option value="pipe">Pipeline only</option>
+        <option value="flag">Unverified only</option>
+      </select>
+      <div class="pk" id="uiLab">Text size</div>
+      <div class="seg" role="group" aria-labelledby="uiLab">
+        <button type="button" data-ui="compact" aria-pressed="true">Normal</button>
+        <button type="button" data-ui="large" aria-pressed="false">Large</button>
+      </div>
+      <div class="pk" id="expLab">Export the items shown</div>
+      <div class="seg" role="group" aria-labelledby="expLab">
+        <button id="expCsvBtn" type="button">CSV</button>
+        <button id="expJsonBtn" type="button">JSON</button>
+      </div>
     </div>
-    <script>
-    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
-    (() => {
-      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
-      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
-      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
-      const set = open => {
-        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
-        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
-        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
-      };
-      b.addEventListener('click', () => set(!p.classList.contains('open')));
-      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
-      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
-      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
-    })();
-    </script>
-    <!-- va-pages:end -->
-  </div>
-</header>
+  </span>
+  <span class="grow"></span>
+  <span class="stats" id="hdrStats"></span>
+  <span class="pt-note" title="Literature-derived mechanism map. Not evidence, not treatment guidance.">Hypothesis · not medical advice</span>
+</div>
 <div class="wrap">
-  <canvas id="cv"></canvas>
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="Vendor map: compounds placed on mechanism families"></canvas>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zOut" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button id="zFit" type="button" aria-label="Fit the map to the screen" title="Fit the map to the screen">Fit</button>
+    </div>
+  </div>
   <div id="side"></div>
 </div>
 <div id="pwOverlay" hidden role="dialog" aria-modal="true" aria-label="Pathway graph (Esc or click outside to return to the map)">
@@ -258,20 +232,19 @@ a.lnk{color:inherit;text-decoration:none;font-size:13px}
 <script>
 'use strict';
 /* ============================= DATA ============================= */
-/* vendor colors {d: dark theme, l: light theme}: every pair of the five stays distinct for normal and
-   color-blind (CVD) vision in both themes. A new vendor needs a color re-checked against all five. */
+/* vendor colors: one of the site's eight category hues each (a CSS token, read in readTheme) */
 const VENDORS=[
- {id:'oc',n:'Vendor A',c:{d:'#d95926',l:'#eb6834'},
+ {id:'oc',n:'Vendor A',c:'--pt-k5',
   desc:'Research-chemical store; name withheld.'},
- {id:'ec',n:'Vendor B',c:{d:'#3987e5',l:'#2a78d6'},
+ {id:'ec',n:'Vendor B',c:'--pt-k7',
   desc:'Research-chemical store; name withheld.'},
- {id:'tg',n:'Vendor C',c:{d:'#199e70',l:'#1baf7a'},
+ {id:'tg',n:'Vendor C',c:'--pt-k1',
   desc:'Research-chemical store; name withheld.'},
- {id:'pa',n:'Vendor D',c:{d:'#c01085',l:'#a82571'},
+ {id:'pa',n:'Vendor D',c:'--pt-k4',
   desc:'Research-chemical store; name withheld.'},
- {id:'bp',n:'Vendor E',c:{d:'#733ad4',l:'#6327b5'},
+ {id:'bp',n:'Vendor E',c:'--pt-k3',
   desc:'Research-chemical store; name withheld.'},
- {id:'pg',n:'Vendor F',c:{d:'#0e8f8f',l:'#0c7d7d'},
+ {id:'pg',n:'Vendor F',c:'--pt-k2',
   desc:'Research-chemical store; name withheld.'}
 ];
 /* n: full family name (sidebar) · s: short label drawn on the map */
@@ -295,7 +268,6 @@ const CATS=[
  {id:'regen',n:'Regeneration & tissue repair', s:'Regeneration',    d:'BPC-157, TB-500/thymosin-β4, GHK-Cu — angiogenesis, actin remodeling, collagen gene-expression wound-healing.'},
  {id:'mcr',  n:'Melanocortin system', s:'Melanocortin',             d:'MC1R/MC3R/MC4R agonists — pigmentation, appetite and sexual-arousal circuits (melanotans, bremelanotide).'}
 ];
-const PAL=['#E8A155','#E15D5D','#A97FD1','#5D9CE6','#45B5A0','#D9C24C','#62B57E','#C68B59','#8A8FD8','#9DB55C','#C05B7E','#55B8D0','#B9A07E','#7BC4CF','#D97FA8','#88B04B','#8FBC94','#C77FD0'];
 const ST={approved:'approved',clinical:'clinical',preclinical:'preclinical',tool:'research tool',natural:'natural / endogenous',supplement:'supplement-grade',withdrawn:'withdrawn / toxic',vendor:'vendor-only / unverified'};
 /* the only statuses that get color (always with an icon); everything else is plain text */
 const ALERT={withdrawn:'crit',vendor:'warn'};
@@ -559,17 +531,28 @@ const P=[
 const WATCHLIST=[];
 /* ========================= END DATA ========================= */
 
+/* colour groups (display only): the site gives categories eight hues, so the 18 families share five, one per
+   group, and the families of a group sit side by side around the ring */
+const GROUPS=[
+ {id:'mono', n:'Monoamines & arousal',      c:'--pt-k5', f:['dopa','sero','arou']},
+ {id:'amino',n:'Glutamate & GABA',          c:'--pt-k1', f:['gaba','glut']},
+ {id:'meta', n:'Energy, metabolism & aging',c:'--pt-k2', f:['mito','prot','nucr','incr']},
+ {id:'grow', n:'Growth, repair & immune',   c:'--pt-k6', f:['endo','troph','regen','hair','imm']},
+ {id:'pept', n:'Peptide & lipid signaling', c:'--pt-k3', f:['pep','opio','ecb','mcr']}
+];
 const byId={},catNode={},CATN={},VEND={};
-CATS.forEach((c,i)=>{c.col=PAL[i%PAL.length];CATN[c.id]=c});
+CATS.forEach(c=>{c.g=GROUPS.find(g=>g.f.includes(c.id))||GROUPS[0];CATN[c.id]=c});
 VENDORS.forEach(v=>VEND[v.id]=v);
+/* ring order: group by group; a family missing from GROUPS goes last */
+const RING_ORDER=GROUPS.flatMap(g=>g.f).filter(id=>CATN[id]).concat(CATS.map(c=>c.id).filter(id=>!GROUPS.some(g=>g.f.includes(id))));
 /* map labels drop a trailing parenthetical ("NRH (dihydronicotinamide riboside)" → "NRH"); the card keeps the full name */
 const short=s=>String(s).replace(/\s+\([^()]*\)$/,'');
 
 /* build nodes */
 const RING=560;
 const nodes=[],edges=[];
-CATS.forEach((c,i)=>{
-  const a=-Math.PI/2+i*2*Math.PI/CATS.length;
+CATS.forEach(c=>{
+  const a=-Math.PI/2+RING_ORDER.indexOf(c.id)*2*Math.PI/CATS.length;
   const nd={id:'c_'+c.id,k:'cat',n:c.n,lb:c.s||c.n,d:c.d,cid:c.id,r:16,ang:a,x:Math.cos(a)*RING,y:Math.sin(a)*RING,ax:Math.cos(a)*RING,ay:Math.sin(a)*RING,vx:0,vy:0,hidden:false};
   nodes.push(nd);catNode[c.id]=nd;
 });
@@ -591,17 +574,23 @@ nodes.forEach(nd=>{nd.nb=new Set();nd.hay=(nd.n+' '+(nd.d||'')).toLowerCase()});
 edges.forEach(e=>{e.a.nb.add(e.b);e.b.nb.add(e.a)});
 
 /* ========================= THEME ========================= */
+/* every canvas colour and the canvas font come from the site's CSS tokens (chrome.css) */
 let T={v:{},f:{}};
-/* light theme: family colors a step deeper so the points hold up on the pale background */
-const deepen=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
+let F_VEN,F_CAT,F_PROD,F_FOCUS;
 function readTheme(){
+  /* the viewer's own variables (its <style>) stand in if the shared tokens are missing */
   const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();
-  const dark=document.documentElement.dataset.theme!=='light';
-  T={bg:g('--bg'),ink:g('--ink'),ink2:g('--ink2'),muted:g('--muted'),warn:g('--warn'),dark,v:{},f:{}};
-  VENDORS.forEach(v=>T.v[v.id]=dark?v.c.d:v.c.l);
-  CATS.forEach(c=>T.f[c.id]=dark?c.col:deepen(c.col,0.25));
+  T={bg:g('--pt-bg')||g('--bg'),line2:g('--pt-line-2')||g('--line'),ink:g('--pt-text')||g('--ink'),ink2:g('--ink2'),
+    grey:g('--pt-c8')||g('--muted'),accent:g('--pt-accent')||g('--ink'),raised:g('--pt-panel-2')||g('--chip'),v:{},f:{}};
+  VENDORS.forEach(v=>T.v[v.id]=g(v.c)||T.grey);
+  CATS.forEach(c=>T.f[c.id]=g(c.g.c)||T.grey);
+  const font=' '+(g('--pt-font')||'system-ui,sans-serif');
+  F_VEN='600 13px'+font;F_CAT='600 12px'+font;F_PROD='12px'+font;F_FOCUS='600 13px'+font;
 }
-const vcol=id=>T.v[id],fcol=cid=>T.f[cid];
+readTheme();
+/* hues go to whichever the dots are colored by: vendors are neutral gray while coloring by family, and
+   families are neutral gray while coloring by vendor, so no hue means two things at once */
+const vcol=id=>colorBy==='vendor'?T.v[id]:T.grey,fcol=cid=>T.f[cid];
 /* one color per vendor currently on the map */
 const vcols=nd=>nd.v.filter(id=>visibleV[id]).map(vcol);
 /* what a compound's dot shows: its primary family's color, or its vendors' colors */
@@ -650,7 +639,10 @@ function resize(){
   invalidate();
 }
 let autoFit=true;   /* keep the whole map in view on window resizes until the user pans or zooms */
-window.addEventListener('resize',()=>{resize();if(autoFit)fitView();draw()});
+/* the canvas changes size with the window and with the toolbar (Filters opening on a phone) */
+const onResize=()=>{resize();if(autoFit)fitView();draw()};
+if(window.ResizeObserver){let rw=0,rh=0;new ResizeObserver(es=>{const r=es[0].contentRect;if(r.width!==rw||r.height!==rh){rw=r.width;rh=r.height;onResize()}}).observe(cv)}
+else window.addEventListener('resize',onResize);
 
 /* ========================= PHYSICS ========================= */
 /* "settled" counts consecutive steps in which the points barely moved. It measures real displacement, not
@@ -696,31 +688,57 @@ function w2s(x,y){return[(x-view.x)*view.z+CXP(),(y-view.y)*view.z+CYP()]}
 /* the farthest zoom-out (fit, wheel and pinch): low enough that the whole map fits a phone-width canvas */
 const MIN_Z=0.15;
 
+/* fit: the largest zoom at which every point and every vendor and family label sits inside the canvas with
+   padding (labels keep their screen size, so this is searched, not computed), centred on what is shown */
 function fitView(){
-  let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
-  for(const nd of nodes){if(nd.hidden)continue;
-    minx=Math.min(minx,nd.x-nd.r);miny=Math.min(miny,nd.y-nd.r);
-    maxx=Math.max(maxx,nd.x+nd.r);maxy=Math.max(maxy,nd.y+nd.r);
-  }
-  /* leave screen room for the family labels around the rim */
-  const padX=Math.min(150,W/DPR*0.2),padY=34;
-  const w=Math.max(1,maxx-minx),h=Math.max(1,maxy-miny);
-  view.z=Math.max(MIN_Z,Math.min(3.5,Math.min((W/DPR-2*padX)/w,(H/DPR-2*padY)/h)));
-  view.x=(minx+maxx)/2;view.y=(miny+maxy)/2;
+  const vis=nodes.filter(nd=>!nd.hidden);
+  if(!vis.length){invalidate();return}
+  const Wc=W/DPR,Hc=H/DPR,pad=Wc<600?8:20,ins=overlayInsets(),pT=pad+ins.t,pB=pad+ins.b;
+  const ext=z=>{
+    view.z=z;view.x=0;view.y=0;
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    const add=b=>{x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])};
+    for(const nd of vis){
+      const[sx,sy]=w2s(nd.x,nd.y),r=sr(nd)+2;add([sx-r,sy-r,sx+r,sy+r]);
+      if(nd.k==='cat')add(labelBox(nd,nd.lb,F_CAT,LH_CAT,rimPos(nd)));
+      else if(nd.k==='ven'&&!hubLetters())add(labelBox(nd,nd.lb,F_VEN,LH_VEN,venSpots(nd)[0]));
+    }
+    return[x0,y0,x1,y1];
+  };
+  let lo=MIN_Z,hi=3.5;
+  for(let i=0;i<22;i++){const m=(lo+hi)/2,b=ext(m);if(b[2]-b[0]<=Wc-2*pad&&b[3]-b[1]<=Hc-pT-pB)lo=m;else hi=m}
+  const b=ext(lo);
+  view.x=((b[0]+b[2])/2-CXP())/lo;view.y=((b[1]+b[3])/2-(pT+Hc-pB)/2)/lo;
   invalidate();
 }
-function centerOn(nd){view.x=nd.x;view.y=nd.y;if(view.z<1.25)view.z=1.25;autoFit=false;invalidate()}
+/* on a phone the notice sits over the map's top and the Key button at its bottom; the fit keeps clear of them */
+const PHONE=matchMedia('(max-width:760px)');
+function overlayInsets(){
+  if(!PHONE.matches)return{t:0,b:0};
+  const c=cv.getBoundingClientRect(),n=document.querySelector('.bar .pt-note').getBoundingClientRect();
+  return{t:Math.max(0,n.bottom-c.top),b:40};
+}
+/* the canvas height left visible above a phone's details sheet */
+function sheetTop(){
+  const Hc=H/DPR;
+  if(!PHONE.matches||side.classList.contains('empty'))return Hc;
+  return Math.max(60,Math.min(Hc,side.getBoundingClientRect().top-cv.getBoundingClientRect().top));
+}
+function centerOn(nd){view.x=nd.x;if(view.z<1.25)view.z=1.25;view.y=nd.y+(H/DPR-sheetTop())/(2*view.z);autoFit=false;invalidate()}
+/* zoom about the canvas centre (the + and − buttons) */
+function zoomBy(f){view.z=Math.min(4,Math.max(MIN_Z,view.z*f));autoFit=false;invalidate()}
 
 /* ========================= RENDER ========================= */
 const TAU=Math.PI*2;
-const FONT=' ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
-const F_VEN='600 13.5px'+FONT,F_CAT='600 11.5px'+FONT,F_PROD='11px'+FONT,F_FOCUS='600 12px'+FONT;
 const PZ=1.1;          /* zoom at which compounds get labels (where they fit) */
 const labelHits=[];    /* screen-space label boxes from the last frame, so labels are clickable */
 /* on-screen radius [min, max] in px: compounds grow with zoom only up to a cap (zooming in spreads them apart
-   instead of inflating them); vendor hubs never shrink below a readable size */
-const SIZE={prod:[0,7],ven:[14,22],cat:[10,16]};
-const sr=nd=>{const[lo,hi]=SIZE[nd.k];return Math.max(lo,Math.min(nd.r*view.z,hi))};
+   instead of inflating them); vendor hubs never shrink below a readable size. A phone-width canvas gets smaller
+   hubs and a floor for compounds, so the fitted map still shows its points. */
+const SIZE={prod:[0,7],ven:[14,22],cat:[10,16]},SIZE_NARROW={prod:[1.8,7],ven:[10,22],cat:[8,16]};
+const sr=nd=>{const[lo,hi]=(W/DPR<600?SIZE_NARROW:SIZE)[nd.k];return Math.max(lo,Math.min(nd.r*view.z,hi))};
+/* label line heights; a label longer than WRAP characters wraps (to two lines for every name in the data) */
+const LH_VEN=16,LH_CAT=15,LH_PROD=15,WRAP=24;
 
 function draw(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -729,17 +747,17 @@ function draw(){
   const z=view.z;
   const em=hovered||(sideHover&&!sideHover.hidden?sideHover:null)||(selected&&!selected.hidden?selected:null);
 
-  /* links: at rest, every compound→family link in that family's color (neutral when coloring by vendor);
-     while hovering/selecting, only the focused node's links, drawn stronger — vendor rays in the vendor's color */
+  /* links: at rest, every compound→family link as one thin gray line; while hovering/selecting, only the
+     focused node's links, drawn stronger in the color the dots are colored by (gray for the other kind) */
   const fam=colorBy==='family';
   if(!em){
-    ctx.lineWidth=1.2/z;
-    ctx.globalAlpha=fam?(T.dark?0.32:0.42):(T.dark?0.18:0.24);
+    ctx.lineWidth=1/z;ctx.strokeStyle=T.grey;ctx.globalAlpha=0.24;
+    ctx.beginPath();
     for(const e of edges){
       if(e.k!=='cat'||e.a.hidden||e.b.hidden||(searchQ&&!(mapMatch(e.a)&&mapMatch(e.b))))continue;
-      ctx.strokeStyle=fam?fcol(e.b.cid):T.ink;
-      ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);ctx.stroke();
+      ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);
     }
+    ctx.stroke();
   }else{
     const one=em.k==='prod';   /* a single compound's few links can be bolder than a hub's many */
     for(const e of edges){
@@ -748,10 +766,10 @@ function draw(){
       if(e.k==='ven'){
         const mx=(e.a.x+e.b.x)/2+(e.a.y-e.b.y)*0.06,my=(e.a.y+e.b.y)/2+(e.b.x-e.a.x)*0.06;
         ctx.quadraticCurveTo(mx,my,e.b.x,e.b.y);
-        ctx.strokeStyle=vcol(e.b.vendor);ctx.globalAlpha=one?0.95:0.65;
+        ctx.strokeStyle=fam?T.grey:vcol(e.b.vendor);ctx.globalAlpha=one?0.9:0.6;
       }else{
         ctx.lineTo(e.b.x,e.b.y);
-        ctx.strokeStyle=fam?fcol(e.b.cid):T.ink;ctx.globalAlpha=one?0.95:0.75;
+        ctx.strokeStyle=fam?fcol(e.b.cid):T.grey;ctx.globalAlpha=one?0.9:0.7;
       }
       ctx.lineWidth=(one?2:1.5)/z;ctx.stroke();
     }
@@ -765,20 +783,24 @@ function draw(){
     ctx.globalAlpha=a;
     const R=sr(nd)/z;
     if(nd.k==='cat'){
-      /* surface halo, fill, then an ink outline so the family marker reads apart from its same-colored dots */
+      /* surface halo, fill, then a light outline so the family marker reads apart from its same-colored dots */
       ctx.fillStyle=T.bg;diamond(nd.x,nd.y,R+2.5/z);ctx.fill();
-      ctx.fillStyle=colorBy==='family'?fcol(nd.cid):T.muted;diamond(nd.x,nd.y,R);ctx.fill();
+      ctx.fillStyle=fam?fcol(nd.cid):T.grey;diamond(nd.x,nd.y,R);ctx.fill();
       ctx.strokeStyle=T.ink;ctx.lineWidth=1.3/z;ctx.globalAlpha=a*0.6;ctx.stroke();
     }else if(nd.k==='ven'){
-      disc(nd.x,nd.y,R+2/z,T.bg);disc(nd.x,nd.y,R,vcol(nd.vendor));
+      /* a vendor hub: filled with its color while coloring by vendor, otherwise a raised disc with a grey ring;
+         its letter goes inside (drawLabels) */
+      disc(nd.x,nd.y,R+2/z,T.bg);
+      if(!fam)disc(nd.x,nd.y,R,vcol(nd.vendor));
+      else{disc(nd.x,nd.y,R,T.raised);ctx.strokeStyle=T.grey;ctx.lineWidth=1.5/z;ctx.beginPath();ctx.arc(nd.x,nd.y,R-0.75/z,0,TAU);ctx.stroke()}
     }else drawCompound(nd,R);
-    /* search hit: an amber dashed ring on every compound whose name or mechanism text contains the query */
+    /* search hit: a dashed ring on every compound whose name or mechanism text contains the query */
     if(searchQ&&nd.k==='prod'&&match(nd)){
-      ctx.globalAlpha=1;ctx.strokeStyle=T.warn;ctx.lineWidth=1.5/z;ctx.setLineDash([3/z,2.5/z]);
+      ctx.globalAlpha=1;ctx.strokeStyle=T.ink;ctx.lineWidth=1.5/z;ctx.setLineDash([3/z,2.5/z]);
       ctx.beginPath();ctx.arc(nd.x,nd.y,R+3.5/z,0,TAU);ctx.stroke();ctx.setLineDash([]);
     }
     if(nd===em||nd===selected){
-      ctx.globalAlpha=1;ctx.strokeStyle=T.ink;ctx.lineWidth=1.5/z;
+      ctx.globalAlpha=1;ctx.strokeStyle=T.accent;ctx.lineWidth=2/z;
       ctx.beginPath();ctx.arc(nd.x,nd.y,R+4/z,0,TAU);ctx.stroke();
     }
   }
@@ -796,7 +818,7 @@ function drawCompound(nd,R){
   const z=view.z,cols=dotCols(nd),n=Math.max(1,cols.length);
   disc(nd.x,nd.y,R+1.5/z,T.bg);   /* surface ring keeps touching points apart */
   for(let i=0;i<n;i++){
-    const c=cols[i]||T.muted,a0=-Math.PI/2+i*TAU/n,a1=a0+TAU/n;
+    const c=cols[i]||T.grey,a0=-Math.PI/2+i*TAU/n,a1=a0+TAU/n;
     ctx.beginPath();
     if(nd.fl){
       ctx.strokeStyle=c;ctx.lineWidth=2/z;ctx.arc(nd.x,nd.y,R-1/z,a0,a1);ctx.stroke();
@@ -815,7 +837,7 @@ function drawLabels(em){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.lineJoin='round';ctx.textBaseline='top';
   labelHits.length=0;
-  const placed=[],dots=[],seen=new Set(),order=[];
+  const placed=overlayBoxes(),dots=[],seen=new Set(),order=[];
   for(const nd of nodes){
     if(nd.hidden||(em&&nd!==em&&!em.nb.has(nd))||(searchQ&&!match(nd)&&!prodLink(nd,em)))continue;
     const[sx,sy]=w2s(nd.x,nd.y),rr=sr(nd)+1;
@@ -824,27 +846,48 @@ function drawLabels(em){
   const add=nd=>{if(nd&&!nd.hidden&&!seen.has(nd)){seen.add(nd);order.push(nd)}};
   add(em);add(selected);
   for(const nd of nodes)if(nd.k==='ven')add(nd);
-  for(const nd of nodes)if(nd.k==='cat')add(nd);
+  /* families largest first: where labels must give way (a phone), the small families' labels go */
+  nodes.filter(nd=>nd.k==='cat').sort((a,b)=>b.nb.size-a.nb.size).forEach(add);
   for(const nd of nodes)if(nd.k==='prod'&&wantsLabel(nd,em))add(nd);
   for(const nd of order){
     const focus=nd===em||nd===selected;
     const on=focus||prodLink(nd,em)||((!em||em.nb.has(nd))&&(!searchQ||match(nd)));
     const txt=focus?nd.n:nd.lb;
     if(nd.k==='cat'){
-      placeLabel(nd,txt,F_CAT,focus?T.ink:T.ink2,on?1:0.3,[rimPos(nd)],14,placed,null,focus);
+      placeLabel(nd,txt,F_CAT,focus?T.ink:T.ink2,on?1:0.3,rimSpots(nd),LH_CAT,placed,null,focus);
+    }else if(nd.k==='ven'){
+      /* the vendor's letter inside its hub; a phone-width canvas shows the name beside it only while focused */
+      const[sx,sy]=w2s(nd.x,nd.y),r=sr(nd),b=[sx-r,sy-r,sx+r,sy+r];
+      ctx.font=F_VEN;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=on?1:0.3;
+      ctx.fillStyle=colorBy==='vendor'?T.bg:T.ink;ctx.fillText(nd.lb.split(' ').pop(),sx,sy+0.5);ctx.textBaseline='top';
+      placed.push(b);labelHits.push({nd,b});
+      if(hubLetters()&&!focus)continue;
+      placeLabel(nd,txt,F_VEN,T.ink,on?1:0.3,venSpots(nd),LH_VEN,placed,null,focus);
     }else{
       const[sx,sy]=w2s(nd.x,nd.y),rr=sr(nd);
-      if(nd.k==='ven'){
-        /* vendor labels sit on the hub's outer side (away from the center), so neighboring hubs' labels spread apart */
-        const a=Math.atan2(nd.ay,nd.ax),ux=Math.cos(a),uy=Math.sin(a),g=rr+7;
-        const out=Math.abs(ux)>0.5?[sx+Math.sign(ux)*g,sy,ux>0?'left':'right','middle']:[sx,sy+Math.sign(uy)*g,'center',uy>0?'top':'bottom'];
-        placeLabel(nd,txt,F_VEN,T.ink,on?1:0.3,[out,[sx,sy+g,'center','top'],[sx,sy-g,'center','bottom']],16,placed,null,focus);
-      }else placeLabel(nd,txt,focus?F_FOCUS:F_PROD,T.ink,focus?1:0.85,
+      placeLabel(nd,txt,focus?F_FOCUS:F_PROD,focus?T.ink:T.ink2,1,
         [[sx+rr+5,sy,'left','middle'],[sx,sy+rr+4,'center','top'],[sx-rr-5,sy,'right','middle'],[sx,sy-rr-4,'center','bottom']],
-        13,placed,dots,focus);
+        LH_PROD,placed,dots,focus);
     }
   }
   ctx.globalAlpha=1;
+}
+/* the controls over the canvas (zoom stack; on a phone the notice and the Key button): labels keep off them */
+const ZOOM=document.querySelector('.zoom'),NOTE=document.querySelector('.bar .pt-note');
+function overlayBoxes(){
+  const c=cv.getBoundingClientRect(),out=[];
+  for(const el of [ZOOM,PHONE.matches?NOTE:null,PHONE.matches&&side.classList.contains('empty')?side:null]){
+    if(!el)continue;const r=el.getBoundingClientRect();
+    if(r.width&&r.bottom>c.top)out.push([r.left-c.left-4,r.top-c.top-4,r.right-c.left+4,r.bottom-c.top+4]);
+  }
+  return out;
+}
+/* vendor labels sit on the hub's outer side (away from the center), so neighboring hubs' labels spread apart */
+function venSpots(nd){
+  const[sx,sy]=w2s(nd.x,nd.y),g=sr(nd)+7;
+  const a=Math.atan2(nd.ay,nd.ax),ux=Math.cos(a),uy=Math.sin(a);
+  const out=Math.abs(ux)>0.5?[sx+Math.sign(ux)*g,sy,ux>0?'left':'right','middle']:[sx,sy+Math.sign(uy)*g,'center',uy>0?'top':'bottom'];
+  return[out,[sx,sy+g,'center','top'],[sx,sy-g,'center','bottom']];
 }
 function wantsLabel(nd,em){
   if(searchQ&&!match(nd)&&!prodLink(nd,em))return false;
@@ -853,11 +896,18 @@ function wantsLabel(nd,em){
 }
 /* family labels sit just outside their own cluster, along the ring's radius */
 function rimPos(cn){
-  const ux=Math.cos(cn.ang),uy=Math.sin(cn.ang);
-  let ext=RING+sr(cn)/view.z;
+  const L=Math.hypot(cn.ax,cn.ay)||1,ux=cn.ax/L,uy=cn.ay/L;
+  let ext=L+sr(cn)/view.z;
   for(const m of cn.nb){if(m.hidden||m.k!=='prod')continue;const d=m.x*ux+m.y*uy+sr(m)/view.z;if(d>ext)ext=d}
   const[x,y]=w2s(ux*ext,uy*ext);
-  return[x+ux*6,y+uy*6,ux>0.3?'left':ux<-0.3?'right':'center',uy>0.3?'top':uy<-0.3?'bottom':'middle'];
+  return[x+ux*6,y+uy*6,ux>0.15?'left':ux<-0.15?'right':'center',uy>0.3?'top':uy<-0.3?'bottom':'middle'];
+}
+/* where a family label may go when its rim spot is taken: further out along the same radius (a label moved
+   sideways would sit beside the wrong cluster) */
+function rimSpots(cn){
+  const r=rimPos(cn),L=Math.hypot(cn.ax,cn.ay)||1,ux=cn.ax/L,uy=cn.ay/L;
+  const mv=(dx,dy)=>[r[0]+dx,r[1]+dy,r[2],r[3]];
+  return[r,mv(ux*14,uy*14),mv(ux*28,uy*28)];
 }
 const wrapCache=new Map();
 function wrapText(font,txt,cap){
@@ -873,20 +923,34 @@ function wrapText(font,txt,cap){
   wrapCache.set(key,r);return r;
 }
 const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-/* spots: candidate [x, y, align, baseline]; the first free one wins. A focused label is always drawn. */
+/* the width a label wraps at: a long name takes two lines; on a phone-width canvas family labels may take two
+   as well, which keeps the fitted map larger */
+const labelCap=(nd,txt)=>nd.k==='cat'&&W/DPR<600?84:String(txt).length>WRAP?172:1e4;
+const hubLetters=()=>W/DPR<600;
+/* the screen box of a label at spot [x, y, align, baseline] */
+function labelBox(nd,txt,font,lh,[x,y,al,bl]){
+  const{lines,w}=wrapText(font,txt,labelCap(nd,txt)),h=lines.length*lh;
+  const x0=al==='left'?x:al==='right'?x-w:x-w/2,y0=bl==='top'?y:bl==='bottom'?y-h:y-h/2;
+  return[x0-2,y0-1,x0+w+2,y0+h+1];
+}
+/* spots: candidate [x, y, align, baseline]; each is first moved inside the canvas edges, then the first free one
+   wins. A focused label is always drawn. */
 function placeLabel(nd,txt,font,color,alpha,spots,lh,placed,dots,force){
-  const{lines,w}=wrapText(font,txt,nd.k==='prod'?130:180);
-  const h=lines.length*lh;
-  const box=([x,y,al,bl])=>{
-    const x0=al==='left'?x:al==='right'?x-w:x-w/2,y0=bl==='top'?y:bl==='bottom'?y-h:y-h/2;
-    return[x0-2,y0-1,x0+w+2,y0+h+1];
+  const{lines}=wrapText(font,txt,labelCap(nd,txt));
+  const Wc=W/DPR,Hc=H/DPR,M=4;
+  /* only a point that is on the canvas pulls its label in from the edge */
+  const[nx,ny]=w2s(nd.x,nd.y),onCanvas=nx>=0&&nx<=Wc&&ny>=0&&ny<=Hc;
+  const inside=s=>{
+    if(!onCanvas)return s;
+    const b=labelBox(nd,txt,font,lh,s);
+    const dx=b[0]<M?M-b[0]:b[2]>Wc-M?Wc-M-b[2]:0,dy=b[1]<M?M-b[1]:b[3]>Hc-M?Hc-M-b[3]:0;
+    return dx||dy?[s[0]+dx,s[1]+dy,s[2],s[3]]:s;
   };
-  let spot=spots.find(s=>{
-    const b=box(s);
-    return !placed.some(p=>overlaps(b,p))&&!(dots&&dots.some(d=>d.nd!==nd&&overlaps(b,d.b)));
-  });
-  if(!spot){if(!force)return;spot=spots[0]}
-  const b=box(spot),x=spot[0],y0=b[1]+1;
+  const free=b=>!placed.some(p=>overlaps(b,p))&&!(dots&&dots.some(d=>d.nd!==nd&&overlaps(b,d.b)));
+  let spot=null;
+  for(const s of spots){const t=inside(s);if(free(labelBox(nd,txt,font,lh,t))){spot=t;break}}
+  if(!spot){if(!force)return;spot=inside(spots[0])}
+  const b=labelBox(nd,txt,font,lh,spot),x=spot[0],y0=b[1]+1;
   placed.push(b);labelHits.push({nd,b});
   ctx.font=font;ctx.textAlign=spot[2];ctx.globalAlpha=alpha;
   ctx.strokeStyle=T.bg;ctx.lineWidth=3;
@@ -997,13 +1061,13 @@ cv.addEventListener('touchcancel',touchEnd,{passive:false});
 window.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   if(!pwO.hidden){closePathway();return}
-  /* an open Vendors ▾ / Export ▾ menu takes the first Esc (as Pages ▾ does), so it does not also wipe the
-     search and selection; focus inside the menu goes back to its button */
-  const menus=document.querySelectorAll('#vendPanel.open,#expPanel.open');
+  /* an open Filters pop-up takes the first Esc, so it does not also wipe the search and selection;
+     focus inside it goes back to its button */
+  const menus=document.querySelectorAll('#fltPop.open');
   if(menus.length){
     menus.forEach(p=>{
       if(p.contains(document.activeElement))p.previousElementSibling.focus();
-      p.classList.remove('open');
+      setMenu(p.previousElementSibling,p,false);
     });
     return;
   }
@@ -1095,48 +1159,61 @@ function matchList(){
 }
 function match(nd){return !!searchQ&&nd.hay.includes(searchQ)}
 
-/* vendor visibility menu — every vendor ON by default (persisted) */
+/* the toolbar's menus: open state on the button (aria-expanded), and the panel kept on screen */
+function setMenu(btn,panel,open){
+  panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
+  panel.style.left='';panel.style.right='';
+  if(open&&panel.getBoundingClientRect().left<8){panel.style.right='auto';panel.style.left='0'}
+}
+/* the Filters pop-up: vendors on the map (every vendor ON by default, persisted), item type, text size, export */
 (function(){
-  const btn=document.getElementById('vendBtn'),panel=document.getElementById('vendPanel');
+  const btn=document.getElementById('fltBtn'),panel=document.getElementById('fltPop'),list=document.getElementById('vendList');
   function renderPanel(){
-    panel.innerHTML=VENDORS.map(v=>{
+    list.innerHTML=VENDORS.map(v=>{
       const n=P.filter(x=>x.v.split(' ').includes(v.id)).length;
-      return '<label class="vrow'+(visibleV[v.id]?'':' off')+'"><input type="checkbox" data-vend="'+v.id+'"'+(visibleV[v.id]?' checked':'')+'><span class="dot" style="background:'+vcol(v.id)+'"></span><span class="nm">'+esc(v.n)+'</span><span class="cnt">'+n+'</span></label>';
+      return '<label class="vrow'+(visibleV[v.id]?'':' off')+'"><input type="checkbox" data-vend="'+v.id+'"'+(visibleV[v.id]?' checked':'')+'>'+hubDot(v.id)+'<span class="nm">'+esc(v.n)+'</span><span class="cnt">'+n+'</span></label>';
     }).join('')+
-    '<button id="vendReset">Reset to default (all vendors)</button>';
-    panel.querySelectorAll('input[data-vend]').forEach(cb=>{
+    '<button id="vendAll" type="button">Show all vendors</button>';
+    list.querySelectorAll('input[data-vend]').forEach(cb=>{
       cb.addEventListener('change',()=>{
         visibleV[cb.getAttribute('data-vend')]=cb.checked;
         cb.closest('.vrow').classList.toggle('off',!cb.checked);
         saveVis();applyVisibility();updateSidebar();
       });
     });
-    document.getElementById('vendReset').addEventListener('click',()=>{
+    document.getElementById('vendAll').addEventListener('click',()=>{
       VENDORS.forEach(v=>{visibleV[v.id]=DEFAULT_VIS[v.id]!==false});
       saveVis();renderPanel();applyVisibility();updateSidebar();
     });
   }
   btn.addEventListener('click',e=>{
     e.stopPropagation();
-    panel.classList.toggle('open');
-    if(panel.classList.contains('open'))renderPanel();
+    const open=!panel.classList.contains('open');
+    if(open)renderPanel();
+    setMenu(btn,panel,open);
   });
   document.addEventListener('click',e=>{
-    const w=document.getElementById('vendWrap');
-    if(w&&!w.contains(e.target))panel.classList.remove('open');
+    const w=document.getElementById('fltWrap');
+    if(w&&!e.composedPath().includes(w)&&panel.classList.contains('open'))setMenu(btn,panel,false);
   });
 })();
 
 document.getElementById('typeSel').addEventListener('change',e=>{
   typeF=e.target.value;applyVisibility();updateSidebar();
 });
-const colorSel=document.getElementById('colorSel');
-colorSel.value=colorBy;
-colorSel.addEventListener('change',()=>{
-  colorBy=colorSel.value;
+/* Color by: family | vendor (the toolbar's segments, and their copy in Filters on a phone) */
+const colorBtns=[...document.querySelectorAll('button[data-color]')];
+const showColor=()=>colorBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===colorBy)));
+showColor();
+colorBtns.forEach(b=>b.addEventListener('click',()=>{
+  colorBy=b.dataset.color;showColor();
   try{localStorage.setItem('vm-colorby',colorBy)}catch(_){}
   updateSidebar();
-});
+}));
+/* zoom stack */
+document.getElementById('zIn').addEventListener('click',()=>zoomBy(1.4));
+document.getElementById('zOut').addEventListener('click',()=>zoomBy(1/1.4));
+document.getElementById('zFit').addEventListener('click',()=>{autoFit=true;fitView()});
 
 /* ========================= EXPORT (current view) ========================= */
 /* The current view = the items on the map right now: every P item not hidden by the vendor toggles and the
@@ -1194,11 +1271,9 @@ function downloadFile(name,text,mime){
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 (function(){
-  const btn=document.getElementById('expBtn'),panel=document.getElementById('expPanel');
-  btn.addEventListener('click',e=>{e.stopPropagation();panel.classList.toggle('open')});
-  document.addEventListener('click',e=>{const w=document.getElementById('expWrap');if(w&&!w.contains(e.target))panel.classList.remove('open')});
-  document.getElementById('expCsvBtn').addEventListener('click',()=>{panel.classList.remove('open');downloadFile('vendor-map-view.csv',exportCsv(),'text/csv')});
-  document.getElementById('expJsonBtn').addEventListener('click',()=>{panel.classList.remove('open');downloadFile('vendor-map-view.json',JSON.stringify(exportPayload(),null,2),'application/json')});
+  const btn=document.getElementById('fltBtn'),panel=document.getElementById('fltPop');
+  document.getElementById('expCsvBtn').addEventListener('click',()=>{setMenu(btn,panel,false);downloadFile('vendor-map-view.csv',exportCsv(),'text/csv')});
+  document.getElementById('expJsonBtn').addEventListener('click',()=>{setMenu(btn,panel,false);downloadFile('vendor-map-view.json',JSON.stringify(exportPayload(),null,2),'application/json')});
 })();
 /* page-global builders, exposed for tools/test-export-browser.mjs */
 window.vmExportPayload=exportPayload;
@@ -1227,26 +1302,19 @@ function applyVisibility(){
 }
 /* UI size: compact (the original, default) or large — a wider side panel with bigger text, plus panel-row hover
    highlighting on the map. Remembered under 'va-ui' (the pathway page uses the same key). */
-const uiBtn=document.getElementById('uiBtn');
+const uiBtns=[...document.querySelectorAll('button[data-ui]')];
 const uiLarge=()=>document.documentElement.dataset.ui==='large';
 function applyUi(large){
   const h=document.documentElement;
   if(large)h.dataset.ui='large';else delete h.dataset.ui;
-  uiBtn.classList.toggle('on',large);uiBtn.setAttribute('aria-pressed',String(large));
-  uiBtn.title=large?'Large UI: bigger panel text; hovering a panel row highlights it on the map. Click for the compact (original) UI.'
-    :'Compact UI (original). Click for the large UI: bigger panel text, and hovering a panel row highlights it on the map.';
+  uiBtns.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.ui==='large')===large)));
   sideHover=null;resize();if(autoFit)fitView();
 }
 try{applyUi(localStorage.getItem('va-ui')==='large')}catch(_){applyUi(false)}
-uiBtn.addEventListener('click',()=>{
-  const l=!uiLarge();applyUi(l);
+uiBtns.forEach(b=>b.addEventListener('click',()=>{
+  const l=b.dataset.ui==='large';applyUi(l);
   try{localStorage.setItem('va-ui',l?'large':'compact')}catch(_){}
-});
-/* the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it */
-document.getElementById('thmBtn').addEventListener('click',()=>{
-  vaSetTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-  readTheme();updateSidebar();
-});
+}));
 
 /* ========================= SIDEBAR ========================= */
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -1275,6 +1343,8 @@ function dotHtml(cols,hollow){
 const byFam=()=>colorBy==='family';
 /* family swatch: its color while dots are colored by family, neutral gray otherwise */
 const diaHtml=cid=>'<span class="dia"'+(byFam()?' style="background:'+fcol(cid)+'"':'')+'></span>';
+/* vendor swatch: its color while dots are colored by vendor, a neutral ring (as its hub on the map) otherwise */
+const hubDot=(id,cls='')=>'<span class="vh'+cls+(byFam()?'"':' c" style="background:'+vcol(id)+'"')+' aria-hidden="true">'+esc(VEND[id].n.split(' ').pop())+'</span>';
 /* sorting: names ignore a leading "(−)-" / "(RAC)-" prefix and compare numbers naturally */
 const sortKey=s=>s.replace(/^\([^)]*\)-?\s*/,'');
 const byName=(a,b)=>sortKey(a.n).localeCompare(sortKey(b.n),undefined,{numeric:true,sensitivity:'base'});
@@ -1286,7 +1356,7 @@ const ST_ROW={approved:'approved',clinical:'clinical',preclinical:'preclinical',
 const rowStatus=nd=>(ALERT[nd.s]?'<span class="al '+ALERT[nd.s]+'">'+ICON+'</span>':'')+(nd.st?'pipeline':ST_ROW[nd.s]||esc(nd.s));
 /* lead=false drops the marker where every row in the list would carry the same one; lead='vendor' forces vendor dots */
 function row(nd,right,lead=true){
-  lead=!lead?'':nd.k==='ven'?dotHtml([vcol(nd.vendor)]):nd.k==='cat'?diaHtml(nd.cid):dotHtml(lead==='vendor'?vcols(nd):dotCols(nd),nd.fl);
+  lead=!lead?'':nd.k==='ven'?hubDot(nd.vendor):nd.k==='cat'?diaHtml(nd.cid):dotHtml(lead==='vendor'?vcols(nd):dotCols(nd),nd.fl);
   if(right==null&&nd.k==='prod')right=rowStatus(nd);
   /* while searching, show where the term matched: a snippet of the mechanism text, or the pathway-graph
      condition/effect labels that contain it for the deep group */
@@ -1317,6 +1387,8 @@ function bindRows(){
   });
   const x=side.querySelector('[data-close]');
   if(x)x.addEventListener('click',()=>select(null));
+  const clr=side.querySelector('[data-clear]');
+  if(clr)clr.addEventListener('click',()=>{q.value='';searchQ='';deepHit.clear();updateSidebar();q.focus()});
   const back=side.querySelector('[data-results]');
   if(back)back.addEventListener('click',()=>{searchCard=false;updateSidebar();side.scrollTop=0});
 }
@@ -1340,20 +1412,20 @@ function prodHtml(nd){
   const flags=[];
   if(nd.fl&&nd.s!=='vendor')flags.push('unverified identification');
   if(nd.dg)flags.push('vendor-designed');
-  const vend=nd.v.map(id=>'<span class="lnk" data-sel="v_'+id+'">'+dotHtml([vcol(id)])+esc(VEND[id].n)+'</span>').join('<br>');
+  const vend=nd.v.map(id=>'<span class="lnk" data-sel="v_'+id+'">'+hubDot(id)+esc(VEND[id].n)+'</span>').join('<br>');
   const fam=nd.c.map(cid=>'<span class="lnk" data-sel="c_'+cid+'">'+(byFam()?diaHtml(cid):'')+esc(CATN[cid].n)+'</span>').join('<br>');
   /* an item can be opened while it is off the map (a link to vendor-map.html#<id>, or a row on a hidden
      vendor's card): say so and why, as the vendor card does for a hidden vendor */
   const off=!nd.hidden?'':nd.v.some(id=>visibleV[id])
     ?'Hidden on the map by the item filter ('+esc(document.querySelector('#typeSel option:checked').textContent)+')'
-    :'Hidden on the map · '+(nd.v.length>1?'its vendors are':'its vendor is')+' switched off under Vendors ▾';
+    :'Hidden on the map · '+(nd.v.length>1?'its vendors are':'its vendor is')+' switched off under Filters';
   return CLOSE+'<h2>'+markText(nd.n)+'</h2>'+
     (off?'<div class="sub">'+off+'</div>':'')+
     '<dl class="meta">'+
       '<dt>Status</dt><dd>'+statusHtml(nd.s)+'</dd>'+
       (flags.length?'<dt>Flag</dt><dd><span class="al warn">'+ICON+cap(flags.join(' · '))+'</span></dd>':'')+
-      (nd.st?'<dt>Pipeline</dt><dd><a class="lnk" href="pipeline.html#lane-'+laneSlug(nd.st)+'" title="This stage’s lane on the pipeline board">'+esc(nd.st)+' stage →</a></dd>':'')+
-      '<dt>Sold by</dt><dd>'+vend+'</dd>'+
+      (nd.st?'<dt>Pipeline</dt><dd>'+esc(nd.st)+' stage</dd>':'')+
+      '<dt>'+(nd.v.length>1?'Vendors':'Vendor')+'</dt><dd>'+vend+'</dd>'+
       '<dt>'+(nd.c.length>1?'Families':'Family')+'</dt><dd>'+fam+'</dd>'+
     '</dl>'+
     '<div class="k">Pharmacodynamics</div><div class="mech">'+markText(nd.d)+'</div>'+
@@ -1367,7 +1439,7 @@ function vendorHtml(nd){
   /* items: grouped by primary family in the coverage order (matching their dot colors), else A–Z */
   const fr={};cov.forEach((x,i)=>fr[x.c.id]=i);
   const items=ps.sort(byFam()?(a,b)=>fr[a.c[0]]-fr[b.c[0]]||byName(a,b):byName);
-  return CLOSE+'<h2>'+dotHtml([vcol(nd.vendor)]).replace('class="dot"','class="dot lg"')+esc(v.n)+'</h2>'+
+  return CLOSE+'<h2>'+hubDot(nd.vendor,' lg')+esc(v.n)+'</h2>'+
     '<div class="sub">'+ps.length+' items'+(visibleV[nd.vendor]?'':' · hidden on the map')+'</div>'+
     '<div class="k">About</div><div class="mech">'+esc(v.desc)+'</div>'+
     '<div class="k">Family coverage</div>'+cov.map(x=>row(catNode[x.c.id],x.n,byFam())).join('')+
@@ -1375,14 +1447,15 @@ function vendorHtml(nd){
 }
 function catHtml(nd){
   const c=CATN[nd.cid];
-  /* members grouped by vendor (in the sidebar's vendor order, shown by their vendor dots), then A–Z */
+  /* members grouped by vendor (in the sidebar's vendor order, shown by their vendor dots) while coloring by
+     vendor; A–Z otherwise (every member would carry the same family color) */
   const vr={};vendorOrder().forEach((id,i)=>vr[id]=i);
-  const first=p=>Math.min(...p.v.map(id=>vr[id]));
-  const ps=P.filter(p=>p.c.split(' ').includes(nd.cid)).map(p=>byId[p.id]).sort((a,b)=>first(a)-first(b)||byName(a,b));
+  const first=p=>Math.min(...p.v.map(id=>vr[id])),byV=!byFam();
+  const ps=P.filter(p=>p.c.split(' ').includes(nd.cid)).map(p=>byId[p.id]).sort(byV?(a,b)=>first(a)-first(b)||byName(a,b):byName);
   return CLOSE+'<h2>'+(byFam()?diaHtml(nd.cid):'')+esc(c.n)+'</h2>'+
     '<div class="sub">'+ps.length+' items</div>'+
     '<div class="k">Scope</div><div class="mech">'+esc(c.d)+'</div>'+
-    '<div class="k">Members · by vendor</div>'+ps.map(p=>row(p,null,'vendor')).join('');
+    '<div class="k">Members · '+(byV?'by vendor':'A–Z')+'</div>'+ps.map(p=>row(p,null,byV?'vendor':false)).join('');
 }
 /* ---- "Not on the map" (the watchlist): a collapsed <details> at the end of the overview. Group headers carry
    entry counts; entries are label + smaller wrapping detail; alias-crosswalk rows read "alias → resolves to" plus
@@ -1408,40 +1481,49 @@ function watchlistHtml(){return '';
 }
 function overviewHtml(){
   const vend=vendorOrder().map(id=>row(vNode[id],visibleV[id]?VCOUNT[id]:'hidden · '+VCOUNT[id])).join('');
-  /* families by how many of their members are on the map, largest first */
-  const fams=CATS.filter(c=>!catNode[c.id].hidden).map(c=>{
+  /* families by how many of their members are on the map, largest first; while coloring by family, under
+     their color group's name, so the list is also the color key */
+  const fs=CATS.filter(c=>!catNode[c.id].hidden).map(c=>{
     let n=0;for(const m of catNode[c.id].nb)if(!m.hidden)n++;
     return{c,n};
-  }).sort((a,b)=>b.n-a.n||a.c.n.localeCompare(b.c.n)).map(x=>row(catNode[x.c.id],x.n,byFam())).join('');
+  }).sort((a,b)=>b.n-a.n||a.c.n.localeCompare(b.c.n));
+  const famRows=xs=>xs.map(x=>row(catNode[x.c.id],x.n,byFam())).join('');
+  const fams=!byFam()?famRows(fs):GROUPS.map(g=>{
+    const xs=fs.filter(x=>x.c.g===g);
+    return xs.length?'<div class="grp"><span class="sw" style="background:'+fcol(xs[0].c.id)+'"></span>'+esc(g.n)+'</div>'+famRows(xs):'';
+  }).join('');
   const off=VENDORS.filter(v=>!visibleV[v.id]).length;
-  const hub='<span class="dot hub" style="background:'+vcol('ec')+'"></span>Vendor — hover to see everything it sells';
+  const hub=hubDot('oc')+'Vendor';
   const key=byFam()?[
-      dotHtml([fcol('glut')])+'Compound — color shows its mechanism family',
-      dotHtml([fcol('glut')],true)+'Unverified / vendor-only identification',
+      dotHtml([fcol('glut')])+'Compound, in its family’s color',
+      dotHtml([fcol('glut')],true)+'Unverified identification',
       hub,
-      diaHtml('glut')+'Mechanism family (labeled around the rim)']
+      diaHtml('glut')+'Mechanism family']
     :[
-      dotHtml([vcol('ec')])+'Compound — color shows the vendor',
-      dotHtml([vcol('ec'),vcol('oc')])+'Sold by more than one vendor',
-      dotHtml([vcol('ec')],true)+'Unverified / vendor-only identification',
+      dotHtml([vcol('ec')])+'Compound, in its vendor’s color',
+      dotHtml([vcol('ec'),vcol('oc')])+'More than one vendor',
+      dotHtml([vcol('ec')],true)+'Unverified identification',
       hub,
-      diaHtml('glut')+'Mechanism family (labeled around the rim)'];
-  return '<div class="k">Vendors</div>'+vend+
+      diaHtml('glut')+'Mechanism family'];
+  const body='<div class="k">Vendors</div>'+vend+
     '<div class="k">Mechanism families</div>'+fams+
-    '<div class="k">Key</div>'+
+    '<div class="k">Symbols</div>'+
     '<div class="key">'+key.map(k=>'<div>'+k+'</div>').join('')+'</div>'+
-    '<p class="note">'+(TOUCH_UI
-      ?'Tap anything for details; press and hold a compound to open its pathway graph over the map. Pinch to zoom, drag to pan; names appear as you zoom in.'
-      :'Click anything for details; right-click a compound to open its pathway graph over the map. Scroll to zoom, drag to pan; names appear as you zoom in.')+
-      (off?' '+(off===1?'One more vendor is':off+' more vendors are')+' under Vendors ▾.':'')+'</p>'+
+    '<p class="note">'+(TOUCH_UI?'Tap for details. Pinch to zoom, drag to pan.':'Click for details. Scroll to zoom, drag to pan.')+
+      (off?' '+(off===1?'One vendor is':off+' vendors are')+' hidden under Filters.':'')+'</p>'+
     '<p class="note">Sources: six research-chemical stores, names withheld. '+P.filter(p=>p.fl).length+' items carry an unverified flag.</p>'+
     watchlistHtml();
+  return PHONE.matches?'<details id="key"'+(keyOpen?' open':'')+'><summary>Key</summary><div>'+body+'</div></details>':'<div id="key">'+body+'</div>';
 }
+/* the phone's Key sheet keeps its open state across sidebar re-renders */
+let keyOpen=false;
+side.addEventListener('toggle',e=>{if(e.target.id==='key')keyOpen=e.target.open},true);
 function updateSidebar(){
   invalidate();   /* every sidebar-changing action (selection, search, theme, colors, filters) also changes the map */
   if(searchQ&&!(selected&&searchCard)){
     const m=matchList(),deep=deepList();
-    side.innerHTML='<div class="k">'+(m.length?m.length+' named match'+(m.length===1?'':'es'):'No named matches')+'</div>'+
+    side.innerHTML='<button class="x" data-clear title="Clear the search (Esc)" aria-label="Clear the search">×</button>'+
+      '<div class="k">'+(m.length?m.length+' named match'+(m.length===1?'':'es'):'No named matches')+'</div>'+
       m.slice(0,60).map(nd=>row(nd)).join('')+
       (m.length>60?'<p class="note">… '+(m.length-60)+' more</p>':'')+
       (deep.length?'<div class="k">In their pathway graphs · '+deep.length+'</div>'+
@@ -1449,8 +1531,10 @@ function updateSidebar(){
         (deep.length>60?'<p class="note">… '+(deep.length-60)+' more</p>':'')+
         '<p class="note">These compounds’ extracted pathway graphs mention “'+esc(searchQ)+'” in a condition/effect node (indication, adverse effect, clinical effect or phenotype). A click opens the compound; a right-click opens its pathway graph.</p>':'')+
       (m.length?'<p class="note">Enter jumps to the first match.</p>':'');
+    side.className='';
     bindRows();return;
   }
+  side.className=selected?'':'empty';
   if(!selected)side.innerHTML=overviewHtml();
   else if(selected.k==='ven')side.innerHTML=vendorHtml(selected);
   else if(selected.k==='cat')side.innerHTML=catHtml(selected);
@@ -1463,6 +1547,10 @@ function select(nd){
   selected=nd;searchCard=!!nd;
   updateSidebar();
   side.scrollTop=0;
+  if(nd&&!nd.hidden&&PHONE.matches){
+    const sy=w2s(nd.x,nd.y)[1],st=sheetTop();
+    if(sy>st-24){view.y+=(sy-st/2)/view.z;autoFit=false;invalidate()}
+  }
   /* the address names the open item (vendor-map.html#<id>, the same ids as pathways.html#<id>), so a
      reload or a link from another page reopens its card; replaceState keeps Back for leaving the page */
   const h=nd&&nd.k==='prod'?'#'+encodeURIComponent(nd.id):'';
@@ -1474,17 +1562,32 @@ function openFromHash(){
   const nd=byId[id];
   if(!nd){if(selected&&selected.k==='prod')select(null);return}   /* an emptied or unknown id closes the item card */
   if(nd===selected)return;
-  if(!nd.hidden)centerOn(nd);   /* a hidden item has no dot to center on; its card says why it is hidden */
   select(nd);
+  if(!nd.hidden)centerOn(nd);   /* a hidden item has no dot to center on; its card says why it is hidden */
 }
 addEventListener('hashchange',openFromHash);
 
+PHONE.addEventListener('change',()=>{updateSidebar();if(autoFit)fitView()});
 document.getElementById('hdrStats').textContent=
-  VENDORS.length+' vendors · '+P.length+' items · '+CATS.length+' mechanism families';
+  VENDORS.length+' vendors · '+P.length+' items · '+CATS.length+' families';
 
 /* ========================= INIT ========================= */
 readTheme();
 resize();
+/* a portrait canvas (a phone) gets the family ring as an upright oval, the families evenly spaced along it:
+   the family labels need room at the sides, and the height would otherwise go unused */
+if(W<H*0.95){
+  /* the oval's height follows the canvas (a tall phone canvas gets a taller one), and the vendor hubs spread with it */
+  const st=Math.min(3,Math.max(1.53,H/W*1.3)),rx=RING*0.76,ry=rx*st,N=720,ts=[],ss=[0];
+  for(let i=0;i<=N;i++)ts.push(-Math.PI/2+i*TAU/N);
+  for(let i=1;i<=N;i++)ss.push(ss[i-1]+Math.hypot(rx*(Math.cos(ts[i])-Math.cos(ts[i-1])),ry*(Math.sin(ts[i])-Math.sin(ts[i-1]))));
+  CATS.forEach(c=>{
+    const cn=catNode[c.id],at=RING_ORDER.indexOf(c.id)*ss[N]/CATS.length;
+    let i=0;while(i<N&&ss[i]<at)i++;
+    cn.ax=cn.x=Math.cos(ts[i])*rx;cn.ay=cn.y=Math.sin(ts[i])*ry;
+  });
+  VENDORS.forEach(v=>{const nd=vNode[v.id];nd.ay=nd.y=nd.ay*st/1.53});
+}
 P.forEach(p=>{
   const nd=byId[p.id];if(!nd)return;
   const cn=catNode[nd.c[0]];

@@ -9,7 +9,7 @@
   if (!lb || !cards.length) return;
 
   function byId(id) { return document.getElementById(id); }
-  var frame = byId("lb-frame"), foot = byId("lb-foot"), proj = byId("lb-proj"), title = byId("lb-title");
+  var frame = byId("lb-frame"), foot = byId("lb-foot"), title = byId("lb-title");
   var path = byId("lb-path"), open = byId("lb-open"), closeBtn = byId("lb-close"), stage = byId("lb-stage");
   var segs = Array.prototype.slice.call(lb.querySelectorAll(".seg button"));
   var liveSeg = lb.querySelector('.seg button[data-mode="live"]');
@@ -41,8 +41,6 @@
   function render() {
     var v = V[cur];
     var m = v.live ? mode : "shot";
-    proj.className = "chip proj " + v.project;
-    proj.textContent = v.project;
     title.textContent = v.title;
     path.textContent = "akathisia.ai" + v.href.split("#")[0];
     open.href = v.href;
@@ -62,7 +60,7 @@
     } else {
       var ld = el("div", "lb-loading", "Loading the live page…");
       var f = el("iframe", "is-loading");
-      f.title = "Live " + v.title;
+      f.title = "Preview of " + v.title;
       frame.appendChild(ld);
       frame.appendChild(f);
       // Show the page on load, or after 2.5 s for pages whose load event comes late.
@@ -71,7 +69,7 @@
       revealTimer = setTimeout(reveal, 2500);
       fit();
       f.src = v.href;
-      help(["Live, at 1440×900 scaled to fit · "].concat(steps, [["S"], " screenshot · ", ["Esc"], " close"]));
+      help(["Preview, at 1440×900 scaled to fit · "].concat(steps, [["S"], " screenshot · ", ["Esc"], " close"]));
     }
   }
 

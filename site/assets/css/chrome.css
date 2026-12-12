@@ -1,0 +1,78 @@
+/* chrome.css: what every page and every viewer on akathisia.ai shares. The build puts it in front of
+   site.css for the pages and serves it, with viewers.css, as the viewers' one extra stylesheet.
+   Tokens are plain hex so tools/check.mjs can check contrast. */
+:root {
+  --pt-bg: #0d1117;
+  --pt-panel: #161b22;
+  --pt-panel-2: #21262d;
+  --pt-line: #30363d;
+  --pt-line-2: #3d444d;
+  --pt-text: #e6edf3;
+  --pt-text-2: #9da7b3;
+  --pt-text-3: #8b949e;
+  --pt-accent: #58a6ff;
+  --pt-accent-fill: #132c4a;
+  --pt-note-fill: #2d2200;
+  --pt-note-line: #9e6a03;
+  --pt-note-text: #e3b341;
+  /* Categories in every graph: eight hues, then group. */
+  --pt-c1: #58a6ff; --pt-c2: #f0883e; --pt-c3: #3fb950; --pt-c4: #d2a8ff;
+  --pt-c5: #ff7b72; --pt-c6: #39c5cf; --pt-c7: #db61a2; --pt-c8: #8b949e;
+  /* body systems and families on the maps: no orange or blue, which mean worse and helped */
+  --pt-k1: #3fb950; --pt-k2: #39c5cf; --pt-k3: #d2a8ff; --pt-k4: #db61a2;
+  --pt-k5: #ff7b72; --pt-k6: #d9c45a; --pt-k7: #8f8cf6; --pt-k8: #8b949e;
+  --pt-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pt-mono: Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  --pt-head: 52px;
+  --pt-ctl: 32px;
+  --pt-radius: 6px;
+}
+
+/* ---------- the header: one bar on every page and viewer ---------- */
+.pt-head {
+  position: relative; z-index: 1000; box-sizing: border-box; display: flex; align-items: center; gap: 0 14px;
+  height: var(--pt-head); padding: 0 16px; background: var(--pt-bg); border-bottom: 1px solid var(--pt-line);
+  font: 13.5px/1.4 var(--pt-font); color: var(--pt-text-2);
+}
+.pt-head a { color: var(--pt-text-2); text-decoration: none; }
+.pt-head a:hover, .pt-head a[aria-current="page"] { color: var(--pt-text); text-decoration: underline; text-decoration-color: var(--pt-accent); text-underline-offset: 6px; }
+.pt-head a:focus-visible, .pt-head summary:focus-visible { outline: 2px solid var(--pt-accent); outline-offset: 2px; border-radius: 4px; }
+.pt-head .pt-mark { color: var(--pt-text); font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.pt-head .pt-mark:hover { text-decoration: none; color: #fff; }
+.pt-head .pt-sep { color: var(--pt-line-2); }
+.pt-head .pt-name { color: var(--pt-text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pt-head .pt-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.pt-head .pt-nav > a { display: inline-flex; align-items: center; height: 44px; padding: 0 9px; white-space: nowrap; }
+.pt-menu { position: relative; }
+.pt-menu > summary {
+  list-style: none; display: inline-flex; align-items: center; gap: 6px; height: var(--pt-ctl); padding: 0 12px; margin-left: 6px;
+  border: 1px solid var(--pt-line); border-radius: var(--pt-radius); background: var(--pt-panel-2); color: var(--pt-text); cursor: pointer; white-space: nowrap;
+}
+.pt-menu > summary::-webkit-details-marker { display: none; }
+.pt-menu > summary::after { content: ""; width: 6px; height: 6px; border: solid var(--pt-text-2); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.pt-menu[open] > summary, .pt-menu.pt-on > summary { border-color: var(--pt-accent); }
+.pt-menu.pt-on > summary { background: var(--pt-accent-fill); }
+.pt-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; padding: 6px; background: var(--pt-panel);
+  border: 1px solid var(--pt-line); border-radius: 8px; box-shadow: 0 12px 32px rgba(1, 4, 9, .6);
+}
+.pt-pop a { display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 5px; color: var(--pt-text); }
+.pt-pop a:hover { background: var(--pt-panel-2); text-decoration: none; }
+.pt-pop a[aria-current="page"] { background: var(--pt-accent-fill); text-decoration: none; }
+.pt-pop .pt-k { padding: 8px 10px 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--pt-text-3); }
+.pt-pop .pt-pages { display: none; }
+.pt-menu .pt-narrow { display: none; }
+:root.pt-framed .pt-head { display: none; }
+@media (max-width: 760px) {
+  .pt-head { padding: 0 12px; gap: 0 8px; }
+  .pt-head .pt-nav > a { display: none; }
+  .pt-pop .pt-pages { display: block; }
+  .pt-menu .pt-wide { display: none; }
+  .pt-menu .pt-narrow { display: inline; }
+}
+
+/* ---------- the one notice: hypothesis material, one line ---------- */
+.pt-note {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 9px; border: 1px solid var(--pt-note-line);
+  border-radius: 999px; background: var(--pt-note-fill); color: var(--pt-note-text); font: 600 12px/1.3 var(--pt-font); letter-spacing: .01em;
+}

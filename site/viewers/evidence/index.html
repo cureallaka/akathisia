@@ -3,286 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akathisia Evidence v2</title>
-<!-- va-theme:start — one light/dark preference for every page (same block on every page; pathways/tools/test-page-theme.mjs) -->
-<script>
-/* Dark unless the reader chose light. The choice is stored once, as 'va-theme', and every page reads it here in
-   the head, so a page paints in that theme from its first frame. Before 2026-10-17 each page kept its own key;
-   that key is still read when no shared choice exists yet, so an earlier choice is not lost. Toggles call vaSetTheme. */
-(() => {
-  const OLD = { 'targets.html': 'pw-theme', 'dashboard.html': 'pw-theme', 'sweeps.html': 'pw-theme', 'pipeline.html': 'pw-theme',
-    'akathisia.html': 'pw-theme', 'akathisia-v2.html': 'ak2-theme', 'akathisia-rank.html': 'akr-theme', 'akathisia-rank-v2.html': 'akr-theme',
-    'akathisia-mpr.html': 'mpr-theme' };
-  const page = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
-  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const ok = t => t === 'light' || t === 'dark';
-  document.documentElement.dataset.theme = [get('va-theme'), OLD[page] ? get(OLD[page]) : null].find(ok) || 'dark';
-  window.vaSetTheme = t => {
-    if (!ok(t)) return;
-    document.documentElement.dataset.theme = t;
-    try { localStorage.setItem('va-theme', t); } catch { }
-  };
-})();
-</script>
-<!-- va-theme:end -->
+<title>Evidence records · akathisia.ai</title>
 <style>
 :root{
-  --bg:#0e0e0b; --panel:#161613; --ink:#ecece6; --ink2:#c3c2b7; --muted:#9a9a92; --line:#2b2b24;
-  --chip:#22221c; --hov:#201f1a; --p2:#4fc3dc; --warn:#fab219; --crit:#f07070; --pos:#46b98c;
-  --c-doc:#46b98c; --c-con:#fab219; --c-ins:#4fc3dc; --c-snf:#8d8d85; --c-ns:rgba(236,236,230,.16);
-  --bg-doc:rgba(70,185,140,.16); --bd-doc:rgba(70,185,140,.55);
-  --bg-con:rgba(250,178,25,.15); --bd-con:rgba(250,178,25,.5);
-  --bg-ins:rgba(79,195,220,.07); --bd-ins:rgba(79,195,220,.45);
-  --bd-snf:rgba(154,154,146,.45);
-  --g1:#5ecfa0; --bg-g1:rgba(70,185,140,.13);
-  --g2:#4fc3dc; --bg-g2:rgba(79,195,220,.12);
-  --g3:#b48fe0; --bg-g3:rgba(169,127,209,.13);
-  --g4:#7fa8ef; --bg-g4:rgba(93,156,230,.13);
-  --g5:#9a9a92; --bg-g5:rgba(154,154,146,.12);
-  --g6:#fab219; --bg-g6:rgba(250,178,25,.1);
+  --bg:#0d1117; --panel:#161b22; --raised:#21262d; --line:#30363d; --line2:#3d444d;
+  --ink:#e6edf3; --ink2:#c9d1d9; --muted:#9da7b3; --dim:#8b949e; --acc:#58a6ff; --accf:#132c4a;
+  /* one hue per meaning (site palette): the four statuses, "not studied" with findings, the grade ramp, failed citations */
+  --s-doc:#3fb950; --s-con:#f0883e; --s-ins:#39c5cf; --s-snf:#8b949e; --ax:#db61a2; --gr:#d2a8ff; --bad:#ff7b72;
+  --font:var(--pt-font, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif);
+  --mono:var(--pt-mono, Consolas, ui-monospace, Menlo, monospace);
   color-scheme:dark;
 }
-:root[data-theme="light"]{
-  --bg:#f7f7f5; --panel:#ffffff; --ink:#1a1a18; --ink2:#52514e; --muted:#6b6b66; --line:#e2e2dd;
-  --chip:#f0f0ec; --hov:#eceae3; --p2:#0e7c93; --warn:#9a6700; --crit:#c02626; --pos:#18845a;
-  --c-doc:#18845a; --c-con:#a86b00; --c-ins:#0e7c93; --c-snf:#8a8a83; --c-ns:rgba(0,0,0,.09);
-  --bg-doc:rgba(24,132,90,.12); --bd-doc:rgba(24,132,90,.5);
-  --bg-con:rgba(168,107,0,.12); --bd-con:rgba(168,107,0,.5);
-  --bg-ins:rgba(14,124,147,.07); --bd-ins:rgba(14,124,147,.45);
-  --bd-snf:rgba(107,107,102,.4);
-  --g1:#18845a; --bg-g1:rgba(24,132,90,.1);
-  --g2:#0e7c93; --bg-g2:rgba(14,124,147,.1);
-  --g3:#8455b8; --bg-g3:rgba(132,85,184,.1);
-  --g4:#2f73c9; --bg-g4:rgba(47,115,201,.1);
-  --g5:#6b6b66; --bg-g5:rgba(107,107,102,.12);
-  --g6:#9a6700; --bg-g6:rgba(154,103,0,.1);
-  color-scheme:light;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
-h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:12.5px}
-.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
-button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:8px;height:30px;padding:0 10px;cursor:pointer}
-input{cursor:text}
-button:hover,select:hover,input:hover{border-color:var(--line)}
-:focus-visible{outline:2px solid var(--ink2);outline-offset:1px}
-a{color:inherit}
-main{padding:12px 16px 40px;max-width:1560px;margin:0 auto}
-.hyp{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:7px 12px;font-size:12.5px;margin:2px 0 10px;max-width:1200px}
-.intro{color:var(--ink2);font-size:13px;max-width:1200px;margin:4px 0 10px}
-.legend{display:flex;gap:5px 10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);margin:0 0 12px}
-.legend .lg{display:flex;align-items:center;gap:4px}
-.sep{width:1px;height:16px;background:var(--line);margin:0 4px}
-/* status chips */
-.st{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:18px;padding:0 8px;border-radius:99px;white-space:nowrap;color:var(--ink2);background:var(--chip);border:1px solid var(--line)}
-.st i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
-.st b{font-weight:650;font-variant-numeric:tabular-nums}
-.st.documented{background:var(--bg-doc);border-color:var(--bd-doc);color:var(--ink)} .st.documented i{background:var(--c-doc)}
-.st.conflicting{background:var(--bg-con);border-color:var(--bd-con);color:var(--ink)} .st.conflicting i{background:var(--c-con)}
-.st.insufficient{background:var(--bg-ins);border-color:var(--bd-ins);color:var(--ink)} .st.insufficient i{background:var(--c-ins)}
-.st.studied_not_found{border-style:dashed;border-color:var(--bd-snf)} .st.studied_not_found i{background:transparent;box-shadow:inset 0 0 0 1px var(--muted)}
-.st.not_studied{border-color:transparent;background:transparent;color:var(--muted)} .st.not_studied i{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-/* v2.2 consumer note: ⌀ = a banked not_studied state that carries negative-existence findings */
-.absx{cursor:help;color:var(--warn);font-weight:700;margin-left:1px}
-.ver{display:inline-block;font-size:10px;line-height:14px;padding:0 5px;margin-right:5px;border:1px solid var(--line);border-radius:99px;cursor:help;vertical-align:1px}
-.ver.v22{border-color:var(--muted)}
-.absx.uncited{color:var(--muted);opacity:.85}
-/* evidence grades */
-.g{font-size:10px;font-weight:700;line-height:16px;padding:0 6px;border-radius:5px;white-space:nowrap;border:1px solid transparent}
-.g.E1{color:var(--g1);background:var(--bg-g1)} .g.E2{color:var(--g2);background:var(--bg-g2)}
-.g.E3{color:var(--g3);background:var(--bg-g3)} .g.E4{color:var(--g4);background:var(--bg-g4)}
-.g.E5{color:var(--g5);background:var(--bg-g5)}
-.g.E6{color:var(--g6);background:var(--bg-g6);border-style:dashed}
-.pill{display:inline-block;font-size:10.5px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--ink2);line-height:18px;border:1px solid var(--line);white-space:nowrap}
-/* coverage strip */
-.strip{display:grid;grid-template-columns:repeat(4,minmax(215px,1fr));gap:10px;margin:2px 0 12px}
-.scard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px 9px;cursor:pointer;user-select:none}
-.scard:hover{border-color:var(--muted)}
-.scard.on{border-color:var(--p2)}
-.scard .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.scard .t b{font-size:13px;font-weight:650}
-.scard .t .n{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:7px 0 6px;background:var(--chip)}
+html,body{height:100%}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink2);font:13px/1.5 var(--font)}
+body>header{flex:none}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- controls: the site's one control style ---------- */
+button,select,input[type="search"]{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink);font:13px/1 var(--font);cursor:pointer}
+button:hover,select:hover,input[type="search"]:hover{border-color:var(--line2)}
+button[aria-pressed="true"],button[aria-expanded="true"]{background:var(--accf);border-color:var(--acc)}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239da7b3' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
+select option{background:var(--panel);color:var(--ink)}
+input[type="search"]{cursor:text}
+input[type="search"]::placeholder{color:var(--dim)}
+input[type="search"]::-webkit-search-cancel-button{filter:invert(.7)}
+
+/* ---------- toolbar: search · documented toggles · Filters · stats · Key · notice ---------- */
+.bar{flex:none;position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+#q{flex:0 1 240px;width:240px;min-width:140px}
+.lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.segw{display:inline-flex;align-items:center;gap:8px}
+.seg{display:inline-flex}
+.seg button{border-radius:0;margin-left:-1px;padding:0 11px;white-space:nowrap}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button:hover,.seg button[aria-pressed="true"]{position:relative;z-index:1}
+.fwrap{position:relative}
+#fbtn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#fbtn::after,.how>summary::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:5;width:300px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6)}
+.pop[hidden]{display:none}
+.pop label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.pop select{width:100%}
+.pop .segw{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.pop .seg{display:flex}
+.pop .seg button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px}
+.ph{display:none}
+body.cards .ph{display:block}
+.tmeta{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.stat{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink);font-weight:600}
+.bar .pt-note{flex:none;white-space:nowrap;cursor:default}
+
+/* "Key": a closed <details> that drops down like the header's Maps menu (a bottom sheet on phones) */
+.how{position:relative}
+.how>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
+.how>summary::-webkit-details-marker{display:none}
+.how>summary:hover{border-color:var(--line2)}
+.how[open]>summary{background:var(--accf);border-color:var(--acc)}
+.howp{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow:auto;padding:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(1,4,9,.6);font-size:13px;line-height:1.55;color:var(--ink2)}
+.kh{display:none}
+.howp p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.howp .hm{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.howp .k{margin:18px 0 8px;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.howp .k:first-child,.howp .kh+.k{margin-top:0}
+.lgl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted)}
+.lgl li{display:contents}
+.lgl .st{justify-self:start}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+.cv{margin:0 0 10px}
+.cvh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.cvh b{color:var(--ink);font-weight:600}
+.cvh span{color:var(--muted)}
+.cvc{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cvc span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sbar{display:flex;width:100%;height:6px;border-radius:3px;overflow:hidden;margin:5px 0 5px;background:var(--raised)}
 .sbar span{height:100%}
-.sb-doc{background:var(--c-doc)} .sb-con{background:var(--c-con)} .sb-ins{background:var(--c-ins)} .sb-snf{background:var(--c-snf)} .sb-ns{background:var(--c-ns)}
-.scard .c{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* matrix */
-.wrapT{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px;font-size:13px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-thead th{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--muted)}
+.sb-doc{background:var(--s-doc)} .sb-con{background:var(--s-con)} .sb-ins{background:var(--s-ins)} .sb-snf{background:var(--s-snf)} .sb-ns{background:#3d444d}
+.sw{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
+
+/* ---------- status chips: one hue per status ---------- */
+.st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;line-height:1;white-space:nowrap;color:var(--ink);background:var(--raised);border:1px solid var(--line)}
+.st i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--dim)}
+.st b{font-weight:600;font-variant-numeric:tabular-nums}
+.st.documented{background:rgba(63,185,80,.13);border-color:rgba(63,185,80,.5)} .st.documented i{background:var(--s-doc)}
+.st.conflicting{background:rgba(240,136,62,.13);border-color:rgba(240,136,62,.5)} .st.conflicting i{background:var(--s-con)}
+.st.insufficient{background:rgba(57,197,207,.11);border-color:rgba(57,197,207,.45)} .st.insufficient i{background:var(--s-ins)}
+.st.studied_not_found{background:transparent;border-style:dashed;border-color:rgba(139,148,158,.6);color:var(--ink2)} .st.studied_not_found i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s-snf)}
+.st.not_studied{background:transparent;border-color:transparent;color:var(--dim);padding:0 4px} .st.not_studied i{display:none}
+/* a banked "not studied" state that carries findings: said in words, pink when cited, grey when not */
+.st.nsf{background:rgba(219,97,162,.10);border-color:rgba(219,97,162,.45);color:var(--ink2)} .st.nsf i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ax)}
+.st.nsf.unc{background:transparent;border-color:var(--line2);color:var(--muted)} .st.nsf.unc i{box-shadow:inset 0 0 0 1.5px var(--dim)}
+.st.nsf em{font-style:normal;color:var(--dim)}
+/* evidence grades: one hue, strongest (E1, solid) to weakest (E6, dashed) */
+.g{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;color:var(--gr);border:1px solid transparent;font-variant-numeric:tabular-nums}
+.g.E1{background:var(--gr);color:#0d1117}
+.g.E2{background:rgba(210,168,255,.30);border-color:rgba(210,168,255,.6);color:#ead9ff}
+.g.E3{background:rgba(210,168,255,.15);border-color:rgba(210,168,255,.42)}
+.g.E4{background:rgba(210,168,255,.06);border-color:rgba(210,168,255,.32)}
+.g.E5{background:transparent;border-color:rgba(210,168,255,.26)}
+.g.E6{background:transparent;border-color:rgba(210,168,255,.42);border-style:dashed}
+.pill{display:inline-flex;align-items:center;height:22px;font-size:12px;padding:0 8px;border-radius:999px;background:var(--raised);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+
+/* ---------- the table, full-bleed under the toolbar; the record panel docks at the right ---------- */
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.sel main{grid-template-columns:minmax(0,1fr) 360px}
+.tw{min-width:0;min-height:0;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
+th:first-child,td:first-child{padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+thead th{height:48px;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line2)}
+thead th.num{text-align:right}
 thead th:first-child{left:0;z-index:4}
-tbody td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);border-right:1px solid var(--line)}
-th[aria-sort] .ar::after{content:" ↓"}
+.ar{height:auto;padding:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.ar:hover,thead th[aria-sort] .ar{color:var(--ink)}
+th[aria-sort] .ar::after{content:" ↓";color:var(--acc)}
 th[aria-sort="ascending"] .ar::after{content:" ↑"}
+/* coverage of each state (current filters), under its column name */
+.hb{display:flex;width:100%;min-width:96px;height:4px;border-radius:2px;overflow:hidden;margin-top:6px;background:var(--raised)}
+.hb span{height:100%}
+tbody td:first-child{position:sticky;left:0;z-index:1;background:var(--bg);border-right:1px solid var(--line)}
 tbody tr{cursor:pointer}
-tbody tr:hover td{background:var(--hov)}
-td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.z{color:var(--muted);opacity:.75}
-.sub2{color:var(--muted);font-size:10.5px;margin-top:2px;max-width:235px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nm a{font-weight:600;text-decoration:none}
-.nm a:hover{text-decoration:underline}
-.bad{color:var(--crit)}
-.empty{padding:40px 16px;text-align:center;color:var(--muted)}
-@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(215px,1fr))}}
-@media(max-width:520px){.strip{grid-template-columns:1fr}}
-@media(max-width:700px){header .sub{display:none}}
-/* drawer */
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
-#scrim.open{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,96vw);background:var(--panel);border-left:1px solid var(--line);transform:translateX(103%);transition:transform .2s ease;z-index:41;display:flex;flex-direction:column}
-#drawer.open{transform:none}
-#dhead{padding:14px 18px 12px;border-bottom:1px solid var(--line);flex:none;position:relative}
-#dclose{position:absolute;top:10px;right:12px;width:30px;height:30px;padding:0;background:transparent;color:var(--muted);font-size:17px;line-height:1;border-radius:8px}
-#dclose:hover{background:var(--chip);color:var(--ink)}
-#dh h2{font-size:17px;font-weight:650;line-height:1.3;margin:0 40px 4px 0}
-#dh .meta{font-size:11.5px;color:var(--ink2);margin:0 0 9px;display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center}
-#dh .meta .dot{color:var(--muted)}
-#dh .links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btnlk{font-size:12px;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:3px 10px;text-decoration:none;color:var(--ink2)}
-.btnlk:hover{border-color:var(--muted);color:var(--ink)}
-#dbody{overflow-y:auto;padding:14px 18px 48px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.dsec{margin:0 0 26px}
-.dsec>h3{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cnt{color:var(--muted);font-weight:600;font-size:10.5px;border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:17px}
-.subq{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.subq:first-child{margin-top:0}
-.subq .st{pointer-events:none}
-.fin{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:0 0 8px;background:var(--bg)}
-.fin .fing{display:flex;gap:5px 6px;align-items:center;flex-wrap:wrap;margin:0 0 5px}
-.fin .ftxt{font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
-.fin .cx{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.fin .cx span{font-size:10.5px;line-height:18px;color:var(--ink2);background:var(--chip);border-radius:5px;padding:0 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.fin .cx b{color:var(--muted);font-weight:600}
-.fin .cites{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.55}
-.fin .cites a{color:var(--p2);text-decoration:none}
+tbody tr:hover td{background:var(--panel)}
+tbody tr.sel td{background:var(--accf)}
+tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+tbody tr:focus-visible{outline:none}
+tbody tr:focus-visible td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+tbody tr:focus-visible td:first-child{box-shadow:inset 2px 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+tbody tr:focus-visible td:last-child{box-shadow:inset -2px 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.z{color:var(--dim)}
+.nm{min-width:190px;max-width:250px}
+.nmt{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub2{color:var(--dim);font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bad{color:var(--bad)}
+.empty{padding:28px 16px;text-align:left;color:var(--muted)}
+.foot{margin:0;padding:12px 16px;color:var(--muted);font-size:12px}
+.foot:empty{display:none}
+
+/* ---------- record panel: the right sidebar (a bottom sheet on phones) ---------- */
+#side{display:none;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--line);background:var(--bg)}
+body.sel #side{display:flex}
+#dhead{flex:none;position:relative;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.x{position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;padding:0;font:18px/1 var(--font);color:var(--muted);background:transparent;border:1px solid transparent;border-radius:6px}
+.x:hover{border-color:var(--line2);color:var(--ink)}
+#dh h2{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);margin:0 32px 4px 0;overflow-wrap:anywhere}
+#dh .meta{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+#dh .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#dbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px 40px}
+.dsec{margin:0 0 22px;border-radius:8px}
+.dsec>h3{font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cnt{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:0;border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:17px;font-variant-numeric:tabular-nums}
+.subq{font-size:13px;font-weight:600;color:var(--ink);margin:16px 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsec>h3+.subq{margin-top:0}
+.subq .st{pointer-events:none;font-weight:400}
+.sqd{margin:0 0 8px;font-size:12px;color:var(--dim);line-height:1.45}
+.sqd.ax{color:var(--muted)}
+.fin{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px;background:var(--panel)}
+.fin .fing{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px}
+.fin .fing:empty{display:none}
+.fin .ftxt{font-size:13px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
+.fin .ftxt b{color:var(--ink);font-weight:600}
+.fin .ftxt.sm{margin-top:3px;font-size:12.5px;color:var(--muted)}
+.fin .cx{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.fin .cx span{font-size:11.5px;line-height:20px;color:var(--ink2);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:0 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fin .cx b{color:var(--dim);font-weight:600}
+.fin .cites{margin-top:8px;font-size:12px;color:var(--dim);line-height:1.55;overflow-wrap:anywhere}
+.fin .cites a{color:var(--acc);text-decoration:none}
 .fin .cites a:hover{text-decoration:underline}
-.fin .cites .yr{opacity:.75}
-.oq{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:0 0 8px;background:var(--bg);font-size:13.5px;line-height:1.55}
+.oq{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px;background:var(--panel);font-size:13px;line-height:1.55;color:var(--ink2)}
 .oq .s{color:var(--muted);font-size:12px;margin-top:4px}
 .inv-none{font-size:12px;color:var(--muted);line-height:1.55;margin:2px 0 0}
 .meta-sec .meta-r{font-size:12px;color:var(--muted);line-height:1.7}
-code{font-size:11px;background:var(--chip);padding:1px 5px;border-radius:5px}
-.sum{font-size:13.5px;line-height:1.6;margin:0 0 9px;max-width:70ch}
-.sum.tail{color:var(--muted);font-size:12px}
+.sum{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--ink2)}
+code{font:11.5px var(--mono);background:var(--raised);padding:1px 5px;border-radius:4px;color:var(--ink2)}
 .mmuted{color:var(--muted)}
 .small2{font-size:12px}
 .flash{animation:fl 1.3s ease}
-@keyframes fl{0%{background:var(--bg-doc)}100%{background:transparent}}
-/* va-pages:start — the shared "Pages ▾" menu (same block on every viewer; pathways/tools/test-page-nav.mjs) */
-.va-pages{position:relative;display:inline-block;--pg-part:#4fc3dc;--pg-hyp:#fab219;--pg-sup:#f07070;--pg-arch:#8d8d85}
-:root[data-theme="light"] .va-pages{--pg-part:#0e7c93;--pg-hyp:#9a6700;--pg-sup:#c02626;--pg-arch:#6b6b66}
-.va-pages>nav{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:none;min-width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left;font-size:13px;line-height:1.4;letter-spacing:normal}
-.va-pages>nav.open{display:block}
-.va-pages .pg-k{padding:9px 10px 3px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.va-pages a{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;border:0;border-radius:7px;color:var(--ink);background:transparent;text-decoration:none;font-size:13px;font-weight:400;white-space:nowrap}
-.va-pages a:hover{background:var(--hover)}
-.va-pages a:focus-visible{background:var(--hover);outline:2px solid var(--ink2);outline-offset:-2px}
-.va-pages a[aria-current="page"]{background:var(--chip);font-weight:650}
-.va-pages .pg-c{margin-left:auto;padding:0 6px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:600;line-height:17px}
-.va-pages .pg-part{color:var(--pg-part)}.va-pages .pg-hyp{color:var(--pg-hyp)}.va-pages .pg-sup{color:var(--pg-sup)}.va-pages .pg-arch{color:var(--pg-arch)}
-/* va-pages:end */
+@keyframes fl{0%{background:rgba(88,166,255,.14)}100%{background:transparent}}
+
+/* ---------- too narrow for every column: drop the minor counts (they stay in the panel), then a card list ---------- */
+body.t2:not(.cards) .c2,body.t3:not(.cards) .c3{display:none}
+body.cards table,body.cards tbody{display:block;width:100%}
+body.cards thead{display:none}
+body.cards tbody tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 0;padding:12px 16px;border-bottom:1px solid var(--line)}
+body.cards tbody td,body.cards tbody td:first-child{display:block;position:static;padding:0;border:0;background:none}
+body.cards tbody tr:hover td,body.cards tbody tr.sel td{background:none}
+body.cards tbody tr:hover{background:var(--panel)}
+body.cards tbody tr.sel{background:var(--accf);box-shadow:inset 3px 0 0 var(--acc)}
+body.cards tbody tr.sel td:first-child{box-shadow:none}
+body.cards tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+body.cards tbody tr:focus-visible td{box-shadow:none}
+body.cards td.nm{width:100%;max-width:none;min-width:0}
+body.cards td.sc{width:50%;min-width:0;padding-right:8px}
+body.cards.wide td.sc{width:25%}
+body.cards td.sc::before{content:attr(data-l);display:block;margin:0 0 3px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+body.cards td.sc .st.not_studied{padding:0}
+body.cards td.num{text-align:left;margin-right:14px;font-size:12.5px}
+body.cards td.num::before{content:attr(data-l) " ";color:var(--dim)}
+body.cards td.empty{width:100%;padding:16px 0}
+
+/* ---------- narrower desktops: the toolbar may wrap ---------- */
+@media (max-width:1100px){ body.sel main{grid-template-columns:minmax(0,1fr) 320px} }
+
+/* ---------- phone: records become a list; the panel and the key become bottom sheets ---------- */
+@media (max-width:760px){
+  .bar{padding:8px 12px}
+  body.cards tbody tr{padding:12px}
+  #q{order:1;flex:1 1 0;width:auto;min-width:0}
+  .fwrap{order:2;position:static}
+  .tmeta{display:contents}
+  .stat{order:3}
+  .bar .pt-note{order:4;margin-left:auto}
+  .pop{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
+  .ph{display:block}
+  body.sel main{grid-template-columns:minmax(0,1fr)}
+  .tw{padding-bottom:60px}
+  /* record panel: a bottom sheet */
+  #side{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:80vh;max-height:80dvh;border-left:0;border-top:1px solid var(--line);
+    border-radius:12px 12px 0 0;box-shadow:0 -10px 28px rgba(1,4,9,.55)}
+  #dhead{padding:14px 14px 10px}
+  #dbody{padding:14px 14px 32px}
+  /* key: a button at the bottom left, opening a bottom sheet */
+  .how{position:fixed;left:12px;bottom:12px}
+  .how>summary{box-shadow:0 8px 24px rgba(1,4,9,.5)}
+  .how>summary::after{border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
+  .howp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:72vh;max-height:72dvh;padding:14px 14px 24px;border-width:1px 0 0;border-radius:12px 12px 0 0;box-shadow:0 -10px 28px rgba(1,4,9,.55)}
+  .kh{display:block;position:relative;height:22px;margin:0 0 6px}
+  .howp .kh .k{margin:0;line-height:22px}
+  .kh .x{top:-4px;right:-4px}
+}
+@media (prefers-reduced-motion:reduce){ .flash{animation:none} }
 </style>
 </head>
 <body>
-<header>
-  <h1>Akathisia &amp; EPS evidence <span class="sub" id="schemaSub">· schema v2</span></h1>
-  <span class="sub" id="hdr"></span>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Filter compounds, findings, mechanisms, biomarkers…" aria-label="Filter" autocomplete="off" spellcheck="false" style="width:280px">
-    <select id="fSchema" aria-label="Evidence schema">
-      <option value="">All schemas</option><option value="2.1">Schema v2.1</option><option value="2.2">Schema v2.2</option>
-    </select>
-    <select id="fState" aria-label="State with documented findings">
-      <option value="">Any state</option><option value="acute">Documented: acute</option><option value="tardive">Documented: tardive</option>
-      <option value="withdrawal">Documented: withdrawal</option><option value="chronic_persistent">Documented: chronic</option>
-    </select>
-    <button id="thm" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
-    <!-- va-pages:start — the shared "Pages ▾" menu: same block on every viewer, entries and status chips as on
-         index.html (pathways/tools/test-page-nav.mjs keeps them identical and in step) -->
-    <div class="va-pages" id="pgWrap">
-      <button id="pgBtn" type="button" aria-expanded="false" aria-controls="pgPanel" title="Every page in this archive">Pages ▾</button>
-      <nav id="pgPanel" aria-label="All pages">
-        <a href="/viewers/vendormap/">Vendor map</a>
-        <a href="/viewers/evidence/">Akathisia evidence records</a>
-        <a href="/">All viewers</a>
-      </nav>
+<div class="bar" id="bar">
+  <input id="q" type="search" placeholder="Search compounds, findings" aria-label="Search compounds, findings, mechanisms, biomarkers" autocomplete="off" spellcheck="false">
+  <div class="segw" id="segw">
+    <span class="lab" id="docl">Documented</span>
+    <div class="seg" id="seg" role="group" aria-labelledby="docl">
+      <button type="button" data-s="acute" aria-pressed="false" title="Only records with documented acute findings">Acute</button>
+      <button type="button" data-s="tardive" aria-pressed="false" title="Only records with documented tardive findings">Tardive</button>
+      <button type="button" data-s="withdrawal" aria-pressed="false" title="Only records with documented withdrawal findings">Withdrawal</button>
+      <button type="button" data-s="chronic_persistent" aria-pressed="false" title="Only records with documented chronic findings">Chronic</button>
     </div>
-    <script>
-    /* marks the current page; opens and closes like the Export ▾ menus (button, outside click, Esc, tabbing out) */
-    (() => {
-      const w = document.getElementById('pgWrap'), b = document.getElementById('pgBtn'), p = document.getElementById('pgPanel');
-      const here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
-      for (const a of p.querySelectorAll('a')) if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
-      const set = open => {
-        p.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); p.style.right = '';
-        // on a narrow window the button can wrap to the left edge: keep the right-aligned panel on screen
-        if (open) { const left = p.getBoundingClientRect().left; if (left < 8) p.style.right = (left - 8) + 'px'; }
-      };
-      b.addEventListener('click', () => set(!p.classList.contains('open')));
-      document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); }, true);
-      w.addEventListener('keydown', e => { if (e.key === 'Escape' && p.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
-      w.addEventListener('focusout', e => { if (e.relatedTarget && !w.contains(e.relatedTarget)) set(false); });
-    })();
-    </script>
-    <!-- va-pages:end -->
   </div>
-</header>
+  <div class="fwrap" id="fwrap">
+    <button id="fbtn" type="button" aria-expanded="false" aria-controls="pop">Filters</button>
+    <div class="pop" id="pop" hidden>
+      <label for="fSchema">Schema</label>
+      <select id="fSchema">
+        <option value="">Both schemas</option><option value="2.1">Schema v2.1</option><option value="2.2">Schema v2.2</option>
+      </select>
+      <label for="fSort" class="ph">Sort</label>
+      <select id="fSort" class="ph">
+        <option value="name">Name</option><option value="acute">Acute documented</option><option value="tardive">Tardive documented</option>
+        <option value="withdrawal">Withdrawal documented</option><option value="chronic_persistent">Chronic documented</option>
+        <option value="inv">Inventory</option><option value="mech">Mechanisms</option><option value="bio">Biomarkers</option>
+        <option value="human">Human reports</option><option value="open">Open questions</option><option value="cites">Citations</option>
+      </select>
+    </div>
+  </div>
+  <div class="tmeta">
+  <span class="stat" id="stat" aria-live="polite"></span>
+  <details class="how" id="how">
+    <summary>Key</summary>
+    <div class="howp">
+      <div class="kh"><p class="k">Key</p><button class="x" id="kclose" type="button" aria-label="Close key">×</button></div>
+      <p class="k">Status</p>
+      <ul class="lgl">
+        <li><span class="st documented"><i></i>documented <b>3</b></span><span>sourced findings; the number counts them</span></li>
+        <li><span class="st conflicting"><i></i>conflicting</span><span>sources disagree</span></li>
+        <li><span class="st insufficient"><i></i>insufficient</span><span>some data, too sparse to read</span></li>
+        <li><span class="st studied_not_found"><i></i>studied · none</span><span>studied, and nothing found</span></li>
+        <li><span class="st not_studied">—</span><span>not studied: no source located</span></li>
+        <li><span class="st nsf"><i></i>not studied <b>2</b></span><span>filed as not studied, yet carries cited findings: absence evidence in v2.1 wording</span></li>
+        <li><span class="st nsf unc"><i></i>not studied <b>2</b></span><span>grey: the same with no citation, the weakest form</span></li>
+      </ul>
+      <p class="k" id="covk">Coverage</p>
+      <div id="cov"></div>
+      <p class="k">Grade</p>
+      <div class="legend">
+        <span class="lg"><span class="g E1">E1</span> human RCT / meta-analysis</span>
+        <span class="lg"><span class="g E2">E2</span> human mechanistic</span>
+        <span class="lg"><span class="g E3">E3</span> in-vivo animal</span>
+        <span class="lg"><span class="g E4">E4</span> in vitro</span>
+        <span class="lg"><span class="g E5">E5</span> computational</span>
+        <span class="lg"><span class="g E6">E6</span> inferred</span>
+      </div>
+      <p class="k">About</p>
+      <p class="hm" id="howStat"></p>
+      <p>Mechanism research only: not evidence, not treatment guidance, and no reason to start, stop or change a medication.
+        Each row is one OpenEvidence answer: a single sample, not the literature's verdict.</p>
+      <p>One row per compound, asked in a fresh thread. For each state (acute; tardive; withdrawal, after stopping; chronic, over
+        3 months) the record gives its sourced findings and a status. Neither schema has verdict or direction fields, so nothing
+        here ranks compounds.</p>
+      <p>Compare statuses within one schema: v2.2 files cited nulls under “studied · none”; v2.1 often filed them under
+        “not studied”, shown as “not studied 2” when the state carries findings. Open a row for every finding with population,
+        scale, latency, grade and citations. Coverage counts the current filters; click a column to sort. “Source-marked absence”
+        is the answer's own flag.</p>
+      <p id="absNote" hidden></p>
+    </div>
+  </details>
+  <span class="pt-note" title="Hypothesis lane · not evidence">Hypothesis · not medical advice</span>
+  </div>
+</div>
 <main>
-  <div class="hyp"><b>HYPOTHESIS LANE</b> — mechanism research only; not evidence and not treatment guidance. Nothing on this page
-    is a reason for any person to start, stop or change a medication. Each row is one OpenEvidence answer: a single sample, not
-    the literature's verdict.</div>
-  <p class="intro">One row per compound, asked in a <b>fresh thread</b> with a digest of its mechanism graph. For each state — acute,
-    tardive, withdrawal (after stopping), chronic (over 3 months, on or off the drug) — the record states what the sources document and an
-    evidence status (documented · insufficient · studied and not found · conflicting · not studied). <b>Neither schema (v2.1, v2.2) has verdict or
-    direction fields</b>, so nothing here ranks compounds as better or worse. <b>Compare statuses within one schema:</b> v2.2 records file cited
-    null findings under “studied and not found” and leave “not studied” empty, while v2.1 records often filed them under “not studied”
-    (marked ⌀). Each row shows its schema. Click any row to open the full record: every sourced finding
-    with population, scale, latency, E1–E6 grade and citations. Coverage cards summarize the current filters.
-    “Source-marked absence” preserves the answer's explicit flag; inspect what was measured before interpreting a null.</p>
-  <p class="intro" id="absNote" hidden></p>
-  <div class="legend" id="legend">
-    <span class="lg"><span class="st documented"><i></i>documented</span></span>
-    <span class="lg"><span class="st conflicting"><i></i>conflicting</span></span>
-    <span class="lg"><span class="st insufficient"><i></i>insufficient</span></span>
-    <span class="lg"><span class="st studied_not_found"><i></i>studied · none</span></span>
-    <span class="lg"><span class="st not_studied"><i></i>not studied</span></span>
-    <span class="sep"></span>
-    <span class="lg" title="⌀ — a banked “not studied” state that actually carries findings: negative-existence evidence (searches that documented an absence — FAERS nulls, safety studies without EPS endpoints). Amendment v2.2's consumer note reads cited ones as negative-existence-documented and uncited ones as the weakest form; the banked labels are unchanged."><span class="st not_studied"><i></i>not studied <span class="absx">⌀</span></span> absence evidence (v2.1 wording)</span>
-    <span class="sep"></span>
-    <span class="lg"><span class="g E1" title="E1 · human RCT or meta-analysis">E1</span> human RCT / meta-analysis</span>
-    <span class="lg"><span class="g E2" title="E2 · human mechanistic">E2</span> human mechanistic</span>
-    <span class="lg"><span class="g E3" title="E3 · in-vivo animal">E3</span> in-vivo animal</span>
-    <span class="lg"><span class="g E4" title="E4 · in vitro">E4</span> in vitro</span>
-    <span class="lg"><span class="g E5" title="E5 · computational">E5</span> computational</span>
-    <span class="lg"><span class="g E6" title="E6 · inferred — no direct source">E6</span> inferred</span>
-  </div>
-  <div class="strip" id="strip"></div>
-  <div class="wrapT" id="wrapT"><table>
+  <div class="tw" id="wrapT"><table>
     <thead><tr>
-      <th data-k="name" aria-sort="ascending"><span class="ar">Compound</span></th>
-      <th data-k="acute" title="Acute — onset within weeks of starting or raising the drug"><span class="ar">Acute</span></th>
-      <th data-k="tardive" title="Tardive — late onset; worse on dose reduction, transiently better on increase"><span class="ar">Tardive</span></th>
-      <th data-k="withdrawal" title="Withdrawal — emerging within about two weeks of reducing or stopping"><span class="ar">Withdrawal</span></th>
-      <th data-k="chronic_persistent" title="Chronic / persistent — lasting over three months, whether or not the drug continues"><span class="ar">Chronic</span></th>
-      <th data-k="inv" title="Documented movement-disorder inventory entries (graded)"><span class="ar">Inventory</span></th>
-      <th data-k="mech" title="Mechanism chains: lit-graded (E1–E4) / total"><span class="ar">Mech</span></th>
-      <th data-k="bio" title="Biomarkers recorded"><span class="ar">Bio</span></th>
-      <th data-k="human" title="Human reports: RCT, cohort, case series, case report, pharmacovigilance"><span class="ar">Human</span></th>
-      <th data-k="open" title="Open questions recorded"><span class="ar">Open q</span></th>
-      <th data-k="cites" title="Distinct citations verified / failed — existence check only, never read for support"><span class="ar">Citations</span></th>
+      <th data-k="name" aria-sort="ascending"><button type="button" class="ar">Compound</button></th>
+      <th data-k="acute" title="Acute — onset within weeks of starting or raising the drug"><button type="button" class="ar">Acute</button><span class="hb"></span></th>
+      <th data-k="tardive" title="Tardive — late onset; worse on dose reduction, transiently better on increase"><button type="button" class="ar">Tardive</button><span class="hb"></span></th>
+      <th data-k="withdrawal" title="Withdrawal — emerging within about two weeks of reducing or stopping"><button type="button" class="ar">Withdrawal</button><span class="hb"></span></th>
+      <th data-k="chronic_persistent" title="Chronic / persistent — lasting over three months, whether or not the drug continues"><button type="button" class="ar">Chronic</button><span class="hb"></span></th>
+      <th class="num c3" data-k="inv" title="Documented movement-disorder inventory entries (graded)"><button type="button" class="ar">Inventory</button></th>
+      <th class="num c3" data-k="mech" title="Mechanism chains: lit-graded (E1–E4) / total"><button type="button" class="ar">Mech</button></th>
+      <th class="num c2" data-k="bio" title="Biomarkers recorded"><button type="button" class="ar">Bio</button></th>
+      <th class="num c2" data-k="human" title="Human reports: RCT, cohort, case series, case report, pharmacovigilance"><button type="button" class="ar">Human</button></th>
+      <th class="num c2" data-k="open" title="Open questions recorded"><button type="button" class="ar">Open q</button></th>
+      <th class="num" data-k="cites" title="Distinct citations verified / failed — existence check only, never read for support"><button type="button" class="ar">Citations</button></th>
     </tr></thead>
     <tbody id="tb"></tbody>
-  </table></div>
-  <p class="intro" id="foot"></p>
+  </table><p class="foot" id="foot"></p></div>
+  <aside id="side" aria-label="Record details">
+    <div id="dhead"><button id="dclose" class="x" type="button" title="Close (Esc)" aria-label="Close details">×</button><div id="dh"></div></div>
+    <div id="dbody"></div>
+  </aside>
 </main>
-<div id="scrim"></div>
-<aside id="drawer" role="dialog" aria-modal="true" aria-label="Record details">
-  <div id="dhead"><button id="dclose" title="Close (Esc)" aria-label="Close">✕</button><div id="dh"></div></div>
-  <div id="dbody"></div>
-</aside>
 <script src="akathisia-v2-data.js"></script>
 <script>
 'use strict';
@@ -291,17 +346,20 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SK = ['acute', 'tardive', 'withdrawal', 'chronic_persistent'];
 const SNAME = { acute: 'Acute', tardive: 'Tardive', withdrawal: 'Withdrawal', chronic_persistent: 'Chronic' };
-const SFULL = { acute: 'Acute — onset within weeks of starting or raising the drug', tardive: 'Tardive — late onset; worse on dose reduction, transiently better on increase',
-  withdrawal: 'Withdrawal — emerging within about two weeks of reducing or stopping', chronic_persistent: 'Chronic / persistent — lasting over three months, whether or not the drug continues' };
+const SDESC = { acute: 'Onset within weeks of starting or raising the drug', tardive: 'Late onset; worse on dose reduction, transiently better on increase',
+  withdrawal: 'Emerging within about two weeks of reducing or stopping', chronic_persistent: 'Lasting over three months, whether or not the drug continues' };
 const SLAB = { documented: 'documented', insufficient: 'insufficient', studied_not_found: 'studied · none', conflicting: 'conflicting', not_studied: '—' };
 const SLONG = { documented: 'documented — sourced findings', insufficient: 'insufficient — some data, too sparse to read', studied_not_found: 'studied and not found — reported null / absence finding; inspect the source, endpoint and context', conflicting: 'conflicting — sources disagree', not_studied: 'not studied — no source located' };
-/* v2.2 consumer note (Amendment v2.2, banked v2.1 corpus unchanged): not_studied states that carry
-   findings are negative-existence evidence hiding behind the v2.1 label. Derived HERE, client-side,
-   with the same rule as pathways/tools/negexist-audit.mjs — never emitted into akathisia-v2-data.js,
-   whose bytes are pinned by the sealed v3 rank build (rank-akathisia-v3.mjs). */
+/* v2.2 consumer note: not_studied states that carry findings are negative-existence evidence behind the
+   v2.1 label. Derived here, client-side; never written into the data file. */
 const ABSLONG = {
   cited: 'negative-existence documented (v2.1 wording) — this "not studied" state carries cited findings that document an absence (e.g. FAERS disproportionality nulls, safety studies without EPS endpoints). Read as absence evidence, not as "nothing was looked at". Amendment v2.2 consumer note; the banked label is unchanged.',
   uncited: 'absence asserted without any citation (v2.1 wording) — the weakest form: no source located for the claim, and the search that found nothing is not shown either. Amendment v2.2 consumer note; the banked label is unchanged.',
+};
+const ABSSHORT = {
+  cited: 'Filed as not studied, yet carries cited findings: read as documented absence (v2.1 wording), not as “nothing was looked at”.',
+  uncited: 'Filed as not studied, with findings but no citation: an absence asserted without a source, the weakest form (v2.1 wording).',
+  v22: 'Filed as not studied, yet carries findings, which schema v2.2 does not allow: inspect the source and context; nothing is relabeled.',
 };
 const absOf = (r, k) => {
   const s = r.states?.[k]; if (!s || s.status !== 'not_studied' || !(s.n || (s.findings || []).length)) return null;
@@ -313,44 +371,37 @@ const absTitle = (r, k) => r.ver === '2.2'
 const GLAB = { E1: 'E1 · human RCT or meta-analysis', E2: 'E2 · human mechanistic', E3: 'E3 · in-vivo animal', E4: 'E4 · in vitro', E5: 'E5 · computational', E6: 'E6 · inferred (no direct source)' };
 const ORDER = { documented: 0, conflicting: 1, insufficient: 2, studied_not_found: 3, not_studied: 4 };
 
-const rootEl = document.documentElement;
-// the theme is set in the head by the shared block ('va-theme', the same on every page); the toggle stores it
-$('#thm').onclick = () => vaSetTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark');
-
 const built = A.generated ? ' · built ' + A.generated.slice(0, 16).replace('T', ' ') + ' UTC' : '';
-const VERLONG = { '2.1': 'schema v2.1 (asked 2026-10-14): null findings often sit under “not studied” (see ⌀)', '2.2': 'schema v2.2 (asked 2026-10-16): cited nulls belong under “studied and not found”; “not studied” should be empty (exceptions marked ⌀)' };
-const verChip = r => r.ver ? `<span class="ver${r.ver === '2.2' ? ' v22' : ''}" title="${esc(VERLONG[r.ver] || 'schema v' + r.ver)}">v${esc(r.ver)}</span>` : '';
+const VERLONG = { '2.1': 'schema v2.1 (asked 2026-10-14): null findings often sit under “not studied”', '2.2': 'schema v2.2 (asked 2026-10-16): cited nulls belong under “studied and not found”; “not studied” should be empty' };
+const verPill = r => r.ver ? `<span class="pill" title="${esc(VERLONG[r.ver] || 'schema v' + r.ver)}">schema v${esc(r.ver)}</span>` : '';
 { const c = {}; for (const r of A.rows) if (r.ver) c[r.ver] = (c[r.ver] || 0) + 1;
-  const parts = Object.keys(c).sort().map(v => `${c[v]} on v${v}`); if (parts.length) $('#schemaSub').textContent = '· ' + parts.join(' · '); }
-function hdrText(n) { $('#hdr').textContent = (n === A.rows.length ? '' : `showing ${n} of `) + `${A.n} records · ${A.candidates} EPS-touched candidates${built}`; }
+  const parts = Object.keys(c).sort().map(v => `${c[v]} on v${v}`);
+  $('#howStat').textContent = [`${A.n} records`, `${A.candidates} EPS-touched candidates`, ...parts].join(' · ') + built; }
+function hdrText(n) { $('#stat').innerHTML = n === A.rows.length ? `<b>${A.n}</b> records` : `<b>${n}</b> of ${A.n} records`; }
 
-/* ---- coverage strip ---- */
-function renderStrip(rows) {
-  $('#strip').innerHTML = SK.map(k => {
+/* ---- coverage of each state (current filters): a bar under each column name, and in full in the key ---- */
+const SEGS = [['documented', 'doc', 'documented'], ['conflicting', 'con', 'conflicting'], ['insufficient', 'ins', 'insufficient'], ['studied_not_found', 'snf', 'studied · none'], ['not_studied', 'ns', 'not studied']];
+function renderCoverage(rows) {
+  const N = rows.length || 1;
+  const cov = SK.map(k => {
     const c = {}; for (const r of rows) { const s = r.states?.[k]?.status || 'not_studied'; c[s] = (c[s] || 0) + 1; }
-    const N = rows.length || 1;
-    const seg = (cls, s) => c[s] ? `<span class="${cls}" style="width:${(c[s] / N * 100).toFixed(2)}%" title="${esc(SLONG[s])}: ${c[s]}"></span>` : '';
-    const line = [['documented', 'doc'], ['conflicting', 'confl'], ['insufficient', 'insuff'], ['studied_not_found', 'studied·none'], ['not_studied', 'not studied']]
-      .map(([s, l]) => c[s] ? `${c[s]} ${l}` : '').filter(Boolean).join(' · ');
-    const axC = rows.filter(r => absOf(r, k) === 'cited').length;
-    const axU = rows.filter(r => absOf(r, k) === 'uncited').length;
-    const axN = axC + axU;
-    const axT = axN ? ` Of the ${c.not_studied || 0} "not studied" states here, ${axN} carry findings (${axC} cited, ${axU} uncited; v2.1 absence wording or a v2.2 schema exception).` : '';
-    const axB = axN ? ` <span class="absx" title="${esc(`⌀ ${axC} cited + ${axU} uncited — ` + ABSLONG.cited + ' ' + ABSLONG.uncited)}">⌀${axN}</span>` : '';
-    return `<div class="scard" data-k="${k}" title="Sort the table by ${esc(SFULL[k])} documentation (documented first)${axT}">
-      <div class="t"><b>${esc(SNAME[k])}</b><span class="n">${c.documented || 0}/${rows.length} documented${axB}</span></div>
-      <div class="sbar">${seg('sb-doc', 'documented')}${seg('sb-con', 'conflicting')}${seg('sb-ins', 'insufficient')}${seg('sb-snf', 'studied_not_found')}${seg('sb-ns', 'not_studied')}</div>
-      <div class="c">${line}</div></div>`;
-  }).join('');
-  document.querySelectorAll('.scard').forEach(el => el.onclick = () => {
-    sortK = el.dataset.k; asc = false;
-    document.querySelectorAll('.scard').forEach(x => x.classList.toggle('on', x.dataset.k === sortK));
-    setSortMarks(); render(); $('#wrapT').scrollIntoView({ block: 'start' });
+    const axN = rows.filter(r => absOf(r, k)).length;
+    const bar = SEGS.map(([s, cls]) => c[s] ? `<span class="sb-${cls}" style="width:${(c[s] / N * 100).toFixed(2)}%"></span>` : '').join('');
+    const words = SEGS.filter(([s]) => c[s]).map(([s, , l]) => `${c[s]} ${l}${s === 'not_studied' && axN ? ` (${axN} with findings)` : ''}`);
+    return { k, c, bar, words };
   });
+  document.querySelectorAll('thead th .hb').forEach((el, i) => {
+    const v = cov[i]; el.innerHTML = v.bar;
+    el.title = `${SNAME[v.k]}: ${v.words.join(' · ')}`;
+  });
+  $('#covk').textContent = rows.length === A.rows.length ? 'Coverage' : `Coverage · ${rows.length} shown`;
+  $('#cov').innerHTML = cov.map(v => `<div class="cv"><div class="cvh"><b>${esc(SNAME[v.k])}</b><span>${v.c.documented || 0} of ${rows.length} documented</span></div>
+    <div class="sbar">${v.bar}</div>
+    <div class="cvc">${SEGS.filter(([s]) => v.c[s]).map(([s, cls], j) => `<span><i class="sw sb-${cls}"></i>${esc(v.words[j])}</span>`).join('')}</div></div>`).join('');
 }
 
 /* ---- sorting / filtering ---- */
-let sortK = 'name', asc = true, shown = [];
+let sortK = 'name', asc = true, shown = [], docK = '';
 function val(r, k) {
   if (SK.includes(k)) { const s = r.states?.[k] || {}; return (4 - (ORDER[s.status || 'not_studied'] ?? 9)) * 1000 + (s.n || 0); }
   if (k === 'inv') return r.inventory.filter(x => x.g).length;
@@ -361,13 +412,13 @@ function val(r, k) {
   if (k === 'cites') return (r.cites.ok || 0) - (r.cites.failed || 0) * 0.01;
   return 0;
 }
-const blob = r => (r._b ??= [r.name, (r.families || []).join(' '), (r.buckets || []).join(' '), r.exposure || '',
+const blob = r => (r._b ??= [r.name, (r.families || []).join(' '), (r.buckets || []).join(' '), r.exposure || '', (r.exposure || '').replace(/_/g, ' '),
   r.inventory.map(x => x.c + ' ' + x.w).join(' '),
   SK.flatMap(k => (r.states?.[k]?.findings || []).map(f => f.f)).join(' '),
   r.mech.map(m => m.ch).join(' '), r.bio.map(b => b.m + ' ' + b.ms + ' ' + b.r).join(' '),
   r.human.map(h => h.f).join(' '), r.open.map(o => o.q + ' ' + o.s).join(' '), r.summary || ''].join(' ').toLowerCase());
 function currentRows() {
-  const q = $('#q').value.trim().toLowerCase(), fs = $('#fState').value, ver = $('#fSchema').value;
+  const q = $('#q').value.trim().toLowerCase(), fs = docK, ver = $('#fSchema').value;
   return A.rows.filter(r => (!q || blob(r).includes(q)) && (!fs || r.states?.[fs]?.status === 'documented') && (!ver || r.ver === ver))
     .sort((a, b) => {
       if (sortK === 'name') { const c = a.name.localeCompare(b.name); return asc ? c : -c; }
@@ -376,37 +427,67 @@ function currentRows() {
 }
 function setSortMarks() {
   document.querySelectorAll('thead th').forEach(t => { t.removeAttribute('aria-sort'); if (t.dataset.k === sortK) t.setAttribute('aria-sort', asc ? 'ascending' : 'descending'); });
+  $('#fSort').value = sortK;
 }
 document.querySelectorAll('thead th[data-k]').forEach(th => th.onclick = () => {
   const k = th.dataset.k; asc = sortK === k ? !asc : k === 'name'; sortK = k;
-  document.querySelectorAll('.scard').forEach(x => x.classList.remove('on'));
   setSortMarks(); render();
 });
-$('#q').oninput = render; $('#fState').onchange = render; $('#fSchema').onchange = render;
+$('#fSort').onchange = e => { sortK = e.target.value; asc = sortK === 'name'; setSortMarks(); render(); $('#wrapT').scrollTop = 0; };
+$('#q').oninput = render; $('#fSchema').onchange = render;
+$('#seg').onclick = e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  docK = docK === b.dataset.s ? '' : b.dataset.s;
+  document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.s === docK)));
+  render();
+};
 
-/* ---- matrix ---- */
-function stCell(r, k) {
-  const s = r.states?.[k] || {}; const st = s.status || 'not_studied'; const n = s.n || 0;
-  const ab = absOf(r, k);
-  const ax = ab ? `<span class="absx${ab === 'uncited' ? ' uncited' : ''}" title="${esc(absTitle(r, k))}">⌀</span>` : '';
-  return `<td><span class="st ${st}" title="${esc(SLONG[st])}${n ? ` — ${n} finding${n === 1 ? '' : 's'} · click to open` : ''}"><i></i>${esc(SLAB[st])}${n ? ` <b>${n}</b>` : ''}${ax}</span></td>`;
+/* ---- Filters popover; on phones the Documented toggles move into it ---- */
+const fbtn = $('#fbtn'), pop = $('#pop'), how = $('#how'), PH = matchMedia('(max-width:760px)');
+const setPop = on => { pop.hidden = !on; fbtn.setAttribute('aria-expanded', String(on)); };
+fbtn.onclick = () => setPop(pop.hidden);
+function placeSeg() {
+  const w = $('#segw');
+  if (PH.matches) { if (w.parentNode !== pop) pop.prepend(w); }
+  else if (w.parentNode !== $('#bar')) $('#bar').insertBefore(w, $('#fwrap'));
+  render();
 }
+PH.addEventListener('change', placeSeg);
+document.addEventListener('click', e => {
+  if (!pop.hidden && !$('#fwrap').contains(e.target)) setPop(false);
+  if (how.open && !how.contains(e.target)) how.open = false;
+});
+how.addEventListener('toggle', () => { if (how.open && PH.matches && curId) closeDrawer(); });
+$('#kclose').onclick = () => { how.open = false; how.querySelector('summary').focus(); };
+
+/* ---- table (a list of compact cards on phones) ---- */
+function stChip(r, k, full) {
+  const s = r.states?.[k] || {}; const st = s.status || 'not_studied'; const n = s.n || (s.findings || []).length || 0;
+  const ab = absOf(r, k);
+  if (ab) return `<span class="st nsf${ab === 'uncited' ? ' unc' : ''}" title="${esc(absTitle(r, k))} — ${n} finding${n === 1 ? '' : 's'}${full ? '' : ' · click to open'}"><i></i>not studied <b>${n}</b>${ab === 'uncited' ? (full ? ' <em>· uncited</em>' : '<span class="sr">, uncited</span>') : ''}</span>`;
+  if (st === 'not_studied') return `<span class="st not_studied" title="${esc(SLONG[st])}"><span aria-hidden="true">—</span><span class="sr">not studied</span></span>`;
+  return `<span class="st ${st}" title="${esc(SLONG[st])}${n ? ` — ${n} finding${n === 1 ? '' : 's'} · click to open` : ''}"><i></i>${esc(SLAB[st])}${n ? ` <b>${n}</b>` : ''}</span>`;
+}
+const zero = '<span class="z">0</span>';
+const words = s => s ? String(s).replace(/_/g, ' ') : s;
 function render() {
   shown = currentRows();
-  renderStrip(shown);
-  $('#tb').innerHTML = shown.length ? shown.map(r => `<tr data-id="${esc(r.id)}">
-    <td class="nm">${esc(r.name)}
-      <div class="sub2" title="${esc([r.exposure, ...(r.buckets || [])].filter(Boolean).join(' · '))}">${verChip(r)}${esc([r.exposure, ...(r.buckets || [])].filter(Boolean).join(' · '))}</div></td>
-    ${SK.map(k => stCell(r, k)).join('')}
-    <td class="num">${r.inventory.filter(x => x.g).length || '<span class="z">0</span>'}</td>
-    <td class="num">${r.nMechLit ? `${r.nMechLit}<span class="z">/${r.mech.length}</span>` : `<span class="z">${r.mech.length}</span>`}</td>
-    <td class="num">${r.bio.length || '<span class="z">0</span>'}</td>
-    <td class="num">${r.human.length || '<span class="z">0</span>'}</td>
-    <td class="num">${r.open.length || '<span class="z">0</span>'}</td>
-    <td class="num">${r.cites.distinct ? `${r.cites.ok} / ${r.cites.failed ? `<span class="bad">${r.cites.failed}</span>` : '0'}` : '<span class="z">–</span>'}</td>
-  </tr>`).join('') : `<tr><td colspan="11" class="empty">${A.n ? 'No records match.' : 'No records yet.'}</td></tr>`;
+  renderCoverage(shown);
+  $('#tb').innerHTML = shown.length ? shown.map(r => {
+    const sub = [...(r.families || []), words(r.exposure), ...(r.buckets || [])].filter(Boolean).join(' · ');
+    return `<tr data-id="${esc(r.id)}" tabindex="0"${r.id === curId ? ' class="sel" aria-current="true"' : ''}>
+    <td class="nm"><div class="nmt" title="${esc(r.name)}">${esc(r.name)}</div>${sub ? `<div class="sub2" title="${esc(sub)}">${esc(sub)}</div>` : ''}</td>
+    ${SK.map(k => `<td class="sc" data-l="${SNAME[k]}">${stChip(r, k)}</td>`).join('')}
+    <td class="num c3" data-l="Inventory">${r.inventory.filter(x => x.g).length || zero}</td>
+    <td class="num c3" data-l="Mech">${r.nMechLit ? `${r.nMechLit}<span class="z">/${r.mech.length}</span>` : `<span class="z">${r.mech.length}</span>`}</td>
+    <td class="num c2" data-l="Bio">${r.bio.length || zero}</td>
+    <td class="num c2" data-l="Human">${r.human.length || zero}</td>
+    <td class="num c2" data-l="Open q">${r.open.length || zero}</td>
+    <td class="num" data-l="Citations">${r.cites.distinct ? `${r.cites.ok} / ${r.cites.failed ? `<span class="bad">${r.cites.failed}</span>` : '0'}` : '<span class="z">–</span>'}</td>
+  </tr>`; }).join('') : `<tr><td colspan="11" class="empty">${A.n ? 'No records match.' : 'No records yet.'}</td></tr>`;
   hdrText(shown.length);
-  fit();
+  const nf = ($('#fSchema').value ? 1 : 0) + (PH.matches && docK ? 1 : 0);
+  fbtn.textContent = nf ? `Filters · ${nf}` : 'Filters';
 }
 $('#tb').onclick = e => {
   if (e.target.closest('a')) return;
@@ -414,11 +495,14 @@ $('#tb').onclick = e => {
   const td = e.target.closest('td'); const ci = td ? td.cellIndex : 0;
   openDrawer(tr.dataset.id, ci >= 1 && ci <= 4 ? SK[ci - 1] : null);
 };
-function fit() { const w = $('#wrapT'); if (!w) return; w.style.maxHeight = Math.max(300, window.innerHeight - w.getBoundingClientRect().top - 14) + 'px'; }
-window.addEventListener('resize', fit);
+$('#tb').onkeydown = e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const tr = e.target.closest('tr[data-id]'); if (!tr || e.target !== tr) return;
+  e.preventDefault(); openDrawer(tr.dataset.id, null);
+};
 
-/* ---- drawer ---- */
-let curId = null;
+/* ---- record panel ---- */
+let curId = null, backTo = null;
 function citeL(c) {
   const t = esc(c[1] || 'untitled'); const y = c[2] ? ` <span class="yr">${esc(c[2])}</span>` : '';
   const id = c[0] ? String(c[0]) : ''; let m;
@@ -432,11 +516,14 @@ function summaryHTML(s) {
   return paras.map(p => { const h = esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); return `<p class="sum${/^would (you|it) /i.test(p) ? ' tail' : ''}">${h}</p>`; }).join('');
 }
 const stChips = arr => (arr || []).map(k => `<span class="pill">${esc(SNAME[k] || k)}</span>`).join(' ');
+const gChip = x => `${x.g ? `<span class="g ${esc(x.g)}" title="${esc(GLAB[x.g] || x.g)}">${esc(x.g)}</span>` : ''}${x.inf ? '<span class="g E6" title="E6 · inferred — no direct source; chain through the mechanism graph">inferred</span>' : ''}`;
+const cites = x => x.ci && x.ci.length ? `<div class="cites">${x.ci.map(citeL).join(' · ')}</div>` : '';
 function finCard(f) {
-  const cx = f.cx && Object.keys(f.cx).length ? `<div class="cx">${Object.entries(f.cx).map(([k, v]) => `<span title="${esc(k)}"><b>${esc(k)}</b>&nbsp;${esc(v)}</span>`).join('')}</div>` : '';
-  return `<div class="fin"><div class="fing">${f.g ? `<span class="g ${esc(f.g)}" title="${esc(GLAB[f.g] || f.g)}">${esc(f.g)}</span>` : ''}${f.inf ? '<span class="g E6" title="E6 · inferred — no direct source; chain through the mechanism graph">inferred</span>' : ''}</div>
-  <div class="ftxt">${esc(f.f)}</div>${f.absence === true ? '<div class="cx"><span title="The source record explicitly sets absence: true. This does not establish endpoint assessment, benefit or safety.">Source-marked absence</span></div>' : ''}${cx}${f.ci && f.ci.length ? `<div class="cites">${f.ci.map(citeL).join(' · ')}</div>` : ''}</div>`;
+  const cx = f.cx && Object.keys(f.cx).length ? `<div class="cx">${Object.entries(f.cx).map(([k, v]) => `<span title="${esc(k)}: ${esc(v)}"><b>${esc(k)}</b>&nbsp;${esc(v)}</span>`).join('')}</div>` : '';
+  return `<div class="fin"><div class="fing">${gChip(f)}</div>
+  <div class="ftxt">${esc(f.f)}</div>${f.absence === true ? '<div class="cx"><span title="The source record explicitly sets absence: true. This does not establish endpoint assessment, benefit or safety.">Source-marked absence</span></div>' : ''}${cx}${cites(f)}</div>`;
 }
+const none = '<p class="mmuted small2" style="margin:0">None recorded.</p>';
 function drawerBody(r) {
   const o = [];
   if (r.summary) o.push(`<div class="dsec"><h3>Answer summary</h3>${summaryHTML(r.summary)}</div>`);
@@ -444,41 +531,67 @@ function drawerBody(r) {
   for (const k of SK) {
     const s = r.states?.[k] || {}; const st = s.status || 'not_studied'; const fnd = s.findings || [];
     const ab = absOf(r, k);
-    const ax = ab ? `<span class="absx${ab === 'uncited' ? ' uncited' : ''}" title="${esc(absTitle(r, k))}">⌀</span>` : '';
-    o.push(`<div class="subq" id="ds-${k}">${esc(SFULL[k])} <span class="st ${st}" title="${esc(SLONG[st])}"><i></i>${esc(SLAB[st])}${fnd.length ? ` <b>${fnd.length}</b>` : ''}${ax}</span></div>`);
+    const chip = ab || st !== 'not_studied' ? stChip(r, k, true) : '<span class="st not_studied" title="not studied — no source located">not studied</span>';
+    o.push(`<div class="subq" id="ds-${k}">${esc(SNAME[k])} ${chip}</div><p class="sqd">${esc(SDESC[k])}</p>`);
+    if (ab) o.push(`<p class="sqd ax">${esc(r.ver === '2.2' ? ABSSHORT.v22 : ABSSHORT[ab])}</p>`);
     o.push(fnd.length ? fnd.map(finCard).join('') : '<p class="mmuted small2" style="margin:0 0 8px">No sourced finding recorded for this state.</p>');
   }
   o.push('</div>');
-  const graded = r.inventory.filter(x => x.g), none = r.inventory.filter(x => !x.g);
+  const graded = r.inventory.filter(x => x.g), ungraded = r.inventory.filter(x => !x.g);
   o.push(`<div class="dsec"><h3>Documented movement-disorder conditions <span class="cnt">${graded.length}</span></h3>${
-    graded.map(x => `<div class="fin"><div class="fing">${x.g ? `<span class="g ${esc(x.g)}" title="${esc(GLAB[x.g] || x.g)}">${esc(x.g)}</span>` : ''}${x.inf ? '<span class="g E6" title="E6 · inferred">inferred</span>' : ''}${stChips(x.st)}</div><div class="ftxt"><b>${esc(x.c)}</b></div>${x.w ? `<div class="ftxt" style="margin-top:3px;font-size:12.5px;color:var(--ink2)">${esc(x.w)}</div>` : ''}${x.ci && x.ci.length ? `<div class="cites">${x.ci.map(citeL).join(' · ')}</div>` : ''}</div>`).join('')
-    }${none.length ? `<p class="inv-none">No relation located: ${none.map(x => esc(x.c)).join(' · ')}</p>` : ''}</div>`);
-  o.push(`<div class="dsec"><h3>Mechanisms <span class="cnt">${r.mech.length}</span></h3>${r.mech.map(m => `<div class="fin"><div class="fing">${m.g ? `<span class="g ${esc(m.g)}" title="${esc(GLAB[m.g] || m.g)}">${esc(m.g)}</span>` : ''}${m.inf ? '<span class="g E6" title="E6 · inferred">inferred</span>' : ''}${stChips(m.st)}${m.n && m.n.length ? `<span class="pill" title="anchored to graph node ids: ${esc(m.n.join(', '))}">${m.n.length} node${m.n.length === 1 ? '' : 's'}</span>` : ''}</div><div class="ftxt">${esc(m.ch)}</div>${m.ci && m.ci.length ? `<div class="cites">${m.ci.map(citeL).join(' · ')}</div>` : ''}</div>`).join('') || '<p class="mmuted small2" style="margin:0">None recorded.</p>'}</div>`);
-  o.push(`<div class="dsec"><h3>Biomarkers <span class="cnt">${r.bio.length}</span></h3>${r.bio.map(b => `<div class="fin"><div class="fing">${b.g ? `<span class="g ${esc(b.g)}" title="${esc(GLAB[b.g] || b.g)}">${esc(b.g)}</span>` : ''}</div><div class="ftxt"><b>${esc(b.m)}</b></div>${b.ms ? `<div class="ftxt" style="margin-top:3px;font-size:12.5px;color:var(--ink2)">${esc(b.ms)}</div>` : ''}${b.r ? `<div class="ftxt" style="margin-top:3px;font-size:12px;color:var(--muted)">${esc(b.r)}</div>` : ''}${b.ci && b.ci.length ? `<div class="cites">${b.ci.map(citeL).join(' · ')}</div>` : ''}</div>`).join('') || '<p class="mmuted small2" style="margin:0">None recorded.</p>'}</div>`);
-  o.push(`<div class="dsec"><h3>Human reports <span class="cnt">${r.human.length}</span></h3>${r.human.map(h => `<div class="fin"><div class="fing"><span class="pill">${esc(h.t || 'report')}</span></div><div class="ftxt">${esc(h.f)}</div>${h.ci && h.ci.length ? `<div class="cites">${h.ci.map(citeL).join(' · ')}</div>` : ''}</div>`).join('') || '<p class="mmuted small2" style="margin:0">None recorded.</p>'}</div>`);
-  o.push(`<div class="dsec"><h3>Open questions <span class="cnt">${r.open.length}</span></h3>${r.open.map(x => `<div class="oq"><div>${esc(x.q)}</div>${x.s ? `<div class="s"><b>study that would answer it:</b> ${esc(x.s)}</div>` : ''}</div>`).join('') || '<p class="mmuted small2" style="margin:0">None recorded.</p>'}</div>`);
+    graded.map(x => `<div class="fin"><div class="fing">${gChip(x)}${stChips(x.st)}</div><div class="ftxt"><b>${esc(x.c)}</b></div>${x.w ? `<div class="ftxt sm">${esc(x.w)}</div>` : ''}${cites(x)}</div>`).join('')
+    }${ungraded.length ? `<p class="inv-none">No relation located: ${ungraded.map(x => esc(x.c)).join(' · ')}</p>` : ''}</div>`);
+  o.push(`<div class="dsec"><h3>Mechanisms <span class="cnt">${r.mech.length}</span></h3>${r.mech.map(m => `<div class="fin"><div class="fing">${gChip(m)}${stChips(m.st)}${m.n && m.n.length ? `<span class="pill" title="anchored to graph node ids: ${esc(m.n.join(', '))}">${m.n.length} node${m.n.length === 1 ? '' : 's'}</span>` : ''}</div><div class="ftxt">${esc(m.ch)}</div>${cites(m)}</div>`).join('') || none}</div>`);
+  o.push(`<div class="dsec"><h3>Biomarkers <span class="cnt">${r.bio.length}</span></h3>${r.bio.map(b => `<div class="fin"><div class="fing">${gChip({ g: b.g })}</div><div class="ftxt"><b>${esc(b.m)}</b></div>${b.ms ? `<div class="ftxt sm">${esc(b.ms)}</div>` : ''}${b.r ? `<div class="ftxt sm">${esc(b.r)}</div>` : ''}${cites(b)}</div>`).join('') || none}</div>`);
+  o.push(`<div class="dsec"><h3>Human reports <span class="cnt">${r.human.length}</span></h3>${r.human.map(h => `<div class="fin"><div class="fing"><span class="pill">${esc(h.t || 'report')}</span></div><div class="ftxt">${esc(h.f)}</div>${cites(h)}</div>`).join('') || none}</div>`);
+  o.push(`<div class="dsec"><h3>Open questions <span class="cnt">${r.open.length}</span></h3>${r.open.map(x => `<div class="oq"><div>${esc(x.q)}</div>${x.s ? `<div class="s"><b>study that would answer it:</b> ${esc(x.s)}</div>` : ''}</div>`).join('') || none}</div>`);
   const asked = r.asked_at ? r.asked_at.slice(0, 16).replace('T', ' ') + ' UTC' : 'unknown';
-  o.push(`<div class="dsec meta-sec"><h3>Record</h3><div class="meta-r">asked ${esc(asked)} · ${r.attempts ?? 1} attempt${r.attempts === 1 ? '' : 's'} · citation check: ${r.cites.distinct ? `${r.cites.ok}/${r.cites.distinct} distinct verified (existence only)${r.cites.failed ? `, ${r.cites.failed} failed` : ''}` : 'not checked'} · record id <code>${esc(r.id)}</code></div></div>`);
+  o.push(`<div class="dsec meta-sec"><h3>Record</h3><div class="meta-r">${r.ver ? `${esc(VERLONG[r.ver] || 'schema v' + r.ver)} · ` : ''}asked ${esc(asked)} · ${r.attempts ?? 1} attempt${r.attempts === 1 ? '' : 's'} · citation check: ${r.cites.distinct ? `${r.cites.ok}/${r.cites.distinct} distinct verified (existence only)${r.cites.failed ? `, ${r.cites.failed} failed` : ''}` : 'not checked'} · record id <code>${esc(r.id)}</code></div></div>`);
   return o.join('');
+}
+function markRow() {
+  document.querySelectorAll('#tb tr.sel').forEach(t => { t.classList.remove('sel'); t.removeAttribute('aria-current'); });
+  const tr = curId && document.querySelector(`#tb tr[data-id="${CSS.escape(curId)}"]`);
+  if (tr) { tr.classList.add('sel'); tr.setAttribute('aria-current', 'true'); }
+  return tr;
 }
 function openDrawer(id, focusK) {
   const r = A.rows.find(x => x.id === id); if (!r) return;
+  if (!curId) backTo = document.activeElement;
   curId = id;
+  if (PH.matches && how.open) how.open = false;
   $('#dh').innerHTML = `<h2>${esc(r.name)}</h2>
-    <div class="meta">${[r.exposure, ...(r.families || []), ...(r.buckets || [])].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('<span class="dot">·</span>')}</div>
-    <div class="links">
-      ${r.cites.distinct ? `<span class="pill">citations ${r.cites.ok}/${r.cites.distinct} verified${r.cites.failed ? ` · <span class="bad">${r.cites.failed} failed</span>` : ''}</span>` : '<span class="pill">citations not checked</span>'}
+    <div class="meta">${[...(r.families || []), words(r.exposure), ...(r.buckets || [])].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="links">${verPill(r)}
+      ${r.cites.distinct ? `<span class="pill">citations ${r.cites.ok}/${r.cites.distinct} verified${r.cites.failed ? `&nbsp;·&nbsp;<span class="bad">${r.cites.failed} failed</span>` : ''}</span>` : '<span class="pill">citations not checked</span>'}
     </div>`;
   $('#dbody').innerHTML = drawerBody(r);
+  document.body.classList.add('sel');
   $('#dbody').scrollTop = 0;
-  $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
-  if (focusK) requestAnimationFrame(() => { const el = document.getElementById('ds-' + focusK); if (el) { el.scrollIntoView({ block: 'start' }); const sec = el.closest('.dsec'); if (sec) { sec.classList.add('flash'); setTimeout(() => sec.classList.remove('flash'), 1300); } } });
+  const tr = markRow();
+  if (tr && !PH.matches) tr.scrollIntoView({ block: 'nearest' });
+  $('#dclose').focus({ preventScroll: true });
+  if (focusK) requestAnimationFrame(() => { const el = document.getElementById('ds-' + focusK); if (el) { $('#dbody').scrollTop = el.offsetTop - $('#dbody').offsetTop - 8; const sec = el.closest('.dsec'); if (sec) { sec.classList.add('flash'); setTimeout(() => sec.classList.remove('flash'), 1300); } } });
 }
-function closeDrawer() { $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open'); curId = null; }
-$('#dclose').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
+function closeDrawer() {
+  if (!curId) return;
+  const was = curId;
+  document.body.classList.remove('sel'); curId = null; markRow();
+  /* back to the row of the record just shown (arrow keys may have moved on from the one first opened) */
+  const fromRow = backTo && backTo.closest && backTo.closest('tr[data-id]');
+  const again = (fromRow || !backTo || !backTo.isConnected) && document.querySelector(`#tb tr[data-id="${CSS.escape(was)}"]`);
+  if (again) again.focus({ preventScroll: true }); else if (backTo && backTo.isConnected) backTo.focus({ preventScroll: true });
+  backTo = null;
+}
+$('#dclose').onclick = closeDrawer;
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDrawer(); return; }
-  if (!curId || !$('#drawer').classList.contains('open')) return;
+  if (e.key === 'Escape') {
+    if (!pop.hidden) { setPop(false); fbtn.focus(); return; }
+    if (how.open) { how.open = false; how.querySelector('summary').focus(); return; }
+    if (curId) closeDrawer();
+    return;
+  }
+  if (!curId || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     const i = shown.findIndex(r => r.id === curId); if (i < 0) return;
@@ -490,7 +603,7 @@ document.addEventListener('keydown', e => {
 /* ---- footer ---- */
 $('#foot').innerHTML = (A.failed || []).length ? `Asks that did not produce a usable record: ${A.failed.map(f => `${esc(f.name)} (${esc(f.status)}, ${f.attempts} attempt${f.attempts === 1 ? '' : 's'})`).join(', ')}.` : '';
 
-/* ---- v2.2 consumer note (⌀ absence evidence) ---- */
+/* ---- v2.2 consumer note ("not studied" states that carry findings), inside the key ---- */
 {
   const ax = { cited: 0, uncited: 0 };
   for (const r of A.rows) for (const k of SK) { const a = absOf(r, k); if (a) ax[a]++; }
@@ -500,14 +613,21 @@ $('#foot').innerHTML = (A.failed || []).length ? `Asks that did not produce a us
     const el = $('#absNote'); el.hidden = false;
     const axV = {}; for (const r of A.rows) for (const k of SK) if (absOf(r, k)) axV[r.ver || '?'] = (axV[r.ver || '?'] || 0) + 1;
     const bySchema = Object.keys(axV).sort().map(v => `v${v}: ${axV[v]}`).join(' · ');
-    el.innerHTML = `<b>⌀ “not studied” with findings</b> (${bySchema}) — ${ax.cited + ax.uncited} of the ${nsTotal} banked “not studied” states carry findings: ${ax.cited} are cited; ${ax.uncited} carry no citation at all. In v2.1 these are read under the registered negative-existence consumer note; inspect the source and endpoint before interpreting an absence. In v2.2 a nonempty “not studied” state is a schema inconsistency, flagged for inspection without relabeling it. Banked records and labels are unchanged. The mark follows <code>pathways/tools/negexist-audit.mjs</code>; see Amendment v2.2 in <code>pathways/AKATHISIA_SCHEMA_V2_REGISTRATION.md</code> and <code>pathways/NEGEXIST-AUDIT-2026-10-16.md</code>.`;
+    el.textContent = `${ax.cited + ax.uncited} of the ${nsTotal} banked “not studied” states carry findings (${bySchema}): ${ax.cited} cited, ${ax.uncited} with no citation. In v2.1 they read as absence evidence; in v2.2 a nonempty “not studied” state is a schema inconsistency. Inspect the source and endpoint before reading an absence. Banked labels are unchanged.`;
   }
 }
 
-render();
+/* ---- fit: the table's own width decides which columns show, or the card list ---- */
+const tw = $('#wrapT'), FIT = { cards: 906, t3: 1052, t2: 1234 };
+function fitCols() {
+  const w = tw.clientWidth, b = document.body.classList;
+  b.toggle('cards', w < FIT.cards); b.toggle('wide', w >= 600); b.toggle('t3', w < FIT.t3); b.toggle('t2', w < FIT.t2);
+}
+new ResizeObserver(fitCols).observe(tw);
+fitCols();
+placeSeg();
 setSortMarks();
-fit();
-/* deep link: akathisia-v2.html#<id> opens that record's drawer (used by akathisia-rank.html rows) */
+/* deep link: #<id> opens that record */
 {
   const h0 = decodeURIComponent(location.hash.slice(1));
   if (h0 && A.rows.some(r => r.id === h0)) openDrawer(h0, null);

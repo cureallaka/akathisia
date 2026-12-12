@@ -92,7 +92,12 @@ async function main() {
   const { sessionId: S } = await send("Target.attachToTarget", { targetId, flatten: true });
   const s = (method, params) => send(method, params, S);
   await s("Page.enable");
-  await s("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  // A 1152x720 page at 1.25x makes the 1440x900 shot, so the card's small copy is easier to read.
+  // pt-framed hides the site header, which the card already sits under.
+  await s("Emulation.setDeviceMetricsOverride", { width: 1152, height: 720, deviceScaleFactor: 1.25, mobile: false });
+  await s("Page.addScriptToEvaluateOnNewDocument", { source:
+    "(function(){var f=function(){var d=document.documentElement;if(d){d.classList.add('pt-framed');return true}};" +
+    "if(!f())new MutationObserver(function(m,o){if(f())o.disconnect()}).observe(document,{childList:true})})();" });
   await s("Emulation.setEmulatedMedia", { media: "", features: [{ name: "prefers-color-scheme", value: "dark" }, { name: "prefers-reduced-motion", value: "reduce" }] });
   mkdirSync(OUT, { recursive: true });
   for (const [key, path, settle] of TARGETS) {
@@ -101,7 +106,7 @@ async function main() {
     await s("Page.navigate", { url: ORIGIN + path });
     await loaded;
     await sleep(settle);
-    const r = await s("Page.captureScreenshot", { format: "webp", quality: QUALITY, clip: { x: 0, y: 0, width: 1440, height: 900, scale: 1 } });
+    const r = await s("Page.captureScreenshot", { format: "webp", quality: QUALITY, clip: { x: 0, y: 0, width: 1152, height: 720, scale: 1 } });
     const file = join(OUT, `${key}.webp`);
     writeFileSync(file, Buffer.from(r.data, "base64"));
     console.log(`  ${key.padEnd(9)} ${path.padEnd(34)} ${Math.round(statSync(file).size / 1024)} KB`);

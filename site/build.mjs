@@ -156,7 +156,10 @@ const TLABEL = new Map(C.treatments.rows.map((r) => [r.key, r.label]));
 const CROWS = C.causes.rows.filter((r) => r.n !== null).sort(byN((r) => r.n));
 const DROWS = (C.descriptors.rows || []).filter((d) => d.n !== null).sort(byN((d) => d.n));
 const typeRow = (r, t) => (r.by_type && r.by_type[t] && r.by_type[t].n !== null ? r.by_type[t] : null);
-const VIEW_TYPES = TYPES.filter((t) => TROWS.some((r) => typeRow(r, t)));
+// Shown in one order on every page and viewer: acute, tardive, withdrawal, chronic.
+const TYPE_ORDER = ["acute", "tardive", "withdrawal", "chronic"];
+const SHOWN_TYPES = [...TYPES].sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+const VIEW_TYPES = SHOWN_TYPES.filter((t) => TROWS.some((r) => typeRow(r, t)));
 
 const KIND_LABEL = { medicine: "Medicine", supplement: "Supplement", "non-drug": "Non-drug", other: "Other" };
 const KIND_CHIP = { medicine: "Medicines", supplement: "Supplements", "non-drug": "Non-drug", other: "Other" };
@@ -164,7 +167,7 @@ const TYPE_LABEL = { acute: "Acute", chronic: "Chronic", withdrawal: "Withdrawal
 // Short words for the counts line. Treatment "worse" also counts people who stopped it for side
 // effects (meta.definitions.worse); /method/ says so.
 const T_WORD = { worse: "worse", helped: "helped", no_change: "no change", unclear: "unclear" };
-const S_WORD = { worse: "worse", better: "better", unchanged: "unchanged", mixed_or_unclear: "mixed or unclear" };
+const S_WORD = { worse: "worse", better: "better", unchanged: "no change", mixed_or_unclear: "mixed or unclear" };
 const OUT_CLASS = { helped: "o-good", no_change: "o-none", unclear: "o-unclear", worse: "o-bad",
   better: "o-good", unchanged: "o-none", mixed_or_unclear: "o-unclear" };
 const CLASS_LABEL = { antipsychotic: "Antipsychotic", benzodiazepine: "Benzodiazepine", antiemetic: "Anti-sickness medicine",
@@ -239,7 +242,7 @@ function counts(o, cats, prefix = "") {
   return `<p class="counts">${items.join(" ")}</p>`;
 }
 // The one caveat every data page carries, with the link to the rest.
-const CAVEAT = `<p class="caveat">People’s own reports, counted by AI. Not a trial: nearly everything helped about half who tried it. <a href="/method/">How it was counted</a></p>`;
+const CAVEAT = `<p class="caveat">Counted by AI from people’s own reports. Not a trial: nearly everything helped about half who tried it. <a href="/method/">How it was counted</a></p>`;
 
 function treatmentRow(r, view, { link = true } = {}) {
   const o = view === "all" ? r : typeRow(r, view);
@@ -284,10 +287,16 @@ function emit(rel, buf) {
   ASSET.set(rel, `/assets/${name}`);
 }
 
-let css = read(join(ASSETS, "css", "site.css"));
-if (/url\(/.test(css)) fail("site.css: no url() expected (system fonts only)");
-css = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*\n+/g, "\n");
-emit("css/site.css", Buffer.from(css));
+// chrome.css (tokens, header, notice) is shared: in front of site.css for the pages, and with
+// viewers.css as pointer.css, the one stylesheet the build adds to every viewer.
+const cssFile = (n) => {
+  const t = read(join(ASSETS, "css", n));
+  if (/url\(/.test(t)) fail(`${n}: no url() expected (system fonts only)`);
+  return t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*\n+/g, "\n");
+};
+const CHROME_CSS = cssFile("chrome.css");
+emit("css/site.css", Buffer.from(CHROME_CSS + cssFile("site.css")));
+emit("css/pointer.css", Buffer.from(CHROME_CSS + cssFile("viewers.css")));
 for (const f of readdirSync(join(ASSETS, "js")).filter((f) => f.endsWith(".js")).sort()) {
   emit(`js/${f}`, readFileSync(join(ASSETS, "js", f)));
 }
@@ -297,7 +306,47 @@ if (existsSync(SHOTS)) for (const f of readdirSync(SHOTS).filter((f) => /\.(webp
   emit(`shots/${f}`, readFileSync(join(SHOTS, f)));
 }
 
-// ---------- the viewers, copied as they are ----------
+// ---------- the shared header ----------
+// One bar on every page and every viewer: the wordmark, the four page links, and a Maps menu.
+const VIEWER_NAMES = { brainmap: "Brain map", engine: "Mechanism map", census: "Target ideas", schema: "Schema map",
+  vendormap: "Vendor map", evidence: "Evidence records" };
+const VIEWER_HREF = { schema: "/viewers/schema/#src=both&v=map" };
+const NAV = [["/reports/", "Look up"], ["/treatments/", "Tried"], ["/worse/", "Worse"], ["/causes/", "Causes"], ["/research/", "Research"]];
+function chromeHeader(current, name) {
+  const cur = (h) => (h === current ? ' aria-current="page"' : "");
+  const links = NAV.map(([h, l]) => `<a href="${h}"${cur(h)}>${l}</a>`).join("");
+  const maps = Object.entries(VIEWER_NAMES).map(([k, n]) => {
+    const h = `/viewers/${k}/`;
+    return `<a href="${esc(VIEWER_HREF[k] || h)}"${cur(h)}>${esc(n)}</a>`;
+  }).join("");
+  return `<header class="pt-head"><a class="pt-mark" href="/">akathisia.ai</a>` +
+    (name ? `<span class="pt-sep" aria-hidden="true">/</span><span class="pt-name">${esc(name)}</span>` : "") +
+    `<nav class="pt-nav" aria-label="Main">${links}<details class="pt-menu${String(current).startsWith("/viewers/") ? " pt-on" : ""}"><summary><span class="pt-wide">Maps</span><span class="pt-narrow">Menu</span></summary><div class="pt-pop">` +
+    `<div class="pt-pages"><div class="pt-k">Pages</div>${links}</div><div class="pt-k">Maps</div>` +
+    `<a href="/"${cur("/")}>All, side by side</a>${maps}</div></details></nav></header>`;
+}
+
+// ---------- the viewers: copied, then given the site's header and colours ----------
+// Each viewer is a single file from its own project. The build adds four things and changes nothing
+// else: data-pointer/data-theme on <html>, pointer.css after the viewer's own styles, a one-line
+// script that hides the header when the home page previews the viewer in a frame, and the header.
+function skinViewer(k, html) {
+  if (!VIEWER_NAMES[k]) fail(`viewer ${k} has no name in VIEWER_NAMES`);
+  const link = `<link rel="stylesheet" href="${ASSET.get("css/pointer.css")}">` +
+    `<script>if (self !== top) document.documentElement.classList.add("pt-framed");</script>`;
+  const head = chromeHeader(`/viewers/${k}/`, VIEWER_NAMES[k]);
+  if (/<html\b/i.test(html)) {
+    html = html.replace(/<html\b([^>]*)>/i, (m, a) => `<html${a.replace(/\sdata-theme="[^"]*"/i, "")} data-pointer="${k}" data-theme="dark">`);
+  } else {
+    html = `<!doctype html><html lang="en" data-pointer="${k}" data-theme="dark"><meta charset="utf-8">` +
+      `<meta name="viewport" content="width=device-width, initial-scale=1">` + html;
+  }
+  if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, `${link}</head>`);
+  else { const i = html.lastIndexOf("</style>"); if (i < 0) fail(`viewer ${k}: no </head> or </style>`); html = html.slice(0, i + 8) + link + html.slice(i + 8); }
+  if (/<body\b[^>]*>/i.test(html)) html = html.replace(/<body\b[^>]*>/i, (m) => m + head);
+  else { const i = html.indexOf(link) + link.length; html = html.slice(0, i) + head + html.slice(i); }
+  return html;
+}
 const MAX_FILE = 25 * 1024 * 1024; // Cloudflare's per-file limit is 25 MiB
 const VIEWER_KEYS = existsSync(VIEWERS) ? readdirSync(VIEWERS).filter((d) => statSync(join(VIEWERS, d)).isDirectory()).sort() : [];
 for (const k of VIEWER_KEYS) {
@@ -311,14 +360,14 @@ for (const k of VIEWER_KEYS) {
     if (!st.isFile()) fail(`viewer ${k}: ${f} is not a plain file`);
     if (![".html", ".js"].includes(extname(f)) || !/^[A-Za-z0-9_.-]+$/.test(f)) fail(`viewer ${k}: file not allowed: ${f}`);
     if (st.size >= MAX_FILE) fail(`viewer ${k}: ${f} is ${st.size} bytes, over the 25 MiB limit`);
-    copyFileSync(p, join(DIST, "viewers", k, f));
+    if (f === "index.html") writeFileSync(join(DIST, "viewers", k, f), skinViewer(k, readFileSync(p, "utf8")));
+    else copyFileSync(p, join(DIST, "viewers", k, f));
   }
 }
 
 // ---------- partials ----------
 const partial = (n) => read(join(SRC, "partials", n)).trim();
 const LAYOUT = partial("layout.html");
-const HEADER = partial("header.html");
 const FOOTER = partial("footer.html").replace("{{repo}}", esc(SITE.repo));
 const BANNER = SOURCE.isFixture ? `<p class="fixture-banner">Test build. The patient-report numbers on this site are fake.</p>` : "";
 
@@ -330,17 +379,17 @@ const CARDS = [
   { key: "reports", project: "cureallaka", title: "Patient reports", href: "/reports/", live: false, tab: false,
     desc: () => `What ${num(C.meta.people_counted, "people_counted")} people said caused it, helped, or made it worse.`,
     links: [["/treatments/", "Tried"], ["/worse/", "Worse"], ["/causes/", "Causes"]] },
-  { key: "brainmap", project: "akapath", title: "Brainmap", href: "/viewers/brainmap/", live: true, tab: true,
+  { key: "brainmap", project: "akapath", title: "Brain map", href: "/viewers/brainmap/", live: true, tab: false,
     desc: () => "1,225 pathways and 1,326 targets by body system." },
-  { key: "engine", project: "akagen", title: "Engine map", href: "/viewers/engine/", live: true, tab: true,
+  { key: "engine", project: "akagen", title: "Mechanism map", href: "/viewers/engine/", live: true, tab: false,
     desc: () => "AI-proposed mechanism families, wired to the symptoms each explains." },
-  { key: "census", project: "akagen", tag: "v8", title: "Census viewer", href: "/viewers/census/", live: true, tab: true,
+  { key: "census", project: "akagen", title: "Target ideas", href: "/viewers/census/", live: true, tab: false,
     desc: () => "Gene candidates by state, then the acute effect map." },
-  { key: "schema", project: "cureallaka", title: "Schema viewer", href: "/viewers/schema/#src=both&v=map", live: true, tab: true,
+  { key: "schema", project: "cureallaka", title: "Schema map", href: "/viewers/schema/#src=both&v=map", live: true, tab: false,
     desc: () => "Drugs, receptors, regions and symptoms around akathisia, coloured by claim." },
-  { key: "vendormap", project: "vendor-analysis", title: "Vendor map", href: "/viewers/vendormap/", live: true, tab: true,
+  { key: "vendormap", project: "vendor-analysis", title: "Vendor map", href: "/viewers/vendormap/", live: true, tab: false,
     desc: () => "242 research-chemical items on 18 mechanism families. Store names withheld." },
-  { key: "evidence", project: "vendor-analysis", tag: "v2.1 + v2.2", title: "Evidence records", href: "/viewers/evidence/", live: true, tab: true,
+  { key: "evidence", project: "vendor-analysis", title: "Evidence records", href: "/viewers/evidence/", live: true, tab: false,
     desc: () => "241 compounds, with cited findings per state." },
 ];
 for (const c of CARDS) {
@@ -356,13 +405,12 @@ function cardHtml(c, i) {
   const tab = c.tab ? ' target="_blank" rel="noopener"' : "";
   const img = shot ? `<img src="${shot}" alt="${esc(c.title)} screenshot" width="1440" height="900"${i > 1 ? ' loading="lazy"' : ""}>` : `<span class="no-shot">${esc(c.title)}</span>`;
   return `<article class="card" data-title="${esc(c.title)}" data-project="${esc(c.project)}" data-href="${href}"${shot ? ` data-shot="${shot}"` : ""}${c.live ? " data-live" : ""}${c.tab ? " data-tab" : ""}>` +
-    `<div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>akathisia.ai${esc(c.href.split("#")[0])}</span></div>` +
-    `<a class="shot" href="${href}"${tab}>${img}<span class="hint" aria-hidden="true" hidden>&#x2922; Enlarge</span></a></div>` +
-    `<div class="body"><div class="chips"><span class="chip proj ${esc(c.project)}">${esc(c.project)}</span>${c.tag ? `<span class="chip tag">${esc(c.tag)}</span>` : ""}</div>` +
+    `<div class="win"><a class="shot" href="${href}"${tab}>${img}<span class="hint" aria-hidden="true" hidden>&#x2922; Enlarge</span></a></div>` +
+    `<div class="body">` +
     `<h2 class="name"><a href="${href}"${tab}>${esc(c.title)}</a></h2>` +
     `<p class="desc">${c.desc()}</p>` +
     `<div class="actions"><a class="btn primary" href="${href}"${tab}>Open${c.tab ? " &#8599;" : ""}</a>` +
-    (c.live ? `<button type="button" class="btn" data-live hidden>Live</button>` : "") +
+    (c.live ? `<button type="button" class="btn" data-live hidden>Preview</button>` : "") +
     (c.links || []).map(([h, l]) => `<a class="btn" href="${h}">${esc(l)}</a>`).join("") +
     `</div></div></article>`;
 }
@@ -370,7 +418,6 @@ const cardsBlock = () => `<div class="grid">\n${CARDS.map(cardHtml).join("\n")}\
 // The preview window, filled in by gallery.js. Outside <main>, after it.
 const LIGHTBOX = `<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
 <div class="lb-bar">
-<span class="chip proj" id="lb-proj"></span>
 <strong id="lb-title">Preview</strong>
 <span class="lb-path" id="lb-path"></span>
 <div class="seg" role="group" aria-label="Preview mode"><button type="button" data-mode="shot" aria-pressed="true">Screenshot</button><button type="button" data-mode="live" aria-pressed="false">Live</button></div>
@@ -494,11 +541,13 @@ function treatmentViews(page) {
 
 // One line of views under the title.
 function viewsBlock(current) {
-  const items = [["all", "/treatments/", "Everyone"], ["worse", "/worse/", "Worse first"],
-    ...VIEW_TYPES.map((t) => [t, `/treatments/${t}/`, TYPE_LABEL[t]])];
-  if (FAMILIES.length) items.push(["families", "/treatments/families/", "Families"]);
-  return `<nav class="views" aria-label="Views of this list"><ul>${items.map(([k, href, label]) =>
-    `<li><a href="${href}"${k === current ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`).join("")}</ul></nav>`;
+  // Two groups: who (everyone, or one kind of akathisia), then how the list is arranged.
+  const who = [["all", "/treatments/", "All"], ...VIEW_TYPES.map((t) => [t, `/treatments/${t}/`, TYPE_LABEL[t]])];
+  const how = [["worse", "/worse/", "Worse first"]];
+  if (FAMILIES.length) how.push(["families", "/treatments/families/", "Families"]);
+  const ul = (items, label) => `<ul aria-label="${label}">${items.map(([k, href, l]) =>
+    `<li><a href="${href}"${k === current ? ' aria-current="page"' : ""}>${esc(l)}</a></li>`).join("")}</ul>`;
+  return `<nav class="views" aria-label="Views of this list">${ul(who, "Who")}${ul(how, "Arranged")}</nav>`;
 }
 function filterBlock(rows) {
   const kinds = KINDS.filter((k) => rows.some((r) => r.kind === k));
@@ -570,6 +619,7 @@ function reportBody(e) {
   const metaBits = [t ? KIND_LABEL[t.kind] : (c && c.class ? (CLASS_LABEL[c.class] || humanize(c.class)) : "Medicine"), fam ? fam.label : ""].filter(Boolean);
   out.push(`<p class="kicker" data-entry="${esc(e.key)}">${metaBits.map(esc).join(" · ")}</p>`);
   out.push(`<h1>${esc(e.label)}</h1>`);
+  out.push(CAVEAT);
   out.push(DATA_OPEN);
   if (c) {
     out.push(`<section class="blk" data-b="named" id="named"><h2><span class="big">${num(c.n, "n")}</span> named it as the cause</h2></section>`);
@@ -586,7 +636,7 @@ function reportBody(e) {
       bar(t, T_ORDER) + counts(t, T_ORDER) +
       (Number.isInteger(t.changed_other_things) ? `<p class="note">${num(t.changed_other_things, "changed_other_things")} were also coming off the drug that caused it.</p>` : "") +
       `</section>`);
-    const typed = TYPES.filter((ty) => typeRow(t, ty));
+    const typed = SHOWN_TYPES.filter((ty) => typeRow(t, ty));
     if (typed.length) {
       out.push(`<section class="blk blk-sub" data-b="types"><h3>By timing type</h3><ol class="tlist tlist-sm">` +
         typed.map((ty) => { const o = typeRow(t, ty); return `<li class="trow" data-key="${ty}"><div class="trow-head"><a class="trow-name" href="/treatments/${ty}/">${TYPE_LABEL[ty]}</a><span class="trow-n">${num(o.n, "n")}<span class="unit"> people</span></span></div>${bar(o, T_ORDER)}${counts(o, T_ORDER)}</li>`; }).join("") +
@@ -598,7 +648,6 @@ function reportBody(e) {
     if (fam) out.push(`<p class="note"><a href="/treatments/families/#fam-${esc(slugify(fam.key))}">${esc(fam.label)}</a>: ${num(fam.n, "family.n")} people tried at least one.</p>`);
   }
   out.push(DATA_CLOSE);
-  out.push(CAVEAT);
   out.push(`<p class="next"><a href="/reports/">Look up another</a></p>`);
   return out.join("\n");
 }
@@ -673,7 +722,6 @@ export function words(html) {
   return (text.match(/[A-Za-z0-9À-ɏ][^\s]*/g) || []).length;
 }
 
-const NAV = [["/reports/", "Look up"], ["/treatments/", "Tried"], ["/worse/", "Worse"], ["/causes/", "Causes"]];
 const navSection = (p) => (p.startsWith("/treatments/") ? "/treatments/" : p.startsWith("/reports/") ? "/reports/" : p);
 const report = [];
 for (const page of pages) {
@@ -688,8 +736,7 @@ for (const page of pages) {
   const isHome = page.path === "/";
   const is404 = page.path === "/404.html";
   const sec = navSection(page.path);
-  const nav = NAV.map(([href, label]) => `<li><a href="${href}"${href === sec ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
-  const header = HEADER.replace("{{nav}}", nav);
+  const header = chromeHeader(isHome ? "/" : sec, "");
   const footer = FOOTER.replace(`<a href="${page.path}">`, `<a href="${page.path}" aria-current="page">`);
   let html = LAYOUT
     .replace("{{title}}", esc(isHome ? page.title : `${page.title} · akathisia.ai`))

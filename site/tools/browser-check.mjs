@@ -39,7 +39,7 @@ const VIEWERS = ["/viewers/brainmap/", "/viewers/engine/", "/viewers/census/", "
 const REMOVED = ["about", "help", "card", "for-families", "what-it-is", "what-to-do", "clinicians", "free", "doctor-note", "calm"];
 const VIEWS = [{ w: 320, h: 720, mobile: true }, { w: 390, h: 844, mobile: true }, { w: 1280, h: 800, mobile: false }];
 const SCHEMES = ["light", "dark"]; // the site has one (dark) scheme: both must render it
-const BG = "rgb(13, 15, 20)";
+const BG = "rgb(13, 17, 23)";
 
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL " + m); };
@@ -212,7 +212,7 @@ async function main() {
     hints: [...document.querySelectorAll('.card .hint')].filter(h => h.offsetParent !== null).length,
     lb: getComputedStyle(document.getElementById('lb')).display })`);
   console.log(`  without JS: ${nojs.cards.join(", ")}`);
-  if (nojs.cards.join("|") !== "Patient reports|Brainmap|Engine map|Census viewer|Schema viewer|Vendor map|Evidence records") fail(`gallery cards: ${nojs.cards.join(", ")}`);
+  if (nojs.cards.join("|") !== "Patient reports|Brain map|Mechanism map|Target ideas|Schema map|Vendor map|Evidence records") fail(`gallery cards: ${nojs.cards.join(", ")}`);
   if (nojs.links.join("|") !== ["/reports/", ...VIEWERS].join("|")) fail(`gallery links: ${nojs.links.join(", ")}`);
   if (nojs.live || nojs.hints || nojs.lb !== "none") fail(`gallery without JS shows controls that need it: ${JSON.stringify(nojs)}`);
   await s("Emulation.setScriptExecutionDisabled", { value: false });
@@ -233,7 +233,7 @@ async function main() {
   await evaluate("document.querySelectorAll('.card .shot')[1].focus(); document.querySelectorAll('.card .shot')[1].click(); true");
   await sleep(200);
   const g1 = await evaluate("({ open: !document.getElementById('lb').hidden, title: document.getElementById('lb-title').textContent, img: !!document.querySelector('#lb-frame img'), focus: document.activeElement.id, scroll: getComputedStyle(document.documentElement).overflow })");
-  if (!g1.open || g1.title !== "Brainmap" || !g1.img || g1.focus !== "lb-close" || g1.scroll !== "hidden") fail(`gallery: preview window after a click: ${JSON.stringify(g1)}`);
+  if (!g1.open || g1.title !== "Brain map" || !g1.img || g1.focus !== "lb-close" || g1.scroll !== "hidden") fail(`gallery: preview window after a click: ${JSON.stringify(g1)}`);
   await key("l", "KeyL", 76);
   const liveLoad = await evaluate(`new Promise(r => { const f = document.querySelector('#lb-frame iframe'); if (!f) return r(null);
     const done = () => { let doc = null; try { doc = f.contentDocument; } catch (e) { /* cross-origin */ }
@@ -244,7 +244,7 @@ async function main() {
   await key("ArrowRight", "ArrowRight", 39);
   await sleep(300);
   const g2 = await evaluate("({ title: document.getElementById('lb-title').textContent, src: (document.querySelector('#lb-frame iframe') || {}).getAttribute ? document.querySelector('#lb-frame iframe').getAttribute('src') : null })");
-  if (g2.title !== "Engine map" || g2.src !== "/viewers/engine/") fail(`gallery: ArrowRight in live mode: ${JSON.stringify(g2)}`);
+  if (g2.title !== "Mechanism map" || g2.src !== "/viewers/engine/") fail(`gallery: ArrowRight in live mode: ${JSON.stringify(g2)}`);
   for (let i = 0; i < 5; i++) await key("ArrowRight", "ArrowRight", 39); // Engine map -> wraps to the first card
   await sleep(300);
   const g3 = await evaluate("({ title: document.getElementById('lb-title').textContent, img: !!document.querySelector('#lb-frame img'), frame: !!document.querySelector('#lb-frame iframe'), liveOff: document.querySelector('.seg [data-mode=live]').disabled })");
@@ -260,7 +260,7 @@ async function main() {
   await evaluate("document.querySelectorAll('.card button[data-live]')[2].click(); true");
   await sleep(300);
   const g6 = await evaluate("({ title: document.getElementById('lb-title').textContent, src: document.querySelector('#lb-frame iframe') && document.querySelector('#lb-frame iframe').getAttribute('src') })");
-  if (g6.title !== "Census viewer" || g6.src !== "/viewers/census/") fail(`gallery: a card's Live button: ${JSON.stringify(g6)}`);
+  if (g6.title !== "Target ideas" || g6.src !== "/viewers/census/") fail(`gallery: a card's Live button: ${JSON.stringify(g6)}`);
   await sleep(3000);
   await key("Escape", "Escape", 27);
   if (SHOTS) await shot("gallery-1280.png", false);
