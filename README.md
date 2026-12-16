@@ -20,3 +20,4 @@ people, never by "helped".
 
 **Not here:** posts, names, per-person records, keys, personal notes, copied papers, vendor pages,
 outside AI answers. Scripts that need the raw corpus won't run, and some hash pins no longer match.
+[`research/CHECKS.md`](research/CHECKS.md) lists the checks that do run in a fresh clone.
