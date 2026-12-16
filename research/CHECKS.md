@@ -7,6 +7,9 @@ checks do run, so anyone can confirm the published code still does what it says.
 Last run on 2026-12-16 with Node 22 and Python 3.11, from a fresh clone, no network needed:
 **30 pass. 11 need files that aren't published, and 3 are one-off scripts rather than checks.**
 
+`bash research/run-checks.sh` runs all of them in one go, and that is what the
+`research` workflow runs on every change under `research/`.
+
 ## The site
 
 ```
