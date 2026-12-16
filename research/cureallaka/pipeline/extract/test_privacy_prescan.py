@@ -20,7 +20,9 @@ The scan was tightened from bare substring matching to word boundaries on
 flags, the measured false positives are reclassified to `substring_only`
 rather than deleted, and a clean profile stays silent.
 
-The false-positive strings below are the real ones from that run.
+The display names here are placeholders. The public copy of this repository
+replaced the names and sentences from that run, so the noise strings below
+are written to hide each placeholder name inside longer words the same way.
 """
 
 import json
@@ -48,9 +50,9 @@ LEAKS = {
 # Measured false positives - the name hides inside a longer word. These must
 # land in `substring_only`, never in `flags`, and never be dropped entirely.
 NOISE = {
-    "noise_feel_like_1": "does not think or feel like themselves",
-    "noise_feel_like_2": "said it makes her feel like she is accomplishing something",
-    "noise_white_matter": "scattered white-matter injury",
+    "noise_typical_rush": "a typical rush of restlessness after each dose",
+    "noise_typical_run": "said the evening was a typical run of pacing",
+    "noise_pretty_greenery": "sat in the pretty greenery outside to calm down",
 }
 
 CLEAN = {"clean": "the member tapered and improved"}
