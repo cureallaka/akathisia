@@ -37,8 +37,41 @@ Two of these sit under seated candidates in `research/akalist`: `vmat2-inhibitio
 entry, and the adenosine conflict sits under the A2A line. Neither has a direction rule, which
 is how the corpus settled the same shape of problem for D2 partial agonism.
 
-## What the tool can't tell you
+## Some notes are already stale
 
-It reports a note's existence, not whether the note is right. A contradiction can also be
-settled by an edit that leaves no rule behind, and that still reads as open here. The fix is
-to close these as `review.mjs` raises them, or to write the direction rule.
+A contradiction can also be settled by an edit that leaves no rule behind, and that still
+reads as open above. Two of the most-raised ones were checked by hand on 2026-12-16:
+
+- `gaba-a-subunit-reconfiguration-reversal`: the GABRD up/down conflict is **fixed**. The
+  record now carries one direction for GABRD.
+- `endogenous-adenosine-tone-elevation`: **partly fixed**. `adenosine-kinase-inhibition` is
+  gone, so the three-way split is now two-way, but the record still rates raising ambient
+  adenosine acute −2 while `adora1-agonism` rates it +1, and neither acknowledges the other.
+- The reviewer's edge complaint is **live**: `exercise-and-environmental-enrichment` still
+  emits both `synergy` and `opposes_in_phenotype` to `vmat2-inhibition`.
+
+So the count above is an upper bound on what is really open. `tools/check-edges.mjs` settles
+the edge half of it mechanically.
+
+## check-edges.mjs
+
+```
+node tools/check-edges.mjs            # edge pairs that contradict each other
+node tools/check-edges.mjs --check    # exit 1 while any remain
+node tools/check-edges.mjs --loops    # mutual upstream_of / downstream_of
+```
+
+One record can emit two edges to another with types that cannot both hold, and the brainmap
+and every traversal read both. Two edges naming different phenotypes are fine, so only
+collisions on the same phenotype, or edges naming no phenotype, are reported.
+
+**Run on 2026-12-16: 108 contradicting pairs across 50 records**, led by
+`same_final_common_path + opposes_in_phenotype` (22), `synergy + antagonism` (22) and
+`synergy + opposes_in_phenotype` (20). A further 111 pairs are both `upstream_of` and
+`downstream_of` each other, listed separately under `--loops`, because a real feedback loop
+looks exactly like a mistake and only a reader can tell them apart.
+
+## What these tools can't tell you
+
+They report a note or an edge, not whether the underlying science is right. The fix for both
+is to close a contradiction as `review.mjs` raises it, or to write the direction rule.
